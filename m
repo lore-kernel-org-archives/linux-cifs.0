@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795896709;
-	b=5jhRXDtQh1GKKjfVluyMF/ApRZIrAMRYPHeomGPONkdLt5Rc4w9dfrttvqigleEFnHo7
-	 VkNANvprWPp4BeBdtvnEb9quJRuvq5DSSYYeTfIR8BKAaJSZklayH8kJVzhzxDCA3W1VG
-	 FZkhmS3zwdqC4x9gWO0SPGw/J7fRGSlTLrqk1kmpa7aNvczQ1rb4ejIB+dL64BIb70OB4
-	 SUq9/IsFXuQeBSJTEGdcTW6fS3vlERvGPn2lcYf4NaMjWWmdYfjC6C8q3bx+uAQuKJGFn
-	 C8eebF9xz+f/zPZOm9pAG5e8XndnrRq/L38Klo3+kYKtlYwm4Ub1UG9E2uUk9vuqlFw==
+	t=1795903607;
+	b=VouVU1vDYzdNOdJKJi5Hnui30XT2e8yw+PNjXtHwe7YbeUQrVxSnPganm7nSj0vphozK
+	 lZPGJcOUpEhnR/d+3wsrvw9rzrSb7zMC9YmcnFYgNh//jHR2ymGhgANZiaOXeH31mhLwz
+	 gRSHkAuENWVGA5cs9TIdniQJ3M49cFBCf9aPfBErv4xW1l9otRGm6o+1MTloPNzt7nI3d
+	 0gfOOjMfag/0SXUXvtDUAKduvKGi34AylF0cK7IDN8K1p0O0d9lGVKCoOzucs+4/P2Nhw
+	 FEafQZgc/7PHnnO3YU4D+F9xanrm7846+O4VoyPZiQNyUkBYeetgHNx+2zA6CNFRL4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795896709;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
-	 Date:MIME-Version:Content-Type;
-	bh=1u+LG+mgUvwVC1qB1GGZnY0BsPG/tOzBidO+FAox7vM=;
-	b=lBfTPpJKuRduSW2Se/wNcZUI+KCJdw03fwHKVran3xluJCZsKYB4zKDmDjlQf9SIBBnR
-	 rsKjk2MhXFWoXGbRP42DRq7ODrckpI4aOzFQcEBioPwy8c9s4k9m78QR9zxiDvCX/ukOg
-	 IRcUBL5uME4pRJenltr7LgsPI5F1Lug0hvUtFUYiZV6iDXI2MkFQgJ6T+5ZLMWG+X4Hpd
-	 fWE4GtI8RU+O6/D0HSjaARjqEXxpCuitjk87DqsWs0NIbPhhaJf5GUY3GeKwr53Ikxa/G
-	 +pnboryEbsWkcdxE7u7Q6qVYfAngzkp5U7OWjAz2pAzTA/mIIMEyRQo03OUdoL//lSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903607;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=tvwW9dmCqyxXu1W0Wr5RtSNo4kMt8+uUCfHe38kSdZo=;
+	b=kEX1YGEAcHUPcz9nJ8uyP3n3LwjTxUQnfHbQ3cEZFisCS/Xz8p96VB1QTXCQfNW9/SUg
+	 fyz5cJi6ljugLk4ZcakrVd79LOmNXhWGOZGK9M4nZ/gEPUwqKVk4YaVMDMAk4iKnSVjM0
+	 IacxKUY1w6Ze86kfk4OesK85RQpHxq0FvLFK/PasyD2JF3eZxgxp1yKx8uRcTo794QJlj
+	 oDASent+XTFQ6YQCmN6wzTTBwbSo8DvTOGKCwzjTJ5TvghYMscwdpoFq0badbuVmWunu3
+	 YBhVuq5yWFZ7JrrzkeF3zpN3KNNRk/auT9VRM8O5Al5jkZrbybSCOtdYhAZUViswhpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=xack9McP;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELrHlN+6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D6606A31C;
-	Sat, 28 Nov 2026 20:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4D6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277CF606A31C;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=xack9McP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
-	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=1u+LG+mgUvwVC1qB1GGZnY0BsPG/tOzBidO+FAox7vM=; b=xack9McPqFM1wQ2qoP5LQWsSGq
-	C2+ZCTjfp5qlXsi1+cMapuB5uMnz0UJ7k1PvH9W0GuT6TA+CWHky+4c+IxbtzQ7+jDeTO/9IxFv5O
-	cV8ce1PLth2PqXF5R7PD5PFVj6fMNZu4rjlxPaPTQLPkPmRoxR6COXllUh5VKS1S8jQbUR3Fhx410
-	n8M9eLqsrooNYn8btR/w92KsYHjnjrnoKA04wj9zukPXGPPcD2/WzIFr7FYwcTd6qHYlBHKXQ4ivZ
-	c5HwNtDWKpzt2mYRrbbAZNShuiG6+iAhoxZGXQ2jTu+R1iguA+DUJmSKs4Te3Td73ENxH7lOS5Hz7
-	U7I3zM0g==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xXOlo-000000019yE-1VnL;
-	Sat, 28 Nov 2026 17:11:40 -0300
-Message-ID: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
-From: Paulo Alcantara <pc@manguebit.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] smb client fixes for 7.4-rc5
-Date: Sat, 28 Nov 2026 17:11:39 -0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELrHlN+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B817B1F000C1;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795903606;
+	bh=tvwW9dmCqyxXu1W0Wr5RtSNo4kMt8+uUCfHe38kSdZo=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=ELrHlN+652ZzJO4ER94NWPecum7sh/3eqHM5GrN2ImijWxYUaVMxj/2WzGeGKf2aN
+	 CXUOWLxzwXF4i5+hfzBBOGbnJa8A9+2IaYNg5ZTcA6qdagqUxpnUkkV10Qriz8rueK
+	 HHhPq/aiiGMHQ9dBKJowDehRGueQnao/1Wo4GJKJhZRCOi0mtXE4DkbTWAoQGrhhED
+	 27c4gZYT3VV2w90UQNleSEhHmod7zLCtkStZkqQ0vZoDDDjiyvYQ1pwLvQDVBCAFvB
+	 yIJUL1YCHQERJ5Ttu4Tf2YWL7d72zNfjWPh04mpUxMGV2v+1wluoPddySXPfxQ3p4w
+	 U3LxhIHtSazyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AEA2B392B1C6;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
+Subject: Re: [GIT PULL] smb client fixes for 7.4-rc5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+References: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+X-PR-Tracked-List-Id: <linux-cifs.vger.kernel.org>
+X-PR-Tracked-Message-Id: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+X-PR-Tracked-Remote: https://git.manguebit.org/linux.git tags/cifs-fixes-7.4-rc5
+X-PR-Tracked-Commit-Id: 61c581ea62ee3dcf348b5ba30448b993cf1c1c74
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 088c27249716d8484acbd2fb2bc89f301e11cba4
+Message-Id: <179590360512.2061507.4609762952649286757.pr-tracker-bot@kernel.org>
+Date: Sat, 28 Nov 2026 22:06:45 +0000
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,75 +67,16 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-Linus,
+The pull request you sent on Sat, 28 Nov 2026 17:11:39 -0300:
 
-Please consider pulling these smb client fixes for v7.4-rc5.  They fix
-DFS paths in non-utf8 charsets being corrupted on mount and reconnect,
-a use-after-free of the server in the reconnect worker, and byte-order
-bugs on big-endian systems.  All of them are for stable.
+> https://git.manguebit.org/linux.git tags/cifs-fixes-7.4-rc5
 
-Thanks,
-Paulo
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/088c27249716d8484acbd2fb2bc89f301e11cba4
 
-----------------------------------------------------------------
-The following changes since commit 62b13f41be6284250c06ab4d79a7fb13fe93f4d7:
+Thank you!
 
-  Merge tag 'cifs-fixes-7.4-rc4' of https://git.manguebit.org/linux (2026-11-21 15:23:44 -0800)
-
-are available in the Git repository at:
-
-  https://git.manguebit.org/linux.git tags/cifs-fixes-7.4-rc5
-
-for you to fetch changes up to 61c581ea62ee3dcf348b5ba30448b993cf1c1c74:
-
-  smb: client: unlock reconnect_mutex before putting session on terminate (2026-11-25 20:33:37 -0300)
-
-----------------------------------------------------------------
-smb client fixes for v7.4-rc5
-
- - Fix cifs_sb->prepath being overwritten with UTF-8 bytes when a DFS
-   link is reconnected on a mount with a non-utf8 iocharset, which made
-   lookups fail with -ENOENT
-
- - Fix the DFS target node name being copied into the UNC and prepath
-   in the cache charset on mount, which made the mount fail with
-   -ENOENT on non-utf8 iocharset mounts
-
- - Fix a use-after-free of the server in smb2_reconnect_server(), which
-   unlocked reconnect_mutex after dropping the session reference on the
-   terminate path
-
- - Fix file name conversion on big-endian systems, where the temporary
-   UTF-16 buffers were not in CPU byte order
-
- - Fix diagnostic messages that printed little-endian values on
-   big-endian systems
-
-----------------------------------------------------------------
-Elkin Cruz (1):
-      smb: client: unlock reconnect_mutex before putting session on terminate
-
-Fredric Cover (2):
-      smb: client: convert DFS prefix from cache charset on reconnect
-      smb: client: convert DFS target node name from cache charset on mount
-
-ZhangGuoDong (2):
-      smb: client: fix little-endian values in diagnostic messages
-      smb: client: fix file name conversion on big-endian systems
-
- fs/smb/client/cifs_unicode.c  |  6 +++---
- fs/smb/client/cifsacl.c       |  3 ++-
- fs/smb/client/dfs.c           | 32 +++++++++++++++++++++++++++++---
- fs/smb/client/dfs_cache.c     | 31 +++++++++++++++++++++++++++++++
- fs/smb/client/dfs_cache.h     |  1 +
- fs/smb/client/sess.c          |  2 +-
- fs/smb/client/smb1debug.c     |  5 +++--
- fs/smb/client/smb1misc.c      |  5 +++--
- fs/smb/client/smb2ops.c       |  5 +++--
- fs/smb/client/smb2pdu.c       |  7 ++++---
- fs/smb/client/smb2transport.c |  7 ++++---
- fs/smb/client/transport.c     |  2 +-
- 12 files changed, 85 insertions(+), 21 deletions(-)
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
