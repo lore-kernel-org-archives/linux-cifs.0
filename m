@@ -1,121 +1,124 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795879106;
-	b=yxcm7+RLQhNR4ZQ0O0bais+Kqf62kTDEw7KzN+hj/yfqI74da+o0wmStuvWf1PYbLHF9
-	 z/sREWEJ5H+th1mfmPjAyt475NZqTyi8m1Q93JjDJYKhHJD5neUhVUw/3mECL9ZzXCaOb
-	 VFZG6QcqJDmVU+2dt8dA5gpE4EjCQJu0vXCkRC+I1bQbpvh1hINRN/zdd323DwgmexYn5
-	 MYbptS8PjdQRE/kfzsmcGqtgKjU8IBj7XWEgL4783vYn70NIfL+IesjFU6671FKfZw5Sw
-	 Zws6I6gxCtO0G0lZC0JgtX4dNyb3hILwxptTcYqznA090+WI2QUMvosLdZlBb4tYGrA==
+	t=1795882153;
+	b=Rve5CpQZXNKBCGaSyTA9e7VinD+j/aYV+US6yTuu3/mG/LY1mAdF836qXqIVGxZXQYhU
+	 E8BlxdXWsHnkHQlgIli+ShDPlj5b3DUFeCNDCuwuc86V1AQv/Clyob0rMr+LCCqWx0SZu
+	 LKGoO4Z5sNhzKtts4h7HxopKHPSIjfWZ42X7Zx83gT/DWWk9UiUObZLZdrK4t154A5yh+
+	 cRMSWljSEr5/nKhkJWo6GoVDW77kfvFe6goe6XvCrL54RTCNlLuyi40NDuC3etHUSuTJN
+	 5HULTMV7LFGkq5DzPI99WnKPd3A/zTYME46YhQwI5lAw3OFQ1vZOGjksEr5kMOZ48xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795879106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795882153;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4fBsMa0cXMKTPhRtV0qWiGuZf6SgJhqoJnizvYik+ps=;
-	b=JCMSrI6niIanDIhPVMPLdbRbQXjFy2raN46Rsv1tbLwV+i5xZs1Nj1XFM4YK82FLQUTO
-	 +G4XPCt3NTNNYMkMN2WH4BKhSWPabZTsYTG/5+VcbC40K+aSqoigGFR3EQ2b2R6vzUlUT
-	 xI+CGSzrXdmD6Ctp0uBvAluClQ6k9IA4w1NoduHFT5WJK5ZxNXWPtgOpEnQsH4VdP+kHO
-	 xb1lvgCwEMQMrlQIJEMF23DDfxlG+sYYnNTkO+Yi0lZSYtGFa5Hdiu7PP6/obhYrg10v1
-	 EPyrM1poOnX2weUFO33mI+sMF5rgpUoaF+GTGDw1kNPOwObKe7Avfry88muH9C/ejOQ==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=eTAFF/3usPqrntq7YOx8atdDAkdsjDcOsq/HSIAAuJ0=;
+	b=LBYOBfZ3VpzO5tyBQj/COPK6aXQ++GiD5rhRNTrmNkyCkE4AFOjWDpsQPkh/md0ERR3l
+	 hntcTlSgNXC5nvATQXYQYdHju2U2cJaOhpC0CJ4qT+UY4FF7FLcYP6Ct7G9tQpx0E9hXh
+	 GBWAIdMdrXptDiyNL9WrS3W486XpQwJ3C3n9jj7rzqemPvMdUN63p3294ubHFSid+9VbF
+	 FYnf98hy1nfYDGV5Vg2tg5M1TzkXEy6KKqjAalwhvu1kvtM25aCzkrjzm8kiEN1OE2n7R
+	 8xGcVZAffNBQh042d7r9AcYn3Tlttkae+yH1nyXHEe/sJiZs83uJsLwzUyqHXwFONjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=VVHLrB1a;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i6sVtG68;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=VUlJiZfG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FHkTM8bY;
 	arc=none smtp.remote-ip=103.168.172.154
 Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F596606A31C
-	for <linux-cifs@vger.kernel.org>; Sat, 28 Nov 2026 15:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F596606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CEE606A31C
+	for <linux-cifs@vger.kernel.org>; Sat, 28 Nov 2026 16:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CEE606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=VVHLrB1a;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i6sVtG68
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 407C314002F8
-	for <linux-cifs@vger.kernel.org>; Sat, 28 Nov 2026 10:18:24 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=VUlJiZfG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FHkTM8bY
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8DD49140028B
+	for <linux-cifs@vger.kernel.org>; Sat, 28 Nov 2026 11:09:11 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sat, 28 Nov 2026 10:18:24 -0500
+  by phl-compute-05.internal (MEProxy); Sat, 28 Nov 2026 11:09:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1795879104; x=1795965504; bh=4fBsMa0cXMKTPhRtV0qWi
-	GuZf6SgJhqoJnizvYik+ps=; b=VVHLrB1a1uJs5wZ66pYGj6OGwD5dAVjBwdLf6
-	L+zn+/AfbXbYxeJGeJiuB85T6DRuayAs+in3ggYbaTfUnEAI6cq1M0W5SADVXwXD
-	yZ/jaSU2JG34FzDHusr63FLNnbxJDFTXnu3ogkjHp6jHl0YFaJFsRT230c4bUOQz
-	R9Mmelsa9WjiOI6SemA+YEjI21YAyRyL3mjMzimFj1bQCE3eCGYwA8qcy7Izr+VH
-	fQ5p8pn/GPwfTX52ezWg7aDr/pn1/gejgrP4r/MwjFX3lTl6VHV8cT5PCMTU6MYU
-	fLD58k0MAT6n7xU+7Nmimb2z2DhNfvpkj/TjYYdXKncq5DGGA==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1795882151; x=
+	1795968551; bh=eTAFF/3usPqrntq7YOx8atdDAkdsjDcOsq/HSIAAuJ0=; b=V
+	UlJiZfGzFC8VfcKoHu7YNUJywQd+moBUov0au/fnEr9mvB2ktjBZKEvORY48Z92/
+	M+GDZJsCS4qIuV4Jj88nXIScqGH6U5/EdNbHdOrNcB5ka/rN5ONICp3831cT5wtg
+	Xjs+StFcES8m8rvpxxhb82kK5S4CVo7yCAjDLcknUHKYr50TA8pOuK8qEE/lO92c
+	+1M8pckqaE+3R+WCbgZDckPrvbF9guMHJ5KZCrBFi/Txl0eOcqgxb+LBAsAz2pT7
+	OjwtCugZbvfSIAzqMJM/twO71fiourvj3hADeH/T88ZJAu8uZEAsIFg1u6p05nsR
+	C2Hemo9gkW4ygZRSYNHhg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795879104; x=1795965504; bh=4fBsMa0cXMKTPhRtV0qWiGuZf6SgJhqoJni
-	zvYik+ps=; b=i6sVtG68jn+siOYXeJCSGm0q87sDKMqLST7Ko/Rt5xBEb7bmhlp
-	+bu+bClfN3HA3CZwe7AdjuNJuZk6nqwGuEFERdChMJHhKb/ErYw5e9gkYf5vwIEF
-	6ouqm2aF0mrABk8ZvDB8nnXA5fkClFr/8mD1VKGXmq6K08QrP5ciiabV4XYi/qDm
-	T11Rjw5PPVxM8pY7X1JRzviKWsaMAJvo2uIPbno2nOMkWExYDcQBAhhD16jqXuve
-	QiJFT5vvoSWr5Z1HJzsQwKtQy8/GgyLf5qxyzV5VpXyfX+rcAFWlYWK9i/U+qO+J
-	+3qYduNW8FDxGexd5o8+Lk+uEE65fEnIEMg==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795882151; x=1795968551; bh=e
+	TAFF/3usPqrntq7YOx8atdDAkdsjDcOsq/HSIAAuJ0=; b=FHkTM8bYQn1oV6INm
+	KlqOMwv9Z6ghT0ftoRJqGSvLAyLTx7KCg4M1bWGrs2QLm3qDxpkdXvDaUpJJ9IhY
+	txCyRVT6r+xm6QrqoJZksYzJxvvnvL65B0B+e4eDbeoN0F2a9NAAiCX2c2tQT6xD
+	feDY2Z4/clcxfjiK6TK2snaVGBPKkTBhI8SR12OrT30zvua48l5xehtAeJUvXs8X
+	IrDuMFy1LKvLyJUNFvSKBpNWvtVV1QND0AZ6Jv/DGQjgTEkUXahxmmBRnBxSbWmk
+	Zuyumz8JWjDIDghyEa2dlNQfPlloikDW9TK/PrLfZ5gWfmZvxfqiT2Lt0irzfI43
+	GQoAQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795879104; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1795882151; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:0iY19KNg1NFsMiCPsb5bJXiiRo42o8ZcR3dHM7gURVyObll
-	oU8QV/dsU9upWPeV+Nt+KeeEeiUTxMz+ej7A5zVCtf9SYfO///6EhmotG3revWWX
-	uDCIob2bEfPVhWjMAngVFtZ2ARdwAZKvWYVgKsrLz6qdnzmh/GUk9YBCxQU2aHlm
-	S/G44qEeUI3nsuUvIwVfgVSWpabFLwkYhe4cylq/B335g+fLJJ1aaPl48DwzRwH+
-	VFL8kwx+5gd9O4jl4TVwMXfEdeqYij6XBIKiD+/rQUpEZelJ1mqaEXs18YaI/VtV
-	yfRUuB1hsR+FrekLxUrMam+Vn7SvaHb+iYtt9ng==;
+	s=fm3:rsa-sha256:P6Wq1MS1KoXT9UVOwhbndOu0FC1+wHmfijlb5S0+hi4IbCT
+	/ixj6EPv4cwhi/tXM6DExYbFS8XN/GNi7dh3azaZ4DXR1SsmNBWeByLLeCdLDODl
+	87TBE/+49daJbQyLTrG4oZr08jXgId80ZJcjFU1JXnr+rKZ9Sdyk2xYq00lD/TTv
+	k8VyL/oga6ThAipa79tIXoJOTSxRz1NO0/pq1ZkEayiCugyYlZ86XTvooGT7uBb5
+	ViuXI8B2RFbO0VennZDoTkCu5Y0qxju4Ug0658+L7ga6x5SKFtKoB3aAWZM8Dg87
+	SKOwfytBVq0/7+BYxB2ZaPyqoU7ujBM0N4Rkifw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:5Y7gVK0pjKbNs1dJTVWQ2/A1Weu5G1JBFOERCEcLy58=:48gbnP9g/IoE6DCjV4UnP4dC1w8CGJZW0fHI/oL7S1Q=;
-X-ME-Sender: <xms:v_AKaybK0-k39hL5z8VFFUTlsg2nQOfEw6fuPcZxhM7x87rVrF2zGA>
-    <xme:v_AKa2GkgrRgKc3CAOsi0-GwWL3MT1g2m2f8aa-Xg_vrv1q9spX795EnTZb3UV6pP
-    2N0MjO1Tf_-2jnCvtt4-dhWr-iV8_j6UFOkaUINfMHDDNfaPDNX2Ts>
-X-ME-Received: <xmr:v_AKa7L3byqqPOZzK0aKUItGeB_v0iwWn3MzTz2mYDocyKslh5zy5WGc_s4N5-tZ>
-X-ME-Proxy-Cause: dmFkZTGFIS0a3xrZ5VK4vGC/CE1BaC2gRhjFwoOuDU1ztpuh5IaZJ2J02DXsaufj9EZf7U
-    QeLcNBtqw6e3lm2l1FIvBPcYwWD31+yYZCq/4j3apKoNhxZoqSkbmEYZjOwnKWLagDErnw
-    hXeA6tDkjZ/RWa0e9kfBrsL+CB2kV68/x2sdHI80HmbY73HlBb0KBiIlo7RLlCRe/fOPgJ
-    WlgIYEc5PzXYtNKHxTuqfGqmEmmzDZ83eeQCfCVL12rgT6cyNoJRxirxvmZpnV/FAD04PH
-    bXB5CxlXFWXLHxFXnwqg9rIyICrDQ3GjcSzD9Roc2oXNAi+6kYPtHOGfPoUj2iM3ARX3CS
-    ht/9ybzhyaQb7/M8YjYHkkUrTGnc13klhBoGNLMmkdpNLLdsmIKsyvBSuTg9SFyamZ5Kbz
-    FlT3LBYdNBnimGtu/8SXdHsTUhVimdfLGdE1A6wsQDefbCkEp+ERGW1CS67k+91rOijjnj
-    IWiDxsejGDPMin6KZf2yfCIAWhw9v//DebuiEwxXzI6MP3KZVhnfcFiamdlxG742Pne1GA
-    aAmz1TtQD1rnkYMNWLA5Nml8/OTboXF3+VtfxUEzauczlb7ZfvHXPsumVg0m6OQSZS0ahk
-    U1Op+OIPYI3Vr3CH8oXkr75Jk7nBT6//ltwpOxzsIZ3+JJOsQHb/wnDd9/TQ
-X-ME-Proxy: <xmx:v_AKa5PCm7AX64MbE0l-UlCbowYiLjmqzGWeVKgKzJ2FzW13DNIAbw>
-    <xmx:v_AKazlGgHC4mSOgAfEKc-GTc_H_cI1mBlAvnGNJsUOx_VLcg6_tHQ>
-    <xmx:v_AKa14Xqt6rRVe0byn9_NY2F6mvXAQGSZ7ofHBeRnAOxn5JKorMyw>
-    <xmx:v_AKa_0kn0GM458xLgphCRpzm15QXMaveB9oYsldQgEn1JReBh2Kkw>
-    <xmx:wPAKa_83m7i3_wwJ8I6x5yWPfIWIaWH7cTajJU4i_FsDIiftRt2pFoYx>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:0DPBXsEiLmaxCo1wH+LJZve3plwiZ5iilhmDrEcVpaA=:z32GUBfM5Nw8SWHbj4nk48JswP2IFQaV/gHCIKo3+8c=;
+X-ME-Sender: <xms:pvwKa7AvxvGc-aTGrGM3twVUS-dU9BnQFlI-GGaWSZaSj2hc-OoavA>
+    <xme:pvwKa5_IPd9Qs3WAk3IgXNmzpjopO5q9avD15sZMxs5GuC47Yw5vKLh1qRG2swR57
+    3FK9hJ38jmMaMd8rxhy-Mu7ir-n7n0mKXkgjdT0Ay_Ad8EbBd5d6p37>
+X-ME-Received: <xmr:pvwKa3C1Dkj_dmL8UTt8kb1nTShui8xZckkg8stLvhDjzUI5-RGjkVVZ6vIdFKsV>
+X-ME-Proxy-Cause: dmFkZTGbj1JLfyvxptyc3q8oCdGuHYpr68nJjaqoqKDIAo5Yyd8q/LYl9bAm4BmYW0ExSZ
+    DHvnUC1/QUGdVhgrCmFOxuPDovVjqpSACeB+PPfcWNj1+nPMdxdSFSx1GEmewOjcSwXsjB
+    YibA+fCTxo9mHpDS/XhIWcYpv+E8EbQPLaMYqQ3Nzbr4yy70QNRo4a21i4mXXdBv6Cfc9r
+    nUSSZH/rHgZRb3loRfYaeOE3Wdf+bXexQJpNR0MfF0Cy62tuyeiR4PcvYU8TEokDZyuAtR
+    SfE8fu3T+mDZFgBjhciSBY450c99v88piP/VtQ6cVTApRavTs2psxf+iklfxo4YSkrgfNG
+    gVYP6HCcWSp1OjId9A+utDabhqDZvAT5s1rkJN2HxVQWUNYVW8PQ5Vdb1SjhYi5DqqXMY0
+    pJLrKTaADge2AdU9lCUIXMpD2MZDNc9+uyVIKtW4/9Nmir71jvRfAIiKQUd9JZU8BihB3c
+    YU/Kg8fzHQho6LyNmB85fcif1IrwY7NA+mJLVR8CsxIowr9bh7oSbgXVuSdOc4SlPDKC3d
+    0V/0bz3EIzy3K+RMByQ1Xla9JbSSdDSVm0C8Qf+O6qGTzDFYlE3dLCnWziWHVpkyEqDBAN
+    lgZrs9cnbWczco3SSEyzsCh6OwocLJgQlMHeq8+yr3JwQtP3IxQWnVnaCmLw
+X-ME-Proxy: <xmx:pvwKa-Sv-64xCC75tBFW69j6EZPl4e_ZDm_HrGVwcFVxgQ3BeDsEtA>
+    <xmx:pvwKa-vakA7iaLgrvPh7bfbnfos_oiQv1Tyg6L3Hvy9UV4DJMmlaQg>
+    <xmx:pvwKa63OCAEHfvrnolNpn90eBcEv6h4NzPRvPpNqGYSKQSy5rwXNBA>
+    <xmx:pvwKa_VxueZ2nTJ14osshcki6hHtZIloU_OX-9_SeiZIOHvhEg2BXg>
+    <xmx:p_wKa4HePikZDz22s9nrUweixqSTwVWsOdYwRKWzGDIifRtFcwWQ-7kL>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 28 Nov 2026 10:18:22 -0500 (EST)
+ 28 Nov 2026 11:09:10 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH v2] ksmbd: return the cause of a failed link
-Date: Sat, 28 Nov 2026 09:18:18 -0600
-Message-ID: <20261128151818.1784793-1-icb@fastmail.org>
+Subject: Re: [PATCH v2 0/2] ksmbd: decode and encode security descriptors in one place
+Date: Sat, 28 Nov 2026 10:09:01 -0600
+Message-ID: <20261128160901.1790415-1-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261125133430.1177754-1-icb@fastmail.org>
+References: <20261125133430.1177754-1-icb@fastmail.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -127,221 +130,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smb2_create_link() turns every error of the link, and of the removal of
-a target that the link replaces, into -EINVAL. The client gets
-STATUS_INVALID_PARAMETER whatever the cause.
+On Wed, Nov 25, 2026 at 7:34 AM Ian Bridges <icb@fastmail.org> wrote:
+> 2. The decoder accepts Revision 1 for an SD and for a SID, and
+>    AclRevision 2 or 4 for an ACL. It refuses any other value. Today no
+>    walk refuses another value, and the SD is stored and used. The
+>    revision says which layout follows.
 
-Add smb_errno_to_ntstatus(), a default mapping from errno values to NT
-status codes. Return the errors of the link path as they are and map
-them with it in smb2_set_info().
+Hi Namjae,
 
-A directory as the source now returns -EISDIR. vfs_link() returns
--EPERM for a filesystem without hard links. Check for that case in
-ksmbd_vfs_link() before the target lookup and return -EOPNOTSUPP.
+This rule has an effect that I did not know about when I sent the
+series. smbcacls sends AclRevision 3 when it builds an ACL from the
+command line. With the series applied, a set with -S fails.
 
-The lookup of the link name returns -EXDEV for a name that leaves the
-share. Turn it into -EACCES so that it is still reported as access
-denied and not as a different device.
+	$ smbcacls //server/share file -S 'ACL:S-1-1-0:ALLOWED/0x0/0x1'
+	ERROR: security descriptor set failed: NT_STATUS_INVALID_PARAMETER
 
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
-Changes in v2:
-- v2 maps the errors with a new default mapping in smb_common.c instead
-of the existing mapping in smb2_set_info(). Later patches will convert
-the other handlers to this mapping, one handler per patch.
-- A filesystem without hard links now gives STATUS_NOT_SUPPORTED.
-- A source at the link limit gives STATUS_TOO_MANY_LINKS.
-- A directory source fails before the link name is parsed.
-ksmbd_vfs_link() checks for hard link support before its own lookup
-of the target.
+It worked before the series, so this is a regression for that tool.
+-a and -M still work on a file that has a DACL, because they send back
+the ACL that the server returned.
 
-Tested on ksmbd-for-next 4543a3349127 with KASAN. The patch builds with
-W=1 and sparse and adds no smatch warning. A script tried one link for
-each cause of failure. A link into a directory without write access and
-a link of an immutable file now return STATUS_ACCESS_DENIED. A link on
-vfat and a link from vfat into ext4 return STATUS_NOT_SUPPORTED. A link
-from ext4 into vfat returns STATUS_NOT_SAME_DEVICE. A source with 65000
-links on ext4 returns STATUS_TOO_MANY_LINKS. A directory as the source
-returns STATUS_FILE_IS_A_DIRECTORY. Replacing a directory that is not
-empty returns STATUS_DIRECTORY_NOT_EMPTY. Before this patch, all of
-these returned STATUS_INVALID_PARAMETER. A name that leaves the share
-still returns STATUS_ACCESS_DENIED. A normal link and a link that
-replaces a file still succeed. smbtorture gives the same results as on
-the base.
+MS-DTYP 2.4.5 allows only revision numbers of 2 and 4 on the wire, so
+from my perspective this is an issue with smbcacls. Samba's server does
+not check the field. I have not tested what a Windows server does with
+revision 3 in a set.
 
-v1: https://lore.kernel.org/linux-cifs/20261128013952.1691873-1-icb@fastmail.org/
+I see two ways to handle it in ksmbd.
 
-This patch was developed with LLM assistance.
+1. Keep refusing revision 3, as the specification says, and I will
+   report the bug to Samba.
+2. Update ksmbd to accept revision 3 in a set and store the ACL with
+   revision 2. The ACE layouts do not depend on the revision, so this
+   changes no bounds check. ksmbd would still never store or return a 3.
 
- fs/smb/server/smb2pdu.c    | 21 ++++++++++++--------
- fs/smb/server/smb_common.c | 40 ++++++++++++++++++++++++++++++++++++++
- fs/smb/server/smb_common.h |  1 +
- fs/smb/server/vfs.c        |  9 +++++++++
- 4 files changed, 63 insertions(+), 8 deletions(-)
+My preference is the first, but it is a regression for that tool, so it
+is your call. I will send the ksmbd patch if that's your preferred
+route.
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 38326db8da40..ab75104e5aa6 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -8924,6 +8924,9 @@ static int smb2_create_link(struct ksmbd_work *work,
- 			le32_to_cpu(file_info->FileNameLength))
- 		return -EINVAL;
- 
-+	if (S_ISDIR(file_inode(filp)->i_mode))
-+		return -EISDIR;
-+
- 	ksmbd_debug(SMB, "setting FILE_LINK_INFORMATION\n");
- 	pathname = kmalloc(PATH_MAX, KSMBD_DEFAULT_GFP);
- 	if (!pathname)
-@@ -8932,7 +8935,7 @@ static int smb2_create_link(struct ksmbd_work *work,
- 	link_name = smb2_get_name(file_info->FileName,
- 				  le32_to_cpu(file_info->FileNameLength),
- 				  local_nls);
--	if (IS_ERR(link_name) || S_ISDIR(file_inode(filp)->i_mode)) {
-+	if (IS_ERR(link_name)) {
- 		rc = -EINVAL;
- 		goto out;
- 	}
-@@ -8948,16 +8951,17 @@ static int smb2_create_link(struct ksmbd_work *work,
- 	rc = ksmbd_vfs_kern_path_start_removing(work, link_name, LOOKUP_NO_SYMLINKS,
- 						&path, 0);
- 	if (rc) {
-+		/* -EXDEV here means the name leaves the share */
-+		if (rc == -EXDEV)
-+			rc = -EACCES;
- 		if (rc != -ENOENT)
- 			goto out;
- 	} else {
- 		if (file_info->ReplaceIfExists) {
- 			rc = ksmbd_vfs_remove_file(work, &path);
--			if (rc) {
--				rc = -EINVAL;
-+			if (rc)
- 				ksmbd_debug(SMB, "cannot delete %s\n",
- 					    link_name);
--			}
- 		} else {
- 			rc = -EEXIST;
- 			ksmbd_debug(SMB, "link already exists\n");
-@@ -8967,8 +8971,6 @@ static int smb2_create_link(struct ksmbd_work *work,
- 			goto out;
- 	}
- 	rc = ksmbd_vfs_link(work, target_name, link_name);
--	if (rc)
--		rc = -EINVAL;
- out:
- 
- 	if (!IS_ERR(link_name))
-@@ -9442,7 +9444,7 @@ int smb2_set_info(struct ksmbd_work *work)
- 	struct smb2_set_info_rsp *rsp;
- 	struct ksmbd_file *fp = NULL;
- 	int rc = 0;
--	bool chseq_err = false;
-+	bool chseq_err = false, map_err = false;
- 	unsigned int id = KSMBD_NO_FID, pid = KSMBD_NO_FID;
- 
- 	ksmbd_debug(SMB, "Received smb2 set info request\n");
-@@ -9494,6 +9496,7 @@ int smb2_set_info(struct ksmbd_work *work)
- 	case SMB2_O_INFO_FILE:
- 		ksmbd_debug(SMB, "GOT SMB2_O_INFO_FILE\n");
- 		rc = smb2_set_info_file(work, fp, req, work->tcon->share_conf);
-+		map_err = req->FileInfoClass == FILE_LINK_INFORMATION;
- 		break;
- 	case SMB2_O_INFO_SECURITY:
- 		ksmbd_debug(SMB, "GOT SMB2_O_INFO_SECURITY\n");
-@@ -9519,7 +9522,9 @@ int smb2_set_info(struct ksmbd_work *work)
- 	return 0;
- 
- err_out:
--	if (rc == -EACCES || rc == -EPERM || rc == -EXDEV) {
-+	if (map_err && rc != -EMSGSIZE) {
-+		rsp->hdr.Status = smb_errno_to_ntstatus(rc);
-+	} else if (rc == -EACCES || rc == -EPERM || rc == -EXDEV) {
- 		if (fp && req->InfoType == SMB2_O_INFO_FILE &&
- 		    req->FileInfoClass == FILE_DISPOSITION_INFORMATION &&
- 		    fp->f_ci->m_fattr & FILE_ATTRIBUTE_READONLY_LE)
-diff --git a/fs/smb/server/smb_common.c b/fs/smb/server/smb_common.c
-index 6595d40b06bc..4996840bc9d1 100644
---- a/fs/smb/server/smb_common.c
-+++ b/fs/smb/server/smb_common.c
-@@ -909,3 +909,43 @@ __le32 smb_map_generic_desired_access(__le32 daccess)
- 
- 	return daccess;
- }
-+
-+/* Map a negative errno to a default NT status. */
-+__le32 smb_errno_to_ntstatus(int err)
-+{
-+	switch (err) {
-+	case -EACCES:
-+	case -EPERM:
-+		return STATUS_ACCESS_DENIED;
-+	case -ENOENT:
-+		return STATUS_OBJECT_NAME_NOT_FOUND;
-+	case -ENOTDIR:
-+		return STATUS_OBJECT_PATH_NOT_FOUND;
-+	case -EEXIST:
-+		return STATUS_OBJECT_NAME_COLLISION;
-+	case -EISDIR:
-+		return STATUS_FILE_IS_A_DIRECTORY;
-+	case -ENOTEMPTY:
-+		return STATUS_DIRECTORY_NOT_EMPTY;
-+	case -ENAMETOOLONG:
-+		return STATUS_OBJECT_NAME_INVALID;
-+	case -EXDEV:
-+		return STATUS_NOT_SAME_DEVICE;
-+	case -EMLINK:
-+		return STATUS_TOO_MANY_LINKS;
-+	case -ENOSPC:
-+		return STATUS_DISK_FULL;
-+	case -EDQUOT:
-+		return STATUS_DISK_QUOTA_EXCEEDED;
-+	case -EROFS:
-+		return STATUS_MEDIA_WRITE_PROTECTED;
-+	case -EOPNOTSUPP:
-+		return STATUS_NOT_SUPPORTED;
-+	case -ENOMEM:
-+		return STATUS_INSUFFICIENT_RESOURCES;
-+	case -EINVAL:
-+		return STATUS_INVALID_PARAMETER;
-+	default:
-+		return STATUS_UNEXPECTED_IO_ERROR;
-+	}
-+}
-diff --git a/fs/smb/server/smb_common.h b/fs/smb/server/smb_common.h
-index d3d19f1a23ea..1d93bd00fcd1 100644
---- a/fs/smb/server/smb_common.h
-+++ b/fs/smb/server/smb_common.h
-@@ -300,6 +300,7 @@ unsigned int ksmbd_server_side_copy_max_chunk_size(void);
- unsigned int ksmbd_server_side_copy_max_total_size(void);
- bool is_asterisk(char *p);
- __le32 smb_map_generic_desired_access(__le32 daccess);
-+__le32 smb_errno_to_ntstatus(int err);
- 
- /*
-  * Get the body of the smb message excluding the 4 byte rfc1002 headers
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 5b0722fe7788..2a48b875c327 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -705,6 +705,15 @@ int ksmbd_vfs_link(struct ksmbd_work *work, const char *oldname,
- 		goto out1;
- 	}
- 
-+	/*
-+	 * Fail first if the source filesystem has no hard links.
-+	 * vfs_link() would only see this on the target directory, and it
-+	 * returns -EPERM for it.
-+	 */
-+	err = -EOPNOTSUPP;
-+	if (!d_inode(oldpath.dentry->d_sb->s_root)->i_op->link)
-+		goto out2;
-+
- 	dentry = ksmbd_vfs_kern_path_create(work, newname,
- 					    LOOKUP_NO_SYMLINKS | LOOKUP_REVAL,
- 					    &newpath);
-
-base-commit: 4543a3349127baa8395397b7f4aa930d9a4f8dd5
--- 
-2.47.3
-
+Thanks,
+Ian
