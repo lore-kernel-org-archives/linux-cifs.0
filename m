@@ -1,64 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975013;
-	b=Qq5oD0NWPZgcLP6l4QoVRYrZKKL3Qr+KBrkdLDby32jz3oj69mNBOBoGwjeEwI5QFUeZ
-	 slsOzMD8CDBrbA+QG3KThxkZofkiE85L8WhR4PYLwf25CuJFyVG1TKEiv8i+1KOfUFMgQ
-	 jnlwrQc/bdDCSqaFzdkTrXL86ikIZ6zmuooWuTbCDQW+B9yarYYS9opqAaNtl4UrIfZZ5
-	 OlXTR68DXT5p75V4oAskhv5vdtMoU0wqqrdw1zgXxlQMrTcpiBWnajg4WB/CiiVqw3TSZ
-	 My9yhvAMrXq0VdH6b5913K5sruUGmHuRIVvWaw7Zjw33jsySZc3SD07BBYdp7wvBqsQ==
+	t=1795980542;
+	b=Ah5SdqdxOqLAimTECACcwISG75LNfLuXXy8BkidtwMwgft3mESPWv6oDPmMvRJaBM7Vg
+	 7rvyOmOl3eUGvkGRcSw9aZof2IcnUIuGAnUdLGovQJRPwNyowoX5SpFWrAx+QQSUm9+Pj
+	 9346c45gd1UxPg5prU3I7iFxGsgYQVWqwW0b8cdkorHXL7FrIDKM7pmsNpmj/8yl5jOMI
+	 RkV+8P4Vu3mpIdbRex2RemJVz9QdjExHTfa9Np0IMxWArGsjn4S3di8VVmFFq8FHr3VOI
+	 RPuX9HSSWEAGsPgHMM9yM8dTCMV5gOYgndbu9hf3Wr02wztL1a2fFA+wQCpLVjGQQRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975013;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=thtYEkONFTer4oRLWe56XWXMV17wCSUtmzRCwy1djKc=;
-	b=jNSNNFswvRrXLBWSBBuJBA7Yhseo/FXAOIqiMlzlVttyQwpGJhtoBZH1rqWd9qZBk98a
-	 Z8xFBRePvpM8YfvzfxEtOE+BQ4/mm6RXJhydrDOsfh6FrWAp7T+qtpdnp0IxdQdM/9maJ
-	 j92lPDDg8BAC1ZbyfeNFz1mKZfzdk8O44n6TNkZEVz5YHu4QoaX9iYLji4eoEYYclJpw4
-	 JW0EnElbdYuZle6c7gChD9GGOds8pNaqp+pSNQqdl6dy8PwfOLNlyewn+eY40SpeT65dh
-	 JSr6viZFzzoNQNAUsR31vBEXCLL/WQ5NQsGWSqP5y1eA0WhOB9OlW+cVp8rc7m7TZew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980542;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cjTOcewbbt4Fak+JCnar+Y4vigEVogcjE8t0TI4qNVo=;
+	b=LCLyWleVDyjSox2OB1p9NfyxZ8TvM0wTrp3kpgwyEdwGP6hz4ZD5AAo2ErYztf+gc5iG
+	 JNCGG8VehHXTlww2qJPBwpvs92dZmEc2uA58zQm+BFBbxuF+YNiBsbVV/MwWzbNYwh6rW
+	 EAmLKq6ta8kaGCDwywMPwyu+QJ9VATc04SzEkyppwm+SVtZBizSnJMhTOixglgCCIfmtz
+	 GeWPyyDkWUSKFYCIP2tmybt0dUYdIhND7PLDCJv4rldhwIh1OVCA25gtenshVILZIALiJ
+	 05pznltqXbn+5a+6vDh2LZJ/kl8i9GTXy47DNx+sVxnCBQTkhohKPKIWN8vxwkAvLPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6CFWkFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMUeMg2V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7E9606A6A0;
-	Sun, 29 Nov 2026 17:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AEE51606A325;
+	Sun, 29 Nov 2026 19:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6CFWkFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017521F0089C;
-	Sun, 29 Nov 2026 17:56:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMUeMg2V
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 418881F000C1;
+	Sun, 29 Nov 2026 19:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975013;
-	bh=thtYEkONFTer4oRLWe56XWXMV17wCSUtmzRCwy1djKc=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=T6CFWkFKpWUw90vZxIRsoHYHXkmsXF6Zdbxc2k5P30EzXHtHiu207jlDKGuE7yU1M
-	 gUCo2Qew7HuBnQWy3+F8UR8pUaKplNI9GaWbbtoeX2UCYuDjfxA0WOMnR1qDDGeavq
-	 xW5nEofoqioDxo1qQUdkT7HOdUEaN3FOXsrZmn01oljggmWTwNzn9iRaDHtI0I+5o7
-	 UTshvo0e/7KkeXMKhhdZ+tFERNv42H1cT53f+VtbW8NYlXR7gHu35MaChV9lCdCJjS
-	 EEsDSfSAMRTVhwzml3AuWGgdYdcBmp8Lpo4sMgMr5Ozl/WQMkdtp85AIpd6ta8J2kz
-	 sMOo+Q3222ngg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EBA9B392E9E1;
-	Sun, 29 Nov 2026 17:56:52 +0000 (UTC)
-Subject: Re: [GIT PULL] ksmbd server fixes for 7.4-rc5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAKYAXd95mTAm3tjsuuJvuxiy_fVC__CbQhMj+WgowwSJ77oWBw@mail.gmail.com>
-References: <CAKYAXd95mTAm3tjsuuJvuxiy_fVC__CbQhMj+WgowwSJ77oWBw@mail.gmail.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <CAKYAXd95mTAm3tjsuuJvuxiy_fVC__CbQhMj+WgowwSJ77oWBw@mail.gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git tags/ksmbd-for-7.4-rc5
-X-PR-Tracked-Commit-Id: f2f961e0983c8f339f842e1a8c351e6963793868
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 96c2460c9ed4034f7ef18265a5a11844b0da849c
-Message-Id: <179597501169.2379583.18261814572196095194.pr-tracker-bot@kernel.org>
-Date: Sun, 29 Nov 2026 17:56:51 +0000
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>
+	s=k20260515; t=1795980542;
+	bh=cjTOcewbbt4Fak+JCnar+Y4vigEVogcjE8t0TI4qNVo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XMUeMg2V71boqfUaPku6ekKRc51R/iykjLkg6rkeo4QPR4lkt8FID6PC+f56z8JOd
+	 AoW/0y/2VCNpRmk/nTnhoXMIbts2pQM112Be6KctAqSXRXt5079PMD/+DrRftjw/Xq
+	 ckebLXJNIKAcrs4urE0qkBU96uw8ihh7o6JudJoxn3fZpwoVycOuuhwE2wdi0fVCxn
+	 F2lPlp37RcwxphkP9deS+u/RSjM1AegSnljpxG2fT5pofosM0Tm9KeVIQYn2ZPPBDI
+	 rY+VUQHwfLrAEB408y1NvHpWKd2iFMPewChjxw/W9epfOYqkf2nMcEmREgRqiy1p6d
+	 5PRSPe/vrG4zQ==
+Date: Sun, 29 Nov 2026 21:28:58 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, samba-technical@lists.samba.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v7 00/14] KEYS: Drop key_type_dead
+Message-ID: <awx8-p5_ylfbt2Gd@kernel.org>
+References: <20261129170543.2915157-1-jarkko@kernel.org>
+ <awxcqd5pArbBbCs9@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -67,16 +86,31 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awxcqd5pArbBbCs9@kernel.org>
 
-The pull request you sent on Sun, 29 Nov 2026 15:05:27 +0900:
+On Sun, Nov 29, 2026 at 07:11:09PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Nov 29, 2026 at 07:05:29PM +0200, Jarkko Sakkinen wrote:
+> > This installation of the series is mainly published due the improved
+> > draining code that filters according to the key type. Teardown is further
+> > softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
+> > rush to merge this but getting the influenced subsystems to review their
+> > part would be important and valuable so that we can start planning
+> > scheduling with likely earliest ETA of v7.6.
+> 
+> v7.5 lands rhashtable migration (from assoc_array). For neither there
+> is a perfect timing to land them as they do a "from old to new
+> world" change but by staging these "vector fixes" the whole process
+> is manageable. Nothing that unusual or unforeseen.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git tags/ksmbd-for-7.4-rc5
+Although getting patches up to chunk based processing would make sense
+already for v7.5, if that is possible (with a relaxed tone, would be
+nice that's all).
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/96c2460c9ed4034f7ef18265a5a11844b0da849c
+That would simplify the changes for key_type_dead removal i.e., this
+patch set, and we would get part of the code that needs to work properly
+into production sooner.
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Br, Jarkko
