@@ -1,67 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943095;
-	b=t27/7NhmsTB8J5BbD+jDwcq4oJ8/lHq5H5T07JVLFATiSvky4J/KIcj46ErxmCNb5AsP
-	 gh14eh941q1URZAiKH2pgZLX8iO74ICFWh/pUEBxsBL5AkhgDN+3hbgB4pA9jxhp3xkxy
-	 O7Q1f2POq5hIT/lwZFJ7lsFagqjGM4GNac+VRUH1In2Qy2WFGwVidzkD6ydpr3wpu+CBQ
-	 gyy6MEkbBTOkKvKpJmBzR8LL98OXdy/euurZOB8p+SDtZHO/n9Q5xB4HQGuwxrCTowNuc
-	 ipOm0tIy3vHVgXR/jYjMkQlMfbxgLgniss9v3rZvelpig3sKjHHSChNTAbzcRvuEGwg==
+	t=1795943162;
+	b=jLXdG9tIRPdokglHAANtL7RkEiayP5qISk7gidSrrTFNNxLP/HGqbRa00rUcsTVrI+w3
+	 rfvZy56ytBVUkr95qiqC2dsHBRR39dHOfLGRQulRvI7lxmfU+N5WTSMFih3BmnHNO7Zd1
+	 Iaqe1iLgGTn1bcs141SpDRebh+n3wldDSlZxxUjP7NWBBQxB3hbohE7Yz4VAtxDTXdG9v
+	 mZdk6KB0WjDFSzoqXe6EffJaulxFs0grNuLj5IlMor1nbkgCOlOtqc5gSObCA32vpe4QE
+	 1vuooCRrI2UWfksD4annHUsMgP1/6MTDNCCDNEs1TmhL9i80wE6mmd9re3PSL0PoJ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943162;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RTNcp+Eg9vFwLDYN0KJKMb8lOKg8qO7R4rZFt6hqxAo=;
-	b=HXr4nSzwT1liktwqdIk5wNBA0eOGQlcfmnhY3HIxJiuADqqFaiV1clDhyn8N7s3rL/+N
-	 R9CSr87diWABSQ1slLsmmBDKLFOphNlS3jt6LznLun3b08mkNCmKfCL9UQyypa17tpR72
-	 7Zjlevv3oKmVKZ3ZYb4XevnFGV4c1tkfAObCwuG6DXAtBkrr4IDUqfAMBNeENCcQ03keZ
-	 6BgUpWH/zW0xgCcDBfpv7vQBCzR/Tgql2wlgsygqWfhQq0B+zJ3G+Bp5m9G2WSvNFT6dS
-	 NzCCfo1PQiqDqdlsVDUP0WSHVlIRkcVIXBKzJdFBmc1LT2D+sDD6akKfB6AML4jR3kQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=;
+	b=kQksly7xZFd1JjBd+N6lIQFLRr938e7HKjpJm8FkWbONseG0jDuJc3RnQXWwPzLR2+G6
+	 sxVPy1Wdgcc1qcIUj65822nRxE9O0Gjd9JkL3FC5egCzmoKU+hidHGQaOOYW3P9ZS++CN
+	 mOGpb/ywMaiDQxFQl8lEcUwDWIYExjs54uqbSiNqlmxJOmo21g+aGS3wRt9wWFNlvCA4L
+	 Bw/2wI5yqVC/QbMz/apsg2IIvF2ItCH1DcETiF0P4ERQU5e6ADNgP9V/DJ8lxDCK/ivqt
+	 O1pQ80VaWDcdTi89BoaWrUgalbpdL60u3k3x4ezn2y0NcqXTKgXWesah1fPMz6kbLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="YxZz/c+w";
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21954606A31C;
-	Sun, 29 Nov 2026 09:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21954606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB260606A32A;
+	Sun, 29 Nov 2026 09:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB260606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=YxZz/c+w
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=RTNcp+Eg9vFwLDYN0KJKMb8lOKg8qO7R4rZFt6hqxAo=; b=YxZz/c+wQdPaGNto7MUmX64iRI
-	CZKWyjcR8Qx3al/81xn0FrX7JFfELcKi3uvOtz6RVwz6kGsmfJQPejfWB9BBKULfDkUjpVrL9MJDG
-	mrwHkHqyvY+vLV8PlaAFOlRspp3ryDroBk4uu0RRDnJgz7BBbCq03o3lIc+oSWzbhOHr7LBZ3nXbO
-	ZqhjIdsyvUwQSba3HXKYhJb6J8bpYb2nLx06cF6s2pzwhEriT1orowzB6sJCHxnVb8Gpypp8GBT8k
-	ejgNEzDJfehdYxNPyzgVnbGnf1tGXJErSCsnoZKlZCVlEV/5RMlLaHyN4rw95UJT6qz7+tk47eubo
-	2vOgVR6YHyLm2/ML27uV8kulVRM2akzUbRp+Za+5Oxg870hgPLM4paCTKHMnE8W4BPqi2u5t44lY+
-	Jytp5pdVFsJtbf3jdUazuVbwcHZVoOdDT2SP+mfPYO2d5mRimRF9vqmNOBdEa1Byp421UQyiVMr0+
-	DZ9en54vDztaw59FYlSc6K2D;
+	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=; b=p61D0le0qCYTzCpUBOVOUF3bQ3
+	StDMHANRylzTXyzOCUOoHcYTM2rgbeQez69cg7j/PzMCAr/sq/OubS/XQCs1JV8oPGQ8jB54H4FGF
+	okdvs7QGHJv7utl/aYv7dw/baW5w+pCIYckyybUNQBVFGpRSws4c06d5mOG+BuoQrZPaiABtyRgAh
+	urVcEfDe31vS+9/1dfwbziDphuXShAv0fC6ecTjNQ+TQrZZEWTbs4kjktnJOerhz6FY1u9XaAgOkw
+	j8zRtZRPIO/cyUYWRi3DaW2r7DSfcJLJXYfh4wVn2UajNVgjoOHyGvnB5i+IWOqva1WO7MzdL0plD
+	+2c3SnHV1+iWxLsE4ribJi5RYI2S2Sa9r3rpIKrxWY2KAkSXIjSlI2DUizqFGRU+LzY46ZfHG9RcO
+	egK4fa7vMlh4lbtSL2apkfbklATCMvP2Ix1DbeYPY6AGPvRugnRjT7Oov4FsIy/hCKvPMfevOadHO
+	KLPKoc2xgYBUMUbZ7CszYb7Y;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xXapt-00000001mex-1q3d;
-	Sun, 29 Nov 2026 09:04:41 +0000
+	id 1xXaqF-00000001mfn-2XIo;
+	Sun, 29 Nov 2026 09:05:03 +0000
 From: Stefan Metzmacher <metze@samba.org>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
 Cc: metze@samba.org,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 00/16] smb: smbdirect: urgent fixes for teardown races, sends and MR invalidation
-Date: Sun, 29 Nov 2026 10:04:17 +0100
-Message-ID: <cover.1795891083.git.metze@samba.org>
+	David Howells <dhowells@redhat.com>
+Subject: [PATCH v3 03/16] smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+Date: Sun, 29 Nov 2026 10:04:20 +0100
+Message-ID: <49a530144180d3eca2f41d2a44dd0209524eb163.1795891083.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1795891083.git.metze@samba.org>
+References: <cover.1795891083.git.metze@samba.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -73,220 +74,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Namjae, hi Paulo,
+smbdirect_connection_register_mr_io() ignored the return value of
+smbdirect_iter_to_sgt(), so a failing extract_iter_to_sg() went on
+with an incomplete or empty sg table. Fail the registration instead.
 
-these are fixes for fs/smb/smbdirect:
+Fixes: d08089f649a0 ("cifs: Change the I/O paths to use an iterator rather than a page list")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: David Howells <dhowells@redhat.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/smbdirect/mr.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-  - Don't register MRs or post sends on a connection that is being
-    torn down concurrently (NULL pointer dereferences of mr->mr and
-    sc->ib.qp, reported by Sashiko).
-
-  - Handle errors of smbdirect_iter_to_sgt(), an incomplete sg table
-    was registered before.
-
-  - A send credit leaked if the wait for a recv credit to grant
-    failed, so all following sends waited until the connection was
-    torn down.
-
-  - After an error in the middle of a PDU, the fragments built so far
-    were still posted, so the peer appended the next PDU to the
-    incomplete one. Now the connection is torn down instead, also
-    for smbd_send() of the client.
-
-  - If the peer didn't invalidate a remotely invalidated MR, e.g.
-    because of an error in the server, the client also skipped the
-    local invalidation, so the peer kept access to the memory.
-    smbdirect now tracks the remote invalidations itself.
-
-  - The LOCAL_INV of an MR reused the cqe of the REG_MR and
-    overwrote its done handler, so a not yet polled REG_MR completion
-    finished the invalidation too early and the MR went back to the
-    ready list while the LOCAL_INV was still outstanding. Now the
-    LOCAL_INV has its own cqe.
-
-  - INIT_[DELAYED_]WORK() in the connect and accept code reset the
-    disable count of the work items, so a disable from a concurrent
-    teardown was lost and e.g. the idle timer could be queued again
-    after the socket was freed. Now the teardown sets first_error
-    and disables the work items under a new lock and they are only
-    activated under that lock while first_error is still 0.
-
-  - SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() warned about a status
-    changed by a concurrent teardown, e.g. when the waiter of a
-    connect was interrupted by a signal (reported by syzbot).
-
-  - An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
-    that raced with smbdirect_socket_destroy() could miss the drain
-    of the QP, its completion then used the mr after it was detached
-    from the socket (reported by Sashiko).
-
-  - The error paths of smbdirect_connection_send_single_iter() gave
-    back credits without waking up the waiters and didn't give back
-    the receive credits granted in the message that wasn't sent
-    (reported by Sashiko).
-
-  - The connect and accept code checked the status and then set the
-    status of the next step, a concurrent teardown in between was
-    overwritten, so rdma_disconnect() could be skipped and
-    rdma_accept() was called for a socket being torn down. A listener
-    being torn down could still accept new connections (reported by
-    Sashiko).
-
-  - The DMA address of the first page was used as iova of our MRs and
-    sent to the peer as offset of the buffer descriptor, without an
-    IOMMU these are physical addresses. Now only the offset within
-    the first page is kept in the low 24 bits, the bits above up to
-    bit 55 are random and the top byte stays 0. This also avoids irdma
-    rejecting an MR ending exactly at 2^64 (IRDMA_AE_AMP_TO_WRAP),
-    which happens with an IOMMU allocating the first 64-bit IOVA
-    range at the very top.
-
-Reports fixed by this series:
-
-  - https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
-      smb: smbdirect: don't register MRs on a torn-down connection
-      smb: smbdirect: don't post sends on a torn-down connection
-
-  - https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-      smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable from the teardown
-      smb: smbdirect: don't warn about a status changed by a concurrent teardown
-
-  - https://sashiko.dev/#/bug/linux-4461fbd8-a522-43ee-81d1-651432a55de9
-      smb: smbdirect: don't let MR work requests miss the QP drain
-
-  - https://sashiko.dev/#/bug/linux-a2180487-c0d3-4f9a-92d7-208e032dd966
-      smb: smbdirect: wake up the credit waiters after a failed send
-
-  - https://sashiko.dev/#/bug/linux-27f04b17-0356-40b9-94be-b0b865fde826
-      smb: smbdirect: give back granted receive credits if a send fails
-
-  - https://sashiko.dev/#/bug/linux-a45eaa5a-b564-4557-bd53-2c0b037a6acb
-      smb: smbdirect: don't let the connection setup overwrite a teardown status
-
-  - https://sashiko.dev/#/bug/linux-c32e9d93-62f2-4b1e-9c3a-5c3325ce1081
-      smb: smbdirect: don't let the connection setup overwrite a teardown status
-      smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()
-      smb: smbdirect: don't accept new connections on a listener being torn down
-
-The urgent client fixes and the ksmbd fixes are posted separately,
-they are independent of these, the remaining smbdirect fixes follow
-on top of all of them.
-
-These patches were developed with the help of Claude (Anthropic),
-which was used for code analysis, writing parts of the code and the
-commit messages. I reviewed all changes and take full responsibility
-for them.
-
-Testing: v1, v2 and again v3 on real hardware, client and server running
-the urgent client, smbdirect and ksmbd series together, over RoCE with
-mlx5 (ConnectX), irdma (Intel E810) and rxe:
-
-  - xfstests (59 tests of the cifs and generic groups) and O_DIRECT
-    reads/writes with data verification
-  - removing the local address or setting the link down while a
-    connection is established, the umount finishes in time
-  - 10 ksmbd restarts per device while I/O is running and
-    /proc/fs/cifs/DebugData is read in a loop, each restart reconnects
-  - mounts killed by a signal while their RDMA connect is pending
-    (the syzbot case), no tasks in D state and no warnings
-
-Note I didn't test with iWarp as there are existing problems with it,
-I have patches to fix iWarp, but I'll post them later, as they
-also rely on some rdma-core changes.
-
-As we are already late in the 7.4 cycle, I leave it up to you two to
-decide if they should still go into 7.4 or into the next merge
-window, all of them are marked for stable.
-
-Changes in v3 (thanks to the review by Sashiko):
-
-  - Patch 2: document in smbdirect_socket_destroy() that the owners of
-    the socket don't send while they call smbdirect_socket_release(),
-    the re-check of first_error and the wait for
-    send_io.pending.count are only a safety net, the commit message
-    says that too.
-  - Patch 3: also fail if smbdirect_iter_to_sgt() extracted less than
-    the whole buffer, an MR covering only a part of the buffer must
-    not be registered.
-  - Patch 8: immediate_work and refill_work are activated separately,
-    immediate_work on the accept side before the idle timer is armed,
-    as the timer may queue it as soon as smbdirect_socket_accept()
-    changed the status to SMBDIRECT_SOCKET_CONNECTED.
-  - New patches 14 and 16 for the status races with a concurrent
-    teardown found by Sashiko in the unchanged code, patch 15 fixes
-    __SMBDIRECT_CHECK_STATUS_WARN() to use its socket argument, which
-    patch 16 needs.
-
-v2: https://lore.kernel.org/linux-cifs/cover.1795794871.git.metze@samba.org/
-
-Changes in v2 (thanks to the review by Sashiko):
-
-  - Patch 1: if smbdirect_connection_destroy_mr_list() already
-    disabled the mr, only drop our reference, without setting
-    mr->state to SMBDIRECT_MR_ERROR, which led to a second
-    smbdirect_mr_io_disable_locked() with mr->socket == NULL.
-  - Patch 3: fix the function name in the error message.
-  - Patch 5: smbdirect_connection_send_wait_zero_pending() also waits
-    for the posted messages if the connection is broken, so the
-    device no longer reads the pages of the caller after it returned.
-  - Patch 6: clear need_invalidate before mr->mr is deregistered, so
-    smbdirect_connection_invalidate_rkey() never uses a deregistered
-    mr->mr.
-  - Patch 8: smbdirect_connection_recv_io_done() leaves disabling
-    refill_work to smbdirect_socket_schedule_cleanup(), and refill_work
-    and immediate_work are activated before the receives of the data
-    transfer phase are posted, not in
-    smbdirect_connection_negotiation_done(), as a receive completion
-    may already queue them.
-  - New patches 11-13 for the problems found by Sashiko in the
-    unchanged code, the commit messages of patches 1, 4 and 5 point
-    to them.
-  - Dropped the Cc of Long Li, his address bounces.
-
-v1: https://lore.kernel.org/linux-cifs/cover.1795781300.git.metze@samba.org/
-
-Base: v7.4-rc4, like the other smb series. The patches also apply
-cleanly (git am) on cifs-next (61c581ea62ee), on ksmbd-for-next
-(3c31349456c5) and on both merged, with or without the urgent client
-series, and build on both merged.
-
-Stefan Metzmacher (16):
-  smb: smbdirect: don't register MRs on a torn-down connection
-  smb: smbdirect: don't post sends on a torn-down connection
-  smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
-  smb: smbdirect: give back the send credit if waiting for a recv credit
-    fails
-  smb: smbdirect: don't post a partial PDU after a send error
-  smb: smbdirect: introduce smbdirect_connection_invalidate_rkey() and
-    its logic
-  smb: smbdirect: use separate cqes for MR registration and invalidation
-  smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable from
-    the teardown
-  smb: smbdirect: don't warn about a status changed by a concurrent
-    teardown
-  smb: smbdirect: don't expose DMA addresses as iova of our MRs
-  smb: smbdirect: don't let MR work requests miss the QP drain
-  smb: smbdirect: wake up the credit waiters after a failed send
-  smb: smbdirect: give back granted receive credits if a send fails
-  smb: smbdirect: don't let the connection setup overwrite a teardown
-    status
-  smb: smbdirect: use the socket argument in
-    __SMBDIRECT_CHECK_STATUS_WARN()
-  smb: smbdirect: don't accept new connections on a listener being torn
-    down
-
- fs/smb/client/smbdirect.c     |  14 +-
- fs/smb/smbdirect/accept.c     |  64 ++++++---
- fs/smb/smbdirect/connect.c    |  63 ++++++---
- fs/smb/smbdirect/connection.c | 217 ++++++++++++++++++++++++++-----
- fs/smb/smbdirect/internal.h   |  12 ++
- fs/smb/smbdirect/listen.c     |  44 ++++++-
- fs/smb/smbdirect/mr.c         | 236 +++++++++++++++++++++++++++++++---
- fs/smb/smbdirect/socket.c     | 175 ++++++++++++++++++++-----
- fs/smb/smbdirect/socket.h     |  55 ++++++--
- include/linux/smbdirect.h     |   5 +-
- 10 files changed, 762 insertions(+), 123 deletions(-)
-
+diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
+index af613a7405e7..182bf64426ea 100644
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -242,15 +242,24 @@ static int smbdirect_iter_to_sgt(struct iov_iter *iter,
+ 				 struct sg_table *sgt,
+ 				 unsigned int max_sg)
+ {
+-	int ret;
++	size_t len = iov_iter_count(iter);
++	ssize_t ret;
+ 
+ 	memset(sgt->sgl, 0, max_sg * sizeof(struct scatterlist));
+ 
+-	ret = extract_iter_to_sg(iter, iov_iter_count(iter), sgt, max_sg, 0);
++	ret = extract_iter_to_sg(iter, len, sgt, max_sg, 0);
+ 	WARN_ON(ret < 0);
+ 	if (sgt->nents > 0)
+ 		sg_mark_end(&sgt->sgl[sgt->nents - 1]);
+ 
++	/*
++	 * Kernel iterators return the bytes extracted so far if the
++	 * extraction stopped early, an MR covering only a part of the
++	 * buffer must not be registered.
++	 */
++	if (ret >= 0 && ret != len)
++		return -EIO;
++
+ 	return ret;
+ }
+ 
+@@ -323,7 +332,13 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
+ 		"num_pages=%u count=%zu depth=%u\n",
+ 		num_pages, iov_iter_count(iter), sp->max_frmr_depth);
+-	smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	ret = smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	if (ret < 0) {
++		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
++			"smbdirect_iter_to_sgt() num_pages=%u dir=%x ret=%d (%1pe)\n",
++			num_pages, mr->dir, ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
++		goto dma_map_error;
++	}
+ 
+ 	num_mapped = ib_dma_map_sg(sc->ib.dev, mr->sgt.sgl, mr->sgt.nents, mr->dir);
+ 	if (!num_mapped) {
 -- 
 2.43.0
 
