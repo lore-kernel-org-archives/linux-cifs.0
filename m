@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968117;
-	b=iYY4pRyaEQQEB9HTRKMWvGam+/kHi7AvumNdyhinxiQDrSwwO7h/ilSBIY1ZvDlQC9rN
-	 WgRwfW6cOjvsmq1W083S1s6iyrDfBWCI3r1lAKDhLLs6FT+TXdvdh8XJxo8Upyat0Wl7A
-	 5wVAsB90QWZOboMdbjmCY2GsAePa+8EgWCi02A/DMpZrXkoC/WBahYdDuQ+tng2TSedsG
-	 SZoerfmKvnhDNZKT7xvuRVwL7A3UVBFgoMwoQGrxjMXhKEdUADNyN1/nz/vg7Fjp8XcWK
-	 tIhmGlMB/xygauX+AuYnzf8O/4zj5y/B/nBOvQYQvb8Vqc0ak3PTFamLL8zQig0O+Ww==
+	t=1795968187;
+	b=5hQZ3M6isSr36LD/jic93fH3FOWwVFlXVtpLRog/Q6WpNvXPWj6+7+prq/aHEALPjNuw
+	 S1bqhQO3iZRrtUDLkA0MJhbKKrOgufH/ZgS8smgD7/D9MWcM7o8zBnA5cb8ULTQZ50KDY
+	 UvsCyRKew9myebORGKdaHFxK2SXF7Dtia2Wch+y9WpEzTdqmaAFIO5CmfLYEP54bxuPYO
+	 FX9XVZ/NZp2kPz996F7z5x41gSJfJENgOfk4bwkMmq/ilCp65shN4KLb0Qf4cuu/4utMk
+	 EoJj/4KDzoDic0h+34xihOY5zANdR6lcBpUWDKIrvL3sPdTKMvVGnsOj4E7g/7qC91g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968187;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:Date:MIME-Version:Content-Type;
-	bh=/LSA0M+nJYJvKmpxa8Hq1O/7EeWoheBkIP6VJlxOSdY=;
-	b=eqPONzuEfXSlB78G33poTcs7/hpSTAevmmNfc2VTsLEOXVJmtxQYcypexHimx6LywOAG
-	 FS2nJgjx9Jnp69cj75ua5NKvQuHrthDV+3p+HEqZ20TRu1COYemWrIl+nveskWJDpCdeB
-	 5M9EM3mFsV0dXH+uRqGJhqnh1VgwvV4oEl4yxjdHFsQTdB1ZGW5W214cpIw3x17wHmdhq
-	 SDLTDlxbNFc6QXh9ger0rI3jJ1tSS1F9fETBoeE3oca8fOl+Enykkf8PDoXLzA47zWHjx
-	 OYTttJizhwl4VMYRK4d0+mZ8PMvd7Zanr1gWV471oqHv3/d/OmdOn0gNuHLFISerx9A==
+	bh=et4oFVsz85C6HtMfl+HClN5DU7v0wDk9Plel6diqlko=;
+	b=hBNKHEHNtCWpmicAtNcOBGOABJRZjvLR6/1zHpogVTBqdq+jdosFX01WFmCc+siMM2+O
+	 YtacbvZ2PV9cRXKbM3nbULDBb/vruK/xIEGMRG33mhsTKXBWzuL5Q5HlLtkBFsJbB4eT8
+	 acqCOruwhJ0eXadOvEuXHMhWIKsmMhqWht7NnM/bXKyGTD2f87g5tAK5VS1TVtjXy2zGM
+	 sTlP9q6ht7NImxub3L1Jx+h076JKW/vNJB+B/COFSW934T3qR7g+vD02odwD9vywxcrua
+	 2KEEVPgwIQN/ElUJ6SpWOCwv2eCfCmeZMdnNIe3U9Mr4JytLCBK5OvXT3dWPd22Ek4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=qdT3SLYU;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=pHXtcq86;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19ABA606A31C;
-	Sun, 29 Nov 2026 16:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19ABA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35253606A323;
+	Sun, 29 Nov 2026 16:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35253606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=qdT3SLYU
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=pHXtcq86
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
 	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=/LSA0M+nJYJvKmpxa8Hq1O/7EeWoheBkIP6VJlxOSdY=; b=qdT3SLYUwHzIvtXOt0uOjrpyQh
-	ki+QoYZJ2bBxvBO9hVFscRm3KlI2eDE2WXx26LwL+mwsGYfp9mfZdtxTtZd/2cfV47JYYv1fUQ8ZG
-	7u5wNkiuOXMQ5WqS2XMExJfCFeLFXo+87DYyWDYzdNZ816uH8Xc6al21wfrHUICzZb0wccrw6bJgf
-	1WMc0ZKrwCbTzpyrFFKrjr2D1zxx+9E5f0kA9rNWDnpa+5VedUGZHtee5Z+6Q44daLWMqGmbLeWm1
-	TB2kmkULfiSdkEqp/QIRvkW6uOcgkNrtil6r+ft2VAEA5Az7oGTds92zZxUdu0D/15DpKsr5DgXZm
-	K0TqLjMQ==;
+	bh=et4oFVsz85C6HtMfl+HClN5DU7v0wDk9Plel6diqlko=; b=pHXtcq86zXMVmyK/VTuMiDC52c
+	Ip25hcqExlASFsXiYDvU+YWWAJdfvN3xoa7UWURw+ZhcFgBPbnXdXPCdUrGxVl0kfhS8X5P0M/F77
+	VTpbxfDOBkrMT0NuKX6pZ94+DTafo4udZVv9Leqf206OZqELMqZ+CFnEwfb7GnItPlBTNOySYgqVE
+	+JuzdTUg9y/5LCIFJYlBLjQfEGSAV/56Bvc2XAm3KMys/aK4rifRbRrlzGcXJLMGeoQZywsBCURrk
+	AWlV1CaTPupp+GZkbb6qJOXVL399K+vpWFbGP8VvF0hJ99u7RTXEFuvO5gOUn2pVvBnqbn5WwuTw4
+	l9I8SH0g==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xXhLe-00000001DKX-26ar;
-	Sun, 29 Nov 2026 13:01:54 -0300
-Message-ID: <66467ca68dc0c9ccab8f4237a45e151d@manguebit.org>
+	id 1xXhMn-00000001DLF-2dji;
+	Sun, 29 Nov 2026 13:03:05 -0300
+Message-ID: <dfdfec72333bab5b299b082f9bfdb4ea@manguebit.org>
 From: Paulo Alcantara <pc@manguebit.org>
-To: Stefan Metzmacher <metze@samba.org>
-Cc: metze@samba.org, Namjae Jeon <linkinjeon@kernel.org>, Ronnie Sahlberg
- <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, Tom
- Talpey <tom@talpey.com>, Bharath SM <bharathsm@microsoft.com>,
- linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 0/8] smb: client: fix use-after-free of
- server->smbd_conn and the encryption nonce
-In-Reply-To: <cover.1795782695.git.metze@samba.org>
-References: <cover.1795782695.git.metze@samba.org>
-Date: Sun, 29 Nov 2026 13:01:54 -0300
+To: Stefan Metzmacher <metze@samba.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: metze@samba.org, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam
+ Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
+ samba-technical@lists.samba.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 00/16] smb: smbdirect: urgent fixes for teardown
+ races, sends and MR invalidation
+In-Reply-To: <cover.1795891083.git.metze@samba.org>
+References: <cover.1795891083.git.metze@samba.org>
+Date: Sun, 29 Nov 2026 13:03:05 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -71,44 +70,74 @@ Content-Type: text/plain
 
 Stefan Metzmacher <metze@samba.org> writes:
 
-> Hi Paulo,
+> Hi Namjae, hi Paulo,
 >
-> these are client fixes reported by Sashiko:
+> these are fixes for fs/smb/smbdirect:
 >
->   - smbd_get_parameters(), smbd_register_mr() and
->     smbd_debug_proc_show() used server->smbd_conn without any
->     locking, while cifs_abort_connection() can destroy it at any
->     time (use-after-free). server->smbd_conn is now only changed
->     under srv_lock and only used with a reference on its socket
->     (the new smbdirect_socket_get()/put()) or under the lock.
+>   - Don't register MRs or post sends on a connection that is being
+>     torn down concurrently (NULL pointer dereferences of mr->mr and
+>     sc->ib.qp, reported by Sashiko).
 >
->   - smb3_negotiate_wsize() and smb3_negotiate_rsize() used the zero
->     limits of a missing connection during a reconnect, with signing
->     the header sizes were subtracted from 0, which underflows, so the
->     RDMA limit was lost.
+>   - Handle errors of smbdirect_iter_to_sgt(), an incomplete sg table
+>     was registered before.
 >
->   - smbd_get_connection() returns the real error instead of -ENOENT,
->     the following patches depend on that.
+>   - A send credit leaked if the wait for a recv credit to grant
+>     failed, so all following sends waited until the connection was
+>     torn down.
 >
->   - The nonce of encrypted messages is a 64-bit counter of the
->     session followed by random bits of the session, like Samba does,
->     instead of random bytes, which only made a reuse unlikely. With
->     AES-GCM a reused nonce reveals the authentication key.
+>   - After an error in the middle of a PDU, the fragments built so far
+>     were still posted, so the peer appended the next PDU to the
+>     incomplete one. Now the connection is torn down instead, also
+>     for smbd_send() of the client.
 >
-> "smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()"
-> touches fs/smb/smbdirect, it's only used by the client changes.
+>   - If the peer didn't invalidate a remotely invalidated MR, e.g.
+>     because of an error in the server, the client also skipped the
+>     local invalidation, so the peer kept access to the memory.
+>     smbdirect now tracks the remote invalidations itself.
 >
-> Reports fixed by this series:
+>   - The LOCAL_INV of an MR reused the cqe of the REG_MR and
+>     overwrote its done handler, so a not yet polled REG_MR completion
+>     finished the invalidation too early and the MR went back to the
+>     ready list while the LOCAL_INV was still outstanding. Now the
+>     LOCAL_INV has its own cqe.
 >
->   - https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
->       smb: client: don't use server->smbd_conn without a reference or lock
+>   - INIT_[DELAYED_]WORK() in the connect and accept code reset the
+>     disable count of the work items, so a disable from a concurrent
+>     teardown was lost and e.g. the idle timer could be queued again
+>     after the socket was freed. Now the teardown sets first_error
+>     and disables the work items under a new lock and they are only
+>     activated under that lock while first_error is still 0.
 >
->   - https://sashiko.dev/#/bug/linux-211bb822-8907-4243-9dd3-da2595595552
->       smb: client: don't use server->smbd_conn without a reference or lock
+>   - SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() warned about a status
+>     changed by a concurrent teardown, e.g. when the waiter of a
+>     connect was interrupted by a signal (reported by syzbot).
 >
->   - https://sashiko.dev/#/bug/linux-d40006cd-d7c3-4ea8-8ebb-1bf2b55b0db0
->       smb: client: don't use zero RDMA limits without a connection
+>   - An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
+>     that raced with smbdirect_socket_destroy() could miss the drain
+>     of the QP, its completion then used the mr after it was detached
+>     from the socket (reported by Sashiko).
+>
+>   - The error paths of smbdirect_connection_send_single_iter() gave
+>     back credits without waking up the waiters and didn't give back
+>     the receive credits granted in the message that wasn't sent
+>     (reported by Sashiko).
+>
+>   - The connect and accept code checked the status and then set the
+>     status of the next step, a concurrent teardown in between was
+>     overwritten, so rdma_disconnect() could be skipped and
+>     rdma_accept() was called for a socket being torn down. A listener
+>     being torn down could still accept new connections (reported by
+>     Sashiko).
+>
+>   - The DMA address of the first page was used as iova of our MRs and
+>     sent to the peer as offset of the buffer descriptor, without an
+>     IOMMU these are physical addresses. Now only the offset within
+>     the first page is kept in the low 24 bits, the bits above up to
+>     bit 55 are random and the top byte stays 0. This also avoids irdma
+>     rejecting an MR ending exactly at 2^64 (IRDMA_AE_AMP_TO_WRAP),
+>     which happens with an IOMMU allocating the first 64-bit IOVA
+>     range at the very top.
 
-Thanks metze.
+Looks good:
 
-Applied.
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
