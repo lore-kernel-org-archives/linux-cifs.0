@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963718;
-	b=k6xyuMYnhcwUs8GEAX0ggC9PYCnUUiJHSovI3ANvZOlv4W4VNV/W5qe1EzQfgs7KCMao
-	 Z9tgwkScOpz8m3pNsqz6qOihBr+VODBiPTA4NgpLGAP8YmgGLuyziRyOwQbj+IrwWr4Ul
-	 Z2C7bazRyXSgV1SQFlKPEkbVPTIa1voA84kW4eGxkjkqHUD+KP5UFNS7GmnQVjDXO9L9r
-	 b3El5OWczpXa6I3on0p2R3RxFvyB7dsz7sPwwJldi0EUd8+jexstCvkBtkLPOMhujTIDW
-	 94aOqtz1Q9jgpf3rw9GJv+H8EGfOpogmU9VnAq5wmt47wbhkj0DejmCuNq0+gnzCm9A==
+	t=1795964053;
+	b=WdStQlljJzNhUk/PW3F21p1lrLkJoKdwpdF8EDMOpQkTpJtWjtigaRYnCNayVnLtnXUY
+	 lhuHG3RzQDL8aIh69ngOtTUUUAKB9iZU37HOPtEVHZc3tIBR21zr4eH3RTwTZhbPrkyZe
+	 g7jsQj0R0cZ4yjtvwZ2fbhUmcsHZIsp5HJ5mul0oiwfZsVcJJPROWAjy7zVxnvfU+pdsm
+	 mGNKd+x+d7F/MNn5CMyo1wg4XCQRVfALvZZXd0ywg4VROC/DQLpczBAfo0fpIypURA3Yv
+	 3Q6hgkkbcyDPUIRlxGTfaABzhVFqd73J794CeGGkp+N/kgspPYzTvrzBj2wsXXmnH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zPSCLlSjZ9kwbhrQLV8ay0vOxKotae3cfeJ+iVTGnlA=;
-	b=cgIE5vTetXRBb/Mo0PN2dm6FQ1n/AXY2YXFWoGPh3q5Iv6cf1c2r6MljAtwHD/Rr8Wpp
-	 ll2rrtiUp6QGEM4zZBq+ny//PARIUey1e0kNlfWc3+VbF6ynY3/pu4jAATvIw2FDP5hNn
-	 Pc7sx3mk3lBXzxIwIpNC8Ozsh9ziTUJyMdBE9kyJ5laYurp5r5mhYQt5AWE+9XuX9z3C0
-	 pv393MhqapMvvmf+p7Xp4jXmjRxtyGICQP9dyu8fBrxxmA2L0FV4yiRnN8aZoHdRi1hI1
-	 WwXF+GZCYn6AwzUyc+YblfmShWrH8uip60cq+CMMjsbBT8ZsHV2VeVnQpwL1BGhs/Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964053;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type;
+	bh=WMp1W61DlWNcLnz23d8n3yKdeTpLL0ESFPUjceC2jm0=;
+	b=PUi/P+fd4lHbLDS48k4A0oxT87Ihqjg7EuSjTsG0GJuTVs9M8l3wcYCkF5k1l5MqP/6H
+	 6FnlEEI4pGeuTVW+nJLoZf2eiAHuqLQsHsejeMQ+w6n8c4f5lo7AjoAFBCQ+FrZevR64n
+	 uDzEPoIXEz/ustdrySGVo4g6tFVXE5ma7eVhY4bSu8a4R9tnA38D5joaObco7GmO6fe2H
+	 QPY5Si//W0L8j7gRk9TFnigc1S42yukHYrIL2ENcucHY2+ABs0+26hefN8T2GOy+bg3AC
+	 dsklKz3z+DQIPo2P4aSdthjyAHVJGfDT/2c1OpGh4AFyPAla1tSWwR0DRklX+Jh1eEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KmuVEd9F;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=KetHDqWq;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F56606A31C
-	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 14:48:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F56606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BEC606A31C
+	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 14:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BEC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KmuVEd9F
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so2861065ad.1
-        for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 06:48:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795963717; x=1796568517; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zPSCLlSjZ9kwbhrQLV8ay0vOxKotae3cfeJ+iVTGnlA=;
-        b=KmuVEd9FKrMT0F6EzbfMajov4S9aj7QCA0jucc2Drp9FNKEgQdfmYFHNTgRXLWDBSW
-         wrWFLqNxXzuE8E87FBFfvoNdGBZqHdfh+zyXk67HIIJ0PP2qDLCFlAORphFFOYEaP9qd
-         Z6e4H5CaABDVnMNUZ2s+0Iynopm2/RYkSAps1uakSEQOMiRlQtDocCMrEkTZsnYuFpVy
-         rpK0qhYX2YFzTMZZZ/Dr/60wbMkQEP1rKElBEkJrAeJVenmJhOf5TwNS8Y3K16iGmtTZ
-         pe7Rxsu5pUGf6M9MbswsEvWnueycw5tEGcYfNc6FMqRIXqUwwzOSR8wAsxCbsRMnssmj
-         8FBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963717; x=1796568517;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zPSCLlSjZ9kwbhrQLV8ay0vOxKotae3cfeJ+iVTGnlA=;
-        b=k6P8+4WS302ObTg74KVlC3ld/byX2woBEV8u8ugUZc6Q7DL1AkYZ7o6ptdbmACbSgC
-         TqMzJOSEhdNpSONFsBESxSuwoW2WCms1cHFvmO2eUoU4U8HDKCQ0RBehS9Qtnz9QVA2p
-         SnnYGngZ6RkOgoB+33M4O4DiZHQNJSm6oMEkPPrdk/UKO7yl17ppTR47LGhCBVHSikU0
-         g+Y9vL/hfbtgOUjq+6ZD4Vl5RbkIgKHozyRaAxYU+XlwN57ImAC/aXdpmnpB/b9y5JOI
-         +JCcSPvidg1hv0+WNIkn9o/5SDempst0t6C1j+v/LCzaPQab0aVZRGVFYKSnGIgtKSWN
-         pCtw==
-X-Gm-Message-State: APuU4Z81Bv9eVgS8epqHxjuNY2HRv/b5kdrArC6t46XZwJ4Kdo3HxcEF
-	KYM+esI2r0nf24bm9jMY6wFcyoqEDmZVVNhuPWZrkwQPqMwos+eKahQh
-X-Gm-Gg: AZFdTZeUdF/AR+oZ6SD4dHcXlFTrZISRBZqbH8DMWXsuQO8Bctq1SgSB/c/00Ghk1M/
-	G3t+q4QJDTB16LSIIFpEMv3VV3E+FjhxvjxMKcp81rL6KfionLe8AmDzohbiqUiW3h4YIAZgHo5
-	1fIsXCbSoBzC7aZcFoHPZXq4gXPltmhV2aLz/uPpjfQCYgyj0YAyazc7FnnJVr47QZZglcL3bD5
-	OivIayQVHdd2WgmAfircDGE4bpfJh7JUTWGzB4g59Z8rnlBOV50bcsirqeq0mV9T/kEPakOK3eV
-	u6ppevWFP7FOcAvF6zYICJQSbedWnX4VPM9d0S39q5QkFGicVsvKURfE6lqi+v3fHnl2TmWq2VV
-	ykgTXcIKnpZ3LycgHfkRBb6fr0KhF9l7lSVdxfHLcuMsUgAcoMDWrARuN9+/HDWR5jffmQvwQnr
-	L15XfmfVI59RbHF9AxwIswA8PW5fcY9KMIqiKtRy5/yeVULZqlgV8gCAl/1cJdzOl7TTLoiS8tm
-	cnoiVO6yiS5AADeLp0pcTsgtRzdvPLMfPmFdUQ+QMqcSZhVhRx3Bwh83z66ZxJQt2PjnXWlxmAX
-	iVLZv6aXgXUJp3g+5lXeMo+uBrRiu3ZTiBrngF1P
-X-Received: by 2002:a17:903:41cd:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f03ef5a3ebmr314216595ad.3.1795963716749;
-        Sun, 29 Nov 2026 06:48:36 -0800 (PST)
-Received: from localhost.localdomain ([111.55.8.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04f8aca00sm140895425ad.38.2026.11.29.06.48.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:48:36 -0800 (PST)
-From: Hang Nan <nanx95726@gmail.com>
-To: smfrench@gmail.com,
-	linkinjeon@kernel.org,
-	tom@talpey.com,
-	senozhatsky@chromium.org,
-	chenxiaosong@kylinos.cn
-Cc: linux-cifs@vger.kernel.org,
-	Hang Nan <nanx95726@gmail.com>
-Subject: [PATCH 2/2] ksmbd: validate the startup string fields from the IPC payload
-Date: Sun, 29 Nov 2026 22:46:48 +0800
-Message-ID: <20261129144648.393564-3-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129144648.393564-1-nanx95726@gmail.com>
-References: <20261129144648.393564-1-nanx95726@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=KetHDqWq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=WMp1W61DlWNcLnz23d8n3yKdeTpLL0ESFPUjceC2jm0=; b=KetHDqWqoEmcxQ//Uy2at3v1Gu
+	0phYgENpBRAVLF6OgojI0tsN3TG6ZQMrxB1A9fzL4qaCHeuK3EDoUlsNlcdXt6JArzxAnn+Hijfop
+	YjuIJ3IuIRcbUFio+K8eliehac2n+ScXbsMVoYLKzmGE+P8WogZyjnEth84dz+/8DPU2uZOUlDZT8
+	ZkPlY2vTbS0VfufszET/YujCSHoN/PRNqu8KiaOSbYQ5A8SHA9ELKBLmwFPRWJ0E1DALuctEY7J3U
+	EgTY4qzHXyn9GjC/iBUWqNzUkOv2LRJ1mnUYeqTOB5j7/ISrAMAvEDUfaivT2CMkBfZHFpjZ5ddq+
+	FWoZlTJQ==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xXgI3-00000001D7M-0C2a;
+	Sun, 29 Nov 2026 11:54:07 -0300
+Message-ID: <c8e3e6252c24815c8e57aecf6abc8009@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Enzo Matsumiya <ematsumiya@suse.de>, linux-cifs@vger.kernel.org
+Cc: linkinjeon@kernel.org, ronniesahlberg@gmail.com, sprasad@microsoft.com,
+ tom@talpey.com, bharathsm@microsoft.com, Enzo Matsumiya
+ <ematsumiya@suse.de>, Michael Brunner <michael.brunner@noel.gv.at>
+Subject: Re: [PATCH] smb: client: fix -EACCES when creating read-only file
+ without O_EXCL
+In-Reply-To: <20261126173806.1051181-1-ematsumiya@suse.de>
+References: <20261126173806.1051181-1-ematsumiya@suse.de>
+Date: Sun, 29 Nov 2026 11:54:06 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -100,62 +65,26 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-min_prot, max_prot, netbios_name, work_group and server_string are
-fixed-size arrays inside struct ksmbd_startup_request and are used as C
-strings right away: ksmbd_set_netbios_name() and friends kstrdup() them,
-ksmbd_lookup_protocol_idx() strcmp()s min_prot and max_prot.
+Enzo Matsumiya <ematsumiya@suse.de> writes:
 
-The netlink policy only checks the minimum attribute length, so a daemon
-that does not terminate a field makes those helpers read into the
-neighbouring fields and, if the whole attribute lacks a NUL, past its
-end.  An unterminated netbios_name is worse: strlen() keeps counting
-through work_group and server_string, and the resulting over-long name
-is repeated in every NTLMSSP challenge field.
+> Non-root users get -EACCES when trying to create a read-only file,
+> without O_EXCL set.  An empty file still gets created on the server.
+>
+> Fix this by setting FMODE_CREATED based on server CreateAction response,
+> not on open flags.
+>
+> Reproducer:
+>   # mount.cifs -o ...,uid=1000 //srv/share /mnt
+>
+> As UID=1000:
+>   $ (umask 0222; echo test > /mnt/file.txt)
+>   -bash: /mnt/file.txt: Permission denied
+>   $ ls -l /mnt
+>   total 0
+>   -r-xr-xr-x 1 enzo root 0 Nov 26 13:18 file.txt
 
-Require a NUL inside each field before the payload is used.  For
-netbios_name this also enforces the 15 character NetBIOS limit.
+Nice catch.
 
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
----
- fs/smb/server/transport_ipc.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index e8dfc42a1d08..a65293e55fc7 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -307,10 +307,29 @@ static int handle_response(int type, void *payload, size_t sz)
- 	return ret;
- }
- 
-+static int ksmbd_startup_strings_valid(struct ksmbd_startup_request *req)
-+{
-+	/* fixed-size fields: each one needs its own NUL */
-+	if (!memchr(req->min_prot, 0, sizeof(req->min_prot)) ||
-+	    !memchr(req->max_prot, 0, sizeof(req->max_prot)) ||
-+	    !memchr(req->netbios_name, 0, sizeof(req->netbios_name)) ||
-+	    !memchr(req->work_group, 0, sizeof(req->work_group)) ||
-+	    !memchr(req->server_string, 0, sizeof(req->server_string))) {
-+		pr_err("Server configuration error: unterminated string\n");
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
- {
- 	int ret;
- 
-+	ret = ksmbd_startup_strings_valid(req);
-+	if (ret)
-+		return ret;
-+
- 	ksmbd_set_fd_limit(req->file_max);
- 	server_conf.flags = req->flags;
- 	server_conf.signing = req->signing;
--- 
-2.56.1
-
+Please check sashiko's reviews.
