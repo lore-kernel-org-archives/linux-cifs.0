@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795943162;
-	b=jLXdG9tIRPdokglHAANtL7RkEiayP5qISk7gidSrrTFNNxLP/HGqbRa00rUcsTVrI+w3
-	 rfvZy56ytBVUkr95qiqC2dsHBRR39dHOfLGRQulRvI7lxmfU+N5WTSMFih3BmnHNO7Zd1
-	 Iaqe1iLgGTn1bcs141SpDRebh+n3wldDSlZxxUjP7NWBBQxB3hbohE7Yz4VAtxDTXdG9v
-	 mZdk6KB0WjDFSzoqXe6EffJaulxFs0grNuLj5IlMor1nbkgCOlOtqc5gSObCA32vpe4QE
-	 1vuooCRrI2UWfksD4annHUsMgP1/6MTDNCCDNEs1TmhL9i80wE6mmd9re3PSL0PoJ2w==
+	b=iRDn/UKZVWwQhcf2ZYH/3pdz+odUwgEvF9a/sFHZZ9eitV8+cZDuYGrLygwPeYo+MBZf
+	 hWaHk/K4Fkz6kFicMv7EEdVAcmv2Nj6OAis6cWUn3Ml8XgcWerfenckcyJgw9S8H92jVP
+	 llLdRcOeLpXf5L96H0EpVpuBkaOL7P8m1+ebSWStRSYMSGFBx8/Dja6PCXQOGrw8ptyln
+	 pURlDIjcVPns40pU0hjlVsyvIb+IppTa2HRK1d6b+lhxuC4fwAnX+RxjGELQQeX9cpzfp
+	 jicPSLk9FyyB5aVe4ic/zGNcQ/Ta+3JC1ni57dMmKH/zpwCUdO+SufM8hZPdkPxd0nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795943162;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=;
-	b=kQksly7xZFd1JjBd+N6lIQFLRr938e7HKjpJm8FkWbONseG0jDuJc3RnQXWwPzLR2+G6
-	 sxVPy1Wdgcc1qcIUj65822nRxE9O0Gjd9JkL3FC5egCzmoKU+hidHGQaOOYW3P9ZS++CN
-	 mOGpb/ywMaiDQxFQl8lEcUwDWIYExjs54uqbSiNqlmxJOmo21g+aGS3wRt9wWFNlvCA4L
-	 Bw/2wI5yqVC/QbMz/apsg2IIvF2ItCH1DcETiF0P4ERQU5e6ADNgP9V/DJ8lxDCK/ivqt
-	 O1pQ80VaWDcdTi89BoaWrUgalbpdL60u3k3x4ezn2y0NcqXTKgXWesah1fPMz6kbLpA==
+	bh=+Evgy8H+ArL3PNWQ/vhl1Rsti6PVpdXQuw7Yz1r/BRU=;
+	b=z3C7/zq1QyoGA8wtw/kCREt5WDurDkF2T9chAsDg1Fffj/NVGsuZJn2I+eouMxomAdN4
+	 ejEpcDUxqVfJNGaQbhwtJXb/PQH/Qvdu/zRl/HGdV0WzmN8JGag2Ia/OyXpDMV5VM3dnO
+	 grFt9614EP0Y5dFjfBKU/3d5Iw4YZxqF8/n8kSeDdMO+m0PeQkR1qax1UQLFs25FNBRxy
+	 Fm3Gjd/qqeA9JbKxxTQELWOenhhQniA+5SFFmyJT0f3PvJbeJwOA4PPkrrYPEriidseu3
+	 2WTV1DdYxd+6NVvvOO+aq46ml/cel2YaXlPD2nLWcOKosyP9pH2g+8G7VfmFDIO1ZrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TA2rQ7LW;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB260606A32A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2C6606A32E;
 	Sun, 29 Nov 2026 09:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB260606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2C6606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TA2rQ7LW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=; b=p61D0le0qCYTzCpUBOVOUF3bQ3
-	StDMHANRylzTXyzOCUOoHcYTM2rgbeQez69cg7j/PzMCAr/sq/OubS/XQCs1JV8oPGQ8jB54H4FGF
-	okdvs7QGHJv7utl/aYv7dw/baW5w+pCIYckyybUNQBVFGpRSws4c06d5mOG+BuoQrZPaiABtyRgAh
-	urVcEfDe31vS+9/1dfwbziDphuXShAv0fC6ecTjNQ+TQrZZEWTbs4kjktnJOerhz6FY1u9XaAgOkw
-	j8zRtZRPIO/cyUYWRi3DaW2r7DSfcJLJXYfh4wVn2UajNVgjoOHyGvnB5i+IWOqva1WO7MzdL0plD
-	+2c3SnHV1+iWxLsE4ribJi5RYI2S2Sa9r3rpIKrxWY2KAkSXIjSlI2DUizqFGRU+LzY46ZfHG9RcO
-	egK4fa7vMlh4lbtSL2apkfbklATCMvP2Ix1DbeYPY6AGPvRugnRjT7Oov4FsIy/hCKvPMfevOadHO
-	KLPKoc2xgYBUMUbZ7CszYb7Y;
+	bh=+Evgy8H+ArL3PNWQ/vhl1Rsti6PVpdXQuw7Yz1r/BRU=; b=TA2rQ7LWDeg8Xbf5WlIO+VF/rQ
+	9JPiYX6L8E3ck8KcfTBTMvy9kY/fpioaSZbZLuhiyI0/3VL07bEnjHqPot9J3ix3/yEY6EbclnQ7b
+	WPfEWGwH2UX3oTPRpxofbl5jmUPBySa4qaaU55KESq+CpT/JoQcQO2UdJ/QmXAI48iTuSRP8kasx5
+	C2OlQfCkEaI5dyWnf7XIkhtSqlKHXRImywLvTKsDouxTMvLzxAO0uktT9Dtc09bKq46e88fmdFNKj
+	Wsbc6Hzc/NTr6Z/WOr9gIMgTkCQ9uwh0HCcIEZ8ooCpgZfQlO0BydG3q/GocmuLux62vsmCw7MmAc
+	VzrnU/tW5x9ciSAAmvKAbWGlZotwWn1LxAIzBn6WrgWc8w0w6V6aD7U79cifQGUiXktrg9KD6FSBA
+	BrHZwB01SdlRcJwjIOR2X3YC4f0lmeo8BEo6p/SPr26hEoFoJcZkgfPuhxybbDtDJTGaWDtmX0fRj
+	av4vlO7gbT28Cp279d899B1n;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xXaqF-00000001mfn-2XIo;
-	Sun, 29 Nov 2026 09:05:03 +0000
+	id 1xXaq4-00000001mfQ-3hjM;
+	Sun, 29 Nov 2026 09:04:58 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -56,10 +56,10 @@ Cc: metze@samba.org,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
-	David Howells <dhowells@redhat.com>
-Subject: [PATCH v3 03/16] smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
-Date: Sun, 29 Nov 2026 10:04:20 +0100
-Message-ID: <49a530144180d3eca2f41d2a44dd0209524eb163.1795891083.git.metze@samba.org>
+	Sashiko <sashiko-bot+sashiko@kernel.org>
+Subject: [PATCH v3 02/16] smb: smbdirect: don't post sends on a torn-down connection
+Date: Sun, 29 Nov 2026 10:04:19 +0100
+Message-ID: <42eae0acac71e52e16c4ec8a31361563e04c9e1f.1795891083.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1795891083.git.metze@samba.org>
 References: <cover.1795891083.git.metze@samba.org>
@@ -74,69 +74,183 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smbdirect_connection_register_mr_io() ignored the return value of
-smbdirect_iter_to_sgt(), so a failing extract_iter_to_sg() went on
-with an incomplete or empty sg table. Fail the registration instead.
+smbdirect_connection_post_send_wr() only checked sc->first_error before
+ib_post_send(sc->ib.qp, ...). If smbdirect_socket_release() ran
+concurrently, the teardown could reach
+smbdirect_connection_destroy_qp(), which zeroes sc->ib.qp, in the window
+between that check and the ib_post_send(), leading to a NULL pointer
+dereference.
 
-Fixes: d08089f649a0 ("cifs: Change the I/O paths to use an iterator rather than a page list")
+The owners of the socket don't do that: cifs serializes smbd_send() and
+smbd_destroy() with cifs_server_lock() and ksmbd waits for all requests
+before it frees the transport, our own work items that send are
+disabled at the start of smbdirect_socket_destroy(). But smbdirect
+neither documented that contract nor protected itself.
+
+Document it in smbdirect_socket_destroy() and add a safety net:
+re-check sc->first_error after incrementing send_io.pending.count, and
+wait in smbdirect_socket_destroy() for send_io.pending.count to reach 0
+before the QP and the memory pools are destroyed.
+
+The send completions that drop send_io.pending.count run on the CQ
+workqueue and don't take the handler lock held during destroy, and the
+QP is already drained at that point, so the wait does not block.
+
+smbdirect_connection_send_io_done() also has to drop
+send_io.pending.count for a signaled send completing with an error,
+e.g. after a link down, otherwise smbdirect_socket_destroy() would
+wait forever. The unsignaled siblings arriving via skip_free are not
+counted.
+
+smbdirect_connect_negotiate_send_done() and
+smbdirect_accept_negotiate_send_done() now also wake up
+send_io.pending.zero_wait_queue when the count reaches 0, like all
+other places. They can't hang smbdirect_socket_destroy(), as it calls
+ib_drain_qp() before waiting, but we shouldn't depend on that.
+
+Fixes: 422a2436697d ("smb: smbdirect: introduce smbdirect_socket_destroy[_sync]()")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
-Cc: David Howells <dhowells@redhat.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
+Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
+Closes: https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/mr.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ fs/smb/smbdirect/accept.c     |  3 ++-
+ fs/smb/smbdirect/connect.c    |  3 ++-
+ fs/smb/smbdirect/connection.c | 38 ++++++++++++++++++++++++++++++++++-
+ fs/smb/smbdirect/socket.c     | 18 +++++++++++++++++
+ 4 files changed, 59 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
-index af613a7405e7..182bf64426ea 100644
---- a/fs/smb/smbdirect/mr.c
-+++ b/fs/smb/smbdirect/mr.c
-@@ -242,15 +242,24 @@ static int smbdirect_iter_to_sgt(struct iov_iter *iter,
- 				 struct sg_table *sgt,
- 				 unsigned int max_sg)
- {
--	int ret;
-+	size_t len = iov_iter_count(iter);
-+	ssize_t ret;
+diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
+index 85e37d11f43d..9fb0676a3035 100644
+--- a/fs/smb/smbdirect/accept.c
++++ b/fs/smb/smbdirect/accept.c
+@@ -697,7 +697,8 @@ static void smbdirect_accept_negotiate_send_done(struct ib_cq *cq, struct ib_wc
  
- 	memset(sgt->sgl, 0, max_sg * sizeof(struct scatterlist));
+ 	/* Note this frees wc->wr_cqe, but not wc */
+ 	smbdirect_connection_free_send_io(send_io);
+-	atomic_dec(&sc->send_io.pending.count);
++	if (atomic_dec_and_test(&sc->send_io.pending.count))
++		wake_up(&sc->send_io.pending.zero_wait_queue);
  
--	ret = extract_iter_to_sg(iter, iov_iter_count(iter), sgt, max_sg, 0);
-+	ret = extract_iter_to_sg(iter, len, sgt, max_sg, 0);
- 	WARN_ON(ret < 0);
- 	if (sgt->nents > 0)
- 		sg_mark_end(&sgt->sgl[sgt->nents - 1]);
+ 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
+ 		if (wc->status != IB_WC_WR_FLUSH_ERR)
+diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+index 0d02f03063ac..ce00e6466690 100644
+--- a/fs/smb/smbdirect/connect.c
++++ b/fs/smb/smbdirect/connect.c
+@@ -560,7 +560,8 @@ static void smbdirect_connect_negotiate_send_done(struct ib_cq *cq, struct ib_wc
+ 
+ 	/* Note this frees wc->wr_cqe, but not wc */
+ 	smbdirect_connection_free_send_io(send_io);
+-	atomic_dec(&sc->send_io.pending.count);
++	if (atomic_dec_and_test(&sc->send_io.pending.count))
++		wake_up(&sc->send_io.pending.zero_wait_queue);
+ 
+ 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
+ 		if (wc->status != IB_WC_WR_FLUSH_ERR)
+diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
+index e6c7b343fe87..e375584ab447 100644
+--- a/fs/smb/smbdirect/connection.c
++++ b/fs/smb/smbdirect/connection.c
+@@ -885,13 +885,32 @@ int smbdirect_connection_post_send_wr(struct smbdirect_socket *sc,
+ 		return sc->first_error;
+ 
+ 	atomic_inc(&sc->send_io.pending.count);
++	/*
++	 * Re-check first_error after counting ourselves in
++	 * send_io.pending.count, and pair it with the drain in
++	 * smbdirect_socket_destroy(): that path sets first_error, drains
++	 * the QP and then waits for send_io.pending.count to reach 0
++	 * before smbdirect_connection_destroy_qp() zeroes sc->ib.qp. So
++	 * either we observe first_error here and back off before touching
++	 * sc->ib.qp, or our increment is observed by that wait and the QP
++	 * stays alive across the ib_post_send() below.
++	 */
++	smp_mb__after_atomic();
++	if (unlikely(sc->first_error)) {
++		ret = sc->first_error;
++		if (atomic_dec_and_test(&sc->send_io.pending.count))
++			wake_up(&sc->send_io.pending.zero_wait_queue);
++		return ret;
++	}
++
+ 	ret = ib_post_send(sc->ib.qp, wr, NULL);
+ 	if (ret) {
+-		atomic_dec(&sc->send_io.pending.count);
+ 		smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
+ 			"ib_post_send() failed %1pe\n",
+ 			SMBDIRECT_DEBUG_ERR_PTR(ret));
+ 		smbdirect_socket_schedule_cleanup(sc, ret);
++		if (atomic_dec_and_test(&sc->send_io.pending.count))
++			wake_up(&sc->send_io.pending.zero_wait_queue);
+ 	}
+ 
+ 	return ret;
+@@ -1406,6 +1425,12 @@ static void smbdirect_connection_send_io_done(struct ib_cq *cq, struct ib_wc *wc
+ 		 * of the siblings too, which will cause
+ 		 * use after free problems for the others
+ 		 * triggered from ib_drain_qp().
++		 *
++		 * We also must not drop send_io.pending.count
++		 * here: smbdirect_connection_post_send_wr()
++		 * counted the whole chain only once and the
++		 * signaled final message drops it, also on
++		 * failure, as all posted messages are flushed.
+ 		 */
+ 		if (wc->status != IB_WC_SUCCESS)
+ 			goto skip_free;
+@@ -1435,6 +1460,17 @@ static void smbdirect_connection_send_io_done(struct ib_cq *cq, struct ib_wc *wc
+ 	lcredits += 1;
+ 
+ 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
++		/*
++		 * The signaled send_io was counted in
++		 * send_io.pending.count by
++		 * smbdirect_connection_post_send_wr(),
++		 * so drop it also on failure, otherwise
++		 * smbdirect_socket_destroy() waits forever.
++		 * The unsignaled siblings arriving via
++		 * skip_free were not counted.
++		 */
++		if (atomic_dec_and_test(&sc->send_io.pending.count))
++			wake_up(&sc->send_io.pending.zero_wait_queue);
+ skip_free:
+ 		if (wc->status != IB_WC_WR_FLUSH_ERR)
+ 			smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
+diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
+index e270e36b3145..5d995694a74e 100644
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -669,6 +669,24 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
+ 			"freeing mr list\n");
+ 	smbdirect_connection_destroy_mr_list(sc);
  
 +	/*
-+	 * Kernel iterators return the bytes extracted so far if the
-+	 * extraction stopped early, an MR covering only a part of the
-+	 * buffer must not be registered.
++	 * smbdirect_socket_release() is only called once the owner of
++	 * the socket no longer sends on it: cifs serializes smbd_send()
++	 * and smbd_destroy() with cifs_server_lock() and ksmbd waits for
++	 * all requests before it frees the transport. Our own work items
++	 * that send were disabled above.
++	 *
++	 * So this is only a safety net: first_error is set by now, so
++	 * smbdirect_connection_post_send_wr() backs off after its
++	 * re-check, and the drain above completed all posted messages,
++	 * this only makes sure every send_io.pending.count reference is
++	 * dropped before the QP and the memory pools are destroyed. It
++	 * does not block, the send completions run on the CQ workqueue
++	 * and don't take the handler lock we hold here.
 +	 */
-+	if (ret >= 0 && ret != len)
-+		return -EIO;
++	wait_event(sc->send_io.pending.zero_wait_queue,
++		   atomic_read(&sc->send_io.pending.count) == 0);
 +
- 	return ret;
- }
- 
-@@ -323,7 +332,13 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
- 		"num_pages=%u count=%zu depth=%u\n",
- 		num_pages, iov_iter_count(iter), sp->max_frmr_depth);
--	smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
-+	ret = smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
-+	if (ret < 0) {
-+		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
-+			"smbdirect_iter_to_sgt() num_pages=%u dir=%x ret=%d (%1pe)\n",
-+			num_pages, mr->dir, ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
-+		goto dma_map_error;
-+	}
- 
- 	num_mapped = ib_dma_map_sg(sc->ib.dev, mr->sgt.sgl, mr->sgt.nents, mr->dir);
- 	if (!num_mapped) {
+ 	if (sc->listen.backlog == -1) /* was not a listener */
+ 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
+ 			"destroying qp\n");
 -- 
 2.43.0
 
