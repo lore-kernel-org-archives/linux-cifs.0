@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943162;
-	b=iRDn/UKZVWwQhcf2ZYH/3pdz+odUwgEvF9a/sFHZZ9eitV8+cZDuYGrLygwPeYo+MBZf
-	 hWaHk/K4Fkz6kFicMv7EEdVAcmv2Nj6OAis6cWUn3Ml8XgcWerfenckcyJgw9S8H92jVP
-	 llLdRcOeLpXf5L96H0EpVpuBkaOL7P8m1+ebSWStRSYMSGFBx8/Dja6PCXQOGrw8ptyln
-	 pURlDIjcVPns40pU0hjlVsyvIb+IppTa2HRK1d6b+lhxuC4fwAnX+RxjGELQQeX9cpzfp
-	 jicPSLk9FyyB5aVe4ic/zGNcQ/Ta+3JC1ni57dMmKH/zpwCUdO+SufM8hZPdkPxd0nw==
+	t=1795943163;
+	b=lB1DB4D4RNvQYhC2YeYVpLNvqu+eWqB40EoLrfbegRy7Gj6gXJaDhuRJfC4FxTURhUBO
+	 iqZlYgiBjXWbhy7RmVCW1CCIF8nddtlxq5jtCUB8jYwISIDczocVSvq+05+6BE6iBqhcR
+	 3s5OLA5EghXGG8Ii6bLP6t0uvXNDgLU86BQhoQyF+uMECgRsTjmyi1s2u5VSbgPrEKvVa
+	 bAI78czTUG6iR1eGEhGyoxj4bM1hQLHC7/68YXVb+4DwOwoeLaO+wqzcC0KnQJrg+B33b
+	 JEH/GJbcSIzfRMCp6AX42NbaX/DruPbRL32FA8rEcu+C55ww4+uCcpekjbv1QvNIfBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943163;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+Evgy8H+ArL3PNWQ/vhl1Rsti6PVpdXQuw7Yz1r/BRU=;
-	b=z3C7/zq1QyoGA8wtw/kCREt5WDurDkF2T9chAsDg1Fffj/NVGsuZJn2I+eouMxomAdN4
-	 ejEpcDUxqVfJNGaQbhwtJXb/PQH/Qvdu/zRl/HGdV0WzmN8JGag2Ia/OyXpDMV5VM3dnO
-	 grFt9614EP0Y5dFjfBKU/3d5Iw4YZxqF8/n8kSeDdMO+m0PeQkR1qax1UQLFs25FNBRxy
-	 Fm3Gjd/qqeA9JbKxxTQELWOenhhQniA+5SFFmyJT0f3PvJbeJwOA4PPkrrYPEriidseu3
-	 2WTV1DdYxd+6NVvvOO+aq46ml/cel2YaXlPD2nLWcOKosyP9pH2g+8G7VfmFDIO1ZrQ==
+	bh=dWOuLFPpmg9ASP+rKjMO8cthRjcFQ5rcaPlzikHbcrs=;
+	b=ZSSii/Q8uOpusteZFNbtj00pTkszDHUsGSQYZwOIxgLa2O82UhLAxUSAZpnmwrThHzp6
+	 QF7tYLzNXihloa6vTGlmZBMDE4U9b3oXykaUzCN95/vJ22PQMzUERZFjpAP6NpJDu4WmM
+	 4QbAsvue2DI3yZBLmL/tss81ZUNep79aaEmKwEDOdFf25COQFbksPXundEDJkruqLTrtM
+	 xCQzKDGgiJeCqGkMPdGRUx+uxrWDi9j0kHe3xZiEGGhj49jlM7OVHdXTkdwa5hKAfO3Ds
+	 czvAOAPXos1vpQ3isV5L/ZtNu0E0sKJKtknPYspdP9p048QgMtizKWvf2J3xyNJcT6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TA2rQ7LW;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=jv5OLCO+;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2C6606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB23C606A329;
 	Sun, 29 Nov 2026 09:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2C6606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB23C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TA2rQ7LW
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=jv5OLCO+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=+Evgy8H+ArL3PNWQ/vhl1Rsti6PVpdXQuw7Yz1r/BRU=; b=TA2rQ7LWDeg8Xbf5WlIO+VF/rQ
-	9JPiYX6L8E3ck8KcfTBTMvy9kY/fpioaSZbZLuhiyI0/3VL07bEnjHqPot9J3ix3/yEY6EbclnQ7b
-	WPfEWGwH2UX3oTPRpxofbl5jmUPBySa4qaaU55KESq+CpT/JoQcQO2UdJ/QmXAI48iTuSRP8kasx5
-	C2OlQfCkEaI5dyWnf7XIkhtSqlKHXRImywLvTKsDouxTMvLzxAO0uktT9Dtc09bKq46e88fmdFNKj
-	Wsbc6Hzc/NTr6Z/WOr9gIMgTkCQ9uwh0HCcIEZ8ooCpgZfQlO0BydG3q/GocmuLux62vsmCw7MmAc
-	VzrnU/tW5x9ciSAAmvKAbWGlZotwWn1LxAIzBn6WrgWc8w0w6V6aD7U79cifQGUiXktrg9KD6FSBA
-	BrHZwB01SdlRcJwjIOR2X3YC4f0lmeo8BEo6p/SPr26hEoFoJcZkgfPuhxybbDtDJTGaWDtmX0fRj
-	av4vlO7gbT28Cp279d899B1n;
+	bh=dWOuLFPpmg9ASP+rKjMO8cthRjcFQ5rcaPlzikHbcrs=; b=jv5OLCO+OYeJQMqe1vXhNBdLg4
+	QSDi3zPTnezJGCAwbGerR07BccxjjL1J4ozGbTKiV+YFZLTdgNj2OTUXSecX/D4y4ge2hZyeL/KLH
+	suIc4FXGpTlOXRhgccwUz+QEmE1XmP1RNwUcSLyl5ERD3gJkuto4tV6pRvKLrdeqnI8QR255WMXol
+	Noekx+wM2jZMj1OwwtcENAs6XAzz36Z5m3aEGdYg9YL1Eede6Xm1BUii9JrBMg/peqrtwvWxGSZT/
+	2+NKMaU/qViUThdUkkLEhEGhGQ8YTej3oved5bPr3BsL6j6SncQqe3OpB1U6apYfCJi/S/W86SVOC
+	F9GSqWB3vJo3GlbEZByRKndXlQ/0+jK+b9e58gQJgS5ZB7c706v1YuNG9XbiPQOMi3SG5aja2bWci
+	at6+4LTMjZIaiuPWcw0lspkS5zO8KeQkdtsOhg7B+jSStg6gD8Fexm70kJOcHf0WYeXeYbQZSK7Ow
+	lL2aApZh9D+hJ9yHa/urJYSg;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xXaq4-00000001mfQ-3hjM;
-	Sun, 29 Nov 2026 09:04:58 +0000
+	id 1xXaqv-00000001mhD-3yec;
+	Sun, 29 Nov 2026 09:05:46 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -56,10 +56,10 @@ Cc: metze@samba.org,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
-	Sashiko <sashiko-bot+sashiko@kernel.org>
-Subject: [PATCH v3 02/16] smb: smbdirect: don't post sends on a torn-down connection
-Date: Sun, 29 Nov 2026 10:04:19 +0100
-Message-ID: <42eae0acac71e52e16c4ec8a31361563e04c9e1f.1795891083.git.metze@samba.org>
+	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
+Subject: [PATCH v3 09/16] smb: smbdirect: don't warn about a status changed by a concurrent teardown
+Date: Sun, 29 Nov 2026 10:04:26 +0100
+Message-ID: <5c93cca2363a7e79cfca3498878bfd9cb4713096.1795891083.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1795891083.git.metze@samba.org>
 References: <cover.1795891083.git.metze@samba.org>
@@ -74,183 +74,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smbdirect_connection_post_send_wr() only checked sc->first_error before
-ib_post_send(sc->ib.qp, ...). If smbdirect_socket_release() ran
-concurrently, the teardown could reach
-smbdirect_connection_destroy_qp(), which zeroes sc->ib.qp, in the window
-between that check and the ib_post_send(), leading to a NULL pointer
-dereference.
+syzbot reported this warning:
 
-The owners of the socket don't do that: cifs serializes smbd_send() and
-smbd_destroy() with cifs_server_lock() and ksmbd waits for all requests
-before it frees the transport, our own work items that send are
-disabled at the start of smbdirect_socket_destroy(). But smbdirect
-neither documented that contract nor protected itself.
+  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
+  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
+  Workqueue: rdma_cm cma_work_handler
+  Call Trace:
+   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
+   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
 
-Document it in smbdirect_socket_destroy() and add a safety net:
-re-check sc->first_error after incrementing send_io.pending.count, and
-wait in smbdirect_socket_destroy() for send_io.pending.count to reach 0
-before the QP and the memory pools are destroyed.
+The waiter in smbdirect_connection_wait_for_connected() was interrupted
+by a signal, so it called smbdirect_socket_schedule_cleanup(), which
+sets first_error and changes the status, without the handler lock of
+the rdma cm id, while smbdirect_connect_rdma_event_handler() was
+running.
 
-The send completions that drop send_io.pending.count run on the CQ
-workqueue and don't take the handler lock held during destroy, and the
-QP is already drained at that point, so the wait does not block.
+SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
+the status, but there was nothing that made sure the first_error
+written before the status is also seen before it, the compiler could
+even reuse the value of the first_error check at the start of the
+event handler. So the handler saw first_error == 0 and the status
+changed by the teardown, which is not unexpected.
 
-smbdirect_connection_send_io_done() also has to drop
-send_io.pending.count for a signaled send completing with an error,
-e.g. after a link down, otherwise smbdirect_socket_destroy() would
-wait forever. The unsignaled siblings arriving via skip_free are not
-counted.
+Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
+itself, smbdirect_socket_cleanup_work() write first_error with
+WRITE_ONCE() and order it before the status changes with smp_wmb() and
+__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
+checks first_error again, after smp_rmb(), if the status is not the
+expected one, so such a status change is handled like an error
+without a warning.
 
-smbdirect_connect_negotiate_send_done() and
-smbdirect_accept_negotiate_send_done() now also wake up
-send_io.pending.zero_wait_queue when the count reaches 0, like all
-other places. They can't hang smbdirect_socket_destroy(), as it calls
-ib_drain_qp() before waiting, but we shouldn't depend on that.
-
-Fixes: 422a2436697d ("smb: smbdirect: introduce smbdirect_socket_destroy[_sync]()")
+Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
-Closes: https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
+Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/accept.c     |  3 ++-
- fs/smb/smbdirect/connect.c    |  3 ++-
- fs/smb/smbdirect/connection.c | 38 ++++++++++++++++++++++++++++++++++-
- fs/smb/smbdirect/socket.c     | 18 +++++++++++++++++
- 4 files changed, 59 insertions(+), 3 deletions(-)
+ fs/smb/smbdirect/socket.c | 21 ++++++++++++++++++---
+ fs/smb/smbdirect/socket.h | 18 +++++++++++++++---
+ 2 files changed, 33 insertions(+), 6 deletions(-)
 
-diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
-index 85e37d11f43d..9fb0676a3035 100644
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -697,7 +697,8 @@ static void smbdirect_accept_negotiate_send_done(struct ib_cq *cq, struct ib_wc
- 
- 	/* Note this frees wc->wr_cqe, but not wc */
- 	smbdirect_connection_free_send_io(send_io);
--	atomic_dec(&sc->send_io.pending.count);
-+	if (atomic_dec_and_test(&sc->send_io.pending.count))
-+		wake_up(&sc->send_io.pending.zero_wait_queue);
- 
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
-diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
-index 0d02f03063ac..ce00e6466690 100644
---- a/fs/smb/smbdirect/connect.c
-+++ b/fs/smb/smbdirect/connect.c
-@@ -560,7 +560,8 @@ static void smbdirect_connect_negotiate_send_done(struct ib_cq *cq, struct ib_wc
- 
- 	/* Note this frees wc->wr_cqe, but not wc */
- 	smbdirect_connection_free_send_io(send_io);
--	atomic_dec(&sc->send_io.pending.count);
-+	if (atomic_dec_and_test(&sc->send_io.pending.count))
-+		wake_up(&sc->send_io.pending.zero_wait_queue);
- 
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
-diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
-index e6c7b343fe87..e375584ab447 100644
---- a/fs/smb/smbdirect/connection.c
-+++ b/fs/smb/smbdirect/connection.c
-@@ -885,13 +885,32 @@ int smbdirect_connection_post_send_wr(struct smbdirect_socket *sc,
- 		return sc->first_error;
- 
- 	atomic_inc(&sc->send_io.pending.count);
-+	/*
-+	 * Re-check first_error after counting ourselves in
-+	 * send_io.pending.count, and pair it with the drain in
-+	 * smbdirect_socket_destroy(): that path sets first_error, drains
-+	 * the QP and then waits for send_io.pending.count to reach 0
-+	 * before smbdirect_connection_destroy_qp() zeroes sc->ib.qp. So
-+	 * either we observe first_error here and back off before touching
-+	 * sc->ib.qp, or our increment is observed by that wait and the QP
-+	 * stays alive across the ib_post_send() below.
-+	 */
-+	smp_mb__after_atomic();
-+	if (unlikely(sc->first_error)) {
-+		ret = sc->first_error;
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
-+		return ret;
-+	}
-+
- 	ret = ib_post_send(sc->ib.qp, wr, NULL);
- 	if (ret) {
--		atomic_dec(&sc->send_io.pending.count);
- 		smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
- 			"ib_post_send() failed %1pe\n",
- 			SMBDIRECT_DEBUG_ERR_PTR(ret));
- 		smbdirect_socket_schedule_cleanup(sc, ret);
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
- 	}
- 
- 	return ret;
-@@ -1406,6 +1425,12 @@ static void smbdirect_connection_send_io_done(struct ib_cq *cq, struct ib_wc *wc
- 		 * of the siblings too, which will cause
- 		 * use after free problems for the others
- 		 * triggered from ib_drain_qp().
-+		 *
-+		 * We also must not drop send_io.pending.count
-+		 * here: smbdirect_connection_post_send_wr()
-+		 * counted the whole chain only once and the
-+		 * signaled final message drops it, also on
-+		 * failure, as all posted messages are flushed.
- 		 */
- 		if (wc->status != IB_WC_SUCCESS)
- 			goto skip_free;
-@@ -1435,6 +1460,17 @@ static void smbdirect_connection_send_io_done(struct ib_cq *cq, struct ib_wc *wc
- 	lcredits += 1;
- 
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
-+		/*
-+		 * The signaled send_io was counted in
-+		 * send_io.pending.count by
-+		 * smbdirect_connection_post_send_wr(),
-+		 * so drop it also on failure, otherwise
-+		 * smbdirect_socket_destroy() waits forever.
-+		 * The unsignaled siblings arriving via
-+		 * skip_free were not counted.
-+		 */
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
- skip_free:
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
- 			smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
 diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
-index e270e36b3145..5d995694a74e 100644
+index 3e6a87cc37a7..384cf152d40f 100644
 --- a/fs/smb/smbdirect/socket.c
 +++ b/fs/smb/smbdirect/socket.c
-@@ -669,6 +669,24 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
- 			"freeing mr list\n");
- 	smbdirect_connection_destroy_mr_list(sc);
+@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+ 		if (error)
+-			sc->first_error = error;
++			WRITE_ONCE(sc->first_error, error);
+ 		else
+-			sc->first_error = -ECONNABORTED;
++			WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
+ 
+ 		/*
+@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
 +	/*
-+	 * smbdirect_socket_release() is only called once the owner of
-+	 * the socket no longer sends on it: cifs serializes smbd_send()
-+	 * and smbd_destroy() with cifs_server_lock() and ksmbd waits for
-+	 * all requests before it frees the transport. Our own work items
-+	 * that send were disabled above.
-+	 *
-+	 * So this is only a safety net: first_error is set by now, so
-+	 * smbdirect_connection_post_send_wr() backs off after its
-+	 * re-check, and the drain above completed all posted messages,
-+	 * this only makes sure every send_io.pending.count reference is
-+	 * dropped before the QP and the memory pools are destroyed. It
-+	 * does not block, the send completions run on the CQ workqueue
-+	 * and don't take the handler lock we hold here.
++	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
++	 * may run concurrently without our locks, they need
++	 * to see first_error before the status changes below,
++	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
 +	 */
-+	wait_event(sc->send_io.pending.zero_wait_queue,
-+		   atomic_read(&sc->send_io.pending.count) == 0);
++	smp_wmb();
 +
- 	if (sc->listen.backlog == -1) /* was not a listener */
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 			"destroying qp\n");
+ 	if (was_first)
+ 		___smbdirect_log_generic(sc, func, line,
+ 			lvl,
+@@ -428,7 +436,7 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 	 */
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+-		sc->first_error = -ECONNABORTED;
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
+ 
+ 		disable_work(&sc->connect.work);
+@@ -439,6 +447,13 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ 
++	/*
++	 * Like in __smbdirect_socket_schedule_cleanup(),
++	 * first_error needs to be seen before the status
++	 * changes below.
++	 */
++	smp_wmb();
++
+ 	if (was_first)
+ 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
+ 			"%s called with first_error==0\n",
+diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
+index 1520b6e48e7d..c669778fac4b 100644
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -692,14 +692,26 @@ static __always_inline void smbdirect_socket_init(struct smbdirect_socket *sc)
+ 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
+ }
+ 
++/*
++ * A concurrent __smbdirect_socket_schedule_cleanup() or
++ * smbdirect_socket_cleanup_work() sets first_error before it changes
++ * the status, so if the status is not the expected one, it may only
++ * have changed because of that, which is not unexpected. That's why
++ * first_error is checked again after smp_rmb().
++ */
+ #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
+ 	bool __failed = false; \
+-	if (unlikely((__sc)->first_error)) { \
++	if (unlikely(READ_ONCE((__sc)->first_error))) { \
+ 		__failed = true; \
+ 		__error_cmd \
+-	} else if (unlikely((__sc)->status != (__expected_status))) { \
++	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
+ 		__failed = true; \
+-		__unexpected_cmd \
++		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
++		if (READ_ONCE((__sc)->first_error)) { \
++			__error_cmd \
++		} else { \
++			__unexpected_cmd \
++		} \
+ 	} \
+ 	__failed; \
+ })
 -- 
 2.43.0
 
