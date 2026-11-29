@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795943163;
-	b=H95w6N/43zK2vFABXA42mUpypzYmw5/Nnzxg/NeEMAArHZRpw8/0lqG22uLg6ROGeKRG
-	 hUFYHd7nV9InOzXsU0ebbjYbwNBvZtGU2jMn5q0s0CTXGPhYFk+TpzlHSA0teZvgQ4E4B
-	 nJCkFdJnihDS6MM2Cgm2m1EQBZmeg1xImoRreCzNYfkR/d2USJqyplJYgpbFxYTEkF9kj
-	 VU1XlxVxazvT/179kWXGGKPi/prSF+AArbFNrp6Y0YgEnSxPdc46M0xTDf/plEuSBtipL
-	 K35CuePWtFIG+tCKQ+eebZfplLtsRq5mDNe4JQLiiTqQEpAYqnYpRnE3L1vqe8cI3EQ==
+	b=UvC+XyjCuAWbztZBoPiZ6apsIJMz1/SpRWz+mE2Kob8ykeOaCq2lBunaYUVgnhc/pWPU
+	 T8UDNMlKuERZ0/ik51e5C8aHqPWYr6gpKYkd3ALMR9IT0yPyj5aKbmkjY1YjKRCGN2noE
+	 LefMDlxXQaIa+VjElso4nndYXIlDKXJOaf8624G+GLroODvfrQgG7cqL+5M8Z9tOLnICU
+	 KoDw8ZPol6XTKXUCcf+sJDcWw01xosYGkNrHSuNp74Bgd5nVEV9mhtBURUYC0rVN6woxr
+	 cwguv+A1VUQdGnb82GrARZjRC7EG7DPLzX/HOeuADCGfP9Zqjjz2ion13pphf1Q/VUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795943163;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iTaFricmkDj84ACjWi3AcqtPMfgSbC9D0TldZGaOOIs=;
-	b=oMUXSWemT4EqElaxZ8rBl8jhnej9xTVfK7WNsoXpfW2d+Tg2g+DYBRI9GIE3v1U0dZxT
-	 y/UgTx9fnjSHmUzqMq5oOx2veCRNQSMzIMkxCyZ4wzZaX139DCDglVZrp5y/Il412f7Ry
-	 l/bn4/Wz9TZuStwMtUuq9Uxh40Rfas+nebWyYOSwyKuGNhPcd6aaS/bc4w4cla7qiKb+J
-	 bvF9hpKySqcqonDKU10Zm65yB5Qo0RE/y58sag9RNo2HXSrNBuBdoe6UrhLcRa65c4XeE
-	 pcXAlBrayfyKSvsRjEXq2BFYHCYK9NvtOjKavC/RdnJLy4nVAcK+Pc/c3tnL13l48oA==
+	bh=gO1amLFICKE2WSedMd5rkghZaJ5DeTXXa/aoHnoVbE8=;
+	b=ncU5XMf3X+fMqPKeHBuI62Sdf8z+73DpeGskuL396IFr7bZ8NUbtZDDINd/KH1sqQOvm
+	 AoHTjxP8W7rn9DQwKk7w8xX55aROLAsnzW1JMW0g3/8ggtPlckU1yayt6RZ7W5wLlO98p
+	 jx4i8ec7mKwGdpygpPWn3GxYfHPT+a+RiDDCahfDKJdd65BsfIeHsG72bdb4V3x9/Pmft
+	 mY73NnmFbuxYCXbu8IqCtd6+EJE7/sSQzJWYh4w1CMDFH9DjmFgweb/8eOLBvjJ1gFqLI
+	 QNsSRSFyKN8fc27JL334eeRWp3eD74zoVPNWE0pCQnBkFQYB9NsS5Fl5kDbLP+wmfbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="2chPH7r/";
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Kj38XBaf;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB27A606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1FB606A325;
 	Sun, 29 Nov 2026 09:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB27A606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1FB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2chPH7r/
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Kj38XBaf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=iTaFricmkDj84ACjWi3AcqtPMfgSbC9D0TldZGaOOIs=; b=2chPH7r//lMGE8oVDXyHvWl08L
-	XH6i1HM0aQ/x5q+FIbgZTB0kOHDQDlq44FC2fDQXVYhh1ndeDDtVmkH/RONHIwFs/uSFr0RbwLKOo
-	+mcCorZOoZCoIohiFvtngJvfomzyLDlaFiFXdeHy25oUN8TJkOSdivka+2jn/ilHp+87GRGUnYT7i
-	MtX01rjce/8nmyYVJTEwOu70RIvuh5NZ4aOvgT/+Iophiqmn2vrjVdkEfKJY2EX4cHyr9RaBfLFPH
-	fpv3gTzjGDz2O7wme2CxX4Ox7GPTEkYvgtQBUIvN3N5VfhHWFfOdgWDZK7bxlzuy71HWqUUeIVhqo
-	nrZmqWpqMQ3VqHTrSRewzxA3S/AqtCVAXBWzToPrO+d19SoECfiWnqV/GReXZCun95HRn1nI0EW4k
-	C19H7BWFJ07vG2ME55O+oBL+FfxQAfFTnRkn1XX9dItfRleikFBX+DfNgsgmbr/SCOnaJ6t1fe+/y
-	AYvwUaHU+ElDqMcBm1fb0rep;
+	bh=gO1amLFICKE2WSedMd5rkghZaJ5DeTXXa/aoHnoVbE8=; b=Kj38XBafw+WbU+rvjMbN8nFYkZ
+	t3UPDWcX8O2ZP+lYrFDvQpUY8GDXoe5SEzpKXXFSz6Fnua/HavaiJYuC9qYwM70w3eA9mHbXC9xXH
+	OLM/DlLV72YTImv5YwNsVPjCFmlAkS7foWHvP1p+Pmwn7XfRDXxfXNjY/ZTXf4FIIx9wAy51CSH+U
+	fW/j+JGIrV73AFPOnd2B6uDjUflJYzmSkA0DPxKyYqBP6/DU2hx6MjRGQKiyMDDFedXkYAAK30jum
+	4N2pwFi+l+NasskE5J1RqOkBmiSWvqFd4Dup0tSiaaRuy3K/84O/ctSPXTUOCicAfLmUIPbNlNR0t
+	fXnHaHCEZBCPz4gSF0/Sk/GjYXEbh+ETz/VvvAWvtDe7617pNhKj5aAH8jqu7ha9fbOd0wBz5BfeD
+	rOR4PWqjEf8qNvmBlqIzjHEqOf1iGIonGgg/XhiIb7DgRh7PwHrXfLUyDKbQQw3voep05WP0jZvOl
+	+bVobqy4929Phxq7XRIJEomp;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xXaqh-00000001mgh-0Fbo;
-	Sun, 29 Nov 2026 09:05:31 +0000
+	id 1xXapz-00000001mfF-0LQa;
+	Sun, 29 Nov 2026 09:04:47 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -56,10 +56,10 @@ Cc: metze@samba.org,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Subject: [PATCH v3 07/16] smb: smbdirect: use separate cqes for MR registration and invalidation
-Date: Sun, 29 Nov 2026 10:04:24 +0100
-Message-ID: <a01279ba8d10e38557bc501e881ad06ee8f7626a.1795891083.git.metze@samba.org>
+	Sashiko <sashiko-bot+sashiko@kernel.org>
+Subject: [PATCH v3 01/16] smb: smbdirect: don't register MRs on a torn-down connection
+Date: Sun, 29 Nov 2026 10:04:18 +0100
+Message-ID: <fa09dd8d61bf840afa0ee56368c16eb0731afef2.1795891083.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1795891083.git.metze@samba.org>
 References: <cover.1795891083.git.metze@samba.org>
@@ -74,102 +74,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
-with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
-smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
-IB_WR_LOCAL_INV, overwriting cqe.done with
-smbdirect_connection_mr_io_local_inv_done.
+smbdirect_connection_register_mr_io() took an mr from
+smbdirect_connection_get_mr_io() (which checks the status while the
+connection is still connected), then dropped out to acquire mr->mutex
+and only afterwards touched mr->mr and sc->ib.qp via ib_map_mr_sg()
+and ib_post_send().
 
-If the deregistration happens before the REG_MR completion was
-polled, that completion already ran local_inv_done(): it set the mr
-to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
-so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
-the LOCAL_INV was still outstanding. Its real completion later set the
-already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
-ready.count counting mrs that are no longer READY, which can make
-smbdirect_connection_get_mr_io() spin forever.
+A concurrent smbdirect_socket_release() can tear the connection down in
+that window: smbdirect_connection_destroy_mr_list() disables the mr
+(mr->mr = NULL) and smbdirect_connection_destroy_qp() zeroes
+sc->ib.qp. The I/O thread would then dereference the NULL mr->mr /
+sc->ib.qp. Keeping the memory of the socket alive doesn't keep the
+connection connected, so this race is reachable.
 
-Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
-LOCAL_INV.
+Re-check sc->status under mr->mutex before using the mr. While we hold
+mr->mutex and the status is still CONNECTED,
+smbdirect_connection_destroy_mr_list() - which runs before
+smbdirect_connection_destroy_qp() - blocks on this mutex, so the QP
+can't be destroyed under the ib_post_send() below; if the teardown got
+there first, the status is no longer CONNECTED and we bail out via the
+existing error path.
 
-Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+The similar unlocked sc->ib.qp access in
+smbdirect_connection_post_send_wr() is fixed by "smb: smbdirect: don't
+post sends on a torn-down connection".
+
+If smbdirect_connection_destroy_mr_list() got mr->mutex first, it
+already disabled the mr, detached it from the socket and dropped its
+reference. Then only our reference is dropped, without setting
+mr->state to SMBDIRECT_MR_ERROR, otherwise the final kref_put() would
+call smbdirect_mr_io_disable_locked() again with mr->socket == NULL.
+
+An IB_WR_REG_MR posted after smbdirect_socket_destroy() drained the QP
+can still complete after smbdirect_connection_destroy_mr_list(), that
+is fixed by "smb: smbdirect: don't let MR work requests miss the QP
+drain".
+
+Fixes: de5ef8ec3c46 ("smb: smbdirect: introduce smbdirect_mr.c with client mr code")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
+Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
+Closes: https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/mr.c     | 12 ++++++------
- fs/smb/smbdirect/socket.h |  9 ++++++++-
- 2 files changed, 14 insertions(+), 7 deletions(-)
+ fs/smb/smbdirect/mr.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
-index 775c47c98da7..6c37206474bb 100644
+index 15c6363a2f97..af613a7405e7 100644
 --- a/fs/smb/smbdirect/mr.c
 +++ b/fs/smb/smbdirect/mr.c
-@@ -242,7 +242,7 @@ smbdirect_connection_get_mr_io(struct smbdirect_socket *sc)
- static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct smbdirect_mr_io *mr =
--		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
-+		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
- 	struct smbdirect_socket *sc = mr->socket;
+@@ -295,6 +295,31 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 	mr->sgt.nents = 0;
+ 	mr->sgt.orig_nents = 0;
  
- 	if (wc->status != IB_WC_SUCCESS) {
-@@ -256,7 +256,7 @@ static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib
- static void smbdirect_connection_mr_io_local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct smbdirect_mr_io *mr =
--		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
-+		container_of(wc->wr_cqe, struct smbdirect_mr_io, inv_cqe);
- 	struct smbdirect_socket *sc = mr->socket;
- 
- 	mr->state = SMBDIRECT_MR_INVALIDATED;
-@@ -398,8 +398,8 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
- 	reg_wr = &mr->wr;
- 	reg_wr->wr.opcode = IB_WR_REG_MR;
--	mr->cqe.done = smbdirect_connection_mr_io_register_done;
--	reg_wr->wr.wr_cqe = &mr->cqe;
-+	mr->reg_cqe.done = smbdirect_connection_mr_io_register_done;
-+	reg_wr->wr.wr_cqe = &mr->reg_cqe;
- 	reg_wr->wr.num_sge = 0;
- 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
- 	reg_wr->mr = mr->mr;
-@@ -520,8 +520,8 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- 
- 		/* Need to finish local invalidation before returning */
- 		wr->opcode = IB_WR_LOCAL_INV;
--		mr->cqe.done = smbdirect_connection_mr_io_local_inv_done;
--		wr->wr_cqe = &mr->cqe;
-+		mr->inv_cqe.done = smbdirect_connection_mr_io_local_inv_done;
-+		wr->wr_cqe = &mr->inv_cqe;
- 		wr->num_sge = 0;
- 		wr->ex.invalidate_rkey = mr->mr->rkey;
- 		wr->send_flags = IB_SEND_SIGNALED;
-diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
-index 4dcbd9c86aaf..1fc4aebcdda5 100644
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -826,7 +826,14 @@ enum smbdirect_mr_state {
- 
- struct smbdirect_mr_io {
- 	struct smbdirect_socket *socket;
--	struct ib_cqe cqe;
 +	/*
-+	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
-+	 * smbdirect_connection_deregister_mr_io() can post the LOCAL_INV
-+	 * before the REG_MR completion was polled, and with a shared entry
-+	 * that completion would then already run the LOCAL_INV handler.
++	 * smbdirect_connection_get_mr_io() returned this mr while the
++	 * connection was still connected, but smbdirect_socket_release()
++	 * may have started tearing it down since then. Re-check under
++	 * mr->mutex before touching mr->mr and sc->ib.qp below.
++	 *
++	 * While we hold mr->mutex and the status is still CONNECTED,
++	 * smbdirect_connection_destroy_mr_list() (which runs before
++	 * smbdirect_connection_destroy_qp() zeroes sc->ib.qp) blocks on
++	 * this mutex, so the QP can't be destroyed under the
++	 * ib_post_send() below.
++	 *
++	 * If the teardown already disabled this mr, it also detached it
++	 * from the socket and dropped its reference, so we only drop
++	 * ours, without changing mr->state or touching sc. Otherwise the
++	 * status is no longer CONNECTED once the teardown started, so
++	 * bail out.
 +	 */
-+	struct ib_cqe reg_cqe;
-+	struct ib_cqe inv_cqe;
++	if (mr->state == SMBDIRECT_MR_DISABLED)
++		goto put_kref;
++	if (sc->status != SMBDIRECT_SOCKET_CONNECTED) {
++		ret = -ECONNABORTED;
++		goto dma_map_error;
++	}
++
+ 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
+ 		"num_pages=%u count=%zu depth=%u\n",
+ 		num_pages, iov_iter_count(iter), sp->max_frmr_depth);
+@@ -363,6 +388,7 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
  
+ 	smbdirect_socket_schedule_cleanup(sc, ret);
+ 
++put_kref:
  	/*
- 	 * We can have up to two references:
+ 	 * smbdirect_connection_get_mr_io() gave us a reference
+ 	 * via kref_get(&mr->kref), we need to remove it again
 -- 
 2.43.0
 
