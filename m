@@ -1,120 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963196;
-	b=FXWvMDngqTy5AQMiv0b6z2adTxZxeWHcf1LJchE3eUH6D+dw1XKl3kYj97NFS79PmoWA
-	 uzgeXPAnSK0AjfpAjBDQS92Mnegwmb1M4U3bwQLtAmrR/hbMWQ5M4yvNp4Dh+DeX4GmBQ
-	 I5yVMYBOdHGBSdRh7S7CMCuRNW8xFFckrVxlpSBUiCW5La4QQJhaWK8AtQndWF0T5L6ZW
-	 fZVSKNP8TXEXo2wclZcKNuRmtf4POFdnA170SW/U0kpNmC50c3KMPWtl5Y6BMeHOKgkWC
-	 YZdvOfIe9sNorNzolBtK8y7/ocDC0v8xwJac0d18+ookgLrLpCAVKeKW8PDAYg/gouQ==
+	t=1795963370;
+	b=HULzv+ijmWqLxhiEBYvadftm45balRD7WcR6SD2Cw7Wx6x5SYJR5q3AFuHemilFdS1tr
+	 7GzcwMlNc+RmE3ZOOWJ72u2crMcRKsF46GGXnbThQt0ZWD4GgoBrojueypaBORDnzNuaJ
+	 tjC7YkWQsyM2dNHSAJkbs5xwbg1kf7/JdI5jkhHI2NOdWYBgWoeq7GNdjw4XGPqTU8yNv
+	 SF7nA709uxqwCFPWXUf8vHtLLADYpHXDBkw00X9IiX/WF9Njm8NwbABpGWn9F4UJi+taf
+	 MLrfNcvdPcIc73XLugX6tDuwhsew47zRnIyOdZ8fh1oAjdJs6i95SHqrp+3KCVhldBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963370;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Hv6uDFsO97IFGBkX7O16xVdx/fRRvlijaeaLN74S70I=;
-	b=v1l8Z71ynAM2gOL1z69o4gKw9fSbvkCLmrtJKVzZGZRvFeyoSvP1217OC2SARG3kypPK
-	 9QL1DhfbryqP/tj8o7TNiZtQZljvQUOXuSVE+JMiKutrGdcGhviQdcCxTqR8AsDALk9Oc
-	 /fY5gbBw42uOZgHppIIGBh4RbiSmFW9aOPoU1GEAlCT09Yrsklt8pNfNcMwOS5zUR2gxl
-	 KAASuWFQ2h1cNLpctieD3s8/KKOtK2UiNix+lEPQiCjUSm83yrl4cAL8SRue4S3gp1Uu3
-	 jUnkOL2geUoLCTIyS8l8Qu3ey9UCaadrvJ5/et+EzJdT2Dp/hBKTuRm20pAQMS7Eg2Q==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=;
+	b=1rwNxyxEf6q9yIbfcEPJrE6w06fvCV5qbzv9kX0iBQxVcvWAPQ0Z1fwdAgmgOz2B1fEl
+	 49jkGl0EYmV2JZOjSzGTI26orjh4ZkXFS9g5Ck5Mri7jU9Ri3SzZjaYCUt06mPHKkYg/O
+	 MnsY9W0BW1Z4m3P514EYyT3PuqPHCCXf2BnI6h0XEulkFI+FtpKuhNr7/0rQe85pOQCd6
+	 BF1zhLFH8Vqx6Ene2q+k2uI+f+/FYCODaKj/1TFlfv4YblHfN6bSSkydBWB2uD54OaHKu
+	 Qjj5d2cbbTh0N6TtvjMPqv8BJ/OZvbx05Lw6ze/G6fcU4X3h/gjzdr+ZamMdDdQ52OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=Z9XYs3ZU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w6btLMwe;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b="u/k7gGam";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vZfcKPRE;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8A5606A31C
-	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 14:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B8A5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D2E606A327
+	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 14:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D2E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=Z9XYs3ZU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w6btLMwe
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3749014002E5
-	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 09:39:54 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Sun, 29 Nov 2026 09:39:54 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=u/k7gGam;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vZfcKPRE
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8A2FDEC0947
+	for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 09:42:49 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Sun, 29 Nov 2026 09:42:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1795963194; x=1796049594; bh=Hv6uDFsO97IFGBkX7O16x
-	Vdx/fRRvlijaeaLN74S70I=; b=Z9XYs3ZU6wj5/fWe15Zm5RMpF/4aNOdOZUFfE
-	n8T5NW/vQcFKMCSQGkXBl3ypKBjNpPgBQ4URKEEs8VIWvMnq1DEOrNcQ5w8uTdwD
-	wDIhT+jMznnDDiMtunjMz2y1FqoNQ1KiwlVxKo+/BPfE1Bj9t1xNR769R0qerfEV
-	qudHjO65s6gb3c1V4NhzsR3+nLNL02J3kPimDPxGGf082N/FiuoONXo9KCeMc+tl
-	59S0prToDsd8sdQ8g/YJrmgWNVgwhYbufYfjeM03nqd7vjxSM13t6EqNbKYcX5NS
-	kWotJrcaRv6E/Xql5vYTPjCViSlAALqjqZy6b/GEOWBs2u0fQ==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1795963369; x=
+	1796049769; bh=QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=; b=u
+	/k7gGam1T+yIs7wpyg00E8HMNNG202PD/beBuammXfgbqMLH/1u9fJawtQs1Xakq
+	J0WsN/FrQ8P64AimO9xCWK492dgDCifuxmnzhwSPSaL4TcDfPR+YXADZojXbJiEq
+	OUEA1WZ/TXbB+6SBh9YGPhZs9AIh1C1COY7AikLo4BYXcKmmTbgYASxPfjY39ESY
+	QfJaAMP+QUYm2Ft2yYZMnzNWWchmFXH629gW86xS9GtR0Nl5Idkg+z9L6V+Hof2t
+	StP+078xLsLFpctdbRGGoi67BYUrrQ5KSwH7KF8mfRrC3RD9995Ee0Nbt+hO1fAp
+	cU+2UiJUpIoSTZvR39Wqw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795963194; x=1796049594; bh=Hv6uDFsO97IFGBkX7O16xVdx/fRRvlijaea
-	LN74S70I=; b=w6btLMweoYzyEMO9vlnYc8gjyTiKYDQ/9j8pgOcvIQO7JqeBbrS
-	q3g2flRiOyCBWxmRusSck0UbMwqZe5+2QS1lzSPKSFKgGIH3P+lHjkMU2rZBLp0F
-	0O9EjXB8NyVBcNQot0qn+Rs2dYCUxKlx0q6T8qXsXujJ4GrtElWfTkFtIems881p
-	9IMmtc7XYmTcLa2RpYIhxOb0+XykjIbldvQEssKKj2fe6k0TsdLnsPfm2SKkk4GD
-	GTmEGEiOIf6p4nM8+lxY4665nIDOXi/o52Lr/rU1D4cZ+JYF/0dkMoP9owIyR7lG
-	YKa37GwlxG46gKnklBEbBh4qTroBXq7Gq8A==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795963369; x=1796049769; bh=Q
+	S25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=; b=vZfcKPRExSxuwRTuq
+	F2q1YjpXQQ0gpM6VdqREDd4ZHnqJIlvUslMOHYFCO9RajKhS6vx0jbSgT/lqi6C0
+	ciTJdeWwB4JPxNF1UzP6l28kmO/Zt1xDpUkW7+tSie4c0VjgYksNbKb00JJtZiWZ
+	vrN1Oa4KzQzdPbN/veLsqwL/u4N5XQkKgIkk+Rn2axvpCoBZTsqAhFKq9ftALCeU
+	cNCdIGsuvtNuV0ghWBpT0pRvncbwbEJQfivtkGdv/WxGNdkgThflrqlnKG2tvV7z
+	o//jZwc7FgDwBifBXiegET9bnup8TwaPf9qdZmqQGxbTPjX75CLEXsDefZfd4HzG
+	o45ew==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795963194; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1795963369; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:w8FAJnuFTtWtkToOLtsRD1UVTWr8BclDzDX0fzaH9d+bqr4
-	UieZMMeVi2TvSUpY7ts1fIHZFVczdzONQXcZ6Qwz1dF9tuxeDwOH82sK2nMs5kGy
-	pmB7tSmk36+eycmpV9PLi7PgvLt1rLhbO568lTFLNMpZg8ykn59X7C4L/2q5fYgP
-	eaFsZbD28duwi3vBUDD1kuSEB77GKVSn3ZY0vF82AuDfYZmi5Ut8cT+bQ2kTshMw
-	jjd4KyptOnGIRER13BMg/dxVKmPH2qS+hgHxi2S1vVfSVX4wwFbiBFrYoa9ysw4C
-	fOtSqT3cH0cXq4WjDT1shAql21NfhY5bq5NV8nA==;
+	s=fm3:rsa-sha256:d5jBJK/4LByZdsuV95SHIL8QJ9KLNHSr873h3VdB7SXGHC4
+	u62Pcbnm+ddJ2mDt5CdmnTXbmyQ9lXQyikfVitJTQnhSBuBpfFRrnvXOjN87qoVT
+	92j7XwKzOzjBQuE49jP8XKPznNnbeD1djeQZCFrlKdScGANjKeWyXIsrpTAYGG8C
+	wzZzLeYlMYGVaZS/45QTQ7iFhAYGg8zIVx+yn4hYVp4COIBnuaSG6GRGV9b9YziU
+	qQo8Il5DrxSXxax7Xo66umPjukfbWuaehn4EKwdyngZWVKDAvlnYWxW92vDTIwl/
+	3CE3q8TLvrU/G2QDo0pIV8e2grXaJmZUsoqFZWA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:OFkk3iYawmiavWxpLtrgXiRtrNQ58CPpIY0hWCvjeCo=:D6kfqAVIRQ+a3JVZ6Q2N0zwJqu07Dw+BZ06x/Bgw26k=;
-X-ME-Sender: <xms:OTkMa_HcQMQbhi9Az0WiZM2Xt-C2SHxYEsUmpWU7SOVzl8Jpuhc8UQ>
-    <xme:OTkMawDau3kK5y88o92AykS8au3ql1vYOncKi9CIXdy_qsQpRFqWB5b3fH3yzz5_q
-    Y9vgxerTH8x-NiglNAjo4s6w4_4usDVeZexUPF1bueGfHJ-wGKvhX7Q>
-X-ME-Received: <xmr:OTkMa68sm9uwCs8ljyu8x4v0W7e1jkPolZhpM5Glly64TID7xZWu5pbWV_ICcoCV>
-X-ME-Proxy-Cause: dmFkZTFJbdDZ4s9ebqEWjK8VD4cZK23kkDccTsHE4gvws7Xx3SJ3WHrfJWE+0wMcW2pR5s
-    6CIkvQlloKkm84RtcEzhp8p6BhcSF7+sVelUs8czAyoBaHSR7y7FCTxptCPv4bqAfhhc/g
-    Y+r7h9BcnuskYmSkg1WO7VxmUZ4AFV36VIGe8lD+10XKP55VvZemOzzZngyCLWSGMSYaxC
-    yMwDEYABnUh60B4QXUTkG8jnSFiNcAU1orjmODeZ/Tye2mLgyS4DB4q19vPioujm27WRPI
-    DPT+evBXFOxKxXZlY5jwey52yr+jvUi8TNg/7cJ56tz4Fqab1zbCTOfeQxbdYBcpucICLv
-    szdAHXN4wX/spFA5sEsw1f6vHlVOhKxH3GCKZnXf17i2Nbwyyz8pbmo7otBOZz9ml3owkI
-    1xSLoM34bAjemXEBy5dkFGBT2MIpmUVgxQ1jyYxypAc6+V9nWd+2MTPTnCWHiM2rc+KFZW
-    FgpBY17HsOUPPp1AGNCqCSljdFqPy2Zw6DvwElaDNRRIvL6seo/MpScDJZTXFl5SXr5Ty1
-    teb8emF6cMzcFepx2xigIcbxdpIc6GKYq2TZqIPieNmmTUVO0h15Z8bZLXJLSDygCu1pKY
-    +3lBLcUKtzl2CkkVYzh528QIueNUnY3+z8hFTOmeqsDkyqn62WIfaJznwVTA
-X-ME-Proxy: <xmx:OTkMa0CweMKExP_oOFvaMI_DQsnP1Pxx_a_o-dAZnsmpFiAZX2JglQ>
-    <xmx:OTkMa3RaMp1hy4FZxDK7y8P8eaGX8Qofq57KH3rgQBe_d27M6Uh-tw>
-    <xmx:OTkMazva1LUl79kgINMq9Rr4ztmLi8K08fT_dvqkkwlx1Wa7AOzWXQ>
-    <xmx:OTkMa71jHg4dPJ48anjngLVLCyydrzQwQaya0guKf7NoSlWltaHRJw>
-    <xmx:OjkMa_gY8FSN5iPY2ukhHv1L8GOxwE9R2FmZC8WBxKdhWCmUFvSmD6We>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZcJiT0g/w8MXHxxx2aJTWkhbiVr/OfOq46GYXoXAHEc=:QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=;
+X-ME-Sender: <xms:6TkMawk62L_1QKiXznWDRU1eQ2l1r_Te3_vqQgHti2cuXLv7C3rZGA>
+    <xme:6TkMawg6MNBxhWb2YElsZjxaTolgxQ45lVUjj9auD6I1yKFDVLg482X-wyKmMl635
+    FrGkWltLDnbCoBz5qTfypiXjeL09NpAZ4Z8jhVS5rW2xVETJvkoFi1R7w>
+X-ME-Received: <xmr:6TkMa825wK-qsV1vZlr6J2zPnXHik5iyEliyeTtUPeF2nY6f82v3W6KhHV84r8TT>
+X-ME-Proxy-Cause: dmFkZTGwtaK1HsqZiAWpI+cho4ODHb/dzCY9zpj0xz3cCaDukV1eh/trKP48fm+QU7bn2U
+    G0yCEbu4vdH3WXLMOrWeCqk31rJgpC33wasQkDla7knaoMLkvxqVmZsDuJ4Hljb8VurF8x
+    C9prxdb6NfH4QX465zkBC4g8rGjAQ4WaO1tKyToTyNiOcszClZQdkTBisWxvFvS+2XvVEr
+    9nlpHesdE92PPcev/OlNKCdN+4yLsaofAYKnOc8DkL8cMiyUQFA/p361GQQm0+SkG48G8X
+    ZbITI6iJO+tYPDVvH5wdzh7J8ZvUa2FJ8OkCjdrP6F7IF9Xy4vWfxd4SizoG+9sV7CLZQw
+    dbfJ7krzf2ZuJoHgOS/qeGr5bkfgWf4i4emlDNW5Jjq656MeudXa6tZedas7VNMYtsLWO7
+    12utgQtsPldeW7iJPsrqRXu5j4PFTvAfJ6EXHC+ueciQFlemT1Vn19Eor9ngNdqTQcP81V
+    SYyyFDkKcRWYyHKXV3zJ9xGbwN6IdCnehbOLn1MNAuyDgR/IVUBzz0W/BQsAgpm3DwMKTj
+    BwPyIaMzX+tKbQh4duZU1TP/X/U+JNDAA4o7JC8E54r07fNaDZ0CSdB6/+AdnxV7G3iufz
+    0fA8oLZCACUCCkLJAu01jZ+As2wU2dSN4d7jM22fBlcDddp/b2xSmrbsXhQw
+X-ME-Proxy: <xmx:6TkMaxKqRl2G7bnNPR6t55gL86NKrnIAOYK7osLVih1hYQMHVh10AA>
+    <xmx:6TkMa0zxVAxMrfUPBVOXgaSlAKBn6QRYa4vZAe4MOi2wWtM5o6hF9g>
+    <xmx:6TkMa3UAbnkX7kge9udCRLG-zzAuHXSUwP-HkpMQzzDCTN5KBVDUKw>
+    <xmx:6TkMa8gNqP1x-3IBadRl__G_zKx4CoGdVlQrJrojWsnD37y8vd_QcA>
+    <xmx:6TkMa6bLhjICRmlmsTeJgLCmM4Sz0x6Wpxp5HutLSPNM1MVzTfsWlZ9d>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 09:39:52 -0500 (EST)
+ 29 Nov 2026 09:42:48 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
 	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH] ksmbd: accept a DACL with ACL revision 3
-Date: Sun, 29 Nov 2026 08:39:45 -0600
-Message-ID: <20261129143945.1922145-1-icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: return the cause of a failed link
+Date: Sun, 29 Nov 2026 08:42:41 -0600
+Message-ID: <20261129144241.1922573-1-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAKYAXd_Fos0EggdBag1Mzz+sn=WBXNRUNT__fRUExfMrB4ivSQ@mail.gmail.com>
+References: <20261128151818.1784793-1-icb@fastmail.org> <CAKYAXd_Fos0EggdBag1Mzz+sn=WBXNRUNT__fRUExfMrB4ivSQ@mail.gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -126,189 +131,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The security descriptor decoder refuses an ACL whose AclRevision is not
-2 or 4. Those are the only values that MS-DTYP 2.4.5 allows on the
-wire. smbcacls sends revision 3 when it builds a DACL from the command
-line, so a set with -S fails with STATUS_INVALID_PARAMETER.
+Hi Namjae,
 
-Older ksmbd versions preserved the client's DACL revision in the
-stored descriptor. A file can therefore have a stored DACL with
-revision 3. The decoder refuses that security descriptor too, and an
-open of the file then fails with STATUS_ACCESS_DENIED, for its owner as
-well.
+Thanks for the review. Please drop this patch. I'm moving the work to
+my backlog, for two reasons.
 
-Accept revision 3 for a DACL, from a client and from the xattr. The
-ACE layouts do not depend on the revision, so no bounds check changes.
-The decoded DACL has revision 2, or revision 4 if it contains an object
-ACE, so ksmbd does not store or return revision 3. The encoder still
-refuses it.
+The patch does not fix a bug. A link that should fail already fails,
+and only the status is less exact than it could be. And your comments
+showed me that a correct change is a bigger job than I expected.
 
-A SACL with revision 3 is still left out of the decoded security
-descriptor. smbcacls builds only a DACL that way.
+The core problem is that one errno often has more than one meaning by
+the time it reaches the handler. Your -EXDEV comment is one case. The
+lookup returns it for a name that leaves the share, and the link code
+returns it for a different mount. The FUSE case is another. vfs_link()
+returns -EPERM for an immutable file and also for a filesystem that
+refuses hard links, and the i_op check only finds some of the second
+kind. A shared map in the handler cannot tell these apart. Each one
+needs a special case next to the map, and v2 was already collecting
+them.
 
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/secdesc.c             | 33 ++++++++++++++++++++++-------
- fs/smb/server/tests/secdesc_kunit.c | 25 +++++++++++++++++++++-
- 2 files changed, 49 insertions(+), 9 deletions(-)
+I tried a version that solves this at the source. Each helper in vfs.c
+returns errnos that have one meaning each. Where the VFS itself gives
+one errno for two causes, the helper looks at the state after the
+failure to find the cause, without reading i_op. Results that are
+ksmbd's own decisions set the status where they are decided. Each
+handler then ends with the shared map and no special cases.
 
-diff --git a/fs/smb/server/secdesc.c b/fs/smb/server/secdesc.c
-index 3e3b767..d4a292a 100644
---- a/fs/smb/server/secdesc.c
-+++ b/fs/smb/server/secdesc.c
-@@ -34,6 +34,7 @@
- 
- #define SD_SID_REVISION		1
- #define SD_ACL_REVISION		2
-+#define SD_ACL_REVISION_3	3
- #define SD_ACL_REVISION_DS	4
- 
- #define SD_ALIGN		4
-@@ -240,7 +241,7 @@ sd_parse_ace(const struct sd_in *aces, size_t pos, struct ksmbd_ace *out,
- 	return 0;
- }
- 
--static int sd_parse_acl(const struct sd_in *src, size_t off,
-+static int sd_parse_acl(const struct sd_in *src, size_t off, bool dacl,
- 			struct sd_in *acl, struct smb_acl *hdr)
- {
- 	const u8 *p = sd_in_at(src, off, sizeof(*hdr));
-@@ -250,8 +251,13 @@ static int sd_parse_acl(const struct sd_in *src, size_t off,
- 		return sd_malformed("ACL header out of bounds");
- 	memcpy(hdr, p, sizeof(*hdr));
- 	rev = le16_to_cpu(hdr->revision) & SD_REVISION_MASK;
--	if (rev != SD_ACL_REVISION && rev != SD_ACL_REVISION_DS)
--		return sd_malformed("ACL revision is not 2 or 4");
-+	/*
-+	 * MS-DTYP 2.4.5 allows revisions 2 and 4. A DACL of revision 3 is
-+	 * read too, because smbcacls sends one and ksmbd has stored them.
-+	 */
-+	if (rev != SD_ACL_REVISION && rev != SD_ACL_REVISION_DS &&
-+	    !(dacl && rev == SD_ACL_REVISION_3))
-+		return sd_malformed("ACL revision is not valid");
- 	size = le16_to_cpu(hdr->size);
- 	if (size < sizeof(*hdr) || !sd_in_at(src, off, size))
- 		return sd_malformed("ACL size out of bounds");
-@@ -281,7 +287,7 @@ static int sd_check_acl(const struct sd_in *src)
- 	unsigned int i;
- 	int rc;
- 
--	rc = sd_parse_acl(src, 0, &acl, &hdr);
-+	rc = sd_parse_acl(src, 0, false, &acl, &hdr);
- 	if (rc)
- 		return rc;
- 	aces = sd_acl_aces(&acl);
-@@ -364,7 +370,8 @@ static int sd_parse_header(const struct sd_in *src,
- 		parsed->dacl_state = KSMBD_ACL_NULL;
- 	} else {
- 		parsed->dacl_state = KSMBD_ACL_PRESENT;
--		rc = sd_parse_acl(src, dacl, &parsed->dacl, &parsed->dacl_hdr);
-+		rc = sd_parse_acl(src, dacl, true, &parsed->dacl,
-+				  &parsed->dacl_hdr);
- 		if (rc)
- 			return rc;
- 	}
-@@ -381,7 +388,7 @@ static int sd_parse_header(const struct sd_in *src,
- 	} else if (sacl < sizeof(hdr)) {
- 		sd_malformed("SACL offset inside header");
- 		parsed->part_dropped = true;
--	} else if (sd_parse_acl(src, sacl, &parsed->sacl, &sacl_hdr)) {
-+	} else if (sd_parse_acl(src, sacl, false, &parsed->sacl, &sacl_hdr)) {
- 		parsed->part_dropped = true;
- 	} else {
- 		parsed->sacl_state = KSMBD_ACL_PRESENT;
-@@ -414,8 +421,15 @@ static int sd_decode_dacl(struct ksmbd_sd *sd,
- 			object = true;
- 		pos += size;
- 	}
--	/* A DACL that contains an object ACE has revision 4 (MS-DTYP 2.4.5) */
--	sd->dacl_revision = object ? SD_ACL_REVISION_DS : rev & SD_REVISION_MASK;
-+	/*
-+	 * A DACL that contains an object ACE has revision 4 (MS-DTYP 2.4.5).
-+	 * Revision 3 is not kept, so that ksmbd never writes it.
-+	 */
-+	sd->dacl_revision = rev & SD_REVISION_MASK;
-+	if (object)
-+		sd->dacl_revision = SD_ACL_REVISION_DS;
-+	else if (sd->dacl_revision == SD_ACL_REVISION_3)
-+		sd->dacl_revision = SD_ACL_REVISION;
- 	sd->dacl_sbz1 = rev >> SD_SBZ1_SHIFT;
- 	sd->dacl_sbz2 = le16_to_cpu(parsed->dacl_hdr.reserved);
- 	return 0;
-@@ -442,6 +456,9 @@ static const struct smb_sid *sd_keep_sid(const struct sd_in *sid, u8 *kept)
-  * The decoded SD is a single allocation, and every pointer in it points
-  * into that allocation and not into @buf.
-  *
-+ * A DACL of revision 3 is decoded as one of revision 2, or of revision 4 if
-+ * it contains an object ACE.
-+ *
-  * A well-formed SACL is kept as bytes in sacl_data. A malformed owner SID,
-  * group SID, or SACL does not fail the decode. In that case only, the
-  * decoded SD is without that part and part_dropped is set.
-diff --git a/fs/smb/server/tests/secdesc_kunit.c b/fs/smb/server/tests/secdesc_kunit.c
-index b71ca09..9387dd8 100644
---- a/fs/smb/server/tests/secdesc_kunit.c
-+++ b/fs/smb/server/tests/secdesc_kunit.c
-@@ -639,7 +639,8 @@ static const struct t_change changes[] = {
- 	{ "2.4.6 OffsetDacl past the end", O_SD_DACL + 1, 1, REFUSED },
- 	{ "2.4.6 OffsetDacl MUST be 0 without DP",
- 	  O_SD_CONTROL, 0x10, REFUSED },
--	{ "2.4.5 DACL AclRevision 3", B_DACL + O_ACL_REVISION, 3, REFUSED },
-+	{ "2.4.5 DACL AclRevision 1", B_DACL + O_ACL_REVISION, 1, REFUSED },
-+	{ "2.4.5 DACL AclRevision 5", B_DACL + O_ACL_REVISION, 5, REFUSED },
- 	{ "2.4.5 DACL AclSize below 8", B_DACL + O_ACL_SIZE, 4, REFUSED },
- 	{ "2.4.5 DACL AclSize past the end",
- 	  B_DACL + O_ACL_SIZE + 1, 1, REFUSED },
-@@ -670,6 +671,7 @@ static const struct t_change changes[] = {
- 	  B_GROUP + O_SID_REVISION, 2, NO_GROUP },
- 	{ "2.4.6 OffsetSacl inside the header", O_SD_SACL, 12, NO_SACL },
- 	{ "2.4.5 SACL AclRevision 0", B_SACL + O_ACL_REVISION, 0, NO_SACL },
-+	{ "2.4.5 SACL AclRevision 3", B_SACL + O_ACL_REVISION, 3, NO_SACL },
- 	{ "2.4.4.1 SACL AceSize not a multiple of 4",
- 	  B_SACE0 + O_ACE_SIZE, 21, NO_SACL },
- 	/* An OffsetSacl is not read when SACL_PRESENT is clear */
-@@ -680,6 +682,8 @@ static const struct t_change changes[] = {
- 	 * not enforce
- 	 */
- 	{ "2.4.6 SR not set", O_SD_CONTROL + 1, 0x04, AS_BASE },
-+	/* The DACL of base_sd holds an object ACE, so it is read as revision 4 */
-+	{ "2.4.5 DACL AclRevision 3", B_DACL + O_ACL_REVISION, 3, AS_BASE },
- };
- 
- KUNIT_ARRAY_PARAM_DESC(change, changes, name);
-@@ -720,6 +724,24 @@ static void ksmbd_sd_decode_byte_change_test(struct kunit *test)
- 	t_expect_same(test, sd, want);
- }
- 
-+/*
-+ * A DACL of revision 3 that holds no object ACE is read as revision 2, and
-+ * the encoder writes it with revision 2.
-+ */
-+static void ksmbd_sd_decode_dacl_revision_3_test(struct kunit *test)
-+{
-+	const size_t len = sizeof(ace_fields_sd);
-+	u8 *buf = kunit_kzalloc(test, len, GFP_KERNEL);
-+	struct ksmbd_sd *sd;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	memcpy(buf, ace_fields_sd, len);
-+	buf[O_SD_HDR_LEN + O_ACL_REVISION] = 3;
-+	sd = t_decode(test, buf, len);
-+	KUNIT_EXPECT_EQ(test, sd->dacl_revision, 2);
-+	t_expect_encoding(test, sd, ace_fields_sd, len);
-+}
-+
- /*
-  * An owner or a group whose offset points into the header of the SD
-  * (MS-DTYP 2.4.6) is left out, even when the bytes there read as a SID. With
-@@ -881,6 +903,7 @@ static struct kunit_case ksmbd_secdesc_test_cases[] = {
- 	KUNIT_CASE(ksmbd_sd_decode_encode_base_test),
- 	KUNIT_CASE_PARAM(ksmbd_sd_decode_accept_test, accept_gen_params),
- 	KUNIT_CASE_PARAM(ksmbd_sd_decode_byte_change_test, change_gen_params),
-+	KUNIT_CASE(ksmbd_sd_decode_dacl_revision_3_test),
- 	KUNIT_CASE(ksmbd_sd_decode_offset_in_header_test),
- 	KUNIT_CASE(ksmbd_sd_encode_refuse_test),
- 	KUNIT_CASE(ksmbd_sd_decode_encode_max_dacl_test),
--- 
-2.47.3
+That gave the right statuses for link in my tests. But it does not
+work as a small change. The lookup helpers are shared, so cleaning up
+their errnos changes the statuses of smb2_open() and other handlers at
+the same time. Some of those handlers also depend on the old values.
+To be correct, every handler has to be converted and tested together.
+That is a series of its own, and it should not ride on a patch that
+fixes no bug.
 
+I'll come back to it once the fixes I have queued are out.
+
+Thanks,
+Ian
