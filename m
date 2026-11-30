@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997466;
-	b=jynNDzBcLfE4xGS/3PWzdZOGLvcmylltFE/gRNcbOPLwGdogwR+xg/AM7h3SzJN+WCzx
-	 YbBBtJD6ed9S6TpC+8MDXbypPMGeW7op4UBNOBOk/F5bxuh7aC/XrVYesF4RcO8huCOrB
-	 p/Hg/wJ9XOwi0qoDLerrpI3FdKyHIjdAIF+O3IA2uRuri7AZ7+3H+0beGAz2IaO8vNytV
-	 mnwlSnQlcRIHWX1ja2YP7bf/oTwQKuXq1C/dREgeXBNY0QCcQhcN/LO49jWlY3WuhLUja
-	 DbZDebssHyqXZhGZcbKmICM5eUji98vPtzesHl1ELZa7DQbdSg8wD8v7qpJuP8jUQmQ==
+	t=1796000769;
+	b=3ISaisvkDRnhDOMCNCQpdRpT2Sk/1AVL2Ai/JXfXERUADX6bEGfRRE0XhYfq/LWMAy+w
+	 tUWtG21UILC7ItTD+PZ6nhi2qJn4LHgybKKsdbm3/LiqgM0kK6WrJiFeZIpsHBFnP+p89
+	 aG0kQeIfpUGAFHWxvzfUGLWioVR5RR9RY8B02Sc/eJ1oSA9st9UGms1R/T7IqcHGT+IDL
+	 tn2crpPPCcNixEHXRha5qIOCt1o8FBeJ60IgOyYi1YGZ7w9UgBl84rCCFhLDMlpQm+CAQ
+	 88bM/A7E2tdxLvkDmXBzugcGgZ2wD7OiLHVXCTnm6gciF7DRroP0R3UtRG6TgOKHlng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997466;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nz9pttsEeLHqvXREHhnzyjLRbT/47eRgMojJGDxDrfU=;
-	b=pAOtI9SirML74A1OwtiXDJ8Fn7PXk0U+HqvsN+QnFP7VBtxneZSoQeLT3xuv4o4i8tJH
-	 xMYv26bcbQMQ8xZlnpxn3EtL4srGOCfkfYN/ZFZyoTroWF3663Fkn6yTtGoav7CXO4C9Y
-	 t+8lf5uaXrHJAJK/uoVm4cbhBZ3qkjfO02IQW6fySPj2XpbcBTqCUaKxcy1rUKSiw6VMR
-	 2JuNQxmps7DbTjzPvVHFvU6z2iLJaPpx8p5dWwYLcPzEQhE9v9bTFm8gP5u6oOLQatI+2
-	 A+IVzpV6w1OrO5ZzQIs0XOojebfrO9EotB0tGypQtzqxTBusHFDjsNSCAGR1tScn5pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000769;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WKD0NOGxHFrUf6V5LSPCncSlub2+TKHjbjY8NIXWa+c=;
+	b=Om8NoLGkNqY88522ZnHbBXuWSA1IqPIvJP6rCuCbmoN7yFAU35wLWnLSIufjupPaiARH
+	 7KgFOukHXVcjIXYzUhYtwEQopYG6+d3/fWAWN7OStFYqaUvo4PtBhCBqbI8rvUPzZV9St
+	 l4K49qw1whL2mc60WdzPlujLfUrdtzbfJTjsHtsgz1Gte6I5lqx22WK3+M05GeEXynDl4
+	 npDdikGqQUYnukIK3fyuUDKbu3VPa5TxXy4NwTbbR/62Ev1a+rReeAeVE6MPPaKVYvokD
+	 wadPfFZG8PsXUmuSM+cwDqcUi4AFEpRuToM6AryyxNc0Anyid9W1pwS0iMgBwoYk+4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dn+dOC+1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IB8lERjT;
+	arc=none smtp.remote-ip=91.218.175.215
+Received: from mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0399606A31C
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 00:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4A2606A327
+	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 01:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4A2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dn+dOC+1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DEE11F00897
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 00:11:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997466;
-	bh=Nz9pttsEeLHqvXREHhnzyjLRbT/47eRgMojJGDxDrfU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Dn+dOC+1cvkWVD2Bg3PkNK4WvH2RNgnZ12AgjNTPdHpQvGdeF1lijhxRgeua+5L87
-	 28zHKgPv35TphELjZ4/IuzrJySvT7y5g0Gf+eeltm/LKTqS4oZd2lZ6WTsZMS9bj1Z
-	 GN3WAIUzD5V1cvfLaokkO29GquTPW62H7UpUNHvJXqXpSAq4HOtTGfP+7ly/z3HMAR
-	 soETEUNH2Z6Rv2//fxZ3GcXrAgitH5dHUp+bXwNuTlsGoOLtMmUm4f0YHhlScQXqe1
-	 cZZoSbWWIeaOxoQILycWtWd5Av22N3C3oNLbS7IIAxxDzKXHW+Hft2UapwG+4sVZ4v
-	 1ZqdoDY6s3Sfw==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5126505cb3so1303342366b.0
-        for <linux-cifs@vger.kernel.org>; Sun, 29 Nov 2026 16:11:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHhzfXpQrHNLHnrxlTGoDYU1jHx6aj9GuIisQyVaQ/P8MKhU4P1rRZPLIRO4fiR09KxZjci6nyRbv5Y@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8OCcR+pkLkWp1Vw3EgaHpIFMFnxa3Q8l79U7nMGFqIMMW0rXc
-	GBo3TguyTwf/fORCU7CXlV8HQdWaZxHB1k0JSNHR++aM9Lg5bAUzG7fzPznRYnrORZlY3roO9qp
-	u8dCptsOznrIz7392QVkRdyipnD/qEZo=
-X-Received: by 2002:a17:906:7d42:b0:c4c:d6a3:f4bb with SMTP id
- a640c23a62f3a-c513a999e3dmr2040296066b.10.1795997465062; Sun, 29 Nov 2026
- 16:11:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IB8lERjT
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=v/zCpwdtrNpLnNRxt9cLxCqzlki3uCBi95/Lhs9cv5A=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796000765; v=1; x=1796605565;
+ b=IB8lERjTnX6wBl70E0ByCqqx6+3yMSX7AuEmHd/0lyOqoy3yfPW3Ji60bgTGLMM6f6IFyjey
+ kYVbOXDAkDo9f5I7nmS3PzDLuCDEGYFQFbB/ZmXioxTyCdr5Dpcw7vqZtihGU66HdlzPe9Quz/s
+ sfoZ1QuRWBdMt/RpLgucDPm1C44hNFpXDR961HXsxKEsDiNnKtZuEqfDTorWCT4jRuYOgQV1Bkm
+ c/hpEEOdNmLWXKXR2jMTtW/0Z8Pe2S0ZqshAewNAYBd+s4gP7PsB3Nq5G6eCOrTwB7QkznLgikY
+ ai+hdgqDcBU4KU6n/7iC/GavZyRK+bSmJb8HRszCFJb/w==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e0c400a6cda3da1;
+	Mon, 30 Nov 2026 01:06:04 +0000
+X-Mizu-Trace-ID: 9e0c400a6cda3da1
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <57b455c3-337f-4708-9048-bb53c4171889@chenxiaosong.com>
+Date: Mon, 30 Nov 2026 09:05:56 +0800
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,43 +60,46 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129143945.1922145-1-icb@fastmail.org>
-In-Reply-To: <20261129143945.1922145-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 30 Nov 2026 09:10:52 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-zxO_OCc+47Tc1ycBiXfddZjESNn6j-4mRHJ6Q8qejvw@mail.gmail.com>
-X-Gm-Features: Aa3M54qv1OKw65pHhbEEg-jCMVYYORtJh5wnXxWglnPAa_qMKgGz2Sxlzuug9r0
-Message-ID: <CAKYAXd-zxO_OCc+47Tc1ycBiXfddZjESNn6j-4mRHJ6Q8qejvw@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: accept a DACL with ACL revision 3
-To: Ian Bridges <icb@fastmail.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v1] ksmbd: add use_unbound_wq module parameter for the
+ ksmbd-io workqueue
+To: Stefan Chulski <stefan.chulski@broadcom.com>,
+ Huiwen He <hehuiwen@kylinos.cn>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
+ linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ilya Lifshits <ilya.lifshits@broadcom.com>,
+ Gil Benamar <gil.benamar@broadcom.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ bcm-kernel-feedback-list@broadcom.com
+References: <20261116074849.475815-1-stefan.chulski@broadcom.com>
+ <CAKYAXd9KT=1vLYsnRKxmiM6pLJQNACXuodD8wNQzb8S5apiuRQ@mail.gmail.com>
+ <CA+Fu+LPL7xqpV_vjjjehedOFtuuBqgZHZTSqJ+FgweUpYo2uBw@mail.gmail.com>
+ <CAKYAXd--x9UajLQwzRUwxRZ7PFW5T02xyHdSAnThAo326p_kxw@mail.gmail.com>
+ <CA+Fu+LPnXMd9rMtywkZL77XzLq8n+8AiBW2T8Cau10YnVbofiQ@mail.gmail.com>
+ <CAKYAXd-xM=gmpjz7g0+n+ZBA4Vb0Sz2i7B89Cs7XdHUY7U6WdA@mail.gmail.com>
+ <1840b905-479a-46e3-97a9-b2f40cd50c29@kylinos.cn>
+ <CA+Fu+LNry=dgUdEpULq6vZhnLRdVX39syn4E0Qafia36dHTn8w@mail.gmail.com>
+ <CA+Fu+LO0zw-pnZuBUeYg1eKsNqMVzG+e+HkPdVtFr-11QgTnsA@mail.gmail.com>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <CA+Fu+LO0zw-pnZuBUeYg1eKsNqMVzG+e+HkPdVtFr-11QgTnsA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 11:39=E2=80=AFPM Ian Bridges <icb@fastmail.org> wro=
-te:
->
-> The security descriptor decoder refuses an ACL whose AclRevision is not
-> 2 or 4. Those are the only values that MS-DTYP 2.4.5 allows on the
-> wire. smbcacls sends revision 3 when it builds a DACL from the command
-> line, so a set with -S fails with STATUS_INVALID_PARAMETER.
->
-> Older ksmbd versions preserved the client's DACL revision in the
-> stored descriptor. A file can therefore have a stored DACL with
-> revision 3. The decoder refuses that security descriptor too, and an
-> open of the file then fails with STATUS_ACCESS_DENIED, for its owner as
-> well.
->
-> Accept revision 3 for a DACL, from a client and from the xattr. The
-> ACE layouts do not depend on the revision, so no bounds check changes.
-> The decoded DACL has revision 2, or revision 4 if it contains an object
-> ACE, so ksmbd does not store or return revision 3. The encoder still
-> refuses it.
->
-> A SACL with revision 3 is still left out of the decoded security
-> descriptor. smbcacls builds only a DACL that way.
->
-> Signed-off-by: Ian Bridges <icb@fastmail.org>
-Applied it to #ksmbd-for-next.
-Thanks!
+Please see the email below:
+
+https://lore.kernel.org/linux-cifs/ec609ac9-c250-4e38-a0d1-9f7ff5252436@linux.dev/
+
+On 11/29/26 16:20, Stefan Chulski wrote:
+> Hi Huiwen,
+> 
+> Any update on this?
+> 
+> Regards, Stefan.
+
+-- 
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
+
