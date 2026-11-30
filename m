@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796036458;
-	b=jmQJNkzh33E0DPgenRBHL59hfbMuj2CQhaRfQso/BrKHVzf5mwL3Z6LLtDFGDTTNuTVJ
-	 yvgsDMvxHl8J4dVWAKAxBUkR8VDLuW/6KTX+b0OXycUvsf9DReWoVDD2HzvdPVLr3gwIU
-	 FlYPIw4MRpAUqzBzU+RNU5Z08Y32qUQjmr0TETD5n53j//p43DAeXwLgh4Sgy6ohELkv7
-	 LoOywsd4GpW076RAKD+7oUw87S9YABhEyc6N053Jf1LS/yUmvxFsR3pxp+UeTlttJGpDx
-	 fqZFOSU60p7VsBuhJtQ77BZ4tn6d3w0sErwUDomwwouCOP13H20UW+tAM3wxfEMtFsQ==
+	b=TsJ46XD8hWdkqQthbrgYiLP9LOIhPQD2zA0twVikn4GDFoj+t4ohvW42DV3m1tfzreTV
+	 QT0WYETuxuTrkYpEeC7SrdX/ENW9Ohy60OMza2B7hyizcHZhfMshWLHv1fLxdl/LivTfK
+	 ROoLHxK/IVw98RlSj6aQz9k/NDkX9P6KaBdTUDVaCmiFWDMK+QrJ05g1i83cyHkiVchSF
+	 CQIBRbDcP4Kgg//Atj43bgceIpSO9OBUAwm6I2pRq+XzaJB56ExIw3oeH2oL8n5SQoT2y
+	 cg/aWNIWzRCRvJrqJ2ES3hTGGxrhYHU+tMOgGdM9tRztug0wkAV0RfS0Ioqdm/K813A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796036458;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vkCbmeDY3OCoNftf4u98/Adq4BZKcOWvxW2kTvxz2Ag=;
-	b=i8E+M5IhpgxHm2NCq/hRJktSmc1GcBRUmzxvTNgxJZnnh6iibnNkWpsaUAzWSyXAl3Ul
-	 sU7ujXLL+Nr4Osx9Y2WHz5SHyhdWZ3tSICIP9b4UhC3vuDvDESBq3V22OrJRDSD7485yS
-	 nZ2CA8w091qSCiCzGBxYNZ/2Sk2fA28imGaapgB8xJq68QYVfFeqOBUf9skaBfH4LU/DY
-	 DE9qJynFixiwg+7sUlQM38xqQJECgpzX883IF7Ark6H14eLcwTJTewGFgtFcLecPrUtgo
-	 ZRlgQ5tp8ZV7Spnz3zAnEVvJZ7mPQjcZtiw7DWySM6NBQVDnse+6ASw4rrX+68M83tg==
+	bh=2LLpn1La1IUObH245A6KHr1V0tzD22sUxmIzoKGTHgo=;
+	b=r+bDoc1vZ53JHdJo1bMEm710ElJSYVVtG8RIFH3Gy18GDw+PvrG8icW2qqkZ1H7o52e8
+	 kZqvqODgTnxWjMwu+cTNIzyex7kM7HK/tmNtKS082MlmM6P30tUVz1+00/aGYlFxcRIje
+	 gs0OnWuX5a205NMsNLCpnHPMomTMyWgEincBftQPwXFQRxBoEQwhPL+h1xe0kSDOGwTkI
+	 KroN2d45T9cBnfkwzk7eIObjI/uqLtS6r2K82DDFVTWJW1RmUIXSCL/VQAjpiXxAjx+QE
+	 WdozuUV9dOqGzh+NeyOtWNMZDWQ16yBAHnjztvJ9IcuBYtxmz5yg4VZiuy0dcobWOMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=iGXvnVgO;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Vbo16Ifk;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7078606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994B4606A33A;
 	Mon, 30 Nov 2026 11:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7078606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994B4606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=iGXvnVgO
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Vbo16Ifk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=vkCbmeDY3OCoNftf4u98/Adq4BZKcOWvxW2kTvxz2Ag=; b=iGXvnVgO96c7mdyR1Xr+7G8byp
-	UG+YUBCliYzy4TQ0p1bdg1xYUC2gPmO25bkIB8fQlS4KeJsHw4LGGlbF5RQtvBPz/uhx/p/x7n/9g
-	gAIf7cZ7d85MrEIszPYDFnbfd2ayHE5IngP8brl4WrdWS3qbn4LjuTtPVh8mjfjTahX1QH6BtX/ur
-	KSL2Ny/8FZ6Hu+xAA5em+n/0VlG1HEQmOlscCzMyNmGzE/3Cgcnss169Yk8OkkDsCZAdIcVi5o9fN
-	IwTzG/4bkUBn92cZNu17FkJRLJRsIwgkiZB5zNhHPxYiwY7kiLgdol6lKSG8rF0hioZL5oiBSkzET
-	3PM4gMjnnvmnDRHjU1KWdSUmW1wwTWd6je9pxw2LbBg2QO+WC75Rq3IulENgsXwKjIBA/gQ4R0euy
-	Kih0wyNgwo9mtXKxA7S+oSJbA70V3hCJFvl7Y12bIHtzn2ZhpCYUD86YaqcGiEWFhzTgjjwWM3bpj
-	D1rDpWyJQDTGMT3j7dQrx4Xu;
+	bh=2LLpn1La1IUObH245A6KHr1V0tzD22sUxmIzoKGTHgo=; b=Vbo16IfkUri/z9onEYxCX4GPTY
+	PFW3BEwIwSi2OrPnph6dMwikXx7MeySwF5rVeIJM4zeqz2W5QxOlFgErcs0FFPtuLI7DA7vKZUiN3
+	Xu6aQDr0nXH8QZoOmeH00jNMZQ6lNTgPCg3UWEJ4nusY2g9zLdmX4KvBRSSU8us2Bdyl++XBo3H2j
+	C21+BmVinKsh+u7vhLfbBiqEzhTgnRH1TEyJNuPeEG1WuycQfSq77qFKXYbjXuE52YxYRouCFHFyj
+	YEqtcCUthj255TaDxYRdXjnapsvfPKSAYkbrPOwuRQXCbw6uIJKQfydOFIzr9zFIACpFl1aOD0mv/
+	faBAEiHvyJ1dV6owvAg8r+DXyAUXdzq/dSJ2PaLVkTsfdsDurNpZTuR8YtUEBb1mjgJ6vBqYvEU9P
+	7MrVmefNo8QVPxasoiZMuSy2Lbth6SaQ3Cq8LB40IBA9rRb1DETD5JmOLUO1nmmo97RXBB/AM/C45
+	A3Gb4pHGZhOPPeknnzm2VWWS;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xXz6H-000000026Ux-47Hu;
-	Mon, 30 Nov 2026 10:59:14 +0000
+	id 1xXz5y-000000026Ry-0TpO;
+	Mon, 30 Nov 2026 10:58:55 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -57,9 +57,9 @@ Cc: metze@samba.org,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v4 18/19] smb: smbdirect: set the listen backlog before calling rdma_listen()
-Date: Mon, 30 Nov 2026 11:56:05 +0100
-Message-ID: <ea292966bb4a26d33f9025ae977d06e40f387c8c.1796036054.git.metze@samba.org>
+Subject: [PATCH v4 16/19] smb: smbdirect: don't accept new connections on a listener being torn down
+Date: Mon, 30 Nov 2026 11:56:03 +0100
+Message-ID: <a313635ac6df59744586c26a8af9acaf5679de69.1796036054.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796036054.git.metze@samba.org>
 References: <cover.1796036054.git.metze@samba.org>
@@ -74,20 +74,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smbdirect_socket_listen() only set sc->listen.backlog after
-rdma_listen() returned, but rdma_listen() already delivers connect
-requests to smbdirect_listen_connect_request(). There a backlog of -1
-becomes SIZE_MAX, so the backlog limit is not enforced.
+smbdirect_listen_rdma_event_handler() checks first_error of the
+listener and then warns if the status is not
+SMBDIRECT_SOCKET_LISTENING, but a concurrent teardown of the listener
+can change the status in between, so the warning is not unexpected.
 
-For a wildcard address rdma_listen() listens on each device and can
-fail for a later device after a connect request on an earlier one was
-already queued. Then sc->listen.backlog stays at -1, so the cleanup
-skips the pending and ready child sockets and
-smbdirect_socket_release_destroy() frees the listener with kfree()
-instead of kfree_rcu(), while smbdirect_listen_orphan_socket() of a
-child may still dereference it under rcu_read_lock().
+The teardown also walks the pending list of the listener under
+listen.lock without the handler lock of the listener, which is held
+while smbdirect_listen_connect_request() adds a new socket to that
+list. A socket added after the walk was still accepted with
+rdma_accept(), although the listener was already shut down.
 
-Set sc->listen.backlog before calling rdma_listen().
+Use SMBDIRECT_CHECK_STATUS_WARN() for the status check, which handles
+a concurrent teardown without a warning, and check first_error of the
+listener under listen.lock before adding the new socket to the pending
+list. The teardown sets first_error before it walks the list under the
+same lock, so either it finds the new socket and cleans it up, or the
+new socket is not added and the connect request is rejected.
+
+A socket on the pending list that is cleaned up while
+smbdirect_accept_connect_request() is still running is handled by
+"smb: smbdirect: don't let the connection setup overwrite a teardown
+status".
 
 Fixes: dc691b91ad16 ("smb: smbdirect: introduce smbdirect_socket_{listen,accept}()")
 Cc: stable@vger.kernel.org
@@ -97,63 +105,57 @@ Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-2d69ea06-22d7-411a-9dd0-04928cfb513e
+Closes: https://sashiko.dev/#/bug/linux-c32e9d93-62f2-4b1e-9c3a-5c3325ce1081
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/smbdirect/listen.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ fs/smb/smbdirect/listen.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/fs/smb/smbdirect/listen.c b/fs/smb/smbdirect/listen.c
-index e9c857edb4c5..30b730540e5f 100644
+index 56929202041f..e9c857edb4c5 100644
 --- a/fs/smb/smbdirect/listen.c
 +++ b/fs/smb/smbdirect/listen.c
-@@ -122,6 +122,18 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 	INIT_WORK(&sc->listen.purge_orphaned_work,
- 		  smbdirect_listen_purge_orphaned_work);
+@@ -271,7 +271,12 @@ static int smbdirect_listen_rdma_event_handler(struct rdma_cm_id *new_id,
  
-+	/*
-+	 * This is a value > 0, checked above,
-+	 * so we are able to use sc->listen.backlog == -1,
-+	 * as indication that the socket was never
-+	 * a listener.
-+	 *
-+	 * It needs to be set before rdma_listen(),
-+	 * which may already deliver connect requests,
-+	 * even if it fails later for another device.
-+	 */
-+	sc->listen.backlog = backlog;
-+
- 	ret = rdma_listen(sc->rdma.cm_id, backlog);
- 	if (ret) {
+ 	switch (event->event) {
+ 	case RDMA_CM_EVENT_CONNECT_REQUEST:
+-		WARN_ON_ONCE(lsc->status != SMBDIRECT_SOCKET_LISTENING);
++		/*
++		 * A concurrent teardown of the listener may have
++		 * changed the status since the first_error check above.
++		 */
++		if (SMBDIRECT_CHECK_STATUS_WARN(lsc, SMBDIRECT_SOCKET_LISTENING))
++			return -ECONNABORTED;
+ 
  		/*
-@@ -137,8 +149,10 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 		 * smbdirect_socket_destroy() calls rdma_destroy_id(),
- 		 * via smbdirect_socket_release() of our caller,
- 		 * which can't run while we are still here.
--		 * listen.backlog is still -1, so there are no
--		 * pending or ready child sockets to clean up either.
-+		 * As listen.backlog is already set, this also
-+		 * cleans up the pending and ready child sockets of
-+		 * connect requests that arrived before rdma_listen()
-+		 * failed.
- 		 */
- 		smbdirect_socket_schedule_cleanup_lvl(sc, SMBDIRECT_LOG_INFO, ret);
- 		if (sc->rdma.cm_id->device)
-@@ -156,14 +170,6 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
- 		return ret;
- 	}
+ 		 * In case of error return it and let the caller
+@@ -395,6 +400,17 @@ static int smbdirect_listen_connect_request(struct smbdirect_socket *lsc,
+ 	 * releases it.
+ 	 */
+ 	spin_lock_irqsave(&lsc->listen.lock, flags);
++	/*
++	 * The teardown of the listener sets first_error before it
++	 * walks the pending list under listen.lock, so either it
++	 * finds nsc there and cleans it up, or we see first_error
++	 * and don't add nsc anymore.
++	 */
++	if (READ_ONCE(lsc->first_error)) {
++		spin_unlock_irqrestore(&lsc->listen.lock, flags);
++		ret = -ECONNABORTED;
++		goto listener_teardown;
++	}
+ 	list_add_tail(&nsc->accept.list, &lsc->listen.pending);
+ 	WRITE_ONCE(nsc->accept.listener, lsc);
+ 	spin_unlock_irqrestore(&lsc->listen.lock, flags);
+@@ -425,6 +441,7 @@ static int smbdirect_listen_connect_request(struct smbdirect_socket *lsc,
+ 	 */
+ 	return 0;
  
--	/*
--	 * This is a value > 0, checked above,
--	 * so we are able to use sc->listen.backlog == -1,
--	 * as indication that the socket was never
--	 * a listener.
--	 */
--	sc->listen.backlog = backlog;
--
- 	if (sc->rdma.cm_id->device)
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 			"listening on addr: %pISpsfc dev: %.*s\n",
++listener_teardown:
+ set_settings_failed:
+ set_params_failed:
+ 	/*
 -- 
 2.43.0
 
