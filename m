@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796015654;
-	b=s9PqgMXRyRG7+nBpHMmsQa3kdkXgAaKIpspret4DBiWyHCfHZ1WTOPqJftoX7AUiJmDV
-	 iWkmiGEXgFSTuYPZnmv8Es4nKnnMV+1j8ziHIil8n5zYCQ/pNF7nC2qKcFHQ79kJyXR01
-	 8o4Pwhzt1wDjsP37pdBWomhtW8kbFAeWS+o5h7ZCbZc/jUOEJ761e+iAxjzTo47aVe426
-	 hnUO3ROlHwXENq+0QSAM5yUkRR6x55JHi/aF1M5XRXjliOk4weCCQpM+6tsu542zJAiqS
-	 pPjMTe8Oci1kV+VmXyjo3fCSngzWMak5OLBibHs2K38bs/gxO887c9BKO5x2sv2RA6Q==
+	t=1796015658;
+	b=dNA9wJYoxR4lc8nvxl7OK0fsVZd2x5an3OXq0iV1/0+0xgpLK8EjTFwdETzgMo27aJMw
+	 B9GtAUtDSUYM7JKpaEVEZcWki6O2mrV6+ZApxForXM8JDvoO97dIXR+vDTHlc5xHMFO/0
+	 DieU/StYrt+nwxI8C9eBOwnJdj143J/SyRtUdsrTGswQuT6DHrUyUtvZZUMcb3W8mD1gi
+	 P29QF/MfW8/aVkrGJRvQz/89LX5EBwleOcR4Wyu9BCCyBTE7Q7yGOE5zJo8y5hL3out8t
+	 N2NNHhg/SKk4StlssAhIvlwV4SNSCwm3E6mcFmjmaRaVthq+f+/1NkVDjrI1VcqmJBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796015654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015658;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=F46QN+Za9oYpzhaG2ZTJKM11HXL5nJ2de1P6GUJ5mYQ=;
-	b=e5ewhRNvQRnRcfbAkJJmkA3+3Jq9q7bf3wjupzKz3uMc6r4229WjuVDj3DGwli2ZzvNV
-	 yePLtbJF8VV+sSP0S2xHUTF1Nu34dZObPzGXzZwidD4AmBBPMNRABS7EvJbRLgJ3+TZMI
-	 yyE/A5vJzhiYqIg4iFTHRfzVNPIvcx/wQWt/oC/kcL2hI76zR3kxrQICf3AlQhwLxyPQq
-	 CSfnSfq0krgKQ0rY1RIH+IvhYtxU6q/Ee/cDkV9shlldKN5mVcAg++hLPsFsbc6wobxl4
-	 khLdDWR8L2w5vM24A+BN2puPSBLXyGnQsgjp+b79Gpupfngf8qz9wUE0VRSoCsk4Awg==
+	bh=f3jZDHGbzd/QOlcCcaXJ/F7QCuGEt5Wy2n+eJxLu3XA=;
+	b=nlNLhmUyTNKv7NNawZPIIrt1rbICtFs1fuRAWL/+0/UizYRnazb63ajP48HFRViO0pEC
+	 alrdoBgLpZKT7b3kN1atEG/sW96FyL4B6s6wyGC2zkdf1Nzwt18HhaCglqN68O+66gu3Y
+	 RJnfzuOo7nCmp0hkSPf6baJJARHwaZ5gz+kvZm2ZWXsjESfTMM8+gAgPFxcwlxz0gSrHH
+	 I1RLu+/TW7wAE04BJ8C5TdqpqMvkpRI1X85hQ6wweHjMGUBXgZ7sG+nJkfiiBOyEZ3kAX
+	 fIRPI6LVEdc3ZwmcHx53ruSPPkR7kqXf1Au0pNm840ZFRZ+32RFVhHrTPDTYWJUzNSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=JI1Ev41J;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=omtPL+zs;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=JRsCoKd+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=fPIdMlC3;
 	arc=none smtp.remote-ip=103.168.172.154
 Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD8E606A31C
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 05:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD8E606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4429606A339
+	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 05:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4429606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=JI1Ev41J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=omtPL+zs
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4C26C14001DC
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 00:14:12 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=JRsCoKd+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=fPIdMlC3
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E4D1E140021B
+	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 00:14:16 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 30 Nov 2026 00:14:12 -0500
+  by phl-compute-03.internal (MEProxy); Mon, 30 Nov 2026 00:14:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796015652; x=
-	1796102052; bh=F46QN+Za9oYpzhaG2ZTJKM11HXL5nJ2de1P6GUJ5mYQ=; b=J
-	I1Ev41JekVbCrc0A9FLNe9dquZq2Sfpihbu8XoXS/QkWl0ipF6ekFkqaCMiNeqRF
-	6cRyT7/qGMRbhlU1EctxfdUDrVlW10DTj98hZAG+Rtlb/gvPSWKMeAPb/86HyqDZ
-	UQOFxzOF8tnsNditJxSTtPOhhPeVMGzgT3boyENENs1QSERYA/X9/9XH5c7nSKKB
-	40y/HXmLTIZqtYRkMylVIfMrxyIOGRi6+bHy7QDn7mIuSaGFIAM0ulemBShJGIXQ
-	qg8tLhZ+PaVWcSdqzMqLmwKJVqHTUo8r3x6tyUjU4NN3Le0uUa0UeRHmtkyn5ETJ
-	9jyssLQdCcY1HU8LhyA1w==
+	:reply-to:subject:subject:to:to; s=fm3; t=1796015656; x=
+	1796102056; bh=f3jZDHGbzd/QOlcCcaXJ/F7QCuGEt5Wy2n+eJxLu3XA=; b=J
+	RsCoKd+yGNABtxP0o2DdwPfdq6QUt7kjo39NbRE9bCvYMAsVkiKeZajBVgmkatP5
+	9Yo0ltf0I+hq8awbSRGc9YWHqMLxEeABTUy1GQwbIDJCjYX1AwpZ/Se05h/rmkbt
+	cLOmLGfhyZ/apYxKfHQ0Tl/N/g5Q3uke1gHvLCsZzL8ev2u+UzPwzLtb1q/kLLye
+	20ej4MCXBJ4HKodC+qILoMIC1cNabdSpU8bFgt1Dft9kGPDbUboyHyA3E+LitZef
+	zQiX8pPjftMoTxnocgXBH3CMBg0Q2XR/teds0pDlZGYnMGIIsf64HI+RY4rEjRDH
+	raBp+Yiq2V7bqWjY59tew==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796015652; x=1796102052; bh=F
-	46QN+Za9oYpzhaG2ZTJKM11HXL5nJ2de1P6GUJ5mYQ=; b=omtPL+zsrl73+mVov
-	3Snk6KFLn0B605tC2X0ugs8k2iJSoGC1NP0LDJukcHCA7QPTG/B0XyqBdW5u+mIC
-	hAz9++uAhV/NYTEekUAMhxNFWlIFQSHpHwYVIxHjOG8il6CjHHtWapQHZd/p7xhK
-	h+8uSBH4qgXtNH9WKxWoToASWtqnu75xGjn/dDaLN1kQwUV+lbc7rvOl8c7j5nnR
-	hsGKNvQ8GO2/H7mL3BNvoC6ZB1zPAvM+EngkHEF1v/UrY0eSix+5GcHiJMJyZgUA
-	4tJ12EVaRmq4kzKZSIjZfwIw9e92TVXwY3BRoSqYpUCcIhv6NsCoh0LR+Yj0fumZ
-	jdWtg==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796015656; x=1796102056; bh=f
+	3jZDHGbzd/QOlcCcaXJ/F7QCuGEt5Wy2n+eJxLu3XA=; b=fPIdMlC3KH5oSh1Q5
+	iG7XlKczuaApWbAbBHUn//E3/EH9+nKAAM8Hmy+wXdlmFLC5JrUBtdwcfUuVCd22
+	vG16NorohkORqiQPuz/tkuEEjCpV52wMwtWF7L65uRB9S/7+Y5qVI4RntvkNqG3x
+	Os0hdKdT8uFrb2C87lyHr3YhO9Ah7o8WhU6tpY4aFU0bowtlMBQkKEHjPpOgI7FC
+	l0s8sAb1ZySl4xwJbfaolvFEv5KTpNnIkd+uQDUHuB6TVs6gfDL/4P46sG173tND
+	KvK0hTL0fNszCHYw6fQzCMq/HOSuJ9IQVOd3ulIOII/eZRTypUDCN+/Hub//bFzp
+	hGNCg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796015652; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1796015656; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:zr3R311BG8yiVvCP1hV5M3F5858F05NUkMY1DUqjNZlVbSp
-	jpuGdHmkedWy2rF3Imyug3GChdbfIMUKXcvU6Bc9TFVj6cKB3OUmK5ZyegUxKo5s
-	PJhTnUHBqgjx7YVFYx9ceLrUUuuTdQbRqvCsZQfbm28g0kaAQReFG7nX5PpSZS8L
-	fPVT6TeBfGj4EKQpCc0qWA59XPvwgC+cclNSuFW3lCUnUuTU2XTVwlpkj2g5qMEd
-	BNLpUuS6mBAXfwG5w0bmWKvWMl4x3+MjWMepvzskkcadqpCTKjD+nTFk0SDOp6+t
-	uk0IRknzZGbrK7r3sDExoZgMVAzqjCE1x4LJ9Pg==;
+	s=fm3:rsa-sha256:yMIxTXhXGTEE/+0soP9EGIUE5x1wius3tvbgdKrskE0uS8L
+	wSpsO4LI2PMM3ADa+UjTIq1XUgDizO4hFMwlRn9mecpT8IQxxuLqGGNadvvP2f96
+	3g2sBDScTI/Bk3dz9niY3vTKNcqMiXiI4ahhEpyrJia2jQpBvAYxbGQAciYSmCzp
+	U+TPXMLTb14FjJR831YZWEfubU9CtXv6d+rHcolZcel195TS5hj7CwDBbpbIjF7r
+	smlULnd3HNfd9CS+961TqVQygK0P2PNnrBwOKyvTKoipv1Lg3lpLtNYufcW0WQp5
+	fd7NBEX2hN2+SVfhIAqFaOAwIGHOGRDiZtDziaw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:QEOxKcvqpDYydrAQTtJi14WHYBjJxDy0pYiFWahAAoc=:0cW5ggPgfe451kB+NluS3O052f/XAzTehLgjmYUlV7A=;
-X-ME-Sender: <xms:JAYNa33uIjWNQXzPf8vgtWCpoyvGcm_TU4jV8utLy9KyEQOsL4U9mg>
-    <xme:JAYNa2xHD9KLmRlCJBnTKbOOUx3trPSs3birfNrhbxp4OU4w7qOs7GXt4_-KF_ear
-    a5b7CSCULeJa70ojWPskAip7mYJnM715p5sbVnHrniPcXll-HUYhBoG>
-X-ME-Received: <xmr:JAYNa2FF8fG2s2j4M0rpcQDlNZ6v2QisZUZ00kOlbN0mVbEOlRgDwYkz8YjnDdAh>
-X-ME-Proxy-Cause: dmFkZTGmUZMRsU3IOXewc2iEmucFWMNFfO12iXUZKlaxEjZms9eZhBhQuuQmxPkYlNu8XE
-    gGuPZP27kySgEBJ3qMk+p5UL6GTD7oG/gUcRH2b9s5SUdGTvoadUunsSW8pNcfG0lkA3hw
-    nrsniID03iCzEKLAU+L/C+tR2c1Rp/t9ZgzTAKzLMbhUKBnGwkxi2J/CHiklSwP5yp/D9q
-    AK54azmG98ur2xKy3jkOrIGGrZVjGQB5YdOVbWdH1rH8yBrPNqrFRcfnUNiIaRKJLg4CL5
-    qwt5lqIr7OVFR6T6MojBv+2k/zWUOSyQBWs7mclwA+yQyHc0bYGvqGTwrvQLw6d7o1ccr3
-    IwZHaZQJQgfXNsk6QV+0kcKCUfE8vFeO8jZtYBW+ec5O6iIE8xC3btcqGLx/MJC8tRvt5K
-    jwKNjhcN6S5M6kAxKSVNzRjGjQV6wAuGRTERC6dui1wPAHAB7U+FIqGx836a06aNi2uboq
-    vOzhHy3wQhAfl2KVDv/PTOPYbPYdTxCPgbK+Kt2Zb07P2kXmzYDyjZN0cOItC02UUkLRQ7
-    obCc4ftAnxjF1sEMfffO07goyWy9XdsN6SoDZIpbPziO8uszzA7ifGrQZy9wzwjXLKObip
-    Z1pxNDkALgLHp7XK8Fou50eAV46tqaAilhDzTiPaUZ3AgT8g4rcAvNvmtJnQ
-X-ME-Proxy: <xmx:JAYNaxYQyS3L8MA_ka5RK5oyK0u_YJJdPKxBGGEQUs3ZXbidGn17BQ>
-    <xmx:JAYNawD5MX8p604s5rM9Db84dEj8dya1Ok0kIntiyQ5mGLp-7cD8Mw>
-    <xmx:JAYNaxkAZihwFWhMddlHDEB3IQbUcU9yyDcOhPsIR78hkKZze30mtg>
-    <xmx:JAYNa5w-HTDqODg9uKASzCjAz9TlT7mCa_-aKSPZVaL4hMi9V3S6kQ>
-    <xmx:JAYNawrhdVtumZTvmdEMHXBfUh4cQXDBWSh6Sedw2eyPC6H1YQnwCF59>
+Message-Instance: m=1; h=sha256:DrPiOjNKcNKV5jZTFM8K9t7dGHV4KikqTe7w14gOnys=:omMVnyN/5Q5MLqOaxUli4rLUviWmRemIZT/u5Zsl6DQ=;
+X-ME-Sender: <xms:KAYNa3uOmb-rk42eOJSlom43_CA67UIcplYO7dI4SFQ2AQrtJjThVw>
+    <xme:KAYNa5KadxyrfyXy_zFEZNO8rVmK6JVEJZ49AF4ebl_teFmyEVKl31-NT8O8IBlLG
+    ABrjMqm2nY-Xu2JkWbqUz3sZFiKhBionGT7SlxrADaWrwhd0IP68RGv>
+X-ME-Received: <xmr:KAYNa4_QGParCv5nqk1jrzD8NCu2XxeRWWVa5rHNdCHs6JohABGSZrCUSQ3Wub5c>
+X-ME-Proxy-Cause: dmFkZTFnvEwJcLNFL3v+XxtNo06Kn9V1oRT37IXYiiqIQs8Usw8a8SL6Nc4y/bsRsHzat7
+    Q94nV3DLxy7pRW8ELkydRcx22lwYJucUYGODdCTtXF8oG8IassMeekScTZ1FCXL6+KfXe6
+    98hnsnQ6lUuhxq3gu8p2ya4fgcZV7pftbbP7pqBAgXQGRsCg7y+4nzxW3nC+4vUfJ+2r4t
+    +uWeMEzgs5RxSzTKfWPEGsI90aSD8PG6q+cNvxeN7uMllgeYiThQhoD1vdeElVWos8HRj8
+    T6NbiWaBuTXexGnkkRrru6z8d/PLVjASakIWGvJvSR7OUlvxJkW1Hxp7FoRxAAznDyt2Kx
+    loI5ZViYh/Hp7VvUm1+yJ/vxLZdrL6vXRxHlSRMyKC1jGt6V1+R5+fpy7H1kfKAsHgpq4l
+    fYPEh9CzCwNrc+oCyj8zAMhksnYD6RG+RbhQktnTVSsHcsJZYIiNFSwiZFPKmMDmF87RJ6
+    KYppRLjppJ8peVCB2bH08geFWTEXGDk0AcHI0HzJ6Uhgh1I2nBBZHG7uhTWNWZ37zX1Iyw
+    cCRPwnhq/U1NiGEEjo8SK7wp4yDekhos8kTovxDo5KT77JJTtr4flkH5Nbi0XVRpUxRzWO
+    8mQlQXcNpvnHlXyNz3IjokeCb4E2ijpKknZuHe4JXmT/cjqnKEcbcCIWj2bA
+X-ME-Proxy: <xmx:KAYNa6ymEqyG3bGxsoYhB_womSbGoLgazEt6H-1A-VGwcnYm1VZb6A>
+    <xmx:KAYNa97aGUgOze5YJ4IgMZv3q0bCJgd-pCRjK4PZvoMo0qnQhId7hQ>
+    <xmx:KAYNa5-ftsSbqTuHgAmQlSGOhNMtm-REFI1XeiP5LfPPIXTwSpinnQ>
+    <xmx:KAYNa6qOS3Ff8H6-KYrfFUopjILg0m6MNStTzr2dNh7xN3YUsYKVyQ>
+    <xmx:KAYNazBgATNHpXuife0jNbR8gAAEUngy39m5Sh-LPCPN6P4oXH7800ai>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 00:14:11 -0500 (EST)
+ 30 Nov 2026 00:14:16 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
 To: linkinjeon@kernel.org
 Cc: senozhatsky@chromium.org,
@@ -114,9 +114,9 @@ Cc: senozhatsky@chromium.org,
 	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH 2/4] ksmbd: fail an overwrite or supersede of a directory
-Date: Sun, 29 Nov 2026 23:13:47 -0600
-Message-ID: <f2fc9cd37880a8eaf45a9a19f6a8743dfb4cf0e4.1796015315.git.icb@fastmail.org>
+Subject: [PATCH 3/4] ksmbd: fail an overwrite that would clear the hidden or system attribute
+Date: Sun, 29 Nov 2026 23:13:48 -0600
+Message-ID: <1e9d0d310e99c409b50f25d2ae005bc69eb69d0b.1796015315.git.icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796015315.git.icb@fastmail.org>
 References: <cover.1796015315.git.icb@fastmail.org>
@@ -131,77 +131,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ksmbd reports success for an open of an existing directory with
-FILE_SUPERSEDE, FILE_OVERWRITE or FILE_OVERWRITE_IF, although nothing
-is overwritten. ksmbd also accepts an open that combines
-FILE_DIRECTORY_FILE with one of these dispositions, which is invalid.
-For a name that does not exist, FILE_SUPERSEDE and FILE_OVERWRITE_IF
-then create a directory.
+ksmbd accepts an overwrite or supersede of a file with
+FILE_ATTRIBUTE_HIDDEN or FILE_ATTRIBUTE_SYSTEM when the request leaves
+that attribute out. The open can empty the file and clear the
+attribute. Such a request should fail with STATUS_ACCESS_DENIED, so
+that a client does not overwrite a hidden or system file by accident.
 
-Fail the overwrite or supersede of an existing directory with
-STATUS_OBJECT_NAME_COLLISION, or with STATUS_ACCESS_DENIED for the root
-of the share. Fail the invalid combination with
-STATUS_INVALID_PARAMETER, together with the other checks of the request
-parameters. These are the statuses that MS-FSA gives.
-
-A named data stream of a directory can still be overwritten. Explicit
-$INDEX_ALLOCATION names also keep their previous behavior. A share that
-is not writable still refuses the overwrite with STATUS_ACCESS_DENIED.
+Fail the request. Extend the existing attribute read to cover
+overwrites and supersedes. Keep the existing behavior for POSIX opens.
 
 Signed-off-by: Ian Bridges <icb@fastmail.org>
 ---
- fs/smb/server/smb2pdu.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 3818d003e47a..e500653084ee 100644
+index e500653084ee..2312765cad8f 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -4570,7 +4570,7 @@ int smb2_open(struct ksmbd_work *work)
- 	char *stream_name = NULL;
- 	bool file_present = false, created = false, already_permitted = false;
- 	bool app_instance_id_checked = false, app_instance_closed;
--	bool stream_created = false;
-+	bool stream_created = false, overwrite = false;
- 	int share_ret, need_truncate = 0;
- 	u64 time, alloc_size = 0;
- 	umode_t posix_mode = 0;
-@@ -4806,6 +4806,15 @@ int smb2_open(struct ksmbd_work *work)
- 		rc = -EINVAL;
- 		goto err_out2;
- 	}
-+	overwrite = req->CreateDisposition == FILE_SUPERSEDE_LE ||
-+		    req->CreateDisposition == FILE_OVERWRITE_LE ||
-+		    req->CreateDisposition == FILE_OVERWRITE_IF_LE;
-+
-+	/* A directory open only creates or opens */
-+	if (req->CreateOptions & FILE_DIRECTORY_FILE_LE && overwrite) {
-+		rc = -EINVAL;
-+		goto err_out2;
-+	}
+@@ -5044,10 +5044,24 @@ int smb2_open(struct ksmbd_work *work)
+ 	 * for a named stream or a POSIX open, read only the stored attributes,
+ 	 * as before.
+ 	 */
+-	if (file_present && req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)
++	if (file_present &&
++	    (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE ||
++	     (!stream_name && !posix_ctxt && overwrite)))
+ 		file_attrs = smb2_file_attributes(tcon, &path,
+ 						  !stream_name && !posix_ctxt);
  
- 	if (!(req->DesiredAccess & DESIRED_ACCESS_MASK)) {
- 		pr_err("Invalid desired access : 0x%x\n",
-@@ -5013,6 +5022,19 @@ int smb2_open(struct ksmbd_work *work)
- 		goto err_out;
- 	}
- 
-+	/* An existing directory is not overwritten */
-+	if (!stream_name && file_present && overwrite &&
-+	    S_ISDIR(d_inode(path.dentry)->i_mode) &&
-+	    test_tree_conn_flag(tcon, KSMBD_TREE_CONN_FLAG_WRITABLE)) {
-+		if (path_equal(&path, &tcon->share_conf->vfs_path)) {
-+			rsp->hdr.Status = STATUS_ACCESS_DENIED;
-+			rc = -EACCES;
-+		} else {
-+			rc = -EEXIST;
-+		}
++	/*
++	 * An overwrite of a file's unnamed stream keeps its hidden and system
++	 * attributes. A POSIX open does not use them.
++	 */
++	if (!stream_name && !posix_ctxt && file_present && overwrite &&
++	    file_attrs & ~req->FileAttributes &
++	    (FILE_ATTRIBUTE_HIDDEN_LE | FILE_ATTRIBUTE_SYSTEM_LE)) {
++		rsp->hdr.Status = STATUS_ACCESS_DENIED;
++		rc = -EACCES;
 +		goto err_out;
 +	}
 +
- 	daccess = smb_map_generic_desired_access(req->DesiredAccess);
- 
- 	/*
+ 	/* A read-only file is not deleted on close */
+ 	if (file_present && req->CreateOptions & FILE_DELETE_ON_CLOSE_LE &&
+ 	    file_attrs & FILE_ATTRIBUTE_READONLY_LE) {
 -- 
 2.47.3
 
