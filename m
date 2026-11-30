@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042563;
-	b=EGKn1rWPFp9uIAaEKRIs2WShPGASAwY9PnN7+rnGaKBxgnL4IcMzO6vQZ04Di2svB6AV
-	 qdoysHKUaIGJZcViAsJhNrB6aXuB0mXQ6kh4haUJGBBw0B14bOihisO5HEkvV0VfGLEVN
-	 H+n1Pce5DiV6N8aa0f3z7KbS2Mu8ABSOTTg4yQr8/JnM+46K97AmQPAkYVeUTy07o3A3r
-	 kGa3HhT9Qvwsm9TBzNKXgvGesH1kozc1S5AOfAS3czd3la3gp/Z/ziCBrEuhT3Z9nXKEL
-	 JRdNN1Iop0N+LY4ul5Cd6372+KS1CFt4VfUFHVEdE+KS9iWi2S2ta9XPWpk9CyJJDOg==
+	t=1796047604;
+	b=q3qZbZrz8yz6dBGl+idTMEEADcrAnrlHyVShG1Ae+2fTc0ci0NTnVwKTOyZds2G6VXGX
+	 p/TLQ9kq3Px04EsyG0ZmEawhVMm21qM/rnq0Vd7DuvScQEVntIYkCHvVDVyxyScnMaVaP
+	 4jVrh/CbT3XL/dRUaQT34dZfG4n7AIjdi157pPm2DjTE0VdomemhQFeGD31I7vJsrFEz3
+	 clUevfH/aGMC0hjIegroS2U/UOL+TRQs7t3uqfmfDMK/Pfc1xV9WAo/WA44JpxqNTNrEK
+	 S1QOVQPRnEbDGDxLqQDagn2uGctpfwuu1B1RLWntCv8iOoK7wXX2uwZHzkCHd6virDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042563;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0nC/jkqGjF1uYIwK0kXRqr2FfL+GIxYjVnH1Ytvw2ok=;
-	b=EA3Vlwuo6okUH224kCLi9NB5JgvHora+85Q3hCgFEp9gYzWryTRtJbK8vGTMEC8S6Ch+
-	 pNcVvWJlwq1eAohSvGWerAXyYj0DVYSaLx/ZvZ89A/+mJMTXNWFwoSWN2CTlFKWv54OYL
-	 ocPf9bGpgWw7vGcs06q31tDlNpNj7BIrRO3o9TtcUUvgZ9DYTvRJoSjMO4FNG6aqySaN2
-	 VLXk2LepoU4BA14L8K6PBQqiA3aUtjjf6TB19lSAfbmFNT6NyYofQGkEzKvCxBGt4NgE2
-	 yzHetHVcyPV3vtlwL/AXV9XDnLjnb+GYKdFwo4xbo41lNUp13TkHOfcayQBC/2bNhPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047604;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type;
+	bh=8yRz6GjcPLEGjUancZG/v0vFGDJQxWRS6PwZz2k5xkQ=;
+	b=OP/s1tTDSqUX0wBUCW+Ir7KSRROFVTYy1uDrxiutpVuYAABHc3igLqlQ3gf5/rBV8wnx
+	 TXtreKV6xk7iHAJjA0HAi5Gi+yTdTYMFadW2ARNWg50o+G/Nc+7T0u2RH3Uw1u8+zUkNS
+	 SFcNOplN++Us9hW/FC7N+9l+QCqTBMSsJtvck4ni6Rb9dFBAiDqQGvujUBDpmv1EMEq0C
+	 Th09SZ0B1Xn1f2ovjhHQRtbeG2Od1AxnUvZ2Gfx+MvewGVwfEmHNNRuKLWVpEKBX9yjgt
+	 C+QgIFDynuWCrCvviL3Ab16+phiDNA6J8FfimoQEebvekYO7FoC6eqkJCwcpsCAFOGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJOrTptv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=gfr07hdp;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C488606A327
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 12:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15811606A31C
+	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 14:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15811606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJOrTptv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EACC1F0089C
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 12:42:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796042562;
-	bh=0nC/jkqGjF1uYIwK0kXRqr2FfL+GIxYjVnH1Ytvw2ok=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KJOrTptvz2dyQWCHv0wBBWv+pz597Am5nMadaKFvYs2jRYuWxO827tKg/WfwsJcI+
-	 dnndmtsK5GeS8bHmfLYPKhbaaqEaQu6HUPau8W4iHZeUAKBKk1LQhTAh1UgUHzESii
-	 OW89XImdf3aBKi8ki5WfCxbPjFjYxlsx9ZqmQrSFwIfqZTrTMNZwBtYU87nJdCMHe2
-	 wh44XxPrg7DeYoGCMAMLsgk6/6IHKBModMgyas0ML7f0NK7BWQrHZRDgwGK0zrxx/N
-	 sWUaMXgcQwBa3l/sLbaMObELVrZYpJWEgW1hG/XMhTzToOt/evHC1oX5winA52GxTQ
-	 bRC+bHRS14EQA==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5188e4980fso805884066b.2
-        for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 04:42:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEhTFipaN+VC4xwslUKtpGQdtthFNzENnAHzSy7Qbaj0UTHxxcWs/1NW4WzJe9Nab2sUoEbhmgA7Nel@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LDOZpn5EjdIe4IpL5fjfJowl4Ns+1I1y/OhQON0HQ3jUOZ4ln
-	iK82n3ns2iPZtouSXpNClSHPGz2v5fyU6a0sBOSs1bVaF597Nz3uOhbjo9Trps8oVKbNziX3EqN
-	hKzCo1Ktp+DwutnDrb8fDbr9kOAUzbpo=
-X-Received: by 2002:a17:907:d8b:b0:c51:1d9a:1510 with SMTP id
- a640c23a62f3a-c513a420152mr2932756266b.6.1796042561058; Mon, 30 Nov 2026
- 04:42:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=gfr07hdp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=8yRz6GjcPLEGjUancZG/v0vFGDJQxWRS6PwZz2k5xkQ=; b=gfr07hdpMdwI4S9bw+Mh8b8+l2
+	Ui/Ugts5s9mZpMNjk8A+Iq8lnZcvw8N7XIyw5bYhhmH/ovgrT2tV1u5qx/imgxPiIs/ZaKxHl7GM7
+	64d0fYqnu+xP6luY2/qL8vUAn15Vpb0Ob+zyjHjA+Bkt9iJCEcu9Qj3T40/yN2Rl5T+181SLbRmHg
+	18/1jdNqHWriRlqb6nI/aZS39dAXMayUqydki5t51kczIQIuEGAm6p8+tUE8rs06JQnEbAWOKct2f
+	0g18z/pJOICqmqv+eFQnaO+B5H8l5X/UZS8ltxgNhsg7vKV6DRAT3CLR81zmniavbd8NQkc3PX89o
+	noEwoa9g==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xY21Y-00000001IE2-3pOz;
+	Mon, 30 Nov 2026 11:06:32 -0300
+Message-ID: <192869be85b23b0dfb04e6ddb8959656@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Zhenwen Liang <zhenwenliang@google.com>, Namjae Jeon
+ <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
+ <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, NeilBrown <neil@brown.name>,
+ linux-cifs@vger.kernel.org, samba-technical@lists.samba.org
+Subject: Re: [PATCH] smb: client: use clear_and_wake_up_bit() for the inode
+ flag bits
+In-Reply-To: <20261129024654.276556-1-zhenwenliang@google.com>
+References: <20261129024654.276556-1-zhenwenliang@google.com>
+Date: Mon, 30 Nov 2026 11:06:32 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,58 +67,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796015315.git.icb@fastmail.org>
-In-Reply-To: <cover.1796015315.git.icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 30 Nov 2026 21:42:29 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_KiX1usoE5zQoV0PKCoJgEu0SkFVUFMjrtPER_ZbMA9w@mail.gmail.com>
-X-Gm-Features: Aa3M54pu3Zp0bUwwJkVjvsW2kM7uIhABR2jU0Cl1e4sAicAciVDPPgBcjE2pm_E
-Message-ID: <CAKYAXd_KiX1usoE5zQoV0PKCoJgEu0SkFVUFMjrtPER_ZbMA9w@mail.gmail.com>
-Subject: Re: [PATCH 0/4] ksmbd: fix the checks on an open of an existing file
-To: Ian Bridges <icb@fastmail.org>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 2:14=E2=80=AFPM Ian Bridges <icb@fastmail.org> wrot=
-e:
+Zhenwen Liang <zhenwenliang@google.com> writes:
+
+> cifs_done_oplock_break() clears CIFS_INODE_PENDING_OPLOCK_BREAK with
+> clear_bit() and then calls wake_up_bit(). clear_bit() does not return a
+> value and is unordered, and wake_up_bit() checks for waiters with a
+> lockless waitqueue_active(). The comment on wake_up_bit() requires a full
+> barrier after the bit is cleared and before wake_up_bit() is called; the
+> comment on waitqueue_active() explains why: without it, the
+> waitqueue_active() load can be satisfied before the cleared bit is
+> visible. The waiter, wait_on_bit() in cifs_get_writer(), adds itself to
+> the wait queue, sets its task state (a full barrier) and then tests the
+> bit. The waker can therefore see an empty wait queue while the waiter
+> still sees the bit set, and the wakeup is lost. The writer then sleeps in
+> TASK_KILLABLE, with no timeout, until it gets a fatal signal or until
+> another oplock break completes on the inode.
 >
-> These patches fix four bugs in an open of an existing file.
+> cifs_get_writer() and cifs_put_writer() clear and wake
+> CIFS_INODE_PENDING_WRITERS in the same way, for the wait_on_bit() in
+> cifs_oplock_break(). Holding writers_lock does not help there, because
+> the waiter does not take it.
 >
-> Patch 1 stops a delete-on-close open from deleting a read-only file on a
-> share that does not store DOS attributes. Patch 2 fails an overwrite or
-> supersede of a directory, which ksmbd lets succeed. Patch 3 fails an
-> overwrite of a hidden or system file that leaves the attribute out,
-> which ksmbd lets empty the file. Patch 4 refuses write access to a
-> read-only file.
->
-> Patch 1 adds the attribute read used by patches 3 and 4. Patch 2 adds
-> the disposition check used by patch 3. The patches apply in the order
-> shown.
->
-> Tests
-> =3D=3D=3D=3D=3D
->
-> I tested the series on ksmbd-for-next b572ec503ef0, on x86_64 with
-> KASAN.
->
-> - Each patch builds with W=3D1 and sparse. The series adds no smatch
->   warning.
-> - A script sent one request for each changed rule to the base and to
->   the tree at each patch. Each request got the status that its patch
->   describes. The requests that are not meant to change, POSIX opens
->   among them, gave the same results as on the base.
-> - smbtorture gives the same results at each patch as on the base.
->   KASAN reported nothing.
->
-> This series was developed with LLM assistance.
->
-> Ian Bridges (4):
->   ksmbd: check the cached read-only attribute for delete-on-close
->   ksmbd: fail an overwrite or supersede of a directory
->   ksmbd: fail an overwrite that would clear the hidden or system
->     attribute
->   ksmbd: refuse write access to a read-only file at open
-Applied it to #ksmbd-for-next.
-Thanks!
+> Use clear_and_wake_up_bit(), which is clear_bit_unlock(), then
+> smp_mb__after_atomic(), then wake_up_bit(). This also makes the clear a
+> release operation, which pairs with the acquire semantics of a
+> successful wait_on_bit().
+> ...
+
+Applied.
