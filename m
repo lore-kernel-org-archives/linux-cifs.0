@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095715;
-	b=3U44tVBpr4J+4qOpFsa0xRWosf1N1EuS5btut9SOaOEy5MnS4mMnDAizh2HVF2KbXSYi
-	 yaHq/6r8ghlpk/sLjkbBTFhrVjv4irR7MXxava5zT/Q0ohiC/lhHfqDleoP4abzVez6+T
-	 q1iTQ4Rak5SMtp8VG9B7iwj3cNMy/ikCZTmqSMZdmHAjX+a0PrxdjX1zDK9PefIqOTlGC
-	 3HnySdmaA1bcPwi41Bv9WPNG5LJJC2wJBrRDjxYO0QVxDsQCvTqgyOZ4uqyIXM0XuNeQH
-	 FumpaSvtjGFd8H0D0T+Ogk5y4+oNpqnvH+coZ8BpOIZVoH6o+MQGzB78FgwxH353DGg==
+	t=1796095724;
+	b=0sbQpJiHGLgpbPEadUgQUOS0+jmHcNmtnNfgXiOHN2C2JAGnuHL5fGnWTSdrVKBChAFx
+	 Xc3svjOALVWRk/Q2M+nrB/TClE1hz/z0B+8dCKeqZR7GDNCCUK0UGUP/bPOHujosGPEUU
+	 uwPl/uYgjDciaxEajbVZQzybGMY/F/xqhOPWVfRdVf4LHIl9b9XCIjsi6KlC2If0KYPHn
+	 XGfNaxLdzp8enic5DAVz/eJwrd1XQ5VyQzYorWNR604Vfw0H7R5ZpJgdilEbhrKtzaKA5
+	 VQ/H0njpFhzPwQuXhNPubDtDalfiZqf4I54fHkHmJ2aDdtq/b6kMRs0WbUldi/ElzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095724;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ErxSLjTI7FE9N3DcXTobXsxOlpm8i37spwKX/z0kMHY=;
-	b=vQygQoOI/y2aWxy/HuRLlyRZzsrr9jQs1MVSMBuzwA1//+qp1VK+g6zupFnST5pcuuQV
-	 tabtNBG/2cCu38KOQp33U4eW7emYn/aKP6tKN3L2xLmxY3/zZqgMYch7e2h7FXu3NGx0f
-	 i00oXMg2o41Qo6pNFm/nPdCWQmEhQ9ilrP8MQeaO4DSolRZfqnngxGz5FoSkIdieAuu8I
-	 BSHeqtDwLBOxS9PZ/yUtRh2P26n3y/sxO1Om6v1k3QCKOb4tOxu6YdaEijFrZLAjhLsdU
-	 a4bRER8+cqtN79RNy2cMUHpSbs6+I0gibSrWpucDlBMVVKL0JvyODvfSb8hZh+FGDOA==
+	bh=PaopyQkxuUoFl6TnryeSk+W6ejy5d3+xn0R4RJo8HmY=;
+	b=gco7ozu7ynFxvV20IoFgO/UAUgHjjSM7lBJvSzEi7OqmcqnT9c7IukYFBYY4oOHm7KzM
+	 BYXgDGjotuNkJjw9iCNE4wx+WYR8dL7nJEBrlIyxNJwcZ66nQNTNotlgqmuQ2rrS6AdNU
+	 dNDIRBmJn8J+dDt9DBmqy2AvZIW6awOzSbonvEh+Cr/dhiyhinpkwFjdc4rBdYT7TKwB4
+	 +QoQ7r6z+cbbgU5o9Wg8ytXMXYRgSyucfN3nwBpvFr6s6GkWuPCtli5DvnvDryduST2Oj
+	 E9HHXacE+XIkhBhQ0+0Gv2mzxRHo7d0W4CN7TNl3lOQtrDuHiSvMi5fg7pF8tgECGHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n4iHZN3M;
-	arc=none smtp.remote-ip=91.218.175.168
-Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h;
+	arc=none smtp.remote-ip=95.215.58.6
+Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CEA7606A31A
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 03:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CEA7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1082606A31A
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 03:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1082606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n4iHZN3M
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Wig4F916w2aEJmo3tlyk8g8KRSqJKBHdWRQBVTeqIMM=;
+DKIM-Signature: a=rsa-sha256; bh=dtE5pHq5F/H/iqq6BTuhbw17VXXzPOEG8e07B3p/HiA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796095712; v=1; x=1796700512;
- b=n4iHZN3MBeSxJ9PaAuHyM1T0qg0iBBf1vzIb2pNOpWJx3zbAGw5mCU1vpac5JpvctQyD//H/
- bwi+XpmAcRnDIS+Vsii1BOK/WqrEPiZeoEPgVPBtKrkXAJsHb2vkdXSbnN1K3+wVf/mWJb7hM0T
- Jm+DfKcO83HMHvOrjKxZ/RLg=
+ t=1796095721; v=1; x=1796700521;
+ b=CMRMRk3h/rILLuAI0Ymxi2iujq9GDWJLCD0GtXdZWEMLIOW8nic6nk0iZsmfLn61YDQffpQN
+ J2NNWOQol5L8zRn/zyC98TQfuWh4MVmLCntUs49kiiosjIMl9+mOkCqYeW0krdXL141+2hlVfU9
+ VR3CmZZmS3EizO+BZuLbESF0=
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e91677b989b15657;
-	Tue, 01 Dec 2026 03:28:32 +0000
-X-Mizu-Trace-ID: e91677b989b15657
+Received: by smtp.migadu.com with ESMTPS id 3e9851b7bdeedc93;
+	Tue, 01 Dec 2026 03:28:41 +0000
+X-Mizu-Trace-ID: 3e9851b7bdeedc93
 X-Migadu-Flow: FLOW_OUT
 From: Huiwen He <huiwen.he@linux.dev>
 To: linkinjeon@kernel.org
@@ -57,9 +57,9 @@ Cc: linux-cifs@vger.kernel.org,
 	tj@kernel.org,
 	jiangshanlai@gmail.com,
 	stefan.chulski@broadcom.com
-Subject: [PATCH 3/4] workqueue: export attribute and sysfs setup helpers
-Date: Tue,  1 Dec 2026 11:27:47 +0800
-Message-ID: <20261201032749.2224354-4-huiwen.he@linux.dev>
+Subject: [PATCH 4/4] ksmbd: add request workqueue mode startup option
+Date: Tue,  1 Dec 2026 11:27:48 +0800
+Message-ID: <20261201032749.2224354-5-huiwen.he@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
 References: <20261201032749.2224354-1-huiwen.he@linux.dev>
@@ -76,50 +76,275 @@ Content-Transfer-Encoding: 8bit
 
 From: Huiwen He <hehuiwen@kylinos.cn>
 
-The workqueue attribute helpers are not available to modules.
+ksmbd currently dispatches incoming SMB requests to a per-CPU
+workqueue, queueing each request on the CPU running the connection's
+receive thread. This favors cache locality, but pipelined requests can
+leave the receiver and workers competing for the same CPU.
 
-Export the allocation, application and release helpers for GPL modules.
-Also export workqueue_sysfs_register() so a module can apply attributes
-before exposing its queue in sysfs.
+An unbound workqueue allows a worker to process one request on another
+CPU while the receive thread handles the next. This overlap can reduce
+queueing and improve throughput, but cross-CPU costs may also outweigh
+the gain. For example, small replies contend more on srv_mutex, and
+spreading work can place workers on lower-frequency CPUs.
+
+Since neither mode fits every workload, let ksmbd.mountd select the
+request workqueue at server startup. The ksmbd.conf option
+"server request workqueue" accepts "percpu" or "unbound". Leaving it
+unset preserves the existing per-CPU behavior.
+Use the last reserved byte of the startup request for the mode.
+ksmbd.mountd already uses the first byte to advertise quota support.
+
+For unbound dispatch, set the affinity scope to CPU before exposing
+the queue in sysfs. This favors the CPU that queued the request while
+allowing workers to run on other CPUs.
+
+Single-channel fio throughput in MiB/s on tmpfs (schedutil, 128 CPUs,
+16 jobs, iodepth 32, mixed 50/50). Both unbound scopes are non-strict
+(shard = cache_shard); delta compares unbound (cpu) with per-CPU.
+
+  Size     I/O     per-CPU     unbound     unbound       delta
+                               (shard)      (cpu)
+  ------------------------------------------------------------
+  4 KiB    READ        294         182         243      -17.3%
+  4 KiB    WRITE       251         178         177      -29.5%
+  4 KiB    MIXED       263         146         199      -24.3%
+
+  64 KiB   READ       2583        1791        2171      -15.9%
+  64 KiB   WRITE      1640        1882        2013      +22.8%
+  64 KiB   MIXED      2194        1503        1834      -16.4%
+
+  256 KiB  READ       3119        3012        3127       +0.2%
+  256 KiB  WRITE      2183        3155        3233      +48.1%
+  256 KiB  MIXED      2906        3213        3239      +11.4%
+
+  1 MiB    READ       3398        3259        3413       +0.5%
+  1 MiB    WRITE      2047        3032        3091      +51.0%
+  1 MiB    MIXED      2859        3367        3416      +19.5%
 
 Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
 ---
- kernel/workqueue.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/smb/server/ksmbd_netlink.h |  8 ++++-
+ fs/smb/server/ksmbd_work.c    | 64 +++++++++++++++++++++++++++++++++--
+ fs/smb/server/ksmbd_work.h    |  3 +-
+ fs/smb/server/server.c        |  9 ++++-
+ fs/smb/server/server.h        |  1 +
+ fs/smb/server/transport_ipc.c |  5 +++
+ 6 files changed, 85 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index a2a441837a9d..f525618afdb5 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -5012,6 +5012,7 @@ void free_workqueue_attrs(struct workqueue_attrs *attrs)
- 		kfree(attrs);
- 	}
- }
-+EXPORT_SYMBOL_GPL(free_workqueue_attrs);
+diff --git a/fs/smb/server/ksmbd_netlink.h b/fs/smb/server/ksmbd_netlink.h
+index ad050988659e..d47ac9237bdc 100644
+--- a/fs/smb/server/ksmbd_netlink.h
++++ b/fs/smb/server/ksmbd_netlink.h
+@@ -80,6 +80,11 @@ struct ksmbd_heartbeat {
+ #define KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION_OFF	BIT(3)
+ #define KSMBD_GLOBAL_FLAG_DURABLE_HANDLE	BIT(4)
  
- /**
-  * alloc_workqueue_attrs - allocate a workqueue_attrs
-@@ -5040,6 +5041,7 @@ struct workqueue_attrs *alloc_workqueue_attrs_noprof(void)
- 	free_workqueue_attrs(attrs);
- 	return NULL;
- }
-+EXPORT_SYMBOL_GPL(alloc_workqueue_attrs_noprof);
++enum ksmbd_wq_mode {
++	KSMBD_WQ_PERCPU = 0,
++	KSMBD_WQ_UNBOUND = 1,
++};
++
+ /*
+  * IPC request for ksmbd server startup
+  */
+@@ -115,7 +120,8 @@ struct ksmbd_startup_request {
+ 	__u32	max_ip_connections;	/* Number of maximum connection per ip address */
+ 	__s8	aapl_model[32];		/* AAPL model string for Finder icon, e.g. "Xserve" */
+ 	__u32	max_sessions_per_connection; /* Maximum sessions per connection */
+-	__s8	reserved[463];		/* Reserved room */
++	__s8	reserved[462];		/* Reserved room */
++	__u8	request_wq_mode;	/* enum ksmbd_wq_mode */
+ 	__u32	ifc_list_sz;		/* interfaces list size */
+ 	__s8	____payload[];
+ } __packed;
+diff --git a/fs/smb/server/ksmbd_work.c b/fs/smb/server/ksmbd_work.c
+index ad576683493f..33e930a62b56 100644
+--- a/fs/smb/server/ksmbd_work.c
++++ b/fs/smb/server/ksmbd_work.c
+@@ -11,12 +11,15 @@
+ #include "server.h"
+ #include "connection.h"
+ #include "ksmbd_work.h"
++#include "ksmbd_netlink.h"
+ #include "vfs_cache.h"
+ #include "mgmt/ksmbd_ida.h"
  
- static void copy_workqueue_attrs(struct workqueue_attrs *to,
- 				 const struct workqueue_attrs *from)
-@@ -5878,6 +5880,7 @@ int apply_workqueue_attrs(struct workqueue_struct *wq,
+ static struct kmem_cache *work_cache;
+ static struct workqueue_struct *ksmbd_wq;
+ static struct workqueue_struct *ksmbd_break_wq;
++static struct workqueue_struct *ksmbd_unbound_wq;
++static struct workqueue_struct *ksmbd_req_wq;
  
- 	return ret;
- }
-+EXPORT_SYMBOL_GPL(apply_workqueue_attrs);
- 
- /**
-  * unbound_wq_update_pwq - update a pwq slot for CPU hot[un]plug
-@@ -8001,6 +8004,7 @@ int workqueue_sysfs_register(struct workqueue_struct *wq)
- 	kobject_uevent(&wq_dev->dev.kobj, KOBJ_ADD);
+ static int ksmbd_reserve_iov(struct ksmbd_work *work, int need_iov_cnt)
+ {
+@@ -114,6 +117,57 @@ int ksmbd_work_pool_init(void)
  	return 0;
  }
-+EXPORT_SYMBOL_GPL(workqueue_sysfs_register);
  
- /**
-  * workqueue_sysfs_unregister - undo workqueue_sysfs_register()
++static int ksmbd_init_unbound_wq(void)
++{
++	struct workqueue_struct *wq;
++	struct workqueue_attrs *attrs;
++	int ret = -ENOMEM;
++
++	/* Reuse the queue on subsequent server starts. */
++	if (ksmbd_unbound_wq)
++		return 0;
++
++	wq = alloc_workqueue("ksmbd-io-unbound", WQ_UNBOUND, 0);
++	if (!wq)
++		return -ENOMEM;
++	attrs = alloc_workqueue_attrs();
++	if (!attrs)
++		goto destroy_unbound_wq;
++	attrs->affn_scope = WQ_AFFN_CPU;
++	attrs->affn_strict = false;
++	ret = apply_workqueue_attrs(wq, attrs);
++	free_workqueue_attrs(attrs);
++	if (ret)
++		goto destroy_unbound_wq;
++
++	/* Set the initial policy before exposing writable sysfs attributes. */
++	ret = workqueue_sysfs_register(wq);
++	if (ret)
++		goto destroy_unbound_wq;
++	ksmbd_unbound_wq = wq;
++	return 0;
++
++destroy_unbound_wq:
++	destroy_workqueue(wq);
++	return ret;
++}
++
++/* Called under ctrl_lock before starting listeners. */
++int ksmbd_prepare_request_wq(void)
++{
++	struct workqueue_struct *wq = ksmbd_wq;
++	int ret;
++
++	if (READ_ONCE(server_conf.request_wq_mode) == KSMBD_WQ_UNBOUND) {
++		ret = ksmbd_init_unbound_wq();
++		if (ret)
++			return ret;
++		wq = ksmbd_unbound_wq;
++	}
++	WRITE_ONCE(ksmbd_req_wq, wq);
++	return 0;
++}
++
+ int ksmbd_workqueue_init(void)
+ {
+ 	ksmbd_wq = alloc_workqueue("ksmbd-io", WQ_PERCPU, 0);
+@@ -125,20 +179,26 @@ int ksmbd_workqueue_init(void)
+ 		ksmbd_wq = NULL;
+ 		return -ENOMEM;
+ 	}
++	WRITE_ONCE(ksmbd_req_wq, ksmbd_wq);
+ 	return 0;
+ }
+ 
+ void ksmbd_workqueue_destroy(void)
+ {
++	WRITE_ONCE(ksmbd_req_wq, NULL);
++	if (ksmbd_unbound_wq) {
++		destroy_workqueue(ksmbd_unbound_wq);
++		ksmbd_unbound_wq = NULL;
++	}
+ 	destroy_workqueue(ksmbd_wq);
+ 	ksmbd_wq = NULL;
+ 	destroy_workqueue(ksmbd_break_wq);
+ 	ksmbd_break_wq = NULL;
+ }
+ 
+-bool ksmbd_queue_work(struct ksmbd_work *work)
++bool ksmbd_queue_request(struct ksmbd_work *work)
+ {
+-	return queue_work(ksmbd_wq, &work->work);
++	return queue_work(READ_ONCE(ksmbd_req_wq), &work->work);
+ }
+ 
+ void ksmbd_queue_io_work(struct work_struct *work)
+diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
+index 9fce93582eda..ef9fd66f3f7f 100644
+--- a/fs/smb/server/ksmbd_work.h
++++ b/fs/smb/server/ksmbd_work.h
+@@ -165,8 +165,9 @@ void ksmbd_work_pool_destroy(void);
+ int ksmbd_work_pool_init(void);
+ 
+ int ksmbd_workqueue_init(void);
++int ksmbd_prepare_request_wq(void);
+ void ksmbd_workqueue_destroy(void);
+-bool ksmbd_queue_work(struct ksmbd_work *work);
++bool ksmbd_queue_request(struct ksmbd_work *work);
+ void ksmbd_queue_io_work(struct work_struct *work);
+ void ksmbd_queue_break_work(struct work_struct *work);
+ int ksmbd_iov_pin_rsp_read(struct ksmbd_work *work, void *ib, int len,
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index af3d2a81157a..a376e2bed59b 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -539,7 +539,7 @@ static int queue_ksmbd_work(struct ksmbd_conn *conn)
+ 	/* update activity on connection */
+ 	conn->last_active = jiffies;
+ 	INIT_WORK(&work->work, handle_ksmbd_work);
+-	ksmbd_queue_work(work);
++	ksmbd_queue_request(work);
+ 	/* Negotiation can change conn->ops, finish it before reading another PDU. */
+ 	if (wait_for_neg)
+ 		wait_event(conn->req_running_q,
+@@ -580,6 +580,7 @@ static void server_conf_free(void)
+ 
+ static int server_conf_init(void)
+ {
++	WRITE_ONCE(server_conf.request_wq_mode, KSMBD_WQ_PERCPU);
+ 	server_conf.enforced_signing = 0;
+ 	server_conf.min_protocol = ksmbd_min_protocol();
+ 	server_conf.max_protocol = ksmbd_max_protocol();
+@@ -600,6 +601,12 @@ static int server_ctrl_handle_init(void)
+ {
+ 	int ret;
+ 
++	ret = ksmbd_prepare_request_wq();
++	if (ret) {
++		pr_err("Failed to configure request workqueue: %d\n", ret);
++		return ret;
++	}
++
+ 	ksmbd_proc_reset();
+ 	ret = ksmbd_conn_transport_init();
+ 	if (ret)
+diff --git a/fs/smb/server/server.h b/fs/smb/server/server.h
+index 28704174d8df..2a54102040f0 100644
+--- a/fs/smb/server/server.h
++++ b/fs/smb/server/server.h
+@@ -51,6 +51,7 @@ struct ksmbd_server_config {
+ 	char			*conf[SERVER_CONF_WORK_GROUP + 1];
+ 	struct task_struct	*dh_task;
+ 	bool			bind_interfaces_only;
++	u8			request_wq_mode;
+ 	/* AAPL model string for Finder icon, e.g. "Xserve" */
+ 	char			aapl_model[32];
+ };
+diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+index 3c38d4a1e9cc..0539afddbd0b 100644
+--- a/fs/smb/server/transport_ipc.c
++++ b/fs/smb/server/transport_ipc.c
+@@ -318,6 +318,10 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
+ 	    !memchr(req->server_string, '\0', sizeof(req->server_string)))
+ 		return -EINVAL;
+ 
++	if (req->request_wq_mode != KSMBD_WQ_PERCPU &&
++	    req->request_wq_mode != KSMBD_WQ_UNBOUND)
++		return -EINVAL;
++
+ 	ksmbd_set_fd_limit(req->file_max);
+ 	server_conf.flags = req->flags;
+ 	server_conf.signing = req->signing;
+@@ -392,6 +396,7 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
+ 			server_conf.max_protocol = ret;
+ 	}
+ 
++	WRITE_ONCE(server_conf.request_wq_mode, req->request_wq_mode);
+ 	if (server_conf.ipc_timeout)
+ 		schedule_delayed_work(&ipc_timer_work, server_conf.ipc_timeout);
+ 	return 0;
