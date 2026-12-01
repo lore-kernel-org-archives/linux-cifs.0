@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092011;
-	b=AAA1zY3fvr4s+HIrb5Bx9nnyq6fI2F+gf2qfThhIzg0Gza/+YXr1wlb+fvcLaYkrvMNc
-	 2El8lxAjMp2o7SrWAU7advqLSxUwMcUhFtBYaWzlzPblCSNlnMSBg+gHAP5vM01yH7AOL
-	 0MjcByzZM1UA12hTbaImAwetee5x+kyM1F8Di4uYtO6XICH2toTq46UFNbDa/yM3eVarK
-	 Crz81IlkKrqTUUD4TinL7ZE8lFuJ4P7Gz/9PHx5W8RlyChQyYZO+6mQKqnuuMqXSv7/Hc
-	 ojY83/aCmEHuiy9xoGPx0+ZG+VGvNPwIopSGwkFMuh6R7GS3EHYJrLFrSDgOVNgK65g==
+	t=1796094806;
+	b=sEwh1di00IhA6YomKZSCDVoPlr2ch9mz67Q/ZJ/uYpGHOFXZ2DEomwb5/jZ+PLoQKdn/
+	 X6kaNK05lDfjkVN3kWLvMUWi9cDT2KzvEobXsmArnE/G00hvA1Oue7bAkFl9sXayBXdj5
+	 /bNZgGTXcONcj+qw5Rl3JuiNnng0qgRhCcJvd+4J0QiVuZfcsDhcZYpt432NDpjqOvv4W
+	 26vnzjFPFIl3NO25X4fYnvzGBnRH/YP+BuA8OYBIxuz6upGROV0UR2Sa5eKA8EzMtRdJw
+	 sppjZ6vcEtCKK7/R+kUlsI1ywLFvaigqAae4SoMW3vHJ4k5zm8mEkI9KPkCzkrhT+dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092011;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lMGttAiS/sliiE85aipEPX+gZqkwDl8TOWD0X0qrXZ4=;
-	b=PsrKAlW1FHEfIcykKkb0GFUdqx5bQG0VTMigbFerErzGAylHXYnHEDlwOT0ihB5wqV6r
-	 FU7ja9V4sUwTXCNmaH2uPLtJwi4NjbQJn4aJ2K0Mss/X5yRmV81ITW/E/AyCBmZSvSGjE
-	 DHYW3NERapY2c5nlz/2G/bpY6MMqvl8kilzn/mWB+91WAOcIjN7b1dLCij0V4XDR/DSc5
-	 NdWA31xuvk6aov+YdAxIRhK3q3y6O1UEp7Atj2sJZ4ncZccwdyGrRjg4TmUv9YxUl5Xp0
-	 MLbgxaw2AlQDP9rJt+BrH63q9h4ZvAZOlOGyjN8xLLtKc39XSCUmC/kIwGo+pHaMnwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094806;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u8RfcELMeov5FTYu0Mi1Av89HK16QsUPRw/VgNGmu1g=;
+	b=WV6JhgPZeeJ16Fh7BaReoSYQRFsKTJD2b8XKrQtc96ipI2lfabgAv/iV5f3vf+1HIyvL
+	 SP956/dfHGSr9VMcTEM+TJqHyqimoghRV9HY+DnrUIAahcYPKicizqKLzv0JiZEv2ljXf
+	 DGwOn065Z9IDn4mIR2ZPPTjMbsgq35/dqi8+LTht1tQuY8fL6wHRkxkIYiyrTg2tfnSrx
+	 1Fcs7phOkPFXCNiOx49hJzO9q8EaoFQBnVmbXSuKI6AbnN+npuAnTuQs9K9D1cTH4xFSf
+	 5f3+Zm2iN26rrmIoDkRKTdq6AqxzPrPfcavlUDo9JiCATb8Ex+BtF+tKe8OuKLPBLew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrCBqedf;
-	arc=none smtp.remote-ip=209.85.214.195
-Received: from mail-pl1-f195.google.com (mail-pl1-f195.google.com [209.85.214.195])
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b="X0f/Z3iG";
+	arc=none smtp.remote-ip=91.218.175.63
+Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0C0606A32E
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 02:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB0C0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EAA606A339
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 03:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EAA606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrCBqedf
-Received: by mail-pl1-f195.google.com with SMTP id d9443c01a7336-2f0634667aaso43334575ad.0
-        for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 18:26:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092010; x=1796696810; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lMGttAiS/sliiE85aipEPX+gZqkwDl8TOWD0X0qrXZ4=;
-        b=KrCBqedfbhGQ+NnXA05zmnjCLoVBTR/nB2dI498O+Y7QjQEO1g84KYWFF6hfxX6Iz4
-         QYWnDaIPdTGFgwQKsEx86vmGFw5vd0UY/LkqhL+WOuVrtQ91UXQO7AnvGcs1Qar/VLBS
-         UO496HyRADinoqXb4vwM9qE5cDl+gi2jRD8QISBOEF+2dPgD8nHgXlYMEXv6ZjMiz7tH
-         0OYHjt/IAshLK9yUm2QgA4B3Ad6Q5fGiScSuHtJBlSa5GqutA+z0V2xqRZbzqB9+MHCw
-         gNZ7sfQjyOqmPrGTK7qIUKGjtHJalZ3/aG/0BctGzO+6caj+NbCibZKwbDqQljL8FbI6
-         +sAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092010; x=1796696810;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lMGttAiS/sliiE85aipEPX+gZqkwDl8TOWD0X0qrXZ4=;
-        b=qjzTZs9dsDQgroEbNxYMzLjWxDsj1wz7ZfnS4VrWTUZtZjnHUhTUjY+BrgqUtK8UO5
-         SOBKOy7lWBrff4Ed3Y4inicBEyWIIBbmtvLdx0RMudKS87gR0Woz67N5cGClfIRAMEjP
-         zDH8O+I4tmcG4bEbsVdX8jjbEvzLgaTWQdbU+j781LFvLcIlZ8dHsS3WQeMNzwFYdb7B
-         Y1JiTfMgfvSRA7EkpNkY0MK9PBTyb41jTc6uQ2jnZuMn1FTdx/vxavFU/eVlT2/J98xz
-         bjS29PJy2MpdvfjBTjjYZpAjn7hsHLm21jYjGh++FTNTShdj92wYX0yKiae6rGOkFjMn
-         v/Sg==
-X-Forwarded-Encrypted: i=1; AL+hErFnugrp9XWf1+7aY1lLzYHwMZfmBWUrL1Z5yY1kzKA4lyDH/lzCDKO/Hc3cL4Yw2jEl2QAf9qK88ium@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2F8ftNJGnSa61bA8grtO0ftQGD5kiCaTGtBOKj92EnTHSjBVA
-	MWuxSoBYewLT4Iq2Cdfp4oY6sgAx9BgdWv2+cE8Xi1IMhw2GcQbZQn9L
-X-Gm-Gg: AZFdTZd+eKEocImxQyMAkKafr7OlRhds0qSIjvy1GsHWEVg/jtKgp1Bv7g0/A4GeoNO
-	glJ33EwohkrP40GDDAfXhPIqS6NEYr2pYC8oCYGoYjx2WWrZNDgX/F8NZ+75xkOJoIb9aY5WP/0
-	8awMli1XMgF6EjqER1cD2eafCIHN4U+X4CLA7lhm1u5snbDxt7MGi+Yfio+VRfBS0lV1SPO+hcy
-	+hamDF74FIQzpTPtPxT03RQxJjfcYEd67q84F7k80fELUTm2ZCuJbOUI1DnYsY4mcZ84sdv7i+i
-	+MJjEn+HM8KgAy/JmpQ2kqJAmYSikNKiU5wQlP5PDx9mYIVSbHi3pgFdWIsA9VXSCtLBCgznFjE
-	6jRjmXzDmayvW7Qm+f7MpXTC/bYnrCWqrrQa1k3pSqSco7MFOlHJD6h28leCeuwjdo4juY9NKt6
-	nj9etY8F4ydX/e5S2DDyPyEvbF6lZqltMtylGmrK9W4xXcQlER06l26L8mgdIralu2SzL+1iWoP
-	FLAFqDM0VNlGQz4wPe97YLBdcnBpD/xwrkxQ/Jh/0/Ipb5P0TNkLmtenDpua6cu3BV0GyGRgb/z
-	Ec6xJCu+KCL6Ss+9A2Rj3GOJqgoSl39I+aoGsCc2igUsDhi6+e49YfFrOErAGg==
-X-Received: by 2002:a17:903:4b48:b0:2f1:2a68:11bd with SMTP id d9443c01a7336-2f12a681c6cmr78801315ad.6.1796092010016;
-        Mon, 30 Nov 2026 18:26:50 -0800 (PST)
-Received: from localhost.localdomain ([111.55.8.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0dc0ebsm169664845ad.33.2026.11.30.18.26.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:26:49 -0800 (PST)
-From: Hang Nan <nanx95726@gmail.com>
-To: Ian Bridges <icb@fastmail.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <smfrench@gmail.com>,
-	Tom Talpey <tom@talpey.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	linux-cifs@vger.kernel.org,
-	Hang Nan <nanx95726@gmail.com>
-Subject: [PATCH v2] ksmbd: reject a short NTLMv2 key instead of truncating it
-Date: Tue,  1 Dec 2026 10:26:41 +0800
-Message-ID: <20261201022641.4744-1-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129155607.1935125-1-icb@fastmail.org>
-References: <20261129155607.1935125-1-icb@fastmail.org>
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=X0f/Z3iG
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=i4n5BTgJ+GHICUHY8xX4Pzwx6hlnP83+ZJHRUc83WmE=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796094802; v=1; x=1796699602;
+ b=X0f/Z3iGZINO0j2f78bxpV713OQzA1aqgcE/riEW/Rw31CWdWDwlTCk7KI0SoQ5XNdHs3EfI
+ kLD4kZARBeBLksUjuJ+Z1aGzjmWbfdi2asIJPufXtAyo9jnmc0fvf7AeCUf6NOCSL5tp2fNW5Cf
+ E2ex9wWh0Ljb1gRxYK7i+aLzkwqFXAgamBGo4OElBHm0S3rDI9mzQXJMPWvSLfII4FbWl+e13b7
+ 2BnxkDI2G3rE7H1NmNa6oeOI74Uaitc5T51HlTQyjeb2fUyUXZAI0qWz3P3UWOjU6Earlg3Uum7
+ SrGjXqFJ+YonnGMpHHbjN/bLZVvfTcXF1Ufa3lUyvwDxQ==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 50734dcdbe0ec340;
+	Tue, 01 Dec 2026 03:13:22 +0000
+X-Mizu-Trace-ID: 50734dcdbe0ec340
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8116c0dc-4eac-486d-ad6a-f676d5400187@chenxiaosong.com>
+Date: Tue, 1 Dec 2026 11:13:13 +0800
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,83 +60,89 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ksmbd: fail FILE_CREATE of a named stream that exists
+To: Ian Bridges <icb@fastmail.org>, linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org, tom@talpey.com, linux-cifs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201022248.2167102-1-icb@fastmail.org>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261201022248.2167102-1-icb@fastmail.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ksmbd: reject a short NTLMv2 key instead of truncating it
+Sashiko's comment seems valid: 
+https://sashiko.dev/#/patchset/20261201022248.2167102-1-icb%40fastmail.org
 
-calc_ntlmv2_hash() feeds CIFS_ENCPWD_SIZE bytes to
-hmac_md5_init_usingrawkey() whatever length the daemon sent in
-LOGIN_RESPONSE.hash_sz.  A hash shorter than 16 bytes makes the ksmbd-io
-worker read past the passkey allocation, and hash_sz 0 allocates
-ZERO_SIZE_PTR, so the copy reads from 0x10:
+We can also include the following changes:
+```
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3690,7 +3690,7 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, 
+unsigned int buf_len,
+  static noinline int smb2_set_stream_name_xattr(const struct path *path,
+                                                struct ksmbd_file *fp,
+                                                char *stream_name, int 
+s_type,
+-                                              bool *created)
++                                              struct stream *stream, 
+bool *created)
+  {
+         const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+         size_t xattr_stream_size;
+@@ -3704,8 +3704,8 @@ static noinline int 
+smb2_set_stream_name_xattr(const struct path *path,
+         if (rc)
+                 return rc;
 
-  BUG: KASAN: slab-out-of-bounds in __hmac_md5_preparekey
-  Read of size 16 at addr ffff888007cdf8c0
-  Workqueue: ksmbd-io handle_ksmbd_work
-   __hmac_md5_preparekey
-   hmac_md5_init_usingrawkey
-   calc_ntlmv2_hash
-   ksmbd_auth_ntlmv2
-   smb2_sess_setup
+-       fp->stream.name = xattr_stream_name;
+-       fp->stream.size = xattr_stream_size;
++       stream->name = xattr_stream_name;
++       stream->size = xattr_stream_size;
 
-Padding the key down to hash_sz is not a fix: HMAC-MD5 zero pads a key,
-so an empty key is the same key as the all-zero 16 byte NT hash, and any
-client can log in with it.  Ian Bridges reproduced that with a ksmbd-tools
-entry whose password field decodes to no bytes ("alice:A") on
-ksmbd-for-next 4543a3349127: an NTLMv2 login using the all-zero NT hash
-succeeded for a normal, non-guest user.
+         /* Keep the existing xattr's case for subsequent writes and 
+removal. */
+         rc = ksmbd_vfs_casexattr_len(idmap,
+@@ -5291,13 +5291,20 @@ int smb2_open(struct ksmbd_work *work)
+         }
 
-Guest accounts never reach calc_ntlmv2_hash(), so there is nothing to
-preserve for them: refuse the short key and let the login fail.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
----
-
-v2: reject the short key instead of truncating it, after Ian's review.
-
-Truncating the key to hash_sz does not make the login fail: HMAC-MD5 zero
-pads its key, so an empty key is the same key as the all-zero 16 byte NT
-hash and any client can log in with it.  Guest sessions never reach
-calc_ntlmv2_hash(), so there is nothing to preserve for them.
-
-Thanks to Ian Bridges for the report and for the ksmbd-tools reproducer.
-
- fs/smb/server/auth.c             | 4 ++++
- fs/smb/server/mgmt/user_config.h | 5 +++++
- 2 files changed, 9 insertions(+)
-
-diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
-index 0c51ca0cb14d..eafca0038378 100644
---- a/fs/smb/server/auth.c
-+++ b/fs/smb/server/auth.c
-@@ -79,6 +79,10 @@ static int calc_ntlmv2_hash(struct ksmbd_conn *conn, struct ksmbd_session *sess,
- 	__le16 *uniname = NULL;
- 	struct hmac_md5_ctx ctx;
- 
-+	/* a short key would be zero padded by HMAC into a guessable one */
-+	if (user_passkey_sz(sess->user) < CIFS_ENCPWD_SIZE)
-+		return -EINVAL;
+         if (stream_name) {
++               struct stream stream = {};
 +
- 	hmac_md5_init_usingrawkey(&ctx, user_passkey(sess->user),
- 				  CIFS_ENCPWD_SIZE);
- 
-diff --git a/fs/smb/server/mgmt/user_config.h b/fs/smb/server/mgmt/user_config.h
-index e116b2ee9917..4011bf3b6d65 100644
---- a/fs/smb/server/mgmt/user_config.h
-+++ b/fs/smb/server/mgmt/user_config.h
-@@ -46,6 +46,11 @@ static inline char *user_passkey(struct ksmbd_user *user)
- 	return user->passkey;
- }
- 
-+static inline size_t user_passkey_sz(struct ksmbd_user *user)
-+{
-+	return user->passkey_sz;
-+}
-+
- static inline char *user_name(struct ksmbd_user *user)
- {
- 	return user->name;
+                 rc = smb2_set_stream_name_xattr(&path,
+                                                 fp,
+                                                 stream_name,
+                                                 s_type,
++                                               &stream,
+                                                 &stream_created);
+-               if (rc)
++               if (rc) {
++                       kfree(stream.name);
+                         goto err_out;
++               }
++               /* Only an opened stream may participate in 
+delete-on-close. */
++               fp->stream = stream;
+                 file_info = FILE_CREATED;
+         }
+```
+
+On 12/1/26 10:22, Ian Bridges wrote:
+> --- a/fs/smb/server/smb2pdu.c
+> +++ b/fs/smb/server/smb2pdu.c
+> @@ -3712,7 +3712,7 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+>   				     xattr_stream_name,
+>   				     xattr_stream_size, xattr_stream_name);
+>   	if (rc >= 0)
+> -		return 0;
+> +		return fp->cdoption == FILE_CREATE_LE ? -EEXIST : 0;
+>   	if (rc != -ENOENT && rc != -ENODATA)
+>   		return rc;
+>   
+
 -- 
-2.56.1
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
+
