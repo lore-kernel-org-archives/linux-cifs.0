@@ -1,123 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098243;
-	b=FoxsmhdNIsuQeYKn359wT0QyZqOADesLj6WsgAvYgLxfsl89hzhYoIUMLxxABWHtroH4
-	 oS+anxjrJm1aYl5YnxkFRTR/E9uAzbHkpDghdpi4hWoHHDmM0HQBcgRxKRVRcORrvr9Og
-	 jRF6a6F+VcyiMTaCvHe89T+k5alMyzoD4Lp9hqrXWaBtaJPavUJ6apdg4NloIRtn6Vr9s
-	 iUfMqw8uollMaoXKAed0uAkz8CqazuWt7kc8VsmnuoSX4NR+rxpkXn2AEm4KEtMXbckmn
-	 G/cmbDMTpc2OuXwcWZgEH5Xy688p/pubvpNA9rrLWr1ku1rZht+wIVeMKCndsXEWY9w==
+	t=1796102885;
+	b=JjPSqcOwvBbCNQJ10ikD3Hyugg8DklWqeGf9n6/UHqE60SNzRQPHTqihyzj6f+ZE3kBi
+	 jJSl8HxpQVSuH7LbAFkWJqEGBGAKpoCanvGlxYgzat2472L43KVK9aUekEVpY1B0koA15
+	 v7/x6l3v5nnRGK/TIfFwjxPzSTTMdSNWLo8ovhcqAeSqrWseOqwn0yCEMWdtyg90thJBR
+	 Zv8tVJrtVzGrTVkalClEOuLUv1UD2SAfMMKNxWRn6jjCWrgcv47vpG3zjUpJi2zAVHgqv
+	 vXdfoU/Q1Dhnn+ewI9CKsbxNWqpseUC0YahejW9/w0neXprtxVh0FeTcjk74JtsNfyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098243;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4/RkFT6wI=;
-	b=nDvEknODD1yJAMYK5Aimg39pOqsLpM1f7ZANS4egQHcmnkYOZauZBPw4AlL5XVa6Bcql
-	 3O4WP9x2WFdgz0PcwmqlHXmuuv4YeCO9BYsGcxiitcKFAe+VKl62Wr6pJdrQyhT9SxXV3
-	 BT/WlP6OJDXnRCDcvUWrme4NV4MG8GNNi1VG+Pw9ktGee/zGjhqrU7AY0jKrVJJbTReI2
-	 WF5L2nEfcUfoisvqLVwyQ7MsFxkB54UFVSoq4iw0QrBxjEx2U7hv8IHxUpjW0KwG+vnWr
-	 GODe58QPqucOBmFGSBhhoS+oUhB0s4yAZO6trLljYEGX8G5sWMrPglTRysr4p+q3lHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=92/sIjXzDZ3H315UKdP5unuU6foNr8e8lr/ygZli0L0=;
+	b=xCz3xmxgrwc7yUY882NacYwQ5PemDgEn2/lkJsExLYeJxPekTfV288CfcRIeofEObTK2
+	 anZytiyBMhmjSpwLNWDYFXi6sv1l5091jk8h5QAzdCwfDnHue5wCXM4nU9QiSfGCEl9d6
+	 dUguehXYZMA3barQ5rRhyc7rxhRHGLX/bDowzXG2g+ItEJ7kxv5BSUwfeot2ZQjXEhN4+
+	 9VFuG3g3zNq40ww29bAt0QhXFLohsuqSwZotXN4nrHOBQzSFYmufR5P3+FblX/9Xkabjf
+	 i0qSlOSrVpuN36xag4GL+tadfqFTQGDvu6QM3LUuZRdaV3KRlgdiHh7p7nn1ALmTCEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9xd1Wuf;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A113606A325
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 04:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A113606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D20F606A325
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 05:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D20F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 31AE5140090D
-	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 23:10:42 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 30 Nov 2026 23:10:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQR
-	YC1LLWhYs3juX4/RkFT6wI=; b=d5SZir3HdRxHBeQZSXtZaz74Hun4n3uBjRntr
-	vAHisrG4a//oxcHDEQYydXGHLB5giJvY41ALIw+oRZ6y+0Ok9jSDeuLJq7aEuFYQ
-	sw+MAY7NQgKdRbvP56rV8SmA4Xxr8CpSvsJCKjuYedP9L7PULE2nxkRA7d5Tfwbm
-	6RRFGLXCN8//odB8iwB6HyQuWICMTxQKEjm6oOhpG4+SGj5VOR5+oNbNFrhDXQy7
-	xqqBV7ENP9eDvOEgA/MxTDMt6fh43+Y22a2gZfWo0CWsFhi1K6SMfmVSx/AxdZSK
-	/iakQ3D1Pcpely2dAAQ2lqE+T8sKYCFWQIdW7eUaEJ556KPtA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4
-	/RkFT6wI=; b=swzBnofGz41fVPIPBAn6p3rxCQumgXtBUM8oQqWlWHBMyZrNYMg
-	eEnmIb6ypAlE9lM9gGdq+wHMxX/yewLKQZt8Esg4uv4NkFdtrCpagSXvzRUqCoY+
-	t1ZfZmONAb5hbU3wFdd/u9PW0TpBNiKMSpGL03AH2rC7mYDi1Qv7Bc+YsItC0NIF
-	v4XvP2Afw9I2kUwBLDMGBAOLBkzR+7LLRyBeFJjImm0FoMk6tV1HlobezlbEN7Qn
-	KDrqWjn4EyZMJHqJw8y9tOfYe22is7jBG4kFhQErnJCz2YRdROt0321bASTbJsfG
-	yC31NdmkR2BibC/2ekUbJ/lvayvKn/SNqUQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796098242; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:GszWynHttYfa+WEOy3ldPLaWZjncSpFScOExyVm0LCfnrAW
-	3KfcX9JBw2qSUb7O5NFlfDtoZncjQNLLerWcR7PdtjfCR4xbpT/5gMWSj6B6lbum
-	Vq7SLKMq4E1a9FNffG9SKqcoGGBMQy2Zq1jj4QrvL5cvg0vwfx1RtA5era1ewtCy
-	k4OHEiRnTFDnesH8Gs/uGH9idwovM1xKZhLrMIaKhWH+q7Fw4QfuUQiPVCiOEbcf
-	ZV/AZSQ01f3BObMi82G+AN5lo2l1ur6/Y/xQVMpxZ3i8te0lIllVzWCD6Q703kBI
-	8pS0PPuRDIk3i7n0SFkwjbdvbhYkXmJnfdsTvcQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:OKvC4eB4IKEa3FiZxiJZAFmOsskz+oM2v1BXRslB2gs=:nQKKlRjX8a6Vei44krmQHdOaml2vTHCb+n3OiDL2vXY=;
-X-ME-Sender: <xms:wUgOaz4VX_stuBhHk4LrCPgoh30kJEXW4oT5FBtth1ehL424bgkb6w>
-    <xme:wUgOa5V1W982MDV9hUKzc3De7DKNs7YwRp9kgMBZjbhHQ1fMrNcD43K1Ph7C8SK1j
-    2n9tfYLrTjO9Vx3Y57KCN33WEyIaNmtVR9_E6ximANoiglef43AKW1n>
-X-ME-Received: <xmr:wUgOa7Lq96nYgujqbamxqiHAreEqnlBpHkMUFwCA_t7CaqxY8yDY1xc8k8pKJ9_9>
-X-ME-Proxy-Cause: dmFkZTGbBgigbhNT0onm82nocu7gz+HE+VtNkvHi94NAL1fhW6LQakJulW1fuoyl0YZlX0
-    PFRw6F/dpcPJbkwZQuEj1yYULR3+u6DJ1vu6RfPkHbNEd5bg7Niy546iH6Gf4CBqyZa9yB
-    r2LXGoub+utqgVqsiB9VKtbkPyTj+fG4eon1My9CuLPHIw6fpn1jrqdZVhJ/5eBC/QdwLC
-    JCFPOLPApMUPT2UyIMf93AeLoDGgSKQ2KLnq0WaIfRGIKqtrN1wkxD4vOmauuQc7Wee6Z7
-    BEBwsdHHNXLoz4pRryH17iWUHlUoBKSg5TdAqnA+sQldROw7XUcXNCsgJMPv6HIQiJnTs/
-    JV8+ImCy1yiK5SKzMG25SiEXqb34G9vY1ziTlTj7Tgzs4jjdPaW5ltpuG+mxMI+gVVylvB
-    /JimU+NYAoF9aTOoIGxJlhTNZNvxVKzjUdlHoryW3l+Ktv0Si0U1u3KshN1ldwC6kKnA4Z
-    wUy4gs5QuCaItRY5J5Fv+2VurP5cEL5qUl0ki2lG9TwyJRdtuWzRggGlwHHMk4rrFGM/Rl
-    W8q+lhXZc3suk5WB4PUZEYk1LLsUEAF9BfpQBjJsrBf3ntgisQ41EPoSpgFf0HLTvcquwl
-    SQ+m9VoWW16yAyXOHc0zTl/LXSkp0xIcwimeWncYmAWPDoRQRYwKW0YT3STA
-X-ME-Proxy: <xmx:wUgOa7vATku2R5zBJUzsMjPozpEOFH9TeLPJB-d6u8DB1o7tz9IAQQ>
-    <xmx:wUgOa4JKuhuWjMog85Gj0cROQ7nQiX9aHMbxUCaTq0yGVAuBDxbsKw>
-    <xmx:wUgOa7OGj8kJXXVJc7DfvzOaH5o-iH0GlNG0p2QV65MLDDOCSJEitA>
-    <xmx:wUgOazUEQ4ihXmL-D8T5kObz8GmlFe24PXqSQlzh-f5p-TeuhaC44Q>
-    <xmx:wkgOaxlXlqr54YV6YfGcUn6j704jYVj0Bz0s69u1sXYP4HpQkLrfBBOb>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 23:10:40 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	gael.blivet@gmail.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9xd1Wuf
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-384d0550c71so5497003eec.0
+        for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 21:28:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796102884; x=1796707684; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=92/sIjXzDZ3H315UKdP5unuU6foNr8e8lr/ygZli0L0=;
+        b=d9xd1Wufzrutz44LE7/Ys4OcQYoh6sDbqhvpjt1hpy42AL22bNsR+EuEMRdpivlzsD
+         AqzBnnXER4byeR6Ur0wo5VrRjuHL40x5lVrDw0DCDWPWRZhLBopIWHtnvTlujAEA8Ln+
+         wvrEL4mCgKeWpEzIN/A/WVkdlzkq61EQpBIeHTy8CN+k9m0vhW8mrWJAhzsWhPrqBZrl
+         3mHiDcP0HD3tfPQLf65gTfWSVkPDhq/I1ee/RIm8fn8XiqMRVe7GB9d6I+d9pTEGHBso
+         RUc40Sv3nJWKhypPp9C1KoJ4ku0lfd43l2JJd/mGnHMTem04poz1CfB8c1C7t3/MFCvS
+         u03Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796102884; x=1796707684;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=92/sIjXzDZ3H315UKdP5unuU6foNr8e8lr/ygZli0L0=;
+        b=f/JjLPgLMYfWtMpNd+AEJvr0RfljAU0mvNfVKlLOnlEZmgBWbH8IFhjqaBrysz7XaI
+         Hed/XmWnTrUsrKXsP60GIhaCwzctvrJfWM7lqm1jF4HVQJB3bjLd/XNv69ixoHMFpAmv
+         7LKAlAkKxs1PoFqQ+H6cqKMHPcBDQPdZGiUWMHoyoOwjTfCg7+ynwMxbkyrMOvrBIClz
+         9nOC09zO4f/S1wY9qL1jwjEZPi5ZSd0kxLascUMG+U2hBEALqnDaDnfxRmZnvxvRLqR+
+         b8sN//uHBhaVUNMnphRDa2YxGU/D/4zSFcag+0vr7wtVtLh5pH5hN0qYxBqFBCDyfwP9
+         5WEw==
+X-Forwarded-Encrypted: i=1; AL+hErEt9yTMZ1ULdFhyBNBc4wWqe5GbQaukrV6Wq1qtXTZbElJ501BHf58jUg40bAVQaP/+t+i8ibkTW4xt@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Zi/0wFXBl5t2Eyb5Theu+CvC5v/LT7Ehers59o8ap8rDrijKL
+	LFhzsyCVnC5dCb5hPRJdIt0992oq2x2SFcE3XqZZbZVLiXWJtCazd8yA
+X-Gm-Gg: AZFdTZd49Elhh03WtLQuvi5EHVwVNae4J+sS8Qg3bSnvD1PiwFpR/PPimT0AuAc/GfD
+	shJXDESkOK+atn9espBfsXz+rHDy98szqoB5n7+USIz6INgBXhWRjwmvELKPjYBGmASjrbGcFnv
+	IHzjgIoPz3klQiM6qfBBiuMNHFdRoAyU9OpCItU5bOHFMNiHNfNONJSeg3ZHrUaQHuK3tju5Gi9
+	ljE8Duk6pILEOunivlITr6KLelcpmHSs2wGnB/Re+hRFI8gIVMAfsmmWoM47C8SWELeKZ02SyTL
+	5orj8Dv10aAaGvLsMLH1s2rm8eVMg+SC3qcaN2ahcNhanAsQZ8E1CDvcc3u+pKO5ugxQHcXvydW
+	QUxN+gaw3e01ggPsKIEm+fZK7FjRp46228FHPUtPOZBtLxqkSRcpWSpYAjpBt3oWcU7yoQGhJM7
+	Y6oqv5TLlQ8x6zLH16CCT40PSuQl4TBF8wE0MJ8PJy51ysvrDE0Uc+3ZvNmlsofGDe7khERfXD2
+	EF9l6nI/2vhG6gx1EYEfKpGadLcE+CdQXinZRFYMgexZQoXuzWHVBtMmqtQxSlBAl0fYyVIskwf
+	ApxOSy1s5xKcJ6BL16EpdXYJ3yS0AYGmBXVPfv39
+X-Received: by 2002:a05:7301:4718:b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-3856e63b224mr34763261eec.10.1796102884113;
+        Mon, 30 Nov 2026 21:28:04 -0800 (PST)
+Received: from localhost.localdomain ([111.55.8.72])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm104691970eec.23.2026.11.30.21.28.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 21:28:03 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: Ian Bridges <icb@fastmail.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <smfrench@gmail.com>,
+	Tom Talpey <tom@talpey.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
 	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: delete only the stream whose handle has delete-on-close
-Date: Mon, 30 Nov 2026 22:10:29 -0600
-Message-ID: <20261201041029.2181504-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	Hang Nan <nanx95726@gmail.com>
+Subject: [PATCH v3] ksmbd: reject a short NTLMv2 key instead of truncating it
+Date: Tue,  1 Dec 2026 13:26:47 +0800
+Message-ID: <20261201052647.10672-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201033612.2177557-1-icb@fastmail.org>
+References: <20261201033612.2177557-1-icb@fastmail.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -127,140 +103,83 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A delete-on-close open of a named stream sets a flag on the inode
-instead of on the handle. The next stream handle of the file to close
-takes the flag and deletes its own stream. So when another stream
-handle of the file closes first, that other stream is deleted, and the
-stream that was opened with delete-on-close is kept.
+calc_ntlmv2_hash() feeds CIFS_ENCPWD_SIZE bytes to
+hmac_md5_init_usingrawkey() whatever length the daemon sent in
+LOGIN_RESPONSE.hash_sz.  A hash shorter than 16 bytes makes the ksmbd-io
+worker read past the passkey allocation, and hash_sz 0 allocates
+ZERO_SIZE_PTR, so the copy reads from 0x10:
 
-The stream is removed with the credentials of the closing handle. A
-user who cannot write the file can open one stream with delete-on-close
-and make another user's handle delete a different stream on close.
+  BUG: KASAN: slab-out-of-bounds in __hmac_md5_preparekey
+  Read of size 16 at addr ffff888007cdf8c0
+  Workqueue: ksmbd-io handle_ksmbd_work
+   __hmac_md5_preparekey
+   hmac_md5_init_usingrawkey
+   calc_ntlmv2_hash
+   ksmbd_auth_ntlmv2
+   smb2_sess_setup
 
-Record delete-on-close on the stream handle, as
-FileDispositionInformation on a stream handle already does. Deleting a
-stream never removes the file, so delete-on-close of a stream no longer
-makes a new delete-on-close open close the disconnected durable handles
-of the file.
+Padding the key down to hash_sz is not a fix: HMAC-MD5 zero pads a key,
+so an empty key is the same key as the all-zero 16 byte NT hash, and any
+client can log in with it.  Ian Bridges reproduced that on ksmbd-for-next
+4543a3349127 with such a truncation applied: with a ksmbd-tools entry
+whose password field decodes to no bytes ("alice:A"), an NTLMv2 login
+using the all-zero NT hash succeeded for a normal, non-guest user.
 
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
+Guest accounts never reach calc_ntlmv2_hash(), so there is nothing to
+preserve for them: refuse the short key and let the login fail.
+
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Hang Nan <nanx95726@gmail.com>
 ---
-Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
-opened named streams of one file with and without delete-on-close, as
-the owner and as a user who cannot write the file, and closed the
-handles in different orders. On the base, the first stream handle to
-close deleted its own stream. With the patch, only the streams opened
-with delete-on-close were deleted, and FileDispositionInformation on a
-stream behaved as on the base. smbtorture gives the same results as on
-the base, and KASAN reported nothing.
 
-This patch was developed with LLM assistance.
+v3: only reword the paragraph about Ian's reproduction, which happened with
+the truncation applied rather than on ksmbd-for-next alone; add his
+Reviewed-by and Tested-by.
 
- fs/smb/server/vfs_cache.c | 41 ++++++++++++++++++---------------------
- fs/smb/server/vfs_cache.h |  1 +
- 2 files changed, 20 insertions(+), 22 deletions(-)
+Truncating the key to hash_sz does not make the login fail: HMAC-MD5 zero
+pads its key, so an empty key is the same key as the all-zero 16 byte NT
+hash and any client can log in with it.  Guest sessions never reach
+calc_ntlmv2_hash(), so there is nothing to preserve for them.
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 7db0a52dd4ae..a71a5de17653 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -29,7 +29,6 @@
+ fs/smb/server/auth.c             | 4 ++++
+ fs/smb/server/mgmt/user_config.h | 5 +++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
+index 0c51ca0cb14d..eafca0038378 100644
+--- a/fs/smb/server/auth.c
++++ b/fs/smb/server/auth.c
+@@ -79,6 +79,10 @@ static int calc_ntlmv2_hash(struct ksmbd_conn *conn, struct ksmbd_session *sess,
+ 	__le16 *uniname = NULL;
+ 	struct hmac_md5_ctx ctx;
  
- #define S_DEL_PENDING			1
- #define S_DEL_ON_CLS			2
--#define S_DEL_ON_CLS_STREAM		8
- 
- static unsigned int inode_hash_mask __read_mostly;
- static unsigned int inode_hash_shift __read_mostly;
-@@ -463,11 +462,18 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
- {
- 	struct ksmbd_inode *ci = fp->f_ci;
- 
-+	if (ksmbd_stream_fd(fp)) {
-+		/*
-+		 * Set only by the initial CREATE and read only at final close.
-+		 * The opener holds a reference, so the read cannot race with
-+		 * this write.
-+		 */
-+		fp->stream_del_on_close = true;
-+		return;
-+	}
++	/* a short key would be zero padded by HMAC into a guessable one */
++	if (user_passkey_sz(sess->user) < CIFS_ENCPWD_SIZE)
++		return -EINVAL;
 +
- 	down_write(&ci->m_lock);
--	if (ksmbd_stream_fd(fp))
--		ci->m_flags |= S_DEL_ON_CLS_STREAM;
--	else
--		ci->m_flags |= S_DEL_ON_CLS;
-+	ci->m_flags |= S_DEL_ON_CLS;
- 	up_write(&ci->m_lock);
+ 	hmac_md5_init_usingrawkey(&ctx, user_passkey(sess->user),
+ 				  CIFS_ENCPWD_SIZE);
+ 
+diff --git a/fs/smb/server/mgmt/user_config.h b/fs/smb/server/mgmt/user_config.h
+index e116b2ee9917..4011bf3b6d65 100644
+--- a/fs/smb/server/mgmt/user_config.h
++++ b/fs/smb/server/mgmt/user_config.h
+@@ -46,6 +46,11 @@ static inline char *user_passkey(struct ksmbd_user *user)
+ 	return user->passkey;
  }
  
-@@ -478,10 +484,9 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
-  * the entire file's data along with it.
-  *
-  * This is tracked on fp itself (stream_del_pending), not the shared
-- * ksmbd_inode: the inode-wide S_DEL_ON_CLS_STREAM flag used by
-- * ksmbd_fd_set_delete_on_close() can't record *which* stream should be
-- * deleted, so if a different stream handle on the same file closed
-- * first, it would delete the wrong stream.
-+ * ksmbd_inode, so that closing fp deletes only the stream that fp has
-+ * open. Delete-on-close of a stream is tracked the same way
-+ * (stream_del_on_close).
-  */
- void ksmbd_fd_set_delete_pending(struct ksmbd_file *fp)
++static inline size_t user_passkey_sz(struct ksmbd_user *user)
++{
++	return user->passkey_sz;
++}
++
+ static inline char *user_name(struct ksmbd_user *user)
  {
-@@ -616,20 +621,12 @@ static void __ksmbd_inode_close(struct ksmbd_file *fp)
- 	filp = fp->filp;
- 
- 	if (ksmbd_stream_fd(fp)) {
--		bool remove_stream_xattr = false;
--
--		down_write(&ci->m_lock);
--		if (ci->m_flags & S_DEL_ON_CLS_STREAM) {
--			ci->m_flags &= ~S_DEL_ON_CLS_STREAM;
--			remove_stream_xattr = true;
--		}
--		up_write(&ci->m_lock);
-+		bool remove_stream_xattr = fp->stream_del_on_close;
- 
- 		/*
--		 * Per-handle delete-pending from ksmbd_fd_set_delete_pending()
--		 * (FileDispositionInformation on this stream) -- separate from
--		 * the inode-wide flag above, which only ever meant "some
--		 * stream on this file" with no way to say which one.
-+		 * Delete the stream of this handle if the handle was opened
-+		 * with delete-on-close or marked delete-pending through
-+		 * FileDispositionInformation.
- 		 */
- 		spin_lock(&fp->f_lock);
- 		if (fp->stream_del_pending) {
-@@ -997,7 +994,7 @@ bool ksmbd_close_disconnected_durable_delete_on_close(struct dentry *dentry)
- 		return false;
- 
- 	down_write(&ci->m_lock);
--	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_ON_CLS_STREAM | S_DEL_PENDING)) {
-+	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_PENDING)) {
- 		list_for_each_entry_safe(fp, tmp, &ci->m_fp_list, node) {
- 			if (fp->conn || !fp->is_durable ||
- 			    fp->f_state != FP_INITED)
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index bc1955b87855..7253b1296a67 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -150,6 +150,7 @@ struct ksmbd_file {
- 	 * was actually marked for deletion. See ksmbd_fd_set_delete_pending().
- 	 */
- 	bool				stream_del_pending;
-+	bool				stream_del_on_close;
- 
- 	unsigned int			durable_timeout;
- 	unsigned int			durable_scavenger_timeout;
-
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+ 	return user->name;
 -- 
-2.47.3
-
+2.56.1
