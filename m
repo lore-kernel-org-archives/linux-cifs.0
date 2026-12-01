@@ -1,68 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095724;
-	b=0sbQpJiHGLgpbPEadUgQUOS0+jmHcNmtnNfgXiOHN2C2JAGnuHL5fGnWTSdrVKBChAFx
-	 Xc3svjOALVWRk/Q2M+nrB/TClE1hz/z0B+8dCKeqZR7GDNCCUK0UGUP/bPOHujosGPEUU
-	 uwPl/uYgjDciaxEajbVZQzybGMY/F/xqhOPWVfRdVf4LHIl9b9XCIjsi6KlC2If0KYPHn
-	 XGfNaxLdzp8enic5DAVz/eJwrd1XQ5VyQzYorWNR604Vfw0H7R5ZpJgdilEbhrKtzaKA5
-	 VQ/H0njpFhzPwQuXhNPubDtDalfiZqf4I54fHkHmJ2aDdtq/b6kMRs0WbUldi/ElzWA==
+	t=1796096184;
+	b=piUr50lUHQFgSsbf0aqCJQLDIkTwQSGaEmmpR5xU+ih2Z6cwpVb4e6AN7jdZl0d64JW7
+	 YS0GkTMoX0IQQ6Is3vMdXCi5PMbYQ15n05KBvRIxIj4nRPotEuke/HbZMpSOsYAgR3Pjy
+	 f/TWorlNIGFTYiN8SeGkdNjEjJ49GsVC5VDvESN0wSrEyTITZdsji02JrPTo3GdAO14Ab
+	 tv7OgViKQEOjIYTsj2gS2rF9sz4Yo+MYGi/dJuDiETZ3WwBqviIky1hQN7FZvHr0QZ3z8
+	 FnlF4fFwrghuDimgnpnY/tkglKkBERnECqafOS0Vq/yNc2iSHgg3SXHnlHivtrwweCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095724;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PaopyQkxuUoFl6TnryeSk+W6ejy5d3+xn0R4RJo8HmY=;
-	b=gco7ozu7ynFxvV20IoFgO/UAUgHjjSM7lBJvSzEi7OqmcqnT9c7IukYFBYY4oOHm7KzM
-	 BYXgDGjotuNkJjw9iCNE4wx+WYR8dL7nJEBrlIyxNJwcZ66nQNTNotlgqmuQ2rrS6AdNU
-	 dNDIRBmJn8J+dDt9DBmqy2AvZIW6awOzSbonvEh+Cr/dhiyhinpkwFjdc4rBdYT7TKwB4
-	 +QoQ7r6z+cbbgU5o9Wg8ytXMXYRgSyucfN3nwBpvFr6s6GkWuPCtli5DvnvDryduST2Oj
-	 E9HHXacE+XIkhBhQ0+0Gv2mzxRHo7d0W4CN7TNl3lOQtrDuHiSvMi5fg7pF8tgECGHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096184;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=x8onjYX4+1fDgg0bx1zJoeV0H6IUa47zus6nohz3QA0=;
+	b=JX+ZTgMwkvsF3yYk6sIYU8mxYlJ+sBnshts57b2yXPTIJ3lFxzs7iCuWZCxB9r3/ZPZZ
+	 UFHgDEf695Wk2boICyeqj0+8bXHcfUA4BS3srk8R3p6pTBY8cQIf8hoWoLlP7UntVRAdk
+	 Dn1Q/kavsCFZs1zcpKaF6ND2qRlQ9n9WeAG5pfvDR4y0UYZTL26eEiN4mHH5v7xs3uPZa
+	 ZQoOP2nXXn4gWF8b3Za+066vG5URsnDeIczG22vA/EFxlpHzWHw7pm1wI+4l9VW0KJgKF
+	 bzk5WjXYBVB9F20D0VGrJ2gRiRIdurM1E//KjskZHxNmvOgaqaIQDL9MrKoEMHFgNDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h;
-	arc=none smtp.remote-ip=95.215.58.6
-Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=Ye6L0708;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qWIIgNYE;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1082606A31A
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 03:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1082606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BBC606A31A
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 03:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BBC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dtE5pHq5F/H/iqq6BTuhbw17VXXzPOEG8e07B3p/HiA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796095721; v=1; x=1796700521;
- b=CMRMRk3h/rILLuAI0Ymxi2iujq9GDWJLCD0GtXdZWEMLIOW8nic6nk0iZsmfLn61YDQffpQN
- J2NNWOQol5L8zRn/zyC98TQfuWh4MVmLCntUs49kiiosjIMl9+mOkCqYeW0krdXL141+2hlVfU9
- VR3CmZZmS3EizO+BZuLbESF0=
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e9851b7bdeedc93;
-	Tue, 01 Dec 2026 03:28:41 +0000
-X-Mizu-Trace-ID: 3e9851b7bdeedc93
-X-Migadu-Flow: FLOW_OUT
-From: Huiwen He <huiwen.he@linux.dev>
-To: linkinjeon@kernel.org
-Cc: linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	senozhatsky@chromium.org,
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=Ye6L0708;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qWIIgNYE
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 824EE14008D3
+	for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 22:36:22 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 22:36:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796096182; x=
+	1796182582; bh=x8onjYX4+1fDgg0bx1zJoeV0H6IUa47zus6nohz3QA0=; b=Y
+	e6L0708SJT3bjLa5M63hrRXjiecCtcvw8RLfaeqroKWDeznt9IqmPl+tO8mBHapO
+	zUir2vndNg6tfMeE4Ysr2qDpP9jLecZgIRUF27ZF6s3gksPKCpLmFb3S73oxDzOM
+	rZIPmi57KfGpXizhFGxGCpWC3brGScjfsplhN3pjFO6fHZf0//vVNkpKjQqdx8ob
+	cV7q/8q/kOiGicW90jF56Irp3WS86p9vyNSYqh6ZG/QjZkXp1BT3eTe1aPGmKR82
+	c+qqZ44Lr+dQrIXomhtCvbGslZmCGoyczv8qvpL4fN4fFA5ZztQuM3VP8LvTVd78
+	HK3TjG+T6+liHrEkoKkJw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796096182; x=1796182582; bh=x
+	8onjYX4+1fDgg0bx1zJoeV0H6IUa47zus6nohz3QA0=; b=qWIIgNYE6Vi8IlgXB
+	CySlhEDxWsDJ7unQFKmb4rWqVCa0Fl7hGvLkAMeVgkZa3gBEtneLZCoENNu5r4JQ
+	Iq1gLPs3teBNc4PcxZ+lLiqXgV3HjAeIkxu8gjQVMO5+gEuqQLQaYmF7WuJUNUGm
+	k2EJLCXzAJvD+RDTOM+bnqF7Zs0OkdfBWPFj++BSOArrDA3+lJTEqn/m44U4rmOB
+	MJ1qzFlx1E+LQdWQrO8kIptLwJYUF7fOFarmElU5bzidkZE0meH5R85FbTHX8SPS
+	hhV33HMDh4Vm/bB/kj+a7eAcCZ3V9xP8gzQmSKlEsFUDI4C8I0rNYNxhVM/smsUn
+	iDJeg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796096182; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:EAIQUupDjoZIZXHSq9q0jkKx6I4WZzlgVD2Lq4OLT7qxooU
+	sIQEG81d4OB2my4K+rrFB6k5km4QkQpqXVvXWCCKFGKP2FT+Y/jueN5iAoR48pNk
+	TefTKkdrrTS+rYI5JZJmNF2/qAo0HKdta1VdumTbqVowsffWf13F6LiPvnNbSBH5
+	Ycmy7hheLmwFQDBHnN8jv4EiZCbeapgIGngYJylr5P8M7gthXgJ38tvHEfX6K/MW
+	u85u7og5tqRUFt/qAyxcB+4rUyaYJ4SWtfUUCUfyo39KziG9bbK9io+awsf8Ydhw
+	H/McqNj0RC3xWui1PbAADByZNF0ixmzG8u+LJpw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TtrkKpF8XOmEIqMDYRcsRBcynEwsnFFOWqH8e68FT7Y=:x8onjYX4+1fDgg0bx1zJoeV0H6IUa47zus6nohz3QA0=;
+X-ME-Sender: <xms:tkAOa3VGJI3CSBjCzHJC0R9mVvOC5fptL-jpAPRm7WkiiUf1mcqLGQ>
+    <xme:tkAOax0iaRgAushlwFnUxZzb8CCLanKocTjWDyIQIJbcJA-JCkfW6EEbHaxelDz9I
+    i6dJ9Qx8OPgSixDMnB5OAE1VA0q58e9eHbp1fgw7v29GC3A9LDr9Ggq>
+X-ME-Received: <xmr:tkAOa1pwaV0EFig8zniDkTNMSpZ7Eylflb7wCWHE08z99CqpHpNq7-sWPOoWUmiP>
+X-ME-Proxy-Cause: dmFkZTE5vRUmRVqt3sOoIAA1Zy0L64F6Cv5BAK2srAnfnaCEeq/8e+beponwNpp1UXP9Iz
+    Oyz1JZjRujb+hIDV2YfGKSkhnS3NtGi4BmL6nZslVyeLBNJKmhmW1NdeC2DwPh5BAPZETn
+    UAedHNNsGm5QQdzxsdISP2p1Wytpw826c/yOfb5pvmXdWC8YyQS7oWduZrse3exw2C0X9i
+    E+RYi1Sx32+q76cq/HuPiHNVFvNUuPuCRZVoXLDycYjjXI/e50CRjql9xL+IfVNY37clGG
+    IU3nuoFsFKMS3UoVLebox+3llKY3+TpqOEt8bPUKSpuKiKZ4/660Mmt9MElt60URJK3sPz
+    bM3m1BZaJdtgSCz/BPMEtL4HO1iP+mj1BEca79V0883MQmXBjJq6Gtoxum1KcHJB4DYT08
+    nvividpMyp5NYGo9oQDxYeePRRGBbGA3+qsCmnTLmMe9oh296ME63+bC/BxmjUiNoWgm/X
+    goasHo55vJMaGdx0uKB24jZeWJxEkjaDKfwWw2C9soHqfaNh+m0lznvh/qkG2Tr7MFAHfN
+    Id9jBz4QyJOUjt9aokQbONI2taFHTd3L55qsbLsxzQEHwZa862d7cYbS+Fs2wJ4FprC+OI
+    Gr8EKKmdcyLGijrEH25DDBWmL7UWGd+7HpQjlA0eSG6TfL8RzcB0VMAxJvMw
+X-ME-Proxy: <xmx:tkAOa4Ugfa5A1WWBYtt2hon7fan6CAwJgOuXyqnXFc46Ni4mclOkHA>
+    <xmx:tkAOawYrz04lfIKjPVA9CCREuhqhlklNvOu2nmj8YMsPjYIaEBsxMw>
+    <xmx:tkAOa1cVst5Uw_atsF9V2nlaeRyq-pOBPEuRmqL7VozAr8_6eoeOJA>
+    <xmx:tkAOa62bDWMMrRuYUHigJM-sMp_VBsg_oiEsNoydrxb3R5jkBJvbxA>
+    <xmx:tkAOa1aFqkFbPHV9QctH19iJRBJffO_LFtD97SBhZ27cUvAsNocCX13X>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 22:36:21 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: nanx95726@gmail.com
+Cc: linkinjeon@kernel.org,
 	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	tj@kernel.org,
-	jiangshanlai@gmail.com,
-	stefan.chulski@broadcom.com
-Subject: [PATCH 4/4] ksmbd: add request workqueue mode startup option
-Date: Tue,  1 Dec 2026 11:27:48 +0800
-Message-ID: <20261201032749.2224354-5-huiwen.he@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
-References: <20261201032749.2224354-1-huiwen.he@linux.dev>
+	senozhatsky@chromium.org,
+	chenxiaosong@kylinos.cn,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: reject a short NTLMv2 key instead of truncating it
+Date: Mon, 30 Nov 2026 21:36:12 -0600
+Message-ID: <20261201033612.2177557-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201022641.4744-1-nanx95726@gmail.com>
+References: <20261129135541.378902-1-nanx95726@gmail.com> <20261129155607.1935125-1-icb@fastmail.org> <20261201022641.4744-1-nanx95726@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -74,277 +131,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+> Ian Bridges reproduced that with a ksmbd-tools
+> entry whose password field decodes to no bytes ("alice:A") on
+> ksmbd-for-next 4543a3349127: an NTLMv2 login using the all-zero NT hash
+> succeeded for a normal, non-guest user.
 
-ksmbd currently dispatches incoming SMB requests to a per-CPU
-workqueue, queueing each request on the CPU running the connection's
-receive thread. This favors cache locality, but pipelined requests can
-leave the receiver and workers competing for the same CPU.
+That login succeeded with v1 applied on 4543a3349127, not on
+4543a3349127 alone.
 
-An unbound workqueue allows a worker to process one request on another
-CPU while the receive thread handles the next. This overlap can reduce
-queueing and improve throughput, but cross-CPU costs may also outweigh
-the gain. For example, small replies contend more on srv_mutex, and
-spreading work can place workers on lower-frequency CPUs.
-
-Since neither mode fits every workload, let ksmbd.mountd select the
-request workqueue at server startup. The ksmbd.conf option
-"server request workqueue" accepts "percpu" or "unbound". Leaving it
-unset preserves the existing per-CPU behavior.
-Use the last reserved byte of the startup request for the mode.
-ksmbd.mountd already uses the first byte to advertise quota support.
-
-For unbound dispatch, set the affinity scope to CPU before exposing
-the queue in sysfs. This favors the CPU that queued the request while
-allowing workers to run on other CPUs.
-
-Single-channel fio throughput in MiB/s on tmpfs (schedutil, 128 CPUs,
-16 jobs, iodepth 32, mixed 50/50). Both unbound scopes are non-strict
-(shard = cache_shard); delta compares unbound (cpu) with per-CPU.
-
-  Size     I/O     per-CPU     unbound     unbound       delta
-                               (shard)      (cpu)
-  ------------------------------------------------------------
-  4 KiB    READ        294         182         243      -17.3%
-  4 KiB    WRITE       251         178         177      -29.5%
-  4 KiB    MIXED       263         146         199      -24.3%
-
-  64 KiB   READ       2583        1791        2171      -15.9%
-  64 KiB   WRITE      1640        1882        2013      +22.8%
-  64 KiB   MIXED      2194        1503        1834      -16.4%
-
-  256 KiB  READ       3119        3012        3127       +0.2%
-  256 KiB  WRITE      2183        3155        3233      +48.1%
-  256 KiB  MIXED      2906        3213        3239      +11.4%
-
-  1 MiB    READ       3398        3259        3413       +0.5%
-  1 MiB    WRITE      2047        3032        3091      +51.0%
-  1 MiB    MIXED      2859        3367        3416      +19.5%
-
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
----
- fs/smb/server/ksmbd_netlink.h |  8 ++++-
- fs/smb/server/ksmbd_work.c    | 64 +++++++++++++++++++++++++++++++++--
- fs/smb/server/ksmbd_work.h    |  3 +-
- fs/smb/server/server.c        |  9 ++++-
- fs/smb/server/server.h        |  1 +
- fs/smb/server/transport_ipc.c |  5 +++
- 6 files changed, 85 insertions(+), 5 deletions(-)
-
-diff --git a/fs/smb/server/ksmbd_netlink.h b/fs/smb/server/ksmbd_netlink.h
-index ad050988659e..d47ac9237bdc 100644
---- a/fs/smb/server/ksmbd_netlink.h
-+++ b/fs/smb/server/ksmbd_netlink.h
-@@ -80,6 +80,11 @@ struct ksmbd_heartbeat {
- #define KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION_OFF	BIT(3)
- #define KSMBD_GLOBAL_FLAG_DURABLE_HANDLE	BIT(4)
- 
-+enum ksmbd_wq_mode {
-+	KSMBD_WQ_PERCPU = 0,
-+	KSMBD_WQ_UNBOUND = 1,
-+};
-+
- /*
-  * IPC request for ksmbd server startup
-  */
-@@ -115,7 +120,8 @@ struct ksmbd_startup_request {
- 	__u32	max_ip_connections;	/* Number of maximum connection per ip address */
- 	__s8	aapl_model[32];		/* AAPL model string for Finder icon, e.g. "Xserve" */
- 	__u32	max_sessions_per_connection; /* Maximum sessions per connection */
--	__s8	reserved[463];		/* Reserved room */
-+	__s8	reserved[462];		/* Reserved room */
-+	__u8	request_wq_mode;	/* enum ksmbd_wq_mode */
- 	__u32	ifc_list_sz;		/* interfaces list size */
- 	__s8	____payload[];
- } __packed;
-diff --git a/fs/smb/server/ksmbd_work.c b/fs/smb/server/ksmbd_work.c
-index ad576683493f..33e930a62b56 100644
---- a/fs/smb/server/ksmbd_work.c
-+++ b/fs/smb/server/ksmbd_work.c
-@@ -11,12 +11,15 @@
- #include "server.h"
- #include "connection.h"
- #include "ksmbd_work.h"
-+#include "ksmbd_netlink.h"
- #include "vfs_cache.h"
- #include "mgmt/ksmbd_ida.h"
- 
- static struct kmem_cache *work_cache;
- static struct workqueue_struct *ksmbd_wq;
- static struct workqueue_struct *ksmbd_break_wq;
-+static struct workqueue_struct *ksmbd_unbound_wq;
-+static struct workqueue_struct *ksmbd_req_wq;
- 
- static int ksmbd_reserve_iov(struct ksmbd_work *work, int need_iov_cnt)
- {
-@@ -114,6 +117,57 @@ int ksmbd_work_pool_init(void)
- 	return 0;
- }
- 
-+static int ksmbd_init_unbound_wq(void)
-+{
-+	struct workqueue_struct *wq;
-+	struct workqueue_attrs *attrs;
-+	int ret = -ENOMEM;
-+
-+	/* Reuse the queue on subsequent server starts. */
-+	if (ksmbd_unbound_wq)
-+		return 0;
-+
-+	wq = alloc_workqueue("ksmbd-io-unbound", WQ_UNBOUND, 0);
-+	if (!wq)
-+		return -ENOMEM;
-+	attrs = alloc_workqueue_attrs();
-+	if (!attrs)
-+		goto destroy_unbound_wq;
-+	attrs->affn_scope = WQ_AFFN_CPU;
-+	attrs->affn_strict = false;
-+	ret = apply_workqueue_attrs(wq, attrs);
-+	free_workqueue_attrs(attrs);
-+	if (ret)
-+		goto destroy_unbound_wq;
-+
-+	/* Set the initial policy before exposing writable sysfs attributes. */
-+	ret = workqueue_sysfs_register(wq);
-+	if (ret)
-+		goto destroy_unbound_wq;
-+	ksmbd_unbound_wq = wq;
-+	return 0;
-+
-+destroy_unbound_wq:
-+	destroy_workqueue(wq);
-+	return ret;
-+}
-+
-+/* Called under ctrl_lock before starting listeners. */
-+int ksmbd_prepare_request_wq(void)
-+{
-+	struct workqueue_struct *wq = ksmbd_wq;
-+	int ret;
-+
-+	if (READ_ONCE(server_conf.request_wq_mode) == KSMBD_WQ_UNBOUND) {
-+		ret = ksmbd_init_unbound_wq();
-+		if (ret)
-+			return ret;
-+		wq = ksmbd_unbound_wq;
-+	}
-+	WRITE_ONCE(ksmbd_req_wq, wq);
-+	return 0;
-+}
-+
- int ksmbd_workqueue_init(void)
- {
- 	ksmbd_wq = alloc_workqueue("ksmbd-io", WQ_PERCPU, 0);
-@@ -125,20 +179,26 @@ int ksmbd_workqueue_init(void)
- 		ksmbd_wq = NULL;
- 		return -ENOMEM;
- 	}
-+	WRITE_ONCE(ksmbd_req_wq, ksmbd_wq);
- 	return 0;
- }
- 
- void ksmbd_workqueue_destroy(void)
- {
-+	WRITE_ONCE(ksmbd_req_wq, NULL);
-+	if (ksmbd_unbound_wq) {
-+		destroy_workqueue(ksmbd_unbound_wq);
-+		ksmbd_unbound_wq = NULL;
-+	}
- 	destroy_workqueue(ksmbd_wq);
- 	ksmbd_wq = NULL;
- 	destroy_workqueue(ksmbd_break_wq);
- 	ksmbd_break_wq = NULL;
- }
- 
--bool ksmbd_queue_work(struct ksmbd_work *work)
-+bool ksmbd_queue_request(struct ksmbd_work *work)
- {
--	return queue_work(ksmbd_wq, &work->work);
-+	return queue_work(READ_ONCE(ksmbd_req_wq), &work->work);
- }
- 
- void ksmbd_queue_io_work(struct work_struct *work)
-diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
-index 9fce93582eda..ef9fd66f3f7f 100644
---- a/fs/smb/server/ksmbd_work.h
-+++ b/fs/smb/server/ksmbd_work.h
-@@ -165,8 +165,9 @@ void ksmbd_work_pool_destroy(void);
- int ksmbd_work_pool_init(void);
- 
- int ksmbd_workqueue_init(void);
-+int ksmbd_prepare_request_wq(void);
- void ksmbd_workqueue_destroy(void);
--bool ksmbd_queue_work(struct ksmbd_work *work);
-+bool ksmbd_queue_request(struct ksmbd_work *work);
- void ksmbd_queue_io_work(struct work_struct *work);
- void ksmbd_queue_break_work(struct work_struct *work);
- int ksmbd_iov_pin_rsp_read(struct ksmbd_work *work, void *ib, int len,
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index af3d2a81157a..a376e2bed59b 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -539,7 +539,7 @@ static int queue_ksmbd_work(struct ksmbd_conn *conn)
- 	/* update activity on connection */
- 	conn->last_active = jiffies;
- 	INIT_WORK(&work->work, handle_ksmbd_work);
--	ksmbd_queue_work(work);
-+	ksmbd_queue_request(work);
- 	/* Negotiation can change conn->ops, finish it before reading another PDU. */
- 	if (wait_for_neg)
- 		wait_event(conn->req_running_q,
-@@ -580,6 +580,7 @@ static void server_conf_free(void)
- 
- static int server_conf_init(void)
- {
-+	WRITE_ONCE(server_conf.request_wq_mode, KSMBD_WQ_PERCPU);
- 	server_conf.enforced_signing = 0;
- 	server_conf.min_protocol = ksmbd_min_protocol();
- 	server_conf.max_protocol = ksmbd_max_protocol();
-@@ -600,6 +601,12 @@ static int server_ctrl_handle_init(void)
- {
- 	int ret;
- 
-+	ret = ksmbd_prepare_request_wq();
-+	if (ret) {
-+		pr_err("Failed to configure request workqueue: %d\n", ret);
-+		return ret;
-+	}
-+
- 	ksmbd_proc_reset();
- 	ret = ksmbd_conn_transport_init();
- 	if (ret)
-diff --git a/fs/smb/server/server.h b/fs/smb/server/server.h
-index 28704174d8df..2a54102040f0 100644
---- a/fs/smb/server/server.h
-+++ b/fs/smb/server/server.h
-@@ -51,6 +51,7 @@ struct ksmbd_server_config {
- 	char			*conf[SERVER_CONF_WORK_GROUP + 1];
- 	struct task_struct	*dh_task;
- 	bool			bind_interfaces_only;
-+	u8			request_wq_mode;
- 	/* AAPL model string for Finder icon, e.g. "Xserve" */
- 	char			aapl_model[32];
- };
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index 3c38d4a1e9cc..0539afddbd0b 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -318,6 +318,10 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
- 	    !memchr(req->server_string, '\0', sizeof(req->server_string)))
- 		return -EINVAL;
- 
-+	if (req->request_wq_mode != KSMBD_WQ_PERCPU &&
-+	    req->request_wq_mode != KSMBD_WQ_UNBOUND)
-+		return -EINVAL;
-+
- 	ksmbd_set_fd_limit(req->file_max);
- 	server_conf.flags = req->flags;
- 	server_conf.signing = req->signing;
-@@ -392,6 +396,7 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
- 			server_conf.max_protocol = ret;
- 	}
- 
-+	WRITE_ONCE(server_conf.request_wq_mode, req->request_wq_mode);
- 	if (server_conf.ipc_timeout)
- 		schedule_delayed_work(&ipc_timer_work, server_conf.ipc_timeout);
- 	return 0;
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
