@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104492;
-	b=m0/loci4J7r8btZezcI7gCkoqoKf0ESYCv92eC7M9OhhLF8/96LuZ6NR6UCHZzVm1L9O
-	 MpJDRDWi3aj+e0R1486dqfJLf5G74EkbVbUrdR4PjWWmwenJDG1uLqagJMXjmYjzjOW+l
-	 QiYMn4w4zSx87LQ4O5h4zaeTNxwb+6Io51MyXL0uvAl3g2h04krmvNUgqtdB81xUvmKDM
-	 0MdcKRYJEhFxUcBuRVWrS1OjFDZVWUpaz2CM3+kAjsvrQw7HEMnu0VQLqnI+8lm7/ZKFF
-	 e7KsGmHCyvhh9p5DtaeVBXG9B4NIarx5/X6ThfQVGlwHEL4r+8agP+trLgcpcuNR8VQ==
+	t=1796105503;
+	b=Y8aaDhltUZ/N+WmR5yS7DX1FdyucslkgJqvMlMpmtsHXr53IY0ky0kt/sk28Cv6ii/b9
+	 BzOi9ewAuC/kNPrNu1ghhvfqRMXnVS87h7SWWYRI7zuCfqfZbmNvb9vet5pHypj+Lq/iR
+	 L1ijZnl6gRLmb7mEwQ2f9MaEjcFaw7pRGPDjE6jA0jmMMM4P75IzR4PbQDtJbiVgg8PK+
+	 37ub8SH6Rjztx+gL+A23BwGpIy5PD0HQDHp72ZolsV6JqFHOLSsYT0B0MxpZ8e6nMPT2h
+	 CmvX4H1RZZn3Bdv1vWXGDMRJziT/AdKjLnfkSJw1ekEs8awmiSAzoBOsXyV2pmwvYRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104492;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4bzgOukGzsPW2Jpue2sRpBVxrzQ4IR8KoVH3nMnmJM4=;
-	b=XcWPtFXB5oj8sUyr7f5pKEQ9zg8FSBNM9J6Gux0U+gMvUS7Q20o7JOi8CwQfA7V3sqw6
-	 GMD+8C/wbaT7XTOIJ7hs+ZKxZut5tiWLQoegWDNUYjuhpbRoT6sD1i20ROJ6l1p3osC3d
-	 h2WMfyq5xN/ZK5pdPiUEAHpjlUc4lz1h3p8ewcVWWZVk9u+fQit5eshyH6XU0uy7rptFf
-	 VT6lDcUcs0TDup/IBznO9pdOh4aQAv8ocNAtxKgc8lOQ3nrj/wxiTFKWIgdULFet40zfM
-	 E47AJFyMUNP4xy3S7YIGLuM/qZtAkypWYKotFue8+YyP2xxc8KG3bKnXC8cCOmiKeBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=NNJVwg0GQS1sklPW37CZMdO2/T6jBWQjFSjemBoVjio=;
+	b=veBSYxzqQTww9LM3Kz+i6+fSIB5UyR7Kfoox/Jw75G/NeXltbjV0dcGDw0N4QdNJB2A4
+	 RtCzIMGdTMWzZDfxz8y0UtnDYF1R6K4Yv7j0hoL+8tj5oc7/Yt+vzn7qnj63wx9snfrOD
+	 +Z9fomU4myp5FgoK1TBXtKd4lfLGVPLc0AYAlpdKuCYGKmjrLLp94dMwncnHa+pXTzM6v
+	 gM0VgF3AHyQlfyjS4dPi9vQC3ZwCWJBqe8GGiniweqAk98PHv0HayEm222c/bN/qVdG9G
+	 mvsaAZ7Fq23fDTfQjSLAsz6ZcTrRMeIjBjHVBwfBA9dbo4c24yHPqLnzPFY2FnhBD/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bZIKGyPr;
-	arc=none smtp.remote-ip=95.215.58.213
-Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXZRFPXa;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7223A606A31A
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 05:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7223A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A787D606A31A
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 06:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A787D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bZIKGyPr
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aP4Pc6mdpT4jA83AkRy1A/VPNIYG6S2KdlXNHMUPKHE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796104489; v=1; x=1796709289;
- b=bZIKGyPrG0UEXX3kS2rpDqDoAqfatQ1KbFnzIHBf4uvKoP4RNYoIdH+935Ml5GPD8QkCsfxg
- WaDCa0waxnbr3dNIOChm197twUsi/F3/isyzmbSkjlCShAl6ARpPn2ovKzU3vgMkTFIr5KsLwar
- OymxqNAjfuGWobFLxhzZuZ8w=
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3209aa5306cfaaf8;
-	Tue, 01 Dec 2026 05:54:49 +0000
-X-Mizu-Trace-ID: 3209aa5306cfaaf8
-X-Migadu-Flow: FLOW_OUT
-From: Huiwen He <huiwen.he@linux.dev>
-To: linux-cifs@vger.kernel.org
-Cc: linkinjeon@kernel.org,
-	stefan.chulski@broadcom.com,
-	chenxiaosong@chenxiaosong.com
-Subject: [PATCH] ksmbd-tools: add the "server request workqueue" option
-Date: Tue,  1 Dec 2026 13:54:29 +0800
-Message-ID: <20261201055429.2235941-1-huiwen.he@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXZRFPXa
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso4918439a91.1
+        for <linux-cifs@vger.kernel.org>; Mon, 30 Nov 2026 22:11:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796105502; x=1796710302; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NNJVwg0GQS1sklPW37CZMdO2/T6jBWQjFSjemBoVjio=;
+        b=MXZRFPXajcuQNPl0/UYouQIHfRN+lYg4vnqwBSQpqqaj5zES2D43V8AwsmGRXQ4Bza
+         aif3MNvNEIwjDHUW/upulkCA4rq80E5Tr9nS6+ZQOf1fUAy0jKT2B/6ae8okpjF83yTG
+         dBXbx5rKvCbuBqeQLO9Q5JUaJpSef8CsBnPQEo4wbkkYFvqfJEc3ERpm+BNiW8HTl9xR
+         zFsZRtVO0ddQeYnSiSWnp/oZMzpqNONacnIzapZdVAuTz542YB1CIcMYLmSdm3dep/B8
+         IWvkgPSuAha/5o7MiG/P42KPBtC2Awehs2lcwkeIEXlXJHsivGs7qWLEgMc/eGUTrmL2
+         857g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796105502; x=1796710302;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NNJVwg0GQS1sklPW37CZMdO2/T6jBWQjFSjemBoVjio=;
+        b=HScmWMHIYDkqt4fkdAINm3RxQYNhasfbzJuwmH7dMtsEKhe+UQRQN9E4SpvAGS9/JJ
+         YM79pD5kdXKHPl66szbzwa3+/tXH3zpM3TNK2775iBAuHxzEBZJkvOy6NI0fHWUntvUR
+         HGLeqtmGisrv9ZtZ/YiA9l00ud86stGVPT2FBLMpOso2ad97S9BeGye1QT8cfxi0XbcB
+         1eCgylisBd7nfgsAD5PHGUzzPzzPRaQ+hEzCdr6L0wlGlsUeUlfrnG7IGtLTHAftZlYQ
+         GVvidGzXZrXgblFmz2hSG3RAlvS7sMcPBpbAFqNeX4PuZu/Z8dGTW1o7FTWDLBUltKLj
+         Dohw==
+X-Forwarded-Encrypted: i=1; AL+hErHgJ7PoGqIC/aElxHgpRAKFL6S02+ZGyA6ZApG75Urzb2DiYgA+RX+O5ayfvrrH0Hn4TLp9Ppbco4TV@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HddeWruAyDK5y/YSqFzPuXDx1ryVWnCIB1rjQ/nLjZUraqSet
+	C/1KofEOuywLK+NzsO4Zm64OXYLvaxzxdR0NznWNl8LeYjSrKUZsFjPz
+X-Gm-Gg: AZFdTZetI89KcrRCZ5IS0heg4CDj5boMEmd1p3CSDyPKunV9f3Tim+tXKvGnuEGuVEw
+	NEpsjb1xlxC5IqELKrYldsENeRNgBlWe7bMGe+Yyl3n3eZUCTGFIVL5AWElDnJ9DeoYHyzusE0q
+	NN6Ggwa+wGRlg+8prtfvi9nuM3xWAswIxMKwmDozrA7ttYTPfzGAG/GWcTH17pMR5FL6J1cpCjn
+	xUxHbmVYx1dQineJDj3CuzRZk+sezJAQMEMtKix9EUZNtWQV4XZIm33oQmOp8ae/Fw55B7NgBth
+	d5nLyRDUfsUk247IqUxi27u/ZMSsg+JqHALuOM5RIMBYvoBEROy5Rx2Zwv5ob0SvDQmG70GucO2
+	KzOqU39f46KmsRb+I26uHb8nzT5U5dwMdh1ZogcaigAGYZPN/DQ/givXYuphYnbJl46YO2a+o81
+	aLpyNnxlV5fUHNQlHb32cNvO/1vD7vXhdcnhPiJ8R/JFDtHDzP9STgUe18OsSLrVfdHP8OgV1jF
+	TvMYH+OVaxy+xPohaCzx/Wh/kMi87ql3UVfGSzs+8frAbnP6cf59+lnBapVTf2Ogw3Ukt3piHr8
+	ntgr9l2Nm3pm0O309XKssOfL5pzOT6rMz1Z/ju+0ZH4PXp1K+jHzKxmePcSr/DKcYD+9yoeKt+l
+	N/yvgR+c7AzVzzg==
+X-Received: by 2002:a17:90b:5289:b0:3ac:c005:cf07 with SMTP id 98e67ed59e1d1-3b41c92c416mr36969219a91.42.1796105501989;
+        Mon, 30 Nov 2026 22:11:41 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2001:df6:11c0:e720::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm57868064a91.3.2026.11.30.22.11.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:11:41 -0800 (PST)
+From: Qican Ma <goonsomeway@gmail.com>
+To: metze@samba.org
+Cc: linkinjeon@kernel.org, pc@manguebit.org, sfrench@samba.org,
+ linux-cifs@vger.kernel.org
+Subject: Re: [PATCH v3] smb: client: protect server->smbd_conn with RCU and
+ refcounting
+Date: Tue, 01 Dec 2026 14:11:34 +0800
+Message-ID: <179610549481.79089.15077554643893651374@gmail.com>
+In-Reply-To: <eee2f3e6-029c-46d0-9481-78f175b1f5a1@samba.org>
+References: <179570959875.92741.4311009098248753929@gmail.com>
+ <eee2f3e6-029c-46d0-9481-78f175b1f5a1@samba.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -64,139 +102,16 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+Hi Stefan,
 
-Let administrators select the kernel workqueue for incoming SMB
-requests through ksmbd.conf. The global option accepts "percpu"
-(the default) or "unbound" and takes effect at server startup.
+Thanks for the heads-up, and good to know this is already covered.
 
-Pass the selected mode to the kernel in the last reserved byte
-of the startup request.
+Your series looks clearly preferable: it is tested on real RDMA hardware,
+covers the smb3_negotiate_[rw]size() zero-limit/NULL dereference that I
+had not addressed, and avoids the extra synchronization complexity in
+smbd_destroy(). Please consider my patch withdrawn in favor of your
+series; I will hold off and review your patches once posted.
 
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
----
- include/linux/ksmbd_server.h |  8 +++++++-
- include/tools.h              |  1 +
- ksmbd.conf.5.in              |  9 +++++++++
- ksmbd.conf.example           |  1 +
- mountd/ipc.c                 |  1 +
- tools/config_parser.c        | 13 +++++++++++++
- 6 files changed, 32 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/ksmbd_server.h b/include/linux/ksmbd_server.h
-index a712911..63cc06b 100644
---- a/include/linux/ksmbd_server.h
-+++ b/include/linux/ksmbd_server.h
-@@ -35,6 +35,11 @@ struct ksmbd_heartbeat {
- #define KSMBD_GLOBAL_FLAG_SMB3_ENCRYPTION_OFF	(1 << 3)
- #define KSMBD_GLOBAL_FLAG_DURABLE_HANDLES	(1 << 4)
- 
-+enum ksmbd_wq_mode {
-+	KSMBD_WQ_PERCPU = 0,
-+	KSMBD_WQ_UNBOUND = 1,
-+};
-+
- struct ksmbd_startup_request {
- 	__u32	flags;
- 	__s32	signing;
-@@ -59,7 +64,8 @@ struct ksmbd_startup_request {
- 	__u32   max_ip_connections;	/* Number of maximum connection per ip address */
- 	__s8	aapl_model[32];		/* AAPL model string for Finder icon, e.g. "Xserve" */
- 	__u32	max_sessions_per_connection; /* Maximum sessions per connection */
--	__s8	reserved[463];		/* Reserved room */
-+	__s8	reserved[462];		/* Reserved room */
-+	__u8	request_wq_mode;	/* enum ksmbd_wq_mode */
- 	__u32	ifc_list_sz;
- 	__s8	____payload[];
- } __attribute__((packed));
-diff --git a/include/tools.h b/include/tools.h
-index 063fc02..d4d7c24 100644
---- a/include/tools.h
-+++ b/include/tools.h
-@@ -61,6 +61,7 @@ struct smbconf_global {
- 	unsigned short		ipc_timeout;
- 	unsigned int		deadtime;
- 	bool			bind_interfaces_only;
-+	unsigned char		request_wq_mode;
- 	char			**interfaces;
- 	unsigned long		file_max;
- 	unsigned int		smb2_max_read;
-diff --git a/ksmbd.conf.5.in b/ksmbd.conf.5.in
-index 8091823..b06b61d 100644
---- a/ksmbd.conf.5.in
-+++ b/ksmbd.conf.5.in
-@@ -335,6 +335,15 @@ Use of SMB3 multi-channel is supported.
- 
- Default: \fBserver multi channel support = no\fR
- .TP
-+\fBserver request workqueue\fR (G)
-+Select the kernel workqueue for incoming SMB requests at server startup.
-+With \fBpercpu\fR, requests use the per-CPU queue.
-+With \fBunbound\fR, requests use the unbound queue.
-+The kernel must support request workqueue selection.
-+Restart the SMB server to apply changes.
-+
-+Default: \fBserver request workqueue = percpu\fR
-+.TP
- \fBserver signing\fR (G)
- Client is allowed or required to use SMB2 signing.
- With \fBserver signing = disabled\fR or \fBserver signing = auto\fR, SMB2 signing is allowed if it is requested by the client.
-diff --git a/ksmbd.conf.example b/ksmbd.conf.example
-index 765726b..0897287 100644
---- a/ksmbd.conf.example
-+++ b/ksmbd.conf.example
-@@ -24,6 +24,7 @@
- 	server max protocol = SMB3_11
- 	server min protocol = SMB2_10
- 	server multi channel support = no
-+	server request workqueue = percpu
- 	server signing = auto
- 	server string = SMB SERVER
- 	share:fake_fscaps = 64
-diff --git a/mountd/ipc.c b/mountd/ipc.c
-index f4aecf5..678b637 100644
---- a/mountd/ipc.c
-+++ b/mountd/ipc.c
-@@ -135,6 +135,7 @@ static int ipc_ksmbd_starting_up(void)
- 
- 	ev->flags = global_conf.flags;
- 	ev->reserved[0] = KSMBD_IPC_FEATURE_QUOTA;
-+	ev->request_wq_mode = global_conf.request_wq_mode;
- 	ev->signing = global_conf.server_signing;
- 	ev->tcp_port = global_conf.tcp_port;
- 	ev->ipc_timeout = global_conf.ipc_timeout;
-diff --git a/tools/config_parser.c b/tools/config_parser.c
-index 9b617fa..4052b39 100644
---- a/tools/config_parser.c
-+++ b/tools/config_parser.c
-@@ -532,6 +532,18 @@ static int process_global_conf_kv(GHashTable *kv)
- 		global_conf.krb5_support = cp_get_group_kv_bool(v);
- 	}
- 
-+	if (group_kv_steal(kv, "server request workqueue", &k, &v)) {
-+		g_strchomp(v);
-+		if (!g_ascii_strcasecmp(v, "percpu"))
-+			global_conf.request_wq_mode = KSMBD_WQ_PERCPU;
-+		else if (!g_ascii_strcasecmp(v, "unbound"))
-+			global_conf.request_wq_mode = KSMBD_WQ_UNBOUND;
-+		else {
-+			pr_err("Invalid server request workqueue `%s'\n", v);
-+			return -EINVAL;
-+		}
-+	}
-+
- 	if (group_kv_steal(kv, "server multi channel support", &k, &v)) {
- 		if (cp_get_group_kv_bool(v))
- 			global_conf.flags |=
-@@ -594,6 +606,7 @@ static void add_group_global_conf(void)
- 	add_group_key_value("share:fake_fscaps = 64"); /* sparse files */
- 	add_group_key_value("tcp port = 445");
- 	add_group_key_value("workgroup = WORKGROUP");
-+	add_group_key_value("server request workqueue = percpu");
- 	add_group_key_value("server signing = auto");
- 	add_group_key_value("smb2 leases = yes");
- }
-
-base-commit: 728b3cbe011d79f543b561bd8427fd0b12c96a70
+Thanks,
+Qican Ma
