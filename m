@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143880;
-	b=lfsDWuQUsealDEB7STnZyiUB/7YBGraTyapls/8PS6eaqJdD7+6JdwLSXzLzaX6HaBmQ
-	 Ye0ZmmJSOSJYjtPdpbFcMjDQeorbrGa1bbxzA+n3SDE/KHaRu1pn9rp4xEVheDC+8wA9Y
-	 wZl9f6IgBKCYyPCOvyuk5peduwYASPl9b21LOFZ9X3dvhK+EOTOyBR3i70C2yec4DXa3y
-	 uROnTSPDiGLjaztjSjHmZgH6Qq/98nk9XPRaYtAvnOsbxkhZqypebu/cqRbw2ZbiQftdo
-	 82U6+Pg9OaBaDKp0W6U7AGM+FhDc9C6xTdRKFtjiAnBjV77O9CU0VE84omCB7Z/KpTg==
+	t=1796143889;
+	b=zZsWiYCtJMpUVzPiu781MAKyVl/yWakIdQbt43Bt3T6E01t73u/w1ouwE3GMh+NMr2j5
+	 V4oa8vWmrLZvegOhn9dmrXhnaWHr0hfsJpqlLb/TG95rb7SszGZM94ALUR6Gzt+2P/Atc
+	 UVCQtql4h1tODKy0hbINcRX2R9dooEwShE+sYE0JSzLp1/CnFKDt4Wk0aqKeZlr0/B8Mq
+	 lR4p7TXMzOLoWDz86p8LeZ0oIpl5Dbg8Pm97w3NAZN51CkiMk90uSs1rTK/IONEbAl5k0
+	 RWHjK9Tj0/XtInHMlW97zJ6g3sm2yOYkNMhjFGTwvlw5rATgyF7pWAPfu0ZMLbjIgSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143889;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8gQkR18naw/Tv3o50tyDjvqProEgYh1+mkBKvnRTtfo=;
-	b=3dcwA8OphsudOwuSctbCwfJexWStVWhyHoi83S1IVuFcelcUZinmkEXMu172P5gp4FHI
-	 qKx7PzZWfzps62jrQVaTtzHU5ATTY55lwZTkA+GtHVrLsau5+pzmalsq8LZTwuzuJf0UK
-	 9xxfgWuS41TSLdxerQaiUr3v7wHRb54A571/C2ReeuRM+Jkz8fhNLwqJsyixWrpqIfrpd
-	 3BQanndxord5HQX+NktkxNGFBA6//jIL4K93PZFk/V8XOEazk8pZPv9boHItB6kRTvJRL
-	 yzWjAMlQ/5Uc7FT1N8xM7yR8mniDZa/r/Fskvq9fcRsfcq9aYku05sN7Xyskeg6wyEA==
+	bh=pg4vO+s7r+dlO5giETOGS3HCi6iok//DYPn0w5oYhrs=;
+	b=nutg9BcytJYHwIfsgGqcZDDI4BduB4XB2X9P9q3FElTtFebpRae0rPR86TBv0npNSlCk
+	 qIspKbt5zZ472Ml1r6HZ3P/lfTUWMDGzSMCfcCf+Mk91pXYbQz1EhDgpWYlp44RE37kAL
+	 r7pv/AeWrVXj7DKGzeMOoUtHWUdK5FfhXWsNI6Hrdh0U0d1iM7C+xDYATgoZ4jbU6ZMAA
+	 YQDi8KsnwKsj2IJwN9f9JfHkR6Jz/TubV8ncaM5QqlhmyPA083au/Oor70Ydmic7YS1ep
+	 Jm37gCoUQW7d+gTZ16PO8O8cCs59k27XWvVN5QQGiTYZMpe+cqEd8V6jos8wEnJmT5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Ao3eLhVq;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="bZuLqQ/I";
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CFC606A327;
-	Tue,  1 Dec 2026 16:51:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CFC606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56997606A325;
+	Tue,  1 Dec 2026 16:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56997606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Ao3eLhVq
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=bZuLqQ/I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=8gQkR18naw/Tv3o50tyDjvqProEgYh1+mkBKvnRTtfo=; b=Ao3eLhVqj3oXmdH2Xtk7M0mzO5
-	WKuT4H4QiMzeucNKwL4FbdPre2lGnrEtlSANAmyhBFNcsaMUO1Syp0ImwTpMRGDlo93dIbDGVarfI
-	vEpIFduZd6G6SrxRFyjTT9U3KKN7w444nEG4Necjv1GKcLWRjCE5YZ9xbrjnAWkxBepAxqp6DI5PO
-	cTgsJVsUeW6g/M6vQKGI67tevdz7UHzlKvQnRWYpJLb7SdC2X7wsnAWooNZzDXmtSDsujdteCieS9
-	DPfRn4bh/JcwHjTOC6cm/CsD0cE5PUK4dNykLzMZkZDPi7v/MCPvq2zM7rJFDuQu5Jrbz7yiackym
-	r8F1ggULpv05CsdgqU04d/DyXNexXTEe8ZtWqIfYv1Sy/1TULp2tOSb3XnVs5B9wHr8aC75xshW2a
-	gA7//LWhOpN9BkCQ0marnO0Ve5eY6XPca7pCi7RJ/r9dSDuNMAdlMQVlDk7qg9gKCN57oK0ck+vqA
-	hrqo4FV61I7Ow7wUURuj4B3a;
+	bh=pg4vO+s7r+dlO5giETOGS3HCi6iok//DYPn0w5oYhrs=; b=bZuLqQ/IpElhgOpnR+80UgrmSq
+	38twVL7Y9x4QHbrRQIu2SIwn6EwCoJXbidAfyPNqaXtJ44Of7H/xSeWdZLMgqW15gfNdIyXni+GGS
+	A2/+K6rFWO9GYdMiMWUIyjkDCBZ9mnD5P+rblr9IY2GcPdlRthBCY0762S4G/w9aET73DgHpMw0kf
+	qtEl0CAzMtMzNu/Xuin5mbDZiZ+0k/giBziqrgWkmeYBXBS8ON7N+NbnCL37B2NzdiUvBqRTJrwSU
+	31RWay/Yahyjtu2YiNa4lB2q05i4RsLQ/v1dOZu3BMq6Tqp29FcRfHGQY7sZXWktkb033n1J2BXwM
+	WBFOaQDIOiLR8Yeebwcul223jrSUhOR68cioqk/AaO+rfHus3IWLEE9d2dWB+8sjKvR5VvD4Jbe7P
+	16s5f4S4uevvtY41H43+Pp4e1y1k+GPDwU9iqi6/48RiawyF8IPqdIIaa32ibSm7fksaUAqBbWNnc
+	LiskG9dTuPlDUUa9Jd8/a5YM;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xYR4V-00000000MeL-48aH;
-	Tue, 01 Dec 2026 16:51:16 +0000
+	id 1xYR4d-00000000MfU-2sVQ;
+	Tue, 01 Dec 2026 16:51:24 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -60,9 +60,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/5] smb: client: add cifs_server_wait_exiting()
-Date: Tue,  1 Dec 2026 17:50:44 +0100
-Message-ID: <b79d30181ad81ad564701056e52e498da0c169e4.1796142565.git.metze@samba.org>
+Subject: [PATCH 4/5] smb: client: use cifs_server_wait_exiting() for the replay back-off
+Date: Tue,  1 Dec 2026 17:50:45 +0100
+Message-ID: <187e38b74092f5e045f0e1864b7a4154bc23e92f.1796142565.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796142565.git.metze@samba.org>
 References: <cover.1796142565.git.metze@samba.org>
@@ -77,17 +77,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-It sleeps for at most the given time, but stops early once the
-server is exiting, as cifs_put_tcp_session() and
-clean_demultiplex_info() wake up server->response_q after setting
-CifsExiting.
+The replay of a request after smb2_should_replay() backs off with
+msleep(cur_sleep), up to CIFS_MAX_SLEEP per retry. Use
+cifs_server_wait_exiting() instead, so the back-off ends once the
+server is exiting and the replay fails right away instead of
+sleeping first.
 
-Use it for the waits between reconnect attempts and replace the
-msleep() calls in the demultiplex thread, which retries after a
-failed buffer allocation and waits after a negative RFC 1002 session
-response, so that they don't delay the exit of the server.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
@@ -101,105 +96,273 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/cifsproto.h |  2 ++
- fs/smb/client/connect.c   | 14 +++++---------
- fs/smb/client/misc.c      | 17 +++++++++++++++++
- 3 files changed, 24 insertions(+), 9 deletions(-)
+ fs/smb/client/cached_dir.c |  2 +-
+ fs/smb/client/file.c       |  7 ++++---
+ fs/smb/client/link.c       |  2 +-
+ fs/smb/client/smb2inode.c  |  6 +++---
+ fs/smb/client/smb2ops.c    |  8 ++++----
+ fs/smb/client/smb2pdu.c    | 28 ++++++++++++++--------------
+ 6 files changed, 27 insertions(+), 26 deletions(-)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 15123c7b9373..769873346576 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -447,6 +447,8 @@ void cifs_wake_ses_waiters(struct cifs_ses *ses);
- int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 				   struct cifs_tcon *tcon, int aborts,
- 				   bool nowait);
-+bool cifs_server_wait_exiting(struct TCP_Server_Info *server,
-+			      unsigned int msecs);
+diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
+index 50217f47a0ed..3b0e9bdaafe4 100644
+--- a/fs/smb/client/cached_dir.c
++++ b/fs/smb/client/cached_dir.c
+@@ -315,7 +315,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
  
- static inline void cifs_put_smb_ses(struct cifs_ses *ses)
- {
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index c2999f12af4a..d3e40dcbf049 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -450,9 +450,7 @@ static int __cifs_reconnect(struct TCP_Server_Info *server,
- 			 * Wait before the next try, but stop
- 			 * waiting once the server is exiting.
- 			 */
--			wait_event_timeout(server->response_q,
--					   server->tcpStatus != CifsNeedReconnect,
--					   3 * HZ);
-+			cifs_server_wait_exiting(server, 3000);
- 		} else {
- 			atomic_inc(&tcpSesReconnectCount);
- 			set_credits(server, 1);
-@@ -589,9 +587,7 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
- 			 * Wait before the next try, but stop
- 			 * waiting once the server is exiting.
- 			 */
--			wait_event_timeout(server->response_q,
--					   server->tcpStatus != CifsNeedReconnect,
--					   3 * HZ);
-+			cifs_server_wait_exiting(server, 3000);
- 			continue;
+ 		smb2_set_replay(server, &rqst[0]);
+ 		smb2_set_replay(server, &rqst[1]);
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index e7ed1ad58f37..e7b9fd196580 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -188,7 +188,7 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
  		}
- 		/*
-@@ -686,7 +682,7 @@ allocate_buffers(struct TCP_Server_Info *server)
- 		server->bigbuf = (char *)cifs_buf_get();
- 		if (!server->bigbuf) {
- 			cifs_server_dbg(VFS, "No memory for large SMB response\n");
--			msleep(3000);
-+			cifs_server_wait_exiting(server, 3000);
- 			/* retry will check if exiting */
- 			return false;
- 		}
-@@ -699,7 +695,7 @@ allocate_buffers(struct TCP_Server_Info *server)
- 		server->smallbuf = (char *)cifs_small_buf_get();
- 		if (!server->smallbuf) {
- 			cifs_server_dbg(VFS, "No memory for SMB response\n");
--			msleep(1000);
-+			cifs_server_wait_exiting(server, 1000);
- 			/* retry will check if exiting */
- 			return false;
- 		}
-@@ -972,7 +968,7 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
- 			 * mount context will fail at all.
- 			 */
- 			if (rc != 0)
--				msleep(2000);
-+				cifs_server_wait_exiting(server, 2000);
- 		} else {
- 			cifs_server_dbg(VFS, "RFC 1002 negative session response (unexpected)\n");
- 			cifs_reconnect(server, true);
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index a0e7818d3c8d..6785a92b0924 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned int xid,
+ 		if (!cifs_io_should_replay(subreq))
+ 			return rc;
+-		msleep(subreq->cur_sleep);
++		cifs_server_wait_exiting(subreq->server, subreq->cur_sleep);
+ 	}
  }
- #endif
  
-+/*
-+ * Sleep for at most @msecs, but stop early once the server is exiting,
-+ * cifs_put_tcp_session() and clean_demultiplex_info() wake up
-+ * server->response_q after setting CifsExiting.
-+ *
-+ * Returns true if the server is exiting.
-+ */
-+bool cifs_server_wait_exiting(struct TCP_Server_Info *server,
-+			      unsigned int msecs)
-+{
-+	wait_event_timeout(server->response_q,
-+			   READ_ONCE(server->tcpStatus) == CifsExiting,
-+			   msecs_to_jiffies(msecs));
-+
-+	return READ_ONCE(server->tcpStatus) == CifsExiting;
-+}
-+
- static bool reco_wait_done(struct TCP_Server_Info *server,
- 			   struct cifs_tcon *tcon, int aborts)
- {
+@@ -473,7 +473,8 @@ static void cifs_issue_write(struct netfs_io_subrequest *subreq)
+ 	struct cifs_io_request *req = wdata->req;
+ 
+ 	if (wdata->cur_sleep > req->slept) {
+-		msleep(wdata->cur_sleep - req->slept);
++		cifs_server_wait_exiting(wdata->server,
++					 wdata->cur_sleep - req->slept);
+ 		req->slept = wdata->cur_sleep;
+ 	}
+ 
+@@ -647,7 +648,7 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
+ 		goto not_sent;
+ 
+ 	if (rdata->replay && rdata->cur_sleep) {
+-		msleep(rdata->cur_sleep);
++		cifs_server_wait_exiting(server, rdata->cur_sleep);
+ 		rc = -EIO;
+ 		if (cifs_io_aborted(rdata))
+ 			goto failed;
+diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
+index e865aeea8dbb..81a45ffa633c 100644
+--- a/fs/smb/client/link.c
++++ b/fs/smb/client/link.c
+@@ -422,7 +422,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
+ 
+ 	if (retries) {
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		for (int i = 0; i < num_rqst; i++)
+ 			smb2_set_replay(server, &rqst[i]);
+ 	}
+diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
+index cc29ff042c56..33030d3f0d37 100644
+--- a/fs/smb/client/smb2inode.c
++++ b/fs/smb/client/smb2inode.c
+@@ -541,7 +541,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
+ 		if (retries) {
+ 			/* Back-off before retry */
+ 			if (cur_sleep)
+-				msleep(cur_sleep);
++				cifs_server_wait_exiting(server, cur_sleep);
+ 			for (i = 1; i < num_rqst - 2; i++)
+ 				smb2_set_replay(server, &rqst[i]);
+ 		}
+@@ -554,7 +554,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
+ 		if (retries) {
+ 			/* Back-off before retry */
+ 			if (cur_sleep)
+-				msleep(cur_sleep);
++				cifs_server_wait_exiting(server, cur_sleep);
+ 			for (i = 0; i < num_rqst; i++)
+ 				smb2_set_replay(server, &rqst[i]);
+ 		}
+@@ -1176,7 +1176,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		for (int i = 0; i < ARRAY_SIZE(rqst);  i++)
+ 			smb2_set_replay(server, &rqst[i]);
+ 	}
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a31ad..32890a6d6619 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -1360,7 +1360,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst[0]);
+ 		smb2_set_replay(server, &rqst[1]);
+ 		smb2_set_replay(server, &rqst[2]);
+@@ -1779,7 +1779,7 @@ smb2_ioctl_query_info(const unsigned int xid,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst[0]);
+ 		smb2_set_replay(server, &rqst[1]);
+ 		smb2_set_replay(server, &rqst[2]);
+@@ -2672,7 +2672,7 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst[0]);
+ 		smb2_set_replay(server, &rqst[1]);
+ 	}
+@@ -3079,7 +3079,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		if (!cfid) {
+ 			smb2_set_replay(server, &rqst[0]);
+ 			smb2_set_replay(server, &rqst[2]);
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 5e191848ef36..d6addcba5597 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3124,7 +3124,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -3423,7 +3423,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 
+ 	/* Back-off before retry */
+ 	if (cur_sleep)
+-		msleep(cur_sleep);
++		cifs_server_wait_exiting(server, cur_sleep);
+ 	if (oparms->replay)
+ 		smb2_set_replay(server, &rqst);
+ 
+@@ -3682,7 +3682,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -3877,7 +3877,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -4088,7 +4088,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -4273,7 +4273,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -4615,7 +4615,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -5533,7 +5533,7 @@ SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -5924,7 +5924,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -6071,7 +6071,7 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -6204,7 +6204,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -6332,7 +6332,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -6417,7 +6417,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
+@@ -6520,7 +6520,7 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
+ 	if (retries) {
+ 		/* Back-off before retry */
+ 		if (cur_sleep)
+-			msleep(cur_sleep);
++			cifs_server_wait_exiting(server, cur_sleep);
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
 -- 
 2.43.0
 
