@@ -1,71 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143897;
-	b=NFVpAX2y17ZZCUcGbn/weNdJz8G/5E6y0UJdGGAlUht6UDrarEb8NNBZpTbyWkRPGRRB
-	 uwSFM+XroJ9dB/nF+KFyuzzmoKryAjNdWMYomNGWOPz06wo5TwcbtDpYYiTFCCxqflgHI
-	 jcfKLzQxLFUEa5yKfAJEXN1DKmpwQIMtJt5H5phs4ZiHR/xEt4sc8+7LVASafTkzj7Seg
-	 JBofzdrmWxHSAdq1MLBNf0d3VwVRZBZgRQTrXHdQmkEGx3sFO6khC/JWwxxBPnETooSkO
-	 2l2ILOBjpKlylpQoNR/n80ol5FWBoAuMofTnVpI+qso/b5fj4u3gq4SqJfz4Fwr0Scg==
+	t=1796155611;
+	b=MX27azabY2SwnO0X30woZciE406EIbtg+2QmiaMCdsvazZzFFqAAr+HghL+U8AJBNiOR
+	 QpOVGAHTsoqv/k9+3R0+s41GhHjNIbBqXgJhaqMqUXbv/XnVwUS9MKNN6HlNURZzEoqd5
+	 T3V6aREJfqaRLEEXQQfCLmt3+SUSyGSBLiZ6nAv+SY9kNR3iOdJnis6pYF8LL80uA0bLW
+	 TzkSc3evBnz8lXVY8NoewFYSJ6tPyIZz+ebaxJGgzlywySHv/A+T19BxwXQ2hJeNsalJy
+	 rB5x/i1dVPsDgCQ/w3y0FmKokw9SDKS8TEynqKeyYtLIVmwwYzbhAJsgmcrDwZuEGXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143897;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nbrJ7wuzgVz17NN2CURamcrIJHb72QlL3w0pqY8vxoc=;
-	b=fhJIjNIDm/cj9abJs8n0ts5QhJfcyPp6aiw9xUMg4P096NIHld7PBh1vCrd1RSt4zMmg
-	 Q0TywiF/86S3YtcOCDEaP6JHQ1BWc+i22LagQLs4R0jCdel8Reoie39sy8cCNeCCuvAA8
-	 9d/3WBdQXFy4/XjgbNuSsTasrdcXmVXD2El2YC75tTM8VwqLWvHU3pIojgbkO2YwLNE3f
-	 7bu0GoK7askbaRrBw3qOjoZcBQ3ZqFZXwQx81Cdaprl1bsYRfWqGkuMRF8mwaofkjtiPS
-	 MfZ0LeLEWuNf647mDVWU81rVbsTo9YjfagOASxcMa1NEq2JvOQLIjb5ykngJQ4tmoCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155611;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=t8JQ8HmwA8gUUTAm1KwvSO5B0lRFwHe1AZxo3Ehksrk=;
+	b=qX4qwWjELd5wOk3hyVwGw44PJ5JjPNxrDhTXa1329Ro3odOo/JViZo6z2VZsaEBOAugD
+	 0mO+2VHvJo4X6Xj1h5y9CohmPiWwx5438CnKXX3TxbJHfG3v04r9pi1g9wPwghXKKfS4B
+	 5w5gjJ5hDHbAgHdP3N8SIxekWkTo1Tcg+7TuLjaeTUqm+iwiwxP5I966vIGTyWN0HhyHs
+	 D9d6QFcE6IfAV4dL1uVezIWfIyQT1Em4j0I5Wqr3NNnH2fIz0eJAneHRyp8NUSTJn3lib
+	 HRQsHXbkqiDDFio4SbNTEuwLiULU4fQzs968xpHqlbq/zAvwKXn9cFrOBFFAhAnj98Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=PXDkQ5Wj;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZoEiIlC7;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F48C606A329;
-	Tue,  1 Dec 2026 16:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F48C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7296F606A31A;
+	Tue,  1 Dec 2026 20:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7296F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=PXDkQ5Wj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=nbrJ7wuzgVz17NN2CURamcrIJHb72QlL3w0pqY8vxoc=; b=PXDkQ5WjQnOhAbPq4CSm9PyvvN
-	hPd4G33koUpezWxVcRcO1GUU72n/ONTbWMBtCNHsta3WGk5MfkWFm3DLaErexjjhTjbU0OA+sjmf1
-	jtU9WF3Zu5+jt6sdeKXUbc8N+yifHwZLnBwM6DxKArBQm7FAx1LPr3euZPcrV2ERqU5q1U+jERsDg
-	KnDWGdRw4IuUKLZ1Gdk+IDH8kKWWby/ljBm9z04GAENL+YUBMly0QWjp/+SC+Dg8GzwKDpt558Pnl
-	7Bn9LSChj1Katob6M1fcQIfHJiXycNmMlTlArRv/ByNWMXglXxBDg/hqceSXIQBZOWlDzpIYXeiB3
-	ohtvHFcqJWuhZCQi+ryxOyq1AiMr2wqdocZGMI4pbjXmJmSi2SVmtMNU6cNO83vLVvN6Rfe5o/PFO
-	1ZADnmJ3vLouGdBqx8lvL/RDsvknAH2/rnsswWLIvcIqhH3mPiHx3L/bMN5xBgMJoWaIEOZW0Kplb
-	3B6PxhtbiSp6x+sxmVZnIciG;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xYR4l-00000000MgY-0f0t;
-	Tue, 01 Dec 2026 16:51:32 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/5] smb: client: soft mounts only wait until a reconnect attempt failed locally
-Date: Tue,  1 Dec 2026 17:50:46 +0100
-Message-ID: <a020a7046b1cbacf819e1db8023078067e74847d.1796142565.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796142565.git.metze@samba.org>
-References: <cover.1796142565.git.metze@samba.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZoEiIlC7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796155611; x=1827691611;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=t8JQ8HmwA8gUUTAm1KwvSO5B0lRFwHe1AZxo3Ehksrk=;
+  b=ZoEiIlC7QFqM7BlOBw4Q9eyUytf2GwWkPX87LPCW69SI+eJjKA+SroFe
+   kMryba91xma+iyujP7+7DYOBT229e2EosPZAJ7biW2kNjrL9xyvP4ZSdu
+   teTO7Hv407qVkwmf5upKeMjO5DKpAPFRl1kqllCKA8Dp9GXqNvJWxdkqE
+   46yTPANJZL5b6I78U7BRnEqT/E2gAzuKWvTPjzl4VezOiSjViMGEyUim5
+   JQuAery+Hpni9PbMFFScki0jdFDivyf684jmzheSYCL/nYNttWIB0C7k6
+   a6CK16TGJ/mJi6NlQbaKkIPtPFm7GCyrkd+O124YhGN6YJA1nSs4T72/Q
+   A==;
+X-CSE-ConnectionGUID: YN0Oo1MnRXuYkC8gwfME/w==
+X-CSE-MsgGUID: dXub9YeoR2SdazEUklrlWA==
+X-IronPort-AV: E=Sophos;i="6.27,245,1787011200"; 
+   d="scan'208";a="35428834"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:06:51 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:2024]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
+ id e364b5fa-04a1-4d14-8b6c-23df5a7df438; Tue, 1 Dec 2026 20:06:50 +0000 (UTC)
+X-Farcaster-Flow-ID: e364b5fa-04a1-4d14-8b6c-23df5a7df438
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 20:06:50 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 20:06:50 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+CC: Steve French <smfrench@gmail.com>, Ronnie Sahlberg
+	<ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, "Tom
+ Talpey" <tom@talpey.com>, Bharath SM <bharathsm@microsoft.com>, David Howells
+	<dhowells@redhat.com>, Diego Oliva <diego@bynar.io>,
+	<linux-cifs@vger.kernel.org>, <samba-technical@lists.samba.org>,
+	<linux-kernel@vger.kernel.org>, Mark Bundschuh <mkbund@amazon.com>,
+	<stable@vger.kernel.org>
+Subject: [PATCH] smb: client: handle zero DataOffset in CIFSSMBRead()
+Date: Tue, 1 Dec 2026 20:06:39 +0000
+Message-ID: <20261201200639.339917-1-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -76,195 +88,64 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On soft mounts cifs_wait_for_server_reconnect() waited up to 10
-seconds (per target) for the reconnect, even if the reconnect attempts
-failed right away, e.g. because the local address used for the
-connection was removed. This delays e.g. the statfs() umount(8) does
-before calling umount(2) by 10 seconds.
+commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
+CIFSSMBRead()") rejects any reply whose DataOffset points inside the
+READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
+of 0 for a read at or beyond EOF, which cifs_readv_receive() and
+SMB2_read() both accept by treating the data as starting right after the
+header.
 
-Count the reconnect attempts that failed with an error indicating a
-local problem, -EADDRNOTAVAIL or -ENODEV if the local address or the
-network device used for the connection is gone, and -ENETUNREACH or
--ENETDOWN if the local network is down or has no route to the server,
-in server->reconnect_local_failures and wake up server->response_q
-after each of them, so that requests on soft mounts give up once the
-next such reconnect attempt failed.
+Handle it the same way in CIFSSMBRead() rather than rejecting it, and
+keep the check that DataOffset + DataLength lies within the received
+response.
 
-Note that a short local outage, e.g. while the link is down for a few
-seconds during a cable replug or a Wi-Fi roam, now also makes requests
-on soft mounts fail after about 3 seconds instead of 10. That's what
-soft mounts are for, hard mounts hide it as before.
-
-For other errors the requests wait up to 10 seconds as before, e.g.
-while the server restarts the first attempt may fail with
--ECONNREFUSED and the next one succeeds, so the 10 second wait still
-hides such a short outage from the applications. Hard mounts still
-keep waiting.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: aa24d1e96924 ("CIFS: Process reconnects for SMB2 shares")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- fs/smb/client/cifsglob.h |  5 +++++
- fs/smb/client/connect.c  | 37 +++++++++++++++++++++++++++++++++++++
- fs/smb/client/misc.c     | 29 ++++++++++++++++++++++-------
- 3 files changed, 64 insertions(+), 7 deletions(-)
+Found while backporting 5be5bdda5863 to older kernels that still read
+through CIFSSMBRead() in ->read_folio. Against a Windows Server 2025
+SMB1 share, reading a file whose size is a multiple of the page size
+then fails with EIO at the read past EOF.
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 3bfa9b1bacf5..a59eb91a0ff3 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -742,6 +742,11 @@ struct TCP_Server_Info {
- 	char workstation_RFC1001_name[RFC1001_NAME_LEN_WITH_NULL];
- 	__u32 sequence_number; /* for signing, protected by srv_mutex */
- 	__u32 reconnect_instance; /* incremented on each reconnect */
-+	/*
-+	 * incremented on each reconnect attempt that failed
-+	 * because of a local problem, protected by srv_lock
-+	 */
-+	unsigned int reconnect_local_failures;
- 	__le32 session_key_id; /* retrieved from negotiate response and send in session setup request */
- 	struct session_key session_key;
- 	unsigned long lstrp; /* when we got last response from this server */
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index d3e40dcbf049..7aef771c67b5 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -393,6 +393,41 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
- 	return true;
- }
+On current kernels the SFU and mfsymlinks parsers are the remaining
+callers of CIFSSMBRead(). A READ response with a DataOffset of 0, which
+cifs_readv_receive() and SMB2_read() already accept, makes those lookups
+fail with EIO instead of being parsed.
+
+ fs/smb/client/cifssmb.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 68f05a52605f..5059967b274b 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1728,6 +1728,9 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
  
-+/*
-+ * Errors that indicate a local problem, which is not expected to go
-+ * away within a few seconds, e.g. the local address or the network
-+ * device used for the connection is gone. Other errors, e.g.
-+ * -ECONNREFUSED while the server restarts, may be transient.
-+ */
-+static bool cifs_reconnect_error_is_local(int rc)
-+{
-+	switch (rc) {
-+	case -EADDRNOTAVAIL:
-+	case -ENETUNREACH:
-+	case -ENETDOWN:
-+	case -ENODEV:
-+		return true;
-+	}
++		if (data_offset < sizeof(*pSMBr))
++			data_offset = sizeof(*pSMBr);
 +
-+	return false;
-+}
-+
-+/*
-+ * Let the requests waiting in cifs_wait_for_server_reconnect()
-+ * on soft mounts know that a reconnect attempt failed because
-+ * of a local problem.
-+ */
-+static void cifs_reconnect_failed(struct TCP_Server_Info *server, int rc)
-+{
-+	if (!cifs_reconnect_error_is_local(rc))
-+		return;
-+
-+	spin_lock(&server->srv_lock);
-+	server->reconnect_local_failures++;
-+	spin_unlock(&server->srv_lock);
-+	wake_up_all(&server->response_q);
-+}
-+
- /*
-  * cifs tcp session reconnection
-  *
-@@ -443,6 +478,7 @@ static int __cifs_reconnect(struct TCP_Server_Info *server,
- 		if (rc) {
- 			cifs_server_unlock(server);
- 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
-+			cifs_reconnect_failed(server, rc);
- 			/* If was asked to reconnect only once, do not try it more times */
- 			if (once)
- 				break;
-@@ -583,6 +619,7 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
- 			/* Failed to reconnect socket */
- 			cifs_server_unlock(server);
- 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
-+			cifs_reconnect_failed(server, rc);
- 			/*
- 			 * Wait before the next try, but stop
- 			 * waiting once the server is exiting.
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 6785a92b0924..3231bc1e1b4b 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -1096,17 +1096,27 @@ bool cifs_server_wait_exiting(struct TCP_Server_Info *server,
- }
- 
- static bool reco_wait_done(struct TCP_Server_Info *server,
--			   struct cifs_tcon *tcon, int aborts)
-+			   struct cifs_tcon *tcon, int aborts,
-+			   unsigned int failures)
- {
--	return server->tcpStatus != CifsNeedReconnect ||
--		atomic_read(&tcon->umount_aborts) != aborts ||
--		cifs_tcon_dying(tcon);
-+	if (server->tcpStatus != CifsNeedReconnect ||
-+	    atomic_read(&tcon->umount_aborts) != aborts ||
-+	    cifs_tcon_dying(tcon))
-+		return true;
-+
-+	/*
-+	 * soft mounts only wait until the next reconnect
-+	 * attempt failed because of a local problem
-+	 */
-+	return !tcon->retry &&
-+	       READ_ONCE(server->reconnect_local_failures) != failures;
- }
- 
- int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 				   struct cifs_tcon *tcon, int aborts,
- 				   bool nowait)
- {
-+	unsigned int failures;
- 	int timeout = 10;
- 	int rc;
- 
-@@ -1120,6 +1130,7 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 		return -EAGAIN;
- 	}
- 	timeout *= server->nr_targets;
-+	failures = server->reconnect_local_failures;
- 	spin_unlock(&server->srv_lock);
- 
- 	/*
-@@ -1127,14 +1138,18 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 	 * reconnect -- should be greater than cifs socket timeout which is 7
- 	 * seconds.
- 	 *
--	 * On "soft" mounts we wait once. Hard mounts keep retrying until
--	 * process is killed or server comes back on-line.
-+	 * On "soft" mounts we wait once, but only until the next reconnect
-+	 * attempt failed because of a local problem, e.g. it can't succeed
-+	 * if the local address is gone.
-+	 * Hard mounts keep retrying until process is killed or server comes
-+	 * back on-line.
- 	 */
- 	do {
- 		rc = wait_event_interruptible_timeout(server->response_q,
- 						      reco_wait_done(server,
- 								     tcon,
--								     aborts),
-+								     aborts,
-+								     failures),
- 						      timeout * HZ);
- 		if (rc < 0) {
- 			cifs_dbg(FYI, "%s: aborting reconnect due to received signal\n",
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+@@ -1736,8 +1739,7 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 			rc = smb_EIO2(smb_eio_trace_read_overlarge,
+ 				      data_length, count);
+ 			*nbytes = 0;
+-		} else if (data_offset < sizeof(*pSMBr) ||
+-			   (size_t)data_offset + data_length > rsp_iov.iov_len) {
++		} else if ((size_t)data_offset + data_length > rsp_iov.iov_len) {
+ 			/* check that the data lies within the received response */
+ 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
+ 				 __func__, data_offset, data_length, rsp_iov.iov_len);
+
+base-commit: 7ccb044c27720d48175577080b851f047ddcfd1c
 -- 
-2.43.0
+2.50.1
 
