@@ -1,125 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182119;
-	b=AQM566+hNgAczsGcFYBvanzJnrJD+bdLK+2qNT+rFeeCUHTh1gcUNxWeQWzQMH6gF9kh
-	 MhbE5zGpk/dG5/7GFO4pS/+ce2h7aEEen51jH+EzyuHyZM+Qdv4qKiCkcEg9wOfDjF0L5
-	 7cKrSkmFh86CurfvQ3Bmue6Oe6cg4LqGcxjiAREcD9ddoF9YXbEJ5KJhl+nFSEt+Il7Ys
-	 U3ptyP3ZoayWV9T45WK+TE0hnn2kTyKzGX0dzgEgaYqLQdU3+bjyXx745G1ueivMUIkaD
-	 gQPdfbg5KFqldUHRo7FShwn5kA/NQQ8Ir/kCfUXIBED49P88OFWRTAbVEVFS/ha63Fw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182119;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=;
-	b=BpaNjGwUs1uHzs1ucRFsyfkLpkyQGpzYDU7OEqlsMYIf/tQQyAxVJo+u88mSZWEkFskb
-	 eZuOraKUzFdfw5AolAYRPbQ4srDCVel0JfRFd4/fXxwmS9XxFod6bFwR6vHyspVVP/XRa
-	 sqIlL/H+4/mhhop7AxYOJX0gQuBxzUu4t7tSe4mhcMM7qjg1SlDK7O5WCwhR5hhTF4RAh
-	 MkFq/X2yQyR9pb3xMyMh1FuSsZCYC/QrBsd70jBdM8+dT2Tuz5RwaHp8bI5IXO11VxNru
-	 HVErBLbkphHEY8lulw8Zu1ss4n4AKt/56C4nCcnDaOwWapWyRnDbQql86q7ByJi/XPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=U98qc6e1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="Q8G/raUb";
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796197524;
+	b=I6bgXCvbAiu+pZ6Q8XD9TTwQJ8ydeF+o2+QBK6IzhDh5mKyJBr4joQaZpbQjTKNDpt8d
+	 kpjAL2B6XsYM5vQFF7hsqd9FPfQVqj7FPK03lpSZfxyX7B8fbIB5ISbNRyuDv4VFFIzQP
+	 GGPy6EGzWlpm6U+ybiSn+KRG1GNn+3JOWW4g2WlocjyPKHqvwmaULP9eYlz+ltMd1x0M1
+	 pvHHQyIbvwM6ZEmc3QRphZ5GEGOYwzxYAphs5tG8/Fiu+EVMiWlT/a6YQ/gSBDuquywEJ
+	 h9GfvBhMwMcQiwvgyhsNK9klpoejROf7Ry11Y4sU3gfsLNfAUuIZNkssX/lN5PUd0aA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197524;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=R/BNIQl2pKQkaOYZBMVi43jouCVlnM38Q5wQPrZcNwg=;
+	b=FlrWMcOwlhqn2oR+5jQ/oJcnUVXb3y/w/3cXedL3hS9HKzlMAvu/8Wzn6xK7VuDf72df
+	 7JbHI8OjUtJl/130tyaNki+UZVJT0kVIU4vedQPAQT5Mw8AE8bvXw3HTtQH4703Ad9zzf
+	 BxdI9VvDfqyKce2Iu2eVAq5LY/i6W2STw2wJ2eidUw0sanOqzgXlrgKLx5OlkfPm/5Ao6
+	 R9+Jf766iSVm0hMy+gM5YtB+ls1srTiuoVL9pOW4poCcRfe2vxAJFiAF9oEi4ZVAhUMNt
+	 NpBBOKLbSCZwk0PBdvsc4umxf9+DVgxHiG8O6CYpUuSjP1iP4YfWM+drA3nWOiyi+lA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4EOL6Yy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75559606A31A;
+	Wed,  2 Dec 2026 07:45:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4EOL6Yy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796197523;
+	b=Gw6vRfBm+pHqlFIKrkOHEAI9gle/Nf6RjU2GXpFH/6lQZrpDD0pyIAykd+cZ5vIWq/HV
+	 mjNQJgVxbkkIYalds037a1XlK1Ao7nWwv3fbV8IASRbHI8lwpmnUCP0zzGMCIMp3E5+tx
+	 /lgHZmh0Q1rpwKUEvrq8WS35Aq9nOYE1YtL782MAPIOnc5IKsqbWMFBYaR9erAvhfVIUB
+	 qcU8IPVgAuThhgtnVk0C/SqoMTaCYaE3xJ0y5YKi74YC3hwKm4+HqnHoergJjlbQ7LQMv
+	 Ckk3O4DflIV+H0F4r27mY0zWlgfrJ64VZtgZhLHmZ4cTsx4OiVUNHE9o+U8AnuEVHFg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796197523;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=R/BNIQl2pKQkaOYZBMVi43jouCVlnM38Q5wQPrZcNwg=;
+	b=G4UC8tYrkiQg1pviJSIf7Cnv6g1PSI3HDVmcJ/0VSw9MXw1BvT1DPPG515EjhnzjWVmp
+	 b7DvHQ1CJbvXPL9jyMhXnax9NqQYx3gs0dTRrO1KYZsdOPndeSgxC/XutPnWZZbsnHeyt
+	 A+dCJLly9Gn2gGiexr95/CBmQ/UTmOCw4Zwh7NLGp8wXQhp7jEP8c0ax/m+ZAVi84s2MN
+	 7hHHsVrtDLBzJt5879cQXtm75KXh+0FiGRRgK/mr4AXMQkzmn08MeLzlAukswpXx+O/qB
+	 kehzuGCgeeL4Ooi4Cn8Dc+IYh9IYBL3rzXjn+cfwB/kLLpPjWYS+3w4i2GJ0bwQj5bg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4BE606A31A
-	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 03:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=U98qc6e1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Q8G/raUb
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 29176EC362F
-	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 22:28:37 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 22:28:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796182116; x=
-	1796268516; bh=I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=; b=U
-	98qc6e1KEIwJby137oU8leQ+CAJg/Ra/N1SDt53uyTxTV0rTnl3KdOs/KePxix9J
-	a/Q+kuXWHsHL6o2XkE4VNFzXObh1ut2ltnVcfiSAMapPgBbLn1/Zt+Ra60FuTkXR
-	ehw+PYmTY3PcjP49VLk+lRIXyKi73GPZBxQbeDp2rgsjXjsQai/4r1U8/wmQCrOh
-	v7D4iN+FK8RKUPxfkZSDCrxKdc2PKQ3Eoq8IbYDLsXxSjVrgfdTMES8wTHkqOu/B
-	QxSfJmlEiwbs62Y9Vboe9/t39W1j5h/MhZ4XcIqsX+jTpoPSCQdBihvzVFOOs+QS
-	bmuaTcKVGLvRvJ48E6M5g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796182116; x=1796268516; bh=I
-	8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=; b=Q8G/raUb5Q+VOLwc1
-	fmkB78NbzqDg6K9RlWMyTr7c3pfaG3PYwipHen0Pks4a17Jr9Fii3qT34jn0ZHxX
-	mnnmFWBQhG4EZ9z6RtpcQwYzjtycNGFrJ5ik4hUjSXqjnDSbQoc3eay3luIrm2aW
-	yD5wGKG6idRhLLcwEzfW2l6kiAkhXZwkA2hylw/l+yNF9JEmTsUFCYVgmHUfVCK7
-	+RNKKCo7NUovv1aVvsxYgnZg4Q0tuXOg4Hhsca9AZFY21J4OD9D0VuUjXR8k+gQ/
-	UIpiFvIy4UuWn5HDQOt+crB/TCQ1hHqLC58qz8Kvi1Wy/wO4kbwW/pgW/E3OUct4
-	J8FCw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796182116; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:08HuI4AueDpn/u3/FD4Ba7y1L4vhSZEtwIpxJF2UcjPs9Ho
-	GqbHrgqIVQSaDNny4SEKHRaTMOtOEGYTTvp9uFCXerVKHQeY73kt8BA6jHIYZhQp
-	CLmzaxZndXVsFwmwzwpKqscfOHbA0t6nUlqjcl80DYypmK77BnXzWAFPhjaxpd8H
-	PI6EZd5d5BlbFgpLUwm8v9JJm5E5UvGqZ9ws0XEyhF7MFS/lOxh8W4iW3306o0WP
-	Lv4NWDXHAnQllIzhXC2a+G1QmWB0+pvug2+UFjW37SN6izxqcpNaEf3Iy0jU9+pb
-	1j8p2XKPXXA3Ofi6PdtmZV8SPkmNYfnO4KmFE3w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:g2+guJiDI9GDxahzkNmIroq6q8TtHqH1VA3vkQDG1Bw=:I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=;
-X-ME-Sender: <xms:ZJAPa59GVxtR-0tsM27__c6rkHvrvnenKq9-CL5goJd9i_5vJrvmxA>
-    <xme:ZJAPa__v_QhXIdlcpdnkSuVwur9CYpazYrWrfZXRXVGqhrwOOGbn2aNXtPxMPKX2e
-    DJptjKSfpA3phnMC_n2Xai9EKuIXEn8XQWjPOPSZHPnW6os5ePOu7s>
-X-ME-Received: <xmr:ZJAPa5QlFkZUixeXEgckkesv6QADHUV_8zVsUGn6WWUfROWQgVH5_PObGDk2Iw-K>
-X-ME-Proxy-Cause: dmFkZTEF+zIaUpMYiXVktQVa/0GqYUxBCkgTBCIMj7L2YUA4DvIcCNFnrAtti9m66nqL1f
-    nhvkXV85o3DaGbJaCk8SFKkhwHei59Pt5R2V0q0e0UlvV0FZD3+Kor4KOcXuDc8X2jfW0J
-    /Mrdt9hkxxofT/Be1JzWm4O6oYRH8SWUoy1Xju93fVOocu1qsmSq+JU1sSNDR+lPdMgUhK
-    nSCHViTu/gB0Qt3wQlp6KC1IIpDW3zmmHwP3Vgmd5SkMtgZWrdSkIoFw2u8svhl83bKmIu
-    YkOjkrhTSlYOLEQPa4WM4ORhWpAazyQ0URgx/k1zk9HwxXg28Yg9SFvVmfxwVZpZIR2zM9
-    PVZjEK1uvUAfgBQodxT9EZOkUL/qNl8DAts5ErNlWSw2V4ziZRRTOcCs+A1zz/3dllF8SE
-    S0Pd4rPs9L7q3FIp1cIETxMDcAC6YGN1EfuZ87xoFsDGaaqBoWHD3TG2Qh3PO4weYIBEpd
-    eqLOAMAnMXzJhft9tJq+ItRQWnwnB6xhkPE0E3yicQdnFBL/1YQVhKPJsNBeCy0M4zCJY/
-    M2R5ks2aB/nn1PZK0SOWsPHxxzFi4Y7WRfonjxk/NVHOCXpH89fZplelbnEvfusukUcFVh
-    Nto1TAsf6lFtTqUi9YbYg90m6hC0sMx+O7EyxJ56HspgLS7SMmg4YOxyFyXA
-X-ME-Proxy: <xmx:ZJAPazdmUEgEbmAnwlhJn2SaZ1yhmMWKrX42teRh8Ji_625K_wYRwA>
-    <xmx:ZJAPa9DDeTr1sDnKk7vMLCj5M8u7ap3jEg6faVvQXvzAHqc6Xd1p0w>
-    <xmx:ZJAPa1mf0oHbD5eM6GbZT5pgM7FjRHLK01GlW3Esr-0MYy8LrVaL9A>
-    <xmx:ZJAPa4cqvgkJHk20GjY_DJpWSy6iiDzMhoQ_Vxa9qv0iikx8XUYDtA>
-    <xmx:ZJAPa1qB9tgkwrI6Xu_LInhaNMB82RuXRk5k0qxMkBinahm2GGXKNUP4>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 22:28:35 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: chenxiaosong@chenxiaosong.com
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	gael.blivet@gmail.com,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2 0/2] ksmbd: fix delete-on-close of named streams
-Date: Tue,  1 Dec 2026 21:28:27 -0600
-Message-ID: <20261202032827.2359479-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <a883d6b8-3d79-467b-a2cf-f6f9784274f1@chenxiaosong.com>
-References: <20261202012941.2332340-1-icb@fastmail.org> <ec46c9db-2ef3-4fa2-9738-e9cf8611bd61@chenxiaosong.com> <a883d6b8-3d79-467b-a2cf-f6f9784274f1@chenxiaosong.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 091A61F00896;
+	Wed,  2 Dec 2026 07:45:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796197523;
+	bh=R/BNIQl2pKQkaOYZBMVi43jouCVlnM38Q5wQPrZcNwg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=l4EOL6YyJ+Gp/SzCKWo1E+9hQxuGOFkdP5rp2cdAK1rImNR6fWgLWpVkPgYRinJkz
+	 w3drVMLZiDovNJKm+3PKBorfgtzi2Z8Jz/Gs1mxTkMw1hxZhhuE6C4rLa9765DFMts
+	 flRj309wxpizcK70UZbbfh8/V8BscHud7HASa+2s2MPzCRtBOtV119lUq8cgjA4jRm
+	 hv9BlmggWP8VKmpklHRMeQxy0zDcqcoy5GiaijUpYRJUZtzCggKgMMw72Ikz8N6T2P
+	 jQr3kiRCWWEMh4DLaBFFAqhl5PFNgP8jy54aBAy042mpEhEMyO2MrHU0HvW/yoL+3x
+	 KsptvWWFvr/pg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5B8564F2E0;
+	Wed,  2 Dec 2026 07:45:22 +0000 (UTC)
+From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
+Date: Wed, 02 Dec 2026 07:45:22 +0000
+Subject: [PATCH v2] ksmbd: build a response when the connection state stops
+ a request
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -129,25 +83,155 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com>
+X-B4-Tracking: v=1; b=H4sIAJHMD2sC/4WNTQ6CMBBGr0Jm7Zi2hB9deQ/DorSDVKUlnUo0h
+ LsLeACXL3nf+2Zgio4YztkMkSbHLvgV1CED02t/I3R2ZVBClVIJiQ8eWosmeI+cdCKMPGJeqc7
+ WRVlpErBOx0ide+/Za/NjfrV3MmlrbUbvOIX42X8nuXl/LiaJEk86r21R6VbY4qLNUxNz8EcTB
+ miWZfkCCsMXi84AAAA=
+X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+ linux-kernel@vger.kernel.org, linux-cifs@vger.kernel.org, 
+ Ian Bridges <icb@fastmail.org>, Tom Talpey <tom@talpey.com>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796197521; l=5407;
+ i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
+ bh=EN6nd27QcJ6UQLtbK2jxD3iKCH74BoS4+wRvc6f+E7A=;
+ b=541+YLNRthiw0IKaKdwy7NnlYVMD4gK5gC7kPwsgIPe4UWCcAHR0lAG9oexb4Hfa4LjHJy9HE
+ vfMpsHE3WxrCtGFOPoeWmLNsx43xsoiQyA3FM7WkMMjUSBEIetwtXM9
+X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
+ pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
+X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
+ auth_id=1465
+X-Original-From: Andreas Claesson <andreas@aclaesson.com>
+Reply-To: andreas@aclaesson.com
+Content-Transfer-Encoding: 7bit
 
-The test code is not in a state that can be shared yet. It is a heavily
-customized VM with a suite of generated KUnit tests and a collection of
-one-off SMB client scripts. All of it grew piecemeal, mostly as a result
-of reviews from Namjae and Sashiko.
+From: Andreas Claesson <andreas@aclaesson.com>
 
-I will try to package the KUnit tests and the SMB client scripts into a
-usable state and publish them on GitHub. I will post the link in this
-thread when the repository is up.
+__process_request() does not run a request when the connection is
+exiting or needs to reconnect. check_conn_state() then writes
+STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
+through a struct smb_hdr, which is the SMB1 header, and
+__process_request() returns SERVER_HANDLER_CONTINUE, so
+__handle_ksmbd_work() goes on to set the credits and to decide whether
+to sign the response.
 
-Regarding the patch itself, Sashiko reported four problems in patch 2 of
-this series, and I believe all four are valid. Most of them are older
-than the series. An open can race with the close of the last
-delete-on-close handle of a stream in the base as well, and there the
-close removes the stream under the new handle. A CREATE with
-delete-on-close that fails deletes the stream in the base too. The base
-also lowers NumberOfLinks on a handle that marked its stream, although
-deleting a stream removes no link. The series lets that count disagree
-with DeletePending. The one problem the series adds is that a refused
-open can keep the stream alive for a moment after its last handle
-closed. I will try to send a v3 that fixes all four.
+Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
+response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
+check_conn_state() does not pin one.
+
+For a single request nothing is sent. On a session that does not
+require signing nothing is signed either, because the command value
+that is passed to is_sign_req() has not been read yet and is still
+zero, which smb2_is_sign_req() takes for a NEGOTIATE.
+
+For a later command of a compound, that value is still the one of the
+previous command, so a signed compound is signed. The status is not in
+the response of that command either: with the SMB1 layout it overwrites
+part of StructureSize, CreditCharge and the low byte of Status in the
+header of the first response. The signing code then does not find the
+response it is asked to sign:
+
+  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
+  Workqueue: ksmbd-io handle_ksmbd_work
+  Call Trace:
+   smb3_set_sign_rsp+0x2ba/0x510
+   handle_ksmbd_work+0x10a2/0x27a0
+
+A client with a session can trigger this. One connection sends a signed
+compound of a LOCK that blocks and a NEGOTIATE. A second connection
+then sends a SESSION_SETUP with the PreviousSessionId of that session.
+destroy_previous_session() marks the first connection as
+KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
+that follows it is stopped by check_conn_state(). A second NEGOTIATE on
+the connection of the compound, which sets it exiting, has the same
+effect on the command after the blocked LOCK.
+
+Use the set_rsp_status() operation and stop processing the work, as the
+other early error paths of __process_request() do. set_rsp_status()
+writes the status into the response of the current command and pins an
+error response. Returning SERVER_HANDLER_ABORT skips the credit and
+signing steps. They must not run here, because the MessageId, the
+CreditCharge and the signature of the stopped request have not been
+checked.
+
+A request that is stopped this way now gets an unsigned
+STATUS_CONNECTION_DISCONNECTED response, where a single request got
+none. The responses to the earlier commands of a compound are sent as
+before.
+
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Assisted-by: Claude:claude-mythos-5-2
+Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
+---
+Found with syzkaller, using local descriptions for ksmbd.
+
+Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
+PreviousSessionId reproducer from the commit message, on a session that
+does not require signing, and with the two cases from the review of v1.
+
+Without the patch: the warning above. The compound response carries
+only the LOCK response, with status 0xc00000c0 instead of 0xc000007e:
+with the SMB1 layout the last byte of STATUS_CONNECTION_DISCONNECTED
+lands in the first byte of Status.
+
+With the patch: no warning. The LOCK response has status 0xc000007e and
+is followed by one unsigned NEGOTIATE response with
+STATUS_CONNECTION_DISCONNECTED. This is the same when the stopped
+NEGOTIATE has a wrong signature and when it has a CreditCharge of
+65535.
+---
+Changes in v2:
+- Stop processing the work after the error response is built, so that
+  the credit and signing steps do not run for a request that was not
+  verified. v1 signed the response to a stopped command without checking
+  its signature, and pinned the error response twice when the credit
+  step failed. Both were found by the Sashiko review and confirmed by
+  Ian Bridges.
+- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
+---
+ fs/smb/server/server.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index 962f12e969ba6..9fd45b114a403 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -96,12 +96,10 @@ char *ksmbd_work_group(void)
+  */
+ static inline int check_conn_state(struct ksmbd_work *work)
+ {
+-	struct smb_hdr *rsp_hdr;
++	struct ksmbd_conn *conn = work->conn;
+ 
+-	if (ksmbd_conn_exiting(work->conn) ||
+-	    ksmbd_conn_need_reconnect(work->conn)) {
+-		rsp_hdr = smb_get_msg(work->response_buf);
+-		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
++	if (ksmbd_conn_exiting(conn) || ksmbd_conn_need_reconnect(conn)) {
++		conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
+ 		return 1;
+ 	}
+ 	return 0;
+@@ -179,7 +177,7 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+ 	int ret;
+ 
+ 	if (check_conn_state(work))
+-		return SERVER_HANDLER_CONTINUE;
++		return SERVER_HANDLER_ABORT;
+ 
+ 	if (ksmbd_verify_smb_message(work)) {
+ 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
+
+---
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+
+Best regards,
+--  
+Andreas Claesson <andreas@aclaesson.com>
+
+
