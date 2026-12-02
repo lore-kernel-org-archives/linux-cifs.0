@@ -1,66 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244575;
-	b=L/ogzGorlIkdS33peKyGkGLD9fZZXjfgpaxI7HOegqBNzW1E4C8T9x9lnkeYvM0Gkt7B
-	 bQP1HuCRmUFz3bKwMnAtopHTKCVovP2zMW7TnNm1rz703xV1HlVxK3TMsyz/l7qEoKCQI
-	 R1wVt45avb/+3uqQ0EAJB/e8d+gCdvMWtbHSZQMLeyRUCbSvaylvj+6D7rY9QlvwgLuHO
-	 fjxjKsNIoUZuDAAocTix0/5z7gCo23f0RicVAoGtuCgUhkJOCDciPg1XlqgeY7fIpyzQX
-	 J3ErIAK19UnTVw21I+yC5cCg2gYAq+0yKMwCb3Mge8HCWhGSDMs4C5LNT2CTLbb/Ypg==
+	t=1796244576;
+	b=fyaa3AcYS4pmdqFNF9MlE2q4w1MrpXJy+rV5iBOudBMVyG9xvFSW+IgaLxwyXiA9NYKt
+	 Hk/Cj1BPYuTGcFNDqbIp9S/hgkgInlhckY1wsTZUyY+Iro16b7ZMUN/QB89bkNPBhO7Wn
+	 SzK6PFTSNKzsi8i5qQ9a0A0ivHSReSkLavvv3fROraNaAwkB0zdUca0nOhjEK5OYBY1eO
+	 gXT69GidYuvZzi9JkhDuN/PEHhK4u7GToxWQEy55PlCmhVE3QMS6q8HzrdpK4IUQVoeac
+	 pQeFCfhOryPEVwkgGpkQgKukMyBirZ6uTskcPqBlFdoaU+Ue5OHySwoEvk86HobNXeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244576;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k/VO1Y1RL9HdulWWcP+8G8Zw7slzte3H0VMK2p/4pZk=;
-	b=lA4B0I+68BjUXwAw7DIuHIgph5uSsEdCaQ+4GbxHlXydIJEl/VWMzt24Nv1IkB/yaRvQ
-	 IdSRWSvelQZNgC6QiAXXKFgsWEQK1rrRpDL6Ym75fBP0d0FnwYKh52Kg4r/Q5ULKcBIGO
-	 CQ1PDC+NuuSATWlR3YwOOwt+d6acnh7wy8PmaCKtT3KMB9YChK0SOd4hUYu10H27j13s9
-	 6MDvs08pxAk/igTnr9C04EKsjN5HL6mF9W3yBI5BKNYemRAjOxaQNOw+SBQyJVqqGiu5b
-	 B5mkz16tJNFaQxaLFcU3XomoidWSaM+IHs6KRxJYAhr60rGSpqR4y9r/aG6j6MHYSTA==
+	bh=27+b8y+em/OLkX//1K/0mPeRSubK3li+LpT7KJesLxo=;
+	b=mLq7Dd3OKyIy6iUylY6SRzbcuD1DjC1rBAvwbHpBBPpNlwMZlfLsrGD1+v+94oWB/T6c
+	 OEe1vqbMfwYgfSAzehQ0Yn0hTHvR4me+wq3B74up0+X1B+yT/MLIrOk+f30uoEckS/RSv
+	 5+2f3rE4Phd5zchPFghDiZx3ScZzgrcULLX66M4pQsDFhR8/bs53ky3h5RXaJOMXc1zlw
+	 3dDEKnbcoQmwBBGbMfGQQaBp5exPhJ2QDdEF3S16f6hSgCw25+bo5V3iP3crfxDL628+u
+	 lTH52OC8BQKa4kTmNXrc3+J3EYFVL0EAgqOTQ02ePB2Vn2uv9T5Be+RMQ5jvQvm21PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=jTwFpWDb;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ZnUsRZoJ;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B91606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41ACC606A33A;
 	Wed,  2 Dec 2026 20:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B91606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41ACC606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=jTwFpWDb
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ZnUsRZoJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=k/VO1Y1RL9HdulWWcP+8G8Zw7slzte3H0VMK2p/4pZk=; b=jTwFpWDbmtIg6Nqijvc780LV3L
-	E9Klx152GHgaw9EbdM3GnlyD08oZa+w2SZbJv4qgme90HuUQa0i+l8Qe2myc5X/VM60tFUGkNIYp1
-	qsjqXJMtp31ytkw0PWLiSyiZHmFxdyVFZcpEBkN/G+s8D4MlJeARuiaQOReSHMsqFkGaRKUBB6uCH
-	nBCFbbJLyQ+iRVGJKyyzPBNBdYRxMoq2z1dBDyXk1JYtHonljA1/C7ebwV9bEzXQs5+d1CwnuzfSu
-	oyidvybp2WbxFJCepYVOf2g1jGn55OIY0o545DpmEhSc/f6JdGm/loCgAHiB4izAaFKSo9+CMbPwD
-	rKCy5B71p/XqkqQr9kZQxlITAXw4geSs6cVM8x/gT9zF1Zw3rafkJUmnzuxSTY7SyweVIO1a5JDMD
-	8MtaXmsRYG0FBXLamOP0ORQQpNvflESU+sSFvFmetdH223EE0xKg78s5x0NumaH6V5AVp1/qcyMcs
-	yYLczakoXm6B4HUP3nLhpdPF;
+	bh=27+b8y+em/OLkX//1K/0mPeRSubK3li+LpT7KJesLxo=; b=ZnUsRZoJ2fnhtu2GlD3I1LFyjq
+	rtUE0+/iBbYQQ1iK2MvNw4WXEa5W69k/UltktkE+4RLGfJdls7LUBBhWpoyQscWMVL0z/Wx0obHd4
+	N4uMODwLSyTv8crTUbWAPq3TKRoep5uArEuLYMCAgAFOiCeCxVVoUyKYKOw6Bo3fZNu2YbOr8VQxd
+	J/tfWjB8zwWjVnM+khOCXZmi6tHFr8W6rjHzHkzxoVj540er7Ljf+IP+Na3YttW86PZ/XIM1/nc3j
+	X/tdWUttT7U4iAZ9pcMdW/N8auSVKgoeE99Pf6aj1gUVUid85BlPWGkHQe0aNgpOCdmq2eCN9g/80
+	xNMYBP3jbkMmQbKme6668TTd9yiwIdXGZ3PcoFPikuOmulSHL5vhFWskT/nTmUmKScTfLWl/nWIwx
+	d/QY1mSqdRAvpQNV3WoKXF0fN7rcemfkn5kt8pPf/Ntj5LIFKM1J1+2q9NAR5/t2HFY6gHcTjPmuE
+	womEFBc8wcuMGx/1tWnd4NkH;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xYrGX-00000000nmz-3i4m;
-	Wed, 02 Dec 2026 20:49:26 +0000
+	id 1xYrGe-00000000nnq-1Dbq;
+	Wed, 02 Dec 2026 20:49:32 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
 	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
 	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] RDMA/cma: introduce rdma_set_iwpm()
-Date: Wed,  2 Dec 2026 21:49:11 +0100
-Message-ID: <ceddd25102b96870e9546646bae8515166b60c14.1796244426.git.metze@samba.org>
+Subject: [PATCH v2 2/2] smb: smbdirect: don't use the iWarp port mapper
+Date: Wed,  2 Dec 2026 21:49:12 +0100
+Message-ID: <e97512f91db3f02a041001f4257b1675cb02ebe4.1796244426.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796244426.git.metze@samba.org>
 References: <cover.1796244426.git.metze@samba.org>
@@ -75,178 +77,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If iwpmd is running, iw_cm_map() maps the local port of every
-listening and connecting iw_cm_id and, for a connect, asks the
-remote iwpmd for the mapped port of the remote listener.
+smbdirect uses the well known port 5445 for iWarp. If iwpmd is
+running, the listener is mapped to another port and a client asks
+the remote iwpmd for the mapped port of the remote listener, which
+only works if the state of both sides matches. E.g. a listener
+created before iwpmd was started is not mapped, but the remote
+iwpmd still hands out a mapped port, so the connection goes to a
+port nobody listens on.
 
-For kernel users with a well known port, e.g. smbdirect using port
-5445, this can be more harmful than helpful: if the state of the
-iwpmd on both sides doesn't match the actual listeners, e.g. because
-the listener was created before iwpmd was started, the connection
-goes to a mapped port nobody listens on, while it works fine without
-iwpmd.
+Use rdma_set_iwpm(false), so iWarp devices always listen on and
+connect to the requested ports.
 
-Add iw_cm_id->skip_iwpm, which makes iw_cm_map() behave as if iwpmd
-is not running for this iw_cm_id, and rdma_set_iwpm(), which lets
-the upper layer decide whether iwpmd is used for an rdma_cm_id, by
-setting iw_cm_id->skip_iwpm for the iw_cm_id used for rdma_listen()
-and rdma_connect(). The setting is copied to the per device
-listeners created by cma_listen_on_dev().
+For stable: this needs "RDMA/cma: introduce rdma_set_iwpm()" from the
+same series, so both have to be backported together. Before v7.1 the
+same problem exists in the client and in ksmbd, there a backport has
+to call rdma_set_iwpm(false) where they create their rdma_cm_ids.
 
-Like rdma_set_afonly() it needs to be called before rdma_listen() or
-rdma_resolve_addr().
-
-Without iwpmd the port of such an iw_cm_id is not reserved in the port
-space of the host, so on iWarp devices sharing the IP addresses of the
-host a TCP socket on the same port competes with it, like without
-iwpmd running at all. For the well known port of a kernel service
-that's what the administrator controls anyway.
-
-The port mapper itself is fine for its other users, their default
-stays unchanged.
-
-This is a prerequisite for a following smbdirect patch, smbdirect
-needs to operate on the fixed iWarp port 5445.
-
+Fixes: dce268ffcddc ("smb: smbdirect: introduce smbdirect_socket_init_{new,accepting}() and helpers")
 Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
 Cc: linux-rdma@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- drivers/infiniband/core/cma.c      | 22 ++++++++++++++++++++++
- drivers/infiniband/core/cma_priv.h |  1 +
- drivers/infiniband/core/iwcm.c     |  7 +++++++
- include/rdma/iw_cm.h               |  1 +
- include/rdma/rdma_cm.h             | 17 +++++++++++++++++
- 5 files changed, 48 insertions(+)
+ fs/smb/smbdirect/socket.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index 337a49d1acf7..719b91eca088 100644
---- a/drivers/infiniband/core/cma.c
-+++ b/drivers/infiniband/core/cma.c
-@@ -2686,6 +2686,7 @@ static int cma_iw_listen(struct rdma_id_private *id_priv, int backlog)
- 	id->tos_set = id_priv->tos_set;
- 	mutex_unlock(&id_priv->qp_mutex);
- 	id->afonly = id_priv->afonly;
-+	id->skip_iwpm = id_priv->skip_iwpm;
- 	id_priv->cm_id.iw = id;
- 
- 	memcpy(&id_priv->cm_id.iw->local_addr, cma_src_addr(id_priv),
-@@ -2740,6 +2741,7 @@ static int cma_listen_on_dev(struct rdma_id_private *id_priv,
- 		return PTR_ERR(dev_id_priv);
- 
- 	dev_id_priv->restricted_node_type = id_priv->restricted_node_type;
-+	dev_id_priv->skip_iwpm = id_priv->skip_iwpm;
- 	dev_id_priv->state = RDMA_CM_ADDR_BOUND;
- 	memcpy(cma_src_addr(dev_id_priv), cma_src_addr(id_priv),
- 	       rdma_addr_size(cma_src_addr(id_priv)));
-@@ -3648,6 +3650,25 @@ int rdma_set_afonly(struct rdma_cm_id *id, int afonly)
- }
- EXPORT_SYMBOL(rdma_set_afonly);
- 
-+int rdma_set_iwpm(struct rdma_cm_id *id, bool use_iwpm)
-+{
-+	struct rdma_id_private *id_priv;
-+	unsigned long flags;
-+	int ret;
-+
-+	id_priv = container_of(id, struct rdma_id_private, id);
-+	spin_lock_irqsave(&id_priv->lock, flags);
-+	if (id_priv->state == RDMA_CM_IDLE || id_priv->state == RDMA_CM_ADDR_BOUND) {
-+		id_priv->skip_iwpm = !use_iwpm;
-+		ret = 0;
-+	} else {
-+		ret = -EINVAL;
-+	}
-+	spin_unlock_irqrestore(&id_priv->lock, flags);
-+	return ret;
-+}
-+EXPORT_SYMBOL(rdma_set_iwpm);
-+
- static void cma_bind_port(struct rdma_bind_list *bind_list,
- 			  struct rdma_id_private *id_priv)
- {
-@@ -4465,6 +4486,7 @@ static int cma_connect_iw(struct rdma_id_private *id_priv,
- 	cm_id->tos = id_priv->tos;
- 	cm_id->tos_set = id_priv->tos_set;
- 	mutex_unlock(&id_priv->qp_mutex);
-+	cm_id->skip_iwpm = id_priv->skip_iwpm;
- 
- 	id_priv->cm_id.iw = cm_id;
- 
-diff --git a/drivers/infiniband/core/cma_priv.h b/drivers/infiniband/core/cma_priv.h
-index 04332eb82668..246d7340009a 100644
---- a/drivers/infiniband/core/cma_priv.h
-+++ b/drivers/infiniband/core/cma_priv.h
-@@ -73,6 +73,7 @@ struct rdma_id_private {
- 	int			internal_id;
- 	enum rdma_cm_state	state;
- 	u8			restricted_node_type;
-+	bool			skip_iwpm;
- 	spinlock_t		lock;
- 	struct mutex		qp_mutex;
- 
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad89..d60878b79637 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -518,6 +518,13 @@ static int iw_cm_map(struct iw_cm_id *cm_id, bool active)
- 	cm_id->m_local_addr = cm_id->local_addr;
- 	cm_id->m_remote_addr = cm_id->remote_addr;
+diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
+index 13cf50b96bc9..837883192857 100644
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -76,6 +76,18 @@ int smbdirect_socket_init_new(struct net *net, struct smbdirect_socket *sc)
+ 		return ret;
+ 	}
  
 +	/*
-+	 * The upper layer doesn't want to use the port mapper,
-+	 * act as if iwpmd is not running.
++	 * Never use the iWarp port mapper (iwpmd), so an iWarp device
++	 * listens on and connects to the ports we ask for, e.g. 5445.
 +	 */
-+	if (cm_id->skip_iwpm)
-+		return 0;
++	ret = rdma_set_iwpm(id, false);
++	if (ret) {
++		rdma_destroy_id(id);
++		pr_err("%s: rdma_set_iwpm() failed %1pe\n",
++		       __func__, SMBDIRECT_DEBUG_ERR_PTR(ret));
++		return ret;
++	}
 +
- 	strscpy(pm_reg_msg.dev_name, devname);
- 	strscpy(pm_reg_msg.if_name, ifname);
+ 	sc->rdma.cm_id = id;
  
-diff --git a/include/rdma/iw_cm.h b/include/rdma/iw_cm.h
-index 57b33edd9ce7..fc6db7c8a795 100644
---- a/include/rdma/iw_cm.h
-+++ b/include/rdma/iw_cm.h
-@@ -71,6 +71,7 @@ struct iw_cm_id {
- 	bool tos_set:1;
- 	bool mapped:1;
- 	bool afonly:1;
-+	bool skip_iwpm:1;	/* don't use the iWarp port mapper */
- };
- 
- struct iw_cm_conn_param {
-diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
-index d639ff889e64..3ed197624cf3 100644
---- a/include/rdma/rdma_cm.h
-+++ b/include/rdma/rdma_cm.h
-@@ -377,6 +377,23 @@ int rdma_set_reuseaddr(struct rdma_cm_id *id, int reuse);
-  */
- int rdma_set_afonly(struct rdma_cm_id *id, int afonly);
- 
-+/**
-+ * rdma_set_iwpm - Specify if the iWarp port mapper (iwpmd) is used
-+ * @id: Communication identifier to configure.
-+ * @use_iwpm: true (default) to use iwpmd if it is running,
-+ *   false to never use it, as if iwpmd is not running.
-+ *
-+ * Without iwpmd the iWarp device listens on and connects to the
-+ * requested ports directly, which is what users of well known
-+ * ports might want.
-+ *
-+ * Like rdma_set_afonly() it needs to be called before rdma_listen()
-+ * or rdma_resolve_addr().
-+ *
-+ * Return: 0 on success, -EINVAL if called too late.
-+ */
-+int rdma_set_iwpm(struct rdma_cm_id *id, bool use_iwpm);
-+
- int rdma_set_ack_timeout(struct rdma_cm_id *id, u8 timeout);
- 
- int rdma_set_min_rnr_timer(struct rdma_cm_id *id, u8 min_rnr_timer);
+ 	INIT_WORK(&sc->disconnect_work, smbdirect_socket_cleanup_work);
 -- 
 2.43.0
 
