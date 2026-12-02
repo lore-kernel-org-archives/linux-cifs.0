@@ -1,100 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181341;
-	b=KvNUxyGtZjaD7RVQoejk6hismHp2gRejlOMPB04Jhx1/7zz8YvU/RA5sklr1eFuL0fP/
-	 fP3brn2EIy0KRgiaF/i0dS74ic966L9nx2Ek3qgdIcij74tMHZZLosMNHF0i8/iAHuBUN
-	 ePhaeiQB/Rr34Vs2n176Jow3o/zxeKUhkSFYD8ChjvBAe37zTUnrED8AjQDZmkN8dskyw
-	 f4+k1b8UropvL4kfbZjjmDteMvhrkQ2+P/Zn+ctkSNi46tIkJqzYgsLlkutRGwdY8rwnQ
-	 T/PhXaskwA3nFL2OKIt5Pm4JjcAjpICrOXCcMRKq9KKu+3C4bX8vLDFfF33LWAk/o6Q==
+	t=1796182119;
+	b=AQM566+hNgAczsGcFYBvanzJnrJD+bdLK+2qNT+rFeeCUHTh1gcUNxWeQWzQMH6gF9kh
+	 MhbE5zGpk/dG5/7GFO4pS/+ce2h7aEEen51jH+EzyuHyZM+Qdv4qKiCkcEg9wOfDjF0L5
+	 7cKrSkmFh86CurfvQ3Bmue6Oe6cg4LqGcxjiAREcD9ddoF9YXbEJ5KJhl+nFSEt+Il7Ys
+	 U3ptyP3ZoayWV9T45WK+TE0hnn2kTyKzGX0dzgEgaYqLQdU3+bjyXx745G1ueivMUIkaD
+	 gQPdfbg5KFqldUHRo7FShwn5kA/NQQ8Ir/kCfUXIBED49P88OFWRTAbVEVFS/ha63Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
-	b=ZAez3jwayHjgGgyQonlVioym+ziITH3v6ZPAlp8ipJrbUr8/8o75BqYQXeh//Nj3ZPkB
-	 E4SMgcNq0Ed55fGsiuhEBnC9OEns8fzgfKVkwRkbiE1wBCar2aUZZMmQ3UAEFA2Wlgi5H
-	 dOGHfIrgvNrVpXjUBprKpLYq0ume8MgSGBJF/mYZ1dUiOtiX/gTZmsygEAjK6VEHocbqC
-	 4MWCcC9bR4tHAbjo5IFvdRn2577G7gd3JXcoNGC1KeznJ+I8mayVP0RZCwWlL7hXH2HC4
-	 jy0jniQjipVOse3EL9j5zgmqrPkOZ4/47kHv5vGcFT40kMNXsuWoP6qIP1f4lKSw4rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182119;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=;
+	b=BpaNjGwUs1uHzs1ucRFsyfkLpkyQGpzYDU7OEqlsMYIf/tQQyAxVJo+u88mSZWEkFskb
+	 eZuOraKUzFdfw5AolAYRPbQ4srDCVel0JfRFd4/fXxwmS9XxFod6bFwR6vHyspVVP/XRa
+	 sqIlL/H+4/mhhop7AxYOJX0gQuBxzUu4t7tSe4mhcMM7qjg1SlDK7O5WCwhR5hhTF4RAh
+	 MkFq/X2yQyR9pb3xMyMh1FuSsZCYC/QrBsd70jBdM8+dT2Tuz5RwaHp8bI5IXO11VxNru
+	 HVErBLbkphHEY8lulw8Zu1ss4n4AKt/56C4nCcnDaOwWapWyRnDbQql86q7ByJi/XPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9o1T6wX;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=U98qc6e1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="Q8G/raUb";
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5043606A32E
-	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 03:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5043606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4BE606A31A
+	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 03:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4BE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9o1T6wX
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1327841f8f.1
-        for <linux-cifs@vger.kernel.org>; Tue, 01 Dec 2026 19:15:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181339; x=1796786139; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
-        b=X9o1T6wXzrmTXyAmq2N2WNWdp3pAXj6wWbfMXSX/DpjywX0k4jCHnqAKemYfqqSh3Y
-         x8E1vwscIqVKxwDFSZyixvw7G+0cA0TekWjvXCvdOa0bFu1xURHqkjuU0/n2oC3XcMs5
-         wO9PRqN+St55B+9QLKIsXVNfYR738LngA66necC20O4qTn70B5RxQzJUI72vGYbUluqN
-         EHdg6EoQog92/z94im107xlkFDFpyto3xmg+AmdEn4m2NjnMADrqLNucjtevEpBENTol
-         Up5t4LETQQNkF4zxaRrNyn84y2UGnhaOreB2lfBWrkV/i2+zs3+rg6aeKraiqtWzoXWq
-         szkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181339; x=1796786139;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
-        b=1jHf9A7qPCM+GfsiTkbCFOD/pM2oqaDSUriNqE/nvPeSCZTSzlZhbdWnwec+WUyUd7
-         IjFHiMf5CYm+YxIFCKERsFztBhxsS2PidLcXHird7GTb+ybGb4BgWC4UVWk5voCf0aam
-         +Yt5vcG38cpZh9eUkNh6i6kElmbLLFiruZo8KH1bVR5JcwnEnZh/d7Kop+OYryuk44O0
-         L6mPtRmwb9Kgj+0rblVzE5DubSP6n29SI4URBzclT2gKpY0V3y1OftrfQeo/QzldO9YJ
-         cf22DPNdZrKocRDQyzs4Lort2gD+qxr8brkok7mk41rRzROgyt6bjHQv0Z9V/Vr4PUhq
-         rx/A==
-X-Forwarded-Encrypted: i=1; AL+hErFv+IP6Ed81M5gI0VrDRxVnpriSZvX8/56vGCK1Ep3UxrnwSWxmM1NULCcTsSz4n5Nqlx+++pEwzcNy@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BROZ+zvUG3oDITPAg/9IhlOdz6bL8ABgMhFloQlaZffhWvJuY
-	fp0fGJJodhyMtMR68Q2NU8pJ5iWeDQPzpu+3p2gUkoywiPPgEiC8fF8u
-X-Gm-Gg: AZFdTZf6HO97cwuK9WqjlAIKWuR3dqHG5ZJHAGGf5QO3vkpB/lmaEBTi/cspMC6dz0j
-	k5ufNrV9nxiwOLqi3QXvD4cPagDMHyRDtWCjCtVesHp46869fQyb8mAJ7/sY1my0O7ucYhE2DyU
-	j4iI6unFz/f+65hOWSpc8g//1NBgOG70aA5/B6yyLtkRRJfkz7GSvN5+nkeQvJBKTc4NYukfzVd
-	2KzWmBp3tN1eblyhyRxo4kUy0l0Lfbukqjvpw46KcJ0RZc0jvQIk1wAIhV2nqzTXNT9OmZwuDBE
-	iQwkoyiGlk7u31UoJU9deZpfJxvn364YxQLeV92MLdU+G/suwt0xc2hUHkwM4QBYjiGtD8GLupo
-	x1c7046cZVs7yK01Ip2BZWIYl100E28eC27LkY/adhcQ4VfHU9PP/xjh3gHsqxZ93W5Y/8A6/iO
-	eZ7K8wnB7An6Hm9oPBKt7jc2N6wzPBWW3wEtUCDJ1PmyTwk5FQTEXos1JtPRjGZB2CfU+C6RZAS
-	fd4cNUEhWnEnQpZ0gq0F92o3rIP90IZfiPKY2PeuBVK9sVvG82oBy/0ImgKUX34EkWIxcx0RpXP
-	LAQIw1/I/7blh7rkX9QyzFIlD/lMGgc87RpbnQ==
-X-Received: by 2002:a05:6000:4b1e:b0:48a:f59f:8b70 with SMTP id ffacd0b85a97d-4abb4c7acf9mr71423755f8f.46.1796181339315;
-        Tue, 01 Dec 2026 19:15:39 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:38 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=U98qc6e1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Q8G/raUb
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 29176EC362F
+	for <linux-cifs@vger.kernel.org>; Tue,  1 Dec 2026 22:28:37 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 22:28:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796182116; x=
+	1796268516; bh=I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=; b=U
+	98qc6e1KEIwJby137oU8leQ+CAJg/Ra/N1SDt53uyTxTV0rTnl3KdOs/KePxix9J
+	a/Q+kuXWHsHL6o2XkE4VNFzXObh1ut2ltnVcfiSAMapPgBbLn1/Zt+Ra60FuTkXR
+	ehw+PYmTY3PcjP49VLk+lRIXyKi73GPZBxQbeDp2rgsjXjsQai/4r1U8/wmQCrOh
+	v7D4iN+FK8RKUPxfkZSDCrxKdc2PKQ3Eoq8IbYDLsXxSjVrgfdTMES8wTHkqOu/B
+	QxSfJmlEiwbs62Y9Vboe9/t39W1j5h/MhZ4XcIqsX+jTpoPSCQdBihvzVFOOs+QS
+	bmuaTcKVGLvRvJ48E6M5g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796182116; x=1796268516; bh=I
+	8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=; b=Q8G/raUb5Q+VOLwc1
+	fmkB78NbzqDg6K9RlWMyTr7c3pfaG3PYwipHen0Pks4a17Jr9Fii3qT34jn0ZHxX
+	mnnmFWBQhG4EZ9z6RtpcQwYzjtycNGFrJ5ik4hUjSXqjnDSbQoc3eay3luIrm2aW
+	yD5wGKG6idRhLLcwEzfW2l6kiAkhXZwkA2hylw/l+yNF9JEmTsUFCYVgmHUfVCK7
+	+RNKKCo7NUovv1aVvsxYgnZg4Q0tuXOg4Hhsca9AZFY21J4OD9D0VuUjXR8k+gQ/
+	UIpiFvIy4UuWn5HDQOt+crB/TCQ1hHqLC58qz8Kvi1Wy/wO4kbwW/pgW/E3OUct4
+	J8FCw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796182116; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:08HuI4AueDpn/u3/FD4Ba7y1L4vhSZEtwIpxJF2UcjPs9Ho
+	GqbHrgqIVQSaDNny4SEKHRaTMOtOEGYTTvp9uFCXerVKHQeY73kt8BA6jHIYZhQp
+	CLmzaxZndXVsFwmwzwpKqscfOHbA0t6nUlqjcl80DYypmK77BnXzWAFPhjaxpd8H
+	PI6EZd5d5BlbFgpLUwm8v9JJm5E5UvGqZ9ws0XEyhF7MFS/lOxh8W4iW3306o0WP
+	Lv4NWDXHAnQllIzhXC2a+G1QmWB0+pvug2+UFjW37SN6izxqcpNaEf3Iy0jU9+pb
+	1j8p2XKPXXA3Ofi6PdtmZV8SPkmNYfnO4KmFE3w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:g2+guJiDI9GDxahzkNmIroq6q8TtHqH1VA3vkQDG1Bw=:I8qDnbLjGTKr/+cpbTjig7YlEwL2fTq7eqhYroEBAHs=;
+X-ME-Sender: <xms:ZJAPa59GVxtR-0tsM27__c6rkHvrvnenKq9-CL5goJd9i_5vJrvmxA>
+    <xme:ZJAPa__v_QhXIdlcpdnkSuVwur9CYpazYrWrfZXRXVGqhrwOOGbn2aNXtPxMPKX2e
+    DJptjKSfpA3phnMC_n2Xai9EKuIXEn8XQWjPOPSZHPnW6os5ePOu7s>
+X-ME-Received: <xmr:ZJAPa5QlFkZUixeXEgckkesv6QADHUV_8zVsUGn6WWUfROWQgVH5_PObGDk2Iw-K>
+X-ME-Proxy-Cause: dmFkZTEF+zIaUpMYiXVktQVa/0GqYUxBCkgTBCIMj7L2YUA4DvIcCNFnrAtti9m66nqL1f
+    nhvkXV85o3DaGbJaCk8SFKkhwHei59Pt5R2V0q0e0UlvV0FZD3+Kor4KOcXuDc8X2jfW0J
+    /Mrdt9hkxxofT/Be1JzWm4O6oYRH8SWUoy1Xju93fVOocu1qsmSq+JU1sSNDR+lPdMgUhK
+    nSCHViTu/gB0Qt3wQlp6KC1IIpDW3zmmHwP3Vgmd5SkMtgZWrdSkIoFw2u8svhl83bKmIu
+    YkOjkrhTSlYOLEQPa4WM4ORhWpAazyQ0URgx/k1zk9HwxXg28Yg9SFvVmfxwVZpZIR2zM9
+    PVZjEK1uvUAfgBQodxT9EZOkUL/qNl8DAts5ErNlWSw2V4ziZRRTOcCs+A1zz/3dllF8SE
+    S0Pd4rPs9L7q3FIp1cIETxMDcAC6YGN1EfuZ87xoFsDGaaqBoWHD3TG2Qh3PO4weYIBEpd
+    eqLOAMAnMXzJhft9tJq+ItRQWnwnB6xhkPE0E3yicQdnFBL/1YQVhKPJsNBeCy0M4zCJY/
+    M2R5ks2aB/nn1PZK0SOWsPHxxzFi4Y7WRfonjxk/NVHOCXpH89fZplelbnEvfusukUcFVh
+    Nto1TAsf6lFtTqUi9YbYg90m6hC0sMx+O7EyxJ56HspgLS7SMmg4YOxyFyXA
+X-ME-Proxy: <xmx:ZJAPazdmUEgEbmAnwlhJn2SaZ1yhmMWKrX42teRh8Ji_625K_wYRwA>
+    <xmx:ZJAPa9DDeTr1sDnKk7vMLCj5M8u7ap3jEg6faVvQXvzAHqc6Xd1p0w>
+    <xmx:ZJAPa1mf0oHbD5eM6GbZT5pgM7FjRHLK01GlW3Esr-0MYy8LrVaL9A>
+    <xmx:ZJAPa4cqvgkJHk20GjY_DJpWSy6iiDzMhoQ_Vxa9qv0iikx8XUYDtA>
+    <xmx:ZJAPa1qB9tgkwrI6Xu_LInhaNMB82RuXRk5k0qxMkBinahm2GGXKNUP4>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 22:28:35 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: chenxiaosong@chenxiaosong.com
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	gael.blivet@gmail.com,
 	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Subject: [RFC PATCH v2 01/22] smb: client: Use PAGE_SIZE_MIN in the lock element build checks
-Date: Wed,  2 Dec 2026 03:15:04 +0000
-Message-ID: <20261202031533.1665444-2-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2 0/2] ksmbd: fix delete-on-close of named streams
+Date: Tue,  1 Dec 2026 21:28:27 -0600
+Message-ID: <20261202032827.2359479-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <a883d6b8-3d79-467b-a2cf-f6f9784274f1@chenxiaosong.com>
+References: <20261202012941.2332340-1-icb@fastmail.org> <ec46c9db-2ef3-4fa2-9738-e9cf8611bd61@chenxiaosong.com> <a883d6b8-3d79-467b-a2cf-f6f9784274f1@chenxiaosong.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -106,66 +131,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Curtin <eric.curtin@docker.com>
+The test code is not in a state that can be shared yet. It is a heavily
+customized VM with a suite of generated KUnit tests and a collection of
+one-off SMB client scripts. All of it grew piecemeal, mostly as a result
+of reviews from Namjae and Sashiko.
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot be used in BUILD_BUG_ON().
+I will try to package the KUnit tests and the SMB client scripts into a
+usable state and publish them on GitHub. I will post the link in this
+thread when the repository is up.
 
-Compare the size of the LOCKING_ANDX_RANGE and smb2_lock_element lock
-buffers against PAGE_SIZE_MIN in cifs_push_mandatory_locks(),
-cifs_unlock_range(), smb2_unlock_range() and
-smb2_push_mandatory_locks(), so that the checks hold for every supported
-page size. The run-time clamps that use PAGE_SIZE are unchanged.
-
-No functional change for compile-time page sizes.
-
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- fs/smb/client/file.c     | 4 ++--
- fs/smb/client/smb2file.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index d272320436b3..dd572b3c2a65 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -2417,7 +2417,7 @@ cifs_push_mandatory_locks(struct cifsFileInfo *cfile)
- 	}
- 
- 	BUILD_BUG_ON(sizeof(struct smb_hdr) + sizeof(LOCKING_ANDX_RANGE) >
--		     PAGE_SIZE);
-+		     PAGE_SIZE_MIN);
- 	max_buf = min_t(unsigned int, max_buf - sizeof(struct smb_hdr),
- 			PAGE_SIZE);
- 	max_num = (max_buf - sizeof(struct smb_hdr)) /
-@@ -2793,7 +2793,7 @@ cifs_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
- 		return -EINVAL;
- 
- 	BUILD_BUG_ON(sizeof(struct smb_hdr) + sizeof(LOCKING_ANDX_RANGE) >
--		     PAGE_SIZE);
-+		     PAGE_SIZE_MIN);
- 	max_buf = min_t(unsigned int, max_buf - sizeof(struct smb_hdr),
- 			PAGE_SIZE);
- 	max_num = (max_buf - sizeof(struct smb_hdr)) /
-diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
-index 764cfd894ad0..7640e35d44d1 100644
---- a/fs/smb/client/smb2file.c
-+++ b/fs/smb/client/smb2file.c
-@@ -314,7 +314,7 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
- 	if (max_buf < sizeof(struct smb2_lock_element))
- 		return -EINVAL;
- 
--	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE);
-+	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE_MIN);
- 	max_buf = min_t(unsigned int, max_buf, PAGE_SIZE);
- 	max_num = max_buf / sizeof(struct smb2_lock_element);
- 	buf = kzalloc_objs(struct smb2_lock_element, max_num);
-@@ -457,7 +457,7 @@ smb2_push_mandatory_locks(struct cifsFileInfo *cfile)
- 		return -EINVAL;
- 	}
- 
--	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE);
-+	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE_MIN);
- 	max_buf = min_t(unsigned int, max_buf, PAGE_SIZE);
- 	max_num = max_buf / sizeof(struct smb2_lock_element);
- 	buf = kzalloc_objs(struct smb2_lock_element, max_num);
+Regarding the patch itself, Sashiko reported four problems in patch 2 of
+this series, and I believe all four are valid. Most of them are older
+than the series. An open can race with the close of the last
+delete-on-close handle of a stream in the base as well, and there the
+close removes the stream under the new handle. A CREATE with
+delete-on-close that fails deletes the stream in the base too. The base
+also lowers NumberOfLinks on a handle that marked its stream, although
+deleting a stream removes no link. The series lets that count disagree
+with DeletePending. The one problem the series adds is that a refused
+open can keep the stream alive for a moment after its last handle
+closed. I will try to send a v3 that fixes all four.
