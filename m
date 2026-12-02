@@ -1,66 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255538;
-	b=bScHyldNSI26tjraQ29PhuoDLaxBAJ/DSFoDtPjpp+O32hg4YMOORQwOsK18FGyRHDrY
-	 lMH+zXEqYIprQVxq/PmRU2K4Fa3Y422N9H8GB6F7xsaVQluZYxw3cY3yhCKTLyoALnX2i
-	 pjvE4bs9NdPi0coyDSPm+j64nl3fStqmwZAr6FPDjLbA3pL7g3ikGGKE9GtS7q0pKSc0E
-	 RIljVcCbtHdjxR5QbeGODDju/zx4oBVtWENAO/660d6YAzE+hd9pKbQNFMtSNc4GkA7yd
-	 F/oiwI2pkGPh1MZY1Vnr7mYjCbEw8sxFYNrMVqkHJ21/HorTRaO/JJUaVbqGpa0Ka9Q==
+	t=1796255545;
+	b=PbsyYjZ91fX1zG4Ox1UdrdaisY6oO+Tn9BJQ5COLS2PkfRFJT3cq+zuXa+39o7TljTFk
+	 LpFxKJU3IN8NM58TqiAwhHn4kmzyL6eLYQS5KOUETb7YikhUZ1Iv/Ku6HGv/CcpNnIaix
+	 BFBsI9a31ZrEktOAH9V3n6zZGJNwDSUpOSC8TG+upWA11krzhkV6rrs9Vb1PcbkFkmYJR
+	 JWkLv6zHcMdcq+hWqj+HUygheBORxgqzlr5sZmnteyul0UYTYhXxaCmtykkiu52VJGUNV
+	 7Kg4v7XfzlXQfSigDljFP+F89SywX7TLsz9GPEC4S5eFzy8qJpry0CWHrpWzPx+NJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255545;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:Date:MIME-Version:Content-Type;
-	bh=yCEzJaV+ElgGNVA6OtPJKUOgM7MnBP5SK2b1/p/7Mkk=;
-	b=QocAtxO2yo2dZiRBmxhYEtxs6uiogAXPz0EATdCJGLZOPTBBsUgYKUhEaw6z6yrT8Xuo
-	 +lt8i/a2Ph/f90sELyg2CukO69Edolb9/6ETjymhbk1ch8LqMsjo0wSY84hIN/tqvmTb4
-	 qxB+8yHTB3wQ9naf8pJz3zl3rtMqQmdgUtfsohAGmcoogZwOJGOgw/Pn2DonHS8GOqgmh
-	 2nJlnw2DLzbACa0pMFqM6FLfUBg5UZVu3hVRd+fthALCiewKr15iCqJ1OWGJekQwI1Nqh
-	 frfCeacDSn1RRbCqPjJQ3Gwmk3KT+AgYRaBcj9QbZgZNtEvECbQQWCNBCyP1ARJ+r+w==
+	bh=MDaQDDTKNcKbrKJtB4EXzqLjha5oTOMduLQN3a00BfY=;
+	b=pWtUMaJOo9nOn9wzSA+hD6JoDraK3yICHtVjKwck/71MgBhXnB13omJVIEBnlvtqsuYk
+	 axtAzaHXByn1MO6wLHqnsMDk69LURPJ44loeE2X7mZFBSGCgTdaGWsUZeih+0P+gFj10m
+	 JzuCjcoPWa19tgXrZ2YWlPRbukoYPzmD7wa+1d7+D526EoInr9rWyA7a5mIq+yXc0cQ0B
+	 tubt/ypCTYANSPwbzbVROom/AvcrGep4tgZ2nBzsBzj9qVGF8Iq3un3Q5Fc9tiZOjADAF
+	 9uZRfN7t3URvx0K8Via+EA3TA98Zm70KkP6rYJdDa+7lWFk6z1k/4k6wclQKUqhWE3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=12tj2mnM;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Uo9eq+9o;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99799606A322
-	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 23:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99799606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71321606A322
+	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 23:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71321606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=12tj2mnM
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Uo9eq+9o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
 	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=yCEzJaV+ElgGNVA6OtPJKUOgM7MnBP5SK2b1/p/7Mkk=; b=12tj2mnMIcoiEQ5xlmV89XwLjs
-	26pIw5YRwMYhfQ+QBFm6gp1snL3Icrqv1+E4cpE7qgCc5/HlbCAKD89K+Z4McSvJSC1vpPTKbP0pp
-	LPpRim4sK7nqYLucq/ACTKVj7YclAPvYkkAYWSeemdjU2Z2jKVvYxl9SdHOYVHNiPQUaNYqlV6+Zg
-	EZ0G1m8M6tG2mIJ1g+n7YlqcC/pSLEl2BNicjgwG9B6D8zqoZiIRu9j/9wJc/vOi+XGaKtsYsU20I
-	alDli1OmegV/ZM+0hck+zZdzJgUs6lIMost68ZuvxdeA1ixoAxxVB4m/dwdzxLs+TWkXY29e8EcAI
-	zmezfEkg==;
+	bh=MDaQDDTKNcKbrKJtB4EXzqLjha5oTOMduLQN3a00BfY=; b=Uo9eq+9oNPTVPuAnGcJwOvVEkR
+	MTz3WgdfM1aZ/O/Fx5Y2V2pRclFuFuEPyeyt9+mbOkuJYX+1rxZogZcLJY1V0nTgbFfx3fduRcgjw
+	74y8O/1eCEjs3LoduhG+nzwjJhFjoIrRPg2TpwFJxw5V7LXd5pVN7ZuuT2+MrsTk6vVWpqiAU16d2
+	owKIVjIl1Nq9RC+9284MGZSjjy7lUVQupMtYs6NbpVd0/QwMj00XDklJuOjTq+c6KhHDe29Vw0Okq
+	cGUZ6Ky7Z3GVCZMWwNPmxsBzVFoFxvv7kLniabbQo/AwaN7Q6dc3Cd6wPCU3vJ9uHLt0dB4m2jHRT
+	nuHpUwiA==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xYu7I-00000001X0c-3pai;
-	Wed, 02 Dec 2026 20:52:04 -0300
-Message-ID: <37e3ebeaabff5994cd7b431d4bbcac63@manguebit.org>
+	id 1xYu7a-00000001X0t-1BW5;
+	Wed, 02 Dec 2026 20:52:22 -0300
+Message-ID: <8a76cbf3734bfe98b0765f4fe99dc950@manguebit.org>
 From: Paulo Alcantara <pc@manguebit.org>
-To: Anh Nguyen Hoang via B4 Relay
- <devnull+anhnh.4work.gmail.com@kernel.org>, Namjae Jeon
- <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
- <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
- <bharathsm@microsoft.com>, Jeff Layton <jlayton@kernel.org>, Steve French
- <smfrench@gmail.com>, Pavel Shilovsky <piastry@etersoft.ru>,
- linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, Anh Nguyen
- Hoang <anhnh.4work@gmail.com>
-Subject: Re: [PATCH] smb: client: fix shift of SID authority[0] in
- sid_to_key_str()
-In-Reply-To: <20261202-kbug-l990-v1-1-0f894e0f1d77@gmail.com>
-References: <20261202-kbug-l990-v1-1-0f894e0f1d77@gmail.com>
-Date: Wed, 02 Dec 2026 20:52:04 -0300
+To: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>, Namjae Jeon
+ <linkinjeon@kernel.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam
+ Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, David Howells <dhowells@redhat.com>
+Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, bob
+ <bobmcd@tuta.io>
+Subject: Re: [PATCH] smb: client: don't let the mfsymlinks probe overwrite
+ an earlier error
+In-Reply-To: <20261203-fix-c1-cifs-mfsymlinks-rc-v1-1-96b7d8892123@tuta.io>
+References: <20261203-fix-c1-cifs-mfsymlinks-rc-v1-1-96b7d8892123@tuta.io>
+Date: Wed, 02 Dec 2026 20:52:21 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -72,28 +69,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-writes:
+bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org> writes:
 
-> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> From: bob <bobmcd@tuta.io>
 >
-> sid_to_key_str() builds the description of the cifs.idmap key from a
-> SID. The identifier authority is a 48-bit big-endian number held in six
-> bytes, and the function assembles it by shifting authority[5]..[1] by 0,
-> 8, 16, 24 and 32 bits. authority[0] is then shifted by 48 instead of 40,
-> which leaves bits 40-47 empty and puts the top byte in bits 48-55.
+> Commit 7c4bf530aefa ("smb: client: avoid breaking the file lease when
+> probing mfsymlinks") switched the Minshall+French symlink probe in
+> cifs_get_fattr() and smb311_posix_get_fattr() from storing its result in
+> a throw-away 'tmprc' to assigning it to 'rc':
 >
-> A SID whose first authority byte is not zero is therefore converted to
-> the wrong string, and the idmap upcall is asked to map a SID other than
-> the one the server sent.
+> 	if (sbflags & CIFS_MOUNT_MF_SYMLINKS) {
+> 		rc = cifs_check_mf_symlink(...);
+> 	}
 >
-> The value can also need 14 hex digits, while SID_STRING_BASE_SIZE
-> reserves room for "-0x" plus 12. With a revision of two or three digits
-> the string no longer fits and sprintf() writes one or two bytes past
-> the size requested from kmalloc().
->
-> Shift authority[0] by 40 so that the authority is the 48-bit value the
-> comment and the buffer size expect.
+> At that point 'rc' may already hold an error from the reparse point
+> handling above (reparse_info_to_fattr() or the reparse handling in
+> smb311_posix_get_fattr()), which fills in the fattr and still returns
+> the error. cifs_check_mf_symlink() returns 0 for everything that does
+> not look like an mfsymlink (it only fails with -ENOMEM), so the earlier
+> error is lost.
 > ...
 
 Applied.
