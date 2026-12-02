@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796241376;
-	b=4PmseSjRXZRxa90UhaVMNQLlzEB+X5Ik+IwqCZkNgEvvCIvrRhh5FvUIUQYtr7z4diS4
-	 BZPNBjoENA+TQaZIGES1mjLVhulwv0Ok4gUlEE55SvrvjiiNm3qvdNDz7ncURftT+aIN3
-	 FIyObuAhCOrXmwnr41UrgO1ywm5b+EnGwIKzE+jjOwy+uwWqnzeKM7q61pI2cIna/Hd0i
-	 NZurvTBqUDKtp6f2/6sg3+GEe9zArDeSpmiamFlyR14c+MO4/8Hic5ICW2CYF/CiRErKm
-	 Nw3QC3FMLbS1k7dFzH32GMCevbGXCnRjLAkpFq7wBe9pypHKtMeqn1gTVjU4zdNdhZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241376;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	b=d164uxhpQ1B4aGgzmW+yQrA2w4mntmg681k0YFSRXI2cpGfaOR7WMWVOJHm7Xlyfh8oF
-	 HfsQz7Q7WtSJVmWiZhmPcCudMEiE/2NwqOcvGQH5E2O11bpqMLvI5MuGyZVv6fQheWPnl
-	 IMNM6dH0/QXNuUN9OLD5iKd7CpTMJE3wULKrlTZ7nZjp+ZBrM537W1GaPl0Y2vScJPNij
-	 ScRKVgyso1T8kXcrIYkGYkMDuSdHarWoYMAJWopoJlVOh604kRsD4q2gQwLRJQNNgEhI1
-	 PdMLU5+8D+mgPuybpmKP9ASovrKyw+hD+cjTr/52f3e4bzdRnTrHYJjasUWAW4ZIkMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATnDrLGY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796244570;
+	b=VpwcMxf3lCVpeDKWpn67EVYilEFoA7Ghfkclf6qXZuQK9Q5JpS8bzodzfhnyafvk9vIT
+	 G+mEq2s/Cpf0Kl4Mo2XEqJNR9XtCgXafdd75W1qzeDTetwuilLdK2T8qp8ShAkDj4Npw7
+	 aYvbyiuMfMfbrS4UZJ6wpS7u83BB30ssBiywCHSLSWx5nMXw6xOST+6QWcJfhNCKrl62T
+	 CGjbh2eJusKdMn+Uci7CvQj1ALeIdLQeLz0uU6u3zcutAoTsYBArIsL2l2ymsATjKtpSv
+	 6yWbXB5LK1PSC3zsi+wz7KNmEf1t1jK82bukA8kTi0P0S/P3kCa/6OE2H5d/AFMDU/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244570;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2rNhGwyhrEO3oSAxUkC9r1bSd6oVxU+ZwaoT/FzET/0=;
+	b=zdntx+zm6JNaCizoBx+9OYASudI8G7gcAqfNgQaSS+5QOdXcHOeQpmEqedPZh0TYRVNt
+	 gtYCWZMHHGzJ0WZgOdCtbMpWWftw3yTXYu8u5hYDg6QyBypR49w4ISk4D6srr+f6wGsu5
+	 pZcVlLMPt92xRKQj8PNYiZxgPKtnQkMzm1RwK+Kzr6VIVHRU2dMjHp39KOgdScpmb0XeQ
+	 Pk6SoMPsxuobXsVgA+m+Evi47TG5Kof4gSo7z/t6DSScLPC4pX8J23sByAcfrtcA3K7wj
+	 LdNUQrgysZzaZyWElSTwA8FuTzhFx0OfYYdc91pcMbCiJgLQKlmH3Y0EclPiohDlXcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=m59B0ef7;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812DB606A335;
-	Wed,  2 Dec 2026 19:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8210A606A322;
+	Wed,  2 Dec 2026 20:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8210A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATnDrLGY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796241375;
-	b=KgKL4TY/7q3NDIfGcSwxXunDEv101t7UTHwGKlOygShFVAsh67w/ZbrvlZcRL3dFjOxc
-	 /PR5DwHULmJD7hJbYt8rvLj+PwtExkBxSFfi7CKmAvQnm3MD4X9x/u7/f52KDAbsU33tn
-	 zpEWNJJB+8rBsSbkRZDHcrw5KB5497N4pvpX+qtj1m8aossM1hPCtNAAfyER84lcLXBU3
-	 ofdtgroSoQNJgfUf9uaJGW+elU7LH5JAgs9F4Mmsrr/ebvajILH5v+jewVtM0g9qWavLX
-	 w3NRdhrQza/cLKe1VvB7Z/3BKENVLTHJf30fM5BcFURM9luI4sii0GhjDI5w/64uhVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796241375;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	b=2NTohEG8zQRHPBLKaxp1C8l/D9wj8EmRVzx3C2sQ47PfpEkQgC2niLBVM1Gzksf5h/9j
-	 6JKckXDbmIPds42coXKy2lbCH7YnFUOSdDiBK2G4pkY3EhRoN/pbLxqcF0SjSKQ9Yk3VP
-	 cnx3GzGL3KAfikAW8a0H3MkZN4FEL1YTPyGVR5nuWjKSdJ8eYXxk7SmqS+5qmUu2eqctM
-	 UBZ7sKZrJ4X6a47pgZSJBkvmZJMXAUDzS0fP7782xx6x7LVSypbbJ309TWPJNalI6C8gA
-	 /P2GnWW2c2Rnts6eE7+o2Y0ICsfphUCo8h+1S78cLe9xzIqm9jrcZg/8u5PLKyQFEEQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 26A231F00896;
-	Wed,  2 Dec 2026 19:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241375;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ATnDrLGYeBNSrKrEEIL99lJ9J1Nb+OhgK98lx6rGl8ncb7gkS4p/8M3sY76yRF7AN
-	 5ziBQId/VlyAneex1/AkXuec1XanSI8XIgNFQeioeumjyLa8GffWm1/sglY+lwAw/J
-	 AQQTANfnwe074RDd90/0nHF/lxwBQSw96p/LeSXeny4k3bXCu6/RkFvICPo5qR+lpY
-	 CEDF8lNL+e+5oed43G5R6Axg1JWb4u9hINia4VuyeJoZ98v1Y2wGBjVADXP6aH0mDD
-	 CYN8L9WltOHu+0bMhJO5G+l12SA/NYmWEf58H3uQeidKvGZAi3uf5uRErrhJmbKADw
-	 fhPW9y1IBtQqg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A84124F60A;
-	Wed,  2 Dec 2026 19:56:09 +0000 (UTC)
-From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
-Date: Thu, 03 Dec 2026 01:26:08 +0530
-Subject: [PATCH] ksmbd: bound the FileId reads of an unvalidated compound
- request
+	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=m59B0ef7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=2rNhGwyhrEO3oSAxUkC9r1bSd6oVxU+ZwaoT/FzET/0=; b=m59B0ef7m2Uq4uPGQWuuxxAzRz
+	kmujL9Q8LkiRci8oX5W9In4oBjLeHjI5JnPgdVdFSwhrwpcDkBLD6GMrWxlO5+6Y6J+J0PW3RHQEG
+	2H6IkqJY6QHGOJCykwpchLtTjUMN/FQFBr4GHQeMKdLG7069nLFg2LjMShgmG0m6oIz02eq5ssnzX
+	QolVkEYd2WBBhu+PQvzQhy8FIzXViCT4xq63OiJB/JMzMUI4ruGh8HeJAmL0RheAw0fONWOnRl/Ok
+	Xdlm/V4EfSgotYbtUOTdbkJIkE9t5ABuUSTzYcXjU773lvDGg2ctkrPRgvTL5AGL3Nw3o56EM17BX
+	1+P3Ve47Inli32DUgihtbpL/5GqMU6X1EqI6LU0fR2FSJ5gGpQn40MENLKCdluYy0DseoEWl7tdxY
+	Jxe/+9fkhrB/N1mGkuQtNDflpdUccwt8VlE6PId6heumYdnIAt3HgtiBkUPgR85BZWNq+OVQ8GRo3
+	eVENQZl5H/tFsX09DXRIhHV0;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYrGS-00000000nm8-05wm;
+	Wed, 02 Dec 2026 20:49:20 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: metze@samba.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+Date: Wed,  2 Dec 2026 21:49:10 +0100
+Message-ID: <cover.1796244426.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -83,170 +72,71 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNwQ6CMBBEf4Xs2U1oCY3yK8aDbRdYkWK6YEgI/
- +4ixzeZebOBUGYSaIoNMn1ZeEoK5lJA6J+pI+SoDLa0ztiywpZXHCwOMvqIHc0avI+SoJ+WFPH
- W1sFVhvzVOVDLJ5NO/g/3x8my+BeF+dDCvv8ALqtzUoMAAAA=
-X-Change-ID: 20261203-fix-k2-ksmbd-get-file-ids-bound-9f5c631eb866
-To: Namjae Jeon <linkinjeon@kernel.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Steve French <stfrench@microsoft.com>
-Cc: linux-cifs@vger.kernel.org, stable@vger.kernel.org, 
- bob <bobmcd@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241368; l=6016;
- i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
- bh=vZdDgA7RgVjoLRj/Dv6nnVlKuhcov7bWY8Td7MZ/MHQ=;
- b=/MmZA5/T1b3u7cGCmd9JFdokDwKcgxSdCXzupzCYs7vINc7gTrwOGjnjmlhq08MJ8O5XnsWIS
- YI0Ylyf5TlbABC3j4l7mEBSFzn6hoQfyxnnEhSkTLOKW6qCL3HWCxLd
-X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
- pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
-X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
- auth_id=1726
-X-Original-From: bob <bobmcd@tuta.io>
-Reply-To: bobmcd@tuta.io
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: bob <bobmcd@tuta.io>
+Hi Paulo, hi Namjae, hi Jason, hi Leon,
 
-init_chained_smb2_rsp() calls smb2_get_file_ids() on the request that was
-just processed to find the FileId to inherit into the next request of a
-related compound. The function reads the CtlCode of an IOCTL, the
-StructureSize of an oplock break and the 16-byte FileId at a per-command
-offset up to 104 bytes from the start of the SMB2 header, without checking
-that this many bytes are part of the message.
+  - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+    whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+    is running, every listening and connecting iWarp cm_id gets its
+    port mapped, and a connect asks the remote iwpmd for the mapped
+    port of the remote listener. For kernel users with a well known
+    port, like smbdirect with port 5445, that's more harmful than
+    helpful: if the iwpmd state on both sides doesn't match the actual
+    listeners, e.g. a listener created before iwpmd was started, the
+    connection goes to a mapped port nobody listens on, while it works
+    fine without iwpmd.
 
-For a request that went through ksmbd_verify_smb_message() that is
-implied by the size validation. But __process_request() returns
-SERVER_HANDLER_CONTINUE when check_conn_state() fires, before the
-validation, and the compound is then still chained by
-is_chained_smb2_message(), which only checks that the next 64-byte
-header fits. An element that is, say, a QUERY_INFO with a small
-NextCommand is then only guaranteed to contain its 64-byte header, and
-the FileId is read up to 38 bytes past the end of the request buffer
-(a heap or vmalloc object of the PDU size plus one byte). The value is
-only stored in work->compound_fid and never returned to the client, so
-this is an out-of-bounds read, not an information leak, and it needs the
-connection state to change while the compound is being processed.
+  - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+    on and connect to the requested port 5445.
 
-Pass the number of bytes left in the request message to
-smb2_get_file_ids() and return false when the fields it needs are not
-inside it. The two callers pass the length from the start of the
-current compound element to the end of the message. Requests that
-passed validation are unaffected, since their fixed size covers the
-FileId.
+Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+like to take it through the smb tree with your Ack, if that's fine
+with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+v7.0.
 
-This issue was found by manual code review with the help of an AI coding
-assistant (Claude Opus 5.5), which also drafted this patch. It has been
-compile-tested with W=1 and smatch on x86_64 allmodconfig (no new
-warnings; smatch reports the same two pre-existing warnings in this file
-before and after). It has not been runtime-tested (no KASAN run) and no
-reproducer was built: the connection state has to flip inside a window of
-a few microseconds, which was not attempted.
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
 
-Fixes: 318cd7461a7f ("ksmbd: inherit FileIds in related compound requests")
-Fixes: 3f67e624e591 ("ksmbd: propagate failed command status in related compounds")
-Cc: stable@vger.kernel.org
-Signed-off-by: bob <bobmcd@tuta.io>
----
-ksmbd: bound the FileId reads of an unvalidated compound request
----
- fs/smb/server/smb2pdu.c | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
+Testing: two hosts with Intel E810 (irdma) in iWARP mode and iwpmd
+running on both. Without the patches iwpmd mapped the port of ksmbd's
+listener on 5445 and the connect of the client. With the patches
+neither side gets an iwpmd mapping and the mount connects to 5445,
+also with an unpatched client against a patched server. smbdirect
+over iWARP (cxgb4, irdma, siw) has also been running with these
+patches in our test setup since October, there without iwpmd.
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index a5601d170d23..c04435f53485 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -455,8 +455,27 @@ int smb2_set_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
--static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
--			      u64 *persistent_id)
-+/*
-+ * Return the number of bytes of the request message that follow, and include,
-+ * the SMB2 header of the current (possibly compounded) request.
-+ */
-+static unsigned int smb2_req_buf_next_len(struct ksmbd_work *work)
-+{
-+	unsigned int len = get_rfc1002_len(work->request_buf);
-+
-+	if (work->next_smb2_rcv_hdr_off >= len)
-+		return 0;
-+	return len - work->next_smb2_rcv_hdr_off;
-+}
-+
-+/*
-+ * @len is the number of valid bytes starting at @hdr. A compounded request
-+ * that was not validated (check_conn_state() skips the validation) is only
-+ * known to contain a full SMB2 header, so do not read the FileId, or the
-+ * fields that decide where it is, beyond @len.
-+ */
-+static bool smb2_get_file_ids(struct smb2_hdr *hdr, unsigned int len,
-+			      u64 *volatile_id, u64 *persistent_id)
- {
- 	unsigned int offset;
- 
-@@ -479,6 +498,10 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 	case SMB2_IOCTL: {
- 		struct smb2_ioctl_req *req = (struct smb2_ioctl_req *)hdr;
- 
-+		if (len < offsetof(struct smb2_ioctl_req, CtlCode) +
-+			  sizeof(req->CtlCode))
-+			return false;
-+
- 		switch (le32_to_cpu(req->CtlCode)) {
- 		case FSCTL_DFS_GET_REFERRALS:
- 		case FSCTL_DFS_GET_REFERRALS_EX:
-@@ -503,6 +526,8 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 		offset = offsetof(struct smb2_set_info_req, PersistentFileId);
- 		break;
- 	case SMB2_OPLOCK_BREAK:
-+		if (len < offsetof(struct smb2_oplock_break, OplockLevel))
-+			return false;
- 		if (((struct smb2_oplock_break *)hdr)->StructureSize !=
- 		    cpu_to_le16(OP_BREAK_STRUCT_SIZE_20))
- 			return false;
-@@ -512,6 +537,9 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 		return false;
- 	}
- 
-+	if (len < offset + sizeof(*persistent_id) + sizeof(*volatile_id))
-+		return false;
-+
- 	/* FileId contains consecutive persistent and volatile opaque values. */
- 	memcpy(persistent_id, (char *)hdr + offset, sizeof(*persistent_id));
- 	memcpy(volatile_id, (char *)hdr + offset + sizeof(*persistent_id),
-@@ -532,7 +560,8 @@ bool smb2_check_compound_fid(struct ksmbd_work *work)
- 
- 	if (!work->compound_fid_missing &&
- 	    !work->compound_fid_present &&
--	    smb2_get_file_ids(req, &volatile_id, &persistent_id))
-+	    smb2_get_file_ids(req, smb2_req_buf_next_len(work),
-+			      &volatile_id, &persistent_id))
- 		work->compound_fid_missing = true;
- 
- 	if (!work->compound_fid_missing)
-@@ -559,7 +588,8 @@ static void init_chained_smb2_rsp(struct ksmbd_work *work)
- 	u64 volatile_id = KSMBD_NO_FID, persistent_id = KSMBD_NO_FID;
- 	bool req_has_fid;
- 
--	req_has_fid = smb2_get_file_ids(req, &volatile_id, &persistent_id);
-+	req_has_fid = smb2_get_file_ids(req, smb2_req_buf_next_len(work),
-+					&volatile_id, &persistent_id);
- 	/* A failed CREATE is handled through compound_status instead. */
- 	work->compound_fid_present = req_has_fid || req->Command == SMB2_CREATE;
- 	if (!work->compound_fid_present) {
+Changes in v2 (thanks to the review by Sashiko):
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-k2-ksmbd-get-file-ids-bound-9f5c631eb866
+  - Patch 1: no Fixes tag anymore, only Cc: stable, as it only adds
+    a new function and the problem also exists before dce268ffcddc.
+    It now says that it's a prerequisite for the smbdirect patch.
 
-Best regards,
---  
-bob <bobmcd@tuta.io>
+  - Patch 2: a note for stable, it needs patch 1, and before v7.1 a
+    backport has to call rdma_set_iwpm(false) in the client and in
+    ksmbd, where they create their rdma_cm_ids.
 
+  - Rebased on the current cifs-next, no code changes.
+
+v1: https://lore.kernel.org/linux-cifs/cover.1796142211.git.metze@samba.org/
+
+Base: paulo-linux/cifs-next (5449fa133d3a), the patches also apply
+cleanly to linux-rdma/for-next (a8671ee9bde1).
+
+Stefan Metzmacher (2):
+  RDMA/cma: introduce rdma_set_iwpm()
+  smb: smbdirect: don't use the iWarp port mapper
+
+ drivers/infiniband/core/cma.c      | 22 ++++++++++++++++++++++
+ drivers/infiniband/core/cma_priv.h |  1 +
+ drivers/infiniband/core/iwcm.c     |  7 +++++++
+ fs/smb/smbdirect/socket.c          | 12 ++++++++++++
+ include/rdma/iw_cm.h               |  1 +
+ include/rdma/rdma_cm.h             | 17 +++++++++++++++++
+ 6 files changed, 60 insertions(+)
+
+-- 
+2.43.0
 
