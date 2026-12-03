@@ -1,125 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256229;
-	b=TIe/RV2AAk8w15hNibkmGgNGnT+qs82IGKp2a1U6AB7+hp4nilJ0viBOu2yKvB0+3zZ5
-	 ufVnMg74eHGqcp/u0JvaT9WqMX6231h6kw6vW9lPFwrNEpa21V7LEv4hQrJ4ExS67l4Ns
-	 LbpQPkNNBCeQfa2lxdWGLxVJslTAemhp5PvOAVg9/pYjsisQ/YJ8H16EelcFnLHqfcQzL
-	 UkAbjoA8t8e1Ic8eX98E0VUGRd5JdswaZ4ynjuvwBe076rs+kt68GIWQ1Zjfo5GvrmhDe
-	 BV94fkhgXeU7DgodF94jIU1eO0wRR9Yr6Hyhg9/yxdNpptZHlV/TTdeo0XS+ch4nf8w==
+	t=1796266025;
+	b=S0QS2ux4TPQj0QhCXylofzIj1M4edVPDyEplmrdjhSM3jIQUWTinQFTIhjVWE3wceiBV
+	 re0M1jcMGIzv5Qa/LeM8yv2eg0JGWC/VlObEUIexZCROBnjA7UfKb2v90r/7H9RTDf9U7
+	 /UQ+MUsob2goEUmINaQCQldIWycCr0dyZ2MdpM81YPPIiZwbsEza7bm0GlZGAQRO7AHMm
+	 I/JWg31DBd+JO+EHyECrHnGKtjIcmvo216FoPQUhbqIn7/OfR8+OmWXEhCAAqvAYyKBza
+	 V+8kuQYaFPOh/M2eUsOX930b1sJTkPEmoQzAkn+H+VokMRNXhRQJhJd450Yov50HxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256229;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=cAGECPWK7i/NwYTGIqxUuMV2Z2ZDbdkmPiXlmV32VHk=;
-	b=GVHF7ALS0jGvDDVfluKrFGCiTaG9YvLuGyyV4MPjsSR0/fwODmnC2G4GbQgSb9k8ATwi
-	 eWZFclEnp2qlTnhrVpruRbJHJWdvBqgHREc2OegprTzYhUb+rUTgHfbh4XmSBi+ZOgs1g
-	 I41Zaqa82Z6T8j+BfgJoiJz3ZPqe3doXSczwYNGbj12UQbA02i+N7/OzDWOkk3GtPLuMQ
-	 /9MCQORIsTHbcgyFbmwByRDO/LLZWRCrBKE0TiY8/yHKKWlviONyat++Ucd3RsGdEqaQ7
-	 gWskkDu3eS3GCqZ9AJ6xDjt7oN5454TPMt/CrdMjGG9upjVSAHE8r8kgBUuC+tT8jPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266025;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
+	b=tj9nNQI0iWjfMtwEV3RSt2Cus/rNpt7EfRIwH44yHm2VvJ88ytyKGgGfM8px1Xqy0mEv
+	 o8CWeKCcoAzZd2/4thOgC7+PGHLTXYKrKUvAAOmSp3JMLC51AwdFFF6B6AmEVkeyaFdsJ
+	 Cxdbce2q03S3HbIxRfQx0dJwL3k0XkVlpF15tcvHzULpjRWty0PAOL1QUdsHw+O266D8F
+	 vRRAXZXJh88Wbji/2QfgHB56Z8hMVD1ACanbnU3dtEj3wnnzfcfcW/MXUNRJBFd9jVJFu
+	 x7Ix+WLKwQC2a3diy6uRId81MJgLbFBRZQ0/xyY5NWaK6GUZP9B0VbRvYkeoCMQ+s8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=iD5YBj21;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=MlTgQhQH;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFC2606A689
-	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 00:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EFC2606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2237E606A32F
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=iD5YBj21;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=MlTgQhQH
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3205CEC036A
-	for <linux-cifs@vger.kernel.org>; Wed,  2 Dec 2026 19:03:43 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 19:03:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796256223; x=
-	1796342623; bh=cAGECPWK7i/NwYTGIqxUuMV2Z2ZDbdkmPiXlmV32VHk=; b=i
-	D5YBj21084HxoNPiYzwPTUgfZEE9AVbjCajP/fIxPeSp/2zR13z88GiiBWJYzeK8
-	BvoPYdnDPr0rU04ZRVPDxgSbZ9mgisJq1qskgguLsgxGkHxvWOQrYO2Wxfqd737v
-	JsQZKh3MqpMiHV4/YLDzvJqNlykVJtcAWT5jTtbiq1BOWugZ1+s5WF2q+w/kI1o0
-	et1MjoQ5Axmwo7qQLCUhf2qijtLmuVeQxQxOQhwuL6yjxq+tJ5uZMSoqACPeWOyw
-	eq+SkeLxQJtglNkzlUwLbvOkI+8hQw/gW2FLKaGt2xUlRkpNValH2jbTOPfjQTEy
-	fMsxvwXM/qSCkP8n9SHKw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796256223; x=1796342623; bh=c
-	AGECPWK7i/NwYTGIqxUuMV2Z2ZDbdkmPiXlmV32VHk=; b=MlTgQhQHR8QCbsfVF
-	njnM7sdr+OvhJZEsdZVGP2aG8ik3Sp/P33qo6MZ2vhIiaYOku2T2HVBBHJNxI9rF
-	2hjJJV9/DGR9vNdVNUuLI+FBCPW7Zr61fBbjtLt498DpLvUWSSXMOcR7KdPQe5uL
-	QjglZ71ZcLwsQ+84FuaKBj1pcQhxPVoPUcod4K1zoTjoBnaz58zMX8TvOyBn16ZK
-	Q2+xmq/gXCXreOi9MBal5o7pQMR7ZNMihGaro9Uxz5syZfwAzZrOuW6KJOEu7GO0
-	w95zXUVg7FnZ0zkU6VS1S/nUH2Yg+NtGbRta8jby24ILJlUzAd97JhpGPk7d+Mv3
-	ptWFA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796256223; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:OVEsjBI1vVwFedPPIvYRHdKVONAtHWy+yevL/7OPT1eFOgH
-	sCvGt4Fxoo1VpH2Od/kfQ5AAxV/yyBWq8sQAVxczp3/OoEImSjDohGMkfbMKJVd+
-	r6OSPGi3Ec9/LHp5hv9yVbTuq89+RZDR85oec1feMKf2k9AF78jCDZiLEgW/vF6z
-	g72bEvN7FiwKZke+sGOzUF83z1xLBaqe5JOBjZv7TJ7t9/X7lnpWSRFV3DYJmA4R
-	XLbl3n+koMVZeD191BBp9KADsPlEH0aXK+GmA/snFevVPKLA0LHNpL41w3GvPWEq
-	W6JB8mgtlCPt93V0s2/5nULAvzJh7EoFBN1kGxQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2s0LtSoQRIKKwAww1+SXMBwyHkVtfH3RUxaeuHpZGOY=:cAGECPWK7i/NwYTGIqxUuMV2Z2ZDbdkmPiXlmV32VHk=;
-X-ME-Sender: <xms:3rEQaxMl_RMSppKxMYzJqUfOiDsH9_oivPgXyxgFYUTZWI3BY6ZbaQ>
-    <xme:3rEQa2PfaZgll7DTCEf2gcLkEMrvJiSzkIMhJAw6StfSsPWb-eHDDvTQbvGj5rZC4
-    XVvSmp3pq3AVAGeLPtvFf_IQ0NXcmxBKF3-K8wsmLqQCqCjE9EUBCBN>
-X-ME-Received: <xmr:3rEQayjrTrhbyiED3gyHsnbs5y1UiyxTN5YRhw8Kigm_cGCXJ1iPL4yZSjG4vsGa>
-X-ME-Proxy-Cause: dmFkZTFDE+ktQj5HCXzAn6zXcDe4vP15UNU4r+H4EXL6fHsV9vb9lch41pIxMNLejggJv2
-    EMt3G/29zHxgO3q5fL5+yCM5O8UZke+hUm1EDL89kVD3GVaJApWVom2LZB+dJe4BrhNutu
-    Dvr3TfJRhzOgS97uAy87XJUCrTVZo2/W9qG2m44x+XC6XFwdDxlx7WgWGH+0+LlZo5aPlJ
-    oU0T+MKcSnCDwFVKFZaO3UefE/1B0KuevXtdwtCepxN1i0jSm9/Kuf0zQ+bocG7zOETSdY
-    JUcelCP2olWiHcFJVGesUrRrjvR2wt1ITlpVIvXkjhDWLFGDa3SYJ4b4TU/W6H4AuITXHy
-    Z1FW5DkcEeMIdT36qHBNMuQ/sETFkgs2SilyOIvS8tZ4LBtnigA2VuYOS8ZxvNsxGnxkcl
-    jrRbDcsCPcRlJL2QWQ751LRxU9VG/rlx1ECB9bxF2P0wQ1tcg0wVBFSO9rjnGaqD89NLTZ
-    Fb80n0MqV6wdZ4EhZCRqNkVrOeXEMz/STglhf4fycdjnC3eI0Q+JnaCKsQqEdJiIyeEaQa
-    kVVv4AqXK0RrB4wcqIBJRmN3BZhH3L+O/s6el5KQqmmJCnpBdgba8iyvBwwviPFIvVfI2H
-    uy2qH1NLoqAmovh6XiL8oBnTpQkrkiUNx91VzOScwi0YrVNmo5XbZCCv2aRw
-X-ME-Proxy: <xmx:3rEQazt-b2jfHBIquAxFDoW7NLCblPgliw6ygumD3Y9_Odr7ff3dRg>
-    <xmx:3rEQa4SV-nIqespex7iwvOJQNGi3DWRidTbsxABl8sN3GZUhMtADOQ>
-    <xmx:3rEQa_2gA7eJXBcWWoeiwGgIGESJ-lfOJei0vuIMxoZqnwRdviJ8NA>
-    <xmx:3rEQa1s1RXLWfJF4HZJud_dInuAyqVi8Fh57-2aAsu3xVrqiVFObUQ>
-    <xmx:37EQa2T9dLTjoHI904JX9ApxxmxXpnsHm-x5oD0P9BoTQMNthSgbGlnj>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 19:03:41 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: bobmcd@tuta.io
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: update fp->conn under fp->f_lock in the durable unbind and rebind paths
-Date: Wed,  2 Dec 2026 18:03:34 -0600
-Message-ID: <20261203000334.2592162-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203-fix-k1-ksmbd-fp-conn-flock-v1-1-8b9a9957e6c1@tuta.io>
-References: <20261203-fix-k1-ksmbd-fp-conn-flock-v1-1-8b9a9957e6c1@tuta.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17DC1F00923
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796266024;
+	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fZlHSu8fZLDWmoPWFbIf7lSXSxyhWbGkgVqOVBPm3+eTiPImxKtI9bBqoh6Ae3beM
+	 9y7dft59Ky14g/Ggjj/z5I+rGQNPBRAS9EQX0qMHBSdjxE/sDd5rsICICWvOpJoHhH
+	 TMBrj1vBFBGRA+vMr+FFKKcid2d6nknxPz6fBCbo2bpj3U1Ljc4mWcIbX4zQK6LxBT
+	 dBqj9w/fXKmnzhX30AawEswt+tjgk3alBegp9qDSW8ok9HqEuLoZJvBIhFeaZoweJi
+	 aj4UaA7x7dh4gEfHvGFSR7vKkbF80TspkdPBl5j670SgnVIIKGXHrqinb7lP7+OqJC
+	 UnmvrHfOIYsCA==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d5b2db4bbso94948966b.0
+        for <linux-cifs@vger.kernel.org>; Wed, 02 Dec 2026 18:47:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHqvmFiWC+q6vQ43ioOzsKVJleq+GUDOUuXyHy4oGsvA7xukS/M/djkVDhkXvbq2idCW9nLKmMydYYA@vger.kernel.org
+X-Gm-Message-State: APuU4Z9O4ydnO2Y3vo5nAaxNA7o8fTwzm2TINCnPKD3uI4RwszhTLQMc
+	5LdnH/OmpTYRrp1YBUnaSrGt9w7Cazu18ahCuviR3aJ+4WEmtXITFu2bPVUCdOXwf1nu9liBynW
+	l8U43d29J+thQTED+jOBX+5zdRm37saE=
+X-Received: by 2002:a17:906:eecd:b0:c42:bc58:f21 with SMTP id
+ a640c23a62f3a-c5248fddd95mr40800666b.15.1796266023320; Wed, 02 Dec 2026
+ 18:47:03 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -129,33 +59,47 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796244426.git.metze@samba.org>
+In-Reply-To: <cover.1796244426.git.metze@samba.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 11:46:50 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+X-Gm-Features: Aa3M54r9wW_JYWejymQoJa1MnR7qnB76RhYep6PIFagTu1MCFIJxiUbgWJyMZLw
+Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+To: Stefan Metzmacher <metze@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+	Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I tested this on ksmbd-for-next 030c481c019b on x86_64 with KASAN and
-multichannel enabled.
-
-To hit the race I used a test build with two delays. One holds
-session_fd_check() after ksmbd_vfs_set_durable_owner() and before it
-clears fp->conn. The other holds ksmbd_app_instance_id_matches() after
-it has read fp->conn. A client bound a second channel to its session
-and opened a durable handle with an AppInstanceId on it. That channel
-was then reset. A LOGOFF of the session started session_fd_check(),
-and a CREATE with the same AppInstanceId from another client entered
-the matcher during the first delay. During session_fd_check(), clearing
-the oplock reference left fp->conn as the last reference to the
-connection.
-
-Without the patch KASAN reported a use-after-free of the old connection
-in ksmbd_app_instance_id_matches() in 3 of 3 runs. With the patch there
-was no report in 3 of 3 runs. session_fd_check() waited for f_lock and
-dropped the connection only after the matcher was done.
-
-The 16-byte memcmp() in the matcher is inlined as two plain loads,
-which KASAN does not check. So the test build also checks those bytes
-with kasan_check_read().
-
-smbtorture gives the same results as on the base, and KASAN reported
-nothing during those runs.
-
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
+On Thu, Dec 3, 2026 at 5:49=E2=80=AFAM Stefan Metzmacher <metze@samba.org> =
+wrote:
+>
+> Hi Paulo, hi Namjae, hi Jason, hi Leon,
+>
+>   - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+>     whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+>     is running, every listening and connecting iWarp cm_id gets its
+>     port mapped, and a connect asks the remote iwpmd for the mapped
+>     port of the remote listener. For kernel users with a well known
+>     port, like smbdirect with port 5445, that's more harmful than
+>     helpful: if the iwpmd state on both sides doesn't match the actual
+>     listeners, e.g. a listener created before iwpmd was started, the
+>     connection goes to a mapped port nobody listens on, while it works
+>     fine without iwpmd.
+>
+>   - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+>     on and connect to the requested port 5445.
+>
+> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+> like to take it through the smb tree with your Ack, if that's fine
+> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+> v7.0.
+Looks good to me.
+I=E2=80=99ll take this series through the ksmbd tree once they have acked t=
+he
+first patch.
+Thanks!
