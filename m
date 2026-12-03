@@ -1,125 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305950;
-	b=RZ1WAXa6a9lEZ3IzlX8q43b4hJO8I14kDGW3QpSC2+8NavgW719JGaKYi/z7vKeRl4dH
-	 XpWQA+0oeow2+9ykJ6lDzr5SxVUSJgSziyyIg7gCAvjVmjuzTUEoNqwYUTpK+8aEBpPEQ
-	 cuR5k9fIAmmQna3u1iRXA/WmnbTkc8jig8RZl6nCdU+0S5WrpgzhwgWlHX+zrMe3Ay9q4
-	 jgHhjc8Q9hRLpEwl0j/99z0y5uussrmK7xT4kC7Ks5h5dmE4rY6G2877MVlU7ywnHNnd1
-	 FWEayFz2Iltnvmj9DX0hb4thI294LuhfreUAzSMsOGvaQAq+8dltjxg9pcs6E/cHRzQ==
+	t=1796306078;
+	b=vCCQfQ3lraTP9sd2+De4kepU/Nig7s1XEvl9T40EbGwMwWoJxpxghBh8EEl6aOO8g5Ty
+	 lPiDSm9iI7ghq35ywZphvVLX9Ko66VQQvVBUi0mhZhrLTrS5H1qN+ofwmRztqoZM38Kjm
+	 WUar2+ljlKKcTXuXnrq07sKxS6GOHs++VHDOmuA9op91v+srGxAS6XFulK5ci7gjMuxXX
+	 OgkxmPpX9s9jVggXoevvMHIDdDqBQ3ZUl0rpP6lYTSlYFmeUBgGHHLEpT5jzVvwnfqfKY
+	 pxbVqV1vouiGfv0YNSs3ckXh0dYo5p//IIw2MAnwcbZNS1prjruQioApYKuqN4HGnMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305950;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=EBg+AWosbiwcjvNYod9+jzy8bkYCzCofDhsz319+vNE=;
-	b=2cwgN+wyQI+UbIrwKtW+ETGABPsGoj4MK6ezxGSc0TKscbtg076U6fnCXZl6nz1MZTqC
-	 tp8vdKMIc7OpqjQWkwn/gQ5xwLBO2aSr6xCJ3PGAkdt2dAZj5FpAi64/adgBlQJ1lnWcy
-	 EE1v/oSDHZoMm9rZ4JqMOLheyR+HJFT5lpxMonR1x5h/udVe3JE1edpITtnMfvFu0Iwvg
-	 fHuZEC7IBehF8uKmZv8VmkiJFLlkqoniiqPkYS0SC8JUugrGMOp+vrzCclU1i82aBIt5P
-	 bGAE6Egbq77Q6gm3q2pAllm8TJEi2lJnxPu3EVnoJrphuqyeNbOEVt8Y07qJmDXWe9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306078;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=TqpbdiOqM6iYAUNG8v/zN9sxjkQjC7fUaWACJRo3xFE=;
+	b=hu06+XYhWnXfERUtEt/gZJt+lQV/rGHHp3xsPkZQ2kD/RxD3q1awdS2IAnrTk5fDGb/c
+	 XeSgtoIr5dPezZMUZ2QFiRDdA4N6Am18rHOECdIJy1m2H5NUsZquIK+7FkGLRzPs+FGwb
+	 wYHix+0HfCETtuQ0tDpvcA8cCdaqmDVEOTR0quhWjoIBYdJ8LpQ1Y4tqiyQ821XvKUbPB
+	 tpI1YzOEQJcQ4ceAv0TopUViYn9gF1eaEzNevu2UUwUaNCAKecQD+TgkJHZ9cyggDzHRQ
+	 GIqq5RC3EAPnQR15K1v6HWM4K/549zjGcfNcpS46Jc2QbijW4JhG+AA69t/ffpSry1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=q98yLxq5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="j/JMRviD";
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtBLEk33;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A89606A32C
-	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 13:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A89606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B77606A684
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 13:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=q98yLxq5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=j/JMRviD
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5593D7A00F0
-	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 08:52:28 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Thu, 03 Dec 2026 08:52:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796305947; x=
-	1796392347; bh=EBg+AWosbiwcjvNYod9+jzy8bkYCzCofDhsz319+vNE=; b=q
-	98yLxq5c5kW1rhnHrvRJr+X/PdKjAvvIc8ni4EXxiH6D5Ek1akeHE1zjxsmAARKd
-	t6iHNcPUrmvOKoxDjU236qw5YUef8Yp7tEmJk1Hm7QX25OnyX4EeYv+OdVqbw7Dl
-	l8sXVq2hupDdztVdz3fD3mP6TcJh41JJTzsSJk1StxtJsrkG8dk6pCS4IGA+UbQV
-	WmDsZ7+9PM1yEz7oOa0llaftToZBbxs06hmd5j93Uzj5W3C1sQW0REqUYYAxGSHP
-	AbmzJyBAYn73l3Gp6H5CfEPwZdnCP6vGZaBlIMX8O+FzgMTpbMg+YIlbZmg97r7C
-	ckXp/pGEeKeoR3sWfptYg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796305947; x=1796392347; bh=E
-	Bg+AWosbiwcjvNYod9+jzy8bkYCzCofDhsz319+vNE=; b=j/JMRviDh+QhmS7Hw
-	SfvcTkDohVHef4oN3fzOBlVqVMWXzFf3TF5rqLyhHMcDQBCC8N3BvibM2XEeUya2
-	DzFveGrrwopC0K0I4J8Uu+bzW6FIuoIy5PLlkJZRoCRO3nugJs2GmITX0IyCccn0
-	QKW4CGRvalZVxKstl6XXMlO/BagWNqB7OqD+KtTYtuN0L3nLS4CDBVTfOUxihkAD
-	g1PkHOgPevJraY1BR7b5bDV6gE+ob+7oTHqDG2SPYLxrQeb65SHYenV7J+IH39Zd
-	93Cml1ciVs5evQMxm0UehzC0aBmWAa5PjMT0ZGBTgLwtxBZXiP0hPMr9PslIUX+9
-	iQdoA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796305947; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:EG6ynTvbzvllbb8gDVfhIlCGRXc2PzCS5kWW8oe/wXQMg1l
-	Rc0zbJbUVF00kUVvZVwLNib0pABvyEZS5/19k0LzU768N3OsdZwAVsBUa3tZPzZ8
-	DC/ZAPBnTNIW+RQo76qVBGywdUdGmK/lj551l680L3CYCYlPWYPWxwenSRev4f7D
-	pRo9t/FQ9XRarNVQMfZsuGyY40kQChYBtCDLWJJjKYCloeflXVCj3Ry3Rqt9u/ZP
-	Zyk/jUfLMIkTUi6EBszdCRjCIA3lIogIy4ieH+y/89FN/m0SsJjPk6e2dC1sQfbY
-	DGmctN5iMFUxxAygllzLde9oAdFF0TE7TVct7ZA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SPeo20mNvsfYEq62s5YhbZClSaRJSG/QXm3KermI1d0=:EBg+AWosbiwcjvNYod9+jzy8bkYCzCofDhsz319+vNE=;
-X-ME-Sender: <xms:GnQRa_HLpNpDq4NDWDLvGWVWK3XVJFtWwWJ7op-RnPZXvdffu-Onfg>
-    <xme:GnQRa9DJQLYdqIZJ54tt5CtBoKp8Qi09zuabeV-6cRqIVP0stV2XW1x9oGSe06m2k
-    4oA1WRqi8emdQ2ULtjRzXAKizj2rZaYDUVceeGXJ1ppmizHhejP1CFH>
-X-ME-Received: <xmr:GnQRa_WhW4JFeTfGy7__cEBFllQ-GP6O2Wq-0v1Gzg0K79Y8JyifpxKm-BOQ7l8v>
-X-ME-Proxy-Cause: dmFkZTE8Py+MXvTOYfsT5kd5kfTLG5MQkn6BhWRmpAghIKkfXS1+DJhlLM2kJlWQ6+irep
-    Hgtlgqf/C+LmtfAZSe6vpuyPYXkAiDxokF9dkv3O9fhSOEffw6ut5Mb7cvA4iYa3m8arNv
-    cIeXsIPaqbxqr5yUI4uiRdyHpFPp7KrDcHRSI2INe7Hk0UW1fpVTUsvm1U0xUBoTTyJMwC
-    RUNK+1NBIyH0IfVT4mjVs0ikH7ECobefifIwyEhdm22PXnXBv4qY9nH4FFDBP47Wlftj7D
-    abWVlo85NCOzYg10ToyX7Pl4tWJ4EEa+wCblp6betttrsqI6chvUeM+T6OjOY2gpZTxZYI
-    HRzJWf+Uy/UTBP0sD34ZVuUrCnV/LnvVPk25hMNGtZzR822gB7jeTlgaOfRyGs1jvWqSN1
-    BHV3vBxrT9PBd2FQCwAS4IfEQn8E3UrQwxIuA6xBkYxNZNPbmqCYXFpXoruVhWH8vhimDV
-    17p1dX5ngq3vwLmYvwjchcLiDgdG0VPAJp36U45C1RG4w15L4dErLMxtVnhE7b503H0OBs
-    KwN5RGQ3Pl+fwPym/ELy9D8el4fhuvRcqN/Lv0BoDTaclMm945At/M6wcshliNVgBk5AzC
-    BXUsGmcL6upKYw1ku9mhcmUJxM3i4pdqNmkeE2R5xC+QCPHV8bV0zreHEYYA
-X-ME-Proxy: <xmx:GnQRaxpzr-oUHO73tdbOoy1a-XHPgx55fsPCHpQKfviCg2X7neb8oA>
-    <xmx:GnQRa7S576lopc6nUz3wx85OrmrmrUUgoNUvNMBectVMLDYgKCx_8A>
-    <xmx:GnQRa73EQpQCtnbW3K76fdLLHrrAR7f6sXE7n3e5N6tCuTy_-W91nw>
-    <xmx:GnQRa3BQ-PQvlu29WsG5VaGsYLpgXM6eotbi1ijaqS4thqetOAXfkA>
-    <xmx:G3QRa25rsfsqB9J7NjCUewTDOQ5lnzMfxO-RmahLcw4aE0z7l7uj_0BA>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 08:52:25 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: use wrap-safe durable handle deadlines
-Date: Thu,  3 Dec 2026 07:52:17 -0600
-Message-ID: <20261203135217.3513086-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203061636.3016138-1-icb@fastmail.org>
-References: <20261203061636.3016138-1-icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtBLEk33
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829CE1F00899
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 13:54:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306078;
+	bh=TqpbdiOqM6iYAUNG8v/zN9sxjkQjC7fUaWACJRo3xFE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=EtBLEk33WZKw+Q47io5T4VVBKV5zS35s8GcKhNjsksDr/wLHUlWezb8u9LiCEZVOb
+	 I77AsN0uHSYY/ny28w3k3dMTRvvYJPI+bFXZuYgwckwq3U1YIdo6okdWCiugNlStBn
+	 n4JSocvmPkuSgpd482c6Rq+swBjoPP2pH7d2KqKAnE9qQcL/Y2gAGpSwT0g9byvhas
+	 ib4cXOepF6giI5poI/4sAw6qqNqBKTBjln+FoOnoEOUzTr/MbKuir1kYHAelVR/sGt
+	 vTjdPtRk+OOMC16enVCjf54Ni+Fqe2v5aFUkJlM7ibK9Tli6JRmPwkdUSeRTLHNNBI
+	 o5MHpi7gJ1a2A==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so22519015a12.2
+        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 05:54:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFbGKyr4oeQYD8mmOr14Xj0nlPrb/zr8sz5KILXmpSScwnpUN4ZsIJyBWcGvjD0YdyvH7rF4XNX2uAb@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jq8FEFMoKeREe072li1yBceSwWLRFN1zZhDYfv4xyO9nyawSH
+	x4GIsjexfUTqNGFxBejzILOg9KLEDLIRuUKGbbnWKYQp8fQSwUJD8S6rM5JMZPFObMLtlZF8WhD
+	6V65rX8UZy9x2PDdq+wkvWm1jzTMiNBI=
+X-Received: by 2002:a05:6402:3212:b0:6b7:28f:a3ac with SMTP id
+ 4fb4d7f45d1cf-6ba37d18d11mr30442891a12.7.1796306077225; Thu, 03 Dec 2026
+ 05:54:37 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -129,10 +59,38 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
+In-Reply-To: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 22:54:24 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9x4rHY7ZkQ29vBiYG13SYx07EGTv6vheWfPmxF0NkBbA@mail.gmail.com>
+X-Gm-Features: Aa3M54pgSrzg_ImMH27VC6L5Wo4d8YnDJ2LIAW6E9StKmzovVjnIs5DpNGRmNrI
+Message-ID: <CAKYAXd9x4rHY7ZkQ29vBiYG13SYx07EGTv6vheWfPmxF0NkBbA@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: bound the FileId reads of an unvalidated compound request
+To: bobmcd@tuta.io
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sashiko found a race in this patch, and the finding is correct:
-
-https://sashiko.dev/#/patchset/20261203061636.3016138-1-icb%40fastmail.org
-
-I will send a v2 that checks the handle under global_ft.lock.
+> @@ -455,8 +455,27 @@ int smb2_set_rsp_credits(struct ksmbd_work *work)
+>         return 0;
+>  }
+>
+> -static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
+> -                             u64 *persistent_id)
+> +/*
+> + * Return the number of bytes of the request message that follow, and include,
+> + * the SMB2 header of the current (possibly compounded) request.
+> + */
+> +static unsigned int smb2_req_buf_next_len(struct ksmbd_work *work)
+> +{
+> +       unsigned int len = get_rfc1002_len(work->request_buf);
+> +
+> +       if (work->next_smb2_rcv_hdr_off >= len)
+> +               return 0;
+> +       return len - work->next_smb2_rcv_hdr_off;
+> +}
+Could you move smb2_current_req_len() above smb2_get_file_ids() and
+reuse it at both call sites? It bounds the read to the current command
+using NextCommand, and both paths already check the offset against the
+PDU length.
