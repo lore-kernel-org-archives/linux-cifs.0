@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267398;
-	b=dMl+yLEpg0FBp+3k95TP8iG2DQENd5r8DdywaxKq3GYkrtkeU47x/JpM5S94gd03xhBQ
-	 rar1WPsAkXBuxK+l1nXr/ru23ebbXLkp0VVTRqqNzdHY7tkNOfRoImPQD+DcSzhDip/LP
-	 sxjJUBKE+uPytGWim5WpLFcw6AYEwl/dgW10K6VDrfy9ejLCqgvYbGDoOST3/TFRYPvyC
-	 wMi5SB3LNgOYGB/ZkmTR6ZFFcBpGc+5oOrZ/MNsUpRyEdzKllJ5wzS0jXAOdFPIcQbKrA
-	 BbdMIce6+7KHfURwfsOPI1S/VYMJN9J5rlm5PgG0OZrnLMx6hs1Od/oj6KQa/+qnNDQ==
+	t=1796278471;
+	b=okjeHBbbjAu8g4QOaAT9/1W95WALqDf7gtTb1O4mhh+hO5BUih2vPM/iWBHdnrInBies
+	 0ClAfNaI5ym6wHF1TXcKHzOwqnnbrO9cIoorxxxH6jx00S1wFdeEfGfFtZrJ7ZDHVfQLu
+	 k6pdAxTLdH+3OAD1ObRzf/D9mguKFrAAEpttKGzJsvpf+8mW9kcbrcIZbML276gVAlQyU
+	 193irpP4M0P6zSO9DPRsA1VFLhacvITXofTEG4lRK0pKB/n32kVph9TVg+6IddUZVejgS
+	 D7q2VoxA5KoxmrTcRi9PmTESUcHpXmOhQrOuinfpt2Gb3BZ/vVcVsxl6EdtCWTWM7mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267398;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=6/n7K9OIfHS1GspXcFlxbWbigTWiRF0TwS71vDGR5B8=;
-	b=c7ZtEZCPv5yqxLq9iYbkYQzZB168/nm9RGPRVSyyG21guYoarkfqRf2KNRP9zFUW3d0X
-	 6vPnAv/MVg/9dGowi2myB0+mhi1JDhehR2TFZtThMbxvqfCAYQRKk0m6fr/zgU6oG3KSO
-	 SbIFZ13ASMc0j3lTustbQqWGm3PgY6ZlfYNNsA5dv5oGQjDPNGN64MLYuNj0yrmbynPcz
-	 BmudYZme9T1PuuWXgFEbW62NE/eulWSQEMme6vYPfrDEsIR/0SHTez+DfpHOqfhuAIJd8
-	 QZ2vGvNQrI4bbyacAq/yNHDNO7pnt4otlW/aajI2n+BiaFeACGcBpMhOFpFF28FgQOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278471;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EsTO3vJ7ZHFIQYtIzcSzy9IloEt6fmMIB/BWAKXeu7U=;
+	b=s1VihD8yEf5oTYmjzfvf05zAY32Yl246yk2Tev7mTy1voeJH6ffUNiTEHANcruYVnvZ/
+	 K4l+ZSexOx6Rlra9aApH/t5Bnj4zzhKVxaXwqOq7938+XyjYtjuuxiR/d3K4RniScUWzE
+	 +Vvm6ZgBHzPExjW4mYggUiWPKzCArgy/6g+zQ0r1WEiM7bmT20+oLjhDHI+4UXIDvS+QD
+	 AIbmkze/MFUZWzL8YjB77e0sKR+zsYkvhrYb+h5arowX+OG+XcjhZ6kFOZy01mndkUZzb
+	 rFFyKIrs4y/pVwLkjSvp27hd3m70HF97CVs7LMQjjhsEqCSIRkUdmhO6B5J95BCYxug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RikzqeuB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2920606A322;
-	Thu,  3 Dec 2026 03:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2920606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowADn9ZZv3RBrx0lFAg--.29955S2;
-	Thu, 03 Dec 2026 11:09:35 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Henrique Carvalho <henrique.carvalho@suse.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Steve French <sfrench@samba.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC] smb: client: define async channel update serialization
-Date: Thu,  3 Dec 2026 11:09:33 +0800
-Message-ID: <20261203030933.45425-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <DK597PFVFKJJ.2OYNPDJX1P98C@suse.com>
-References: <20260722041043.90682-1-pengpeng@iscas.ac.cn> <DK597PFVFKJJ.2OYNPDJX1P98C@suse.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D9C606A322
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 06:14:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RikzqeuB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC87E1F000C1
+	for <linux-cifs@vger.kernel.org>; Thu,  3 Dec 2026 06:14:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796278471;
+	bh=EsTO3vJ7ZHFIQYtIzcSzy9IloEt6fmMIB/BWAKXeu7U=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=RikzqeuBVkTaTDtlqAe61cb9FU7x0mx6kRPhg/5bB+ecZR9BqHEJeBRDvanUDkInd
+	 5LHO8wrTjfhEidjurktk7EXq3R7rDG/3H4myDBh++kgW0lH2NL6KviYbzuU6t1VLsk
+	 jiJxP/0g4HZFjR3pOm5KaUOS42ekaLg2HlLuPZJFOEe8PlqZMvOpgeCkZ3Fj7vRj7E
+	 NnyCICmIbL/lFIRZAy1Z++rjI0hssACTIpoB1hdqmcqkdUvLokxGI59+puyvvHEKgn
+	 d+9WdZPIT2e5MxCRj1MeC9/iODRjVb1mpsmoc/l4ePlIqSp5ATLhNRxiShPGaSnPEF
+	 CC5wlUCwb0t/A==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c40e30c26a4so107862566b.0
+        for <linux-cifs@vger.kernel.org>; Wed, 02 Dec 2026 22:14:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH8v0QG9xYpe/erqLEvUOjp6P4M8kUGcmKJDCvSqR3kW+8zYQDC22Rjv4KjjdXTTUXIBC/GTLWdis61@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iqBDec07Yj22ZCLt9JzujRd2UzJVSKqzCVclBFeyr3KYxoybJ
+	W22aS6eNg+mrHL+ZX+OAiiK7norqGXh87UZabuApslU1jFiTCMvKnlV/bYz02deM+hYZZjVXqOt
+	Pfgr+heAhYzH23mQg2RDtv4zxByp6qmE=
+X-Received: by 2002:a17:907:960d:b0:c51:3b7a:f0b6 with SMTP id
+ a640c23a62f3a-c5248f4985fmr75134766b.3.1796278469721; Wed, 02 Dec 2026
+ 22:14:29 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -62,37 +59,73 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowADn9ZZv3RBrx0lFAg--.29955S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYm7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
-	Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
-	xwACI402YVCY1x02628vn2kIc2xKxwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7
-	AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUZa9-UUUUU=
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
+References: <20261202012941.2332340-1-icb@fastmail.org> <20261202012941.2332340-3-icb@fastmail.org>
+In-Reply-To: <20261202012941.2332340-3-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 15:14:17 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9J-WCL2K33uL7HodgpDPfQ1oagy2potBfqK+3u3EWu5w@mail.gmail.com>
+X-Gm-Features: Aa3M54rgw4pc55pC6f0SgIiBwHT6TbjYBaqUxX0WjwVNdIJa3PbeRlu9py0mNT8
+Message-ID: <CAKYAXd9J-WCL2K33uL7HodgpDPfQ1oagy2potBfqK+3u3EWu5w@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] ksmbd: delete only the stream whose handle has delete-on-close
+To: Ian Bridges <icb@fastmail.org>
+Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
+	gael.blivet@gmail.com, linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Henrique,
+> @@ -7537,8 +7553,10 @@ static int get_file_all_info(struct ksmbd_work *wo=
+rk,
+>                 file_info->AllocationSize =3D cpu_to_le64((u64)seof);
+>                 file_info->EndOfFile =3D cpu_to_le64((u64)seof);
+>         }
+> +       /* For a stream handle, only its own delete pending lowers the co=
+unt */
+>         file_info->NumberOfLinks =3D
+> -                       cpu_to_le32(get_nlink(&stat) - delete_pending);
+> +                       cpu_to_le32(get_nlink(&stat) -
+> +                                   ksmbd_inode_pending_delete(fp));
+Different opens of the same stream can report different NumberOfLinks
+values. For example, after handle B clears delete-pending, handle A=E2=80=
+=99s
+stream_del_pending remains set while stream->deleted is false. Query
+on A decrements the link count, but a query on B does not. Could this
+use the shared stream state?
 
-> Do you have any opinion?
+>         file_info->DeletePending =3D delete_pending;
+>         file_info->Directory =3D S_ISDIR(stat.mode) ? 1 : 0;
+>         file_info->Pad2 =3D 0;
 
-Delaying the mount work makes sense as a scheduling change, but it
-doesn't by itself decide who owns SCALE_CHANNELS. In smb2_reconnect(),
-the path that finds the flag already set jumps to skip_add_channels,
-where it clears the flag just like the path that set it.
+> @@ -444,6 +443,28 @@ int ksmbd_stream_get(struct ksmbd_file *fp, char *na=
+me, ssize_t size)
+>         return 0;
+>  }
+>
+> +/* Called with m_lock held for writing. */
+> +static void ksmbd_stream_set_deleted(struct ksmbd_file *fp, bool deleted=
+)
+> +{
+> +       struct stream *st =3D fp->stream;
+> +
+> +       if (st->del_cred) {
+> +               put_cred(st->del_cred);
+Could we keep the credentials from the original delete mark? Final
+FILE_DELETE_ON_CLOSE close can overwrite those saved by an earlier
+FileDispositionInformation request. If the last handle lacks
+permission to remove the xattr, deletion fails and the ADS remains
+despite the earlier successful request.
 
-I'd fix that ownership issue separately and leave the shared-worker
-rework out for now. Does your current version already handle the
-non-owner exit? If so, I'd rather review that change than duplicate it.
-
-Thanks,
-Pengpeng
-
+> +               path_put(&st->del_path);
+> +               st->del_cred =3D NULL;
+> +       }
+> +       st->deleted =3D deleted;
+> +       /*
+> +        * The deletion runs with the rights and through the mount of the
+> +        * handle that asked for it.
+> +        */
+> +       if (deleted) {
+> +               st->del_cred =3D get_cred(fp->filp->f_cred);
+> +               st->del_path =3D fp->filp->f_path;
+> +               path_get(&st->del_path);
+> +       }
+> +}
+> +
