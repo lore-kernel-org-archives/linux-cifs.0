@@ -1,125 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364378;
-	b=oF9fDPCuA9GA7dacmi2N9VGOyJOZJIcidCUNYbXSph2vzPSr3Ie+5Bdzcpo3Uq513QkK
-	 b8l9xmmy6pKCv7Rbvmar6fIIX6i0TDDIUX/m+YxeSqYtV4O88CSyp4EOS6I7NaawkdB/m
-	 AjUBTmbjNYcusfqcA4cssLAvSB6o8Elr/7Y6iBxlJZL10ALIOaXffZ9VazTeHyo6nibYO
-	 wNtbebeQyKDIbdi3lq93jR0UWybIexYtC0s10GNhMNZCwwAR0/G1nwG//TftkrrgG5lVb
-	 t254cny+bVDUCb+C0oLmgSOem/AFfXLI2cIn9v7hXEDgircT8b+KrUeeMDICH4jiySw==
+	t=1796367211;
+	b=LH5WsuW8NQJCbJb2v6ocWACdP98d6S7QS4mV8o1i3giA7gXatqdswcDXy0PqjPTRIvZ0
+	 oRiBcMpSOqhO++adHsC2iLORD4o/9Jylp1HCAuWuEhYg4X0bk2Kc3XXxUGL880AFxuNsX
+	 mxqf3Q2oAgXWoWfFXyixZuP7KXkXiNeFJDb9wXeqTqf9v5al24bTSwjZeOLX+29Oc7ig6
+	 UAuOaejuzhGy3s8sR6JWFIq4iP6oPqTZd/0JE84OX0Yl3Hr2o0+t8+WISej1I8tEZfN6g
+	 hi/TVQSHm+cZvordHkcN9bn5SNLD091LluB6akCsrf4X8xgEhjSrMtRCGnFKdTDDqwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=;
-	b=4jHwoz0Q6LxSnFP1LYbSbYP4xn45cb8hA+hSe/vJ0qZbVPEZ99yPS55402Fxs0AHy8Zx
-	 unsDxOR+2P8LFsVo2KEZcglMIVQjURwbAS8+PNV0lmwedomic+XmSaSPTkJz/kQoloWhU
-	 SFquU1C6Ov1g7F7A30JW1MspDzSAeiFgrhueqqqfLpT9Pc0W+09NZVzmZ/cJ99w8a9BCO
-	 nEaibC72NTwcuYABxJUao9nXqjq671QN6nDU6C40OWzxvt/8AVrrDIl+NFQVUTJjUSpFW
-	 lGifW9biKF5W+ZEKvpNyOO5Sie8DojEeuOSFyPjDOifkfKd7Q0cCCazQybKYVpvRNXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
+	b=BlRLRJ3tpZywaFK4rdSBPF53ryPUX1qJ+1h2iraeYzDQNW1TFfRmxBEBfDn8q58aZC9d
+	 iVbvAVJzWG/HSD3BbsGXfirN7suG1BDLMoeZgq0ce3nCWEJpw//JXzZt9Hhws6CQ+sQug
+	 n8OivNAplcXVru5WQnB0tE/5+Y5BmmqBqgkkooi5pP26C3V1IF8y0CD8VEjU+FmThKUY3
+	 DrnLXD8LeEfXztl7Q+ZdsDKQO5zlEwYc8W267eu9hOAJ47Ib/vkoRaFZM7A4y38/jO58o
+	 f1iqv/f8hiDFGBQXGWe3q8IFKT6YcAFIgv3X9mU/iO+xzmm184K4xiHmjugiE1n7rVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=nVcIIsDi;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323D1606A32C
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 06:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323D1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1368F606A33A
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 06:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1368F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=tQXeLs6h;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UFdCm6a1
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4AD7B1400177
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 01:05:07 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 01:05:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796364307; x=
-	1796450707; bh=saYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=t
-	QXeLs6h33RGlQavmok+/gP3DYNQxaGioisQl0NMeDpqfdBmifWTO29YPaQokEhso
-	rEei876qOyw+S5Z4NLNjC0o0XJW2Ew4d3EymdboKZ4erEIcITHNWa+WYXnpUo284
-	c8JCxQ+9cMsH+Nc6ATOhJsxftWGoYdeaV3s7KoUMls16IKWiRr2Jw3fyu3g5MhNb
-	iT2y+TKAsAohg0LugeG6l6kWmMYzjoUqFADhmMMRKzmLp3+1Gmn9q3hRUM/sSDGi
-	rZ7PjseNeyo+qfLyF38CuNOUPqXvFfGgOn7RiOnS+GHvRCZ4UAd90ibjpA8fBnxI
-	Z7oM3V8n6aRbC7fwVXV8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796364307; x=1796450707; bh=s
-	aYL88Oz+8Naw/UupDoWjqmdnBipQosfu6qOvPGJlXQ=; b=UFdCm6a1ZgFJidFBy
-	u0+kCMID/h69S3ohFWC87lghHez1I4MMo7XNNT41f4Txotl+tv06VdQKbUO1Fj0s
-	VlswFKVZJiOTaY8iEC6vIkEyUVJtAgibPKOGrKByEf4+E6FxWV3h1eN/8IlTXB3x
-	nUyCvYQaEazs6BeJrVEVwBCgVI/w+H8EBR/DMIbcaaCMwrVqpJwKbbDQovSlx5eU
-	9L15ICyPdgbyrVL6py275f8v/aP6au33HHn9C6GLmg7I0YVoz53ooQ5mI1DA+RfT
-	nmQCNcCuGiEtsl5PUk3jn9UaozjFl8uOfF5UuQ5dua3AexYrRhmR0UbrudwodRK/
-	VqoQQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796364307; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:DTubyg3eyLqHMWruUY9hMSqgcHR6bgjMrM1VK3MMETDvinl
-	GC8lcN2fqmh1BHbBzWRoE3ETAdajxku3uPQyCdxt0CLnUhNXeExooyNuCWBHowFb
-	rCcAzXFQMvXx/mrGS0oxYDxiLrrDLMJVFxBpB7G46Vcs+Wf6QUtUN/iOnPnCmFxZ
-	oIGbbVI3YsLAnT5796SWaDDmWj+nru+sup8JtFDHHF5d8OP3cZqnSH203Dy1336P
-	YW6pAFifEvCSSA/uJstrcU/04BMdGzkzZRzIJKmCvODQOPJuKhEZu5FAtsTH3/iN
-	MKTgo0sw+XtB6VLAdZLhkgzhtcpfazoaeh4ELPg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ihrWtDCG23E5KnjvUhXQc39Z7Fv0lAI7UVFe7fwJtcE=:AThDYywETaSArET3c3FXLOpDKBDv2g2T1Qx9LrMUhAM=;
-X-ME-Sender: <xms:E1gSa_KA52UZUf9AGra_sEa8ap9BeuPEVbRv_NyH0k7FprEwJ80FgQ>
-    <xme:E1gSaz3BMqtPLBYKhu5_9Zwm7F5Tg4ZV9Ot9Np5XYKIYlLy5PD_moAZ6Rz2i5SO1q
-    pVd2IZ4DZ1cMb19SWe0qMphsW1B8c3tIEvJdXk5bg3Y1gUoJEm_BBc>
-X-ME-Received: <xmr:E1gSa17pKdCNGgExZp_HJilson7x21eCsbEKhtz3C1yM_q7pXw-Nb4OpO2oxWS-y>
-X-ME-Proxy-Cause: dmFkZTFRpX9FVF6utO54jseILhtkxM6NmHMKKmtfjtz88uH4zzmEuG/viqgKXnXMGCf1Fl
-    qDhaoMcoe+dDN1e4nZ6uW3TB84oWn9cZbmXaQ3b9nRcEMSOMrdpI8zcupF+upfPKokgFCo
-    19/NCasCKShYpSqJSNznq4LVcZASvoQBmb1UYAGC15j+bCmHj5XOvfLt5fzCdh3x2YWxaS
-    MEtoPhdmZKTpWSFZDwTpLiH7HC2R8JrezclNcT6RSmiHy52U4T7sh4o7ZRnqC6s0wdpoW0
-    NdkY0zlCFThtMMhcxOTu8M4oFro+kzrG+gcOBMcZD5flR1/La9uB63EZkckqPtGKdAEAdc
-    mCwHbnBb6+DV9qTSSkAzbWlhBAY9r4UurJeP3/MCGehMpQ9MOXA3Kc85GnXx/qgSlq5uNb
-    W1fOMT0UrjK/C5nm0zUFCkEM6Yr3OHEBWZGE0HzqLY4xyIDTUsWFLVGAI4Qzjxiz7xE/zb
-    6P8Pk4xNYzNRg4lXyvlQy7mEEFAD3OqE12E15azqVI7AH0wDRz+iyZ2Y5o27umY6MPQSY8
-    8Fj3DXnqUqlk6SI7bS0ntB9WFvSwJtEoDUd84KQ/KSra99ImegIiOU6skn+txfVntSVYc7
-    bibvoqBr0Cv+V5+DhrMxdtqBXU+SrdB0Ci/8UzhCov1UitadRX3dGHvjM18A
-X-ME-Proxy: <xmx:E1gSa88weELS2jVShZIKBkXwr77S4-iSQareBIznlTHpLu8cYcHY6A>
-    <xmx:E1gSa8UdtT0OOzALvE2uAYO4lfYvmKhsi071qW1TrcInX8AnLB0zhA>
-    <xmx:E1gSa_ql4dT1XWw46gVhqzV2M0RvzyQOI354dvIrMY--eEoTfLO0cw>
-    <xmx:E1gSa2kFN8FU7QoCT8IEl8zqsxIqdeImHAcGRE-4-1FFc3Pr4rR1lA>
-    <xmx:E1gSa0mlIGeN4PV2k9qHn3e2YSMFzbxqj5lvN7WFk5sa2o98difFYwjA>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 01:05:06 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=nVcIIsDi
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso654501f8f.0
+        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 22:53:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rootsys.at; s=google; t=1796367209; x=1796972009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
+        b=nVcIIsDi3ceR9Ft7wgr7ubiKL8Bq6/4usMmGVzeOziJXt4fga6ARVAYUrmzGCqKmX2
+         GeCXEh8JMPGytd/+OQcMAazfvww7kghlzevljw3F0DPpZkPvSZNRIkaY68vMS1ye8Hij
+         We8QrYs6r/ghXn0rP48U5ptwTS8k9GN7oUN2yzgDXASnZvz6i6CqVcnw/StGo5wy6/ms
+         xjEENTlIoXqW0Ic1isy+pwrkGmWKkStZ9X+PEHnqxwhJJ2+Cqj6vRYIKKp7x6wxMP62Q
+         KRohdwW80xhaWeWgLg3XeGVtYpLGMKRh+12dMFVJkQjSmiHlxJOLVHCx42eNlmIETkjX
+         k/oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796367209; x=1796972009;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
+        b=NpPD4DSQqqNxuiep04gXhj8FO5duGxGsT9b4/uJaU6aLj569FnIuzHDFnLpSJtMSoJ
+         KrHMNGD76y21eYOcWNKvGer/FK1yWV5MRHF82VT3BfvZEGVv2fOd4qJW6TNQ2H0lBkwX
+         KjFki/hbG0usXU1CaaUfYUwRv5WRVhkFsTtre6bgmkn7c8T7pBngpWcNycqpynGHqoeT
+         reUGZ3ItfCEYavKMHOC+44mqP9CGphrCrg1Cf4wkJt70s+OApw8COqebyz/1De+nw5X5
+         xkZqaxFMNZ7B1e/pOfXaaJpLNQRzP/3XhtREr7T9sGpU4S76R1/7isdTZ88QwwmuaVVR
+         6ZvA==
+X-Forwarded-Encrypted: i=1; AL+hErGur3dRjUwAtPElHN275DTnqBwaqb60N81xZ1xXL5EYDQEpsuSypwq3lykNm7rZPZCc2W6IPA5cpDl0@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QON07Nu+UCHHMFL5IqpyMB4gHbQd6+4KS3kCEt6G1fJQrYkIk
+	tUhZMm1N1ftcx7HP4qYSuLwMbaHJ0gLZ03W4d4H7blK8jGUfQu6SNY0E9AXwNvE2dfHY
+X-Gm-Gg: AZFdTZeuOctETVHE3EuVriNHNmVw5cx5mh/2ETA1bYJE+F1MhFXHNi/rss3NhY46t3x
+	pvYTzvvlNT8n447k2/7ddkP1xncxAQ+XJ5FaOZTji9tVxZVnYe/WPOXpcBwCOUOeYKMQ4KSf1lp
+	MRsNOcd9XHYNNA8lVL1LfRgadDBaZ0cbaM4SiCgoL8DQ5sdGsmGd1ueys0qRd8XgT0Ugo17qtfK
+	VLFjk+sTp0sHwhkcVTUosMfQ97GfYTofvBlWTWttMnPToa+jzSaFvVXjUhg0KxtsDC2dA3FiOSS
+	y9cIStmKcV1KyiSnx45CA659kG/ds1emZePNu4SxPPFT/oV8VsrifqYRfPx/2vZBzkeVI5ckr4j
+	+Kq6Wy4NTc5pempo9xv6+YIQMU0ThB14eEBOIBT7Eq05fG6Q97EfuEqHEz2M0GWpv9yQYlqfO3n
+	oZm3HpYmGRtmzRKUGGVtR2XAIgDOvmrwCKrNc5Fi7SolA0FB+Lyg4KcT5jOVQxjfHD/C2HeE6lA
+	m+ZTjgrpDVxu1UnjzMWHvqOj5QNdHAoFHfcG/NrIq/PdtW7cATy/kM3DK218LzxCdz3vwTfBcrn
+	nkRi9gUhpDhC2/JURmSKGElgYMSCaJXw85MRoniDeWXRd3oy275PwzNANcvJHGM=
+X-Received: by 2002:a05:6000:2c13:b0:4a6:dfe3:fd93 with SMTP id ffacd0b85a97d-4d1ebd96098mr2064084f8f.40.1796367209429;
+        Thu, 03 Dec 2026 22:53:29 -0800 (PST)
+Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm3637349f8f.47.2026.12.03.22.53.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 22:53:29 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
 To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ksmbd: keep the durable scavenger until disconnected handles are removed
-Date: Fri,  4 Dec 2026 00:04:42 -0600
-Message-ID: <20261204060442.30849-3-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204060442.30849-1-icb@fastmail.org>
-References: <20261204060442.30849-1-icb@fastmail.org>
+	RootSys GmbH Research <research@rootsys.at>
+Subject: [PATCH v3 0/5] ksmbd: enforce mandatory signing and encryption on requests
+Date: Fri,  4 Dec 2026 07:53:22 +0100
+Message-ID: <cover.1796365947.git.research@rootsys.at>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -131,197 +101,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The durable handle scavenger removes a disconnected durable handle when
-its timeout ends. There are three ways the scavenger can stop or sleep
-while such a handle is still waiting.
+From: RootSys GmbH Research <research@rootsys.at>
 
-A lookup, such as a reconnect, holds a reference on the handle while
-the lookup runs. The scavenger skips a handle with more than one
-reference. If the scavenger skips every handle in a pass, the scavenger
-stops. When the reconnect then fails, nothing removes the expired handle
-until another disconnect starts the scavenger. Until then the handle
-keeps its share access, byte-range locks and lease.
+ksmbd does not enforce "server signing = mandatory" or "smb3 encryption =
+mandatory" on requests once a client has offered a cipher in NEGOTIATE,
+which the Linux and current Windows clients always do. sess->sign is
+cleared for such sessions, and the gate added by 2bebf2470af1 ("ksmbd:
+enforce signing required by the session") only looks at sess->sign, so
+an unsigned plaintext request is executed on a session that requires
+signing, and a plaintext request on a session that was told
+SMB2_SESSION_FLAG_ENCRYPT_DATA. A client that cannot encrypt gets a
+plaintext session even with mandatory encryption, and so does a
+SESSION_SETUP that sets SMB2_SESSION_REQ_FLAG_BINDING without a
+SessionId. On SMB 3.0 and 3.0.2, one client's SMB2_GLOBAL_CAP_ENCRYPTION
+is ORed into the static per-dialect table and changes how every later
+session of that dialect is set up, until the module is reloaded.
 
-A disconnect that finds the scavenger running does not wake the
-scavenger. If the scavenger is waiting for the deadline of another
-handle, the new handle stays past its own timeout until that wait ends.
+The consequence is that a man-in-the-middle between a client and ksmbd
+can inject requests into an authenticated session and have them run
+with the victim's credentials, and that an NTLM relay to ksmbd is not
+stopped by either setting, which is what the two settings exist for.
 
-The scavenger clears durable_scavenger_running without
-durable_scavenger_lock when the scavenger stops. A disconnect in that
-window finds the scavenger still running and does not start a new one,
-so the handle of that disconnect is not removed at all.
+Patch 1 gives each connection its own copy of its dialect's capability
+table. Patch 2 makes the request gate honour sess->sign_required. Patch
+3 refuses a binding SESSION_SETUP without a SessionId. Patch 4 refuses
+plaintext requests on sessions that were told to encrypt. Patch 5 fails
+SESSION_SETUP with STATUS_ACCESS_DENIED, as MS-SMB2 3.3.5.5 requires,
+when encryption is mandatory and the client cannot encrypt, and fails a
+guest login then.
 
-Count a held handle as waiting, and check an expired held handle again
-a second later. When a disconnect finds the scavenger running, wake the
-scavenger. Before the scavenger stops, check under
-durable_scavenger_lock whether such a disconnect came in, and if one
-did, run another pass.
+The series is based on ksmbd-for-next 43dc36660aff. Patch 2 uses
+sess->sign_required, and patch 4 ksmbd_set_failed_rsp_credits() and the
+MessageId check on the failed-session path, from commits queued there.
+On mainline 007722b8211f it applies on top of the eight ksmbd-for-next
+commits from e1b357794105 ("ksmbd: verify the signature of session
+binding requests") to 332ac50e7533 ("ksmbd: account for the credits of
+a request on a failed session"). Patch 1 has no dependencies.
 
-Fixes: d484d621d40f ("ksmbd: add durable scavenger timer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/vfs_cache.c | 89 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 78 insertions(+), 11 deletions(-)
+Changes in v3, following Namjae's review of v2:
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 6bb35d95d495..373a619530f9 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -265,6 +265,13 @@ static int create_proc_files(void) { return 0; }
- #endif
- 
- static bool durable_scavenger_running;
-+/*
-+ * Set when a disconnect finds the scavenger thread already started. The thread
-+ * may be asleep until the deadline of another handle, so the disconnect sets
-+ * this flag and wakes the thread. The thread then runs a pass that sees the
-+ * newly disconnected handle, and does not stop before that pass.
-+ */
-+static bool durable_scavenger_launched;
- static DEFINE_MUTEX(durable_scavenger_lock);
- static wait_queue_head_t dh_wq;
- 
-@@ -1860,6 +1867,35 @@ static bool tree_conn_fd_check(struct ksmbd_tree_connect *tcon,
- 	return fp->tcon != tcon;
- }
- 
-+/* How soon the scavenger looks again at an expired handle that is held */
-+#define DURABLE_SCAVENGER_RETRY_MS	1000
-+
-+/*
-+ * Called when the scavenger is about to stop. Return true when a disconnect
-+ * found the scavenger running since its last pass. That disconnect did not
-+ * start a new scavenger, so this scavenger runs another pass for the handle
-+ * that the disconnect left. Otherwise mark the scavenger stopped and return
-+ * false.
-+ *
-+ * A disconnect takes durable_scavenger_lock too. A disconnect before this
-+ * check has set durable_scavenger_launched, which this check sees. A
-+ * disconnect after this check finds the scavenger stopped and starts a new
-+ * one.
-+ */
-+static bool ksmbd_durable_scavenger_rerun(void)
-+{
-+	bool rerun;
-+
-+	mutex_lock(&durable_scavenger_lock);
-+	rerun = durable_scavenger_running && durable_scavenger_launched &&
-+		!kthread_should_stop();
-+	durable_scavenger_launched = false;
-+	if (!rerun)
-+		durable_scavenger_running = false;
-+	mutex_unlock(&durable_scavenger_lock);
-+	return rerun;
-+}
-+
- static bool ksmbd_durable_scavenger_alive(void)
- {
- 	if (!durable_scavenger_running)
-@@ -1910,18 +1946,37 @@ static int ksmbd_durable_scavenger(void *dummy)
- 	__module_get(THIS_MODULE);
- 
- 	set_freezable();
-+again:
- 	while (ksmbd_durable_scavenger_alive()) {
- 		if (try_to_freeze())
- 			continue;
- 
- 		remaining_jiffies = wait_event_interruptible_timeout(dh_wq,
--				   ksmbd_durable_scavenger_alive() == false,
-+				   ksmbd_durable_scavenger_alive() == false ||
-+				   READ_ONCE(durable_scavenger_launched),
- 				   __msecs_to_jiffies(min_timeout));
- 		if ((long)remaining_jiffies > 0)
- 			min_timeout = jiffies_to_msecs(remaining_jiffies);
- 		else
- 			min_timeout = DURABLE_HANDLE_MAX_TIMEOUT;
- 
-+		/*
-+		 * Clear durable_scavenger_launched before the pass. The pass
-+		 * scans every handle in the table, so the pass covers the
-+		 * disconnects that set the flag so far. A disconnect on another
-+		 * thread can set the flag again while the pass runs, in
-+		 * ksmbd_launch_ksmbd_durable_scavenger(), and the handle of
-+		 * that disconnect may come too late for the pass. If the
-+		 * scavenger goes on, the wait at the top of this loop sees the
-+		 * flag in its condition and ends at once. If the scavenger is
-+		 * about to stop, ksmbd_durable_scavenger_rerun() sees the flag,
-+		 * and the scavenger runs another pass instead of stopping.
-+		 * Without the clear, that wait would end at once every time.
-+		 */
-+		mutex_lock(&durable_scavenger_lock);
-+		durable_scavenger_launched = false;
-+		mutex_unlock(&durable_scavenger_lock);
-+
- 		do {
- 			expired_fp = NULL;
- 			found_fp_timeout = false;
-@@ -1931,17 +1986,20 @@ static int ksmbd_durable_scavenger(void *dummy)
- 				unsigned long durable_timeout;
- 				u64 now;
- 
--				if (!fp->durable_timeout)
--					continue;
--
--				if (atomic_read(&fp->refcount) > 1 ||
--				    fp->conn)
-+				if (!fp->durable_timeout || fp->conn)
- 					continue;
- 
-+				/*
-+				 * A disconnected handle that a lookup holds
-+				 * still waits for its timeout. Count it, so
-+				 * that the scavenger does not stop and leave
-+				 * it behind.
-+				 */
- 				found_fp_timeout = true;
- 				now = get_jiffies_64();
- 				if (time_after_eq64(now,
--						    fp->durable_scavenger_timeout)) {
-+						    fp->durable_scavenger_timeout) &&
-+				    atomic_read(&fp->refcount) == 1) {
- 					__ksmbd_remove_durable_fd(fp);
- 					/*
- 					 * Take a transient reference so fp
-@@ -1957,9 +2015,13 @@ static int ksmbd_durable_scavenger(void *dummy)
- 					break;
- 				}
- 
--				durable_timeout =
--					jiffies64_to_msecs(fp->durable_scavenger_timeout -
--							   now);
-+				if (time_after_eq64(now,
-+						    fp->durable_scavenger_timeout))
-+					durable_timeout = DURABLE_SCAVENGER_RETRY_MS;
-+				else
-+					durable_timeout =
-+						jiffies64_to_msecs(fp->durable_scavenger_timeout -
-+								   now);
- 
- 				if (min_timeout > durable_timeout)
- 					min_timeout = durable_timeout;
-@@ -1974,7 +2036,10 @@ static int ksmbd_durable_scavenger(void *dummy)
- 			break;
- 	}
- 
--	durable_scavenger_running = false;
-+	if (ksmbd_durable_scavenger_rerun()) {
-+		min_timeout = 1;
-+		goto again;
-+	}
- 
- 	module_put(THIS_MODULE);
- 
-@@ -1988,6 +2053,8 @@ void ksmbd_launch_ksmbd_durable_scavenger(void)
- 
- 	mutex_lock(&durable_scavenger_lock);
- 	if (durable_scavenger_running == true) {
-+		durable_scavenger_launched = true;
-+		wake_up(&dh_wq);
- 		mutex_unlock(&durable_scavenger_lock);
- 		return;
- 	}
+- Patch 5 (v2 4/4) checks what the client offered, as 3.3.5.5 says:
+  SMB2_GLOBAL_CAP_ENCRYPTION in the client's NEGOTIATE capabilities on
+  SMB 3.0 and 3.0.2, a common cipher on SMB 3.1.1. v2 used
+  smb3_encryption_negotiated(), which holds on 3.0 and 3.0.2 whenever
+  encryption is mandatory, because init_smb3_0_server() and
+  init_smb3_02_server() then set the capability on the server side. An
+  SMB 3.0 client that offered no encryption got a session and was only
+  stopped at its first plaintext request; it now fails the first
+  SESSION_SETUP.
+
+- Patch 4 (v2 3/4) handles a refused plaintext request like a request
+  on a failed session: the request is verified first, which consumes
+  its MessageId and refuses a replay, and its credits are charged and
+  new ones granted before the response is sent. In v2 a refused
+  request did neither: 600 plaintext ECHOs on a session that must
+  encrypt were answered with no credits and left their MessageIds
+  unconsumed, and ksmbd dropped the connection at the client's next,
+  encrypted, request. With v3 the same 600 requests get their credits
+  and the next encrypted request succeeds. A plaintext CANCEL
+  is still dropped without a response and consumes no credit.
+
+- Guest sessions: with mandatory encryption a guest login reached the
+  encryption setup, the response carried SMB2_SESSION_FLAG_ENCRYPT_DATA
+  instead of SMB2_SESSION_FLAG_IS_GUEST, the keys were derived from an
+  all-zero session key, and v2 also set sess->enc_required on it. A
+  guest login got such a session with and without v2, and requests
+  encrypted with keys derived from a zero key were accepted on it.
+  3.3.5.5.3 derives encryption keys only for a session that is neither
+  guest nor anonymous, so a guest session cannot meet the setting;
+  patch 5 now fails a guest login with STATUS_ACCESS_DENIED when
+  encryption is mandatory, as Samba does.
+
+- New patch 3: smb2_sess_setup() treats SessionId 0 as a new session
+  and clears conn->binding, but ntlm_authenticate() and
+  krb5_authenticate() looked at the request's
+  SMB2_SESSION_REQ_FLAG_BINDING bit to skip the encryption setup. With
+  NTLM, the challenge stays on the connection, so after the pending
+  session of the first leg has failed, an AUTHENTICATE sent with
+  SessionId 0 and the binding bit set up a new session without
+  encryption keys and without SMB2_SESSION_FLAG_ENCRYPT_DATA, and an
+  unsigned plaintext TREE_CONNECT on it succeeded, with and without
+  v2. Patch 3 fails such a request with STATUS_INVALID_PARAMETER, as
+  Samba does, and both authentication paths use conn->binding. On
+  every other path that reaches them, conn->binding and the bit agree.
+
+- Stable: patch 2's prerequisite tags name the current ksmbd-for-next
+  ids of the three commits; patch 4 now also names ac68edfa99c7 and
+  332ac50e7533 as prerequisites.
+
+- Tested-by kept on patches 1 and 2, whose code is unchanged since v1.
+  Patch 3 is new and patches 4 and 5 have changed; they carry none.
+
+The v2 changes (order, stable tags, v1 3/4 replaced by the
+SESSION_SETUP check, CANCEL, Sashiko's four points) are described in
+the v2 cover letter.
+
+v2: https://lore.kernel.org/linux-cifs/cover.1795701726.git.research@rootsys.at/
+v1: https://lore.kernel.org/linux-cifs/20261119103805.29514-1-research@rootsys.at/
+
+Testing: W=1 builds of fs/smb/server after each patch, with
+CONFIG_SMB_SERVER=y and CONFIG_SMB_SERVER_KERBEROS5=y, give no warnings.
+checkpatch --strict reports no errors or warnings, only CamelCase
+checks for the MS-SMB2 field names SessionId and SessionFlags. On KASAN
+kernels built from ksmbd-for-next 43dc36660aff and from mainline
+007722b8211f with the eight commits above, each with this series:
+
+- every unsigned or plaintext request that gets through on the
+  unpatched tree is refused with STATUS_ACCESS_DENIED: TREE_CONNECT
+  after an NTLM login over SMB 3.1.1 with a cipher offered (mandatory
+  signing, and mandatory encryption), and over SMB 3.0 after another
+  client offered SMB2_GLOBAL_CAP_ENCRYPTION;
+- under mandatory encryption, SMB 2.1 clients, SMB 3.0 clients without
+  SMB2_GLOBAL_CAP_ENCRYPTION, SMB 3.1.1 clients that offer no cipher
+  and guest logins fail SESSION_SETUP with STATUS_ACCESS_DENIED, and an
+  AUTHENTICATE with SessionId 0 and the binding bit fails with
+  STATUS_INVALID_PARAMETER;
+- 600 refused plaintext requests are granted credits, and an encrypted
+  request after them succeeds;
+- the next NEGOTIATE no longer advertises a capability another client
+  offered;
+- an unsigned plaintext CANCEL for a request that is not pending gets
+  no response on a session that must encrypt; on a session that
+  requires signing it gets STATUS_ACCESS_DENIED;
+- on a session that must encrypt, a plaintext request is refused with
+  STATUS_ACCESS_DENIED whether its TreeId is valid or not, an unsigned
+  plaintext reauthentication is refused and the session stays usable,
+  and the response to an encrypted reauthentication carries
+  SMB2_SESSION_FLAG_ENCRYPT_DATA;
+- in a plaintext compound, after the SESSION_SETUP that completes a
+  session, an ECHO with SessionId 0 and a SESSION_SETUP for a new
+  session are processed as without the series, and a related ECHO is
+  refused;
+- the in-kernel cifs client mounts, writes and reads under mandatory
+  signing with vers=2.1, 3.0, 3.0.2 and 3.1.1 using sign, and with
+  vers=3.0, 3.0.2 and 3.1.1 using seal; under mandatory encryption with
+  vers=3.0, 3.0.2 and 3.1.1, sign or seal. vers=2.1 under mandatory
+  encryption fails at SESSION_SETUP with STATUS_ACCESS_DENIED, as
+  intended. A vers=3.1.1 mount without "seal" under mandatory
+  encryption keeps working across a server restart.
+
+No KASAN, UBSAN or WARN reports. Not tested: Kerberos sessions
+(krb5_authenticate() gets the same changes as ntlm_authenticate() in
+patches 3 and 4), SMB Direct, multichannel binding, and a signed
+plaintext CANCEL on a session that must encrypt.
+
+We found this with AI-assisted code review and testing; the reproducer
+and the fix were tested by us on current mainline.
+
+RootSys GmbH Research (5):
+  ksmbd: keep negotiated capabilities per connection
+  ksmbd: require signing on sessions that negotiated encryption
+  ksmbd: refuse a binding request without a SessionId
+  ksmbd: reject plaintext requests on sessions that must be encrypted
+  ksmbd: refuse session setup without encryption when it is mandatory
+
+ fs/smb/server/connection.h        |  2 ++
+ fs/smb/server/mgmt/user_session.h |  2 ++
+ fs/smb/server/server.c            | 51 ++++++++++++++++++++++++--
+ fs/smb/server/smb2ops.c           | 19 +++++++---
+ fs/smb/server/smb2pdu.c           | 60 +++++++++++++++++++++++++++----
+ 5 files changed, 121 insertions(+), 13 deletions(-)
+
+
+base-commit: 43dc36660aff09d415b2949d3498c94763798b21
 -- 
-2.47.3
+2.43.0
 
