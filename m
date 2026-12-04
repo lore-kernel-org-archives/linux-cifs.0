@@ -1,70 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373757;
-	b=anoqosfDLN6Y1DR6rZ1+O3IfJAhZVIgwr/fJPslR60FIWOMzkpBi3sn6SmnAa/Mx/SPs
-	 VkAjcJugeJwpdsoDfuRMbFgTFQ8MbQ0bgzZg8QaHFw2ZLtowFzt0Ih+siNVp7xGd4ndbB
-	 62G23Q90w5uHHmOfwgJza38eE4uhIO8iHTYwMtIjQnywLJK8YEq6NHcp/nfDwkTSN6Mz2
-	 FWV5tvj7XNImiIUbqO2QxvaWwRj62o15OLfnx89Tu7c3B5O0x9lFLZkqL9CYOnu1OEiQT
-	 nrz1SAn0zygda+1O3Ke7hjKDwDw+IJFb4IGY3bG9dPdEuu06BV01R6sWIRPS8XjtTCQ==
+	t=1796378681;
+	b=BuFra/NNAfyusF255+hOMRtSOKgXMXKDBmMT4OSVNCnCUNoUhVpmQf0xaueE6MKA3QId
+	 499rBqG3NKadb8qd4s2K2pzqFJdwuoObvP2N7HfCtOyoOp3JLXqHOmT4lZ+z7KifPMcxV
+	 Dw3vqhzRbmfews3WIeE6W2IHFjVwqVACywkqPqVU90txEgcVrQTHSctM473Ohm9h5jfYN
+	 dpR70mTqaQgOo1MLkTZXhfGKSpYkPSPSeYSJWHtW1FNKIL4yfDIABL82H6OzHJTYs56/7
+	 l5WUvZebC4xM3hGMRKLBoipadSn9a/ndZBi//2FPA+y8pBVsbuUICuVoGcQ614GmkMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=D5KSLD9Mr0IP4VJQ2CV5ymXu7q4JsM13ylTrMNsKUfM=;
-	b=qn0sy4pihE3KL71dV/cwJfOC1khbcf2olpvM7qI9oTos18kVrYz/QWjySfcUOVY+6P3/
-	 vMPmQIRvnGkmpM6/iZx+FdTJj/6inl9xG+/M0ms2YMX7P+ZFOz5DkDu/C6L0oCHN82uhg
-	 zlQHWf8BvumFfietLEhnOnVoLPPSw5KaBtK0E5Wr0g1GuRn+eCZyZ9Dmr+otIIyzoRIyr
-	 8v0g9T/Ufn4kA1ohznvLBSmqqV/T0G3kpSjsZSwnWQa4xAmclr5LXqFLL4acuepSfvOZ7
-	 d6UGYyw0Boy1iPy0+wOoDvv4DE1YMQ8sOnpQxyO/KR8fLLFSiOEWF2zxiJPtAMBOqSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Content-Type:Mime-Version:Subject:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
+	b=aSF/cYFi2xz1L01RgWVVq9q9PHPTAUqbKW8k2WLN5NKuj9EPGRIkSe8SqfsWjQ+KvYcV
+	 //KhsT65JEN7w4n8jd1G1DN81JrHDMV4yuHhtg1LMuVoOxU9ZeEV9uUaMk7+ppyB+O3Ep
+	 0Rg8FmUpH4OtD9+2AO29633H/s4Ew42I2cbaTBC9U1uhOWzgq+sIL91RJuS0ikxsb5ZWn
+	 Ff7UsnJ1C7BBLz0GgYFOb3iZX3GUTFWdMdORpAXQfj8bUFcYQAuSYSwAzcOTrEJx6VDXb
+	 Eec8SyYzvDUS7sAVNUX8viApzMGhhH/BuAHDlrPv3dGxAEB5aHuD+DzX73Fh7SiRDpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wCEkgSL1;
-	arc=none smtp.remote-ip=95.215.58.47
-Received: from mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+jRJEcf;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC832606A680
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 08:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC832606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D451606A334
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 10:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D451606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wCEkgSL1
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6u3VsA1LUZUf7KhIVoi7wqhhdVWGsbTEYhjxtJ4KQEw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796373749; v=1; x=1796978549;
- b=wCEkgSL1ikiSKP0Ij7F5M91IdWtzpk5vaW08xI3Mc4Lr1HP/VpgMWZhEqHl2usG9xQtEV1PF
- szctT/Y/WpiylWIesAQjVBaxFXQx6eEJ604ZlniDa7NFd2q3p5alicG9GoTuof+U1KAOZKmJ78j
- Wp+iPcpwd+DiSxqAXtDgIIxg=
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 191d0c02516c847a;
-	Fri, 04 Dec 2026 08:42:29 +0000
-X-Mizu-Trace-ID: 191d0c02516c847a
-X-Migadu-Flow: FLOW_OUT
-From: Youling Tang <youling.tang@linux.dev>
-To: linkinjeon@kernel.org,
-	pc@manguebit.org,
-	ronniesahlberg@gmail.com,
-	sprasad@microsoft.com,
-	tom@talpey.com,
-	bharathsm@microsoft.com,
-	metze@samba.org,
-	chenxiaosong@chenxiaosong.com
-Cc: linux-cifs@vger.kernel.org,
-	Youling Tang <tangyouling@kylinos.cn>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>
-Subject: [PATCH 3/3] smb/client: remove redundant MR release from cifs_free_subrequest()
-Date: Fri,  4 Dec 2026 16:41:11 +0800
-Message-ID: <20261204084111.1483103-4-youling.tang@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204084111.1483103-1-youling.tang@linux.dev>
-References: <20261204084111.1483103-1-youling.tang@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+jRJEcf
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5235be7be9so115525366b.2
+        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 02:04:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796378680; x=1796983480; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
+        b=g+jRJEcfSBmW1TZINrTm0Q8VkHi0sFrUwYORggYTJpRCTG1YflKRyPHSFcymUhLZu0
+         SI6+Vm8zNkxjfjAFZJP8tBz089YvrpAZJ2zmX7sj/1CA/FY0Nhc84sgHjnPxijO5rtVt
+         CWmkcj6R+B9tVmkCH8XynaG0X5pVA46bOqGyM4GpjLv88lb9R0DX7cwgikYh/mPiYA1J
+         4SmCKQpJZmZspaGVeLBb1XMkwaLShsFVC+vkqDwQMytYq+PsTTk15aAK5+o7AtUOzS1u
+         hCHOJlaZAnqwd886/zNaQGlpYm2uCIRyPGFRoCzTUhoX4Oi/PZum4vYDTwo6MlivH9xS
+         Rvyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378680; x=1796983480;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
+        b=d9DizfEo3k+bYI///1kkEWuLnlV0xV3ayexoNcKdnlyRgQXd0E/ZS1HPuLunjrXoLj
+         tiWXvOcSsQiz1Ku8BVY7doFmFtAQ28kBVy9XjPZa2Q3leuT8i3O/borTAjG/3O3/6qTa
+         rP6p/0aidJ8d7vRc+ZK1u+CM1Wt9saZFVNeaFPwlAYN4ClY91bPDrdrmzo1UwcRhP+s3
+         jqxLdSWhH4AmUJDWYnZ92XdIuiQcTBj9Oid3cczvd/WQpgQydfNDV7jvbH4bo/ziHo2R
+         t+joLtuP79r3XC4bAhBUHRK6q5fJuh2C6EaVHOJorfqsCcyZoVGy2R4bK5LfFPPs/mBd
+         +mMg==
+X-Forwarded-Encrypted: i=1; AL+hErH/zyq3JHq1Nt+lq6+58FmAMX7A9QvlJzdlPiM2wlfBJTYbH+opBgRoi+hL9/sesYkB4FYShAyFs+1u@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZVW+ofEPczbIgqrtTczBUR/b6muI2OHEfqbnpMDWqktpnc/Mo
+	/XS/Wv9+0R8PYflKhQprrSRefayvVDkmzYYcx0pga3QaUVoik935761X
+X-Gm-Gg: AZFdTZcBXXmlEPFsd3eOJCzq3+YECx2osD91/CiZwRWAr9ysYqTnFg1exRzDOCGjaP3
+	8ZgvPzMns6Gh4Y0bEk/pIVxOpWe3abmIOjP9D42iwqBAmkyBLNrLLv/uNnwxBSy8Jv1OIRvvZei
+	4E00OwiZViWRBdi3aDQuzKFdauQFIwwzoC0Mn7FxK0aWPFk9AaRejNdZV7f+KY6ODhFcP4seAhi
+	RuVgTUkWzG7sa9OL2S5swfbaCTKAPuA+5vYy3VJ7GtyLITYNugmbh4x4IKDumeGj3q7Avvc4PbK
+	jplaCBlCwe55OJRcd2k1f5BiMNEDSoB+dOSHfoSZkmTt0tjG2JUL7TizzgozMdthAPqaCKGq94w
+	iunjQnLeTCKJZuCpiBgP2DO2rCaIqhfruWWTRvOhiA1cLWyt64dZVjMrjZJWnDEoMlnt4RWshwL
+	GSKQHVgAlDKnNjm5IN3JdQXif6M7uB7fPpp8vZxEciK03zi/PhNvF5owZAOVMj1aBzYxPPVQaIh
+	iOVNRJRtHJ4ujP9bq1nhZFozwV8nuTT9a0M4QR/Av4RV7HjBpYEKgC06yAeX4weJgSs9jmpycbU
+	TsIk0bYMmJZxr8aRmc+67oXEgaEmKgxgT0KdLptHHmkrurzKdfC8YdmbIUF12o6DtxbNGk3Nje2
+	klN1eFRneE19dm8Xq5es7czjSgOHKAjOClhw9Sa97lP4+Y0+165ks
+X-Received: by 2002:a17:906:3c4f:b0:c52:640d:b233 with SMTP id a640c23a62f3a-c52640db5dbmr60934066b.37.1796378679745;
+        Fri, 04 Dec 2026 02:04:39 -0800 (PST)
+Received: from smtpclient.apple (ip-80-113-117-72.ip.prioritytelecom.net. [80.113.117.72])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64d9fasm97687766b.80.2026.12.04.02.04.38
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:04:39 -0800 (PST)
+From: mixalhs <mike.michalo@gmail.com>
+X-Google-Original-From: mixalhs <Mike.michalo@gmail.com>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -73,53 +93,78 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: Re: [PATCH v3 0/5] ksmbd: enforce mandatory signing and encryption on
+ requests
+In-Reply-To: <cover.1796365947.git.research@rootsys.at>
+Date: Fri, 4 Dec 2026 11:04:28 +0100
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Ian Bridges <icb@fastmail.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>,
+ Tom Talpey <tom@talpey.com>,
+ ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+ linux-cifs@vger.kernel.org,
+ RootSys GmbH Research <research@rootsys.at>
+Content-Transfer-Encoding: 7bit
+Message-Id: <C17F39D3-AF23-4E33-BF9E-A1AE16A46381@gmail.com>
+References: <cover.1796365947.git.research@rootsys.at>
+To: RootSys GmbH Research <team@rootsys.at>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
 
-From: Youling Tang <tangyouling@kylinos.cn>
+Hi,
 
-See the procedure below:
+> - New patch 3: smb2_sess_setup() treats SessionId 0 as a new session
+>   and clears conn->binding, but ntlm_authenticate() and
+>   krb5_authenticate() looked at the request's
+>   SMB2_SESSION_REQ_FLAG_BINDING bit to skip the encryption setup.
+[...]
+>   On every other path that reaches them, conn->binding and the bit
+>   agree.
 
-  smb2_readv_callback // I/O completes
-    smb2_release_io_mr
-      smbd_deregister_mr(subreq->mr);
-      subreq->mr = NULL;
+I don't think they always agree. The branch in smb2_sess_setup() that
+refuses a binding request is:
 
-  smb2_async_readv // submission fails
-    smb2_release_io_mr
-      smbd_deregister_mr(subreq->mr);
-      subreq->mr = NULL;
+	} else if ((conn->dialect < SMB30_PROT_ID ||
+		    server_conf.flags & KSMBD_GLOBAL_FLAG_SMB3_MULTICHANNEL) &&
+		   (req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
 
-  netfs_put_subrequest // last reference
-    netfs_free_subrequest
-      cifs_free_subrequest // MR pointer is NULL
+With multichannel enabled, the branch above it already takes an SMB 3.x
+binding request, so this one only catches SMB 2.x. On SMB 3.x with
+"server multi channel support = no", the default in ksmbd.conf(5), a
+request with the binding bit and a non-zero SessionId falls through to
+the last branch with conn->binding false. That includes the
+AUTHENTICATE leg of an ordinary NTLM login, whose SessionId is the
+pending session from the first leg, so nothing has to fail first.
 
-Signed-off-by: Youling Tang <tangyouling@kylinos.cn>
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
----
- fs/smb/client/file.c | 9 ---------
- 1 file changed, 9 deletions(-)
+I checked this with "smb3 encryption = mandatory", NTLM over SMB 3.1.1:
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index fc63b238391d..c7bb478d8baa 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -769,15 +769,6 @@ static void cifs_free_subrequest(struct netfs_io_subrequest *subreq)
- 		container_of(subreq, struct cifs_io_subrequest, subreq);
- 	int rc = subreq->error;
- 
--	if (rdata->subreq.source == NETFS_DOWNLOAD_FROM_SERVER) {
--#ifdef CONFIG_CIFS_SMB_DIRECT
--		if (rdata->mr) {
--			smbd_deregister_mr(rdata->mr);
--			rdata->mr = NULL;
--		}
--#endif
--	}
--
- 	if (rdata->credits.value != 0) {
- 		trace_smb3_rw_credits(rdata->rreq->debug_id,
- 				      rdata->subreq.debug_index,
--- 
-2.55.0
+- mainline 007722b8211f, multichannel off, binding bit set on the
+  AUTHENTICATE leg: the response has SessionFlags 0; without the bit
+  it carries SMB2_SESSION_FLAG_ENCRYPT_DATA
+- multichannel on: the same request fails with
+  STATUS_INVALID_PARAMETER
+- 007722b8211f with patch 3 applied by hand (its auth-path hunks
+  need fuzz without the ksmbd-for-next commits), multichannel off:
+  the response carries SMB2_SESSION_FLAG_ENCRYPT_DATA
 
+So patch 3 already closes this through the switch to conn->binding.
+Without that switch, patch 4 would not set sess->enc_required on such
+a session and would still take plaintext requests on it. Could the
+commit message and the cover letter describe this case as well, and
+could your tests cover it? It needs only the default multichannel
+setting, so it is the more likely of the two.
+
+The condition itself looks like it was meant to test
+!(server_conf.flags & KSMBD_GLOBAL_FLAG_SMB3_MULTICHANNEL). It may be
+worth fixing separately, since the error path in smb2_sess_setup() also
+goes by the bit: a failed request that carries it without binding is
+neither unpublished nor expired, so its pending session stays.
+
+Minor: between patches 4 and 5, a guest login under mandatory
+encryption gets sess->enc_required set, with keys derived from a zero
+session key, until patch 5 refuses it. It is not a regression, but
+moving the guest check before patch 4 would avoid that state.
+
+
+Thanks,
+Michail
