@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367211;
-	b=LH5WsuW8NQJCbJb2v6ocWACdP98d6S7QS4mV8o1i3giA7gXatqdswcDXy0PqjPTRIvZ0
-	 oRiBcMpSOqhO++adHsC2iLORD4o/9Jylp1HCAuWuEhYg4X0bk2Kc3XXxUGL880AFxuNsX
-	 mxqf3Q2oAgXWoWfFXyixZuP7KXkXiNeFJDb9wXeqTqf9v5al24bTSwjZeOLX+29Oc7ig6
-	 UAuOaejuzhGy3s8sR6JWFIq4iP6oPqTZd/0JE84OX0Yl3Hr2o0+t8+WISej1I8tEZfN6g
-	 hi/TVQSHm+cZvordHkcN9bn5SNLD091LluB6akCsrf4X8xgEhjSrMtRCGnFKdTDDqwg==
+	t=1796367212;
+	b=c0Ma3KCRoCkWGuePTLxhLg7S1eNTkdhJJfH9oelp9QTAcEwuu8s7WFDyWhzL37JB2J6u
+	 NcI31YOJ8+kzRqu5M4s/oMT/IfXMo+FQYu3I0EK+hGrTovjricZyyfW7+4PhOGoFbfGsx
+	 mBS1avfEgP5JQRR1wr1qAzlYE0O8+p6g1f0xGNhCSbO0Rgiw1LI8WLqtdlZnmnzcR1K1t
+	 ebgRJ5EAZ3wzSE1mWGROW5m6eI25JsfxoxhNcHlLbOPex+7YdeW4VlXOWJbm3WYbcqzu+
+	 bwS8dTVShrNSmOU7YqO5j7BOsP64EaFgRT9W+pmvZwMIT0r69xvqKPpGNDfq+/H3QQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367212;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
-	b=BlRLRJ3tpZywaFK4rdSBPF53ryPUX1qJ+1h2iraeYzDQNW1TFfRmxBEBfDn8q58aZC9d
-	 iVbvAVJzWG/HSD3BbsGXfirN7suG1BDLMoeZgq0ce3nCWEJpw//JXzZt9Hhws6CQ+sQug
-	 n8OivNAplcXVru5WQnB0tE/5+Y5BmmqBqgkkooi5pP26C3V1IF8y0CD8VEjU+FmThKUY3
-	 DrnLXD8LeEfXztl7Q+ZdsDKQO5zlEwYc8W267eu9hOAJ47Ib/vkoRaFZM7A4y38/jO58o
-	 f1iqv/f8hiDFGBQXGWe3q8IFKT6YcAFIgv3X9mU/iO+xzmm184K4xiHmjugiE1n7rVg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+	b=QtPghVCuTRElPs2LiTjxsLG4HYhoJNAn5mVVr4WSrJdATZrf9u+upcvbvLQcBrDSunzL
+	 QMZ3jmKyIDN2AnFKgPHzcc43ovweEIZWprDBamf9QLP1EGwLI6VGV7tlL4aQfrBF6R+4w
+	 BonHeuNB4gP+y88TEDgs/GNCpcaUcgVuyaLwxdAvAkUC8Jjp94kVTsHon0Mrr0O3HAHnh
+	 +VymXod6jvXIo3wwppjy6Fw2sD0TGIkQBvd64c0zy6Q02U5n0SHYRMUnG0n8LDVO6KX4L
+	 SzlHbWwayQtgTVMfh+MYB8FjS8xuhbtd8g1ukfsQMn9yBL3sS2tYVwKj1Vzt8mDz9TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rootsys.at;
 	spf=pass smtp.mailfrom=rootsys.at;
-	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=nVcIIsDi;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=hxjZD0EO;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1368F606A33A
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 06:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1368F606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75115606A33E
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 06:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75115606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=nVcIIsDi
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso654501f8f.0
-        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 22:53:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=hxjZD0EO
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso4023065e9.1
+        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 22:53:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rootsys.at; s=google; t=1796367209; x=1796972009; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
-        b=nVcIIsDi3ceR9Ft7wgr7ubiKL8Bq6/4usMmGVzeOziJXt4fga6ARVAYUrmzGCqKmX2
-         GeCXEh8JMPGytd/+OQcMAazfvww7kghlzevljw3F0DPpZkPvSZNRIkaY68vMS1ye8Hij
-         We8QrYs6r/ghXn0rP48U5ptwTS8k9GN7oUN2yzgDXASnZvz6i6CqVcnw/StGo5wy6/ms
-         xjEENTlIoXqW0Ic1isy+pwrkGmWKkStZ9X+PEHnqxwhJJ2+Cqj6vRYIKKp7x6wxMP62Q
-         KRohdwW80xhaWeWgLg3XeGVtYpLGMKRh+12dMFVJkQjSmiHlxJOLVHCx42eNlmIETkjX
-         k/oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796367209; x=1796972009;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=rootsys.at; s=google; t=1796367211; x=1796972011; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IAcqFdgNRLQSgrSIysd5UAa7f5YDMEPc2ogSV9nRHEU=;
-        b=NpPD4DSQqqNxuiep04gXhj8FO5duGxGsT9b4/uJaU6aLj569FnIuzHDFnLpSJtMSoJ
-         KrHMNGD76y21eYOcWNKvGer/FK1yWV5MRHF82VT3BfvZEGVv2fOd4qJW6TNQ2H0lBkwX
-         KjFki/hbG0usXU1CaaUfYUwRv5WRVhkFsTtre6bgmkn7c8T7pBngpWcNycqpynGHqoeT
-         reUGZ3ItfCEYavKMHOC+44mqP9CGphrCrg1Cf4wkJt70s+OApw8COqebyz/1De+nw5X5
-         xkZqaxFMNZ7B1e/pOfXaaJpLNQRzP/3XhtREr7T9sGpU4S76R1/7isdTZ88QwwmuaVVR
-         6ZvA==
-X-Forwarded-Encrypted: i=1; AL+hErGur3dRjUwAtPElHN275DTnqBwaqb60N81xZ1xXL5EYDQEpsuSypwq3lykNm7rZPZCc2W6IPA5cpDl0@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QON07Nu+UCHHMFL5IqpyMB4gHbQd6+4KS3kCEt6G1fJQrYkIk
-	tUhZMm1N1ftcx7HP4qYSuLwMbaHJ0gLZ03W4d4H7blK8jGUfQu6SNY0E9AXwNvE2dfHY
-X-Gm-Gg: AZFdTZeuOctETVHE3EuVriNHNmVw5cx5mh/2ETA1bYJE+F1MhFXHNi/rss3NhY46t3x
-	pvYTzvvlNT8n447k2/7ddkP1xncxAQ+XJ5FaOZTji9tVxZVnYe/WPOXpcBwCOUOeYKMQ4KSf1lp
-	MRsNOcd9XHYNNA8lVL1LfRgadDBaZ0cbaM4SiCgoL8DQ5sdGsmGd1ueys0qRd8XgT0Ugo17qtfK
-	VLFjk+sTp0sHwhkcVTUosMfQ97GfYTofvBlWTWttMnPToa+jzSaFvVXjUhg0KxtsDC2dA3FiOSS
-	y9cIStmKcV1KyiSnx45CA659kG/ds1emZePNu4SxPPFT/oV8VsrifqYRfPx/2vZBzkeVI5ckr4j
-	+Kq6Wy4NTc5pempo9xv6+YIQMU0ThB14eEBOIBT7Eq05fG6Q97EfuEqHEz2M0GWpv9yQYlqfO3n
-	oZm3HpYmGRtmzRKUGGVtR2XAIgDOvmrwCKrNc5Fi7SolA0FB+Lyg4KcT5jOVQxjfHD/C2HeE6lA
-	m+ZTjgrpDVxu1UnjzMWHvqOj5QNdHAoFHfcG/NrIq/PdtW7cATy/kM3DK218LzxCdz3vwTfBcrn
-	nkRi9gUhpDhC2/JURmSKGElgYMSCaJXw85MRoniDeWXRd3oy275PwzNANcvJHGM=
-X-Received: by 2002:a05:6000:2c13:b0:4a6:dfe3:fd93 with SMTP id ffacd0b85a97d-4d1ebd96098mr2064084f8f.40.1796367209429;
-        Thu, 03 Dec 2026 22:53:29 -0800 (PST)
+        bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+        b=hxjZD0EOsUiL+VBCEPeUMUb2ZDw1HxpBdxrlQrB3ofK6a5lAECneSMBEUdBfmx89wA
+         O2qBfFursxqlvOlhmGvWOovIHnqFZtV3eQF3+G/uq9cGFADtnXoOSpvTC3sK4MYU8YLS
+         ImNtfuH5le2M7ilAY+JwAnommHqkkOujEoOdsh8gOS5EWLbqjasQ+oCgrW9JUCyLuM/Z
+         r1Y9fpKLJCPfyqxLjoXyK1edZ/jtDhEmhU4ZBDMoppykT+2hpviA44xLU7u3hIqs/jzy
+         eELR8DlU5peETdUmTu0LpWypxTZjLTwokuvsu2ONzYgtm8bEMVP9cohDwIKZzuG1G1oU
+         ROIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796367211; x=1796972011;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+        b=xYWCv+ct5UKhLZ1+jousWXV8jHNuD3B9kSftTtslUJBx/fGR6O6cqRm8/93EoNru9C
+         gAnLZtOhld4VaLDBqbucE2Nuhoygce/PJY5QXt1RRnYq461qN8VmVXjhEwz3xSCzjFaM
+         KN0iIhOaHMm8eypsjDzIc216FILeZJOLLiRPqjdi2/0j2muhX8fmsPKTlEfDOw5c9aIu
+         OzHaXugWLdbONByr/FIdrC8Okk6HYYd7PhVtpt+PPpCAjvmhLG4adju7fwHhxGUSb5bo
+         1cFl3YGTKhG9Xo4VTxrWA4ntSKCp4bFQIhy5Z/Poq1grXyW3S/omy9+Lo2xOWARJOwXA
+         M9eQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhOvbLEfouBkOesTnhUd6Ya0ZONQyOwk/VOgzTkrlVWVQEfRQYBJ3QIayxrDXMPYW+i91XVFqgdf9Y@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mrVvtsHkXjHcSszwbhlkxsNjOGbEuQWbMhEeyzWMc0IcypAkG
+	9tH6epES+2etmLecoikTE2sB+KmAywdUFxfyLnRXU/hYcovmymJ8Qnm2blV4C8F+exA7
+X-Gm-Gg: AZFdTZcH8V/4+yMUe6dIcBOfHuDy/oX5csF0f0b/gKpE+lZf8Rfz0DWSX6aROJek96l
+	X2OjikrRf+31jOZRSsSNeebD81TUD3qxj6q5kRY/fPnynYto2l7vUbokZCsMgFNB0X3rFAPRwnF
+	VnLzzgYftzbkrc05svODKf9loy3ec4I+1DtIAY7Ibj4um69cebfR/71N704BNU1/igU8FZlQwFL
+	4+Yoylk1xemncGl0m6dnb2pwV5FDgrypQ1zP2syieu60WLwuCOLpUW/2zz5+vpSE/UHIMvylLEC
+	NkmrojlxLnGALp+3aUFyrsYMaputpKNMR2ST6tJl56nBDV9H6y3vyUsapVNliG5ZMVOVwASPUsS
+	9P+xzZrbRNlQE1zpG1pQH/vpS7LBO1dwJOdKG0Ox2DNobawbnoJVkEwr4JgP/QLj5NyTXHdAfqv
+	oKHLxuW2x4pjcQf15egk1DeE8ThTBN110T39GorcL+1z/bDcbsYboga6F1CCWHg4jrqrTJQLRpd
+	T5438deUafWxEtoZUoHQuf6ytq/XO5moCB5sqHgrMET+MvNbGfIC5EvR68LI8OBxruTaOqNKHZI
+	x1U8/jmpYPnBylv//6r0LujDz09T7OgNG2+KNL4FpNtGfPn+9iT96ChGQORGS6E=
+X-Received: by 2002:a05:600c:a086:b0:4a2:526b:d410 with SMTP id 5b1f17b1804b1-4bbeb8c8e84mr15826705e9.13.1796367210993;
+        Thu, 03 Dec 2026 22:53:30 -0800 (PST)
 Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm3637349f8f.47.2026.12.03.22.53.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm3637349f8f.47.2026.12.03.22.53.29
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 22:53:29 -0800 (PST)
+        Thu, 03 Dec 2026 22:53:30 -0800 (PST)
 From: RootSys GmbH Research <team@rootsys.at>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
@@ -86,10 +87,12 @@ Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-cifs@vger.kernel.org,
 	RootSys GmbH Research <research@rootsys.at>
-Subject: [PATCH v3 0/5] ksmbd: enforce mandatory signing and encryption on requests
-Date: Fri,  4 Dec 2026 07:53:22 +0100
-Message-ID: <cover.1796365947.git.research@rootsys.at>
+Subject: [PATCH v3 1/5] ksmbd: keep negotiated capabilities per connection
+Date: Fri,  4 Dec 2026 07:53:23 +0100
+Message-ID: <fe646a4b9fc7a62c8ebf92bd6ca30c5808e356a9.1796365947.git.research@rootsys.at>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <cover.1796365947.git.research@rootsys.at>
+References: <cover.1796365947.git.research@rootsys.at>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,167 +106,114 @@ Content-Transfer-Encoding: 8bit
 
 From: RootSys GmbH Research <research@rootsys.at>
 
-ksmbd does not enforce "server signing = mandatory" or "smb3 encryption =
-mandatory" on requests once a client has offered a cipher in NEGOTIATE,
-which the Linux and current Windows clients always do. sess->sign is
-cleared for such sessions, and the gate added by 2bebf2470af1 ("ksmbd:
-enforce signing required by the session") only looks at sess->sign, so
-an unsigned plaintext request is executed on a session that requires
-signing, and a plaintext request on a session that was told
-SMB2_SESSION_FLAG_ENCRYPT_DATA. A client that cannot encrypt gets a
-plaintext session even with mandatory encryption, and so does a
-SESSION_SETUP that sets SMB2_SESSION_REQ_FLAG_BINDING without a
-SessionId. On SMB 3.0 and 3.0.2, one client's SMB2_GLOBAL_CAP_ENCRYPTION
-is ORed into the static per-dialect table and changes how every later
-session of that dialect is set up, until the module is reloaded.
+init_smb2_1_server(), init_smb3_0_server(), init_smb3_02_server() and
+init_smb3_11_server() point conn->vals at the static
+smb21/smb30/smb302/smb311_server_values tables and then OR capability
+bits into conn->vals->req_capabilities. Those bits therefore land in
+the table shared by every connection of that dialect and are never
+cleared, not even by restarting the server or changing its
+configuration; later NEGOTIATE responses advertise them.
 
-The consequence is that a man-in-the-middle between a client and ksmbd
-can inject requests into an authenticated session and have them run
-with the victim's credentials, and that an NTLM relay to ksmbd is not
-stopped by either setting, which is what the two settings exist for.
+For SMB 3.0 and 3.0.2 this changes security decisions:
+smb3_encryption_negotiated() tests req_capabilities, so once a single
+client has offered SMB2_GLOBAL_CAP_ENCRYPTION, every later session of
+that dialect is treated as having negotiated encryption, including
+sessions of clients that never offered it. An attacker can trigger this
+with one NEGOTIATE.
 
-Patch 1 gives each connection its own copy of its dialect's capability
-table. Patch 2 makes the request gate honour sess->sign_required. Patch
-3 refuses a binding SESSION_SETUP without a SessionId. Patch 4 refuses
-plaintext requests on sessions that were told to encrypt. Patch 5 fails
-SESSION_SETUP with STATUS_ACCESS_DENIED, as MS-SMB2 3.3.5.5 requires,
-when encryption is mandatory and the client cannot encrypt, and fails a
-guest login then.
+In the default "smb3 encryption = auto" mode, such a later SMB 3.0
+client that offered no encryption gets sess->enc set and sess->sign
+cleared in SESSION_SETUP, but is not told to encrypt. With mandatory
+signing, its unsigned plaintext requests then pass __process_request(),
+which only checks sess->sign. That is the gap "ksmbd: require signing
+on sessions that negotiated encryption" closes for clients that do
+offer a cipher; here it opens for a client that never did.
 
-The series is based on ksmbd-for-next 43dc36660aff. Patch 2 uses
-sess->sign_required, and patch 4 ksmbd_set_failed_rsp_credits() and the
-MessageId check on the failed-session path, from commits queued there.
-On mainline 007722b8211f it applies on top of the eight ksmbd-for-next
-commits from e1b357794105 ("ksmbd: verify the signature of session
-binding requests") to 332ac50e7533 ("ksmbd: account for the credits of
-a request on a failed session"). Patch 1 has no dependencies.
+Give each connection its own copy of its dialect's table and set the
+capability bits there.
 
-Changes in v3, following Namjae's review of v2:
+Found with AI-assisted code review and testing.
 
-- Patch 5 (v2 4/4) checks what the client offered, as 3.3.5.5 says:
-  SMB2_GLOBAL_CAP_ENCRYPTION in the client's NEGOTIATE capabilities on
-  SMB 3.0 and 3.0.2, a common cipher on SMB 3.1.1. v2 used
-  smb3_encryption_negotiated(), which holds on 3.0 and 3.0.2 whenever
-  encryption is mandatory, because init_smb3_0_server() and
-  init_smb3_02_server() then set the capability on the server side. An
-  SMB 3.0 client that offered no encryption got a session and was only
-  stopped at its first plaintext request; it now fails the first
-  SESSION_SETUP.
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@vger.kernel.org
+Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Signed-off-by: RootSys GmbH Research <research@rootsys.at>
+---
+ fs/smb/server/connection.h |  2 ++
+ fs/smb/server/smb2ops.c    | 19 +++++++++++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-- Patch 4 (v2 3/4) handles a refused plaintext request like a request
-  on a failed session: the request is verified first, which consumes
-  its MessageId and refuses a replay, and its credits are charged and
-  new ones granted before the response is sent. In v2 a refused
-  request did neither: 600 plaintext ECHOs on a session that must
-  encrypt were answered with no credits and left their MessageIds
-  unconsumed, and ksmbd dropped the connection at the client's next,
-  encrypted, request. With v3 the same 600 requests get their credits
-  and the next encrypted request succeeds. A plaintext CANCEL
-  is still dropped without a response and consumes no credit.
-
-- Guest sessions: with mandatory encryption a guest login reached the
-  encryption setup, the response carried SMB2_SESSION_FLAG_ENCRYPT_DATA
-  instead of SMB2_SESSION_FLAG_IS_GUEST, the keys were derived from an
-  all-zero session key, and v2 also set sess->enc_required on it. A
-  guest login got such a session with and without v2, and requests
-  encrypted with keys derived from a zero key were accepted on it.
-  3.3.5.5.3 derives encryption keys only for a session that is neither
-  guest nor anonymous, so a guest session cannot meet the setting;
-  patch 5 now fails a guest login with STATUS_ACCESS_DENIED when
-  encryption is mandatory, as Samba does.
-
-- New patch 3: smb2_sess_setup() treats SessionId 0 as a new session
-  and clears conn->binding, but ntlm_authenticate() and
-  krb5_authenticate() looked at the request's
-  SMB2_SESSION_REQ_FLAG_BINDING bit to skip the encryption setup. With
-  NTLM, the challenge stays on the connection, so after the pending
-  session of the first leg has failed, an AUTHENTICATE sent with
-  SessionId 0 and the binding bit set up a new session without
-  encryption keys and without SMB2_SESSION_FLAG_ENCRYPT_DATA, and an
-  unsigned plaintext TREE_CONNECT on it succeeded, with and without
-  v2. Patch 3 fails such a request with STATUS_INVALID_PARAMETER, as
-  Samba does, and both authentication paths use conn->binding. On
-  every other path that reaches them, conn->binding and the bit agree.
-
-- Stable: patch 2's prerequisite tags name the current ksmbd-for-next
-  ids of the three commits; patch 4 now also names ac68edfa99c7 and
-  332ac50e7533 as prerequisites.
-
-- Tested-by kept on patches 1 and 2, whose code is unchanged since v1.
-  Patch 3 is new and patches 4 and 5 have changed; they carry none.
-
-The v2 changes (order, stable tags, v1 3/4 replaced by the
-SESSION_SETUP check, CANCEL, Sashiko's four points) are described in
-the v2 cover letter.
-
-v2: https://lore.kernel.org/linux-cifs/cover.1795701726.git.research@rootsys.at/
-v1: https://lore.kernel.org/linux-cifs/20261119103805.29514-1-research@rootsys.at/
-
-Testing: W=1 builds of fs/smb/server after each patch, with
-CONFIG_SMB_SERVER=y and CONFIG_SMB_SERVER_KERBEROS5=y, give no warnings.
-checkpatch --strict reports no errors or warnings, only CamelCase
-checks for the MS-SMB2 field names SessionId and SessionFlags. On KASAN
-kernels built from ksmbd-for-next 43dc36660aff and from mainline
-007722b8211f with the eight commits above, each with this series:
-
-- every unsigned or plaintext request that gets through on the
-  unpatched tree is refused with STATUS_ACCESS_DENIED: TREE_CONNECT
-  after an NTLM login over SMB 3.1.1 with a cipher offered (mandatory
-  signing, and mandatory encryption), and over SMB 3.0 after another
-  client offered SMB2_GLOBAL_CAP_ENCRYPTION;
-- under mandatory encryption, SMB 2.1 clients, SMB 3.0 clients without
-  SMB2_GLOBAL_CAP_ENCRYPTION, SMB 3.1.1 clients that offer no cipher
-  and guest logins fail SESSION_SETUP with STATUS_ACCESS_DENIED, and an
-  AUTHENTICATE with SessionId 0 and the binding bit fails with
-  STATUS_INVALID_PARAMETER;
-- 600 refused plaintext requests are granted credits, and an encrypted
-  request after them succeeds;
-- the next NEGOTIATE no longer advertises a capability another client
-  offered;
-- an unsigned plaintext CANCEL for a request that is not pending gets
-  no response on a session that must encrypt; on a session that
-  requires signing it gets STATUS_ACCESS_DENIED;
-- on a session that must encrypt, a plaintext request is refused with
-  STATUS_ACCESS_DENIED whether its TreeId is valid or not, an unsigned
-  plaintext reauthentication is refused and the session stays usable,
-  and the response to an encrypted reauthentication carries
-  SMB2_SESSION_FLAG_ENCRYPT_DATA;
-- in a plaintext compound, after the SESSION_SETUP that completes a
-  session, an ECHO with SessionId 0 and a SESSION_SETUP for a new
-  session are processed as without the series, and a related ECHO is
-  refused;
-- the in-kernel cifs client mounts, writes and reads under mandatory
-  signing with vers=2.1, 3.0, 3.0.2 and 3.1.1 using sign, and with
-  vers=3.0, 3.0.2 and 3.1.1 using seal; under mandatory encryption with
-  vers=3.0, 3.0.2 and 3.1.1, sign or seal. vers=2.1 under mandatory
-  encryption fails at SESSION_SETUP with STATUS_ACCESS_DENIED, as
-  intended. A vers=3.1.1 mount without "seal" under mandatory
-  encryption keeps working across a server restart.
-
-No KASAN, UBSAN or WARN reports. Not tested: Kerberos sessions
-(krb5_authenticate() gets the same changes as ntlm_authenticate() in
-patches 3 and 4), SMB Direct, multichannel binding, and a signed
-plaintext CANCEL on a session that must encrypt.
-
-We found this with AI-assisted code review and testing; the reproducer
-and the fix were tested by us on current mainline.
-
-RootSys GmbH Research (5):
-  ksmbd: keep negotiated capabilities per connection
-  ksmbd: require signing on sessions that negotiated encryption
-  ksmbd: refuse a binding request without a SessionId
-  ksmbd: reject plaintext requests on sessions that must be encrypted
-  ksmbd: refuse session setup without encryption when it is mandatory
-
- fs/smb/server/connection.h        |  2 ++
- fs/smb/server/mgmt/user_session.h |  2 ++
- fs/smb/server/server.c            | 51 ++++++++++++++++++++++++--
- fs/smb/server/smb2ops.c           | 19 +++++++---
- fs/smb/server/smb2pdu.c           | 60 +++++++++++++++++++++++++++----
- 5 files changed, 121 insertions(+), 13 deletions(-)
-
-
-base-commit: 43dc36660aff09d415b2949d3498c94763798b21
+diff --git a/fs/smb/server/connection.h b/fs/smb/server/connection.h
+index 891612382d0f..adddcda735c6 100644
+--- a/fs/smb/server/connection.h
++++ b/fs/smb/server/connection.h
+@@ -55,6 +55,8 @@ struct ksmbd_transport;
+ 
+ struct ksmbd_conn {
+ 	struct smb_version_values	*vals;
++	/* this connection's copy of its dialect's values, see smb2ops.c */
++	struct smb_version_values	vals_copy;
+ 	struct smb_version_ops		*ops;
+ 	struct smb_version_cmds		*cmds;
+ 	unsigned int			max_cmds;
+diff --git a/fs/smb/server/smb2ops.c b/fs/smb/server/smb2ops.c
+index c5b3cf34494e..4a69c8832820 100644
+--- a/fs/smb/server/smb2ops.c
++++ b/fs/smb/server/smb2ops.c
+@@ -231,6 +231,17 @@ static struct smb_version_cmds smb2_0_server_cmds[NUMBER_OF_SMB2_COMMANDS] = {
+ 	[SMB2_CHANGE_NOTIFY_HE]	=	{ .proc = smb2_notify},
+ };
+ 
++/*
++ * The capability bits depend on the client and the configuration, so set
++ * them on a copy owned by the connection instead of on the shared table.
++ */
++static void ksmbd_conn_init_vals(struct ksmbd_conn *conn,
++				 const struct smb_version_values *vals)
++{
++	conn->vals_copy = *vals;
++	conn->vals = &conn->vals_copy;
++}
++
+ /**
+  * init_smb2_1_server() - initialize a smb server connection with smb2.1
+  *			command dispatcher
+@@ -238,7 +249,7 @@ static struct smb_version_cmds smb2_0_server_cmds[NUMBER_OF_SMB2_COMMANDS] = {
+  */
+ void init_smb2_1_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb21_server_values;
++	ksmbd_conn_init_vals(conn, &smb21_server_values);
+ 	conn->ops = &smb2_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -255,7 +266,7 @@ void init_smb2_1_server(struct ksmbd_conn *conn)
+  */
+ void init_smb3_0_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb30_server_values;
++	ksmbd_conn_init_vals(conn, &smb30_server_values);
+ 	conn->ops = &smb3_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -285,7 +296,7 @@ void init_smb3_0_server(struct ksmbd_conn *conn)
+  */
+ void init_smb3_02_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb302_server_values;
++	ksmbd_conn_init_vals(conn, &smb302_server_values);
+ 	conn->ops = &smb3_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -316,7 +327,7 @@ void init_smb3_02_server(struct ksmbd_conn *conn)
+  */
+ int init_smb3_11_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb311_server_values;
++	ksmbd_conn_init_vals(conn, &smb311_server_values);
+ 	conn->ops = &smb3_11_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
 -- 
 2.43.0
 
