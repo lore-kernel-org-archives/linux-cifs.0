@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391305;
-	b=h/qyVuPGdCFIIO1RpGZoJNC2AHTPCK3N55ZWYKGeE6J/CXZR4qJAOq9FlnPFD429zqh8
-	 ZZrYAYzoO1Op3dJc/OQ0fMZ/Juu3R7tTUt/kg8SI12Xm7IVlHi/tOIKrjRmJGDZSu2EzA
-	 mUBZUQet2XRJ9lUnstQ7vW04CxjyTUoPQOLzsZUBh/xbUpU+CWPOI71Lzh1hX3LEz4/Aq
-	 7xDy5z9wpOpo0064cr7mPycVXOujPlRuylWhQcOqVl3gGWxQ45fDv1FTBXuex6gLO//eH
-	 2ibOz5WN8RBYZLQ77/IBdjtnfwO+vEXMnsIBrIindg2bYL5XUxxbVPz2DOSSRsecl4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391305;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UwAn0XIJN3t6ATl+uSKL2iSkwSMirlO+n9XsskIcvFk=;
-	b=m47d02TcmJQQpjqRh1Xyde7rpAJwS7gWMgH0cMtyDjRznfhW3ZUqICl6zVUFgjWze+48
-	 P48OVMYo3JF8BRjV8/xjboUctiR7Xv4H9UYnIEU5phQFnObhDylRZKjeY3sUyyQuv2cQ2
-	 C8v+tqPXunqHLWUJcxZMcaYsEIhmU/xH59hM+Q28NQjWBshZ+XxKs/aZZH7kJ7oOfoO4s
-	 /10EWH+n/fSiIuqlJ7glNgX/TQ712O7KqafTlimVd4y7Xl5zeCcPt4Fin1gtr0LO9yZM0
-	 UZdhCsuYIONYkBVxDStg2/NYsqbbbq+4cQadQRkauDGouF1z712vd7/a8WmfVln+Q3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="y/aLpiom";
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796393930;
+	b=EfeSm12CfaBgf4hCj45j6oHnJ0L1U2u2ALUi26sfIAaaqfPX/KfRduYiqNWEsmm7LL7l
+	 qLJAbRSAzIKUzgw8c8MP2VlB8HGK0v/FGFdcUu0MyAxu4Xyp47Bv/rCcsXvqOevDouqX0
+	 EPfcWO6FIdF3lZbNDfYBBpC4LkOyfgb9T/rYlCdgm7EdQFXuSpMLPanEz7aZt3mcLA9KR
+	 DRbviGMYFGfXf/sGCIrELJTSEPSZqE5yZ+wAwQ10EDHZlIZTOBf4mOxY7koRTpyN6dOxi
+	 I0ako2e/zG0XAieSlnb/HUxapwr5cKuMO7Op9DK0ji9FvWNAPZs6mj3DKTUBApIkFMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393930;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	b=hqdwoVCuxCmMgptj5iPeTATJPB43Mt74rOVQFybh5SFakvaASRHEG/Z5Mb8BmSdeSdJ0
+	 gw3xkt0Zdd0lrpUP8uIWyMyblwqc9EXvzFsklmdXaQqRk/jELXreNv28KNrwY6HXmkaTZ
+	 e0OEDeyY1dy1ZVCjKW+e9k6GLGyJlWVfJr38KHbfXm4CvURQ0XpRAOpUBizGEel49Jqtx
+	 Pw5Sci2ofUhTp+DIEyvcAltLRanuKb33Rdfq2W8pGSjLcsKrC6uvwgSU40Gl61hKKaVGb
+	 EbFVx/KMw9ZEQ3ux5vasLV3TTyqRElsEWvXiul8lh6Ko08gDarrKtT28szYfD5IFV0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529DD606A322;
-	Fri,  4 Dec 2026 13:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 529DD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1E7606A322;
+	Fri,  4 Dec 2026 14:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=y/aLpiom
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=UwAn0XIJN3t6ATl+uSKL2iSkwSMirlO+n9XsskIcvFk=; b=y/aLpiomBSJfUmGWJ1KoitlQ5f
-	Uy4Ddws4u5SeG8DTy4HZJz2Q5seRhqLRCWpHXimT0TVsRaa+hnV8k+nQuWf5slQ2+kjyqSDaHqvNf
-	01uN93golbTOiT8wvYHOpPBEvGP6C9mCuXD653EV2a+j7HihLD6ufKm5Ee8Bn3AbXED7HxFxoLanD
-	vGZOwM1+N/kDjRFZqIZXzkB8UoMPtWgVPpqlk/3sk31R5MxMfUVhIsHzy5o8yTjbHYka8ZDTKTlIQ
-	ddib0qvODb77S5DNZwPo81v78qLe0HmpqJayeFUVBL8d1naPmvej3G3Y7qprlrC9aNkyCrrEBvDMy
-	SODBZ8n/WUalIyiHVaLpwk3MC3ma8cTqy1mFc3sDYjgHOnqcdp/XKz2ZXGw++Z6QXwqyNx5Q8v+vQ
-	IGOWInsZv5eTaoHYHxNNlHGXMqC6+dzjezDvkni6rLDtdoR1wBy+8bT4IPew+ZhpwwMm8CHlgiO9U
-	aIx+E+tSAwstQVu2f6gDvBiR;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xZTRA-00000000IIN-22Us;
-	Fri, 04 Dec 2026 13:34:56 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 12/12] smb: client: soft mounts only wait until a reconnect attempt failed locally
-Date: Fri,  4 Dec 2026 14:33:37 +0100
-Message-ID: <a2818c9e1757bfeaa1a9a34d3795b2f8244419bb.1796391093.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796391093.git.metze@samba.org>
-References: <cover.1796391093.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796393930;
+	b=AJIoA6ap6Kz5i5G3PBSiWJbMs+G2DpmcX5+lClaDoi1ix19Je9uaD+hIzZrdS6PHna5Z
+	 RN6Lq5z5Wbsw5PIJqyKGURgUfP73M7o6+9WUizqFIt7rRng27X165Lc4e4tDUdSQgESSk
+	 AS+nCLFvWLUaH/cA8JSxOMDwrIQ3+u/njgwMfH+Va0oELb3NYLSoEYDzoleph0C/VKQ7D
+	 l30XeJbgwaA2K4vcotw3/2VkeVgf2TcexFG1j4UMVZl+uIoN9cOymZ0drULhLsf+gmHaq
+	 4fRiO8TxLX0+6ms59RLzQ2JpcxgW/DuN/nyUki4bv5LE3uCu5VPvx6rZ2qjqWqZ4P5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796393930;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	b=WGUV5SStDqwRGwCMzYWzWqtxHLNz1cPw+42r9MFPmRHPQ9FkriPlphUZGZDqg8MEK5Dj
+	 iiFTSYR1wwtRG5Male2urRiuLs+FWs1O6D+1xC0ZdFPPjso7Ih5jMK/CwOp0QDjDbiIih
+	 GmjRfJEnxus8vfB52CvNY8OsP6s8wt1Rtux0KnA5FWot6DdN3fPMyqyQ+rxUASLKepnQc
+	 AgN9cntZP0JjcTsOW+uA49k/LWsBwTFYVs10tIxp8Ep06UaEF+xYP3xAWWVZ65R+EOY7j
+	 IBXGnVKSh1nkN4thOrAj/II50WIzNjCOrbDQeHnV4p80Puppk5ZvHqLROi0M5e2Owpw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DD69A1F000C2;
+	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393930;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MwYYovoTXcPP/hM7ZHJxVqSjiKWtV0ZAzeD+lRGblUeNbiqFa46CyINjlLbe1VGmh
+	 EjAm9Yheh2hIdgxo9V8SkEBOEYCPKVahlHjE8rlaSFTeedTW22hKWUhAIS7oJy965P
+	 RC7/xzYjonWpVy33PB6qlRswf3N6SRo69h4sI9hcrj8+HlMFFdvoSGp7A7U4zXjNa0
+	 7veuJpdZ3M5V8MuPIp6DV+VDMbJwqo8UZwBWvuUXGPtDzwzkae2lVkM3mHSVuEAvF/
+	 3stJCyeYpOvvxKiM45PgJlFE3xAPnbsHaTgeZBdpXEX5iOw5QdPKBvkD77g+KGNSKl
+	 d4fruSJWEG8Ag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3FB124DB4F;
+	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
+From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
+Date: Fri, 04 Dec 2026 14:18:47 +0000
+Subject: [PATCH v3] ksmbd: build a response when the connection state stops
+ a request
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -75,447 +83,335 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
+X-B4-Tracking: v=1; b=H4sIAMbLEmsC/4WNyw6CMBBFf4V0bU07WB6u/A/jorSDVKUlHSQaw
+ r8LuDEmxuVJ7j1nZITRIbF9MrKIgyMX/AzpJmGm0f6M3NmZGQjIJAjJr9RWlpvgPade98gjdTz
+ NobaFynKNgs3XLmLtHqv2eHoz3asLmn5xLYvGUR/ic+0Octn9SQySS17qtLAq15Ww6qDNTSNR8
+ FsTWrZkBvgUwQ8RzCKhFFooId1Z+y2apukFKXPpSxcBAAA=
+X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+ linux-cifs@vger.kernel.org, Tom Talpey <tom@talpey.com>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393927; l=12255;
+ i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
+ bh=AEelOj2FeA4qZMkVqgy++Tgik8DocpEGSR1cG8fuyrY=;
+ b=wFTEZ+XbIBNL9zdnlYhg1bXsDO13u9KLfp5jMuOYc0+7Xb+lOVjOmZijUdiYuyDoDXa40FH8m
+ DjpqNTBjlXuBSLqNRDUxqR04HKyED3rUu/Pby/D0NaTw+ZgeP3QVcz2
+X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
+ pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
+X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
+ auth_id=1465
+X-Original-From: Andreas Claesson <andreas@aclaesson.com>
+Reply-To: andreas@aclaesson.com
+Content-Transfer-Encoding: 7bit
 
-On soft mounts cifs_wait_for_server_reconnect() waited up to 10
-seconds (per target) for the reconnect, even if the reconnect attempts
-failed right away, e.g. because the local address used for the
-connection was removed. This delays e.g. the statfs() umount(8) does
-before calling umount(2) by 10 seconds.
+From: Andreas Claesson <andreas@aclaesson.com>
 
-Count the reconnect attempts that failed with an error indicating a
-local problem, -ENODEV if the network device used for the connection
-is gone, -ENETDOWN if the local network is down, -EAFNOSUPPORT if the
-address family isn't available, e.g. IPv6 is disabled and the server's
-name resolves to an IPv6 address after a DNS change, and -EPERM if a
-cgroup BPF program for connect or bind denied it (ICMP errors never
-map to -EPERM), in server->reconnect_local_failures and wake up
-server->response_q after each of them, so that requests on soft mounts
-give up once the next such reconnect attempt failed. It's an atomic_t,
-as SMB1 also reconnects in the context of a request, not only in
-cifsd.
+__process_request() does not run a request when the connection is
+exiting or needs to reconnect. check_conn_state() then writes
+STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
+through a struct smb_hdr, which is the SMB1 header, and
+__process_request() returns SERVER_HANDLER_CONTINUE, so
+__handle_ksmbd_work() goes on to set the credits and to decide whether
+to sign the response.
 
-For SMB Direct the route check is only an approximation, as it uses
-the inputs of the TCP connect, while iWARP connects to port 5445, and
-an RDMA device removal is reported as -ENETDOWN. The source address
-is the same since the previous patch.
+Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
+response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
+check_conn_state() does not pin one.
 
--EADDRNOTAVAIL, -ENETUNREACH, -EHOSTUNREACH and -EACCES are only
-counted if there is no usable route to the server, e.g. the local
-address and its route were removed, or there is an unreachable or
-prohibit route for the server. They also come from ICMP errors of a
-router on the way, which abort the connect, as -EHOSTUNREACH if the
-server doesn't answer ARP or neighbour discovery, e.g. while it
-restarts, or as -EADDRNOTAVAIL if no local port is free, and then a
-route lookup to the server still succeeds. The lookup uses the same
-inputs as the TCP connect: the protocol and port for policy routing,
-IPv4 routing for an IPv4-mapped address and the scope id only for a
-link-local address, with a snapshot of the addresses taken under
-srv_lock. As the IPv6 lookup doesn't check whether the source address
-is still a local one, like the IPv4 lookup does, a removed IPv6
-srcaddr is checked explicitly. A local firewall that rejects the
-connection with an ICMP error looks the same and keeps waiting, which
-only costs the waiting time as before.
+For a single request nothing is sent. On a session that does not
+require signing nothing is signed either, because the command value
+that is passed to is_sign_req() has not been read yet and is still
+zero, which smb2_is_sign_req() takes for a NEGOTIATE.
 
-Note that a short local outage, e.g. while the address or route is
-removed or the interface is set down for a few seconds, now also
-makes requests on soft mounts fail after about 3 seconds instead of
-10. That's what soft mounts are for, hard mounts hide it as before.
-Just losing the carrier, e.g. a cable replug, keeps the address and
-route, so the requests keep waiting as before.
+For a later command of a compound, that value is still the one of the
+previous command, so a signed compound is signed. The status is not in
+the response of that command either: with the SMB1 layout it overwrites
+part of StructureSize, CreditCharge and the low byte of Status in the
+header of the first response. The signing code then does not find the
+response it is asked to sign:
 
-For a DFS mount the reconnect tries all targets in one attempt, so it
-only counts as failed locally if every target failed locally, as the
-error of the last target alone says nothing about the others, e.g. one
-target may be restarting while another one is unreachable from here.
+  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
+  Workqueue: ksmbd-io handle_ksmbd_work
+  Call Trace:
+   smb3_set_sign_rsp+0x2ba/0x510
+   handle_ksmbd_work+0x10a2/0x27a0
 
-IPC tcons, e.g. the one of a session used for DFS referrals, have no
-retry setting of their own, so they keep waiting as before, also on
-soft mounts.
+A client with a session can trigger this. One connection sends a signed
+compound of a LOCK that blocks and a NEGOTIATE. A second connection
+then sends a SESSION_SETUP with the PreviousSessionId of that session.
+destroy_previous_session() marks the first connection as
+KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
+that follows it is stopped by check_conn_state(). A second NEGOTIATE on
+the connection of the compound, which sets it exiting, has the same
+effect on the command after the blocked LOCK.
 
-For other errors the requests wait up to 10 seconds as before, e.g.
-while the server restarts the first attempt may fail with
--ECONNREFUSED and the next one succeeds, so the 10 second wait still
-hides such a short outage from the applications. Hard mounts still
-keep waiting.
+Build the response with the set_rsp_status() operation, which writes
+the status into the response of the current command and pins an error
+response, and return SERVER_HANDLER_ABORT, as the other early error
+paths of __process_request() do. This skips the credit and signing
+steps of __handle_ksmbd_work(), which must not run for a request whose
+MessageId, CreditCharge and signature have not been checked.
 
-For stable: before v7.1 CONFIG_IPV6 can be a module, so a backport has
-to use IS_REACHABLE(CONFIG_IPV6) for the IPv6 route lookup or
-ipv6_stub, and the route lookup helpers changed their arguments over
-time.
+The stopped request is not charged. Its response ends the work, so it
+carries the credits that the earlier commands of a compound were
+granted.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: aa24d1e96924 ("CIFS: Process reconnects for SMB2 shares")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+The response is signed only if the request is signed and passes
+validation and the signature check. Otherwise a single request that is
+signed, or whose session requires signing, gets no response, and a
+later command of a compound gets an unsigned response: the previous
+response already points to it, and dropping the message would also
+drop the earlier responses. An encrypted request is answered encrypted,
+as before.
+
+Move the handling of the last response of a compound out of
+is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
+be used here before signing.
+
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Assisted-by: Claude:claude-mythos-5-2
+Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
 ---
- fs/smb/client/cifsglob.h |   5 +
- fs/smb/client/connect.c  | 193 ++++++++++++++++++++++++++++++++++++++-
- fs/smb/client/misc.c     |  31 +++++--
- 3 files changed, 218 insertions(+), 11 deletions(-)
+Found with syzkaller, using local descriptions for ksmbd.
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 51c987806fd7..58ad71d20044 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -743,6 +743,11 @@ struct TCP_Server_Info {
- 	char workstation_RFC1001_name[RFC1001_NAME_LEN_WITH_NULL];
- 	__u32 sequence_number; /* for signing, protected by srv_mutex */
- 	__u32 reconnect_instance; /* incremented on each reconnect */
-+	/*
-+	 * incremented on each reconnect attempt that failed because
-+	 * of a local problem
-+	 */
-+	atomic_t reconnect_local_failures;
- 	__le32 session_key_id; /* retrieved from negotiate response and send in session setup request */
- 	struct session_key session_key;
- 	unsigned long lstrp; /* when we got last response from this server */
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index c5fa675e6a11..865051e579db 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -30,6 +30,8 @@
- #include <linux/module.h>
- #include <keys/user-type.h>
- #include <net/ipv6.h>
-+#include <net/ip6_route.h>
-+#include <net/route.h>
- #include <linux/parser.h>
- #include <linux/bvec.h>
- #include "cifsglob.h"
-@@ -409,6 +411,167 @@ static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
- 			   3 * HZ);
+Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
+PreviousSessionId reproducer from the commit message and variants of
+it.
+
+Without the patch: the warning above. The compound response carries
+only the LOCK response, with status 0xc00000c0 instead of 0xc000007e.
+
+With the patch: no warning. The LOCK response has status 0xc000007e and
+is followed by one response with STATUS_CONNECTION_DISCONNECTED, which
+carries the 64 credits that the LOCK was granted (v2: 0).
+
+- stopped NEGOTIATE, also with a wrong signature, with a CreditCharge
+  of 65535 and on a session that requires signing: not signed
+- stopped ECHO with a valid signature: signed, and the signature
+  verifies with the signing key of the session
+- stopped ECHO with a wrong signature: not signed
+
+Not tested: the case of a single request needs a race with the state
+change and was not reached, so the path that sends no response has not
+run.
+
+Namjae, one point differs from what you asked for. A later command of
+a compound that cannot be authenticated is still answered, unsigned,
+instead of not at all. The response before it already has its
+NextCommand set, and send_no_response would drop the responses to the
+earlier commands as well. ksmbd_sign_expired_rsp() leaves a chained
+error response unsigned in the same way. If you prefer to drop the
+whole compound response in that case, I will change it.
+
+Ian, I did not carry your Reviewed-by and Tested-by, because the code
+changed.
+---
+Changes in v3:
+- Do not charge the stopped request, and return the credits that the
+  earlier commands of a compound were granted in its response (Namjae).
+- Sign the response if the request is signed, after the request has
+  been validated and its signature checked. Send no response to a
+  single request that cannot be authenticated (Namjae).
+- Move the handling of the last response of a compound from
+  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
+  for the response to the stopped request.
+- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
+
+Changes in v2:
+- Stop processing the work after the error response is built, so that
+  the credit and signing steps do not run for a request that was not
+  verified. v1 signed the response to a stopped command without checking
+  its signature, and pinned the error response twice when the credit
+  step failed. Both were found by the Sashiko review and confirmed by
+  Ian Bridges.
+- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
+---
+ fs/smb/server/server.c  | 62 ++++++++++++++++++++++++++++++++++++++++---------
+ fs/smb/server/smb2pdu.c | 45 +++++++++++++++++++++--------------
+ fs/smb/server/smb2pdu.h |  1 +
+ 3 files changed, 80 insertions(+), 28 deletions(-)
+
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index 962f12e969ba..0d1edfa1cb34 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
+  */
+ static inline int check_conn_state(struct ksmbd_work *work)
+ {
+-	struct smb_hdr *rsp_hdr;
+-
+-	if (ksmbd_conn_exiting(work->conn) ||
+-	    ksmbd_conn_need_reconnect(work->conn)) {
+-		rsp_hdr = smb_get_msg(work->response_buf);
+-		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
+-		return 1;
+-	}
+-	return 0;
++	return ksmbd_conn_exiting(work->conn) ||
++	       ksmbd_conn_need_reconnect(work->conn);
  }
  
-+static bool cifs_route4_missing(struct net *net, __be32 daddr, __be32 saddr,
-+				__be16 dport)
-+{
-+	struct flowi4 fl4;
-+	struct rtable *rt;
-+
-+	rt = ip_route_output_ports(net, &fl4, NULL, daddr, saddr, dport, 0,
-+				   IPPROTO_TCP, 0, 0);
-+	if (IS_ERR(rt))
-+		return true;
-+	ip_rt_put(rt);
-+	return false;
-+}
-+
+ /*
+@@ -167,6 +160,51 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
+ 	return 0;
+ }
+ 
 +/*
-+ * Returns true if there is no usable route to the server, e.g. as the
-+ * local address and its route were removed, or there is an unreachable
-+ * or prohibit route for the server. The lookup uses the same inputs as
-+ * the TCP connect: protocol and port for policy routing, IPv4 routing
-+ * for an IPv4-mapped address and the scope id only for a link-local
-+ * address.
-+ */
-+static bool cifs_server_route_missing(struct TCP_Server_Info *server)
-+{
-+	struct net *net = cifs_net_ns(server);
-+	struct sockaddr_storage dst, src;
-+	struct sockaddr_in *dst4 = (struct sockaddr_in *)&dst;
-+	struct sockaddr_in *src4 = (struct sockaddr_in *)&src;
-+
-+	/* the interface query of a channel can change them */
-+	spin_lock(&server->srv_lock);
-+	memcpy(&dst, &server->dstaddr, sizeof(dst));
-+	memcpy(&src, &server->srcaddr, sizeof(src));
-+	spin_unlock(&server->srv_lock);
-+
-+	switch (dst.ss_family) {
-+	case AF_INET:
-+		return cifs_route4_missing(net, dst4->sin_addr.s_addr,
-+					   src.ss_family == AF_INET ?
-+					   src4->sin_addr.s_addr : 0,
-+					   dst4->sin_port);
-+#if IS_ENABLED(CONFIG_IPV6)
-+	case AF_INET6: {
-+		struct sockaddr_in6 *dst6 = (struct sockaddr_in6 *)&dst;
-+		struct sockaddr_in6 *src6 = (struct sockaddr_in6 *)&src;
-+		struct flowi6 fl6 = {
-+			.flowi6_proto = IPPROTO_TCP,
-+			.daddr = dst6->sin6_addr,
-+			.fl6_dport = dst6->sin6_port,
-+		};
-+		struct dst_entry *dst_entry;
-+
-+		if (ipv6_addr_v4mapped(&dst6->sin6_addr)) {
-+			__be32 saddr = 0;
-+
-+			if (src.ss_family == AF_INET6 &&
-+			    ipv6_addr_v4mapped(&src6->sin6_addr))
-+				saddr = src6->sin6_addr.s6_addr32[3];
-+			else if (src.ss_family == AF_INET)
-+				saddr = src4->sin_addr.s_addr;
-+			return cifs_route4_missing(net,
-+						   dst6->sin6_addr.s6_addr32[3],
-+						   saddr, dst6->sin6_port);
-+		}
-+
-+		/* connect failed with -EAFNOSUPPORT anyway */
-+		if (!ipv6_mod_enabled())
-+			return false;
-+
-+		if (ipv6_addr_type(&dst6->sin6_addr) & IPV6_ADDR_LINKLOCAL)
-+			fl6.flowi6_oif = dst6->sin6_scope_id;
-+		if (src.ss_family == AF_INET6) {
-+			/*
-+			 * Unlike the IPv4 lookup, the IPv6 one doesn't
-+			 * check whether the source address is still a
-+			 * local one, the bind() fails if it's gone.
-+			 */
-+			if (!ipv6_addr_any(&src6->sin6_addr) &&
-+			    !ipv6_chk_addr(net, &src6->sin6_addr, NULL, 0))
-+				return true;
-+			fl6.saddr = src6->sin6_addr;
-+		}
-+
-+		dst_entry = ip6_dst_lookup_flow(net, NULL, &fl6, NULL);
-+		if (IS_ERR(dst_entry))
-+			return true;
-+		dst_release(dst_entry);
-+		return false;
-+	}
-+#endif
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Errors that indicate a local problem, which is not expected to go
-+ * away within a few seconds, e.g. the local address or the network
-+ * device used for the connection is gone. Other errors, e.g.
-+ * -ECONNREFUSED while the server restarts, may be transient.
++ * The connection state stops this request before it is validated. Answer
++ * it with STATUS_CONNECTION_DISCONNECTED and do not charge it. The response
++ * ends the work, so it carries the credits that the earlier commands of a
++ * compound were granted.
 + *
-+ * The route check uses the inputs of the TCP connect, iWARP connects
-+ * to port 5445 instead, and an RDMA device removal, e.g. during a
-+ * device reset, is reported as -ENETDOWN, so for SMB Direct this is
-+ * only an approximation.
++ * If the request is signed, or its session requires signing, the response
++ * is signed, but only after the request has been validated and its
++ * signature checked. A single request that cannot be authenticated gets no
++ * response. A later command of a compound is then still answered, unsigned:
++ * the previous response already points to a next one, and dropping the
++ * message would also drop the responses to the commands before it.
 + */
-+static bool cifs_reconnect_error_is_local(struct TCP_Server_Info *server,
-+					  int rc)
++static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
 +{
-+	switch (rc) {
-+	case -ENETDOWN:
-+	case -ENODEV:
-+		return true;
-+	case -EAFNOSUPPORT:
-+		/*
-+		 * E.g. IPv6 is disabled and the server's name resolves to
-+		 * an IPv6 address after a DNS change.
-+		 */
-+		return true;
-+	case -EPERM:
-+		/*
-+		 * A cgroup BPF program for connect or bind denied it, ICMP
-+		 * errors never map to -EPERM.
-+		 */
-+		return true;
-+	case -EADDRNOTAVAIL:
-+	case -ENETUNREACH:
-+	case -EHOSTUNREACH:
-+	case -EACCES:
-+		/*
-+		 * These also come from ICMP errors of a router on the
-+		 * way, or -EHOSTUNREACH if the server doesn't answer
-+		 * ARP or neighbour discovery, e.g. while it restarts,
-+		 * and -EADDRNOTAVAIL if no local port is free. They are
-+		 * only local if there is no usable route to the server
-+		 * here, e.g. as the source address is gone.
-+		 */
-+		return cifs_server_route_missing(server);
++	struct ksmbd_conn *conn = work->conn;
++	struct smb2_hdr *rsp_hdr;
++	bool sign = false;
++
++	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
++		bool signed_req;
++
++		signed_req = conn->ops->is_sign_req(work,
++						    conn->ops->get_cmd_val(work));
++		if (signed_req && !ksmbd_verify_smb_message(work) &&
++		    conn->ops->check_sign_req(work)) {
++			sign = true;
++		} else if ((signed_req || work->sess->sign) &&
++			   !work->next_smb2_rcv_hdr_off) {
++			work->send_no_response = 1;
++			return;
++		}
 +	}
 +
-+	return false;
-+}
-+
-+/*
-+ * Let the requests waiting in cifs_wait_for_server_reconnect()
-+ * on soft mounts know that a reconnect attempt failed because
-+ * of a local problem.
-+ */
-+static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool local)
-+{
-+	if (!local)
++	conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
++	if (!conn->ops->set_rsp_credits)
 +		return;
 +
-+	/*
-+	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
-+	 * in the context of a request.
-+	 */
-+	atomic_inc(&server->reconnect_local_failures);
-+	wake_up_all(&server->response_q);
++	smb2_end_compound_rsp(work);
++	rsp_hdr = ksmbd_resp_buf_curr(work);
++	rsp_hdr->CreditRequest = cpu_to_le16(work->credits_granted);
++	if (sign)
++		conn->ops->set_sign_rsp(work);
 +}
 +
- /*
-  * cifs tcp session reconnection
-  *
-@@ -459,6 +622,8 @@ static int __cifs_reconnect(struct TCP_Server_Info *server,
- 		if (rc) {
- 			cifs_server_unlock(server);
- 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
-+			cifs_reconnect_failed(server,
-+					      cifs_reconnect_error_is_local(server, rc));
- 			/* If was asked to reconnect only once, do not try it more times */
- 			if (once)
- 				break;
-@@ -520,35 +685,51 @@ static int __reconnect_target_locked(struct TCP_Server_Info *server,
- 	return rc;
- }
+ #define SERVER_HANDLER_CONTINUE		0
+ #define SERVER_HANDLER_ABORT		1
  
-+/*
-+ * *all_local tells whether every target failed because of a local
-+ * problem, see cifs_reconnect_error_is_local(), it has to be checked
-+ * after each target, as server->dstaddr changes with the target.
-+ */
- static int reconnect_target_locked(struct TCP_Server_Info *server,
- 				   struct dfs_cache_tgt_list *tl,
--				   struct dfs_cache_tgt_iterator **target_hint)
-+				   struct dfs_cache_tgt_iterator **target_hint,
-+				   bool *all_local)
- {
- 	struct dfs_cache_tgt_iterator *tit;
- 	int rc;
+@@ -178,8 +216,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+ 	bool signed_req;
+ 	int ret;
  
- 	*target_hint = NULL;
-+	*all_local = false;
- 
- 	/* If dfs target list is empty, then reconnect to last server */
- 	tit = dfs_cache_get_tgt_iterator(tl);
--	if (!tit)
--		return __reconnect_target_locked(server, server->hostname);
-+	if (!tit) {
-+		rc = __reconnect_target_locked(server, server->hostname);
-+		if (rc)
-+			*all_local = cifs_reconnect_error_is_local(server, rc);
-+		return rc;
+-	if (check_conn_state(work))
+-		return SERVER_HANDLER_CONTINUE;
++	if (check_conn_state(work)) {
++		ksmbd_conn_state_rsp(work);
++		return SERVER_HANDLER_ABORT;
 +	}
  
- 	/* Otherwise, try every dfs target in @tl */
-+	*all_local = true;
- 	do {
- 		const char *target = dfs_cache_get_tgt_name(tit);
- 
- 		spin_lock(&server->srv_lock);
- 		if (server->tcpStatus != CifsNeedReconnect) {
- 			spin_unlock(&server->srv_lock);
-+			*all_local = false;
- 			return -ECONNRESET;
- 		}
- 		spin_unlock(&server->srv_lock);
- 		rc = __reconnect_target_locked(server, target);
- 		if (!rc) {
- 			*target_hint = tit;
-+			*all_local = false;
- 			break;
- 		}
-+		if (!cifs_reconnect_error_is_local(server, rc))
-+			*all_local = false;
- 	} while ((tit = dfs_cache_get_next_tgt(tl, tit)));
- 	return rc;
- }
-@@ -559,6 +740,7 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
- 	const char *ref_path = server->leaf_fullpath + 1;
- 	DFS_CACHE_TGT_LIST(tl);
- 	int num_targets = 0;
-+	bool all_local;
- 	int rc = 0;
- 
- 	/*
-@@ -590,11 +772,14 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
- 		try_to_freeze();
- 		cifs_server_lock(server);
- 
--		rc = reconnect_target_locked(server, &tl, &target_hint);
-+		rc = reconnect_target_locked(server, &tl, &target_hint,
-+					     &all_local);
- 		if (rc) {
- 			/* Failed to reconnect socket */
- 			cifs_server_unlock(server);
- 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
-+			/* only if all targets failed locally */
-+			cifs_reconnect_failed(server, all_local);
- 			cifs_reconnect_wait_before_retry(server);
- 			continue;
- 		}
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 197f39c23119..5ee6414e2aae 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -1096,17 +1096,29 @@ bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
+ 	if (ksmbd_verify_smb_message(work)) {
+ 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 89aad1acb370..75045b3db8d5 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
+ 	return true;
  }
  
- static bool reco_wait_done(struct TCP_Server_Info *server,
--			   struct cifs_tcon *tcon, int aborts)
-+			   struct cifs_tcon *tcon, int aborts,
-+			   int failures)
- {
--	return server->tcpStatus != CifsNeedReconnect ||
--		atomic_read(&tcon->umount_aborts) != aborts ||
--		cifs_tcon_dying(tcon);
-+	if (server->tcpStatus != CifsNeedReconnect ||
-+	    atomic_read(&tcon->umount_aborts) != aborts ||
-+	    cifs_tcon_dying(tcon))
-+		return true;
++/**
++ * smb2_end_compound_rsp() - finish the last response of a compound
++ * @work:	smb work containing the response buffer
++ *
++ * The response that was built last is the last one of a compound, also when
++ * the compound ends early. Align it to 8 bytes and make it the current
++ * response, which is the one the caller signs. A single response is left as
++ * it is.
++ */
++void smb2_end_compound_rsp(struct ksmbd_work *work)
++{
++	unsigned int len;
 +
-+	/*
-+	 * soft mounts only wait until the next reconnect attempt failed
-+	 * because of a local problem, not IPC tcons, e.g. the one of a
-+	 * session used for DFS referrals, they have no retry setting of
-+	 * their own and wait as before
-+	 */
-+	return !tcon->retry && !tcon->ipc &&
-+	       atomic_read(&server->reconnect_local_failures) != failures;
++	if (!work->next_smb2_rcv_hdr_off)
++		return;
++
++	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
++	len = len - get_rfc1002_len(work->response_buf);
++	if (len) {
++		ksmbd_debug(SMB, "padding len %u\n", len);
++		work->iov[work->iov_idx].iov_len += len;
++		inc_rfc1001_len(work->response_buf, len);
++	}
++	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
++}
++
+ /**
+  * is_chained_smb2_message() - check for chained command
+  * @work:	smb work containing smb request buffer
+@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
+ bool is_chained_smb2_message(struct ksmbd_work *work)
+ {
+ 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
+-	unsigned int len, next_cmd;
++	unsigned int next_cmd;
+ 
+ 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
+ 		return false;
+@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 	}
+ 
+ last_rsp:
+-	if (work->next_smb2_rcv_hdr_off) {
+-		/*
+-		 * This is the last response of a compound, also when the
+-		 * compound ends early because the next command does not fit.
+-		 * Align it to 8 bytes and make it the current response, which
+-		 * is the one the caller signs.
+-		 */
+-		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
+-		len = len - get_rfc1002_len(work->response_buf);
+-		if (len) {
+-			ksmbd_debug(SMB, "padding len %u\n", len);
+-			work->iov[work->iov_idx].iov_len += len;
+-			inc_rfc1001_len(work->response_buf, len);
+-		}
+-		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
+-	}
++	smb2_end_compound_rsp(work);
+ 	return false;
  }
  
- int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 				   struct cifs_tcon *tcon, int aborts,
- 				   bool nowait)
- {
-+	int failures;
- 	int timeout = 10;
- 	int rc;
- 
-@@ -1120,6 +1132,7 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 		return -EAGAIN;
- 	}
- 	timeout *= server->nr_targets;
-+	failures = atomic_read(&server->reconnect_local_failures);
- 	spin_unlock(&server->srv_lock);
- 
- 	/*
-@@ -1127,14 +1140,18 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
- 	 * reconnect -- should be greater than cifs socket timeout which is 7
- 	 * seconds.
- 	 *
--	 * On "soft" mounts we wait once. Hard mounts keep retrying until
--	 * process is killed or server comes back on-line.
-+	 * On "soft" mounts we wait once, but only until the next reconnect
-+	 * attempt failed because of a local problem, e.g. it can't succeed
-+	 * if the local address is gone.
-+	 * Hard mounts keep retrying until process is killed or server comes
-+	 * back on-line.
- 	 */
- 	do {
- 		rc = wait_event_interruptible_timeout(server->response_q,
- 						      reco_wait_done(server,
- 								     tcon,
--								     aborts),
-+								     aborts,
-+								     failures),
- 						      timeout * HZ);
- 		if (rc < 0) {
- 			cifs_dbg(FYI, "%s: aborting reconnect due to received signal\n",
--- 
-2.43.0
+diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
+index 3edd7747b96f..d454f9813b97 100644
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
+ bool smb2_check_compound_fid(struct ksmbd_work *work);
+ int smb2_allocate_rsp_buf(struct ksmbd_work *work);
+ bool is_chained_smb2_message(struct ksmbd_work *work);
++void smb2_end_compound_rsp(struct ksmbd_work *work);
+ int init_smb2_neg_rsp(struct ksmbd_work *work);
+ void smb2_set_err_rsp(struct ksmbd_work *work);
+ int smb2_check_user_session(struct ksmbd_work *work);
+
+---
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+
+Best regards,
+--  
+Andreas Claesson <andreas@aclaesson.com>
+
 
