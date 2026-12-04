@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397280;
-	b=Lscw2h5HAoZf0yA/eyelUypxSO00x71WCSZ82GEUesdEms5NNBUsttD5O4k6fsWK9w3v
-	 AbryGfKbWGdP6vHA8Vz43+0HVwMkkubWkEVUQNeYAEzJEXPVZrnQTts1F3SAlzG5j0i/j
-	 gMVbar+G/zcN8onC3UY4n+OSM2p5o1Bl0jhL27HqNQTtBftKjl8zUu76JIHVAYOf5i2f3
-	 0VI653MNlt2QKjdhZeKF9No3bs+PqLe8orX01v1oe2LbpQfMMEmtiL4r41SgvruRWG3Ql
-	 zt+jHZUbU//KEeaI00BQFJC4WwdYShJZuaBwX5Glwa5JDGsUUc5/IDeLDrgcHCpKHnw==
+	t=1796397292;
+	b=B2otsMlnnNkV097Ib+fn+DD8VT4CEu4sh6Bo4J29sh3LhtikOOhk8y9d5YHlMFjGLPED
+	 J0GfznWVBZVXs//OGCDFs0czT5dGDIj0u518U42QVqPsUCxcnOiYtxvhG8MTLvB9H++kM
+	 lR7ySGE0++A035gphCwdpqD/qYS77pZesTF+VLabNL6PCWUJKxGmmn588L0odifuCyNBE
+	 L4tYT7b+DtEKh5CIzEpSqxSr9f4bxDgp8Bo07CDpHem1Q2jpAbmO2aIZurWvpf4emkGgV
+	 YEj9bvpE+Bq1VOgHChbu68Kk/dIVcX73qQygnUfS27TAiBH3KbmoN4CbqK79ZBZ5rKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-	b=cMxBpCm6cGJDfExocaE4752k1S+h12ZktR2LXFoSd+bjfKQrDpXC/73opDZw1IneOpjM
-	 /gymSTuBFOf/tXzJeLRlS/VRe3FmwCr4E0AtxP112B+pWeqeqF1+cYMXOGlx/JNLs3jRf
-	 exU0gmnwrvIHuq41Ji4DpFfvN0jZ695qG0i/VHlvKtPQZcCy3K6QVuFSDo4H9N0JmluET
-	 1wbjyCLbUstcnd4ONWtcpgeJvs/gKQxY4wE7f4aCGzFkuNAVGwvpog9X9U2n3ZSRZJ6jR
-	 cIj7192PQKApSjNfnU1NRnfpreL+86t3NLKiiPDtIdGUUpAVGl+OF66R/7W2wYKdWVQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
+	b=AkB/bUWZ7Mw0547XiU1Pk3OZCKdgLZFLhp3FK8ZNM/mlZQxpIhD2yxriVFA8513ZcSu2
+	 OtwDEp3wE1ikJrA2iFQrFXx1oSdVcu49mLavULuQ7E077li30MJKZR2KIT/OpzyvHpwb7
+	 HO29I6bh5OaAAaQSUpCrHVStwae0OB4Q/HAnY3d27Ny2z2O0amZTeOvApUkZOjyFoO5pt
+	 i/7sttDei73NuuFwDbrMf/s+RJgiRkB+fzYHrsRsDqLRMhrLYCGJjsU+vMsZFlJtDHTWg
+	 5pJT3TNQwn6EqC2CDIYNOw12+oua4LAQ30eVeUU16WrXYEs+wtpuCh2oqZ+M0TZomjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=aN64KQxg;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=flhmtzpz;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D824C606A322
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 15:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D824C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C647606A32D
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 15:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C647606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=aN64KQxg
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso370766a91.2
-        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 07:14:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=flhmtzpz
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0634667aaso12725915ad.0
+        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 07:14:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796397279; x=1797002079; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-        b=aN64KQxgYC2XZPKXQ8PatfrjGcuMUiH5565T5obp1PN8VaKRJ1c9zq8/vhkBhHHgeL
-         qO3OW4eHmxLpdePo50zue7zwqxrraNHzRReDiFrGQrmx4bLbD+D1bfRRD1SBTlSwjUKs
-         6FGhjoECSZcoow3BsAng6bUZ11npADmFUQ3g8=
+        d=iiitd.ac.in; s=google; t=1796397291; x=1797002091; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
+        b=flhmtzpzJrsySQliBnWJcJWciwOWij5ekovTzeFrBm8grT3mZ5WO4lE9r4qpKtK/Jx
+         LLhEG+6e9MTVgJYj+VecYN7/VWGO5Vu0jkCKQ/PvWmekoA8J9JdVvly0Bha8hBKgfo84
+         RATSWoEXsH6KWSC6TviLTwMQv9K1z0Pk7IHH0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397279; x=1797002079;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-        b=CqjF1M34CgcvvmYfH0lJjTMbcXeHK4D2Uaq3FrhPvjyGUAw8jDIgduawm5jYrPFuZM
-         NdRylOOuG6bXvC+OTxwusG7vIUvTA5FL1kQDptKobZ3bH+kdFwxl9126DCY1Lz1Ov7sY
-         9/ZlPZuqoGQreHCk5lEqJc9R4P03SvIYuFiTfLwenBukPFKknPoTAmxVHL5G7rNYsMVf
-         8G7FNHF8NSpU2lL5ErC4X0zRyVElLbrjaDpqexnCZd0lToIG6b90HBMV4hD22FtpBXO8
-         n5eVTkwgA2EuIyrfYTFjMWMYk4/6DDrTOiYbzmmT9iR0gkzqt3JX3PjN25/NxyUFgPN6
-         yxhg==
-X-Forwarded-Encrypted: i=1; AL+hErGkBOk0RWZ63hpp7wmQuOJh2stPZCaSnUh0e56gjpTX9tEyt5HtD93KK+en4TuBfSUTqN4HjyE0Wyo7@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9V/qkoVmgIG36ltNoGkSITT+m/QOA8EUUmPFEM2VKFk6LR8Qv
-	8JZJ7Smy+3PVsPV/jxSTTO0NT4+VNcexGSaH3NtwaovqckDdzHUm8oASUSMGP8ylnM0=
-X-Gm-Gg: AZFdTZceOTC/gioEWSdnSsKYI2D09uNaOjO1oEwtbpx477LwllAWIRePJHnW6DpFKPW
-	dPA5EqAyIjxZT5M2IGwfJ5jv2J4CpY+ltjzFEI+MfpklrIovnKwTrsGdvLmAK/L7fwn68/Utucr
-	xZUef/i3Fg63wfCy+qA2f85PK8wqlTnKA6inKTNuqpX3LUH7k3OZVsYk55+QriUkNOzwZ8s1NBE
-	e8sExojywIkn+bA+0t1TfKPxsgVccHiUK9BkYdLRhqFXr1a6qc9SIYi/fldrseNiIoj2iE9+NJd
-	7r51paxfzuwQaOqNyvQqif4yCUnAFnVyUb6rrculAYmceY1EV/B6SU0hYS4XA810pk27HSI1KXi
-	32+mMGZY/ZQcCDRPRGN7V5oRDGoHDBYGKXRWPYvEeI3zVnL6dH9HaYdQhqFbme40UniO4y7I6vT
-	VSn+g/TjgVo0uT0bbXKZ4tRzZQJEH+ABtqnkVC8ncUmM8IDJXaDWXa0/AA9B+1mTOaXDKS7T2DP
-	s6x4z7+tzUE7hPr0dGidxBR1pRlCYfOmTQf9R5OoXthye9A1MxWoFl27GxU4+42SYy2/Sy0yQ69
-	PI+RqVsmZrQdLAgw3pAcANN3bnrRfaypJJAy0cZXDsAtZSL4C4ih9HpO77QButZbZf65KMxy7id
-	X9JwrDHZz/+BWZ6vm6XogDqT3QPtV7U3gp4RLzvYOa11rB269blqn8FgR0uFpTHPx0yIyJJtNNm
-	agjs5sCteAag==
-X-Received: by 2002:a17:90b:58f0:b0:3ac:83c1:2c0 with SMTP id 98e67ed59e1d1-3b5e0650f69mr1936664a91.64.1796397279041;
-        Fri, 04 Dec 2026 07:14:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796397291; x=1797002091;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
+        b=N0ASrBRliL9WRKK/oKvY2KF2R+Ysz+bvyr42QqjBpni1ZD1sn6OK9z4phNBh8HQlAF
+         iHX5UzCkCzDo4IMCjNoQQBtC7MXym5angzX199hKUFoNEb3Ppkw49ZQwBdjtAitA+n0T
+         DSt9TfiZWffLH4fFIy7VvT/M30lAFYzbf4T2+IYhrG1EHVtVJMtgqVWSI2cvKjXbPb19
+         9PIvThvDoPWJpyPhLMeTIbctDbIchxGhsazMQvP4oF2sFUr43+TK/opQhaUdus2Z4GrA
+         KMLCIBSaewGBwgU4iGoZxkI12HwKn53PfXGolV6AGrVgUCsZ5XqKKh4NJWJUgf/Ir+cf
+         aB7A==
+X-Forwarded-Encrypted: i=1; AL+hErEMfA6WOXYYB8LXz86FO1KuQdEPoPuUV2wrgngQPO0T3ADTrfZ/1rILrJUHi/v6remZiLcu3T5Ps2Ew@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDOv+3ShfuamASEaICpWCVq+IUFZxuPwHbBN+/6U+cmWSNUS6r
+	o+iz+7ifqrC94ha6tJR4U+n4BBrBiSywj5TwXYn7RyHpg2Jtti4mlMWOctH9jexzAFxSzCzZlrW
+	Xu371bRo=
+X-Gm-Gg: AZFdTZd0akZO3wol1vx7+DiQKfNDy/F5gDmo7mwQ6ePW6LudcNQBBNWf6ATIkDwBycw
+	WtFwYs4jYKahgGAIxZEDuZMdUcnkcQU6ojR4M7kebSScvmL7NnPDM2bY3s8sBJODW+ZlQl6yf/A
+	PDpJAasJ4bi+OAxPLL508KMmI1gPaPKz+vL9VlyizCHHFIoo6gN3elwTBTGeYTDKhJkCV2RwhGJ
+	/G8VScwXAew0Daqm4JJ68bkhpM1Q69zTYbnlToPFT6xX5X5sQrsoJhJtrfuDoNGy+tA1rLTv64h
+	tqjBadt7a1FVKnqyp+Vd1cgIxk0sTpI1v19fFV7JxqqxTZVCisdaAmouFZvpTauJV5qPtj7X2ki
+	ih6JTaxx/lsmvlYakY9LXHc5PSuM5MonVdLP43ARFL9NBNnsnq2VzAhPsfV6pJxhuhDVdUqUrWM
+	Jh0Jpr01EXktNwiAaq8WFP9/6tbU5QkM3645WyeMFi3gOw3jRuEqPo9slx6wX+Q1BwGTPBJv/Od
+	8qg/c61USmVC//Yg9JPvYFWtwJVe5EaB+qAD5ZAkagOuEKZ6aaKQKDcwqCMRvgYeN44rOQ6TmAQ
+	qKmKh4pQ1UNkL07ZBuuDA2jKIHWCPNdm6ATFEgAs1kHQDz3TGc0GlVzUaHmZztLMgLgs2cmd5B+
+	PyrdzG9hDs2XK3lEoSn4HYGG2LViwgpG3tEGPBt0E/ZzJjAfj9STinieItdL99wnz
+X-Received: by 2002:a17:902:ec86:b0:2e9:5e06:3345 with SMTP id d9443c01a7336-2f197076780mr45156095ad.2.1796397290788;
+        Fri, 04 Dec 2026 07:14:50 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm4380285a91.5.2026.12.04.07.14.36
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm14284285ad.1.2026.12.04.07.14.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:14:38 -0800 (PST)
+        Fri, 04 Dec 2026 07:14:50 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	linux-cifs@vger.kernel.org
@@ -85,12 +84,10 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] ksmbd: compare the passkey lengths in ksmbd_compare_user()
-Date: Fri,  4 Dec 2026 20:44:32 +0530
-Message-Id: <20261204151432.3532539-1-piyus@iiitd.ac.in>
+Subject: [BUG] ksmbd: slab-out-of-bounds read in ksmbd_compare_user() on session re-authentication
+Date: Fri,  4 Dec 2026 20:44:45 +0530
+Message-ID: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
-References: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -101,85 +98,134 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204151445.0JTQkluyTK-SmGb2K12_LG_pBCkcgyIqkEzh9Y-KTzQ@z>
 
-ksmbd_compare_user() compares the passkeys of two users over the
-length of the first one:
+Hi,
 
-	if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
+ksmbd_compare_user() compares two users' passkeys over the length of
+the first one only:
+
+  fs/smb/server/mgmt/user_config.c:108
+      if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
 
 Each passkey is allocated by ksmbd_alloc_user() at the hash_sz of its
-own login response from the user-space daemon, so the second one can
-be shorter.  ntlm_authenticate() makes this comparison when a session
-is re-authenticated, valid or expired, between the session's user and
-the user just logged in, and when the later login response carried a
-smaller hash_sz, memcmp() reads past the end of the new passkey:
+own login response from the user-space daemon:
+
+  fs/smb/server/mgmt/user_config.c:59
+      user->passkey_sz = resp->hash_sz;
+      user->passkey = kmalloc(resp->hash_sz, KSMBD_DEFAULT_GFP);
+
+so nothing makes u2's passkey as long as u1's.  ntlm_authenticate()
+calls it when a client re-authenticates a session, with u1 the
+session's user and u2 the user just logged in for this request
+(fs/smb/server/smb2pdu.c:2344; the expired-session branch at 2355 makes
+the same call).  When the second login response carried a shorter
+hash, memcmp() reads past the end of the new passkey:
+
+  BUG: KASAN: slab-out-of-bounds in memcmp+0x51/0xd0 lib/string.c:665
+  Read of size 8 at addr ffff888040fc1dc0 by task kworker/2:2/3253
+  Workqueue: ksmbd-io handle_ksmbd_work
+   memcmp+0x51/0xd0 lib/string.c:665
+   bcmp+0x36/0x60 lib/string.c:697
+   ksmbd_compare_user+0x97/0xd0 fs/smb/server/mgmt/user_config.c:108
+   ntlm_authenticate+0x37e/0x9a0 fs/smb/server/smb2pdu.c:2344
+   smb2_sess_setup+0x155e/0x1730 fs/smb/server/smb2pdu.c:2774
+   __process_request+0x28f/0x4e0 fs/smb/server/server.c:163
+   __handle_ksmbd_work+0x440/0xbc0 fs/smb/server/server.c:296
+   handle_ksmbd_work+0x5f/0xa0 fs/smb/server/server.c:387
+
+  Allocated by task 3253:
+   __kmalloc_noprof+0x2ba/0x620 mm/slub.c:5562
+   ksmbd_alloc_user+0x13b/0x360 fs/smb/server/mgmt/user_config.c:60
+   ksmbd_login_user+0xb2/0x100 fs/smb/server/mgmt/user_config.c:28
+   session_user+0x1ba/0x240 fs/smb/server/smb2pdu.c:2294
+   ntlm_authenticate+0x212/0x9a0 fs/smb/server/smb2pdu.c:2328
+
+  The buggy address belongs to the object at ffff888040fc1dc0
+   which belongs to the cache kmalloc-8 of size 8
+  The buggy address is located 0 bytes inside of
+   allocated 1-byte region [ffff888040fc1dc0, ffff888040fc1dc1)
+
+How it is reached.  The reproducer registers itself as the ksmbd
+daemon over the ksmbd generic netlink family (KSMBD_EVENT_STARTING_UP),
+then connects to the server over TCP as an SMB 3.1.1 client and does
+an NTLMSSP session setup as user "u" twice on the same SessionId.  Its
+daemon answers the two LOGIN_REQUESTs for "u" with hash_sz 18 and then
+1, with KSMBD_USER_FLAG_GUEST_ACCOUNT set so the NTLMv2 check is
+skipped and the first setup leaves the session valid.  The second
+setup then compares the session's 18-byte passkey with the new 1-byte
+one.  It has reproduced every time we ran it: five runs on two
+kernels, one of them unprivileged (below).
+
+Impact - who can trigger it:
+
+  - The two lengths come from the daemon's login responses; an SMB
+    client controls only the account name and the NTLMSSP blobs.  So
+    the trigger is a daemon that reports a different hash size for the
+    same account on a later login.  We have not found a way to make
+    ksmbd.mountd do that from the network, but we have not audited
+    ksmbd-tools either.  This is the trust boundary of 7405d0ba2943
+    ("ksmbd: fix slab-out-of-bounds read in ksmbd_alloc_user()"),
+    which bounds hash_sz from above; nothing bounds it from below
+    against the session's earlier login.
+
+  - With CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN=y, the default,
+    handle_startup_event() and handle_generic_event() require
+    CAP_NET_ADMIN, checked by netlink_capable() against the initial
+    user namespace.  An unprivileged user cannot register as the
+    daemon or send it a login response, from a user namespace either,
+    so on a default build this needs root (or a compromised or buggy
+    daemon).
+
+  - With that option disabled, neither handler checks anything.  We
+    ran the same reproducer as uid 65534 with every capability dropped
+    (CapEff and CapBnd 0), on a 7.4.0-rc5 build with the option off
+    and no daemon running: it registered as the daemon and triggered
+    the same KASAN report.  So on such a build any local user can
+    trigger it while ksmbd.mountd is not running.  While it is
+    running, handle_startup_event() refuses a second daemon, but
+    handle_generic_event() matches a response to its request only by
+    type and by a handle from an IDA, not by sender, so a forged
+    LOGIN_RESPONSE from another process would be accepted as well; we
+    have not tried that.
+
+  - What the read does: it reads up to passkey_sz bytes from a
+    shorter allocation, here 17 bytes past a 1-byte kmalloc-8 object.
+    Nothing read is returned to the client; the bytes only decide
+    whether the re-authentication is accepted or fails with
+    -EKEYREJECTED.
+
+Seen on 7.4.0-rc5 and REPRODUCED ON ksmbd-for-next (d70570cf8003,
+2026-12-04) with KASAN.  On 7.4-rc5 the read came from the
+valid-session call (smb2pdu.c:2344 there); on ksmbd-for-next the same
+program reached it through the expired-session call, smb2pdu.c:2402:
 
   BUG: KASAN: slab-out-of-bounds in memcmp+0x8b/0xb0
   Read of size 8 at addr ffff88805834a120 by task kworker/1:0/26
-  Workqueue: ksmbd-io handle_ksmbd_work
    memcmp+0x8b/0xb0 lib/string.c:665
    ksmbd_compare_user+0x82/0xb0 fs/smb/server/mgmt/user_config.c:108
    smb2_sess_setup+0x222d/0x3610 fs/smb/server/smb2pdu.c:2402
-   handle_ksmbd_work+0x4d7/0x13d0 fs/smb/server/server.c:223
-   process_one_work+0x6f7/0x11a0 kernel/workqueue.c:3497
-   worker_thread+0x417/0x7b0 kernel/workqueue.c:3580
 
-  Allocated by task 26:
-   __kmalloc_noprof+0x357/0x810 mm/slub.c:5556
-   ksmbd_alloc_user+0x122/0x2f0 fs/smb/server/mgmt/user_config.c:60
-   ksmbd_login_user+0x7d/0xd0 fs/smb/server/mgmt/user_config.c:28
-   smb2_sess_setup+0x2172/0x3610 fs/smb/server/smb2pdu.c:2375
+ksmbd_compare_user() and both calls are the same in mainline
+(007722b8211f, 2026-12-03).  The comparison has been this way since it
+was added in a58b45a4dbfd ("ksmbd: set RSS capable in
+FSCTL_QUERY_NETWORK_INTERFACE_INFO"), so v5.17 and later.
 
-  The buggy address belongs to the object at ffff88805834a120
-   which belongs to the cache kmalloc-8 of size 8
-  The buggy address is located 0 bytes inside of
-   allocated 1-byte region [ffff88805834a120, ffff88805834a121)
+A patch follows in reply to this mail.  Users whose passkeys differ in
+length are not the same user, so it compares the lengths before the
+bytes.  On ksmbd-for-next, same config and image before and after,
+only that change between the two builds:
 
-Users whose passkeys differ in length are not the same user, so
-compare the lengths before the bytes.
+  without the patch   KASAN slab-out-of-bounds read, as above
+  with the patch      the same program runs to the end and the
+                      re-authentication is rejected (STATUS_ACCESS_DENIED,
+                      as before), no report, twice
 
-The lengths come from the daemon's login responses, so this takes a
-daemon that reports a different hash size for the same account on a
-later login.  Like the upper bound on hash_sz in ksmbd_alloc_user(),
-the check keeps such a response from becoming an out-of-bounds read.
+This was found by AI-driven fuzzing built on top of syzkaller; its
+analysis was then checked by hand against the code and every claim
+above was reproduced.  The reproducer is fuzzer-generated, runs the
+daemon and the client in one program over loopback, and we are happy
+to send it on request.
 
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: a58b45a4dbfd ("ksmbd: set RSS capable in FSCTL_QUERY_NETWORK_INTERFACE_INFO")
-Closes: https://lore.kernel.org/linux-cifs/ksmbd-compare-user-passkey.20261204@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested on ksmbd-for-next (d70570cf8003) with KASAN, the same config and
-image before and after, only this change between the two builds.  The
-reproducer plays the user-space daemon over the ksmbd genetlink family,
-answers the two LOGIN_REQUESTs for one account with hash_sz 18 and then
-1, and re-authenticates an NTLMSSP session over TCP:
-
-  before   KASAN slab-out-of-bounds read in memcmp, from the call at
-           smb2pdu.c:2402 (on 7.4-rc5 the same read came from the
-           valid-session call, then at smb2pdu.c:2344)
-  after    the same program runs to the end, the re-authentication is
-           rejected (STATUS_ACCESS_DENIED, as before), no report, twice
-
- fs/smb/server/mgmt/user_config.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/server/mgmt/user_config.c b/fs/smb/server/mgmt/user_config.c
-index 5efc3d7455b9..2bebf1ca0d80 100644
---- a/fs/smb/server/mgmt/user_config.c
-+++ b/fs/smb/server/mgmt/user_config.c
-@@ -105,7 +105,8 @@ bool ksmbd_compare_user(struct ksmbd_user *u1, struct ksmbd_user *u2)
- {
- 	if (strcmp(u1->name, u2->name))
- 		return false;
--	if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
-+	if (u1->passkey_sz != u2->passkey_sz ||
-+	    memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
- 		return false;
- 
- 	return true;
--- 
-2.34.1
-
+Kapil Vaswani
+Piyus Kedia
