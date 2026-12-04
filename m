@@ -1,90 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378681;
-	b=BuFra/NNAfyusF255+hOMRtSOKgXMXKDBmMT4OSVNCnCUNoUhVpmQf0xaueE6MKA3QId
-	 499rBqG3NKadb8qd4s2K2pzqFJdwuoObvP2N7HfCtOyoOp3JLXqHOmT4lZ+z7KifPMcxV
-	 Dw3vqhzRbmfews3WIeE6W2IHFjVwqVACywkqPqVU90txEgcVrQTHSctM473Ohm9h5jfYN
-	 dpR70mTqaQgOo1MLkTZXhfGKSpYkPSPSeYSJWHtW1FNKIL4yfDIABL82H6OzHJTYs56/7
-	 l5WUvZebC4xM3hGMRKLBoipadSn9a/ndZBi//2FPA+y8pBVsbuUICuVoGcQ614GmkMQ==
+	t=1796380727;
+	b=Vobu3hAn5TajhKwtdZluXXG/RFPa1KZ7mrTfjDa/1tn1rZd0F8H8rb+PuOXYWwfStweU
+	 pHgcK+vzmRZEl2U02E8+maKpa0scXuqys3P5JoqM4xsQi2zR5lRw9Hj+CNqffcQS2Qwnq
+	 aiwOjUPIC9fhnifDjpnxj/tSPhv7T9NAzQpjNcS0sc75dvm8h2zfxB14WyOMGVCmmNPDS
+	 gBUjlyqPzcwgvGM/g5fMSqm620AAMCgGRCbcQBLCt3cdmWofFu17ZYT9SqTzgVkykxnNG
+	 U4uZElyhsX8A2FICAY8b22Ogz35XkpaK7OQkUzjTl3c0hHd5CGBhchfnAhp4yZ/5XBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Content-Type:Mime-Version:Subject:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
-	b=aSF/cYFi2xz1L01RgWVVq9q9PHPTAUqbKW8k2WLN5NKuj9EPGRIkSe8SqfsWjQ+KvYcV
-	 //KhsT65JEN7w4n8jd1G1DN81JrHDMV4yuHhtg1LMuVoOxU9ZeEV9uUaMk7+ppyB+O3Ep
-	 0Rg8FmUpH4OtD9+2AO29633H/s4Ew42I2cbaTBC9U1uhOWzgq+sIL91RJuS0ikxsb5ZWn
-	 Ff7UsnJ1C7BBLz0GgYFOb3iZX3GUTFWdMdORpAXQfj8bUFcYQAuSYSwAzcOTrEJx6VDXb
-	 Eec8SyYzvDUS7sAVNUX8viApzMGhhH/BuAHDlrPv3dGxAEB5aHuD+DzX73Fh7SiRDpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380727;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QyHoO49ljTlz6HALn7hEHlqG7+pljFTJ/G4RqMbx6H0=;
+	b=Bp5Dt9TTzxSE3zESXH9ObLuiEelU78rQb3qN4wU+eEgVaJcMxXzKECKzKGGU77ClpQTB
+	 QLuSmWMvN86vq3JOxtAlV8rrnusGRNSAClOLWxH/VQDTnU0pbz17Vsv0zqG/f/NRY5p2D
+	 5hkmRwIDvW8/63WPsVCiJwIw1GP3KGTtd2tOZbnMHQh9PLl0BECz0aG7wGMgM85uaxJ7G
+	 pCdsASANG8nvVoutHwwk4ar9Tdk81EATGpJJ7TXSgZzmPPrYfPgRPyeEUE+8gSHuG7+DY
+	 Pqdl1Q2Ik7HOed3im7ukkVvRIfxBSuKLQOcTlOI6WlAry763EDXBkjmqCgGuNP8nzDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+jRJEcf;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D451606A334
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 10:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D451606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+jRJEcf
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5235be7be9so115525366b.2
-        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 02:04:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378680; x=1796983480; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
-        b=g+jRJEcfSBmW1TZINrTm0Q8VkHi0sFrUwYORggYTJpRCTG1YflKRyPHSFcymUhLZu0
-         SI6+Vm8zNkxjfjAFZJP8tBz089YvrpAZJ2zmX7sj/1CA/FY0Nhc84sgHjnPxijO5rtVt
-         CWmkcj6R+B9tVmkCH8XynaG0X5pVA46bOqGyM4GpjLv88lb9R0DX7cwgikYh/mPiYA1J
-         4SmCKQpJZmZspaGVeLBb1XMkwaLShsFVC+vkqDwQMytYq+PsTTk15aAK5+o7AtUOzS1u
-         hCHOJlaZAnqwd886/zNaQGlpYm2uCIRyPGFRoCzTUhoX4Oi/PZum4vYDTwo6MlivH9xS
-         Rvyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378680; x=1796983480;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tLE22pZf5nRhOEV5ZKuO9CjMkjBhzeN1u3nwnRmQVsA=;
-        b=d9DizfEo3k+bYI///1kkEWuLnlV0xV3ayexoNcKdnlyRgQXd0E/ZS1HPuLunjrXoLj
-         tiWXvOcSsQiz1Ku8BVY7doFmFtAQ28kBVy9XjPZa2Q3leuT8i3O/borTAjG/3O3/6qTa
-         rP6p/0aidJ8d7vRc+ZK1u+CM1Wt9saZFVNeaFPwlAYN4ClY91bPDrdrmzo1UwcRhP+s3
-         jqxLdSWhH4AmUJDWYnZ92XdIuiQcTBj9Oid3cczvd/WQpgQydfNDV7jvbH4bo/ziHo2R
-         t+joLtuP79r3XC4bAhBUHRK6q5fJuh2C6EaVHOJorfqsCcyZoVGy2R4bK5LfFPPs/mBd
-         +mMg==
-X-Forwarded-Encrypted: i=1; AL+hErH/zyq3JHq1Nt+lq6+58FmAMX7A9QvlJzdlPiM2wlfBJTYbH+opBgRoi+hL9/sesYkB4FYShAyFs+1u@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZVW+ofEPczbIgqrtTczBUR/b6muI2OHEfqbnpMDWqktpnc/Mo
-	/XS/Wv9+0R8PYflKhQprrSRefayvVDkmzYYcx0pga3QaUVoik935761X
-X-Gm-Gg: AZFdTZcBXXmlEPFsd3eOJCzq3+YECx2osD91/CiZwRWAr9ysYqTnFg1exRzDOCGjaP3
-	8ZgvPzMns6Gh4Y0bEk/pIVxOpWe3abmIOjP9D42iwqBAmkyBLNrLLv/uNnwxBSy8Jv1OIRvvZei
-	4E00OwiZViWRBdi3aDQuzKFdauQFIwwzoC0Mn7FxK0aWPFk9AaRejNdZV7f+KY6ODhFcP4seAhi
-	RuVgTUkWzG7sa9OL2S5swfbaCTKAPuA+5vYy3VJ7GtyLITYNugmbh4x4IKDumeGj3q7Avvc4PbK
-	jplaCBlCwe55OJRcd2k1f5BiMNEDSoB+dOSHfoSZkmTt0tjG2JUL7TizzgozMdthAPqaCKGq94w
-	iunjQnLeTCKJZuCpiBgP2DO2rCaIqhfruWWTRvOhiA1cLWyt64dZVjMrjZJWnDEoMlnt4RWshwL
-	GSKQHVgAlDKnNjm5IN3JdQXif6M7uB7fPpp8vZxEciK03zi/PhNvF5owZAOVMj1aBzYxPPVQaIh
-	iOVNRJRtHJ4ujP9bq1nhZFozwV8nuTT9a0M4QR/Av4RV7HjBpYEKgC06yAeX4weJgSs9jmpycbU
-	TsIk0bYMmJZxr8aRmc+67oXEgaEmKgxgT0KdLptHHmkrurzKdfC8YdmbIUF12o6DtxbNGk3Nje2
-	klN1eFRneE19dm8Xq5es7czjSgOHKAjOClhw9Sa97lP4+Y0+165ks
-X-Received: by 2002:a17:906:3c4f:b0:c52:640d:b233 with SMTP id a640c23a62f3a-c52640db5dbmr60934066b.37.1796378679745;
-        Fri, 04 Dec 2026 02:04:39 -0800 (PST)
-Received: from smtpclient.apple (ip-80-113-117-72.ip.prioritytelecom.net. [80.113.117.72])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64d9fasm97687766b.80.2026.12.04.02.04.38
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:04:39 -0800 (PST)
-From: mixalhs <mike.michalo@gmail.com>
-X-Google-Original-From: mixalhs <Mike.michalo@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0EE606A322;
+	Fri,  4 Dec 2026 10:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB0EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id B28C185E47F1;
+	Fri,  4 Dec 2026 05:36:47 -0500 (EST)
+From: Mark Syms <mark.syms@citrix.com>
+To: stable@vger.kernel.org
+Cc: Mark Syms <mark.syms@citrix.com>,
+	linux-cifs@vger.kernel.org,
+	Steve French <sfrench@samba.org>,
+	Paulo Alcantara <pc@manguebit.com>,
+	David Howells <dhowells@redhat.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] smb: client: don't truncate the file when punching a hole
+Date: Fri,  4 Dec 2026 10:38:38 +0000
+Message-ID: <20261204103838.830548-1-mark.syms@citrix.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -93,78 +53,77 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [PATCH v3 0/5] ksmbd: enforce mandatory signing and encryption on
- requests
-In-Reply-To: <cover.1796365947.git.research@rootsys.at>
-Date: Fri, 4 Dec 2026 11:04:28 +0100
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
- Ian Bridges <icb@fastmail.org>,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Tom Talpey <tom@talpey.com>,
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
- linux-cifs@vger.kernel.org,
- RootSys GmbH Research <research@rootsys.at>
-Content-Transfer-Encoding: 7bit
-Message-Id: <C17F39D3-AF23-4E33-BF9E-A1AE16A46381@gmail.com>
-References: <cover.1796365947.git.research@rootsys.at>
-To: RootSys GmbH Research <team@rootsys.at>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+smb3_punch_hole() moves the server's EOF out to cover dirty data whose
+size update the local hole punch dropped, and decides whether to from the
+netfs remote_i_size. This tree's cifs does not maintain remote_i_size: it
+is set at inode init and on copy/clone only, so for any file that has
+grown since, the "extension" truncates the file to the end of the hole:
 
-> - New patch 3: smb2_sess_setup() treats SessionId 0 as a new session
->   and clears conn->binding, but ntlm_authenticate() and
->   krb5_authenticate() looked at the request's
->   SMB2_SESSION_REQ_FLAG_BINDING bit to skip the encryption setup.
-[...]
->   On every other path that reaches them, conn->binding and the bit
->   agree.
+	truncate -s 64M f; fallocate -p -o 1M -l 512k f	-> 1572864 bytes
 
-I don't think they always agree. The branch in smb2_sess_setup() that
-refuses a binding request is:
+qemu passes guest discards through as punch holes, so a guest's first
+discard cuts its image short and every block allocated above the hole is
+lost.
 
-	} else if ((conn->dialect < SMB30_PROT_ID ||
-		    server_conf.flags & KSMBD_GLOBAL_FLAG_SMB3_MULTICHANNEL) &&
-		   (req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
+Ask the server for its EOF instead, so the call can only grow the file.
 
-With multichannel enabled, the branch above it already takes an SMB 3.x
-binding request, so this one only catches SMB 2.x. On SMB 3.x with
-"server multi channel support = no", the default in ksmbd.conf(5), a
-request with the binding bit and a non-zero SessionId falls through to
-the last branch with conn->binding false. That includes the
-AUTHENTICATE leg of an ordinary NTLM login, whose SessionId is the
-pending session from the first leg, so nothing has to fail first.
+Fixes: 288d398df80c ("cifs: Fix FALLOC_FL_PUNCH_HOLE support")
+Assisted-by: Claude:claude-opus-5-5 checkpatch
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
+---
+This is a fix for 6.6.y only. Mainline is not affected: since the netfs
+write conversion, remote_i_size is maintained on every write, so the
+check in smb3_punch_hole() is correct there. 6.6 got the check from the
+backport of 416871f4fb84 (6.6.49) without that maintenance, and every
+6.6.y release since (checked through 6.6.163) truncates a file that has
+grown since its inode was loaded when a hole is punched below its EOF.
 
-I checked this with "smb3 encryption = mandatory", NTLM over SMB 3.1.1:
+It depends on query_server_eof() from 74f39fa28286 ("smb: client: only
+require read lease for size extending ops"), which is in 6.6.163.
 
-- mainline 007722b8211f, multichannel off, binding bit set on the
-  AUTHENTICATE leg: the response has SessionFlags 0; without the bit
-  it carries SMB2_SESSION_FLAG_ENCRYPT_DATA
-- multichannel on: the same request fails with
-  STATUS_INVALID_PARAMETER
-- 007722b8211f with patch 3 applied by hand (its auth-path hunks
-  need fuzz without the ksmbd-for-next commits), multichannel off:
-  the response carries SMB2_SESSION_FLAG_ENCRYPT_DATA
+Found as qcow2 images on an SMB share being cut short by guest discards
+passed through by qemu. Tested on 6.6.138 with the 6.6.158-163 smb
+client fixes applied: the reproducer above keeps 67108864 bytes, and a
+qemu-io discard/zero-range pattern test verifies clean.
 
-So patch 3 already closes this through the switch to conn->binding.
-Without that switch, patch 4 would not set sess->enc_required on such
-a session and would still take plaintext requests on it. Could the
-commit message and the cover letter describe this case as well, and
-could your tests cover it? It needs only the default multichannel
-setting, so it is the more likely of the two.
+ fs/smb/client/smb2ops.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-The condition itself looks like it was meant to test
-!(server_conf.flags & KSMBD_GLOBAL_FLAG_SMB3_MULTICHANNEL). It may be
-worth fixing separately, since the error path in smb2_sess_setup() also
-goes by the bit: a failed request that carries it without binding is
-neither unpublished nor expired, so its pending session stays.
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 84acf669f88a..20b4072314bd 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -3414,15 +3414,25 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
+ 	 * of the high end of the hole and the proposed EOF.  The problem is
+ 	 * that we locally hole-punch the tail of the dirty data, the proposed
+ 	 * EOF update will end up in the wrong place.
++	 *
++	 * Ask the server where its EOF is: this tree does not maintain the
++	 * netfs remote_i_size, and a stale one turns this into a truncation
++	 * of everything beyond the hole.
+ 	 */
++	rc = query_server_eof(xid, tcon, cfile, &remote_i_size);
++	if (rc)
++		goto unlock;
+ 	i_size = i_size_read(inode);
+-	remote_i_size = netfs_inode(inode)->remote_i_size;
+ 	if (end > remote_i_size && i_size > remote_i_size) {
+ 		unsigned long long extend_to = umin(end, i_size);
+ 		rc = SMB2_set_eof(xid, tcon, cfile->fid.persistent_fid,
+ 				  cfile->fid.volatile_fid, cfile->pid, extend_to);
+-		if (rc >= 0)
++		if (rc >= 0) {
+ 			netfs_inode(inode)->remote_i_size = extend_to;
++			spin_lock(&inode->i_lock);
++			CIFS_I(inode)->server_eof = extend_to;
++			spin_unlock(&inode->i_lock);
++		}
+ 	}
+ 
+ unlock:
+-- 
+2.56.0
 
-Minor: between patches 4 and 5, a guest login under mandatory
-encryption gets sess->enc_required set, with keys derived from a zero
-session key, until patch 5 refuses it. It is not a regression, but
-moving the guest check before patch 4 would avoid that state.
-
-
-Thanks,
-Michail
