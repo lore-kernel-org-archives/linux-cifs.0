@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343519;
-	b=cuRtFVfyyb/DuKeYbmKZk9QD3DV7VuxRlDUUrk7kMJrCIcKLU7XC1u1Y0og9wUiWWDMu
-	 kofyReRMxcH1MSG6fXC7djSzOgZ2LGLA57HZaf4YZqtw4bMlEOHtZZ8bzt0c92S439RBd
-	 wKQC+QOmAu3n00xfHBM9heCH+WUNlKNB+SIBypjeTZTjFFi0c0clxEMtOuhrp8HVg/HBl
-	 JSCikOMUIK5An/TqQSkG9QfoyZo0pTVioK+NT0NcPk5PkkgeRx459rhQFMiOXT68Z8rY/
-	 zlrG7MkwkVTNPPyzBYQkxdYfU7xDIcdiiZ9eeW7nQngAAYUVsy15PVwwSDgUbaJAzDg==
+	t=1796353301;
+	b=xRSWGnhY+4QkHi/1lJX0o5dsUbkIG+Eti0CUdtL5+YutpQiVpqLL4qFClGEcRT/tUjaG
+	 QtNAamEhMqRUkR3HgYp+xjhFVwQ3QSJlTwyqrBf1iXMCNuGNvWxTXufTt6k8+NppT00FD
+	 hAA1KOsJ85mX04Ht04ow8r+5smQK51wJ3PNQWIA3WuUGDPmU1Z+DI4apphipSMy/oXEVl
+	 ze0BjV9Fi+27DI0ymNU/wlUy9ZEwflcccY52anx5QU0/eRwc7fHbevfW0jcvP1I87qrsv
+	 IAgA1H3ZDVyQosb2QfBMjDkOtGopZwuP0Il4bhdLUUoInt2OsbCcRXGRSLsVu3WNnOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353301;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=oXOpaM0uD+Fnww4uR0N+orwMmrvABXaPwBrh4iloO9E=;
-	b=gUErpinxOb3mq9o2jP8jCwSz/ElRGUh27A8fGM5YorgogPkTlumRgpBlRGrG9ztJ+W4I
-	 H2bAWxXvzV/9kF4h3oNF9BQebRqqogCrMm4jKFiege0wv/+hu8uvXXspOF0AyQiXLGVtE
-	 b8AynMRH9EhmVowymGTm6JNkbGzHheq415fKwI/4i7W78WthZP3FG3NOOI87wl2hVWeHY
-	 dmXYi963UzuGzTAK3PgjCx4L9li8TdZ6tgEV1toEoM9tSYbcweUTRTT4fIVH+wg7HkqCA
-	 +acCQgRjPfayoNrGJYzlZLqkWOHawTJXtwjVXo8dsTrwk0MGNDl1XiJZ0g9wxwOsJRQ==
+	bh=6bKQ5AvOQQLPMHg8L9O/vnIUgY9AzHYoFGLPPWtN558=;
+	b=sAsFxb8ni5Hn+QXpWf7NldYPzuuaKxkYsLrEPTv+1VvrqlfL5vNrWOdHkbo4JfFWJLZ3
+	 C+YmcAMTNsYRrchW2mb8k+LrA8boO4Mykb66AO/QijTulDOOFqzi8FfDMNJ5y1q7vqP2R
+	 2Q2ZOt9lt/Au2V48FHjwtaqTErjvKHdMQw8fV+ovlSZUQP+UrrNGUXg37hyZch668ca2Z
+	 g/Wa6YZbSJt+NloxzJl6/28az3pb2k34tjGTFw41IYk8zUpLT7f/+vDbg+P4MDLp9jw2A
+	 AQZGSdzFxMac2YTeJbe2XAWBAZanOCzTbsjc/9n/UjV+nNJkQKR/EcHU4qd/U81tXYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atp17Mhj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLUs5OhB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4DD606A32F
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 00:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B44606A32C
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 03:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atp17Mhj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B801F000C2
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 00:18:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLUs5OhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9351F1F000C2
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 03:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343519;
-	bh=oXOpaM0uD+Fnww4uR0N+orwMmrvABXaPwBrh4iloO9E=;
+	s=k20260515; t=1796353300;
+	bh=6bKQ5AvOQQLPMHg8L9O/vnIUgY9AzHYoFGLPPWtN558=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=atp17Mhj4Ef3WzOSYEZ3a1TDicZ6+3B8a9UKSYxy+mmhw7bBuU39kjcXcVnB5Q0r7
-	 MX6BcxfFFiTrVpIPS8ng9qG0CicnZ/z3jwWq+F1udo23AuJRZIRIBuG8may8FX9wDp
-	 dHtW8DylAlr19bj+enU3ABWroC09XQvbf5gs6kLcyvB1VjKQ1Wr69B7M5aMwBfcP6R
-	 d77lZ3TcULJuH6oB8aSXGBguASra5liSuYNJoI6dRKZYvXbOejKJX9l2RsyPFi86xF
-	 q8JGuSSLh0pywfcOov3BlcbMeGM66QZjFaxo3iFPERoM9YXGdDRHLRW4hX/RAK8TVQ
-	 PdtrkHiXBYMaw==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5118deebcfso72971466b.1
-        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 16:18:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFwD4JR0Rlg4FQqZoueg8qM0yQfvFlzQo7IPyUz13mj1U9i4a1Gh4mpYxl0/rPxsZIpdTju0hdIjR9S@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zVqp/2jq6HB+UXVzuecuGMoctl+jjcyXb4I0sAfrm7Jo8uI5v
-	AfTlturMAAe17EmO9MvKVnl2ciu7simcRQAR7WlFMQeMBESp3F6obYGgtFgt24ZIRZiD6qN/aiP
-	H7kvdKOD4R1HtosZs//ZcDI1lV9o0nzs=
-X-Received: by 2002:a17:906:ef07:b0:c40:4965:72bd with SMTP id
- a640c23a62f3a-c52621f952bmr14355566b.19.1796343518200; Thu, 03 Dec 2026
- 16:18:38 -0800 (PST)
+	b=kLUs5OhBAbtJhlU0RFIgVazlzSytE9bh/PH9yyQlN2+38SLUJANXGLBUBSF1NxGJT
+	 3Dfv9uj7BlNS/XXitxvfVGflS0qayh37jIkTypvD4+ob74w2ChqL3YAaQDnLZacGbk
+	 CzrNfP1JsO4EcLRtQywQ6/8hacX4iHrDdF1pFj9y79I/R8DFVmdjyPcU4Qt9AiAy3o
+	 6Z553HXBsa5bL+D07Ycyr82y3YY5RYxdWWi1yuovhjC6vqJZlHcoCQFzZVcEV5QsnW
+	 yqUvMUH5i/7/swww8HWbPdih0nGlDf4CTPyf/TYrG+AHlWcm9cMjvfRdaKJyGQXwqo
+	 pL9OS7Q4iJAZg==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4d581da0aaso71234066b.2
+        for <linux-cifs@vger.kernel.org>; Thu, 03 Dec 2026 19:01:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErERP2nsEMrKhvmUwutgdAyiKyq/cuw6p79eaVVpzORUqLgE0jbir9VwoqB/Q1QNFeWzp3hzvyJctckh@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2wc4vaMqqLwnb0+uGZaGqPQaUQ1tdFrTD/Hpu77NvXQK3qmpb
+	mVGph2+XDzUZCnh72kJCCSMAzQpYu6iOzEo3umxxK8e+65cOiIj90AKCsJCk2FzrMA+BDY8VgwK
+	LE+3Eqq7YvYjU2jP6mN1wOA1cGPZpTzE=
+X-Received: by 2002:a17:907:8b90:b0:c49:c76f:dad4 with SMTP id
+ a640c23a62f3a-c5262470b42mr32251666b.31.1796353299353; Thu, 03 Dec 2026
+ 19:01:39 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,44 +59,28 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203141229.3570996-1-icb@fastmail.org>
-In-Reply-To: <20261203141229.3570996-1-icb@fastmail.org>
+References: <20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com>
+In-Reply-To: <20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 4 Dec 2026 09:18:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8EE=yR8y9pLYjDfLNXUgrkj2FNvU-qFNt+rNu59TORjw@mail.gmail.com>
-X-Gm-Features: Aa3M54rbgEGnyAXi28gZqAFHhr2zzV7zGYxAHQWzjLQ8T0bJ3Oc847fEpk0qct0
-Message-ID: <CAKYAXd8EE=yR8y9pLYjDfLNXUgrkj2FNvU-qFNt+rNu59TORjw@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: use wrap-safe durable handle deadlines
-To: Ian Bridges <icb@fastmail.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
+Date: Fri, 4 Dec 2026 12:01:27 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-7F-JLOWLVYPaJe0ZKhkKoyvprTA-agJ=dzkQ_51ukzA@mail.gmail.com>
+X-Gm-Features: Aa3M54qrpv4LIm0whX-Cw-N16ufhd5XR89yQ6kioObotqYpnf8RhVb0Q_wIh3Do
+Message-ID: <CAKYAXd-7F-JLOWLVYPaJe0ZKhkKoyvprTA-agJ=dzkQ_51ukzA@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: build a response when the connection state
+ stops a request
+To: andreas@aclaesson.com
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-kernel@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, Ian Bridges <icb@fastmail.org>, Tom Talpey <tom@talpey.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>
 Content-Type: text/plain; charset="UTF-8"
 
-> diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-> index bc1955b87855..26e10093b2ae 100644
-> --- a/fs/smb/server/vfs_cache.h
-> +++ b/fs/smb/server/vfs_cache.h
-> @@ -152,7 +152,7 @@ struct ksmbd_file {
->         bool                            stream_del_pending;
+> @@ -179,7 +177,7 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+>         int ret;
 >
->         unsigned int                    durable_timeout;
-> -       unsigned int                    durable_scavenger_timeout;
-> +       unsigned long                   durable_scavenger_timeout;
-Could an expired durable handle become reconnectable again on 32-bit
-systems? The scavenger skips handles with refcount > 1 and can exit
-when none are eligible, leaving the handle in global_ft. After more
-than 2^31 ticks, time_after() can treat its deadline as not expired.
-Could we store the deadline as u64 and use get_jiffies_64() with
-time_after64() and time_after_eq64() for the lookup and scavenger
-comparisons?
-
->         /* CREATE action returned when this durable handle was established. */
->         __le32                          create_action;
->
->
-> base-commit: 030c481c019bec1fcb3fd66287ad80dfbdc1b62f
-> --
-> 2.47.3
->
->
+>         if (check_conn_state(work))
+> -               return SERVER_HANDLER_CONTINUE;
+> +               return SERVER_HANDLER_ABORT;
+Could we return credits already granted to earlier commands without
+charging this unverified command? And could we validate the request
+before signing this error response, or avoid sending it if it cannot
+be authenticated?
