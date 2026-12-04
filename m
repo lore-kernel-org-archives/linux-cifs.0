@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387742;
-	b=rANyll+3JxSuHN6KK2FzXf0BilRDpYnluSmNzJ6Fp/f0PUBjgDlC/WUOWJ/WDnguQmwf
-	 yHPlmsdOlvdfgHDycHsSwCXskMW+VLQwmHLXvh8veApYuQZ73k0+XF5U6Vq1g8AtS7fyw
-	 X8Oetj3gG+0PkHkMtvsu/iVXwVqOlpylarv2Kcn63kXJgcta8bO3OvgfwbeokonqgG2dz
-	 9LkQN9hV+T4blFQeAc7LdgsTsecsJZ8vmS5Mn8s8lUtzFHNnmSC8hD/1mZQS+dZ/rhOVC
-	 EDcm54Ec4X+ZIx2N67P96H7pONWc+OEAm96O+jTUQilU2NPetLtWRxjN8AcNBpRn/7A==
+	t=1796387823;
+	b=apNoNbKpMBKOKIdR8eKCYGTmp4mZqIDz8bbkrpnNzyqETcs7XwEK1XVBk2wZpepAe0oT
+	 gteNw3M+FmTxQXC67lUcTi+oewheok7DJpGv5eLsYeHsE5tsq8hv5R1eGh4f4Qf/SegK9
+	 1ELmTjtDG6bsWtUkt9vnXjki+N7IST3A38O8HtjJGb3FrKSai6hxi9IkNPZ6GKH/sfAgT
+	 vsVT5eldNL+D8Yiy6T2y2xxMUswunLDjkkEESIbiMPvyAELxcwSNP7wR9ul/zSryXXx0B
+	 vwQK66ocIbuPoWtSWvSzH6uq7fpn9lpnDFmAy2Pl0XjJ5Q4REOVxNeqJwEBsHSyui8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387823;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SSPEdrliO/cTKpAX5TZgbG5HEg7YR8rCyGu56IlbV6A=;
-	b=WgFCp5CLoWjLeDisSAzaQ0PssTCOOhAG0tEZy+s8q4Hg4Ht3f0NHVRsCIjjQYCTTwxe4
-	 HA2JiUy3hkLD/FZJHLK9B9BiQrgWkDYPtbOZcC14wjd7Is5dpsVGWB6n8aCiySx2kGTd7
-	 MA/3aq21dyJvhpXcH7SMtO9JvUonao0SU0DwflGnrwuhqUbJf9NO7b/ir8rvv/dvxAen8
-	 pdfw69+TYsI4PNeiITavjep0dSrBIRbbxNHPJ6IsuS9zCHNzUW7WnMt+yLXu0QjyoTL9+
-	 OmWn66d4K9mpyuEciTQkxC+XgpNUfwELOeLOx84V/sQZtKu7aip2GOZsMU+qzNpy+7w==
+	bh=UrIQpn9nHclfwOhJjICcu6HX+aOidTDT+p6O1RQtur8=;
+	b=LHYxAwYloy0k7fTCCAUkxmzommfaSF0u0U8ovx7BLss7+Gc5U7Bd965uiE16MiEs7TM1
+	 yaX/ohoCV5QDrm8nMsj+ZmCLWG8witAOtc7w14SnzbeK7A0d9rBy6ZGgWaZQWycZM1Jfl
+	 sWR9DPiXKfvx6J8rPv7OBoNk9LPfKrsttmc++pgq6LJM/UrG033Xnfsaon/lO7z/nwE6j
+	 sqQw3xQRz7r/kDLxSmy5/ikrxVilcracWr4rUh9I/RBJHl6sjyc8huj3mX72gSYc99RzP
+	 IkrFm/9BXa43BwSzzqTozUs3gH8mUoSoshDoLFCJXPkBl7e2qXMuGKUWqfv2v5sbI6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FD/h3EIe";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVgimVhb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96586606A32C
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 12:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395BB606A322
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 12:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD/h3EIe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642E91F00934
-	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 12:35:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVgimVhb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086731F0092C
+	for <linux-cifs@vger.kernel.org>; Fri,  4 Dec 2026 12:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387742;
-	bh=SSPEdrliO/cTKpAX5TZgbG5HEg7YR8rCyGu56IlbV6A=;
+	s=k20260515; t=1796387823;
+	bh=UrIQpn9nHclfwOhJjICcu6HX+aOidTDT+p6O1RQtur8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FD/h3EIe3TyAF6xMLtrtczwx4cmUPrOWEKmcdC+Czgm0MgfC5MKgeEyyyPTHRGbuY
-	 ltb4Ed51Ee+h27V50eR4ZTNS2NnIhi3zAcvJ0+tH2y3We44CmnrrAu4szTPw4pnO0M
-	 2GnEemGpviqMjoK0CWPSDw/hSFQ5ddCpVoOEOBYBRMRbbTOug+sM1r5kB65G0M/UGI
-	 pGDpwo+IBcI7mzkT5K4GaUJ7EO6r2ALLRaBjN5msd9rTRH93d2evdgFry/oa+/lc8J
-	 S8G2DQNhdU5KA1p8SNMTuYX0zYIDaDi9oFBihy+8g2kVnf48dxHEDLn/3E3MjGgzC3
-	 kjuiZeJXubxGQ==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so865204a12.0
-        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 04:35:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGn4jGvFnZn3YohEHw/fRPy6zP32UbyjvcgffSGKGtA5l4e7tdktXaKk/1yPqnZtY+J4nRfNVfQhJDV@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LPnt/osg4AsUyCD4ufsOteYkUbqAfacOBpHfc9eL5sSNLvTAt
-	vSkiPKmzBUSo/2OWAVafa1BSwXkeodUp/KquEFDEuDxfCxPbjwhDaM1/xsOk+HXz1G9knV91Jqn
-	vZDLHarkuZTiZ85Lo7MeuICmZqgRnujc=
-X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id
- 4fb4d7f45d1cf-6bcc1837ac9mr1319531a12.23.1796387741025; Fri, 04 Dec 2026
- 04:35:41 -0800 (PST)
+	b=QVgimVhbhV5ddHHeqAQBLb19zyQMvT2SDJQ+UzId4taTDdXCifCPBpyNgNTsObwgu
+	 cYYqKZfjeVdI+SAHBZWlKgSFHjwQwZOopjZDG+CsbNEzICp+3EsFcSYe+Fbx9UKgxp
+	 VskuUo2r6jJBHBbXd7s97XNB25nR1uj8geoVZXq4V45Vi/tAA8fsS7uzH4Whw4oT4w
+	 fSa5SpCsSmnOcHL4RjtqxpayDyrz7LrGveRBxzqvzXhntLzANVbmPre/Rqa/6d/Qid
+	 cOCRLleNtR0N2txl5ro476F+TiWUWfpRLWO6quvlcDwjOUunzaz903/tr/XCJJerwn
+	 CJROTHNBrRSGw==
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so866681a12.0
+        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 04:37:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVhcspCyWEjCQEuzPy0xjLLN5azu4OGxhVl5vcsnFnFhRE0sQHna4/jG8u2wgTDYxAisQWIlGhSZsU@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FVGgWSsAIZBg8ol/DKUqN1oVHLk0m4QxZRZo/FUNNlps+3teJ
+	L9zSl1jq4gh4cFLpSjMcfF/R33uaAfcC52iuLKumi67Z9UVR8r3Oqhsd2lVZ5QTR6AbRGslILLM
+	BZySyOfStAf/n1sJtM1XbzKtEU4vZldo=
+X-Received: by 2002:a05:6402:1d55:b0:6bb:7b37:2e66 with SMTP id
+ 4fb4d7f45d1cf-6bcc1c0cf35mr1091212a12.28.1796387821681; Fri, 04 Dec 2026
+ 04:37:01 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,68 +59,58 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-fix-k2-ksmbd-get-file-ids-bound-v2-1-72f188fdf1cd@tuta.io>
-In-Reply-To: <20261203-fix-k2-ksmbd-get-file-ids-bound-v2-1-72f188fdf1cd@tuta.io>
+References: <20261204060442.30849-1-icb@fastmail.org>
+In-Reply-To: <20261204060442.30849-1-icb@fastmail.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 4 Dec 2026 21:35:27 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9gtHoiF8d0sv9LX1gvZz=4ocsYus7m9wrKoyJpuSa+Jg@mail.gmail.com>
-X-Gm-Features: Aa3M54pcwvtb3Bv8TgXKk33KVMPJkOQ37UQvS8PJ8kdGE4Z7M_tvwubwJ2ZNb8M
-Message-ID: <CAKYAXd9gtHoiF8d0sv9LX1gvZz=4ocsYus7m9wrKoyJpuSa+Jg@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: bound the FileId reads of an unvalidated
- compound request
-To: bobmcd@tuta.io
+Date: Fri, 4 Dec 2026 21:36:49 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9e2zwzrHJBT1uCmDm+VOFW15wDwJ7uBOcvR6i9qWvRYg@mail.gmail.com>
+X-Gm-Features: Aa3M54oSCnd0-EgDdHg4nhd6ArAVCfzSUerfhy-6_UumjFBzbUH44DaekJwRq0M
+Message-ID: <CAKYAXd9e2zwzrHJBT1uCmDm+VOFW15wDwJ7uBOcvR6i9qWvRYg@mail.gmail.com>
+Subject: Re: [PATCH v3 0/2] ksmbd: fix the durable handle deadline and scavenger
+To: Ian Bridges <icb@fastmail.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Steve French <stfrench@microsoft.com>, 
-	Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org, stable@vger.kernel.org
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 11:12=E2=80=AFPM Yashvardhan Saraf via B4 Relay
-<devnull+bobmcd.tuta.io@kernel.org> wrote:
+On Fri, Dec 4, 2026 at 3:04=E2=80=AFPM Ian Bridges <icb@fastmail.org> wrote=
+:
 >
-> From: Yashvardhan Saraf <bobmcd@tuta.io>
+> Patch 1 makes the durable handle deadline wrap-safe. With a 32-bit
+> millisecond deadline, a timeout that crossed the counter wrap looked
+> expired at once, which happens five minutes after boot.
 >
-> init_chained_smb2_rsp() calls smb2_get_file_ids() on the request that was
-> just processed to find the FileId to inherit into the next request of a
-> related compound. The function reads the CtlCode of an IOCTL, the
-> StructureSize of an oplock break and the 16-byte FileId at a per-command
-> offset up to 104 bytes from the start of the SMB2 header, without checkin=
-g
-> that this many bytes are part of the message.
+> Patch 2 fixes three ways the durable handle scavenger can leave an
+> expired handle in the file table, where it keeps its share access,
+> locks and lease.
 >
-> For a request that went through ksmbd_verify_smb_message() that is
-> implied by the size validation. But __process_request() returns
-> SERVER_HANDLER_CONTINUE when check_conn_state() fires, before the
-> validation, and the compound is then still chained by
-> is_chained_smb2_message(), which only checks that the next 64-byte
-> header fits. An element that is, say, a QUERY_INFO with a small
-> NextCommand is then only guaranteed to contain its 64-byte header, and
-> the FileId is read up to 38 bytes past the end of the request buffer
-> (a heap or vmalloc object of the PDU size plus one byte). The value is
-> only stored in work->compound_fid and never returned to the client, so
-> this is an out-of-bounds read, not an information leak, and it needs the
-> connection state to change while the compound is being processed.
+> Changes in v3
+> - The deadline is a 64-bit jiffies value, so it does not wrap on 32-bit
+>   systems either [1].
+> - Patch 2 is new. Namjae's question showed that the scavenger can stop
+>   while a skipped handle still waits [1].
 >
-> Pass the length of the current compound element to smb2_get_file_ids()
-> and return false when the fields it needs are not inside it. Both
-> callers use smb2_current_req_len(), moved above smb2_get_file_ids() for
-> this, which takes the length from NextCommand, or from the end of the
-> message for the last element. Both callers have already checked that
-> NextCommand against the PDU length. Requests that passed validation are
-> unaffected, since their fixed size covers the FileId.
+> Tested on ksmbd-for-next 43dc36660aff with KASAN. The durable handle
+> tests that fail on the base within five minutes of boot succeed with
+> the series. Test delays held a reconnect and the stopping scavenger.
+> On the base the expired handles stayed in the file table, and with the
+> series they were removed. The durable handle, replay and session
+> smbtorture tests otherwise give the same results as on the base, and
+> KASAN reported nothing. Both patches build for i386 without warnings.
 >
-> This issue was found by manual code review with the help of an AI coding
-> assistant (Claude Opus 5.5), which also drafted this patch. It has been
-> compile-tested with W=3D1 on x86_64 allmodconfig on top of
-> ksmbd-for-next. I have not runtime-tested it myself and no reproducer was
-> built: the connection state has to flip inside a window of a few
-> microseconds.
+> This series was developed with LLM assistance.
 >
-> Fixes: 318cd7461a7f ("ksmbd: inherit FileIds in related compound requests=
-")
-> Fixes: 3f67e624e591 ("ksmbd: propagate failed command status in related c=
-ompounds")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yashvardhan Saraf <bobmcd@tuta.io>
-Applied it to #ksmbd-for-next.
+> v1: https://lore.kernel.org/linux-cifs/20261203061636.3016138-1-icb@fastm=
+ail.org/
+> v2: https://lore.kernel.org/linux-cifs/20261203141229.3570996-1-icb@fastm=
+ail.org/
+>
+> [1] https://lore.kernel.org/linux-cifs/CAKYAXd8EE=3DyR8y9pLYjDfLNXUgrkj2F=
+NvU-qFNt+rNu59TORjw@mail.gmail.com/
+>
+> Ian Bridges (2):
+>   ksmbd: use wrap-safe durable handle deadlines
+>   ksmbd: keep the durable scavenger until disconnected handles are remove=
+d
+Applied them to #ksmbd-for-next.
 Thanks!
