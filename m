@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445109;
-	b=kA3RVmsYWU+t2RwDvh1aoKDTKo4cd5+i+eDP6L++aQ5htKzNLZVlYHZGik4vUFGWux8C
-	 a9Vu6XpEL+IK3DOu20xO39Nt56MLNi5AcT9QRNu1sNjH5Jo7YVRjjzZmRp2UcGojoN5r6
-	 1oCs5ZYjueQHJic+cVBr2ct6PIVmijk9qwP+X1CKGjIDoweGWBa+mceVv0ogwqg+UFkQv
-	 AO6IGTampj5qo2mVdTjvDvvKXZWpNbBpPgNJ1y/BG9q9p1JTAXMvrBWU2egvmSjvuAEas
-	 TJMrvfMmZ+7vGb8VJAkL3yt/I3Ve6nRkvMX6CwZrAwzS5zleiixxkrFd2NgeHQqY4Xw==
+	t=1796453555;
+	b=F/HGwf73+XJNlRvsqKAJ6fLID9J6vH/Cm9ICfPCWL3RaVT9Mif5GdqqNbXZsbev2NMMy
+	 l1rSXyxOGo2RIaSEfGrPoG/vq91NtsTD5pATEHriu0+euanr+beIw2X9NpM4mkb6Eqskw
+	 xGvhU9XcW+ez9nooc7qRAOIH1G5KY7FOYOCq87w8wLNjRCLfsdp0WzbWG7MQ2OOULMa1j
+	 jVVdnCynL8o7m18hc6LiPVxbCtN7H1HRqFzaJgAPD62OGtX1sadkr6c/MUWO2E6XvzawR
+	 s8dN1gRycB6KFSm7qqSpdSUW6INdlOlbE3ruAHfEpt0sHtImR/iIjqL16gPBjBkz3eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445109;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FFb641heDzw7630ChJ0B2lwgqYAbWzR9sk6PHfY1yu4=;
-	b=KQUqzmgtIPknLLS/DyXpyEC1l8s/AYhOYOrPsSRu3aA8/Qy1GIlOG/LpXyvhSGoa8Xps
-	 wVU3lFoa2rEGVZ6tWFAPQOAKpaaKAKpFZ3mhCbEe3ACzRT+V8F6xEblLAGZYQPlVrQ+26
-	 dWaTz80BwCh4ur5q8xDUgB8xbtB2n/klbh+eDq1jPau7BNzrkreqUhrq/+5GiCagst0G8
-	 HsIrSb4MJDzJqAb0DICvXYpjjzLjWjF2jGlaF3+Dg3pbd/BdSEAnrISNSqtMrqAkYh+MI
-	 UbmfEXXMKKF0dIKt5u1cBshIAnMpbg9T44fBcYs9syyKiySwG/OfCS/mPbMFUPSBrSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453555;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZtEh0eWd3Jl+VdGIlxBFjh8k3rH5+Fvn5LdfqqaLxls=;
+	b=rxRKeGklV9V4UjbXBxUxTL1+U8JKxB7dwbWkZk3XR4g8srYK2A1cP6EAuTufQjGgZYmI
+	 t9wd/v6cOQhH+OOEsCnGizVCPOL9z8nC4iDWQS1KYaEzPTZ7LzLDXVtkwhWv9KiSYUU3R
+	 cShmyHhqgGbrpVzwtl9bEjmU9AVmBZ/clpmfT14fSeYtrdev/iWmAQ/4SSZDmBFA09ol2
+	 arL2URQJkv0IXH9AC7Fodx5LoiL55XZxVy1jtFwlbd3ZTOwA8XYfIWdN2VzP+i5sw2kv4
+	 PH4C0xwVWQeNQAPIhn2mLUC+CyZTRXVsIdrR8UBvQ4n0Dt4VHqmPi3MYZH+Q7f5dbtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BNeOPKBw;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQk8JKEc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CA5606A33A
-	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 04:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CA5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E5C606A322
+	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 06:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BNeOPKBw
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2761c69fbso3798899c88.0
-        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 20:31:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796445108; x=1797049908; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FFb641heDzw7630ChJ0B2lwgqYAbWzR9sk6PHfY1yu4=;
-        b=BNeOPKBwmcSKFA28KibUPvibJacFNsd4zj1Jwi7gTi4hARjuZf2NshpQ67HLnHKLBY
-         zxhqoUi+sF87ZYLFFpsZzh4L8auuP/bRlBjw2dNZRh8ALvxuGHWpCVPdtjLCdfyBu5m7
-         rYHnD7KZz9NL8VbZh1S/0krmbN9O3WW4uE2Ws=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796445108; x=1797049908;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FFb641heDzw7630ChJ0B2lwgqYAbWzR9sk6PHfY1yu4=;
-        b=WS4hsCo8Q8KnBD/Y+gMfvkcMdsaysHrmpGilF8J42MybNZuvMeLOxXDOzTi5R0qSrm
-         jm1Q4TJ8i3euTzxUJe6LQa0wGtov72C2sGEPnHFXj1NdaOHW14NUtlf/YzyK91LArpsD
-         sVQj50D5pApmAy8pqqPi6ZF1Na1KIwn6j3XJFlHHmBbCmCNg09dBRsEtker1WIB1kXrV
-         O3fvsV6yfFvuWgtNHCyaZTw6rAHOheh4119eodKLZcQ2grKDSBhbVV/JdGdANl/cfGgZ
-         2gXlxMgkcfisQcQusCkeID5qUSut7I1d9IvENz8iGF8G1fL439AhN83psxONhyQjoMux
-         +DBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwkkHFk45zZ4tUMQPeXOGh1coUQP2IDUVfG2D/b7L7eHBMGUOgeNcfPdVFHNtLM0EDjA66HoQbyyEv@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rlhcf4upUZA6+TEmpbKZzbv/S1+Zu3Vo5evqhL3zDMGtahg+W
-	/OngHnt9Oy3+hlXaG6nvTayODAbNwWMAEojc3MIS2n95sSV+LnzBUZGU6nwYyhT/Bcc=
-X-Gm-Gg: AZFdTZeUNoFKuLEJ1uK3OCxHVqPxcnPRVNyTF5H0WSLzWDMmbG3SeELnuSD1LrzgggL
-	/ceYthZXKrF4NpycPPVYtAyoYycLiwyGi+YdId3LreY7RdoEimfnzSAU/VeRR7J9jzUirJWlbhV
-	yIPr4oke/y9dWmqgpbXtljHkavVWee31gjqJSBEYeAwZfLvFpjy4QIfTUBA7hwNcQCm1EQbzEE7
-	73AXgxpEWDSLV/3VHAfwvlCe8EWcK1IPwjgMOextqXQnBAGRRIREOmFGtdik0CqsNHcFLcFE+v6
-	ZpkH/82UVGyKKd3OnjNMZMg8sKbDOq7VH/uAKSedUhm0rrOUGwWmLoCLMs1sDZbQKFYZ68AlS1O
-	Vjzs4fklQy3TWbjxR4oHccvvMGn6R0eVN8aZMpONu7cem4+tYW8hZE9Bgn23tm/e8lceW5wu0Fk
-	9GpLHpP/TXjOKuqx+W/wjFizDHDPYhNJ97BHrZepdFMi+i55niWw1RE9/I24LqX/9+FwpGyce+8
-	q6bSxFNMKc0hRmP5ghqGTDd0Uo4MLke0aZ6oPhk06EktXmATHZP999NfbUf6HzpRGD1B3OZxZwK
-	l8nStRxsiXaRKbpmkQ1lutHRw7jexKCemlrhi/hovacwlvogbnHdxzKknf4NMnJdDUGST6PAs7R
-	nGbRKeK6WZZ3x59piB0zKTkEMnWfwPglplyci+AYlRhvqHkUjRvXh0s/8lF3CWpqV
-X-Received: by 2002:a05:701a:845d:10b0:1b5:8a6e:8791 with SMTP id a92af1059eb24-1b5d70c0d8cmr3851130c88.7.1796445107994;
-        Fri, 04 Dec 2026 20:31:47 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm12516921c88.4.2026.12.04.20.31.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 20:31:47 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] smb: client: allocate the encryption AEAD before encrypting a request
-Date: Sat,  5 Dec 2026 10:01:42 +0530
-Message-Id: <20261205043142.4004783-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cifs-encrypt-without-cipher.20261205@iiitd.ac.in>
-References: <cifs-encrypt-without-cipher.20261205@iiitd.ac.in>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQk8JKEc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B941F0092B
+	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 06:52:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453555;
+	bh=ZtEh0eWd3Jl+VdGIlxBFjh8k3rH5+Fvn5LdfqqaLxls=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eQk8JKEctgBOMscK8XCwepKpZ15ObTL78w60cjnddrV7LFsDLOqI1HZdxPL7Qxz6S
+	 9/pN+mnBJPXUzXlGlLieIJwEp9j4eW6BUS3/iSEnBLSpK7aIXXDhT6GthZqdb7BU4k
+	 oXJwZjjKHy4YEunY2edqJvWVZ05H/ES70lM6YQ35NCBdCtyoIJGOG0I+lAmiyuYIUl
+	 H4Ju3WwwlrwNP3a6sbySMlFO0CRhkoB3vo5yZDT53Jp0PomnYv0Tjm0L7Krz4Tzmh2
+	 yqhAA1mZ8puRVOt7KB+kDzePvlxjPNa6BX2NjtjTs8pUK2NCU5chp8KTxu/W/LpYyS
+	 +C0AIr3J0pJBw==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525ca2b7b5so253294066b.2
+        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 22:52:35 -0800 (PST)
+X-Gm-Message-State: APuU4Z+Sb1s5maecN4OhFw+2Nd2o86Eie59gYEkZI5gjAPUafVeGo6u4
+	J3ibvppjhl37rAMDvHJnO9Unl+efyfl2KdVBPzHGAqLvsLUY5+/KkcLlsBJ1z1tGp13tJHpkYX9
+	mUHEo5u1g6dKFdF6qplSKEIzH2hfJ74Y=
+X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id
+ a640c23a62f3a-c5276ec9e81mr182051666b.34.1796453553879; Fri, 04 Dec 2026
+ 22:52:33 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -102,95 +58,70 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in> <20261205043038.4003485-1-piyus@iiitd.ac.in>
+In-Reply-To: <20261205043038.4003485-1-piyus@iiitd.ac.in>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sat, 5 Dec 2026 15:52:21 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_O6Fqka+iD6VtQZNCmEQAaie61BDZFWGefEFLawK_xcQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oc0SaCNd_jLQpZZo3pDZDwCH9759LavWiOPVkwwpjzfXoaI0dmvtjQMVs
+Message-ID: <CAKYAXd_O6Fqka+iD6VtQZNCmEQAaie61BDZFWGefEFLawK_xcQ@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: unblock a deferred byte-range lock before freeing it
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: linux-cifs@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-crypt_message() is handed server->secmech.enc for every request that is
-encrypted, and that AEAD is only allocated at negotiate time, by
-SMB2_negotiate(), when the server named a cipher:
-
-	if (server->cipher_type && !rc)
-		rc = smb3_crypto_aead_allocate(server);
-
-Whether a request is encrypted is decided separately, by
-smb3_encryption_required(), from the session's SessionFlags, the share's
-ShareFlags and the server's SMB2_GLOBAL_CAP_ENCRYPTION, all of which the
-server sets.  A server that negotiates SMB 3.1.1 without an encryption
-context, so that no cipher is negotiated, and then sets
-SMB2_SESSION_FLAG_ENCRYPT_DATA in the final SESSION_SETUP response or
-SHI1005_FLAGS_ENCRYPT_DATA in a TREE_CONNECT response, or sets
-SMB2_GLOBAL_CAP_ENCRYPTION in the NEGOTIATE response for a "seal" mount,
-makes the client encrypt the next request with a NULL tfm:
-
-  BUG: KASAN: null-ptr-deref in crypto_aead_setkey+0x2c/0x170
-  Read of size 8 at addr 0000000000000020 by task poc/9466
-   crypto_aead_setkey+0x2c/0x170 crypto/aead.c:47
-   crypt_message+0x27b/0x1300 fs/smb/client/smb2ops.c:4876
-   smb3_init_transform_rq+0x4bf/0x610 fs/smb/client/smb2ops.c:5003
-   smb_send_rqst+0x187/0x300 fs/smb/client/transport.c:419
-   compound_send_recv+0x89a/0x1fc0 fs/smb/client/transport.c:1014
-   cifs_send_recv+0x43/0x60 fs/smb/client/transport.c:1197
-   SMB2_tcon+0x42f/0x1080 fs/smb/client/smb2pdu.c:2252
-   cifs_setup_ipc+0x276/0x600 fs/smb/client/connect.c:2099
-   cifs_get_smb_ses+0x1070/0x14e0 fs/smb/client/connect.c:2565
-
-Until commit b0abcd65ec54 ("smb: client: fix UAF in async decryption")
-crypt_message() called smb3_crypto_aead_allocate() itself, for both
-directions.  That commit moved the call into decrypt_raw_data(), for the
-receive side, and left the send side to rely on the allocation at
-negotiate time.  Allocate in smb3_init_transform_rq() too, as the
-receive side does.
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: b0abcd65ec54 ("smb: client: fix UAF in async decryption")
-Closes: https://lore.kernel.org/linux-cifs/cifs-encrypt-without-cipher.20261205@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested on ksmbd-for-next (d70570cf8003), whose fs/smb/client is the
-same as mainline's, with KASAN; this patch was the only change to
-fs/smb/client between the two builds.  The reproducer is a minimal SMB
-3.1.1 server on loopback, with no encryption context in its NEGOTIATE
-response, and a mount of it:
-
-  before   KASAN null-ptr-deref in crypto_aead_setkey() from
-           crypt_message(), for each of: SHI1005_FLAGS_ENCRYPT_DATA on
-           the share, SMB2_SESSION_FLAG_ENCRYPT_DATA on the session,
-           and SMB2_GLOBAL_CAP_ENCRYPTION with a "seal" mount
-  after    the request goes out encrypted, the server (which cannot
-           decrypt it) closes the connection, and the mount fails with
-           -EHOSTDOWN or -EAGAIN; no report
-
-The patch is against cifs-next (9b62aa64ed00) and applies to mainline.
-
- fs/smb/client/smb2ops.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 8783738a31ad..2ea3a49fc4d5 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5032,7 +5032,18 @@ smb3_init_transform_rq(struct TCP_Server_Info *server, int num_rqst,
- {
- 	struct smb2_transform_hdr *tr_hdr = new_rq[0].rq_iov[0].iov_base;
- 	unsigned int orig_len = 0;
--	int rc = -ENOMEM;
-+	int rc;
-+
-+	/*
-+	 * secmech.enc is only allocated at negotiate time when the server named
-+	 * a cipher, but a server can require encryption without one: with the
-+	 * session or share ENCRYPT_DATA flag, or SMB2_GLOBAL_CAP_ENCRYPTION and
-+	 * no encryption context.  Allocate it here as decrypt_raw_data() does
-+	 * for the receive side, rather than pass crypt_message() a NULL tfm.
-+	 */
-+	rc = smb3_crypto_aead_allocate(server);
-+	if (unlikely(rc))
-+		return rc;
- 
- 	for (int i = 1; i < num_rqst; i++) {
- 		struct smb_rqst *old = &old_rq[i - 1];
--- 
-2.34.1
-
+On Sat, Dec 5, 2026 at 1:30=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
+e:
+>
+> When smb2_lock() has to wait for a byte-range lock, its file_lock is on
+> the posix blocker tree while the work sleeps in
+> ksmbd_vfs_posix_lock_wait(), and a later request that conflicts with it
+> is queued under it, on its flc_blocked_requests list.  The holder's
+> unlock wakes the waiter but leaves those requests queued on it.  If the
+> work is then no longer KSMBD_WORK_ACTIVE, smb2_lock() frees the
+> file_lock without unblocking it:
+>
+>   kernel BUG at fs/locks.c:312!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+>   Workqueue: ksmbd-io handle_ksmbd_work
+>   RIP: 0010:locks_release_private+0x19a/0x1b0 fs/locks.c:312
+>    locks_free_lock+0x15/0x30 fs/locks.c:362
+>    smb2_lock+0x2809/0x2f40 fs/smb/server/smb2pdu.c:11486
+>    handle_ksmbd_work+0x4d7/0x13d0 fs/smb/server/server.c:223
+>    process_one_work+0x6f7/0x11a0 kernel/workqueue.c:3497
+>    worker_thread+0x417/0x7b0 kernel/workqueue.c:3580
+>    kthread+0x23c/0x290 kernel/kthread.c:436
+>
+> The work's cancel_fn, smb2_remove_blocked_lock(), does unblock it, but
+> a CANCEL can set KSMBD_WORK_CANCELLED while no cancel_fn is installed.
+> smb2_cancel() matches a synchronous CANCEL by MessageId on
+> conn->requests and calls cancel_fn only if one is set, and smb2_lock()
+> clears it in release_async_work() after every wake-up, before it tests
+> work->state for the retry; it is not set yet either between a deferring
+> vfs_lock_file() and setup_async_work().  A CLOSE after such a CANCEL
+> does not call cancel_fn, since set_close_state_blocked_works() calls it
+> only for an ACTIVE work.  A retry that fails, with -EDEADLK for
+> instance, frees the woken file_lock the same way.
+>
+> Unblock it on each exit that frees it, as do_lock_file_wait() does with
+> locks_delete_block() after its wait loop.  That wakes the requests
+> queued on it, which retry against the locks that remain.  For a request
+> that never waited, which can take the error exit too, the call finds
+> nothing to do.
+>
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
+.
+>
+> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Closes: https://lore.kernel.org/linux-cifs/ksmbd-lock-cancel-unblock.2026=
+1205@iiitd.ac.in/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Applied it to #ksmbd-for-next.
+If you're going to submit a patch, you don't need to send a separate bug re=
+port.
+Thanks.
