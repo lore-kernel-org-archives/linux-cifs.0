@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475878;
-	b=sSMkRMmesmmLToVxbH0Su0ryh468eSnWEPrM5zmu/szn1z30EuXquiJVqt+yaBzNR3so
-	 bgc3e12+TyHdpg8bzQXmnz1nItsqFZdbCQDxgqjkf43GvCP7jltzAgH9MOULTAat/JhQF
-	 H4YSxJYubTQwYt0cyjrja74BRV3G9H9k6ONLUpYKLNKqx83E16xe9w8dAAOiaS4rnTh9u
-	 rb0IuYztoclMgs3+JfCYV1NoyzyPASXf7kLWe2oAxdYgyk9hrL3U+n5DBI07T19TVrZ+w
-	 4A/UEi0RLMQZDlHaU5GDiMHTONVFDfnqUhiubpaxc3DI7AAVwARpU78oQ6A35Wvx4Wg==
+	t=1796497016;
+	b=Ar7hjR8ZcYyRA+J/QOuyCXifwwZqTv/A2NUkXR6lwFuGI74OONjBYou80mgzENyocvFu
+	 1XSUoWq2v5+JM8laBmLvjmAU5Nbw2HffjNif3osj5VjEKvPl7m+9PB6MqyflaPC6GDifS
+	 xTml2XFS/CBiP2pjc+k1C9JHxzKzY3Q81sq/ejf9GyjbVjKz7mgbrMXptERAuof1UUueM
+	 rs1Iqkd2CQVthgHYz+wocoXXM1lMW5Hj2Jen4clztvpH9knjHzwlgR0qGTjDka9cyQD62
+	 J2i9pfkPYTOH5o3ox3fnvLtciqELYaaeQoSN6Tw+6A5nezWlBAMJZlplgqJ6NDZafQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475878;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3e8q1IC0rz/t0jxXk+LH0y+BT3bIYrUtNyzilpqC8lU=;
-	b=OSV2KDeemd+CFGnRp04pSqXqMpGroAXhhAlPPmLEsf6MXEKKqak/oRHWpQ60nqqx+Zga
-	 ZE2NS7hfBHl7MKhfp0YKmNgWB/tWivG3EPSmdWTRDf1N2oUkuWqIZgJP1yrb07YTfIR4k
-	 o39yW8qhsayc7M8IAfui8zR4U7Q7Qb00cYjLVNjmRYlFek8WM3gsLtVkqF3UIMnprFhqB
-	 Q1etdAfjynrKoNRCe0B/0lIvwYiKOP4Y6CC5h6CtfFzu3MixvJ5+tx0q4ggdoOVwcPWr8
-	 e/dey2AC0KQQP7mBfMsHZySD6XlTgnuenZAI8jZLw/gFksSSh24wrxf9C0G68pEvpvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497016;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 Date:MIME-Version:Content-Type;
+	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=;
+	b=cHD8JU8f6yDV00LKqZ/XegiMRTtwwHk5rDsEhpEBtVXXPDX537QaUCBtT186ibA6COqK
+	 7xq7qTtogClET3itEOHe9LWw3VZxPOXUrL+vxm0afjYdIn+jKT0V6gghy+HxM1OhbFtXu
+	 6hw5JEDEkePqkrDcMHvy0QLei8Ao+VxJ4GjuWjsctwM8SIIulfd8wwCFRfK8fwME6sl0G
+	 ftR3uG4tAH4jDC1s/OIHGH0RsaPcjI6YhAjAWL+o2BDzy4p3bOk8jOoKmiqaf2TnBq9CY
+	 wszzDnPpdQArm0ZD/p84RbIvRVXHoSPMvw6GMIVo27fPB4R++Tc5PVutTUlI9xKUSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcwM813m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b="Yn/E9cBu";
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2413606A322
-	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 13:04:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB32F606A31F;
+	Sat,  5 Dec 2026 18:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB32F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcwM813m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377AF1F00A13
-	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 13:04:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796475878;
-	bh=3e8q1IC0rz/t0jxXk+LH0y+BT3bIYrUtNyzilpqC8lU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QcwM813ma4Gekbtq4aZNModg3F45zoqfY28RRePUuZjblUb5+RaH9c/hWmNsknE52
-	 1F1/V4gwmAlvZ70g3qiGbLOCD1+1Pdx4AKGuFYrTCJsFjIeDfDGuTz9m8J7r08cSJ9
-	 w61XCfxGq3bBprWsHpJtEG5ZPsHrjxNdK/sj4Cfx/k5ch1IZ+acQaoQSvLVntA98zw
-	 ZlYlereICUTN8SVm4Ae3pDV6co6H8khJWWQkNtmAd69XpX8TBNUva3DD58dzU+kzd+
-	 rsaKdOrEs1GEyB1GjOPbWWn5rV50dfg/UhSPkZftnZLuzrByffKVBiB7puPfyZuAp9
-	 VPaiOP+9Q2zcw==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55410acdb0so25609266b.1
-        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 05:04:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE9Yb9DaxbLJ54Yl8rUATUgyNUEJkznLmbMOI+pz2TWFkau1h1jbUczmjvk8RDl9YGx4d28h79rl9HI@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Rnl5U8fbiXpEgtYyM9n9AgB+epjARyhmS3xJeCh9sjqR+GWHE
-	CnFBsAmAhXMdOk18AdCPeK7ahc50WmKPTK4LCv+b4EXnMXDvutaP18HxFwaZbGN6X5nRP+tgYDi
-	eq59XC9nVndgunXvDxcTEPkgmv+nI9PU=
-X-Received: by 2002:a17:906:4fce:b0:c41:1e13:8891 with SMTP id
- a640c23a62f3a-c52621a24edmr332587166b.9.1796475876830; Sat, 05 Dec 2026
- 05:04:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Yn/E9cBu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
+	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=7SDtJvD77icdyIVPBGyLAj0BPTJqQfUQZfCsOQEloog=; b=Yn/E9cBuxxitPNO0iyg2vqyr4A
+	KX7NBqKRQS7FL/NgB5uelo0jQ9k0kZ5oG5KGYTT0/jZxHP1SUVLSRbfU0StBIEYtv7MEYySG6Dty3
+	MHCBaGEOqOqtl34BU6/Rg94LpoOF6pB2XmOfz1O+jAFB3iuU5wqKe3ekiehvbm+NLhAuw4SB/cLDW
+	wHoN4r1OlYA8vUsPk2dSdOsLOt3+l7NqvGUc2ZrvksBJ9Srv2/JFsTgzOoBindYjWzuaGD/ApAmex
+	cqhR0gqlnaJZjzN11tXGMpv25oxdNe6Z1hPi9T08FC5wD3YlUsfroLgfNJ2a8DpMxvNXiAvK4ANco
+	DtRAoSTQ==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xZuwA-00000001mAQ-40k4;
+	Sat, 05 Dec 2026 15:56:46 -0300
+Message-ID: <7ac8f1dc929e80e0f9bdfcd89f71559d@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] smb client fixes for 7.4-rc6
+Date: Sat, 05 Dec 2026 15:56:46 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,74 +60,119 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cifs-spnego-key-lengths.20261205@iiitd.ac.in> <20261205101555.227652-1-piyus@iiitd.ac.in>
-In-Reply-To: <20261205101555.227652-1-piyus@iiitd.ac.in>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 5 Dec 2026 22:04:22 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9eoNR94q7D1OM7HmZBFwXDVhQK6D-3sUbbPhBx4_+mzQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oDv3KvSa23FsrD7m4oSbuuy-JO_quleLvAzea1VVBGRWKC42Z-ZQoolBE
-Message-ID: <CAKYAXd9eoNR94q7D1OM7HmZBFwXDVhQK6D-3sUbbPhBx4_+mzQ@mail.gmail.com>
-Subject: Re: [PATCH] smb: client: check the cifs.spnego key lengths against
- its payload
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Paulo Alcantara <pc@manguebit.org>, linux-cifs@vger.kernel.org, 
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, 
-	Tom Talpey <tom@talpey.com>, Bharath SM <bharathsm@microsoft.com>, 
-	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
-	Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Sat, Dec 5, 2026 at 7:16=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
->
-> The payload of a cifs.spnego key is a struct cifs_spnego_msg followed by
-> the session key and the security blob, whose lengths are in the header:
-> sesskey_len and secblob_len.  cifs_spnego_key_instantiate() stores the
-> payload as the request-key helper sent it, and nothing keeps its length,
-> so the session setup code has nothing to check the two against.
-> SMB2_auth_kerberos() copies sesskey_len bytes from msg->data into the
-> session key and sends secblob_len bytes from msg->data + sesskey_len to
-> the server as the security buffer; sess_auth_kerberos() does the same
-> for SMB1.  A header that claims more than the payload holds makes both
-> read past the end of it:
->
->   BUG: KASAN: slab-out-of-bounds in SMB2_auth_kerberos+0x3a8/0x5b0
->   Read of size 4096 at addr ffff888040f862b0 by task poc/9451
->    __asan_memcpy+0x24/0x60 mm/kasan/shadow.c:105
->    SMB2_auth_kerberos+0x3a8/0x5b0 fs/smb/client/smb2pdu.c:1809
->    SMB2_sess_setup+0x1b4/0x470 fs/smb/client/smb2pdu.c:2087
->    cifs_setup_session+0x49d/0xaf0 fs/smb/client/connect.c:4240
->    cifs_get_smb_ses+0xf4a/0x14e0 fs/smb/client/connect.c:2535
->    cifs_mount_get_session+0xc0/0x2e0 fs/smb/client/connect.c:3660
->   Allocated by task 9458:
->    kmemdup_noprof+0x2b/0x60 mm/util.c:138
->    cifs_spnego_key_instantiate+0x3a/0x80 fs/smb/client/cifs_spnego.c:28
->    key_instantiate_and_link+0x314/0x330 security/keys/key.c:544
->    keyctl_instantiate_key_common+0x240/0x350 security/keys/keyctl.c:1228
->   The buggy address is located 0 bytes to the right of
->    allocated 16-byte region [ffff888040f862a0, ffff888040f862b0)
->
-> Check the lengths once, where the payload comes in, so that its readers
-> can rely on them: the header has to be there and the session key and
-> the blob have to fit in what follows it.  Only an overrun is refused; a
-> payload with bytes to spare after the blob is accepted as before.
->
-> Only the helper that the kernel runs for the key, holding the key's
-> authorisation, can instantiate it, and the type's vet_description
-> refuses cifs.spnego keys created from userspace, so this hardens the
-> client against a buggy or compromised helper.
->
-> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
-.
->
-> Fixes: f1d662a7d5e5 ("[CIFS] Add upcall files for cifs to use spnego/kerb=
-eros")
-> Closes: https://lore.kernel.org/r/cifs-spnego-key-lengths.20261205@iiitd.=
-ac.in/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Looks good to me.
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Thanks.
+Linus,
+
+Please consider pulling these smb client fixes for v7.4-rc6.  The main
+ones fix races around the SMB Direct connection that a reconnect can tear
+down while it is still in use, a nonce reuse in the message encryption,
+and a heap buffer overflow in the LZ77 compressor on big-endian systems;
+the rest are smaller client fixes.  All but the mfsymlinks one are for
+stable.
+
+Thanks,
+Paulo
+
+----------------------------------------------------------------
+The following changes since commit 088c27249716d8484acbd2fb2bc89f301e11cba4:
+
+  Merge tag 'cifs-fixes-7.4-rc5' of https://git.manguebit.org/linux (2026-11-28 12:52:26 -0800)
+
+are available in the Git repository at:
+
+  https://git.manguebit.org/linux.git cifs-fixes-7.4-rc6
+
+for you to fetch changes up to 9b62aa64ed00237526f4ac67358d742e192c7a00:
+
+  smb: compress: fix LZ77 match length on big-endian (2026-12-04 11:19:28 -0300)
+
+----------------------------------------------------------------
+smb client fixes for v7.4-rc6
+
+ - Fix several races around server->smbd_conn, which a reconnect can
+   destroy via cifs_abort_connection() while smbd_get_parameters(),
+   smbd_register_mr() and the debug handler still use it without a
+   reference or lock; readers now take a socket reference under
+   server->srv_lock
+
+ - Fix the SMB Direct RDMA I/O limits underflowing to zero during a
+   reconnect when there is no connection, which dropped the negotiated
+   RDMA sizes
+
+ - Return the real error from smbd_get_connection() instead of a
+   made-up -ENOENT, so mount and reconnect report the actual RDMA
+   failure
+
+ - Use a per-session counter for the nonce of encrypted messages
+   instead of random bytes, to keep the nonce unique as the protocol
+   requires and avoid AES-CCM/GCM nonce reuse
+
+ - Fix a heap buffer overflow in the LZ77 compressor on big-endian
+   systems, where the match-length calculation read the words in the
+   wrong byte order (ksmbd compressing READ responses and the client
+   compressing WRITE data)
+
+ - Fix a one-to-two byte out-of-bounds write and a wrong idmap key in
+   sid_to_key_str(), caused by shifting the top SID authority byte by
+   the wrong amount
+
+ - Accept a zero DataOffset in CIFSSMBRead(), which Windows sends for
+   reads at or beyond EOF and a recent bounds check wrongly rejected
+
+ - Fix -EACCES when a non-root user creates a read-only file without
+   O_EXCL, by setting FMODE_CREATED from the server's CreateAction
+   rather than the open flags
+
+ - Fix a lost wakeup on the inode oplock/writer flag bits by using
+   clear_and_wake_up_bit(), which could leave a writer blocked
+   indefinitely
+
+ - Don't let the mfsymlinks probe overwrite an earlier reparse-point
+   error in the getattr paths
+
+----------------------------------------------------------------
+Anh Nguyen Hoang (1):
+      smb: client: fix shift of SID authority[0] in sid_to_key_str()
+
+Enzo Matsumiya (1):
+      smb: client: fix -EACCES when creating read-only file without O_EXCL
+
+Mark Bundschuh (1):
+      smb: client: handle zero DataOffset in CIFSSMBRead()
+
+Michail Andreas Michalopoulos (1):
+      smb: compress: fix LZ77 match length on big-endian
+
+Stefan Metzmacher (8):
+      smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()
+      smb: client: return the real error from smbd_get_connection()
+      smb: client: change server->smbd_conn only under server->srv_lock
+      smb: client: pass server to smbd_get_parameters()
+      smb: client: pass server to smbd_register_mr()
+      smb: client: don't use server->smbd_conn without a reference or lock
+      smb: client: don't use zero RDMA limits without a connection
+      smb: client: use a counter for the nonce of encrypted messages
+
+Yashvardhan Saraf (1):
+      smb: client: don't let the mfsymlinks probe overwrite an earlier error
+
+Zhenwen Liang (1):
+      smb: client: use clear_and_wake_up_bit() for the inode flag bits
+
+ fs/smb/client/cifsacl.c       |   2 +-
+ fs/smb/client/cifsglob.h      |   3 +
+ fs/smb/client/cifssmb.c       |   6 +-
+ fs/smb/client/connect.c       |  18 +++--
+ fs/smb/client/dir.c           |  37 +++++----
+ fs/smb/client/file.c          |  12 +--
+ fs/smb/client/inode.c         |   4 +-
+ fs/smb/client/misc.c          |  13 ++--
+ fs/smb/client/smb2ops.c       | 109 +++++++++++++++++++++------
+ fs/smb/client/smb2pdu.c       |  12 ++-
+ fs/smb/client/smbdirect.c     | 170 ++++++++++++++++++++++++++++++++++--------
+ fs/smb/client/smbdirect.h     |  11 ++-
+ fs/smb/common/compress/lz77.c |   6 +-
+ fs/smb/smbdirect/socket.c     |  27 +++++++
+ include/linux/smbdirect.h     |   3 +
+ 15 files changed, 338 insertions(+), 95 deletions(-)
