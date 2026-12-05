@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445040;
-	b=RJBDpK123thYRfSnYF4fXdcQryAphTGfhB2auQHQ1tm1Iisw+xu7nWE3sndUYVofQX2D
-	 J1byN6Z94YFPB9ffU9euKa6akzmA3lbpmPCYwZmUGZxKbXtzw9zdvUAMBH7vsAZ+BJsMN
-	 9Q+HEgS2/aiSj2z74gYwGWlT6Bp627TzJJ6xh7QvhsKOkNVR7Eer/I/QqsonRWOLXGJVH
-	 DSd7o92M1NI468D60S6h8va6uJYqeDaqvEg53pDiUzQe6Ku7WQiyN4kq96AZ/d2ZyB7/9
-	 WBums+qe2Y8BbBNklRbkobvwsJWI3aqo/jcEL0SKEBqNS6nCRzLg+WBbZmDzu9JJWtA==
+	t=1796445045;
+	b=0JFeCRHoGpuFH8m/0JMdEEQHEehgOWhe/2mjffJt8Hbu89jaE2/eAwOZ/dVyfOo4/eyH
+	 pcycXlarVKpLwGpIw2qazqfUb+TsQKhn2+l13lJgh5ZjsVZySIUQ/VYlrmMitBSh6Hiqp
+	 CeVrWbF2Q1CndxgHYCOiGtMPqQ/uxYLZ0n+Ar7fP+KiiMr4xQaeefTYeGArtJ1K8IbhLO
+	 nNCysUXZoM5jDKYHw0doy1u6KZ4wShHRedhKh8EY1ylTsHi9MrBnxNFKPqVQi+Ch0G7Br
+	 SzWsY/HQQkfYOZ6X7R89hhUVDOGu69K5e+IxWprYL+I6rR16BWba6GmqoeKeMshyNFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gUv3DE/M63wKGSYxdCKp3Wr2VHx6OMMc6LimfHr+nS8=;
-	b=rsb6OaCd+c2gxe0AyeePZ2WpfwuZ6Id8VHffeiHXizRlmIOoUp5+hMSbTESHPXYFRcWt
-	 tPu/rp0MmCzjxwslitGBi3FePU98QctdNK8iCAYu4150N/qIiail1GsM4jjq7ddGk26AI
-	 EqJerWKKRG743uX/gaygJxb1LQPDB7Bjpf6h51z01uqLWcJ3KqWT9fQ8geVVWJF/xo/cZ
-	 b90ZkdYeBMS2FUmSNQp8q27mVlawNF62aIkUpBd3eCyvc84lI0VZ+Vr9gtCAokJ8MG7UY
-	 /gqvMYgRIUIxxK2kydc0qU4pFRv4J2HeozMKecwsJaUXOo8nBle2zSSPWlGI8SE5FPA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=//a0z1y11MnKOWwIlZl8ECjaww3r70X7Tq8/7tu/6EI=;
+	b=CRKauymqxMpzDGA183jdXzFcut3/4Jykn/qXzggjUsflPPrbwdRo0PgxyHThVMVRyx7W
+	 vYPa9wP6+JW80WpCHj4VWfy4auMp7e5XwFQ4CdCHyw86Ws9Q51MTN8zCshdtdAKouizwd
+	 vrRH/hYMxwZxhW7+aVNFd/xJNbhqV6tvV/jOTAN1KIOIuETG0MQ6mtCIebT9Mmp4qn0BS
+	 OqeTYKt/F+tvg6ZWW2X55fbaQSZWk3TCzfrj49hX/URqTymcO36A7t8TxhOmnmVr199Tc
+	 LxDrYFi4+PwNrWJE0PujqAUo5IIS3EdlsxX0lFPUVWoL5HxHnjefGOdrqrIpLtEyAtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=FixdM3JE;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PEMV31Sk;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BF6606A32D
-	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 04:30:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BF6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F63F606A322
+	for <linux-cifs@vger.kernel.org>; Sat,  5 Dec 2026 04:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F63F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=FixdM3JE
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so860691b3a.0
-        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 20:30:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PEMV31Sk
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso865889a91.2
+        for <linux-cifs@vger.kernel.org>; Fri, 04 Dec 2026 20:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796445038; x=1797049838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gUv3DE/M63wKGSYxdCKp3Wr2VHx6OMMc6LimfHr+nS8=;
-        b=FixdM3JE9FuIkiiQgbJUpY3lREak7FP5pSUVfhVWiRzB8CmqsvcQ0ukDaiWOwaFPlA
-         3Ut6NFkYd5Q8cHhVxmu6vwBmUcos5Q3HLfoAzuscZCHCXw2/rF3H3OQL/9bXoogRTm1M
-         ejaeRmCew126Xva/jy61SaMIcAAP0Tri1AqK0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796445038; x=1797049838;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=iiitd.ac.in; s=google; t=1796445045; x=1797049845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gUv3DE/M63wKGSYxdCKp3Wr2VHx6OMMc6LimfHr+nS8=;
-        b=M4Qh/awRLpS9wVtCZfPFDRpZjftdbCSEDCC4+ntygknf9v4KvlHW7UCsLQvWqnc/lW
-         H07SypGL+NYIqvaugmrjfbSP0b0OsatSNxHRO6VesvGZf7BvzQkeg6L7kOc/WRKGTpwj
-         CFru1GmN2O205QfkG3brPD+Tf2Ce4GnJcrSmRbt2XWNT7ISSgEftWNKCFU2vEZ29mMu3
-         Wl56PGQZtTivn1xfAcK9DY1y+T4bZ7ygmByagiqOY1L4ut3nADP3Vt7hibvxaTWLLunI
-         VUw5Cjd0SX1ruF/BbEjXRR0j2LEqBGW0DGSCzvSC/Q0ss4iBopnVUcvsukq48HIEk4Uy
-         GDKA==
-X-Forwarded-Encrypted: i=1; AL+hErFDfXRKowD2ycn7hOEYHlES9k4utdcnIBsT8+A4pkVtawja2ifTg86k3OwB+I8V3/IfWmbaRVZA6Dgt@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xniWl1dOBKESpqTrxgarvdM1pOOTx//Wwt5ucxWhnNqrZVT4l
-	QI4GgK3wrL3Mtx60FYrcRaXgr28GtoERWnYg/86FXc2BDbgGHS+vvq/ymYyLjgGW/tA=
-X-Gm-Gg: AZFdTZeRqDHrEwJNsO9PNAzGnVJWXFpaH8V4clve7AY7b2YFj7yNgYWSbnYoxE7QhH3
-	3np4E573wQDCZWCEc5z9DumQJ/fngCdk6Eccog23OEyYH4P3Odn30TKHV3n3tfXzvIdNoLRFxP8
-	N+iUeUSWJRBWBHYqIjczE1B23tZPetMC4aKkBnRbtxZBNj4beOPVnvDQS4kqoiDZisHUNPvb1FI
-	l2Lyb2kBZS3Lt0z8kCFAMBAVqN0+FBJ7RSYu2+CgjOuV60XJvXky3hYZoG9F9Y4Ymc1ZdcQioRG
-	jyvp8GaR2lbU5FeNwX8fSUTJGrI+17GKsr0AUNRmtL7oeKxLdzWdHO8PPwT/MBDh+FiT8Fbk5tQ
-	Es5AT8QI+1a3HtFY6f7Wee1mKn2X5OgJq6sJswuFIMYdeABLGfjr3kHgw/bPOTEcKdlVJl/9YfY
-	mCyTtRpbskDEUp6OaRi2a/LwmWNt9+P2+uY1r6FBVM9jGKGTTVz8e8x4kBrCvTCcJwC1gzIwCSS
-	j6b1xLw2ymP8wk10vtu/Wn0jhsaaPyU9uN9VT/DzkYUZ9a1wZd3Ila3TMVz0ZGW3eq8AMCmilpU
-	Pfs5LZpiZyqaXr5pOQzugy5lkUB5YiRYPak+pTHKthAC+qFqp5YPDjJ4L7XvUZnh72MrQe2GMTY
-	TF4VMichYKG4kNz9WmY2KPX2X3aOTCYE5bKnb5KGUQA7zg85ezTUB+qSfym/YDiMa5fmtXPAp17
-	46vWKFdMXPbA==
-X-Received: by 2002:a05:6a00:1996:b0:89f:e1e7:e7e8 with SMTP id d2e1a72fcca58-8de2cb4d83dmr3644897b3a.18.1796445037797;
-        Fri, 04 Dec 2026 20:30:37 -0800 (PST)
+        bh=//a0z1y11MnKOWwIlZl8ECjaww3r70X7Tq8/7tu/6EI=;
+        b=PEMV31SkcFhAVvyejFV3u7yUYyEOQY6KvevebiG12SGKBH4kVKxDmIFGiZg0PLD2kX
+         UWTh05cxKCVvizguItoOgTJ7Fb3l9dfKBwE6bAJuxqUN9VG7e5fRrLKaB3TBXP1ONr8+
+         ppvhwBsy0r/Vt/LuAPsGo3G6NBp6PCxeqUOEw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796445045; x=1797049845;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=//a0z1y11MnKOWwIlZl8ECjaww3r70X7Tq8/7tu/6EI=;
+        b=qVo3G37u8U40o3bCdikU5f8obLYwejTSm7TpWbcCqeR0imU5HMO2jjewjFjHWzcK68
+         NoAS13KHq1oRE4ENJiZjbX6ApGiYnf8ENcJIxFUOk9/QRJCha19hlzJd74cW81o4gsYc
+         N1LfNfQx6Jj2e0mDY4TtjPHKKmaMdnaXTs36a0SsC/nHVXoZsOZ4lz2UZJefnIDMOQii
+         7R3MI7SmGB02YokaaOiCd7OuCpDYXjhS/Jp2jTgSaiXQsEsXX3iH+WQrWDceiNg3yI5Q
+         kU8At+9UVZcOWwGySBxyCLlZ5sTqbHnImgPd+UXw9v1/Yi/y0gM6MIZDgVfrPSrDwwCm
+         AA+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG/PetonWRBywda2XsiZy0c6ioItK8Ahp42bIt9kIg2da1OvnSjafQ8Kxa3wNONc+z2KFcVVrGrjXFs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEztoCjEELs01afkchdQQXyjMwZ9vw+Oqe5++KICo6GmAMNHqs
+	21z37XVkJgeEa46qQwU5Lri2+p+pdUS/3+zXxETYDWFPR3Oe9mDhFbrzIL4NmQUysVE=
+X-Gm-Gg: AZFdTZdeHtgZbgusaa6rIlt2NXfVC6xJgs3qmVMEedt6pwJDfEGJy86w3O/vyHCj/E7
+	ZTg0Q2x58YvZ83GhtFdMi+i8xsPQRZD2YpIcw8GYOMAI0DbFSYvbIGGXC42Sz6s9M2O3txk7I0h
+	h3eFRIvlgwHQM9z9hf+QFNktatiRi9o2FSP5xvTETbhdqFPN2uJneY8VPseEmDb4Q1PJzrfg6Sn
+	pxEauGEXjCucvg2kNNF79MFmYASOtzRzI2/FGbH6YhfhfdTGxtOqvOKrWxsiwBs2qKeSaNQEBTT
+	igkZay6Nw6UCgGyYddtLI+anTQ7DHBxBnIOWAizXoGTE60CuaGqwZXWUHsAkzquIXUZGiDQg7re
+	KlIMe4GmmmuWqRxt/ub3wqO6RT+YN0SkZetwb1YfcvCVEpnBPcdaP+z64iuT2/oFaum6p9bMcWY
+	MHPz+/Shaz+m5SGlKHYdEGw7gqnFAs5C4IFLfq6ZbQ0JhejWbhgBBAWnpwc8ZFQmjSPr1H8lwwf
+	qnDXkPVZa8sKvZlAkWkqIHKk50aMiD7uB4tFK89lTemRqbQoNhE8MX1V8Lzb3vRTmaeoU9Mq+ES
+	nzdexMIdW6p3gZyYiO1cbOYIhOLk4E/ylUSfWFYXS84TAgLI58NGoIbWg7E3pxecXMADx6QHYOV
+	KZUZFy/Jw6p2eAshc1I5BaBexkoU8pAI3QMaTe/gspYuDNp4/Q9g1V+/cO0mPOe1g
+X-Received: by 2002:a17:90a:d607:b0:3b4:1220:36fa with SMTP id 98e67ed59e1d1-3b5e0567aa6mr3697197a91.5.1796445044667;
+        Fri, 04 Dec 2026 20:30:44 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfb3cc7b48sm380362b3a.46.2026.12.04.20.30.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61650cae2sm1027134a91.0.2026.12.04.20.30.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 20:30:37 -0800 (PST)
+        Fri, 04 Dec 2026 20:30:44 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	linux-cifs@vger.kernel.org
@@ -84,10 +84,12 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [BUG] ksmbd: kernel BUG in locks_release_private() when a woken blocking lock is cancelled
-Date: Sat,  5 Dec 2026 10:00:31 +0530
-Message-Id: <ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in>
+Subject: [PATCH] ksmbd: unblock a deferred byte-range lock before freeing it
+Date: Sat,  5 Dec 2026 10:00:38 +0530
+Message-Id: <20261205043038.4003485-1-piyus@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in>
+References: <ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -99,20 +101,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-smb2_lock() can free a deferred byte-range lock that other lock
-requests are still queued on, which trips the BUG_ON in
-locks_release_private():
-
-  fs/locks.c:312
-      BUG_ON(!list_empty(&flc->flc_blocked_requests));
-
-On ksmbd-for-next, with KASAN and nothing else changed:
+When smb2_lock() has to wait for a byte-range lock, its file_lock is on
+the posix blocker tree while the work sleeps in
+ksmbd_vfs_posix_lock_wait(), and a later request that conflicts with it
+is queued under it, on its flc_blocked_requests list.  The holder's
+unlock wakes the waiter but leaves those requests queued on it.  If the
+work is then no longer KSMBD_WORK_ACTIVE, smb2_lock() frees the
+file_lock without unblocking it:
 
   kernel BUG at fs/locks.c:312!
   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-  CPU: 2 UID: 0 PID: 9306 Comm: kworker/2:3 7.4.0-rc4-01180-gd70570cf8003 #3
   Workqueue: ksmbd-io handle_ksmbd_work
   RIP: 0010:locks_release_private+0x19a/0x1b0 fs/locks.c:312
    locks_free_lock+0x15/0x30 fs/locks.c:362
@@ -122,138 +120,91 @@ On ksmbd-for-next, with KASAN and nothing else changed:
    worker_thread+0x417/0x7b0 kernel/workqueue.c:3580
    kthread+0x23c/0x290 kernel/kthread.c:436
 
-(smb2pdu.c:11486 is the one locks_free_lock() call the compiler kept
-for both the STATUS_RANGE_NOT_LOCKED exit, 11473 on ksmbd-for-next, and
-the error exit after it; on 7.4.0-rc5, built differently, the same BUG
-decoded to the STATUS_RANGE_NOT_LOCKED exit, which is smb2pdu.c:11144
-in mainline.)
-
-While a blocking SMB2 LOCK waits in ksmbd_vfs_posix_lock_wait(), its
-file_lock is on the posix blocker tree, and a later request that
-conflicts with it is queued under it, on its flc_blocked_requests.  The
-holder's unlock wakes the waiter but leaves those requests queued on
-it.  After the wait, smb2_lock() retries only while the work is
-KSMBD_WORK_ACTIVE; otherwise it takes one of two exits, CANCELLED
-(smb2pdu.c:11131 in mainline) or STATUS_RANGE_NOT_LOCKED
-(smb2pdu.c:11144), and both free the file_lock without unblocking it.
-So does the error exit after them (smb2pdu.c:11157), which a retry that
-fails, with -EDEADLK for instance, takes.  do_lock_file_wait() in
-fs/locks.c calls locks_delete_block() after its wait loop for exactly
-this reason.
-
 The work's cancel_fn, smb2_remove_blocked_lock(), does unblock it, but
-a CANCEL can change the state while no cancel_fn is installed.
+a CANCEL can set KSMBD_WORK_CANCELLED while no cancel_fn is installed.
 smb2_cancel() matches a synchronous CANCEL by MessageId on
-conn->requests, sets KSMBD_WORK_CANCELLED and calls cancel_fn only if
-one is set, and smb2_lock() clears it in release_async_work() after
-every wake-up:
+conn->requests and calls cancel_fn only if one is set, and smb2_lock()
+clears it in release_async_work() after every wake-up, before it tests
+work->state for the retry; it is not set yet either between a deferring
+vfs_lock_file() and setup_async_work().  A CLOSE after such a CANCEL
+does not call cancel_fn, since set_close_state_blocked_works() calls it
+only for an ACTIVE work.  A retry that fails, with -EDEADLK for
+instance, frees the woken file_lock the same way.
 
-	release_async_work(work);	/* cancel_fn = NULL */
+Unblock it on each exit that frees it, as do_lock_file_wait() does with
+locks_delete_block() after its wait loop.  That wakes the requests
+queued on it, which retry against the locks that remain.  For a request
+that never waited, which can take the error exit too, the call finds
+nothing to do.
 
-	if (work->state == KSMBD_WORK_ACTIVE)
-		goto retry;
+We found this with a syzkaller-based fuzzing harness driven by an AI tool.
 
-A CANCEL processed between those two lines sends the woken lock to the
-STATUS_RANGE_NOT_LOCKED exit with the requests queued on it, and that
-is the trace above.  The same holds for a CANCEL between a deferring
-vfs_lock_file() and setup_async_work() (the CANCELLED exit, after the
-next unlock), and a CLOSE after such a CANCEL does not call cancel_fn
-either, since set_close_state_blocked_works() calls it only for an
-ACTIVE work.  The fuzzer hit both exits.
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Closes: https://lore.kernel.org/linux-cifs/ksmbd-lock-cancel-unblock.20261205@iiitd.ac.in/
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested on ksmbd-for-next (d70570cf8003) with KASAN, the same config and
+image before and after.  The reproducer plays the user-space daemon and
+opens three connections to one file: A locks a byte, B's lock on it is
+deferred under A's, C's is queued under B's, A unlocks and B sends a
+synchronous CANCEL for its LOCK 0-40 us later, every round on a new
+byte.  A test-only hook (not part of this patch, off unless a boot
+parameter sets it) sleeps after the release_async_work() above, to make
+the CANCEL land in the window every time:
 
-How it is reached.  Three connections on one share open the same file:
-A locks byte r exclusively, B asks for the same byte and is deferred
-under A's lock, C asks for it too and, conflicting with B's request, is
-queued under B's.  A unlocks, which wakes B's request, and B sends a
-synchronous SMB2 CANCEL for its own LOCK by MessageId.  If the CANCEL
-lands in the window above, B's file_lock is freed with C's request on
-it.  The window is a few instructions wide, so this is a race:
-on ksmbd-for-next with KASAN and four vCPUs it hit the BUG in both of
-our runs, within about two seconds of starting; on one vCPU, 13,653
-rounds did not hit it.
+  before   four vCPUs: kernel BUG at fs/locks.c:312 in 2 of 2 runs,
+           within about two seconds; with the hook: 2 of 2
+  after    four vCPUs: 8 runs and at least 97 rounds in which the
+           CANCEL landed in the window (B's lock answered
+           STATUS_RANGE_NOT_LOCKED), C's lock granted after each, no
+           report; one vCPU: 20,000 rounds; with the hook: no report
 
-To confirm the mechanism, and to test the fix against it, we also ran
-the same program on a kernel with a test-only 500 ms sleep after that
-release_async_work() (not part of the patch).  There the CANCEL lands
-in the window every time: the BUG in both runs.  On the patched kernel
-with the same delay, B's lock is answered STATUS_RANGE_NOT_LOCKED - the
-CANCEL did land in the window - C's queued lock is granted, and nothing
-is reported.
+Two problems that are not this one ended those four-vCPU runs early
+(the report has the details): ksmbd tears a connection down after a few
+hundred cancelled requests, and ksmbd_vfs_posix_lock_wait() can miss a
+wake-up.  With the second worked around as well, two runs completed
+20,000 rounds each, 795 of them in the window, with no report.
 
-Impact - who can trigger it:
+ fs/smb/server/smb2pdu.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-  - Any SMB client that can open a file on a share and take a
-    byte-range lock on it: an authenticated user, or anyone where
-    guest access is enabled (our runs used a guest session).  It needs
-    only ordinary LOCK and CANCEL requests over three connections, so
-    it can be done remotely.  It is a race, but on four vCPUs our
-    program won it within about two seconds (above).
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index a7bf61a6fd6a..2b10ceeada68 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -11455,6 +11455,14 @@ int smb2_lock(struct ksmbd_work *work)
+ 							STATUS_CANCELLED);
+ 					release_async_work(work);
+ 					work->send_no_response = 1;
++					/*
++					 * flock may have waited above, and requests that
++					 * conflict with it may be queued on it; a cancel
++					 * that found no cancel_fn installed did not
++					 * unblock it.  Unblock it before it is freed, as
++					 * do_lock_file_wait() does.
++					 */
++					ksmbd_vfs_posix_lock_unblock(flock);
+ 					if (!smb_lock->virtual_lock) {
+ 						kfree(smb_lock);
+ 						locks_free_lock(flock);
+@@ -11469,6 +11477,7 @@ int smb2_lock(struct ksmbd_work *work)
+ 
+ 				rsp->hdr.Status =
+ 					STATUS_RANGE_NOT_LOCKED;
++				ksmbd_vfs_posix_lock_unblock(flock);
+ 				if (!smb_lock->virtual_lock) {
+ 					locks_free_lock(flock);
+ 					kfree(smb_lock);
+@@ -11482,6 +11491,7 @@ int smb2_lock(struct ksmbd_work *work)
+ 				ksmbd_debug(SMB, "successful in taking lock\n");
+ 			} else {
+ 				err = rc;
++				ksmbd_vfs_posix_lock_unblock(flock);
+ 				if (!smb_lock->virtual_lock) {
+ 					locks_free_lock(flock);
+ 					kfree(smb_lock);
+-- 
+2.34.1
 
-  - A local unprivileged user can do the same over loopback with
-    whatever SMB access the server gives them.  Our reproducer also
-    plays the ksmbd user-space daemon, which needs CAP_NET_ADMIN with
-    the default CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN=y, but that is a
-    convenience of the reproducer: against a running ksmbd.mountd the
-    trigger is SMB traffic alone.
-
-  - What happens: BUG_ON, so an invalid-opcode oops in a ksmbd-io
-    worker; on a system with panic_on_oops set the machine panics.
-    Otherwise the worker is killed in the middle of the request; we
-    have not tested what ksmbd does after that.  The BUG fires before
-    the free, so the file_lock is not freed with requests on it.
-
-The code is the same in mainline (c3500c5ef648, 2026-12-04) and
-ksmbd-for-next (d70570cf8003, 2026-12-04).  These exits have freed
-the file_lock without unblocking it since the deferred-lock wait was
-added in e2f34481b24d ("cifsd: add server-side procedures for SMB3"),
-v5.15; the release_async_work() before the state test came with
-7b461610882c ("ksmbd: fix AsyncId zeroed before use in smb2_lock()
-cancel response").
-
-A patch follows in reply to this mail.  It unblocks the file_lock on
-all three exits before freeing it, as do_lock_file_wait() does.
-
-On ksmbd-for-next with KASAN, same config and image; besides the
-patch, the only change to fs/smb/server is the test hook above, off
-unless its boot parameter is set:
-
-  before  four vCPUs: kernel BUG in 2 of 2 runs, within about two
-          seconds; with the delay: kernel BUG in 2 of 2 runs
-  after   four vCPUs: 8 runs with at least 97 rounds in which the
-          CANCEL landed in the window (B's lock answered
-          STATUS_RANGE_NOT_LOCKED), C's lock granted after each, no
-          report; one vCPU: 20,000 rounds, no report; with the delay:
-          no report
-
-Those four-vCPU runs ended after 280 to 4,600 rounds on two other
-problems that we also see without the patch, and that we will follow
-up on separately:
-
-  - A connection is torn down after a few hundred cancelled requests:
-    ksmbd grants no credit for a request it cancels, so the client's
-    MessageId window shrinks by one each time.  We see it on unpatched
-    ksmbd-for-next when B is cancelled only while it still waits, so
-    that smb2_lock() never reaches the window above.
-
-  - Now and then a woken lock request never resumes.
-    ksmbd_vfs_posix_lock_wait() waits for !flc_blocker, which
-    __locks_wake_up_blocks() clears only after the wake-up, while
-    do_lock_file_wait() waits for flc_blocked_member to be empty,
-    which is cleared before it.  We saw it in a round with no cancel
-    at all: B took the lock and released it, and C's request, woken
-    by that unlock, never completed.
-
-With the reproducer reconnecting B every 300 rounds and the wait in
-ksmbd_vfs_posix_lock_wait() changed to list_empty(&flc_blocked_member)
-as well as this patch, two four-vCPU runs completed all 20,000 rounds:
-795 rounds in which the CANCEL landed in the window, no report and no
-stuck request.
-
-This was found by AI-driven fuzzing built on top of syzkaller; its
-analysis was then checked by hand against the code and every claim
-above was reproduced.  The reproducer is derived from the fuzzer's
-program, runs the daemon and the three clients in one program over
-loopback, and we are happy to send it on request.
-
-Kapil Vaswani
-Piyus Kedia
