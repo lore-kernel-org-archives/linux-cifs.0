@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541375;
-	b=zADpM+tWaV+L6RUCarx5wOj8uYRmLWaVJ8JChSefCOfX7y/GsnqayJHxdjt5cQ4AFVYt
-	 pb2mhlNE4fDkcDOg/n/gQXoIYrVPW9GyfLSea9tYV7/naOcP4Lg/FpLkTfMUF2YGhDhrS
-	 tFGU3xVd9/VecQeUX4QBepaJqVllNxuCAlpYhqpb4nSGX+AI/mhBIT1uwQPqEzu/cz5nH
-	 O/5AGd5EI7gN8LPMpPmMpIfCh3hT76JSnSXHRu7V2rxb+DVPcniPbPWZx6RfTzuFVdHxA
-	 407HBBQ49SNf4cR+sXZ7Rr3DENJM1PFxdSJr5CrOa9zclVZMYGl2DhIScUzOhRZIA/Q==
+	t=1796572383;
+	b=zEjJar+X2wOGfUgMQ0YnwmKFVBFu3osiDPwCZsd6et6NXCVAfjO4lQkZiLm5xgswe73G
+	 nPkVwfgxfGOhK90odEEDaZUDT2Qi3Le4q5lfoBiKo7jKepe0F1E3QgJMzlOSJ9DNlhy5Q
+	 FU6hHNBp6otSwQMws5e/30tcBOkatvKh3McCk357E8BUrGWt5vGQg8CX5mulYHXac/Ds1
+	 KBdwGCk20SsySjzzpq3qdamkubLza48Xtgk1a/gtN0MOqwGjTny5iLw+ACZtr0qm9wwn4
+	 95uwolpCx3iFgQ6LqkG/pFBIhYXYrl9DntpGMZOpVSznWTt17gbbObG/Oc+4q3Ko9eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541375;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
-	b=nVaahl7qMmWPNKyGdAiaeANIxQcoKfNFsHl81NbUMjc1Qx9CQYfuSyX4cVO62T2PjJaa
-	 Xl24mfUPR+QvS3hT5KXwdIKKUr1ObQQ2Qp7fJMx/uAI9VoBIuif0giuka5QHu4PRy5y09
-	 n54QO3231gMGkcs5n7T7BdMvxVl7sOwsiWA470OIP1x08WfcZ7QtuEpRJr6RYjkZCaYWR
-	 HdsvIlWIrb+0GgDkCbWnvkkmyIKTs6f3Gwg6v8Ga+90ulIVsngcobnqjXIavKjy69hnaD
-	 u+jfI/kWm2tohyN0LcPJEx595Lwl7rrhy6sG9956lFJukUL73LQJsurRhiW6aKF5rug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572383;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q2syUk27bw0Iqh2zByKANcvWmaWuWOA+76JnxQmab24=;
+	b=Uoj4ClXwweSGlit+e3p40JVCov7JjqPp2j41Mqk1JEpY8wFHkXJj2RMIdXYuiUlTaDa0
+	 Wp/ogaUSjtr8L8UQEEYk3FusIcg9EWftafmoY06bU0I/EVNpwJpwhGbBHMXv84GJsMCa0
+	 lNZugnayqFBkjI15y5YTSUzqg6xNQSGL/9V3b7iPJJetELE+RDxW1pP7SUxbhZ4W77pa3
+	 z7fKXDDfYbtQH/qutiSySUFVwRt0KnTmYnVRplodIgt1juczCh44arrMwSipvDgpMFGr0
+	 NqzGzsTrRcdwGEjzax293WRvnflVz1+5p6LiFbAOuEmcNt4JQi4x/B/LnVmluSIiUcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Fgb38Mc;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83390606A31F
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86636606A31F
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 15:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86636606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31DFC1F0093B
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541375;
-	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Wj0DjCcLCIy2A8KopvASYsTUnX5EBR0HqnS4fmO4C9/VqM5DnERVR1vJgOJrP2h+a
-	 X0AcvuJch+AnuLdG33c97J4iL3HruUx9QcQ0+R0fzVXWrn3e75NcC7MZsT0yd4trks
-	 KDx3LIpZAKYgtGUSBLQ0AIAxYT0wjpvgGOIPpJlfBwanDHMxR0XsGrn+kHvS2YAEbv
-	 raBodierM+KCG+xL5SFmC43cK413UsqNLOyFWJSheyZbaTw7zOB6R+bs2Hs9KG5ROJ
-	 XtWZ31Ejs+/+Uc6HiFw7w+ZyvIK+kjGgTRgef899Q3TBJeoWnDDMYZZbXjVQrdNsIV
-	 wRmw5Yrb6wjow==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c50aaad19fbso280906566b.0
-        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 23:16:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHFubnpjcmZwcp+ofhJb6D5owBP/YABm76VKqd3N+NHbVhcAmpC/6AVwBpH5Tp2TNUlyuEpTw8waUqh@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7Yg1N4Ul1Ora01wRTTDbTgpVTrDWaRtSCD04RrDeUT5vMGxWw
-	NItpU60ryuJ/KNu/bdAm+djHxeRCK79cK2TuoLpXR16pqSCUW7rX7q8jtNVOvWHUuOHj4vq8f+4
-	jIcRyFeYmT0q2ud6lhD6GiNuOWMerZus=
-X-Received: by 2002:a17:906:8e17:b0:c50:521f:13de with SMTP id
- a640c23a62f3a-c52625222aemr422669666b.35.1796541373872; Sat, 05 Dec 2026
- 23:16:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Fgb38Mc
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-15901d262aeso43679c88.1
+        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 07:53:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796572382; x=1797177182; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q2syUk27bw0Iqh2zByKANcvWmaWuWOA+76JnxQmab24=;
+        b=0Fgb38Mc8UtkJmOBWrb8LcISdL88pDTADr0OiR11bPWk5LP35q++8LX8exR+AJH+aO
+         C2k0rGM61okJ2BkfcW+785drBtUligcZXwmKLlpgJDxlauDo6M5Cx9jrmye6bI60DZ8O
+         gzK8qlL9xbzNminxgwCpm3EqqUBOJAT+XrsC6EshiCSABUSjtDHXwuP7NONlMMXmWBOB
+         jn4LLEmze39YzyETKisO0SLt4P7yjDxX5Sp4+o9y5SSobOiWpNJb+KHOr6v5mvf6YKxJ
+         0a5NT65/xzTrI3rwOrpN2UNFxZUkB5UziHMl2W3Gpnnugdtgj87XESAMY3J4JMgy15Cz
+         Yc4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796572382; x=1797177182;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q2syUk27bw0Iqh2zByKANcvWmaWuWOA+76JnxQmab24=;
+        b=MpWd/eyc+yvP4us72BzM2RIqtvGJdmGcIwWNYi/dLKrNuzhke+0s3V/PC3hE9/wDak
+         WA0MIyFw5Lu9FRreF6CSczuKk/A2H9S5k1wWFAQRMgFkc0qDqnsE8OC1qEYumu9CNkvF
+         Gz6TEMZz8pQ4/NIv5M9YoIjg2KwxiEmSuM/b9qQq28zcSjLrNC1Cz7xEVZ/9Aqgze2/Z
+         iu7OlHUft4e5dlJ68m2QmBVXRBojBG/OlBY4MXBql5FXquHGzQdDJ6PvybkymUZGiTz/
+         tKR6GEdmTffQbktHma4QSCBCP3gLWvX2L7MBIww+njz7/LICi8AAbcaUlN2lZM8guQde
+         pfxw==
+X-Forwarded-Encrypted: i=1; AL+hErFLGTviF0PAlXXE9bCA+dq8ElRS4rRJWSpwtIwvCi510KGd7e9omlipn3UWDP0c5pm3KtZJj7Tu61A4@vger.kernel.org
+X-Gm-Message-State: APuU4Z+v1TsQy3HuawNpFHGDNIEfTvQIPbcNvt/gdzZjaKFw9Gf+W6Hh
+	P28FJ2hrVnnCfQhx49/dZdP5BNiORHEYiJRLxdAK2kKwboP5TuAw6GvL
+X-Gm-Gg: AZFdTZfIPvfkhpCA3z6CmVPYoOJDOfBpY/743JCwINd+gPfoqObVGWFjK3A3YWfcZHi
+	sPVgjF432PA+MKJ3yq6iMrWhYFZ8Kd1N/286ciJ96E0CoW9xzu69tyqyVMybnu0UcgP8UHyslpr
+	ocvBSzsrkFN1876bHow8SGCWj6zbHP4PyYDYqFMbc5BwLaeuSpyd2tsnq/WEt4iopVU9lHdqtmF
+	1CZ4kGM4oNtbfdwqWhHCvajlkCjj9apHY2PWFAsXJ+n6Z6dPp7iZiBzyUCo+51mqNspixCvmDkP
+	0a+1bqjGZ4ivS1UkMAXACH9MA8e7062T5Cy5EgnwV2TeQpedtNJXIeL+DwISynQUSz+wXV1B54U
+	nH3eNID+WUoiyrBgrB0V0KBoQ1TOeVLeXa4EXYZY+E/CSFTIhM6bSZcplLG3q3DZRkZ7AJR2v9f
+	zEcuztEP467Vm9zXbx8Q2w7SNHNAGpsCXiCiXfiKTlIHJhudCsIoRm9dCao4tv9Xcn3Es4Vc0AR
+	jQN13vkIEj8MeqF1Qtd1wfktV6KUpLXeZxD2NiY0zByU5l7JFS+YX5Wb/zgXH4AETk9A2FgbG7O
+	YIJnBh83YQznSWyx5jBl877HDHD2mnuPAa9seivVssQOP68JDS47VrG7ZmlXH6wu35mDBncdxcP
+	vlRPaP9kBM5gsIDYttU/ikevCB/bGJehYWSEu126R
+X-Received: by 2002:a05:7022:286:10b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b5d70c728amr6643217c88.3.1796572382234;
+        Sun, 06 Dec 2026 07:53:02 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm26652715c88.2.2026.12.06.07.53.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:53:01 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	hyc.lee@gmail.com,
+	lsahlber@redhat.com,
+	icb@fastmail.org,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v4 0/2] ksmbd: refuse to overwrite append-only files
+Date: Sun,  6 Dec 2026 15:52:52 +0000
+Message-ID: <20261206155254.47001-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,96 +102,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
-In-Reply-To: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 16:16:00 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
-X-Gm-Features: Aa3M54pmEHaO88PXhmh1fyFGOXJmuuH9XKVBZ9xMeS0QQ130UtimG4GckSm0Mn8
-Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
-Subject: Re: [PATCH v3] ksmbd: build a response when the connection state
- stops a request
-To: andreas@aclaesson.com
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	Tom Talpey <tom@talpey.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 11:18=E2=80=AFPM Andreas Claesson via B4 Relay
-<devnull+andreas.aclaesson.com@kernel.org> wrote:
->
-> From: Andreas Claesson <andreas@aclaesson.com>
->
-> __process_request() does not run a request when the connection is
-> exiting or needs to reconnect. check_conn_state() then writes
-> STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-> through a struct smb_hdr, which is the SMB1 header, and
-> __process_request() returns SERVER_HANDLER_CONTINUE, so
-> __handle_ksmbd_work() goes on to set the credits and to decide whether
-> to sign the response.
->
-> Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-> response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-> check_conn_state() does not pin one.
->
-> For a single request nothing is sent. On a session that does not
-> require signing nothing is signed either, because the command value
-> that is passed to is_sign_req() has not been read yet and is still
-> zero, which smb2_is_sign_req() takes for a NEGOTIATE.
->
-> For a later command of a compound, that value is still the one of the
-> previous command, so a signed compound is signed. The status is not in
-> the response of that command either: with the SMB1 layout it overwrites
-> part of StructureSize, CreditCharge and the low byte of Status in the
-> header of the first response. The signing code then does not find the
-> response it is asked to sign:
->
->   WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0=
-x260
->   Workqueue: ksmbd-io handle_ksmbd_work
->   Call Trace:
->    smb3_set_sign_rsp+0x2ba/0x510
->    handle_ksmbd_work+0x10a2/0x27a0
->
-> A client with a session can trigger this. One connection sends a signed
-> compound of a LOCK that blocks and a NEGOTIATE. A second connection
-> then sends a SESSION_SETUP with the PreviousSessionId of that session.
-> destroy_previous_session() marks the first connection as
-> KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-> that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-> the connection of the compound, which sets it exiting, has the same
-> effect on the command after the blocked LOCK.
->
-> Build the response with the set_rsp_status() operation, which writes
-> the status into the response of the current command and pins an error
-> response, and return SERVER_HANDLER_ABORT, as the other early error
-> paths of __process_request() do. This skips the credit and signing
-> steps of __handle_ksmbd_work(), which must not run for a request whose
-> MessageId, CreditCharge and signature have not been checked.
->
-> The stopped request is not charged. Its response ends the work, so it
-> carries the credits that the earlier commands of a compound were
-> granted.
->
-> The response is signed only if the request is signed and passes
-> validation and the signature check. Otherwise a single request that is
-> signed, or whose session requires signing, gets no response, and a
-> later command of a compound gets an unsigned response: the previous
-> response already points to it, and dropping the message would also
-> drop the earlier responses. An encrypted request is answered encrypted,
-> as before.
->
-> Move the handling of the last response of a compound out of
-> is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-> be used here before signing.
->
-> Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-> Assisted-by: Claude:claude-mythos-5-2
-> Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
-Please check Sashiko's review comments.
+Patch 2 is the append-only fix that was posted as a single patch up to
+v3. Patch 1 is new.
 
-https://sashiko.dev/#/patchset/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c817=
-43d%40aclaesson.com
+Patch 1 fixes a MAXIMUM_ALLOWED open that gets FILE_EXECUTE for a file
+the user may execute but not read. The handle is opened O_RDONLY without
+a permission check and a READ on it returns the data. It was found while
+looking at the case reported for v3 of patch 2. The two patches do not
+depend on each other.
 
-Thanks.
+Changes in v4:
+- New patch 1.
+- Patch 2 drops FILE_EXECUTE together with the write rights of a
+  MAXIMUM_ALLOWED open that has no read access. The details are in the
+  patch.
+
+v3: https://lore.kernel.org/linux-cifs/20261204211104.93304-1-dennylin0707@gmail.com/
+
+Hungyu Lin (2):
+  ksmbd: require read permission for FILE_EXECUTE in maximal access
+  ksmbd: refuse to open an append-only file for writing without O_APPEND
+
+ fs/smb/server/smb2pdu.c | 28 ++++++++++++++++++++++++++++
+ fs/smb/server/vfs.c     |  3 ++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+
+-- 
+2.43.0
+
