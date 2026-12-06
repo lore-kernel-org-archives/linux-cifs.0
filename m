@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540687;
-	b=aN/4qHd/MRt2LYZAViuCg245yikFyy0+GfmXIwtLZ1uzEUQaOKo89jDaeKtKytNfguC4
-	 d5sFbiB5xTCogI5/aE+BZxh4A0fL6HdGBzTrmEDnlDpgk/buDwxQ209SbdbAXoqTrn7J1
-	 KF0xI5nCm9U57m33LWehbzmMh1lJiGKMorVEp2ivkzMndOfEkiM8D5SB+Wmb+7e9lGjoi
-	 1nqvrcSx+87/rvOHaY1RG+QkmlFRqfzHyF6Vnf31d9ctyBoe4ApXMJLlPiBTDzveLH/kG
-	 ED/e6YETWmt8idx6F6brjhAa9+TroOuOew8rkisLvQK1lMim77yR8/YUDUPTTN6axmw==
+	t=1796541375;
+	b=zADpM+tWaV+L6RUCarx5wOj8uYRmLWaVJ8JChSefCOfX7y/GsnqayJHxdjt5cQ4AFVYt
+	 pb2mhlNE4fDkcDOg/n/gQXoIYrVPW9GyfLSea9tYV7/naOcP4Lg/FpLkTfMUF2YGhDhrS
+	 tFGU3xVd9/VecQeUX4QBepaJqVllNxuCAlpYhqpb4nSGX+AI/mhBIT1uwQPqEzu/cz5nH
+	 O/5AGd5EI7gN8LPMpPmMpIfCh3hT76JSnSXHRu7V2rxb+DVPcniPbPWZx6RfTzuFVdHxA
+	 407HBBQ49SNf4cR+sXZ7Rr3DENJM1PFxdSJr5CrOa9zclVZMYGl2DhIScUzOhRZIA/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540687;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0ZMIe8mksE/NtJ/EG9qaRtnhapfeiYd75wBwljqN7fg=;
-	b=3y4F0dBAssmUudJE8SRGS0+RC/yKUh5VPX3OsFFcM7mo5xDBEjtIoEK690qjnKm3+VIL
-	 a58Y+VFKBRlI6HMhY+C69MdIxLGaDlEma+MDuPd1ErE7hzokKmG12YlvsmiRhBO//3XGI
-	 ELilW35fJkUq0HCUb4jFWeWFo8JYvsvWbjjIhoqSowMdQFhVHwEiK38ZnyVQs2movIE2+
-	 zi5E2Aj3B+829gxQyTsg0txshZmYNoJTsLrnnvW2EiTfMbbG4prKA8POa9CTq6iw5mqSN
-	 LDD0uc9+Xar8xaY5r1a25AXZU8czFah8WOxioBrnfN57HQDfE12jvzZVmpFYulSsnzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541375;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
+	b=nVaahl7qMmWPNKyGdAiaeANIxQcoKfNFsHl81NbUMjc1Qx9CQYfuSyX4cVO62T2PjJaa
+	 Xl24mfUPR+QvS3hT5KXwdIKKUr1ObQQ2Qp7fJMx/uAI9VoBIuif0giuka5QHu4PRy5y09
+	 n54QO3231gMGkcs5n7T7BdMvxVl7sOwsiWA470OIP1x08WfcZ7QtuEpRJr6RYjkZCaYWR
+	 HdsvIlWIrb+0GgDkCbWnvkkmyIKTs6f3Gwg6v8Ga+90ulIVsngcobnqjXIavKjy69hnaD
+	 u+jfI/kWm2tohyN0LcPJEx595Lwl7rrhy6sG9956lFJukUL73LQJsurRhiW6aKF5rug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKQV6a4W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6B1606A321
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83390606A31F
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKQV6a4W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43351F00A10
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:04:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj0DjCcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31DFC1F0093B
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 07:16:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796540686;
-	bh=0ZMIe8mksE/NtJ/EG9qaRtnhapfeiYd75wBwljqN7fg=;
+	s=k20260515; t=1796541375;
+	bh=z6qKbxYUnTe/bfVb87DV+Tsqb0LxZdNsOHT2LtoIx9E=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OKQV6a4W395Ypwt9Ogp4HbBQVIbxdKOK7IA8X4UwvpBOSbTm2Z4fBRGvGDRsm20Vi
-	 ZGfv1Q4xsbj+JuxoVScKJfsyOAAdKquuPOwaOHOiNYu1gEZfHKzdqV+/GrY/Fq+ooK
-	 Tipvn4XbGzOfxPKYJLDzvomAOIfZxKmobFCzSdoT0YU739IxspCEV1ACOlRRK75ptM
-	 FhprokPAPUx/sRYKevfCwTMZamNQ7/IjQq9yv9CxbFU0ZwpQOJCIAf0un1ALgMFlXV
-	 faNfOcE4r61qbIfLhVscFHNC+e1crJVr1tLMlapdoNhCIrXbpmaW9P15t8s7cegHak
-	 nVQBDRWDZv54Q==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c521de65d01so374528866b.1
-        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 23:04:46 -0800 (PST)
-X-Gm-Message-State: APuU4Z9OptGwMuT9Kd287KPP+GhFjOAy14KChdEvN31dgNMtXTNWNeHz
-	CLS7SEIjhGChWUiNYC3MozUO4B5O9C3SJ8VcIXcQvMJWWeJqZa2uE09/U3JGK5CKwJpN07QfnFx
-	L4TFgWbCCJlOLQyL10sHrjx7n80fYU3A=
-X-Received: by 2002:a17:907:60c9:b0:c51:c6e1:3cf4 with SMTP id
- a640c23a62f3a-c5261ecb436mr454322066b.6.1796540685542; Sat, 05 Dec 2026
- 23:04:45 -0800 (PST)
+	b=Wj0DjCcLCIy2A8KopvASYsTUnX5EBR0HqnS4fmO4C9/VqM5DnERVR1vJgOJrP2h+a
+	 X0AcvuJch+AnuLdG33c97J4iL3HruUx9QcQ0+R0fzVXWrn3e75NcC7MZsT0yd4trks
+	 KDx3LIpZAKYgtGUSBLQ0AIAxYT0wjpvgGOIPpJlfBwanDHMxR0XsGrn+kHvS2YAEbv
+	 raBodierM+KCG+xL5SFmC43cK413UsqNLOyFWJSheyZbaTw7zOB6R+bs2Hs9KG5ROJ
+	 XtWZ31Ejs+/+Uc6HiFw7w+ZyvIK+kjGgTRgef899Q3TBJeoWnDDMYZZbXjVQrdNsIV
+	 wRmw5Yrb6wjow==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c50aaad19fbso280906566b.0
+        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 23:16:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHFubnpjcmZwcp+ofhJb6D5owBP/YABm76VKqd3N+NHbVhcAmpC/6AVwBpH5Tp2TNUlyuEpTw8waUqh@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7Yg1N4Ul1Ora01wRTTDbTgpVTrDWaRtSCD04RrDeUT5vMGxWw
+	NItpU60ryuJ/KNu/bdAm+djHxeRCK79cK2TuoLpXR16pqSCUW7rX7q8jtNVOvWHUuOHj4vq8f+4
+	jIcRyFeYmT0q2ud6lhD6GiNuOWMerZus=
+X-Received: by 2002:a17:906:8e17:b0:c50:521f:13de with SMTP id
+ a640c23a62f3a-c52625222aemr422669666b.35.1796541373872; Sat, 05 Dec 2026
+ 23:16:13 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -58,94 +59,96 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ksmbd-match-pattern-overread.20261205@iiitd.ac.in> <20261205195745.508424-1-piyus@iiitd.ac.in>
-In-Reply-To: <20261205195745.508424-1-piyus@iiitd.ac.in>
+References: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
+In-Reply-To: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 16:04:33 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9GQDecLjuzH2v+fDUijDp6FSBj2_99hOhHY8ryPDDTvw@mail.gmail.com>
-X-Gm-Features: Aa3M54poOxLMHLcAb-Vhx0cXUE1daWsLw6CnrBUYQUaQ1VJ_6YWX3ngZ-M-DECg
-Message-ID: <CAKYAXd9GQDecLjuzH2v+fDUijDp6FSBj2_99hOhHY8ryPDDTvw@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: do not read past a directory entry name in __query_dir()
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: linux-cifs@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
+Date: Sun, 6 Dec 2026 16:16:00 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
+X-Gm-Features: Aa3M54pmEHaO88PXhmh1fyFGOXJmuuH9XKVBZ9xMeS0QQ130UtimG4GckSm0Mn8
+Message-ID: <CAKYAXd-B6hM4ttW+czNGn98w4dTigQ7zYTCfbv6XUknamFLkXg@mail.gmail.com>
+Subject: Re: [PATCH v3] ksmbd: build a response when the connection state
+ stops a request
+To: andreas@aclaesson.com
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	Tom Talpey <tom@talpey.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 4:57=E2=80=AFAM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
+On Fri, Dec 4, 2026 at 11:18=E2=80=AFPM Andreas Claesson via B4 Relay
+<devnull+andreas.aclaesson.com@kernel.org> wrote:
 >
-> __query_dir(), the iterate_dir() actor of SMB2 QUERY_DIRECTORY, gets
-> each entry as a name and a length, and the name need not be
-> NUL-terminated: ext2, ext4 without dir_index, xfs, btrfs, f2fs and fuse
-> pass a pointer into their own directory buffers.  Three of its checks
-> read it as a C string:
+> From: Andreas Claesson <andreas@aclaesson.com>
 >
->  - strcmp() against "." and "..";
+> __process_request() does not run a request when the connection is
+> exiting or needs to reconnect. check_conn_state() then writes
+> STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
+> through a struct smb_hdr, which is the SMB1 header, and
+> __process_request() returns SERVER_HANDLER_CONTINUE, so
+> __handle_ksmbd_work() goes on to set the credits and to decide whether
+> to sign the response.
 >
->  - ksmbd_share_veto_filename(), whose match_wildcard() walks the name
->    up to a NUL;
+> Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
+> response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
+> check_conn_state() does not pin one.
 >
->  - match_pattern(), which is given the length but walks
->    while (*s && len), and decrements len only when a character is
->    consumed by a match.  A mismatch after a '*' restarts the comparison
->    one character further on (str++; s =3D str;) and leaves len alone, so
->    after a mismatch at the first character of an attempt len
->    overstates what is left, and the walk goes on to a NUL; after a
->    partial match of two or more characters it understates it, and the
->    walk stops early.
+> For a single request nothing is sent. On a session that does not
+> require signing nothing is signed either, because the command value
+> that is passed to is_sign_req() has not been read yet and is still
+> zero, which smb2_is_sign_req() takes for a NEGOTIATE.
 >
-> On ext4 without dir_index, an inline directory's names are emitted
-> from a kmalloc()ed copy of the inline data, and a 48-byte name ends at
-> the end of that 60-byte buffer.  A search pattern of "*Z" then reads
-> past it in match_pattern(), and on a share with a veto list such as
-> "*.tmp" any QUERY_DIRECTORY reads past it in match_wildcard():
+> For a later command of a compound, that value is still the one of the
+> previous command, so a signed compound is signed. The status is not in
+> the response of that command either: with the SMB1 layout it overwrites
+> part of StructureSize, CreditCharge and the low byte of Status in the
+> header of the first response. The signing code then does not find the
+> response it is asked to sign:
 >
->   BUG: KASAN: slab-out-of-bounds in match_pattern (fs/smb/server/misc.c:3=
-6)
->   Read of size 1 at addr ffff88801bbff8bc by task kworker/0:2/55
+>   WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0=
+x260
 >   Workqueue: ksmbd-io handle_ksmbd_work
->    match_pattern (fs/smb/server/misc.c:36)
->    __query_dir (fs/smb/server/smb2pdu.c:6841)
->    ext4_read_inline_dir (fs/ext4/inline.c:1539)
->    ext4_readdir (fs/ext4/dir.c:165)
->    iterate_dir (fs/readdir.c:114)
->    smb2_query_dir (fs/smb/server/smb2pdu.c:7034)
+>   Call Trace:
+>    smb3_set_sign_rsp+0x2ba/0x510
+>    handle_ksmbd_work+0x10a2/0x27a0
 >
->   BUG: KASAN: slab-out-of-bounds in match_wildcard (lib/parser.c:290)
->   Read of size 1 at addr ffff888048c3823c by task kworker/1:1/53
->   Workqueue: ksmbd-io handle_ksmbd_work
->    match_wildcard (lib/parser.c:290)
->    ksmbd_share_veto_filename (fs/smb/server/mgmt/share_config.c:370)
->    __query_dir (fs/smb/server/smb2pdu.c:6839)
->    ext4_read_inline_dir (fs/ext4/inline.c:1539)
+> A client with a session can trigger this. One connection sends a signed
+> compound of a LOCK that blocks and a NEGOTIATE. A second connection
+> then sends a SESSION_SETUP with the PreviousSessionId of that session.
+> destroy_previous_session() marks the first connection as
+> KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
+> that follows it is stopped by check_conn_state(). A second NEGOTIATE on
+> the connection of the compound, which sets it exiting, has the same
+> effect on the command after the blocked LOCK.
 >
->   (both: 0 bytes to the right of a 60-byte region in kmalloc-64,
->    allocated by ext4_read_inline_dir() at fs/ext4/inline.c:1439)
+> Build the response with the set_rsp_status() operation, which writes
+> the status into the response of the current command and pins an error
+> response, and return SERVER_HANDLER_ABORT, as the other early error
+> paths of __process_request() do. This skips the credit and signing
+> steps of __handle_ksmbd_work(), which must not run for a request whose
+> MessageId, CreditCharge and signature have not been checked.
 >
-> What lies past the name also decides the answer: in an ext4 directory
-> without dir_index, "file.txt" followed by another entry is not listed
-> for "*.txt", because the walk takes in the next entry's inode number.
-> And the miscount gets terminated names wrong as well: "aaab" does not
-> match "*aab", and "aaaaab" matches "aa*aa".
+> The stopped request is not charged. Its response ends the work, so it
+> carries the credits that the earlier commands of a compound were
+> granted.
 >
-> Make all three checks go by the length.  Use name_is_dot_dotdot() for
-> "." and "..".  Add ksmbd_share_veto_filename_len(), which matches the
-> veto patterns with a copy of match_wildcard() bounded by the length, so
-> the veto rules themselves do not change; the open and rename paths,
-> whose names are NUL-terminated, keep ksmbd_share_veto_filename().  And
-> bound match_pattern() by a pointer to the end of the name instead of a
-> count, so that restarting the comparison needs no bookkeeping.
+> The response is signed only if the request is signed and passes
+> validation and the signature check. Otherwise a single request that is
+> signed, or whose session requires signing, gets no response, and a
+> later command of a compound gets an unsigned response: the previous
+> response already points to it, and dropping the message would also
+> drop the earlier responses. An encrypted request is answered encrypted,
+> as before.
 >
-> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
-.
+> Move the handling of the last response of a compound out of
+> is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
+> be used here before signing.
 >
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-> Closes: https://lore.kernel.org/linux-cifs/ksmbd-match-pattern-overread.2=
-0261205@iiitd.ac.in/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Applied it to #ksmbd-for-next.
+> Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+> Assisted-by: Claude:claude-mythos-5-2
+> Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
+Please check Sashiko's review comments.
+
+https://sashiko.dev/#/patchset/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c817=
+43d%40aclaesson.com
+
 Thanks.
