@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796572384;
-	b=4BOdzws9BA0nflRTYk4o6w2oIinQacaBf2JDYzTe8+ePtpCbYak5IR9PKTKvdwLFlhaR
-	 ezmC+kAjAHYoD2FYV8BVzZqvjJK66wg24kL8/zHgLi7i8zWuCXC1iuYEC0Yi9zCj9IvTh
-	 7WMWm+jYQbBfboT6mATJot8rJ30YGPNk9z/NGVFZkUI/Lr6Y/2YZTq7nEryzSCfNT5JnF
-	 vd1yXVNgllarF+7yf6LTqmFtzLv/lgTBBXhH7Sc20lfmCWmL41suylxez3CMJckmpYoKh
-	 FrKuS3R9CDeRbDcjTv0v8HG99ATEmTf0QO5oLrvjszjNFkS3ZDiEKSXb5Bg9agYZgkw==
+	t=1796572385;
+	b=lu3VNMbW1zPn0tOSKHcwHXX8AFZ+mtKQwWsp9f1YGY3FZ6KdhEqRYPXks9r3rr/fOLPO
+	 bWP4k0jCifChGIaeh2wY3DIhTKJcuMHARaycBYolgoLzDdDoJ3u6YIB9KMK88G+YTY3dx
+	 1eQcGR2IEm2d/GCC/esGZV8UmGS7ydNBW4fprzybeUCLlL/7+YMJ/E8i7mWjuIM+7FSKS
+	 Hr2Dyq6TKzaqA7NLB6VtCJQmzWRe6jOUdwK01KAYMjAWDXa3cvjt/RoFnlWR8vV/wIOuT
+	 T03Hcvml6DyA9CBKqj4sx+V2+nyLDQusTmZxCCPOrsBzyuvn4f3F9k+oDhyJcEqBYGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dLOsAGMzlZdjFc4PSFUcIx5evH1mAfu9X4mBAFJ2xkc=;
-	b=oXc/NdVlZ/yPiNuxo5kZgcTMwce2IA8nNYt2992YobIH6Lxk34DDp6ojjr/riOC384XC
-	 nAhfn8gsSkwuqhAuKbbsPVNtgofKqH42rtfBAkneW5wAm1+lngsgUQdJJ81ZZusf0GQNu
-	 9fdie0jQr+xitfESgqzGqzCmjUTC5zM3GpAE8RyfYgNNe7R3317mI6/rX6bmIZUmB9oZv
-	 mcuB2Pl+iNXKaAMBuj8Odo4+1f1EMQj+QPcwnfI1a6+tAXOn07FMCEkTA7Qub2GGGAqJS
-	 J0mi8IPEgwUb7pe6vP4mc8HhGWSB/j3WRqAAbZmVc88+0ls2F8Pt/t5xpS1NH1xpi+Q==
+	bh=qCNk7jGS6fXZhR+wJHi6PJiI81tLPz6mSH4iNJk9wHU=;
+	b=xYZc3EkqamsogCcuTDShX1wg3fv9lURSRBxzQquStCqhqKvcDPZZCpHfy6Toc+wOo8RW
+	 5OiDsVtXUqhlqLy/TNL0c2hhn7mrqSMY1VvFKFp9gyFHsZR9ivpEmgDWvcaLCYH2izEX7
+	 l39uRt2/i1ZmvxUvVafhJJuDL3EOw2GmTEpp3dIvbodIyMj/zQL4TZjK8pmhIAb9oDW8k
+	 SjDNL4o54L8F+sxt0MQzOMzGVk2fvPqiRW6ThertV3GQzT9p3Ie9pEMuEaKhPDOHnacZ/
+	 cg/v9a32Z/V1ujxasg0JJ2bpnz0GAgQJSFwmQf88aTJWkKUa6XLmflqcvaAch0Betdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JWIzJG24;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iH+x4G33;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05404606A32F
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 15:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05404606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3639606A338
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 15:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3639606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JWIzJG24
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38991f2f4a4so177968eec.1
-        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 07:53:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iH+x4G33
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so459896c88.1
+        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 07:53:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796572383; x=1797177183; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796572384; x=1797177184; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dLOsAGMzlZdjFc4PSFUcIx5evH1mAfu9X4mBAFJ2xkc=;
-        b=JWIzJG24UtybpLNrOcTmqDWRqMKKPW17zLc51Y94t9TfKuQrx61orIHgS5Cg62nFA3
-         pZqpJSScqoyCcQGyPvSn6xo4luPDxr0hQgS3Zj17geMzCV1DpInArJ1dbGhmFucv0gF0
-         Q5t/NIkPoKNdO5ql9RJXyvB38BpqD8HUUN4KUiH84COCkGpf1hUnFhQuPEMT3a5u2c6N
-         LguTT9+3l7MVlFzdHu6xtRF+Pw7zs0HF3tqTm6YHKt30gHKqO5VXu4xTyxL1cLQuiqJg
-         x2L7FS2ZgmjcUS3d7vA6pYVRMeay1ISQVxiSx9576cFyZD1H557t5A/A12HLvdsUqm5s
-         huLQ==
+        bh=qCNk7jGS6fXZhR+wJHi6PJiI81tLPz6mSH4iNJk9wHU=;
+        b=iH+x4G33OxF2msvjSWRDt+jRNKLQkPKBzkRfhoJzWrr8UpQHHVCUH4ztr5DoS/I8i7
+         2vdas1S2pdEENohZPeprxnWb/W2zbABbS5Hiaya1jopJtewj85c0UeKQvyV6glGNZUqw
+         +1kvYGkZZWC6ogEBVxo3+m/zA0X+cFFzkURlgqYrbd/UnHUgVq2ZwpbiCgmiMRCLzRKr
+         g4XXTvFLB14he0oQEuYSKWU53yygnigjOkd+gebftVDb2txam4A9dTq4D/I3Sk7JqM2y
+         SayWsfRpUhIdz6ONRGATZm7LwGXxMuUZkvrdmbEl4wqcjDno95/lVkcFTtPCt0y1UCtv
+         ndLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796572383; x=1797177183;
+        d=1e100.net; s=20260707; t=1796572384; x=1797177184;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dLOsAGMzlZdjFc4PSFUcIx5evH1mAfu9X4mBAFJ2xkc=;
-        b=SCv6bUJCV5FTYOBiUjOKoKRPvBWUTsopQkvMKTqSK9wQBEjTmX5aBboiF+T3tFSJsI
-         t59htoR8X76ZX8MKDixLqCTKxGwNkoRxnUyGtrnMzy/D/RxgsYwifcdz/ZAgt+73YYKe
-         MGVkTs7sHsX8/3FIOTK37N8JhvpqL1V7Uj6dOxhgsDsW2EMPyC/frjOD83URgcoylhRy
-         omQM4BvZpQLqHYeIawfjQxETI65wPKF4KzjZbBUj+BfvOYzLSUR03zsvbHUJG8dB6gE5
-         1HSdZwcwep5c6wQJHTSPT7wk0ez5kuALO5ql77kOsqKfBIA24mMYAbk5wd5KUKXdInSd
-         JDig==
-X-Forwarded-Encrypted: i=1; AL+hErEAtVQ334M8VlipOqe+8gTmDhoYhvQ+xq8+yMYrGi34NEzdQc9K40KCT9JzlZxnvBQ72ENKRb/elIxN@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VEOjLiTpiJNHqTK/LY2KCh+6uNAn2OeEpuFOq9vDpVStUmFiI
-	W0aT09pMilxWU6G74nsMMqd/Pss2gioaytTG7Y6M0C+3B/adCTKrhjjV
-X-Gm-Gg: AZFdTZdE0i5TD30par20zJet94QZpLUTp9yb1TKF+IIReYq3CYAxN4EEWC4B4Trb+R3
-	GU2V+gxlENhORGysWOSg10qN9hf0i5AzFfYwilczlALM3ia+6vslSMAbhGWYsWzlfx4mv1R0y4j
-	uUGg/oQoSQiuGkxxnISfKoC9WwTYJ36f7U9cQ5F8kCO8Dy5q3C6QJQJeM7X4mjV6keC7h1uwaEz
-	n3uMe5hBvzedPVemeiuoF9ifPrva94XlPCNq1oDK+HUGe8ffgyg5tYrinsd87uO1arLCK9dIcEL
-	qfeZ/+ZtoJbgSI1HZpRBlrld5FgEBAggza9UlP9U73z37klf1O32se6sEw/3E4NkzFMZp24TvrL
-	xiooQZPOZ5lT5ANd0SRmO/0bYPpYb/9MjJXV/CzH2bkDaiuRCcFFrbLehz6thzFhUoWEHXYvNqU
-	GFPFMJLu3Nv8zl2R66rgohTemdAUlqnZy7IWxozSFUdGSMYcn6Zh1lMNAS/JSW+PoEL/4WuAVZh
-	MigWcULcCBlz4SYfxjnOfSObsrfI/cG376CsJu42kRf9vviftKsNHlGyki0agZlQ8YewMTOkT7/
-	9ba9+Z6xTsqnC/4evyl6jPl5XzsL5EBCkPC8t1iqzxdnaY8eSdL7zs0UQb4gqstM3Yt4+YlyCg/
-	U62ARrh+oaaGZpDPDXfMmmoPFE/wLkR9WABsUPIrc
-X-Received: by 2002:a05:7023:a5b:10b0:1b5:92d7:4c38 with SMTP id a92af1059eb24-1b5d726ec1fmr7047323c88.37.1796572382963;
-        Sun, 06 Dec 2026 07:53:02 -0800 (PST)
+        bh=qCNk7jGS6fXZhR+wJHi6PJiI81tLPz6mSH4iNJk9wHU=;
+        b=msDSOkAeYbXoq91Z3Wa/b86IidZJX+UhqOESL5UQ5GfSwo89g/8KPk7dRqvy8uONxV
+         K7NPw5wtOFIUUZkrskBebyImZ3XBjMiHCES99HoMk0grMZOfnjKSZ44EJPIbDU5CVmmq
+         eJyDKZ2n0ohyIcwOsiQ3N0DilcikGMBpHrfYrNfMfeBzyzDDoJKQ28hPyFVtIQCBStZk
+         8hzN66GcEE0Ii/p522c2fJpy6RG8Q1dmEUwn8FXH0wzuN4045+u/fnyzuV1BXMJSCADj
+         e4Cu3SedD8vd86tKVqtFAkJMKx2OHlI0upXa1cvLbdw9uDcZO+3eqo4DTKF2QEKme9Pi
+         fWLw==
+X-Forwarded-Encrypted: i=1; AL+hErG3OG8P5hM4dqd3ytiKIrPkK1pZWBx7bWpYq4vjPywx9e70K7/huVxV5+pogQWr6VI0nBfxWQYmPCuS@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6ZlCIaawH/mldq3BN8Gmn32qU21DlzTakSdFT1kn4+F6j+qY2
+	392D2ROLEAsK/4uNpDrQ0frIxRv4qicJsaWEwxBLJ3mcenNKjYCru07KO19GZxHw41NGUA==
+X-Gm-Gg: AZFdTZdn7jAdXKriDCt6rt4QnJ8tD/7G10c8dZim6ixswRY9trL74SexgZ3mqBJPhVO
+	ylLeBq8xtqfkgUH3MkAAT+cwr5TtmHH98k1PrnToPydj0KlCHe7ZddH+Mb+5UYkEa5X1twXYfjJ
+	S5dzRmrkwBnC69CUdolT7jmVrL00KIzcybFAlxhi6vZsdYw3x/o+thTnXOVc9yBlFMCecFGBk1M
+	L2+AOsfzogxTMlgYyJxka/DSuZpJZnT9dadman89x1LsfitFg3E9FJCzs18Wm87kf9Jq2kEF52U
+	W5xAGPQsXDROriwyHYBtwHSe31Ox2txZTH3nI7u05xzheOAqYwWDfOXcdnQbXPctIlHpUrqVEd8
+	OVJ05Vnr1Rk+ylIRQPhHygXmqOZkyu0VyuWnYXDMpysHgQjIZOJv+L2P9DpZTfd+cY8lKUyPDvN
+	cOIWdimvPnNf2Qpti/6DvOXZKWHYQm3Ne6HBrQtl9lSpwjaYKOhS+Ka/jZ3cbDmyel1VYB/Y0X9
+	NVRHRNQIHJWkA5VLADigCLLTfScbaH1Ekooi6XL/jtOAUCIEk8RI6e2lAX746pAdituGjlHpjRU
+	YBRiFsCcEIbwL54HDQBn0KBRzgS76RPee8Z8Rfc+qqfDrCyMjSLTnx5ixbFAd+zf4qQizatki+S
+	mHXzIpkOKeo4mIDGHxCCUmFQ4JbfMMKPj5WFl+8Rxgw==
+X-Received: by 2002:a05:7022:150a:b0:14d:c7ae:85dd with SMTP id a92af1059eb24-1b5e6645a46mr3447600c88.7.1796572383831;
+        Sun, 06 Dec 2026 07:53:03 -0800 (PST)
 Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm26652715c88.2.2026.12.06.07.53.02
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm26652715c88.2.2026.12.06.07.53.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:53:02 -0800 (PST)
+        Sun, 06 Dec 2026 07:53:03 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: linkinjeon@kernel.org
 Cc: senozhatsky@chromium.org,
@@ -90,9 +90,9 @@ Cc: senozhatsky@chromium.org,
 	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dennylin0707@gmail.com
-Subject: [PATCH v4 1/2] ksmbd: require read permission for FILE_EXECUTE in maximal access
-Date: Sun,  6 Dec 2026 15:52:53 +0000
-Message-ID: <20261206155254.47001-2-dennylin0707@gmail.com>
+Subject: [PATCH v4 2/2] ksmbd: refuse to open an append-only file for writing without O_APPEND
+Date: Sun,  6 Dec 2026 15:52:54 +0000
+Message-ID: <20261206155254.47001-3-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261206155254.47001-1-dennylin0707@gmail.com>
 References: <20261206155254.47001-1-dennylin0707@gmail.com>
@@ -107,54 +107,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ksmbd_vfs_query_maximal_access() adds FILE_EXECUTE to the maximal
-access when the inode grants execute permission, whether or not it
-grants read permission.
+smb2_open() opens the file with dentry_open(), which does not go through
+may_open(). inode_permission() refuses write access to an immutable
+inode, but nothing looks at S_APPEND. A client that has write permission
+on an append-only file can open it for writing and overwrite the data
+that is already there, which open(2) on the server and nfsd do not
+allow.
 
-smb2_open() does not call inode_permission() for a MAXIMUM_ALLOWED open
-of a file that has no stored NT ACL, and smb2_create_open_flags() opens
-the file O_RDONLY when the access has no write bits. smb2_read() accepts
-FILE_READ_ATTRIBUTES and ksmbd_vfs_read() accepts FILE_EXECUTE, so a
-READ on that handle returns the file data.
+Refuse the open like may_open() does, when the file is opened for
+writing without O_APPEND or the create disposition asks to overwrite
+it. smb2_create_open_flags() also selects O_WRONLY or O_RDWR for
+FILE_WRITE_EA and FILE_WRITE_ATTRIBUTES, so these opens are refused
+too.
 
-A client can therefore read a file on which the session user has only
-execute permission. A file owned by root with mode 0611 is opened with
-MAXIMUM_ALLOWED by uid 1000, the granted access is 0x001300a0, and READ
-returns the content. An open of the same file that asks for
-FILE_READ_DATA or for FILE_EXECUTE gets STATUS_ACCESS_DENIED.
+An open with MAXIMUM_ALLOWED is granted the write rights that the
+permission bits or the stored DACL allow and would be refused as well.
+Leave the write rights that the client did not ask for explicitly out
+of the access granted to such an open, so that it gets a handle for
+reading. An open that had no read access was write-only and could not
+read the file. Without the write rights it is opened read-only, and
+ksmbd reads through FILE_EXECUTE too, so drop FILE_EXECUTE from such an
+open as well. Refuse the open when no access is left. The maximal access
+returned in the MxAc create context is not changed.
 
-An open that asks for FILE_EXECUTE is opened O_RDONLY and needs read
-permission. Do the same for the maximal access and add FILE_EXECUTE for
-a file only when read permission is granted too, as smb_check_perm_dacl()
-does for a stored DACL. Directories are left alone: FILE_EXECUTE is
-FILE_TRAVERSE there, and a listing needs FILE_LIST_DIRECTORY.
+Directories are left alone: an append-only directory still takes new
+entries.
 
-The MxAc create context reports the same maximal access, so it no
-longer has FILE_EXECUTE for such a file either.
-
-Fixes: f44158485826 ("cifsd: add file operations")
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
-New in v4.
+Changes in v4:
+- Drop FILE_EXECUTE together with the write rights of a MAXIMUM_ALLOWED
+  open that has no read access. In v3 such an open went from write-only
+  to read-only and a READ through FILE_EXECUTE returned the data. That
+  was the case for a user who may write and execute the file but not
+  read it, and for a stored DACL that grants write and execute rights
+  but not FILE_READ_DATA.
 
- fs/smb/server/vfs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+v3: https://lore.kernel.org/linux-cifs/20261204211104.93304-1-dennylin0707@gmail.com/
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index dd0b4ee549a6..30a1c9c7a879 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -140,7 +140,8 @@ void ksmbd_vfs_query_maximal_access(const struct mnt_idmap *idmap,
- 	if (!inode_permission(idmap, d_inode(dentry), MAY_OPEN | MAY_READ))
- 		*daccess |= FILE_READ_DATA_LE | FILE_READ_EA_LE;
+Changes in v3:
+- Refuse a MAXIMUM_ALLOWED open that is left with no access. With a
+  stored DACL that grants only write rights the open used to succeed
+  with an empty access mask.
+- Rebase on ksmbd-for-next.
+
+A POSIX open that asks for FILE_APPEND_DATA together with other write
+rights is opened with O_APPEND and keeps those rights. FSCTL_SET_SPARSE
+on such a handle appends zeroes to the file. That is the same without
+this patch, also for a file that is not append-only, and the data that
+is already in the file is not changed, so it is not handled here.
+
+v2: https://lore.kernel.org/linux-cifs/20261121182313.43201-1-dennylin0707@gmail.com/
+
+Changes in v2:
+- Refuse every open for writing without O_APPEND, not only the ones
+  that ask for FILE_WRITE_DATA or FILE_APPEND_DATA. A handle opened for
+  FILE_WRITE_ATTRIBUTES could still reach kernel_write() through
+  FSCTL_SET_SPARSE.
+- Refuse an overwrite disposition up front. The truncating ones used to
+  fail in vfs_truncate() after the oplocks were broken, with
+  STATUS_SHARING_VIOLATION.
+- Drop the write rights of a MAXIMUM_ALLOWED open in smb2_open()
+  instead of ksmbd_vfs_query_maximal_access(), so that a file with a
+  stored DACL is covered too and the MxAc reply stays as it is.
+- Keep the rights the client asked for next to MAXIMUM_ALLOWED. A POSIX
+  open for MAXIMUM_ALLOWED | FILE_APPEND_DATA can append again, as
+  reported by Ian Bridges.
+
+v1: https://lore.kernel.org/linux-cifs/20261120071553.28739-1-dennylin0707@gmail.com/
+
+ fs/smb/server/smb2pdu.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index a5142cfcaccb..f2b245759a3d 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -5168,6 +5168,21 @@ int smb2_open(struct ksmbd_work *work)
+ 		maximal_access = daccess;
+ 	}
  
--	if (!inode_permission(idmap, d_inode(dentry), MAY_OPEN | MAY_EXEC))
-+	if (!inode_permission(idmap, d_inode(dentry), MAY_OPEN | MAY_EXEC) &&
-+	    (S_ISDIR(d_inode(dentry)->i_mode) || (*daccess & FILE_READ_DATA_LE)))
- 		*daccess |= FILE_EXECUTE_LE;
++	if (req->DesiredAccess & FILE_MAXIMAL_ACCESS_LE && file_present &&
++	    IS_APPEND(d_inode(path.dentry)) &&
++	    !S_ISDIR(d_inode(path.dentry)->i_mode)) {
++		__le32 asked = smb_map_generic_desired_access(req->DesiredAccess);
++		__le32 dropped = daccess & FILE_WRITE_DESIRE_ACCESS_LE & ~asked;
++
++		daccess &= ~dropped;
++		if (dropped && !(daccess & FILE_READ_DESIRED_ACCESS_LE))
++			daccess &= ~FILE_EXECUTE_LE;
++		if (!daccess) {
++			rc = -EACCES;
++			goto err_out;
++		}
++	}
++
+ 	/* MAXIMUM_ALLOWED may not have granted the requested DELETE */
+ 	if (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE &&
+ 	    !(daccess & FILE_DELETE_LE)) {
+@@ -5262,6 +5277,19 @@ int smb2_open(struct ksmbd_work *work)
+ 		goto err_out;
+ 	}
  
- 	parent = dget_parent(dentry);
++	if (IS_APPEND(d_inode(path.dentry)) &&
++	    !S_ISDIR(d_inode(path.dentry)->i_mode)) {
++		if ((open_flags & O_ACCMODE) != O_RDONLY &&
++		    !(open_flags & O_APPEND)) {
++			rc = -EACCES;
++			goto err_out;
++		}
++		if (open_flags & O_TRUNC) {
++			rc = -EACCES;
++			goto err_out;
++		}
++	}
++
+ 	rc = 0;
+ 	filp = dentry_open(&path, open_flags, current_cred());
+ 	if (IS_ERR(filp)) {
 -- 
 2.43.0
 
