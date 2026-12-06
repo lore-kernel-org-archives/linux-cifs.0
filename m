@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538673;
-	b=hKbbumRcY0GMGhdw3baHDQ6L/2jZMD2k+BJNeTWN70quWpnlArYMOiOb6p8PN28zwOc6
-	 FPYYPX58KbRQEQl637qryZbUgt74Xxsw5bRAA0mR36RFdhSxdMeChmU07R13SV7FJRrGd
-	 sD71nC2HzILZTXjyiZ/ClVK78mDJpo0hG1wf2UlmkKYJ+I8dIdNRdDyZqZcFt3Cf7HBoq
-	 f2J7mXxAVEcBj55ARnMhUD3ljKWoqrNmKVq2L9CDhZYOdqdWiSnlWfCJy0KYLhqYYKvtK
-	 yMbqBXj23Kz3HgGsRsvStkkDG1cH/QKp/3//nx4ZBwvZsAt9HBV3Q8e9+pB85VOMX7A==
+	t=1796538816;
+	b=2xhVZ/fYjOwX+D8OJy1fFaa77P0LS1NghXaW0EvBmZa24BzQUpSwOnH/h57rI1F0SKiH
+	 ya88qbUwJDZefRQ6GH6jXQvdP/tmneKWVk/+uJpQwVyATEwlF+CbEb2fAubvswZwgWhsl
+	 vMUGWQwA0p3qk3T7QFLKVDbgaJbgLSdqEt6XuxAqDMPWbsjg45CYOhW0xsDgcc83HhQxk
+	 pDuv6tDxWofmWkYpebUEqOGa0enX6O9BrztOsl8yrSWdnSm0uAkTI9ahxMsC2xIoMNXEp
+	 FN59EURJHamE3Ihce2I/nR26vl1OmPuCZ+9gxHqubO6xFVEfr39SObYqGBXVLRJsJGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538816;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=krM3fVTITRcal91cQAMM3tGbJvCaUavd8X2UbasAH5w=;
-	b=iZF4RHwdTYmI2+ll1LjMRGw4cXo+NO203Mwn7Kv7fj+mVuS1EYJL6zc2c9AHwWao2+aU
-	 3vFTKMpVPufXQShtgAChdqUb0di0U2LxHGe4o/KUmW6e4dzLIQcdpeoEGjpzYzcT21pci
-	 RyM5OkXwOrC6VSF/A12721DnHTFxpM/z9Itwh4XjC6JjCMGqIFmVg51KYr4W8P/OFxB0m
-	 L6rA/uo22tPJCO/MgnKbhUTL33rCvnrp30QSF1rWv+Mca0xFMv7vJoWQfTT6u8g/uCcsw
-	 poT/Xwkgd89sLgsn0kdGTAlVjL+miUoNIBHkgWciuvzvFJL2XebIjcUTHGmNx2w0lhg==
+	bh=9jtl5Zm6sNxCGg/lqUnDl+g6FXF+yv5WeBejHLy2bHA=;
+	b=Q4RSrakKeGKTJCI/yT2R/ejQsMiWT2xC3S42ymWZHnhSAvsKC8vWJirkO1uyNZm/M28F
+	 own9l4Zcchy8Jmxle2pUjYfylDHz2wM4uaEjSBruv96xKmd+rwsJ4QCagX9pK3EmT2zHN
+	 U0JVRCmfIZfXxDcdAdOrBRCKFjozpI/B5YSJynTyh1WvSl0wbY8TLbhAGAXfeH7bnh0AS
+	 E3a8uO76am1RdITPxH66+D/pS25K7uIWDDj5bauonR4IDHlUqLr6XYXpJ5HA2haI8/Loj
+	 vdFdHJnlAXix8Z7YIW9SEDeIl7yLF8k8WbXW3z3LIw1cIrbi1SfZKuSI2tVc83DjK3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU3QGfjS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtsC2lWc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3751F606A31F
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 06:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B99606A31F
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 06:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU3QGfjS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C621F00A12
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 06:31:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtsC2lWc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B73061F00A13
+	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 06:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796538672;
-	bh=krM3fVTITRcal91cQAMM3tGbJvCaUavd8X2UbasAH5w=;
+	s=k20260515; t=1796538815;
+	bh=9jtl5Zm6sNxCGg/lqUnDl+g6FXF+yv5WeBejHLy2bHA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cU3QGfjSKKJlfSBRRxXgd4KWovJOLPwdXn1wBVuJ7Vp7tLLQHLLdT6GaoepyawyuP
-	 wX8w6ievumXIJTGf7g/dQ7m1WQKj8QtP7A0T5BLq/oT/Ud9pjCXJS9znJufamLsY3c
-	 MUdpY0hYvd54PnbjCyXn7W2TgbbIs3L6wnzeot5coNf9PpZUIwBDbYO1IvB5xZSBar
-	 R3jqVJNHPuBNj8gyoMorfRjjR/HsZg/H8+75yKGjnt6dTWnFahtDxfn5gE2vIZKWUv
-	 JMtDwq5PX7PrrFvzOBhkuK9fytP+Ncz9yVmSJJv6Wkmd2fbFB2oJFBonaeaatunFSU
-	 +LshrCwwppYJA==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so2815977a12.2
-        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 22:31:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErESvWBBffckZljcOqtG8dYjdGvCnRk5hYjDDurq4xVlabrHPCDDNqD9xmuwssk3iXqehGqcqAWOxLVN@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbCzlnaYE0L+n4Q17vJ5AiJgplufGoioAw4dHzELx063YOibhn
-	rM0icXYOQLDJ9FVOHMwe7g08qKgiMQ+IuP9CSAOnxMlZ/Ubh50WxuoRahYbfXVUB4wRQ6AtYR8x
-	mrkwi2AGWdtYbCoDITf2/mf6uGgqZ5+0=
-X-Received: by 2002:a05:6402:4598:b0:6b7:c9d3:f3d with SMTP id
- 4fb4d7f45d1cf-6bcc0c584a0mr3856966a12.15.1796538671289; Sat, 05 Dec 2026
- 22:31:11 -0800 (PST)
+	b=KtsC2lWcN0t90mR2iXqq1k9iv5KoBoKfzMThXqnZPUzNTvS+Eo3c5sJhCXXXrr+HO
+	 Kw6DqetCit7QE3Aoma99SXasRywNLsN1Qk+eiQ82v/tWhLb32zI4y8juYwSYRUtC/k
+	 f/QPShXdjnvRtmt9VEhWvZovD85y96EPnrqDLBNuhvNsrZ5rQYmerLkguksDCn9DXL
+	 fSOfbSzcoBrTrxPsalDqued27sW+uwBbP1bGvsszt6bGX3xRNZZcKKHFXIWb6UKPSH
+	 XnJw2CP1IChJN+wCrscbuwz07L1QdSyG24yIoZ3DI/TLCgEi+zKLiWBGwgyaEjiLGI
+	 1H5cqgBSd0vsg==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5329af5fa7so150263566b.0
+        for <linux-cifs@vger.kernel.org>; Sat, 05 Dec 2026 22:33:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGOu8NdGOMaYeAAP9/6/68ixNYO6YEAXeaGey0SjUD7v0hpaIN78aDXAG3Q+8MX73F8c1hsiVzi5VKm@vger.kernel.org
+X-Gm-Message-State: AB4q+uFs9BKLlSQGNLLk+nZu5FgBBSspYTLXoV+9twJ0u2sUSfM5+hHH
+	OcPlyheF3uf8mIFUc8gxtDhLgyM2Is71fWoSeC+j+KlADw30PHbtykkAa8iesJD+JGXtnbI6OCs
+	VzYI1JLmZDPgCUWhEI3Coi10pS+/g8Jw=
+X-Received: by 2002:a05:6402:234c:b0:6ba:6fe2:d9c7 with SMTP id
+ 4fb4d7f45d1cf-6bcc1641d03mr3521229a12.17.1796538814436; Sat, 05 Dec 2026
+ 22:33:34 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,52 +59,48 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204211104.93304-1-dennylin0707@gmail.com>
-In-Reply-To: <20261204211104.93304-1-dennylin0707@gmail.com>
+References: <cover.1796365947.git.research@rootsys.at>
+In-Reply-To: <cover.1796365947.git.research@rootsys.at>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 6 Dec 2026 15:30:58 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_pxKXt0a8QJxP6nrorbaO_dg_5bSePpPN5_1oNJ+fDsg@mail.gmail.com>
-X-Gm-Features: Aa3M54pJZzVvdnFBD25Rm3aLKAtKHDkDlSzXi1ber7BbGcZGTfsIGhdviaZDv48
-Message-ID: <CAKYAXd_pxKXt0a8QJxP6nrorbaO_dg_5bSePpPN5_1oNJ+fDsg@mail.gmail.com>
-Subject: Re: [PATCH v3] ksmbd: refuse to open an append-only file for writing
- without O_APPEND
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	hyc.lee@gmail.com, lsahlber@redhat.com, icb@fastmail.org, 
-	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 6 Dec 2026 15:33:22 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_Oosp7h9H+OoYetPDZjKcjiyFehBoo4xMi6oAqwEDOyA@mail.gmail.com>
+X-Gm-Features: Aa3M54randSEsbQwehHWgB0bLdR8gd6A5QmE-RexWP-ESdE6EMqHdrDTSc6OJO4
+Message-ID: <CAKYAXd_Oosp7h9H+OoYetPDZjKcjiyFehBoo4xMi6oAqwEDOyA@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] ksmbd: enforce mandatory signing and encryption on requests
+To: RootSys GmbH Research <team@rootsys.at>
+Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>, Ian Bridges <icb@fastmail.org>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	RootSys GmbH Research <research@rootsys.at>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 6:11=E2=80=AFAM Hungyu Lin <dennylin0707@gmail.com> =
-wrote:
+On Fri, Dec 4, 2026 at 3:53=E2=80=AFPM RootSys GmbH Research <team@rootsys.=
+at> wrote:
 >
-> smb2_open() opens the file with dentry_open(), which does not go through
-> may_open(). inode_permission() refuses write access to an immutable
-> inode, but nothing looks at S_APPEND. A client that has write permission
-> on an append-only file can open it for writing and overwrite the data
-> that is already there, which open(2) on the server and nfsd do not
-> allow.
+> From: RootSys GmbH Research <research@rootsys.at>
 >
-> Refuse the open like may_open() does, when the file is opened for
-> writing without O_APPEND or the create disposition asks to overwrite
-> it. smb2_create_open_flags() also selects O_WRONLY or O_RDWR for
-> FILE_WRITE_EA and FILE_WRITE_ATTRIBUTES, so these opens are refused
-> too.
+> ksmbd does not enforce "server signing =3D mandatory" or "smb3 encryption=
+ =3D
+> mandatory" on requests once a client has offered a cipher in NEGOTIATE,
+> which the Linux and current Windows clients always do. sess->sign is
+> cleared for such sessions, and the gate added by 2bebf2470af1 ("ksmbd:
+> enforce signing required by the session") only looks at sess->sign, so
+> an unsigned plaintext request is executed on a session that requires
+> signing, and a plaintext request on a session that was told
+> SMB2_SESSION_FLAG_ENCRYPT_DATA. A client that cannot encrypt gets a
+> plaintext session even with mandatory encryption, and so does a
+> SESSION_SETUP that sets SMB2_SESSION_REQ_FLAG_BINDING without a
+> SessionId. On SMB 3.0 and 3.0.2, one client's SMB2_GLOBAL_CAP_ENCRYPTION
+> is ORed into the static per-dialect table and changes how every later
+> session of that dialect is set up, until the module is reloaded.
 >
-> An open with MAXIMUM_ALLOWED is granted the write rights that the
-> permission bits or the stored DACL allow and would be refused as well.
-> Leave the write rights that the client did not ask for explicitly out
-> of the access granted to such an open, so that it gets a handle for
-> reading, and refuse the open when no access is left. The maximal access
-> returned in the MxAc create context is not changed.
->
-> Directories are left alone: an append-only directory still takes new
-> entries.
->
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Can you check Sashiko's review comments ?
-https://sashiko.dev/#/patchset/20261204211104.93304-1-dennylin0707%40gmail.=
-com
+> The consequence is that a man-in-the-middle between a client and ksmbd
+> can inject requests into an authenticated session and have them run
+> with the victim's credentials, and that an NTLM relay to ksmbd is not
+> stopped by either setting, which is what the two settings exist for.
+Please check sashiko's review comments.
+
+https://sashiko.dev/#/patchset/cover.1796365947.git.research%40rootsys.at
+
 Thanks.
