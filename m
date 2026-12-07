@@ -1,128 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614181;
-	b=kNj2AT5WexIvyHGXst1HfR0SpNW003L1aBgt3G4KaR/xs85LCCY0MGLD4MBph/szyQwQ
-	 qEcQ+V8Fh4k9N0fBojaRSb3ceid7qXL+mle717+uS4u9q2SPfzCH/JLpI+lLtKD9rl26D
-	 bTnUnfcK1lhkYu5Ls9T/gwTNr56gA7cAV57CLnlPeQcrSsk5RuEcyuuKR7N04Eho9mfgF
-	 RZlQRDaLz8BuuVWaTzr19NdS0zxEu84Q/Zt97GdOQPUXLzYeFsSFS5g7A7FxJ8Hee8/kt
-	 QonLj7KH0l8m+7mrplGngIXPpD6GeHMzvxxP3C/9oRjK7ZleJznc+4XlY/7gWmHmq6A==
+	t=1796625473;
+	b=OBI5KZmYbvDDQxpWUuu7etVYzpBW6tAt0w5HBeqQoEa5hb7wU9hRf5Kc2BDorrovBji/
+	 ydZv4HD19kOmpm1C2j+f9Dbjh6kCaTtRdsAUyHrj7njGFrRjS3ydpwuZwSjA430nR+3pZ
+	 Jrfnu+gG2jTHs/IqlX/tA61h+cVzhdpzpP709mPDalrdFkanf9/nQTJ56uASnsWAfdudT
+	 L9EjQ4XGvK6sBFGCYM1JEMb5zXcWYZlPBniyAODeJ7bThbuaQrJX6U+XaCz3B0cdmih7X
+	 gdb00/7b04NZUis3LX6FO2ljEIqCzJ4csGLUpFHw19WEScv+RsYnfV5Fj5dNzTT/P+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614181;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=KW1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=;
-	b=zNb/FySWr6CNICrLacXIAszqojQiVbIUbygeWkvrnMMMQIOo0F3Z/C8+r3n9AG36JGdj
-	 lBfHP/+PuDUP9susj9iaRQCjmGo0UZ7/qIiY6c3gUY2BU8yNnB4uavQqyud6Et/sYP1zv
-	 uPTTG54mLZEXUfCZA8CExgHtZZ/hAmw7cqlZNpODqxPbXw1r/DvL58x81e9VVO1Kgco5S
-	 03d5mopMFxpThu/Z2YJn9IdVxrN1Jbde4e4kCqtWFBdlN72v0nQSfUURh+7JktUppOQlI
-	 BkOedICToa2W2VV3ZCZ9TTzriXSxe2oCaQdwcx0LmG2htcGSiwCCI7+cXtld0YFWCEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625473;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gMmRPqz0HjZYfYZHEzseBNmXSzwwnMhbt/7fs08hLRY=;
+	b=2E2mRV9Yc3zO6bsq0y5vC+vWjlfkf9Rh64UU+vBzrQraE4qBgM/AwsFbGjG1CFdSt1mS
+	 StdqvY/ykPgBq8NO0wUGKXl80aU2uU+21Azav9AuzNB4HCrjBOSxOysFU4VJ/XwTGShWu
+	 cPiVrUHpssFaSEdjh58grDF5n9idafoqXzW1JDVIB+4RAcdFXgJxKm+5ofUJYUMEdVQWX
+	 wTfxz9uauFX3V7WWOTgi8d2/Fbzad35gx6VDiaS8nnnZA20sGVfweQ7y4m2LCZNnSqs13
+	 ksE5573hz6F9xc2zmqvbJU8NoPnPkD7QU6UW0rDOr40wvwgaGZPhj3i9mkU1S54X5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=c2PWDzG1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iQies2sv;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKz5Pr1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4B6606A31F
-	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 03:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4B6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD32606A31D
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=c2PWDzG1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iQies2sv
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 318C3140019B
-	for <linux-cifs@vger.kernel.org>; Sun,  6 Dec 2026 22:29:40 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 22:29:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796614180; x=
-	1796700580; bh=KW1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=; b=c
-	2PWDzG13v8ExgTPKMLC+xsyCD7bMq16Z/DXVApicFIn1YzLJcjK0g669GJbRsQW7
-	jOiAfq65VTGtb3Wtc9EvNIOrTNOq13UDzHD95kHDvTj02tT/LatnUk182fnLD+mu
-	mVmaD7+WZtoj5vlNrShbvI9vt39ukthnpyr+b58/QM3zUUgqb9LYQDQz61/8ec3+
-	DX/xMAbra4yM1vcsnWy2yKjCITpP7Pri9i5hS8ETCSXKWnt4N9kGbnpJYFTszaby
-	nVefgXEgdkis7B+tFz0Akj8e9X1PetDzIsSux2FzP2V6YhNXlzK7fSn0hpb09Y/h
-	txfJ7dw/kYufhRbEGtTmQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796614180; x=1796700580; bh=K
-	W1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=; b=iQies2sv33g1hMmXc
-	v1CUy8idyH2kgUTTHRFZOcXzhtgldH+4gXt3HTV+cOagf9MPQs6wTQAMSoCfHMGd
-	eHSzF8CzNaDlOyftqbMhQtCmA3RoxdP/Gkmyew69tkVyecWMs9sx0z7aZDp0Z2+I
-	r0YYZTgEklYRTfTycKewUVY5A6GNcOglWBawae7c4B5FF58V3cOn79Ox5/VKhP1D
-	ykF5y3o0x/BUHZ/p2kdnczqFgIF59xGehpO6zUKU5SoAgSJ4/5YYSzuGJwS4ByoK
-	1/F0JQi57/lZgSO0ELpZvALDIXkl27AKySkCy2HFXo70VA3+bP46QM6BYRiKdKl9
-	7lVPQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796614180; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:e3JsIn31WV6H+VKOPbKqakK/ayip779ENBQtKpY0V153RM+
-	rCPzXSxjdJ4dAdjeoO5LJT8tBqv7Cn5bZrE80TmpIZMYEazm4Mjz2zcrKR24jf6p
-	74pkJwn+lRQ1GFtwhDZlHS9PuGVnRrGJol2BZTTAPuPdkwaJZmL4STyXKW7lg6k+
-	b42+6oA5nuvI8e7fCpLmZ3CkmktRL9mF9VKWH/8wHzBjDg0qV9iyBFX5LsBfcpl4
-	XWjLQKQC2XrMZGwTeqKncAdAfVnt9pn//GXW1BEtJ0fc+dilEnQnSn7BpVbQaGer
-	E3JApJIRpL48UQ60qoOteSl+d9wwD3HqD4vA/BQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:n9r+duh5whTiVLnLxnFFPC8xxJhEFI5+clPV06VAwyo=:aW3GBxfqa4JkBLd2+YP3jIz+r8fruy+11rTKbGOCdNg=;
-X-ME-Sender: <xms:IygWaw_4edb6TE9HOh6bfjz-QhBGF0C6I7WndPi6dUVyh-MOpLEfgg>
-    <xme:IygWa7wZFccuR-QR4SShem-zSZ3SOnMOmbpaucEV1KTUIaqDIvr0q_DcjFoaz4Wru
-    3Cess_QlOVsvcdqziyiDZbetlwhFnsxRaxiI1WDwErEpC2SX-dp1zg4>
-X-ME-Received: <xmr:IygWawq1iNZhuENyvjk96lZwDkYmZhXDrbyc4QeyqgzJM0NYFknxSVxwF_JpQp1J>
-X-ME-Proxy-Cause: dmFkZTFolcS2OCgQCetOdrBHZy4Ph6iRpKAjPAP78Ps++9mZlZ6OPuR7ffRmcqGDeoN0Gr
-    EKt+/ukyJUrjsVWhDZJiAofy1GuEFFs0wM6vMmvDCget2UL/G1QivGW8v4zh/YbNZ8XNf5
-    w2kTR+FTagOtZJNTGXQ2Rpicywdzk29Yta0JkDq39IC4XUCNjXp/Lx1J9AyQ6KXLMbBvU7
-    yc0C+t+7RLeYCAAM9irdRFcsVcTCp/V2kGUzYPSnMuCey0i8v8GO4SCeM3cAroZ9mRhUsu
-    H/KXjspb2xtIiTdBd/6I+ZEgr1CpLJ99GCY/khcntd2hwpiU9sE9O99fJfIXK56VNcfghL
-    v1Fxerx/acJ9026PVxmNWkmOg4QPzvr2zW+xN9uqgE31lPI16nOye3/j2I2WgjAYDpEI6E
-    2pwQC6BXh7Mh4bhTzcRF1jvWpeh20YOes5Ks5w6zucKbIOhqAp5u629Ndbv3cqI0PDrhAK
-    2StsFaGUWbGNh2dhFOHh/7viEd55DXbe3LiElBA54POLuWafbn1IclzMWQxwyQrnJUczLN
-    CdEtCbExS8JLlBqkaBsxn8lvXMyvNJDq3D771uSwPtXYeWoH5GKWFeaNF8c9tFzMrXwdcY
-    xcuK+z8F0k6UfT4nm+ZlWag5R2IshcOFkRoSE39rmWo70FSYLEZQQrqxHLSA
-X-ME-Proxy: <xmx:IygWa8qIFpVTqf0LZVFQBeiJ06-cU8EYX1UdRK58j0Tm3nm7QMrmKA>
-    <xmx:IygWawAjdpNXmP5ftGdilhNBtBQSZJHocd09tfdgMG_PK7RfDaz88Q>
-    <xmx:IygWa6v3MPNmjCreSm432XQ41t2R8ZF7eP1DCEiIwsuunx4h09C-HA>
-    <xmx:IygWa_LXe69j8Rf84bAkLfd3aTS9Vjgcu3YHLkBxuZcZXJbiAgJEGg>
-    <xmx:JCgWay2jzJboCbdBr_1HbSUVd7biWy0CUCpfhn5esn18LImKTO9HdAz1>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 22:29:38 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	hyc.lee@gmail.com,
-	lsahlber@redhat.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v4 2/2] ksmbd: refuse to open an append-only file for writing without O_APPEND
-Date: Sun,  6 Dec 2026 21:29:34 -0600
-Message-ID: <20261207032934.2517840-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206155254.47001-3-dennylin0707@gmail.com>
-References: <20261206155254.47001-1-dennylin0707@gmail.com> <20261206155254.47001-3-dennylin0707@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKz5Pr1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46441F00A07
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:37:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796625472;
+	bh=gMmRPqz0HjZYfYZHEzseBNmXSzwwnMhbt/7fs08hLRY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OjKz5Pr10b3gWJGZrqWTujI1+BfGijtsiEdznSnt5kB7aLf29bhE9j1M7Km84rVPd
+	 kxhoBZWvjzXxODQAEH6DxCV3kXKZyH3deqhZBpvOu9/glPOYQNW/tSLM7ASSrIl8aw
+	 87slSrFQLQWX8b0rnrK2IRsd5wQosL9XpI+WDy37bg3tNt95iI47H8NTAFvhmRBFbd
+	 nIGNlU7r8cR2CvIAVCSOgG1ctQHxGUZ9ilAiwXnwMjOcwAEQyrhMkgp6zLxSGdXQdp
+	 YFk7kkckNpUl4uOEfOoyIFDazhPqPI1QdHvl2k9iVoYGxCbvQsZp/TL7pS+iIWUN7k
+	 FjqpYTji/ANDg==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso3185418a12.1
+        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 22:37:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFDPnRFj+D/vBPuvFPHukw85nUvmm+GvGkjz+7T84WtYpje8/U1ZxIhDE02/LPrhp7dL2jFrCl+buP9@vger.kernel.org
+X-Gm-Message-State: AB4q+uEY5lBYKv0WuTgWn+CJegBhsWaY5L7bbCKSkX7LDGIu/8Rxe9zX
+	ujaN1XrTWAMPYn7KlMHxOYsoRdVd3tCuOutVK6ihpX6+e3Z5+rKYxv3kjBLE2qCu9LVVJUGeH6p
+	mALdTpFhfm6S+WvNr/lritFJW1sQ/A/4=
+X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id
+ 4fb4d7f45d1cf-6bcc1c0cdebmr5100749a12.31.1796625471558; Sun, 06 Dec 2026
+ 22:37:51 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -132,18 +59,57 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261206205605.1574119-1-zong.carry@gmail.com>
+In-Reply-To: <20261206205605.1574119-1-zong.carry@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 7 Dec 2026 15:37:39 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8Q=cfDWXX7vRXW4bRWRSkfh0yVoasD97dQG_SKGS2eDg@mail.gmail.com>
+X-Gm-Features: Aa3M54o_XgYYE9yWzqcV0VowMd3_uQvd3N_RVWjG18Ba_ZMnFwvd8ByNQC1FsEQ
+Message-ID: <CAKYAXd8Q=cfDWXX7vRXW4bRWRSkfh0yVoasD97dQG_SKGS2eDg@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: do not grant FILE_SHARE_DELETE in smb2_set_info_sec()
+To: Zong Cao <zong.carry@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> +		daccess &= ~dropped;
-> +		if (dropped && !(daccess & FILE_READ_DESIRED_ACCESS_LE))
-> +			daccess &= ~FILE_EXECUTE_LE;
-
-Take an append-only file with a stored DACL that gives the user
-FILE_WRITE_DATA, FILE_APPEND_DATA, FILE_EXECUTE, and
-FILE_READ_ATTRIBUTES. Without the patch, an open for MAXIMUM_ALLOWED |
-FILE_EXECUTE is granted all four rights. With the patch, it is granted
-only FILE_READ_ATTRIBUTES. Is the loss of FILE_EXECUTE an intended
-behavioral change?
-
-Thanks,
-Ian
+On Mon, Dec 7, 2026 at 5:56=E2=80=AFAM Zong Cao <zong.carry@gmail.com> wrot=
+e:
+>
+> smb2_set_info_sec() unconditionally sets FILE_SHARE_DELETE_LE on
+> fp->saccess whenever a client sends SMB2 SET_INFO with
+> SMB2_O_INFO_SECURITY.  This mutates the open handle's share mode after
+> SMB2 CREATE has already established it, silently relaxing exclusive
+> opens (ShareAccess =3D 0) so another client can subsequently open the
+> file with DELETE access without receiving STATUS_SHARING_VIOLATION.
+>
+> Furthermore, because the assignment runs before the
+> FILE_WRITE_DAC_LE / FILE_WRITE_OWNER_LE permission check added by
+> commit 44df157a1183 ("ksmbd: add a WRITE_DAC/WRITE_OWNER check to SMB2
+> SET_INFO SECURITY") and before set_info_sec() validates the security
+> descriptor, even a rejected SET_INFO(Security) request returning
+> STATUS_ACCESS_DENIED or STATUS_INVALID_PARAMETER still widens
+> fp->saccess.
+>
+> set_info_sec() operates directly on &fp->filp->f_path and does not
+> require FILE_SHARE_DELETE_LE to be added to fp->saccess.  Remove the
+> spurious share-access mutation so the share mode negotiated at CREATE
+> time is preserved.
+>
+> Reproduced the share-mode relaxation against unpatched ksmbd on
+> v7.4-rc5-gd14d00a5fea1: after client A takes an exclusive open
+> (ShareAccess =3D 0) and client B's DELETE open is rejected with
+> STATUS_SHARING_VIOLATION, client A sends SET_INFO(Security) which fails
+> with STATUS_ACCESS_DENIED (because the unconditional mutation runs before
+> the permission check), yet client B's subsequent DELETE open succeeds
+> with STATUS_SUCCESS.
+>
+> Tested against the reproducer on v7.4-rc5-gd14d00a5fea1.
+>
+> An AI assistant was used to help draft this patch and changelog.
+>
+> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zong Cao <zong.carry@gmail.com>
+Applied it with Ian's tag to #ksmbd-for-next.
+Thanks!
