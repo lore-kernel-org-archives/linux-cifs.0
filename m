@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796630549;
-	b=bCbVwTuFWZ45vU+oGRBuVWAI1HYokZKhmXyzXTLfk0JlJv/9fNoIS4a4bWUBesOVN+9V
-	 RH9krOQwtz+zOEWYHyRuOjn1ta0eMG2ahQbyqd3q1zrm6HRNWDFTefV9Lc5TcSUuQdAxS
-	 RsMsxg96NqmrmyojhGCjmc/7KekhE9QTovWQFEAMjgo/72D6zGf8Y4sF8N1GmCKuZpEvF
-	 vLXrx9ofZ5i9aSGQHhi/RJ/7tJbxOB1A1aFDD3ZFps6kd/nVSNSehauLDj+i0mwPuflWs
-	 eawOof31N/gyGIbcZxvUec5nJf+x5Ky29pseqPbRKogwcTCGDMNUcIQMs5y8PqTI7iQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630549;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	b=0LipsoohoqIH3zY2kGJ2HzHKFRNOQ9oOm524yhyHmLs3LzjiQDxrqeGGyE4MbZ8PpB/H
-	 ZBrIdFBkLlGqo1xYINQi+BNkGpr9+Lz5ku9HYGhKw2qswRgXVXs09rFm7nDSVJcd6L5f0
-	 RnXbbA/Upe8Zf5ZPPlGU8Xlys5P2y5JubdTMaSP47eiTbQ68xByuQ0LcA012AuVdCGEU/
-	 DM4MeHHaRU0BTh13OEd/dhhfdV69jvZ4xbf69055a/Nx9jqrkdiruH6NeS16whTTxDXqt
-	 Ej3RtF5QOxg80ER/gNmqya4WgTq/mYLWFQlbnvaiQ+aRgY5VkR0XIcB8eae50jovn7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyzUHdw1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796633405;
+	b=RbkMeIJZH9fOKjEKH1rdqGKRIQQDtePX3i1pHqTmySPV4aHO2dZMnz6Auabl1Y1m0Xno
+	 19gtVvmCtIWsg5REebv31pL7X1yACQWWAurTbwsqHl+55ioYFAGm18NCQfNgjTD2eHDbQ
+	 fsvFDE4HQCblpe6/vYl2Z7k6Ly1h0CYI1uoZwd/UA9/Jz+J2etE/pSlwUKuVgglaTVRBP
+	 pK5WWih8AwmeZj/bRn3bqhF3zM4qMijfo6L58HqSu/ZaglMa/MhM66a4eJYSlfmndG/yk
+	 isrKVVA/JKomSjoJgBsiAIBstqSf7lw32OBlUEx02qeEce880SxobTL9zH5Ce925hww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633405;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
+	b=lybnXVZNwtxqjH1MjZppVIOlADRIJzs0cCCiMFfjhk/ECZj+mDmfJS6uZkhF+DsWeEqS
+	 rshKx8t0o3lSFDsG0WqBvI87V81b9f45MTw5r3Lp6i9BK/fOfZEOT7aLT5DGvnAA3SJS4
+	 ukvDsoarPqoPnWHwnWJV/wSwm6yCdlm8Yk6/LlOZY8lClXs1/fVf3vqd/DJ0m4KhwWWFQ
+	 vDPWkNn5/VHNgBn5Ke+3UU7iwG0GC9isJEHVxHlcJ0+Gs/aaySNJjnMPvXc4PwOVVaBNl
+	 HW0SxRZ38W5yLh7tp2NMeVMtZbIKiGHykji8RKcEvUb8zsGS2tWdLt+KpuCZGl/bzxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0379606A321;
-	Mon,  7 Dec 2026 08:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DEA606A31D
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyzUHdw1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796630548;
-	b=GANvIE/1GTiq6l9NOIZ9bBfmbn5JN8WJGWsSL9QQ+Ri6ntzaAOXkAtc96H9LyMDDBU5C
-	 DnXVZLN8ErT52HTLBzhI2DlI2yhCbcU5Ie79xFgcoct4NrWaIz2Rz/Azz9i4eVMQiJl5R
-	 w5h8hE0XRHl7UXLiraMXix63CEdsZOSem4q1hXHxga2g3YPFLkfqfSVolYqLzhV2lWiZr
-	 R4mUvBkzsbjrkVXLciLiPg99J6p9qc7hAPZ1ksjYa4jGz8ySNRhk11zB3k0732RabVYGJ
-	 dzro2QUNBx+mFv0TYNqMzc6ok0uDL8QBD6yF0oBiwr2hWSQvQqnN5XjRUKljTbJY6Rg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796630548;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	b=tQre/p7sSncfiD08G76e+zN97CgKDbA0TyNMJNep4PmQHIPMlKi99tT0IXQ37h4ChJOa
-	 BPBWx8q44Ce/p+NbbC7KI9sBHNxdlysry98WrWxDUDPqNcuyFHc45qmK65QLnFRBcktHX
-	 DXz4dsF4N0vM9vWCO9/Cn/1ddwVlZYIs52WooFWG3XYhLt3Y5r6vXO3IdtWEUD8FaZyqv
-	 fTeSY0rRaWxQGuUb3XkxBqUb8zxZ9JeJlts+1HC5Iz7q3OlzHHFP4pr5K+tLaIa2p+MF8
-	 +OX5RoTWJ7D8b5MYgkse68HTzjf3GwzDNQ5P3kQVJS6lh3TbONqGfm6s5s0IeqlI9Ug==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5A0621F00A11;
-	Mon,  7 Dec 2026 08:02:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1NXtkB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDF81F00A10
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796630548;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kyzUHdw1WH0c1Shlt0FtkUqF5g1YmFoKJ5846X3nRU73/MTXjPdGdYrtWJWejmXxP
-	 LTRIVXRvJN0dcB1ouMQV6jvWWnXz6zFAK4P2oRXZGv0rdLa2P3QuVceNzdkHMIltO0
-	 KLbxaWQ6/T6ocEyOpQN4Q5QZgyRvBn0LjyuQRuvdWV/16v7ck/l9+J0+/QdiFIRFW9
-	 GPzx0AQNK1zVcNNM9TSF57NSbOFtq3Qjhzj1MulgUGILj9Pfq/L6hyk2WWyt59FSW/
-	 jbKnbHWLz2AeUC9aUbfkyQ0qma0T3Rk/LllH5Oi+rQSTD40jmqD7rpoQg82CIu6RpI
-	 dEW8iu/r2daJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE2EC50BA4;
-	Mon,  7 Dec 2026 08:02:26 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Mon, 07 Dec 2026 08:02:26 +0000
-Subject: [PATCH v4] ksmbd: build a response when the connection state stops
- a request
+	s=k20260515; t=1796633405;
+	bh=DlnS5+pZMkYPUkLf3NzQa/Bazq2twFt+9rXOWoQRV2c=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YI1NXtkBvCOqnsGv/XR5MLb1X2R5mrzqReRprhdZvehKmQPTUuCt/v2+j3NF1tN92
+	 fGMRE7D3GcEBqLVsOF+fZZwF0vbEHyW+kz/gL1xSrTL3gSrWSxjBM/K/fqjphdk7kW
+	 vbkWxQH82oNprhaOJX7o4bV6a8ZW6aSCQFGCkk9iHRPTtp0ie7Li8sNw0VSOJWFlB7
+	 xjepfjW2l2lONqPhAC4cVd3DHEtJMwKBqwvbir3kqUjdBo7ZNQLVcgfS/rxql9cj35
+	 +PUW0mqBW+dobNmEAVtKpvvzDx/G9PBbUOQO5SWHB2p8+NOzA8qgEXXgQoUaNN4lJJ
+	 TT/oQOG9HY6nA==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c525b413cceso489971266b.1
+        for <linux-cifs@vger.kernel.org>; Mon, 07 Dec 2026 00:50:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFm6X8gxE789RaiWqPHJSJX5HDe4BbwBmtZCZzIBxylTP4URhhUlw2hqbm1dOsS2BbDHkhdnfukogAh@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzAETLOZKfmzbXwUOrGnRg6isnvmCE93/Nvqkh9It4eREj/DkM
+	xOe81aMiVJT+ntYsewwvIHDDLyESVelXGq/DHiKrTyYBitbmoOLkaTM/6D4Bwd2HRVpGztkj5vF
+	MUNzmDqPIpjTWTzW/nO8JveGYgh4TJw8=
+X-Received: by 2002:a17:907:1c87:b0:c31:9a1c:de76 with SMTP id
+ a640c23a62f3a-c52624e5626mr570333866b.14.1796633404012; Mon, 07 Dec 2026
+ 00:50:04 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -83,365 +59,71 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIABFoFmsC/4XNQQ7CIBQE0KsY1mLgU2x15T2MCwpfRS0Yfm00T
- e8urRsTNS4nmXnTM8Lkkdh61rOEnScfQw7FfMbs0YQDcu9yZiBgKUFIfqamdtzGEDi1pkWe6Mp
- VCXtX6WVpULA8vSbc+/vEbnevTLf6hLYdrbFx9NTG9Jh+Ozn2/lx0kku+MqpyujS1cHpj7MUgU
- QwLGxs23nTwDsEPCDIktEYHK1CFc98g9Q4VPyCVoVooVLaSZaE+oGEYni5tck1gAQAA
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org, 
- Tom Talpey <tom@talpey.com>, linux-kernel@vger.kernel.org, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796630546; l=13661;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=W4Roy/j/ASxd3gmfY6r5yHcmMYhOUnkZQp64r+JyipY=;
- b=j+s5HSa6mfPRNkS9L9U/OO96liAWh+SAmoLQ9D67XxyyHMIDcIR2VtzJH/xlyd51tUQ7zWhJe
- GsnPx5HD9uyBul0SpjcX5UyxJ8R+b8V0mQDTe5a/QEcXYw2qHVy5cW3
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
-Content-Transfer-Encoding: 7bit
+References: <20261206232750.2157914-1-icb@fastmail.org> <20261206232750.2157914-5-icb@fastmail.org>
+In-Reply-To: <20261206232750.2157914-5-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 7 Dec 2026 17:49:51 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
+X-Gm-Features: Aa3M54olk_FmlEr20UZQtmm49KJ8zJ6dt8sO4D_AgbhueAnnsxZkau6flGBLwEk
+Message-ID: <CAKYAXd__Jo0BV4aJ8_9LL_sox+SO49WK_sM819eqj6zdmSNmFw@mail.gmail.com>
+Subject: Re: [PATCH v3 4/4] ksmbd: delete only the stream whose handle has delete-on-close
+To: Ian Bridges <icb@fastmail.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Gael Blivet <gael.blivet@gmail.com>, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Andreas Claesson <andreas@aclaesson.com>
+On Mon, Dec 7, 2026 at 8:28=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrote=
+:
+>
+> A delete-on-close open of a named stream sets a flag on the inode, not
+> on the handle. The next stream handle of the file to close takes the
+> flag and deletes its own stream, with its own credentials. So the wrong
+> stream can be deleted, and a user who cannot write the file can make
+> another user's handle delete it. A stream that is marked with
+> FileDispositionInformation is also removed when the marking handle
+> closes, while other handles of the stream are still open.
+>
+> Keep the deletion mark on a stream object that all handles of the
+> stream share, as MS-FSA does. A delete-on-close handle marks the stream
+> when it closes. The last close of a marked stream removes it, with the
+> credentials of the handle that marked it first. A new open of a marked
+> stream fails with STATUS_DELETE_PENDING, and an open that must create
+> it still fails with STATUS_OBJECT_NAME_COLLISION.
+>
+> The stream object is kept per file name, like the other state of an
+> open file. So a handle opened through another hard link does not see
+> the mark. A new mutex orders the opens of the streams of a file against
+> the removal of a stream, and against an overwrite that removes them.
+>
+> Because the mark now belongs to the stream, some other behaviour
+> changes with it.
+>
+> - A failed delete-on-close CREATE no longer deletes a stream that
+>   existed before it.
+> - A delete-on-close open of a stream no longer closes the disconnected
+>   durable handles of the file, since deleting a stream never removes
+>   the file.
+> - A stream handle reports DeletePending when any handle marked the
+>   stream, not only when it marked the stream itself.
+> - A delete-on-close or disposition request on a stream fails with
+>   STATUS_ACCESS_DENIED when the file permissions do not allow the
+>   removal. Before, the request succeeded and the removal failed at
+>   close.
+> - A stream can be removed while it has handles, by an overwrite of the
+>   file, through another hard link, or outside ksmbd. Its mark does not
+>   pass to a stream that a later open through the same file name
+>   creates. That open is not refused, and the handles of the removed
+>   stream do not remove the new stream.
+>
+> Fixes: f44158485826 ("cifsd: add file operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Bridges <icb@fastmail.org>
+I have applied 0001 ~ 0003 patches to #ksmbd-for-next.
+Sashiko reported several issues on patch 0004. Could you please check
+if these are false alarms?
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
+https://sashiko.dev/#/patchset/20261206232750.2157914-1-icb%40fastmail.org
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
-
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
-
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
-
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
-
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
-
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
-
-If the request is signed, validate it and check its signature against
-its session, which must be valid and the one named in the request.
-Validation uses the MessageId, so such a request is charged and granted
-credits like any other, and its response is signed.
-
-Otherwise the request is not charged and the response is not signed. It
-carries the credits that the earlier commands of a compound were
-granted. A single request that is signed, or whose session requires
-signing, gets no response. A later command of a compound is still
-answered: the previous response already points to it. An encrypted
-request is answered encrypted, as before.
-
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Assisted-by: Claude:claude-mythos-5-2
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
----
-Found with syzkaller, using local descriptions for ksmbd.
-
-Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
-reproducer from the commit message and variants of it.
-
-Without the patch: the warning above, and only the LOCK response is
-sent, with status 0xc00000c0 instead of 0xc000007e.
-
-With the patch: no warning. The LOCK response (0xc000007e) is followed
-by one STATUS_CONNECTION_DISCONNECTED response:
-
-- NEGOTIATE, also with a wrong signature or a CreditCharge of 65535:
-  not signed, 64 credits (those of the LOCK)
-- ECHO with a valid signature: signed, the signature verifies, 128
-  credits (those of the LOCK and its own)
-- ECHO with a wrong signature: not signed, 64 credits
-
-A single request only gets here if it is already queued when the state
-changes, so it was tested with a kernel that delays every ECHO by 1.5 s
-in __handle_ksmbd_work() (test only):
-
-- signed ECHO: signed, the signature verifies, 64 credits
-- ECHO with a wrong signature: no response
-- unsigned ECHO: not signed, 0 credits
-- unsigned ECHO on a session that requires signing: no response
-
-Correction to v3: the NEGOTIATE "on a session that requires signing"
-did not test that. The session had negotiated encryption, which clears
-sess->sign. Without encryption the reproducer does not reach this path,
-so the case is tested for a single request only.
-
-Not tested: a failure to pin the error response, and a signed request
-on a session that is still in progress.
-
-Namjae, one point differs from what you asked for: a later command of a
-compound that cannot be authenticated is still answered, unsigned. The
-previous response already has NextCommand set, and send_no_response
-would drop the earlier responses too. ksmbd_sign_expired_rsp() leaves a
-chained error response unsigned in the same way. If you prefer to drop
-the whole compound response, I will change it.
-
-Ian, I did not carry your tags, because the code changed.
----
-Changes in v4 (all from the Sashiko review of v3):
-- Charge a validated request and grant its credits as usual. Validation
-  uses its MessageId, so v3 left total_credits out of step with the
-  sequence window.
-- Sign only for a valid session that is the one named in the request.
-- Stop when the error response could not be pinned.
-- Link to v3: https://patch.msgid.link/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com
-
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 75 +++++++++++++++++++++++++++++++++++++++++--------
- fs/smb/server/smb2pdu.c | 45 ++++++++++++++++++-----------
- fs/smb/server/smb2pdu.h |  1 +
- 3 files changed, 93 insertions(+), 28 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 962f12e969ba..fda824ba3224 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
-  */
- static inline int check_conn_state(struct ksmbd_work *work)
- {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
- 
- /*
-@@ -167,6 +160,64 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED.
-+ *
-+ * If the request is signed, it is validated and its signature is checked
-+ * against its session, which must be valid. Then the request has used its
-+ * MessageId, so it is charged and granted credits like any other request,
-+ * and the response is signed.
-+ *
-+ * Otherwise the request is not charged and the response is not signed. The
-+ * response ends the work, so it carries the credits that the earlier
-+ * commands of a compound were granted. A single request that is signed, or
-+ * whose session requires signing, gets no response. A later command of a
-+ * compound is still answered: the previous response already points to a
-+ * next one, and dropping the message would also drop the responses to the
-+ * commands before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-+{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct smb2_hdr *hdr;
-+	bool verified = false;
-+
-+	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
-+		bool signed_req;
-+		u64 sess_id;
-+
-+		hdr = ksmbd_req_buf_next(work);
-+		sess_id = le64_to_cpu(hdr->SessionId);
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
-+		if (signed_req &&
-+		    work->sess->state == SMB2_SESSION_VALID &&
-+		    (sess_id == work->sess->id || sess_id == ULLONG_MAX) &&
-+		    !ksmbd_verify_smb_message(work) &&
-+		    conn->ops->check_sign_req(work)) {
-+			verified = true;
-+		} else if ((signed_req || work->sess->sign) &&
-+			   !work->next_smb2_rcv_hdr_off) {
-+			work->send_no_response = 1;
-+			return;
-+		}
-+	}
-+
-+	conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+	if (work->send_no_response || !conn->ops->set_rsp_credits)
-+		return;
-+
-+	if (verified && ksmbd_set_failed_rsp_credits(work))
-+		verified = false;
-+
-+	smb2_end_compound_rsp(work);
-+	hdr = ksmbd_resp_buf_curr(work);
-+	hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (verified)
-+		conn->ops->set_sign_rsp(work);
-+}
-+
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
- 
-@@ -178,8 +229,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
- 
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 89aad1acb370..75045b3db8d5 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- 	return true;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
-+{
-+	unsigned int len;
-+
-+	if (!work->next_smb2_rcv_hdr_off)
-+		return;
-+
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
-+	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
-+}
-+
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
- 
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
- 
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
- 
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..d454f9813b97 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-
----
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
-
-
+Thanks.
