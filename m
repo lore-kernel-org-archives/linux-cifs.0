@@ -1,126 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670187;
-	b=q83CojXUFFuka9O/wkSfI878+GbG4qF1OX8SDZubAl97dWiE/F0evv8vmcemO04SJtlI
-	 ehgDx+HYF2ULFRwuBiKL+cO09O7zD1Htb7BgR3feR4SRRFMHFBw06ReKKj483d51yLUgg
-	 6iYqLwjcSk0ycUUoDH5X7B0dD1WE39G61Wl3vkB5HROvyuHL4uYh7LKr+DhxsczxM6GHi
-	 jLFVJbGbxVMq8kL34bbrmZ151dua+8MO9jXNw+I8XGyqdT6Yj+Jz6niOitfrf2GDHwDmg
-	 iQ/gpWzGkq5TNftIW9xd7OYktxiT86npVHoK7OesKXWlO2BtoZLYn0GF77SfvR8qzYw==
+	t=1796673005;
+	b=tigrZ7z/XHl1zyg1atQWYDCtUNm+bOJ71WRsYr8fghvj3czfxybhYhpfiwdOhJFiuLv3
+	 wG9X0McACx9U04IogD7CSQjvBRAhNiC1TLiwylCfACTx0rKOPqxM09Fcn7lMtmbl9G85v
+	 cgqZKE/dboWZp2H1GNmGSgvaLz3P7tdCnpZQfdpmh1cKTaPQTQ56Jo5qTwyfB6ETuRkso
+	 AcbxlxVO7GwjSKdj9T6NpZADcuDFpC9EToHZjKA571kBmx2ATljGqhcJfx91vtGnm4oxu
+	 JZ5jykmB96hD5JNgNI5kzfizE6MBsKBGSL+N2H9n3O8V+n7eDjJGERYkLwp6SxHngMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670187;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=cBceKTZszbqjBWDf5E8KJBMibOWaQ6uRyQc2L87l+Aw=;
-	b=4wXdIUwAtrs0QBjGC3dLkA3IuHGgWLGaeYFQ24oLQnM4RjglWTYtT3mFvaJD0NvuRYii
-	 lkbMRcB1mJtdasS/7NTDiZWraclL2My+laYvW1+I2UehuomdMHxJqspBBRbuAOszGR1ci
-	 CtVZxUbvn/KgYr5H8XXIBKJtxlgnUKx6j30xnjZaxZVPjTC5ZvzTgsI9vEitYV5uuBwA+
-	 BvCJ5iOhDf5C8eIU2h3DHJ97ezeiP1T5y20QwHucuhHmWRWmrETVk7YcmDfqXrYLqQ+oG
-	 9Zzpa8bzseU5/2yXHPKu7FTy5g1TDqOyk7BKn2PJZoI6427HUxE4S7JWO+LzzwjWQEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673005;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Message-ID:
+	 In-Reply-To:References:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ThZ54yPczSWkoooaaen1lyS6vMnjCdhCSvPOl3gHXaE=;
+	b=kYqbP4zT1ynkYMpfrPkPfCErbbyrwVSf2MAgx6N7cubaKPZi4glZJ3XkRSvE+bdBvDCe
+	 urtHZ/Zb5Vko60P8fnC84pVmrHwj0tsos2kOoGi63hsj+lNIRsBemuLRetqrv8IQTRP2z
+	 LiOHbCgq0E2lNGpn449WNKknz6d2mDM+MrB7xDe/gbcaeBS99eUofTWVeV8+clfiaSJta
+	 2dOLpB1cZI4u7uf7yfh8n80Vrgiaxa1NQPdNJt5qyiNFYwDh1VmD4Xo2LTtprKmNmEh5R
+	 485gwhj170UwMsyzxPK/Dqk6g6ATrFLn6jidfQiqoc6K0SjGLCtcNBwM31IiX5h7Ckw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=WbNjrgZi;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LDF62Ktu;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dmarc=pass header.from=aclaesson.com;
+	spf=pass smtp.mailfrom=aclaesson.com;
+	dkim=pass header.d=aclaesson.com header.i=@aclaesson.com header.a=rsa-sha256 header.s=protonmail2 header.b=FKrZXtCm;
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F840606A31D
-	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 19:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F840606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C40606A335
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 19:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C40606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aclaesson.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aclaesson.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=WbNjrgZi;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LDF62Ktu
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id CB8FB1D002AF
-	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 14:03:05 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 14:03:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796670184; x=
-	1796756584; bh=cBceKTZszbqjBWDf5E8KJBMibOWaQ6uRyQc2L87l+Aw=; b=W
-	bNjrgZiObAoI+C2dz19B7wAlM8RMHAWkvdhqaouY+5S8JuC/wb50DO3Y+J0YhBpg
-	hOq5W2y5sPUxKOuljlkqJZTtY2P9ADZ6zdvjSHqZK+upXWwQcGaNuS23yn3woZWi
-	nW+nua3V/UanGzCJHzt4Cf30421w98Q1WDgm7mBBaz7aKvUI6y0TYHZT0qNv0jl1
-	MevdwW6WSaAP2ubNMr++6Vawwj82no3AU8g7ghaTsPnCSX3l72IoyuLF3S0oAiNL
-	rcS9CKs2Te6eOfpPmKN9dC9NsE7JZZetdMpvK2rIGq3+B04wozmfDZmgatXdb4lu
-	50z64JvbGDbA+a6+NGGsw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796670184; x=1796756584; bh=c
-	BceKTZszbqjBWDf5E8KJBMibOWaQ6uRyQc2L87l+Aw=; b=LDF62Ktu2AU4kFxwB
-	9AcbujNjjUQyW58jUyrYbgQrZm5p1VvlBIevHF666qpMctxwkKrgZ+wsZRDMBvvn
-	3qG6F2bbs2x2snM/xsiWYo1yAjZF/mY4voSjOH4iU9BBQy8siMdrjmlgWpfIKnAs
-	3gJp0hc130k5pGVhQcz5y0h8CxYME8OEWClLGlaIzzoCuKp+xh8Stiq5QUiNj40U
-	gIrHoMlH80+2jIZBkO53qEYF3ChaM9iwsLJtkATTFWpbA3oEeXmMnIl9rBk0nA3f
-	tQeH/WA3Hcn7uyPJKPnB2NFkYRaZCTt5MwwtkOvHwwgT9UaQh3JOohwSyYma8m8e
-	THc/Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796670184; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:hjvK3oW/slnakuugv1NdrD/2TvRc/N4MOd7U/UGwutMxw/Q
-	QDL9q+iwNSSHlQz0VhICVMw5JQHsSICVDnyISU+Dlgr1uM6LcYr3c+wouIHI+4/q
-	zLVPbzCgQQV4frFg+3kTDTlHWBkMdMnGsSJR9ScifE5w7thfdEGOT8xjdvr2YoSU
-	Grb7cOeS/7ZZm7gIcalFrBBm/e2/XltbY6RlKuzQlbW5bhgX8n//a+jU7snNcggV
-	xyd2G7mqHyVfxvIXTiHs0hUyxwFm4XE1w700SQCEpD9rrpGlDHBv0L3jQZ1gPpDm
-	w7XQYGOQgNyz1dVe6O9KXAPjW3MRqmJdZ5dCuvg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:gmKpLspTpgn0meS7xOIGKPLb8yfHNHVQUJ2wsuUziIc=:aOCWU3qHyhthBHPqhIbE1tIKncFyzlpWhYUZ9MzrC4M=;
-X-ME-Sender: <xms:6AIXa3vBd-U4-bXfXdKA1OK5IztJ7lyLOtn4RERFfI0yOuM2W9IPhw>
-    <xme:6AIXaycBH8hELK-keCjzrz0SpvkHdMfv35wjpYFzcdDkUkn0_qx88mVd0u1kKCTPr
-    6x1ogkJW35iHK82ooW6xSgbepRkhmPM4pqZeRvs4a0OHqNmDvPAnhZJ>
-X-ME-Received: <xmr:6AIXaxYWbxp2gMuQ7RIlh47uLSs5xv689ZajrGeY9Shiy4q8KxpLeAyl6cqO0XsH>
-X-ME-Proxy-Cause: dmFkZTE23Banb6MpRnJDdyHQv4eV4IhVvQ+1Q9P+LMOvZKfxSyR9Bly7RRGmqCNTgPnUt2
-    gGr94cEbcX/il+Yex7MCERtUUBsmAD6tohmu4paCXwaRjyKELjLU9iF5GJx2kQyM8n95ri
-    2JRrMDx2sKeJNkKqhSB2jCASUTdowNuAfssQRGIT7LPXtRMEfxTxUehnD2X4ar9H/eySEv
-    Yzj+YpFgkyU5xQx818k6M5KUDRk8PpLZJ1j2PQmR+BFgfZxuhYEHAEqhkKr/rrwgIyQQo5
-    t+Qbo8HBio3U8N/4SAHTxQMXU1VqwqoSZO6BmR9TwFSJ7CJET4X8hTrcRD5XKiPrEVfrbg
-    R9tGoGahdfM6LnYtmpdDEoCuftGyHTqQO0soyUFxig1KVpbV34QYQxG9yX+GoKdoQ1z3mC
-    t5JBR1Y3U+O7M1Y9jfuUPj4g4aUmDGzR+y/bd5dNHOghmHhSltBZp6vg/ZfW9gRs0mGgYL
-    eX+mDXpYTdmClYjxUhdqqiq87WbKN8OCDSNrPWZD0+Q9+/71s5tn1AVBbd5SZVFu8W2upz
-    FdExKTpaYnY7s15y1zOOXbscM9vYocKK2gtUvbbA+gbqOvm2DA5DALFPRwFSvcyuPKPGP9
-    hjXQVHv3VrqallzO/Klq6ucfjvIUU1Nn+YlkNQsegqJ7mRCyH5PAgQdnbxeA
-X-ME-Proxy: <xmx:6AIXa0YpJGCaESU3VXpRVs1EaknoX88pUrrpo2YVNrWJF0ZoSBMgmA>
-    <xmx:6AIXa2LHxa-cynRajWPRekK6TUTVMpyzqwVhcdHTGlyuXP76j35MpQ>
-    <xmx:6AIXawvRY4WO2a9x7O7__o7qXqYJDvRnBuBbWdTatKe--kCcqHFYow>
-    <xmx:6AIXa6W4kUD44DhiNaHVBi-i9t7MCiK3FFXiRARzrQAH1KVZZ8dRsQ>
-    <xmx:6AIXa8gZ2uxKvVwtU63QxE77ZAG8b026HsnARdczf-V3gtTCNtT7TJW6>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:03:02 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Andreas Claesson <andreas@aclaesson.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v4] ksmbd: build a response when the connection state stops a request
-Date: Mon,  7 Dec 2026 13:02:57 -0600
-Message-ID: <20261207190257.3215720-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com>
+	dkim=pass (2048-bit key, unprotected) header.d=aclaesson.com header.i=@aclaesson.com header.a=rsa-sha256 header.s=protonmail2 header.b=FKrZXtCm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aclaesson.com;
+	s=protonmail2; t=1796673002; x=1796932202;
+	bh=ThZ54yPczSWkoooaaen1lyS6vMnjCdhCSvPOl3gHXaE=;
+	h=From:Date:Message-ID:In-Reply-To:References:To:Cc:Subject:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=FKrZXtCm0d8kiH5djjmQ+Js4zJt9AMFZBZE5o6LZWmc27/KSk2kM7A96flM1Ml9Mx
+	 hGe1ITPdZodrB0QC4izBYB98rV8uigwxbmT7MVKkmrigiFvypjM5kjNtiyrXzQ8Ktp
+	 vDL3bXb2smpb8CcpfSJ93PBd4AiDrwyXoxWEbaYyAKSPaVZ1CJ8wun5fPWx+XmcHTP
+	 16yaPR9ojVJRw1bKOQ5palQx43QxSonT+kCcyJLf+/2n1m1uGBIgXG0pXm83fDi/c7
+	 mw4Jm17hpZub+MmKSrrfoX9yTZ9yDXU45w7z8cXDBlxgroSs9yc+d3htG5+jyfZ6YG
+	 xN+rr2tjkNACA==
+X-Pm-Submission-Id: 4jjt3q4zn6z2ScmL
+From: Andreas Claesson <andreas@aclaesson.com>
+Date: Mon, 07 Dec 2026 19:49:58 +0000
+Message-ID: <179667299819.849650.14310097680122964499@aclaesson.com>
+In-Reply-To: <20261207190257.3215720-1-icb@fastmail.org>
 References: <20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com>
+ <20261207190257.3215720-1-icb@fastmail.org>
+To: Ian Bridges <icb@fastmail.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
+ ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] ksmbd: build a response when the connection state
+ stops a request
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -130,27 +68,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 08:02:26AM +0000, Andreas Claesson wrote:
-> +	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
+On Mon, Dec 07, 2026 at 01:02:57PM -0600, Ian Bridges wrote:
+> work->sess is NULL for a single SESSION_SETUP, so this block does not
+> handle it. A signed single SESSION_SETUP gets an unsigned response, and
+> an encrypted single SESSION_SETUP is answered without encryption. Is
+> that intended?
 
-work->sess is NULL for a single SESSION_SETUP, so this block does not
-handle it. A signed single SESSION_SETUP gets an unsigned response, and
-an encrypted single SESSION_SETUP is answered without encryption. Is
-that intended?
+Hi Ian,
 
-> granted. A single request that is signed, or whose session requires
-> signing, gets no response. A later command of a compound is still
+You are right, and it is not intended. smb2_check_user_session()
+attaches no session for a SESSION_SETUP, so a single SESSION_SETUP
+skips that block: a signed one gets an unsigned response, and an
+encrypted one is answered in plaintext, because the encryption step
+needs work->sess. Both sentences of the commit message are wrong for
+this case. Sashiko's review of v4 reports the same two cases and three
+more points on credits and on how the session state is read.
 
-> answered: the previous response already points to it. An encrypted
-> request is answered encrypted, as before.
+Namjae, before I send a v5: every version has added cases to this
+function, and the reviews still find more. A much smaller fix would be
+to send no response at all when the connection state stops a request:
+set work->send_no_response and return SERVER_HANDLER_ABORT. A single
+request got no response before this patch either, and it needs no
+signing or credit handling. The cost is that the responses to the
+earlier commands of a compound are dropped as well.
 
-I ask because these two statements in the commit message seem to say
-otherwise.
-
-The two problems from my reply to v1 appear to be resolved in v4. I did
-not look into the findings from Sashiko's review of v4.
+Would you prefer that, or should I fix the open points in the current
+approach?
 
 Thanks,
-Ian
+Andreas
