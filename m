@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796626933;
-	b=lyDe6K/W4ozNtDUS4t4ZWoefDySWH8zIwZqsvRSmC+hxJf3Z5qORx6/0diQ+mNzIThqD
-	 cZc0gwIOeqOFaST5rnFDebH4XY1WUeoSODl3lrZ+dGFnjA2ytVMtePMWmWRImLyNiv6S6
-	 df8FxUZG+f11yb1E9SFDHKo+abxIXNv4du01ACsW/z6Z+CPjp1KGn14Wv9J/9xOiMMVf0
-	 SOArBR5JkgX7p2InXqX5JAxqRAfDRFrgdOllz9942fpByhm55DUiFBeqBz/gUvSILgx8z
-	 G1p9mkVXt+ehHEdCxsnVrAEn/kGl6cbvPoT3jp5Aen8qJkn+Yfew2Alj2gJzZd8hEww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626933;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
-	b=Q2b8BFKU3qFu0orIAOFubxhfslDun4IU0N4DKI73mXH1GSNzQvM6SpyrjdfVnxf5Rrl7
-	 YUqlxtWVQ+kOZa1t17PEIBCCq5JH6EgCTYrTIQQwl4U7ebgU8U0DFteI3Bb1yWRdVov/K
-	 pu+nMoSmsPs9pASwmX18u2F++qlrUE71KCvSAzBdpKoSaJaf6g/ZnakQj8lgiguu4r7Z3
-	 RV0e9fsWSysFu8KLujipq25j0vPRNqWQjtmKILy0V+0oANf/z2sn8ARI6T5IkrTtC6FuL
-	 /s2ULYpjpNa3lN1q1mM80PEQQllmGq2RJ5vVC7/gcfDpuxVwXjG5KU9rY3MJdkWdLHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGNi4C1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656AE606A31D;
-	Mon,  7 Dec 2026 07:02:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUGNi4C1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796626933;
-	b=CqQPfo5HdlbIa/gvsKMd7zu2gV7kqdYbBMRicTbxmQ3t5ruJ0e2trJYkuLOoJZd/0aU6
-	 foAcTMIQnAlu9tSznxm81eo5MEn3DYAcLrqzkT9JW1Gev1Tx6A8+z400z4qloq+S9ReFj
-	 2+m8UsYAisJDidh+vUHEIz/5Ezm19O8PEYrLcBZj8K497CJBFwpdOe3ZwaG9dOuOuKuNK
-	 ofDD4YUeEvEit55hd/+8pw2Z/pZCG/8Fj5WjM/AxH2DKezFh33QfwDsemkba7afSZ8lIm
-	 Muny7TXNPGONoAyQXrt0n8PMsnw8Lti8Jhz1toDcCao8WT8jjACpg5zI0fo7oDqTEmA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796626933;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
-	b=OyWRD9ebEf13yTyOxuzTc5zc8Zv9gHSkgNngT/pTSPpoqJ5aPItbl3J+c398POm6CaDm
-	 2UM3jiEdZKcWWRlof5RePr7AEAfvrxCSarbo+PBPWsvC8BBwaiFBXCd2Eybz4yJpnY0+h
-	 jYRy48PXOQFAK/ipqNxet72a0+8T73YoS0JKE4J+Fcu54HfGLkXjTL1PDfocHyQd7LczO
-	 Dm6Cg6TmnoFiCeWmJUojbRNvBYvItwrrp58ePwEWY38aZFBh4xuZpqfz9QlIfCCFN5xqR
-	 mLqiaDsxLZXA8kKyDWxmiqUUhopUf6MhSYDI6Fks6SBwtVjshgJqZIZJ3OAszizUqSw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629535;
+	b=BMSK8UHKDn52I40VNEMIS1IDpfEbSg6tX+ADCpfDJ51KUWOvgc0lu/aplUA/m/6/LPfd
+	 QPXvtFlWCjr4oAZXic77mekxnIlCqqV8HUPZC9oQVeUd2JJGgWB99HTke/hX61Hvq35P9
+	 qn/VSKi/zElJ9cgHOZu3BqOLWFm82hQL7+Nu1n8kOmbd5bGmQNbXC1gGMJrIQXuxTD29n
+	 H/DaAHp3g63RCzNvGnDDgQCoc4x3UP4s4DMNh7F7LX1J/Qew3IEv2DagxpdnNo7rlRzEd
+	 Tp2TgmQY/GlJ6rOHkx4RzxApRcHkxFphURObPCZJMo5xiR6SHCqRwoFn9LJa18fIHZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629535;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=o4lAHWYTS2pf3CtRepl8xtzzJWfESx5fCRgDb5nUZVo=;
+	b=AlRaB/L3wmrh3jBc8hPpBL08a+aPGIXtwRW7qgbEnJxbgrP+tdDlmV13YmDEePm/fgZu
+	 men3rHN3r2FWZaT3JDj9r9vXkBKDlTL0thHs2kbburlUFvvfvsKrFK77tyTR229eZ6/vQ
+	 rKAVPsUPNRLg8qCY580iDH2eOpT/7Vp9DID9AYqoST/7qvUYcLZyCbDr1mQWNlrA6VGo2
+	 SGxNkLQsBFyi64bPGqpus9Ye7W7orhoHrMUtQJq+uQwPtZO6IKth30UQ1Z+8Oa20GMudS
+	 U36fCd8z2r+QHLJLWNb83H/SASwSOBq21BXUg3KzHnzAID9BTkK4vnCfGUn7fBkS3bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Ui7KQs;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CC0C1F00936;
-	Mon,  7 Dec 2026 07:02:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796626933;
-	bh=tYLDcxJk0c1KCt/am0dNwo8R5Wx66BBFUy7lRz6A7ws=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iUGNi4C1eph4nAmQ15PH5lWZwcDZFcq8vJQ3G6s15gNJEYnQDOqgshmJ4HvfkI8j8
-	 mBWBCWhCKQ+ypVwqBwRUANqFvNIMpaXuqL+2azYR/KGFtTYjV3bkSXtrjjhIqNYbbo
-	 ipcXl8CXikKBL5Vi1EyN7s9RD4MfemtpmT5n+3EuYkw/3Be4jOZiX/z3DxMKB/h/GG
-	 0VkBm+VLF+FFGy9vAk2SwmW7XJqxeHGH1Pyoy3w6cFONOYlBWz1nE+A05RKjvuD/zo
-	 +JU3O0m9/MaIOHrJybXUVYfv5i+s+ZDA5TAQPDUk8GeB4ZMFbxLufsFL+zM5DEI54I
-	 3ZOWjj5YQeD3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CAD8B50B48;
-	Mon,  7 Dec 2026 07:02:11 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 01:02:12 -0600
-Subject: [PATCH] smb: client: use the primary server's netns for secondary
- channels
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B22606A31D
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 07:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B22606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Ui7KQs
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso28141075e9.1
+        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 23:45:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796629533; x=1797234333; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=o4lAHWYTS2pf3CtRepl8xtzzJWfESx5fCRgDb5nUZVo=;
+        b=r+Ui7KQskhKGpvoRncFJByARttNSi2e7g/KRbfw1xOmpGNZuQIoI8rdtrY0c+xkeWQ
+         gY4ois8VoUBCV/XwupH7zw9neut8EvjgSyhJKeQ6JR2kcUZIgPutb2mLjtSeAqGapWyI
+         wg4EH3Xt/fOKYtiEzmNN56LhewWES0Q/ZmOP9UL3QL1WQYh8IiHA4rS4XFIw2v1v9jet
+         36T2UHZGRgL/ka94i6cMPhFsF9g/6lO5LyPnz3XfydRjoOPQ5y1qDZaUQ5WrZ1Y+ETMY
+         Evur13kdwU2lbDRrADkW7NWXjPz7ERWkuLGM9zrjY6vRlNHmRxyQKOVfT3aMxvf/me3+
+         HoMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796629533; x=1797234333;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o4lAHWYTS2pf3CtRepl8xtzzJWfESx5fCRgDb5nUZVo=;
+        b=oFS+cnXa/vX8FvhQR7wloNePpQ3pu6kX4TcZn025UvV2gVE3/kNeE9O94cG7HtWTL+
+         PEkqzPneAcwev8Toou+Y+d9J7MXEvltHgxkTSjsCQS9A+scqoG+30BshvWIvHCtTeSJ4
+         SFnFQCwzrAd6GcMZWqUUG+rjOEbgLzGJ0VRboxlrh5JKbdwPcK0ZFM+jo/TV1xB6pf6L
+         EvSjI+HCSyf+1SsMxSfx6dTSP3zJ1c/784xyenhvaTHs8Hn96McVZPTtL48KVFhLD11D
+         ddB8kVCfuw0tdrYm/8kEd9ero3pLcQVmVSEQlHPthwpplTRnHsKHmYV1+8z31dKEiWX5
+         9lXw==
+X-Forwarded-Encrypted: i=1; AL+hErH/gaYCuX8wOtdT/RIL1VuLlKKCcPc91p8WpKP2750eoddpIUFWYV0W55vyIQOtEwl/Oo16BLBD/o0f@vger.kernel.org
+X-Gm-Message-State: APuU4Z/65WS7Fdq2KMqfKs/1m7A+pyM9kqDBs4YstEsdTW695eEYBSZX
+	lW8kUi6BhhMBMSqycMiXTU9/R9MKeqyDQoJ/hJJlsMkRF0UylwIDSmGiwd0zPA==
+X-Gm-Gg: AZFdTZciCmZjldJ9BU78bEchob54vOvjyA0fW+EJxHeuOJ9zjKaQna+Unc7zPdTe27X
+	ASQwdxQ7adn2fHIgIu/rBNF8LSuuX/KkRVy/Cv1WoXrQQhT/7aDG/mtF9sjGaZSBtcN/3OF09y6
+	XDEsncuK4M5yCrNyj0eU8ENKsNJQJ03f5nZ0iQwOtnrxHNkbqe61a3kahpGg3eBoK1q/l/Oat3x
+	Da0t8PLW072G4VLtHLRM6eoQ08ACwhN+sGR2Apu2lbZ5I3lza4VQ0f7g2iIcQIibGrNdf4Kpf8H
+	srE2Q4f4pUHw1s6BA3JNmk+xQPzFgLOZTkh9pC4R7unhw30tXvAk4rQ8jGAkjz6QHl9yUZhv8LP
+	3wvqVgFIjyT1p5MrRkK4J5o1HSdIPosPaa8XgvXQ1jCJtnB26uBlrA1lXA+Vuwqns2avrB/Rm9U
+	TeM3270cx3OopwPEDPDv52WGfK1wk21s6s96lIyFVsz1ZDJTgqTcCCfoXXll2QMLc3eePNOQSal
+	9DSnbYOfkiX7BaeR9sPkri42DBPrFzrbvS57bf00JPG1cS8UBH/bzLF5hranYW62EKSuTN3T47q
+	dZyWoApazXX0JBgurvzmDNXqj+kcsqnU33Jf5CemT1uQK5D4c0/z2sodDtFWt/jlC1rUs/0rMJr
+	tFmLgnXOAPtJKSQc4AniSAcaPVQc=
+X-Received: by 2002:a05:600c:628b:b0:4bb:8711:fee8 with SMTP id 5b1f17b1804b1-4bbeb8d43f9mr187428035e9.20.1796629533376;
+        Sun, 06 Dec 2026 23:45:33 -0800 (PST)
+Received: from SurHub.localdomain ([102.213.68.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm351131995e9.1.2026.12.06.23.45.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 23:45:32 -0800 (PST)
+From: Abdifatah Suruur <suruurism@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Steve French <smfrench@gmail.com>, linux-cifs@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v2] smb: client: reject oversized SET_INFO data
+Date: Mon, 07 Dec 2026 10:24:18 +0300
+Message-ID: <20261207102418.22837-1-suruurism@gmail.com>
+In-Reply-To: <f9ebe90b823ae3e92bd0baab2d0e997e@manguebit.org>
+References: <20261118122718.17236-1-suruurism@gmail.com>
+ <f9ebe90b823ae3e92bd0baab2d0e997e@manguebit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -84,101 +100,78 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kbug-l1982-v1-1-146737074688@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPNZFmsC/yXMyw5AMBBA0V+RWWuiI63Hr4iFx5RBkBaRiH9XL
- M/i3gscWSYHeXCBpYMdL7OHDANo+mruSHDrDRihlhhpMdZ7JyaZpShiLY0hVFplCfhgtWT4/GZ
- F+dvt9UDN9h7gvh8EGw4cbgAAAA==
-X-Change-ID: 20261206-kbug-l1982-361ffe256597
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
- Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
- Bharath SM <bharathsm@microsoft.com>, Steve French <stfrench@microsoft.com>, 
- Henrique Carvalho <henrique.carvalho@suse.com>, linux-cifs@vger.kernel.org, 
- samba-technical@lists.samba.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626931; l=2648;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=oDc5reScJinHlXBiHTbye8bI3x0wd+GnD5r/eOE60ls=;
- b=1Zv6TXt/q9UWTFyD1bFa3Qlr9c9bTPJC/w/sF2IV62xab3TBuDAZI7YBOE85b2TmjHxTCf75x
- o4LMAty2mTxAavJE4GHsCMnJrhx2fFpi8+3rpIIYe+FpYHOpNGJdE3s
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+smb: client: reject oversized SET_INFO data
 
-cifs_get_tcp_session() takes the network namespace of a new connection
-from current, even when it adds a channel to an existing session.
-Channels are added from a cifsiod_wq worker at mount time, from
-smb2_reconnect() and from smb3_reconfigure(). So the extra channels of
-a multichannel mount made in a non-init netns fail to open:
+SMB2_set_info_init() copies the variable-length set-info data into the
+SMB2 request object without checking that it fits.  The object is
+CIFSMaxBufSize + MAX_SMB2_HDR_SIZE bytes and the data starts at
+sizeof(struct smb2_set_info_req), leaving 16492 bytes with the default
+CIFSMaxBufSize.  A malicious server can return a nearly maximum-size
+security descriptor; id_mode_to_cifs_acl() retains its ACEs and adds up
+to five new ones, producing a rewritten ACL around 16.8 KB.  A chmod()
+or chown() on a cifsacl mount then makes the memcpy() write up to 336
+bytes past the cifs_request object, and the overrun is also read back
+and sent to the server.
 
-  CIFS: VFS: failed to open extra channel on iface:10.9.2.1 rc=-101
+The worst case is much larger: if the server returns a security
+descriptor whose owner and group SIDs map to 15 subauths, the rewritten
+ACL keeps the original ACEs and replaces both SIDs.  With 817 ACEs the
+resulting SET_INFO data is 62256 bytes; KASAN reports a slab-out-of-bounds
+write of 45764 bytes past the 16588-byte cifs_request object on v7.4-rc2
+(where the earlier undersized-allocation issue is already fixed):
 
-or connect from the initial netns when it can reach the address.
+  BUG: KASAN: slab-out-of-bounds in SMB2_set_info_init+0x47c/0x6d0 [cifs]
+  Write of size 62256 at addr ffff88800ee28060 by task python3/86
+  The buggy address is located 96 bytes inside of
+  allocated 16588-byte region
 
-Use the namespace of the primary server when there is one.
+Reject data that cannot fit before the copy.  This covers SMB2_set_acl(),
+SMB2_set_ea() and the other SMB2_SET_INFO callers.
 
-Found by a static analysis tool.
+The request can be compounded and smb2_set_next_command() pads the
+current command to an 8-byte boundary before appending the next one, so
+bound the payload to the rounded-down buffer limit.  Otherwise a payload
+of 16489..16492 bytes would still leave the padding to overrun the
+request object.
 
-Fixes: 705fc522fe9d ("cifs: handle when server starts supporting multichannel")
-Fixes: 556bb341f9f2 ("smb: client: introduce multichannel async work during mount")
+Fixes: 35143eb5c2e3 ("CIFS: Add SMB2 support for rename operation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+
 ---
-Tested in QEMU on cifs-next 0fbf78feb38a (x86_64 defconfig + CIFS +
-VETH). Samba 4.19.5 runs in one netns with two interfaces. mount.cifs
-with vers=3.1.1,multichannel,max_channels=2 runs from a second netns
-linked by two veth pairs. The initial netns has no route to the server.
+Paulo, I checked sashiko's review; v2 accounts for the compound
+alignment padding sashiko found.
 
-Before: one channel and "failed to open extra channel ... rc=-101" at
-mount, after an smbd restart and after a remount from the initial
-netns. With a route in the initial netns, the extra channel connects
-from there.
+Changes in v2:
+- Bound the payload to round_down(CIFSMaxBufSize + MAX_SMB2_HDR_SIZE, 8)
+  minus sizeof(struct smb2_set_info_req), accounting for the up to 7
+  bytes of compound alignment padding added by smb2_set_next_command()
+  (sashiko).
 
-After: two channels in all three cases, with both sockets in the
-mount's netns. A mount from the initial netns still gets two channels.
+ fs/smb/client/smb2pdu.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Same result with rdma (rxe, ksmbd as server), and on v6.18 for a
-channel added on reconnect.
-
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): fs/smb/client/connect.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- fs/smb/client/connect.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 064b70bf1fdf..b56b9022d120 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1820,7 +1820,9 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -6003,6 +6003,18 @@
+ 	req->AdditionalInformation = cpu_to_le32(additional_info);
  
- 	tcp_ses->ops = ctx->ops;
- 	tcp_ses->vals = ctx->vals;
--	cifs_set_net_ns(tcp_ses, get_net(current->nsproxy->net_ns));
-+	cifs_set_net_ns(tcp_ses, get_net(primary_server ?
-+					 cifs_net_ns(primary_server) :
-+					 current->nsproxy->net_ns));
+ 	req->BufferOffset = cpu_to_le16(sizeof(struct smb2_set_info_req));
++
++	/*
++	 * The request buffer is CIFSMaxBufSize + MAX_SMB2_HDR_SIZE bytes.
++	 * smb2_set_next_command() may append up to 7 bytes of compound
++	 * alignment padding, so round the limit down to an 8-byte boundary.
++	 */
++	if (*size > round_down(CIFSMaxBufSize + MAX_SMB2_HDR_SIZE, 8) -
++		    sizeof(struct smb2_set_info_req)) {
++		cifs_buf_release(req);
++		return -EINVAL;
++	}
++
+ 	req->BufferLength = cpu_to_le32(*size);
  
- 	tcp_ses->sign = ctx->sign;
- 	tcp_ses->conn_id = atomic_inc_return(&tcpSesNextId);
-
----
-base-commit: 0fbf78feb38a18c9eb49f67ad3d3095d11c46295
-change-id: 20261206-kbug-l1982-361ffe256597
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
-
+ 	memcpy(req->Buffer, *data, *size);
