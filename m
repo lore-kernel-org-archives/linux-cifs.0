@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625473;
-	b=OBI5KZmYbvDDQxpWUuu7etVYzpBW6tAt0w5HBeqQoEa5hb7wU9hRf5Kc2BDorrovBji/
-	 ydZv4HD19kOmpm1C2j+f9Dbjh6kCaTtRdsAUyHrj7njGFrRjS3ydpwuZwSjA430nR+3pZ
-	 Jrfnu+gG2jTHs/IqlX/tA61h+cVzhdpzpP709mPDalrdFkanf9/nQTJ56uASnsWAfdudT
-	 L9EjQ4XGvK6sBFGCYM1JEMb5zXcWYZlPBniyAODeJ7bThbuaQrJX6U+XaCz3B0cdmih7X
-	 gdb00/7b04NZUis3LX6FO2ljEIqCzJ4csGLUpFHw19WEScv+RsYnfV5Fj5dNzTT/P+Q==
+	t=1796625492;
+	b=DCOUQliXdZqyxKwgMXxGlp3Fi42C7OFc7OxmFOARG8rEQC3Maj6o2DBE+ZmhRqs6Gwkg
+	 smniJmi6pieKkUaU4FlFHVWOYcf8gZi5hKrJQZVgw8TgbimJ3HcPLztyuFXJc5UJvCNDi
+	 KuO9qJ8o+lNYJ9DUhw5h5Vk4O+y3wwsMGPi/7xms75P1in9fQmaB+jsUikzhBw0u+LGf9
+	 /BYgTg5Rf7ecVcjg0uMvRt9O8sF87UQTKPcOA9qNzkeNlaG4hCqb+Qk/iUrxWxk+dIB6v
+	 5ZrgoFOD2OhlLilIF4RQ4AMKStgzu6B1DksvbGh9w1fFAvlkCdh/NGSQ+DJsG1bLLqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625492;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gMmRPqz0HjZYfYZHEzseBNmXSzwwnMhbt/7fs08hLRY=;
-	b=2E2mRV9Yc3zO6bsq0y5vC+vWjlfkf9Rh64UU+vBzrQraE4qBgM/AwsFbGjG1CFdSt1mS
-	 StdqvY/ykPgBq8NO0wUGKXl80aU2uU+21Azav9AuzNB4HCrjBOSxOysFU4VJ/XwTGShWu
-	 cPiVrUHpssFaSEdjh58grDF5n9idafoqXzW1JDVIB+4RAcdFXgJxKm+5ofUJYUMEdVQWX
-	 wTfxz9uauFX3V7WWOTgi8d2/Fbzad35gx6VDiaS8nnnZA20sGVfweQ7y4m2LCZNnSqs13
-	 ksE5573hz6F9xc2zmqvbJU8NoPnPkD7QU6UW0rDOr40wvwgaGZPhj3i9mkU1S54X5jg==
+	bh=dca76PT1FSSesLusKo7Uq4LelqAIJ1zbMUUw7mSlVY0=;
+	b=JAliZOb6qaVfapiJEMWKSRMOIE6yOy3EdbcX0G1hwJoV2FFQDO2R9rB1RZDfSigjEgBO
+	 qxKhkQg7RtP7sxEPZcsvU4tSCimOQ3XYNqsz4yk31Dxkz3hmJVyyj9PLiTf4riZ7e+UPY
+	 VsdbIsygb7B35m1Y9L49NOW7tiE1b/QcIYTi3LbcrcKOPVlAHKkTnNR2+eq/ZEbt/UrUE
+	 TKlMHgxi+lgrUe1s8GcCw7tad7aAosJA+TFKIfAUM3brGbPKWJWvz3cHKEE5lKpHxK4R4
+	 NUUPlPT0qEyu59dGCa3h+B4qaP8Nx1Lz9BbOExupQU7nO5yfgL/K/7BZTSP2J0gltSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKz5Pr1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAQ6x9QL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD32606A31D
-	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:37:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EDB606A31F
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKz5Pr1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46441F00A07
-	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:37:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAQ6x9QL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16991F00A1F
+	for <linux-cifs@vger.kernel.org>; Mon,  7 Dec 2026 06:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625472;
-	bh=gMmRPqz0HjZYfYZHEzseBNmXSzwwnMhbt/7fs08hLRY=;
+	s=k20260515; t=1796625492;
+	bh=dca76PT1FSSesLusKo7Uq4LelqAIJ1zbMUUw7mSlVY0=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OjKz5Pr10b3gWJGZrqWTujI1+BfGijtsiEdznSnt5kB7aLf29bhE9j1M7Km84rVPd
-	 kxhoBZWvjzXxODQAEH6DxCV3kXKZyH3deqhZBpvOu9/glPOYQNW/tSLM7ASSrIl8aw
-	 87slSrFQLQWX8b0rnrK2IRsd5wQosL9XpI+WDy37bg3tNt95iI47H8NTAFvhmRBFbd
-	 nIGNlU7r8cR2CvIAVCSOgG1ctQHxGUZ9ilAiwXnwMjOcwAEQyrhMkgp6zLxSGdXQdp
-	 YFk7kkckNpUl4uOEfOoyIFDazhPqPI1QdHvl2k9iVoYGxCbvQsZp/TL7pS+iIWUN7k
-	 FjqpYTji/ANDg==
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso3185418a12.1
-        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 22:37:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFDPnRFj+D/vBPuvFPHukw85nUvmm+GvGkjz+7T84WtYpje8/U1ZxIhDE02/LPrhp7dL2jFrCl+buP9@vger.kernel.org
-X-Gm-Message-State: AB4q+uEY5lBYKv0WuTgWn+CJegBhsWaY5L7bbCKSkX7LDGIu/8Rxe9zX
-	ujaN1XrTWAMPYn7KlMHxOYsoRdVd3tCuOutVK6ihpX6+e3Z5+rKYxv3kjBLE2qCu9LVVJUGeH6p
-	mALdTpFhfm6S+WvNr/lritFJW1sQ/A/4=
-X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id
- 4fb4d7f45d1cf-6bcc1c0cdebmr5100749a12.31.1796625471558; Sun, 06 Dec 2026
- 22:37:51 -0800 (PST)
+	b=XAQ6x9QL2mMyYJGrMmqjSlI5lb2vmJAxbf2z4MCZKcgskX5Xp0EbbDqtWusgf58ub
+	 Ud1bzM+13fFlQulEz5OOXXKKTVPMLIRZuaqolKDSCdtazcyYDTQNxFTTjz/70yzLjx
+	 GG9mux89ef0lUWUAWbwGAWTFb96LGtPMZwyRH4coDQT++fGzpbgICI2ijarNCHa498
+	 0JFYh+rqnPJSJz459/2KqJP1/8IaV2m9LEA8rbp78W1Ai67ukFUgKYdXMb9cwqiflG
+	 29FbFyOmIexlL5czh4tMSrpAIO0gGEn53zYinjeRSRRKzTmgerzhoLpPERc167cNNU
+	 P+nBPtvQaU3vw==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a192844so395172366b.1
+        for <linux-cifs@vger.kernel.org>; Sun, 06 Dec 2026 22:38:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGPLU+CGvNDVryTHGQ1AlX6s1WSptcL+eeQJfLipJYRFOEhphby9tLe7K7gcsY1QB7xuHSpcr5MlO+T@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4JwM6HpIpueFCyVbi/QY7jMZ6jV054v84j6LEHNrm3RU4MtYL
+	x/Jx9YOzbdsaZfaukoLjBtbphlLTApPaThUOpMod8EXRPJl++3PzWLBR0nGU9ITspRT+DQNekTp
+	tTFzW6vOT4BzjlbtkjNYDLpoWp8K6lPk=
+X-Received: by 2002:a17:907:9485:b0:c55:4633:c1fe with SMTP id
+ a640c23a62f3a-c554633c307mr231164166b.12.1796625491403; Sun, 06 Dec 2026
+ 22:38:11 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,57 +59,52 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206205605.1574119-1-zong.carry@gmail.com>
-In-Reply-To: <20261206205605.1574119-1-zong.carry@gmail.com>
+References: <20261206155254.47001-1-dennylin0707@gmail.com> <20261206155254.47001-2-dennylin0707@gmail.com>
+In-Reply-To: <20261206155254.47001-2-dennylin0707@gmail.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 7 Dec 2026 15:37:39 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8Q=cfDWXX7vRXW4bRWRSkfh0yVoasD97dQG_SKGS2eDg@mail.gmail.com>
-X-Gm-Features: Aa3M54o_XgYYE9yWzqcV0VowMd3_uQvd3N_RVWjG18Ba_ZMnFwvd8ByNQC1FsEQ
-Message-ID: <CAKYAXd8Q=cfDWXX7vRXW4bRWRSkfh0yVoasD97dQG_SKGS2eDg@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: do not grant FILE_SHARE_DELETE in smb2_set_info_sec()
-To: Zong Cao <zong.carry@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Date: Mon, 7 Dec 2026 15:37:58 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9hgV-OGFRQ1AcnpxtbVebEG7nz=yBXGqi__P9Zmnu4sA@mail.gmail.com>
+X-Gm-Features: Aa3M54rIant_O1BXne9mIVQ4Z-mtlkOBC2Gf-YCIIGzpftY2aAnxI73BTzyTzzY
+Message-ID: <CAKYAXd9hgV-OGFRQ1AcnpxtbVebEG7nz=yBXGqi__P9Zmnu4sA@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] ksmbd: require read permission for FILE_EXECUTE in
+ maximal access
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
+	hyc.lee@gmail.com, lsahlber@redhat.com, icb@fastmail.org, 
+	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 5:56=E2=80=AFAM Zong Cao <zong.carry@gmail.com> wrot=
-e:
+On Mon, Dec 7, 2026 at 12:53=E2=80=AFAM Hungyu Lin <dennylin0707@gmail.com>=
+ wrote:
 >
-> smb2_set_info_sec() unconditionally sets FILE_SHARE_DELETE_LE on
-> fp->saccess whenever a client sends SMB2 SET_INFO with
-> SMB2_O_INFO_SECURITY.  This mutates the open handle's share mode after
-> SMB2 CREATE has already established it, silently relaxing exclusive
-> opens (ShareAccess =3D 0) so another client can subsequently open the
-> file with DELETE access without receiving STATUS_SHARING_VIOLATION.
+> ksmbd_vfs_query_maximal_access() adds FILE_EXECUTE to the maximal
+> access when the inode grants execute permission, whether or not it
+> grants read permission.
 >
-> Furthermore, because the assignment runs before the
-> FILE_WRITE_DAC_LE / FILE_WRITE_OWNER_LE permission check added by
-> commit 44df157a1183 ("ksmbd: add a WRITE_DAC/WRITE_OWNER check to SMB2
-> SET_INFO SECURITY") and before set_info_sec() validates the security
-> descriptor, even a rejected SET_INFO(Security) request returning
-> STATUS_ACCESS_DENIED or STATUS_INVALID_PARAMETER still widens
-> fp->saccess.
+> smb2_open() does not call inode_permission() for a MAXIMUM_ALLOWED open
+> of a file that has no stored NT ACL, and smb2_create_open_flags() opens
+> the file O_RDONLY when the access has no write bits. smb2_read() accepts
+> FILE_READ_ATTRIBUTES and ksmbd_vfs_read() accepts FILE_EXECUTE, so a
+> READ on that handle returns the file data.
 >
-> set_info_sec() operates directly on &fp->filp->f_path and does not
-> require FILE_SHARE_DELETE_LE to be added to fp->saccess.  Remove the
-> spurious share-access mutation so the share mode negotiated at CREATE
-> time is preserved.
+> A client can therefore read a file on which the session user has only
+> execute permission. A file owned by root with mode 0611 is opened with
+> MAXIMUM_ALLOWED by uid 1000, the granted access is 0x001300a0, and READ
+> returns the content. An open of the same file that asks for
+> FILE_READ_DATA or for FILE_EXECUTE gets STATUS_ACCESS_DENIED.
 >
-> Reproduced the share-mode relaxation against unpatched ksmbd on
-> v7.4-rc5-gd14d00a5fea1: after client A takes an exclusive open
-> (ShareAccess =3D 0) and client B's DELETE open is rejected with
-> STATUS_SHARING_VIOLATION, client A sends SET_INFO(Security) which fails
-> with STATUS_ACCESS_DENIED (because the unconditional mutation runs before
-> the permission check), yet client B's subsequent DELETE open succeeds
-> with STATUS_SUCCESS.
+> An open that asks for FILE_EXECUTE is opened O_RDONLY and needs read
+> permission. Do the same for the maximal access and add FILE_EXECUTE for
+> a file only when read permission is granted too, as smb_check_perm_dacl()
+> does for a stored DACL. Directories are left alone: FILE_EXECUTE is
+> FILE_TRAVERSE there, and a listing needs FILE_LIST_DIRECTORY.
 >
-> Tested against the reproducer on v7.4-rc5-gd14d00a5fea1.
+> The MxAc create context reports the same maximal access, so it no
+> longer has FILE_EXECUTE for such a file either.
 >
-> An AI assistant was used to help draft this patch and changelog.
->
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Fixes: f44158485826 ("cifsd: add file operations")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Zong Cao <zong.carry@gmail.com>
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Applied it with Ian's tag to #ksmbd-for-next.
 Thanks!
