@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717274;
-	b=ZOVUFbDzoqFONqDDXoEx7meoI4T0aVvYOLR5ORkEf4UU9NjtxWpR1iLUFGeJXS4l+S0E
-	 ktIU8WnEKDghgWIyfXOgIX2QXDs97jVlkQUVqJi56NUi3+ibqZHS6x3RU2xMOd+CbuRd+
-	 sM5AaFR1igMVW2ZHEszrwIfzfMo+w3ELtkzKwrm7dKDcZC8B7k6koZg0MyWkWq/ltQZyf
-	 ebeTQp48eAWFrlVez5PHfjP44GkJTJ99G/CDswZsaPneM8/T/iPzox1w0qpfWQB3LCXV1
-	 cAhIbmzt2CIibJKaRiEQmw70bebzZvcVEJGjBQaJsF24YnnyQSJlVyuxLYQY1CHS1Fg==
+	t=1796734057;
+	b=z4ZUeljoi3ccPeDXUzPzKkbozrn7j8Wlz6wvgEMqBNB8ctTpv50NU1gdm8h2i7BweBaT
+	 +4Lw/uVK2aj3MDCL3WHk3/VuTaNLjpS0U2gtmms4D2KiU9RnwPShO2HiKW8DcvaYJ+h0N
+	 6xnC3X2XZCEVVNaIRFH9U0Q0v2+ItT4zm8MkCJhTJhPfHtmn7J5U3YDY6fWaJYYKEzkDq
+	 dbIkh9BR2tDVpMJBXjWHaYPIqc/I45fIkVRW0AGiJRku7cLi99leuInzp9OCxHRkUptKZ
+	 1aa9vtHT8Mxi+NmcdzLIy7onAtXjc7MPs63xIM5E+THX4m+iyvB/7MrLn2KMVJ7OJkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717274;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734057;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=IC030rOafUWDp20oq8jWqoT38hn1z8sy1RJNXKVfyrw=;
-	b=AS5UKUorjRvgJtd8AuH8rdCU1o41Hvhn3pN4dEQe3RyzQAlDPzfT403DDwU/dPZxd/dp
-	 DGAavpFF1tB3Z4NSiTPIrzFwXFq3VoVQZv2DVeDD3DwU3YzdH01yufgNT7wPo6m0Wl/JK
-	 PKIIpF/v44aCkB2Vunt4v/RPbAHz1nGhnbmOSC2PPqLRmcgdEPcjLv+VuRjfIF5BjXJys
-	 fTgiwfSEFHO32MDK/aPmY2bA2biyfitNt/82M6DnGAAAYFePHHgXw2c4ePG4f0jaNOWRU
-	 AtOQ1U778Qd6RhO88DPLyRYaJiTA70twXCMUtnVmuLUDNZqNxWQrhDDd0gVMSCBiboA==
+	bh=v8KG9np5d+qJFn9Rr9YMFoJoWjnjdMuPfDVXaxt89u8=;
+	b=rKyvyPWyFIZgkLIEyn+85iSq/xeMPLx1WCRMwjlGC3fBvV5XilFY3ikXeicUEni9qPGW
+	 6DwnNHT/StDvNZxdsKcByhth9ji0ckiLGSn6rp/9Ji2ozU4ADdDbmisMDtypMBYkdki0r
+	 VLCQvT2bvcTNvZIh7ZYEXnqFvJw1KO1uUxpfY4VIHMmfz7of+PwSlykqYS2VHj05uf1fS
+	 GVNskTg1WpNzIYvaZHp77lR5fqmQmA7IeS7FUMvnuScVYtu+eOGXq0MwRwLM6q1D8KiXK
+	 R1wiUoyketEFEI1szzdjPkFqdxQ2Oqr2jRRf3xkcQua9/1dTdbBGhYbYTXgK5rPszCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9WWglEp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=f73OX4hZ;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F22D606A31D
-	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 08:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4728606A6B1;
+	Tue,  8 Dec 2026 12:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4728606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9WWglEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268A61F00A04
-	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 08:07:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717274;
-	bh=IC030rOafUWDp20oq8jWqoT38hn1z8sy1RJNXKVfyrw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W9WWglEpy7+EY+KKTrBbBwnPAuuzfp30ObxEHAEdI+7eXnFBUcFZ8LY7fMAAp9Jjv
-	 Cj4EiPvmVE2epTAOJ7Zj8RUQ+u8CHD10fLm4dJDLXrzO2LC5gaGDra/DDNwL0mit4y
-	 5lNmAvEy3LWGoTACI3mVgwwbe2PMP8Z+iryILZ0dCHCixPHuGgJ7jaRyV0DO79HZDC
-	 w489G4ENShnk0TCB/LZagpizHsbcrHn7arQuGESQgO4SrvpuGytTswP7KJQOJFyAx2
-	 mZ6rAohoP3V3IraTAlREaAfsrG67JO8O+sYpn5f7NvrDqdbHV57Yd0IpxSMoS7Tz9a
-	 qAlbIoKfl6P3g==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso5288432a12.3
-        for <linux-cifs@vger.kernel.org>; Tue, 08 Dec 2026 00:07:54 -0800 (PST)
-X-Gm-Message-State: AB4q+uEvWu9kFPH1qinSLzcXr76AI60uRPt1wfSptNcxd8ue8MZSdfJZ
-	4CjltaPOSXdDHQtVd8dzTuVIwrVANpeiqqLM4eaJHPX2lnMt/OU+84ewzCm7q0O5gb58gTyx2PY
-	HeMfx7R8ldB+Jw1Vnf/lez4JW1x+ixbw=
-X-Received: by 2002:a05:6402:c9e3:b0:6ba:1347:5cd with SMTP id
- 4fb4d7f45d1cf-6bcc04e445dmr6742640a12.2.1796717272846; Tue, 08 Dec 2026
- 00:07:52 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=f73OX4hZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=v8KG9np5d+qJFn9Rr9YMFoJoWjnjdMuPfDVXaxt89u8=; b=f73OX4hZxSlNoA/R9f6whTE3Xg
+	jRVdGEOfIVGh+hkyy1zvc8uknOZkz26029UymnK+4IBdJkz3conPE6+jL4+43qoNxH5kv1UtMr+x9
+	X/oOWcN++gpB8wk4IePw3bhrJ9cvCyiRkuVpPnigXe10v1GvPerwPiV8euMC6SmasZQi2KY9j02rz
+	QfQL4XXy6EegT3OG3t+UQeOxKukRGkLFEYc5P11fXrcB4UWjvmVyCSbKIN18KkYTprZrrXO+M6qPH
+	PH2ihCk8FJUPzA+KfwrBfVnhKep7ZStEufOkB4by5jhzvAXmwfing4kT7ncnNKFawHw+tu9Lvnc8t
+	BZzYSoBvaFUsZF1tVRv9ky+kv2ABARCnlRdrwZKHv9m9i558FIfARvgk7fR2lng9CrpZqNiO0BOlh
+	PeI3ahE0FGfkqhq9rgskZoXENkdwGD3fYmzl2c5KTTECrZ8HvWXwOptvzzDE9165MijO9MfGFIMQn
+	0byZ5xPOY6CrPDZz3H19R1wh;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xaubW-00000001JJQ-0sUE;
+	Tue, 08 Dec 2026 12:47:34 +0000
+Message-ID: <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
+Date: Tue, 8 Dec 2026 13:47:33 +0100
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -58,33 +59,54 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201103834.2280954-1-huiwen.he@linux.dev>
-In-Reply-To: <20261201103834.2280954-1-huiwen.he@linux.dev>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 8 Dec 2026 17:07:40 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9GkEaaMjEFHnS3Vz5FZYkeUHBsOk7-h1LkKLn57sz0Eg@mail.gmail.com>
-X-Gm-Features: Aa3M54rfPbyh7tUKc9kAna30nJXTcYEtPYM6y-8gCb_ySCx61DLB5Y87kDwm1PI
-Message-ID: <CAKYAXd9GkEaaMjEFHnS3Vz5FZYkeUHBsOk7-h1LkKLn57sz0Eg@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd-tools: add the "server request workqueue" option
-To: Huiwen He <huiwen.he@linux.dev>
-Cc: linux-cifs@vger.kernel.org, stefan.chulski@broadcom.com, 
-	chenxiaosong@chenxiaosong.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ samba-technical@lists.samba.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Tom Talpey <tom@talpey.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>
+References: <cover.1796244426.git.metze@samba.org>
+ <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 7:38=E2=80=AFPM Huiwen He <huiwen.he@linux.dev> wrot=
-e:
->
-> From: Huiwen He <hehuiwen@kylinos.cn>
->
-> Let administrators select the kernel workqueue for incoming SMB
-> requests through ksmbd.conf. The global option accepts "percpu"
-> (the default) or "unbound" and takes effect at server startup.
-> Fall back to per-CPU for unrecognized values so a typo does not
-> prevent mountd or other tools from loading the configuration.
->
-> Pass the selected mode to the kernel in the last reserved byte
-> of the startup request.
->
-> Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
-Applied. Thanks for the work!
+Hi Jason, hi Leon,
+
+Am 03.12.26 um 03:46 schrieb Namjae Jeon via samba-technical:
+> On Thu, Dec 3, 2026 at 5:49 AM Stefan Metzmacher <metze@samba.org> wrote:
+>>
+>> Hi Paulo, hi Namjae, hi Jason, hi Leon,
+>>
+>>    - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+>>      whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+>>      is running, every listening and connecting iWarp cm_id gets its
+>>      port mapped, and a connect asks the remote iwpmd for the mapped
+>>      port of the remote listener. For kernel users with a well known
+>>      port, like smbdirect with port 5445, that's more harmful than
+>>      helpful: if the iwpmd state on both sides doesn't match the actual
+>>      listeners, e.g. a listener created before iwpmd was started, the
+>>      connection goes to a mapped port nobody listens on, while it works
+>>      fine without iwpmd.
+>>
+>>    - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+>>      on and connect to the requested port 5445.
+>>
+>> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+>> like to take it through the smb tree with your Ack, if that's fine
+>> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+>> v7.0.
+> Looks good to me.
+> I’ll take this series through the ksmbd tree once they have acked the
+> first patch.
+
+Any chance to have a look soon in order to get this prepared before the
+7.5 merge windows?
+
+Thanks!
+metze
+
