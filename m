@@ -1,56 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738659;
-	b=XwES7juCfuyHdmqo2EbYeH/foZYMyhoBlWCeRv/vqWNFHi7SoQNtDbvOX3W2wRIp+p5g
-	 H1qke20Df/0V1nfAIp26yobsf3FR3XL878HUadymdZYtEvvXTiSx9Ki7rjuuvJ9O50CTF
-	 S5uQs5VgzTQ0KClJ0Km6MnARgAzRv/85fKXIhqdo1HeabzOaG5VJQwSXQOKve8rcNtDgG
-	 eHm3uI835xuod5lMhxUb4BRpUWC2tIyrkQ9jly1k9tnglR42TYpOCpPuz/BEqAx1FYeAO
-	 rSQCfBQ0xJV378NbB91QYUhHzNY2pOu5TJyyJdolXLZeQwjw+RkU9RMj+AJi369pQtA==
+	t=1796743234;
+	b=IM/rtm5Yq5eUGTz3z/ImocyJIchj2hWFie4AvpNP/vcqBAB8+SzEMNmS3dKmEGGW2C6j
+	 lagAUdUmwrB+jUtU9mdH0KnqI8lp2u8IKuQUVZrzuh3jOzjT9WpwYxDhBJQsNykO/McpY
+	 0e95MCV+VIWTpyCZ/7qbaLviFdpY372A6dt/Q+v+OKY+yyDtThNTpEf8t9JclV5FKs+X+
+	 5M2iFNk/bJcePlxF0vxowIp4bVI4DDjMTK3mThB+eZzVCmhxo3iIB2XSzE5jSeOABr5RD
+	 p4ZpkPSaU10Htv33A9SbGExhS/odQ5fqWQAgnYlWkwzh/jaBB0Ou5OMLngH2XiXwbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738659;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jyc0SNJOXAgmhh7cYT+9vLl1ruvTU9VD9REFj7TwBtE=;
-	b=tlw7+EFRbPfy2FdSe208RTNXvtpD44SplYrhMQ7mP60Evc2mmnAtKeyzs68UAktZBPFP
-	 IWt5dMfREUOqsIZ1ixWglLDUU9fU/vQ4lKvehcMvhlgDzbvQTp4et8jDANdxLeFv58aHF
-	 p2AzAM0l79InAyfwhJP5kYqJ9wYZhEYH3j01FOC4BVft6XvcjhcjDUP0N1BJOASU7hStP
-	 aFuPSqlKPxYpuvSR8i3iApWWjVESYJkW1MIZltxhr1wEoyyDQSyEKICqZ6Zbfn2y4XtvM
-	 FrVzE81pFPgMxTUrE8e6NIa8Yvq3XT2+bTST16vE2CxQyh9jQ7AG1BynIwx8eqx/bFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743234;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
+	b=akV9fOzR0yUpBxlxtWoYnlSucurASnqo5xAosB1u5NfKexvTOynoim5J9hGCYDHlEpw8
+	 xkQnKk8U8OtiWI916O0TKat2CbnUdAaFiddbAd/lDAAwabbCarZUGbsqQ2zT+JkG40KrL
+	 PKqfKi5WIkgTFnrbuM/XA37xswPKPc/MROirFDJjapAujkT5F/uBBeDxLkFH8T9Has7kA
+	 M0wnfjJyS679Uf5KPqVzZm6UV+QuKuEp8vPL9GVDZPrtQm+rImB3rAcCtGmjt/q6leY2d
+	 t3qIFTTer/QCOmD90NCW3v6PHWoS+3hMxL+hjycj3p0uiutuOXtayo1qG4VleP1D5kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=Zl7yoLky;
-	arc=none smtp.remote-ip=95.215.58.187
-Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC67D606A31D
-	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 14:04:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC67D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127F6606A333
+	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127F6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=Zl7yoLky
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Wy2h0LmNP6qHSoawe4kesAkcJ7tOn9Y9eJGmczHA/wg=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796738653; v=1; x=1797343453;
- b=Zl7yoLkyJckeE2K8vyyvTbxMrin4ouBVqsqVzYI425935OeNJkS8jkzAV2E9yeW5pcAt+BQn
- 3L6YEcfb2IpVOfs7RhsxiUtJmTFGEcvRFDqLLDJUSofxQVZnBJlYTtimSq6Oj2bSAaWlrl+JKmi
- eqAkHB1i+fTQSRwEbO7zF3xDwfvIdGrDbeOGfq8H3TCtXf6Cln1dBXpOkrftcTuNXcBWUKDvv21
- NENSuQ5p3zIQEsgoeZSVD2kN0P/rSWhWnCdL/2NrHQTwwz8qlLddF/grYiqJyIgSR/rN8F5Z3/h
- RLy0c8e9eO0TapFkj9exUmtdRLoDtRRGmBC7miS3Pyqpg==
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a87dd20b7fb47a74;
-	Tue, 08 Dec 2026 14:04:11 +0000
-X-Mizu-Trace-ID: a87dd20b7fb47a74
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c583c715-2e60-4222-9de8-c38ddd63a10f@chenxiaosong.com>
-Date: Tue, 8 Dec 2026 22:04:08 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AfJikDkc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VkTZZ2qO
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5027F1D00232
+	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 10:20:33 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 10:20:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796743232; x=
+	1796829632; bh=IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=A
+	fJikDkcQVnvRUwC04vska0DOA6wvcbLTf9Ezz24JR3MB+PZJKpFhnmb7rsSr94Al
+	TA4AKGFj1EnOxPbcRd12LxNYIb1SkirEntgrhitHWDTMcxAgZmfccpGgdPbJrEcf
+	mlckDqGw/6gGd7NgyP7l4aAj1JPRATMbhpf2w927Wm5mGoJNfM5vSNtuty0e3j9y
+	Ylznlp3G/UgGFn64UDKl87aByFOCF3bXOzLZ5Uwmkyhti2glC9RWL7UOnkiK8FxG
+	gvEXztvZM5Q0+/a9cdd97JD6KuJKLnVh25/2Ilz502zXmKFh8b6rNPhjPaQhtOjP
+	9+fyYG4Exrcem133ijPKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796743232; x=1796829632; bh=I
+	uDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=; b=VkTZZ2qOCrvQgYcGu
+	noWTl8m72FGv9/UnPyF2fP2UH4wWfwEz+4ssyhAKOvx26NwZdPRSQ9yiUV7irGJt
+	wFgk5Y6ORHV5Y51IibT86W761pMlujMUVrE3jKAnqpcjrBZjNDTg4uCGVfp9zzkX
+	2v9S+4WB+spsp6QjmhNhtxATXLSXUDExRDHy0pmUaJcFeKwSWNYgTIlJG6CHw5dv
+	Ouv99GC72TbItZXT9JPOnI9mvWn8tbu2C1DcuuHtzQt/UwTWFrXIeLbv1MvRDjub
+	3ws80glcN44/wggzS1X54Lv3dRtX+QsBZmdol39s7GJeb41G2eR97h7MqZ6AgOBm
+	LDAMQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796743232; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:eXdJMUqP/e3x4XDULo0yVIxarGffUK3a6ufrLeCNQkXVQuD
+	a1BziUObUb4jHMxnmmr63j9D2+LIV+Jkev6/E4QlcpspGUOK6WAFfEOxI5Ibc3Tn
+	yjYVJcPqL3f3N4nMajtmI5KDa+fzp3xq0EF66EwNz2URJrAqwc81KYy+X3XUUyS5
+	y9ZbUyvLMuWxXNd+TQE3HoGTuc6DCl/0gtmktpdnmfKnSw2d5Zq4++nI4TrnnqSG
+	DS5+IjClN8LV0QU1MfReTgAD0+FZFyh+CZrO+a0OyAwZVTW0qrnEfKCYjuHQ21rF
+	qM+MJweGtVHvZNtcNAiOOxa/JP9zcb1aiP1Q4Xg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vYIxP0Ucms31EcmquuHPLwb5YwwvIakW1HFZaHjQaSw=:IuDIiwFzyDuTj4kH/NYJnbMVnIVegfMH3qht2qdXCU4=;
+X-ME-Sender: <xms:PyAYa1qAhHowTXTJsUqZ_ATd27E8XyI80YiwTuQL_QpHVH81wQtk2Q>
+    <xme:PyAYa8k3QKKw_XuOIhno-19oC9hTJL_IPFWcQSc3N6aL4vxm6FDVTp5uGMDJSsGHW
+    2gsikiikuNZZGxrpFPvSXVOqcp9KeMhK7mXUJksE-SA_IS8bi3WWGxc>
+X-ME-Received: <xmr:PyAYa2eGQgSlw6e9GXfcX2wdjh8py6NXOy5fOcyH0jzpz1g3L237beq6Jd9VHNXh>
+X-ME-Proxy-Cause: dmFkZTFiE/zP9nz7RrA0dbiUH59tA5hix8df9C8BxTd4G3PEJ2qqds0oZbOx2efF+UAIGZ
+    FENnlMjkkcpKItQeAF0bxnLuBRVGZb8EIdA1LBmPhB789RFVSxPOJUiRGqljoK2ZsqrB/Y
+    00bbkxGzA8OrTQW+t6ryd+S3OBR8KOlLPVn65jGbOPWbnU2+avbUDnADEF+SaMsJOuZyjm
+    pNQunBN5E9RwwtlUmOZoIb0ESl6JYBs6FtAFtzUqXkWSH3K9fWRXt/Ab+ZSkHPB2lL+im9
+    CDEgxicmZLRGiypmS8WJ6SNVrUhYgUeZtzyeD6kVMF4zi2gZALhgOZu8CbCIujryUIfQga
+    b+QNK8O0ZIR+EX3ECPxDosFza75loPNS2iuzQ+Vc3RvHMLdyyFILFG9MJtPccbgz5f9jiW
+    l6nJ+35rdxvQUBrNJeAvPHzN3YDyAOpHt26CSIxjEv5STHS4HyXKt1CbeT+KBLlo4jQq0d
+    EyAJ6UOFgT6driGVSqidiYvn1azfSZziamrK1avclEW1177za+AURRW84nPvPvQTttQ3oW
+    CfiSoyNX9xNTFiYQayqW8aH097jHcgntkyZd+jXl31HDp9ZTTXzPxM+Ug9BO+YlKMN+CZq
+    havbI6wr/Qe62TIpV6gmIFWw68Wz2HlKHTm2FjP1D4Pl5Mb0r/yJ1ETPjYTg
+X-ME-Proxy: <xmx:PyAYawp6qd8GBXiM_cSEya2pquiVd-6DUP_FsQYLttprCLk8U0LG_A>
+    <xmx:PyAYa4PuDHWpYvqkSLkJCw-QYcVjnGER0i6iH0UdOxV0MmRkx5X9jQ>
+    <xmx:PyAYa7gmW2fW8JPGvI8oSATyKxhkqi0ukQbjIazJNQS11WfkpXBaDg>
+    <xmx:PyAYazsF35u7kITtXIl5l04o_AuVFyDQsIZiTPMb-pVoGXPNZUHsEg>
+    <xmx:QCAYa5zAaqBwBAibzyuT5sNi64T-h0rUXq3sARaEv4fu0kwtiu0dw-eZ>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 10:20:30 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Gael Blivet <gael.blivet@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v4] ksmbd: delete only the stream whose handle has delete-on-close
+Date: Tue,  8 Dec 2026 09:20:22 -0600
+Message-ID: <20261208152022.17338-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207234003.5659-1-mike.michalo@gmail.com>
+References: <20261207170958.3058447-1-icb@fastmail.org> <20261207234003.5659-1-mike.michalo@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,86 +131,29 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] ksmbd: shrink reply buffers for FILE_ALL_INFORMATION
- and POSIX queries
-To: Huiwen He <huiwen.he@linux.dev>, linkinjeon@kernel.org
-Cc: linux-cifs@vger.kernel.org, senozhatsky@chromium.org, tom@talpey.com
-References: <20261208070059.3814645-1-huiwen.he@linux.dev>
- <20261208070442.3815202-3-huiwen.he@linux.dev>
- <5de62701-e003-4b33-a903-d5e3496f90dc@chenxiaosong.com>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <5de62701-e003-4b33-a903-d5e3496f90dc@chenxiaosong.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-For `FILE_ALL_INFORMATION`, we can't get a smaller `bound` for now. 
-Since FILE_ALL_INFORMATION converts the full pathname to UTF-16 directly 
-in the response buffer:
-```
-get_file_all_info()
-{
-	...
-	if (buf_free_len < (filename_len + 1) * 2)
-	...
-	conv_len = smbConvertToUTF16(...);
-	conv_len *= 2;
-	file_info->FileNameLength = cpu_to_le32(conv_len);
-	rsp->OutputBufferLength =
-		cpu_to_le32(sizeof(struct smb2_file_all_info) + conv_len - 1);
-}
-```
+On Tue, Dec 08, 2026 at 12:40:03AM +0100, Michail Andreas Michalopoulos wrote:
+> Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-But we can apply the same optimization to FILE_ALL_INFORMATION once the 
-handler writes only the UTF-16 prefix that fits and still reports the 
-full pathname length in FileNameLength.
+Thank you for testing it.
 
-On 12/8/26 21:28, ChenXiaoSong wrote:
-> For `SMB_FIND_FILE_POSIX_INFO`, we can get a smaller `bound`:
-> 
->      size_t hdr_len = offsetof(struct smb2_query_info_rsp, Buffer);
->      bound = smb2_query_info_rsp_bound(req->InfoType, req->FileInfoClass);
->      bound = hdr_len + min_t(size_t, bound - hdr_len, le32_to_cpu(req- 
->  >OutputBufferLength));
-> 
-> Since SMB_FIND_FILE_POSIX_INFO converts the pathname in a temporary 
-> buffer and only copies it into the response buffer after checking 
-> `name_bytes > max_len - fixed_len`:
-> ```
-> find_file_posix_info()
-> {
->      ...
->      if (name_bytes > max_len - fixed_len)
->      ...
->      if (!name_iov->iov_base) {
->          memcpy(&file_info->Sids[36], utf16_name, name_bytes);
->          kfree(utf16_name);
->      }
->      ...
-> }
-> ```
-> 
-> On 12/8/26 15:04, Huiwen He wrote:
->> @@ -988,6 +1017,15 @@ static size_t smb2_chained_rsp_bound(const 
->> struct smb_version_values *vals,
->>       case SMB2_CLOSE:
->>           *req_size = sizeof(struct smb2_close_req);
->>           break;
->> +    case SMB2_QUERY_INFO: {
->> +        const struct smb2_query_info_req *req = (const void *)hdr;
->> +
->> +        *req_size = sizeof(*req);
->> +        if (len < *req_size)
->> +            return 0;
->> +        bound = smb2_query_info_rsp_bound(req->InfoType, req- 
->> >FileInfoClass);
->> +        return bound ? max(min_payload, bound) : 0;
->> +    }
-> 
+> I can send a fix on top of v4 that does the rename under
+> m_stream_lock, or you can fold it into your series if you prefer.
+> Let me know which works better.
 
--- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+I'll leave this decision to Namjae. The rename bug is older than this
+patch, so any fix should have its own Fixes tag. I will review it when
+it is on the list.
 
+> A minor point on v4: ksmbd_vfs_may_remove_stream() follows
+> xattr_permission() and may_write_xattr(), but not
+> security_inode_removexattr(). An LSM that denies the removal still
+> fails only at close. That may be fine to leave as is.
+
+I'd argue for leaving it as is. security_inode_removexattr() is not
+exported, so ksmbd cannot call it when it is built as a module.
+Such a removal fails at close with and without the patch.
+
+Thanks,
+Ian
