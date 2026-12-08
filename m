@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734057;
-	b=z4ZUeljoi3ccPeDXUzPzKkbozrn7j8Wlz6wvgEMqBNB8ctTpv50NU1gdm8h2i7BweBaT
-	 +4Lw/uVK2aj3MDCL3WHk3/VuTaNLjpS0U2gtmms4D2KiU9RnwPShO2HiKW8DcvaYJ+h0N
-	 6xnC3X2XZCEVVNaIRFH9U0Q0v2+ItT4zm8MkCJhTJhPfHtmn7J5U3YDY6fWaJYYKEzkDq
-	 dbIkh9BR2tDVpMJBXjWHaYPIqc/I45fIkVRW0AGiJRku7cLi99leuInzp9OCxHRkUptKZ
-	 1aa9vtHT8Mxi+NmcdzLIy7onAtXjc7MPs63xIM5E+THX4m+iyvB/7MrLn2KMVJ7OJkg==
+	t=1796736532;
+	b=P1ZkXxyLWlWScfs0CB0RWyCQZ36HFbjlaPFhh/CO2yc1f74besWA8skrQUTRmrqg840g
+	 /TpqjoAITMlrDDxwdG0sMRic+UZ4rAfWYtCF48W5J2hWi5ZIKjuInai4q+XfuaFqRRGyS
+	 V7YTaZ5rf/X0VAq/MDPVsOU/rNELdL68SxIl3KkTn3zJ2U/VCrgevIFMAe7k8T6eJvAKD
+	 lJD3/U9K/hfBkOFCsO5ta1E+hrTp6808BwyyRH+Vuih5lONY/EaX9oxkEwt6dRHj9b7pi
+	 C6QWf93PyM957x3CXbsZQfLGdIhxBztPzDpJFipQW1Nyj5WelcAE4UUIH9WlotZjl8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734057;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736532;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=v8KG9np5d+qJFn9Rr9YMFoJoWjnjdMuPfDVXaxt89u8=;
-	b=rKyvyPWyFIZgkLIEyn+85iSq/xeMPLx1WCRMwjlGC3fBvV5XilFY3ikXeicUEni9qPGW
-	 6DwnNHT/StDvNZxdsKcByhth9ji0ckiLGSn6rp/9Ji2ozU4ADdDbmisMDtypMBYkdki0r
-	 VLCQvT2bvcTNvZIh7ZYEXnqFvJw1KO1uUxpfY4VIHMmfz7of+PwSlykqYS2VHj05uf1fS
-	 GVNskTg1WpNzIYvaZHp77lR5fqmQmA7IeS7FUMvnuScVYtu+eOGXq0MwRwLM6q1D8KiXK
-	 R1wiUoyketEFEI1szzdjPkFqdxQ2Oqr2jRRf3xkcQua9/1dTdbBGhYbYTXgK5rPszCQ==
+	bh=easvkBrsuXGL65iv57A/HwscgoWxoR00f/FNKgqzLOk=;
+	b=RkhGrc1hOqIb5muTXizRoBzjzCh0iKGR2rmMemqoPWqFuiU1ELAveK7qML+TcB+RF5ms
+	 sprrkm6Lzy2t0ddvf09i8I8KRqfasN1atHf7DT8vkHSGhcR9Pq6kDTV5gB20sCMEJ9j6T
+	 OONqb4QKK0cd81nYM4uogvaP2YFVZ45oU8knKRjUjz4oySYlZGpTzrfmBEzZKb1hYrsA/
+	 1gRBIn6QSdKYOvtLdH+dKX+W7MI34LO0wuMHF0+ecPZzuo6of8hSjuQKCARLDqg+no2HH
+	 /7lSFyJ8FKFSmmWyCQlV1sktL0DefMT3aNjt11VAG21JiHLGtl24qbtcxpj3LmEi2ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=f73OX4hZ;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=iQkynTp0;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4728606A6B1;
-	Tue,  8 Dec 2026 12:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4728606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F12606A31D
+	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 13:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F12606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=f73OX4hZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=v8KG9np5d+qJFn9Rr9YMFoJoWjnjdMuPfDVXaxt89u8=; b=f73OX4hZxSlNoA/R9f6whTE3Xg
-	jRVdGEOfIVGh+hkyy1zvc8uknOZkz26029UymnK+4IBdJkz3conPE6+jL4+43qoNxH5kv1UtMr+x9
-	X/oOWcN++gpB8wk4IePw3bhrJ9cvCyiRkuVpPnigXe10v1GvPerwPiV8euMC6SmasZQi2KY9j02rz
-	QfQL4XXy6EegT3OG3t+UQeOxKukRGkLFEYc5P11fXrcB4UWjvmVyCSbKIN18KkYTprZrrXO+M6qPH
-	PH2ihCk8FJUPzA+KfwrBfVnhKep7ZStEufOkB4by5jhzvAXmwfing4kT7ncnNKFawHw+tu9Lvnc8t
-	BZzYSoBvaFUsZF1tVRv9ky+kv2ABARCnlRdrwZKHv9m9i558FIfARvgk7fR2lng9CrpZqNiO0BOlh
-	PeI3ahE0FGfkqhq9rgskZoXENkdwGD3fYmzl2c5KTTECrZ8HvWXwOptvzzDE9165MijO9MfGFIMQn
-	0byZ5xPOY6CrPDZz3H19R1wh;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xaubW-00000001JJQ-0sUE;
-	Tue, 08 Dec 2026 12:47:34 +0000
-Message-ID: <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
-Date: Tue, 8 Dec 2026 13:47:33 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=iQkynTp0
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=e2Z88S8fATZ5wtBtmvN+/a15Nu//u68O+ozra0hql4A=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796736528; v=1; x=1797341328;
+ b=iQkynTp098wxy2fICU80u9VZcw6yTtFcjmqcOx3F6Tln2R9T9DI4jIfpGa10oCODjw2aQzel
+ 0snIixUqx+QtvzcX9zGnDNtLwV8xDnbr172kpq3b2vkwG+XLgEDhpgIKyoy3NfDMavvOmpGlV4+
+ vE4AdqL30JVOMAebJif7QG+Gc/gpL+ZuYxY4rRsdwf7ZVgHn1seZn++vKlgN1BkBcClV8UjwWzp
+ o1uEYHLOGKgnW3zGrbCJlVtk7fvQMra9d00CeYdw0dIvw3m6GVkTiSiIG7LbCK0nXCS/1a13Wcd
+ E05PXwWtwNXRx9rSzFEVmcqbF/Don7FyMXOrjfRql4mkg==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a5e7f02fe3a0354e;
+	Tue, 08 Dec 2026 13:28:47 +0000
+X-Mizu-Trace-ID: a5e7f02fe3a0354e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5de62701-e003-4b33-a903-d5e3496f90dc@chenxiaosong.com>
+Date: Tue, 8 Dec 2026 21:28:44 +0800
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,53 +61,59 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- samba-technical@lists.samba.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Tom Talpey <tom@talpey.com>,
- Jason Gunthorpe <jgg@ziepe.ca>
-References: <cover.1796244426.git.metze@samba.org>
- <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+Subject: Re: [PATCH 3/3] ksmbd: shrink reply buffers for FILE_ALL_INFORMATION
+ and POSIX queries
+To: Huiwen He <huiwen.he@linux.dev>, linkinjeon@kernel.org
+Cc: linux-cifs@vger.kernel.org, senozhatsky@chromium.org, tom@talpey.com
+References: <20261208070059.3814645-1-huiwen.he@linux.dev>
+ <20261208070442.3815202-3-huiwen.he@linux.dev>
 Content-Language: en-US
-From: Stefan Metzmacher <metze@samba.org>
-In-Reply-To: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261208070442.3815202-3-huiwen.he@linux.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Jason, hi Leon,
+For `SMB_FIND_FILE_POSIX_INFO`, we can get a smaller `bound`:
 
-Am 03.12.26 um 03:46 schrieb Namjae Jeon via samba-technical:
-> On Thu, Dec 3, 2026 at 5:49 AM Stefan Metzmacher <metze@samba.org> wrote:
->>
->> Hi Paulo, hi Namjae, hi Jason, hi Leon,
->>
->>    - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
->>      whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
->>      is running, every listening and connecting iWarp cm_id gets its
->>      port mapped, and a connect asks the remote iwpmd for the mapped
->>      port of the remote listener. For kernel users with a well known
->>      port, like smbdirect with port 5445, that's more harmful than
->>      helpful: if the iwpmd state on both sides doesn't match the actual
->>      listeners, e.g. a listener created before iwpmd was started, the
->>      connection goes to a mapped port nobody listens on, while it works
->>      fine without iwpmd.
->>
->>    - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
->>      on and connect to the requested port 5445.
->>
->> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
->> like to take it through the smb tree with your Ack, if that's fine
->> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
->> v7.0.
-> Looks good to me.
-> I’ll take this series through the ksmbd tree once they have acked the
-> first patch.
+     size_t hdr_len = offsetof(struct smb2_query_info_rsp, Buffer);
+     bound = smb2_query_info_rsp_bound(req->InfoType, req->FileInfoClass);
+     bound = hdr_len + min_t(size_t, bound - hdr_len, 
+le32_to_cpu(req->OutputBufferLength));
 
-Any chance to have a look soon in order to get this prepared before the
-7.5 merge windows?
+Since SMB_FIND_FILE_POSIX_INFO converts the pathname in a temporary 
+buffer and only copies it into the response buffer after checking 
+`name_bytes > max_len - fixed_len`:
+```
+find_file_posix_info()
+{
+	...
+	if (name_bytes > max_len - fixed_len)
+	...
+	if (!name_iov->iov_base) {
+		memcpy(&file_info->Sids[36], utf16_name, name_bytes);
+		kfree(utf16_name);
+	}
+	...
+}
+```
 
-Thanks!
-metze
+On 12/8/26 15:04, Huiwen He wrote:
+> @@ -988,6 +1017,15 @@ static size_t smb2_chained_rsp_bound(const struct smb_version_values *vals,
+>   	case SMB2_CLOSE:
+>   		*req_size = sizeof(struct smb2_close_req);
+>   		break;
+> +	case SMB2_QUERY_INFO: {
+> +		const struct smb2_query_info_req *req = (const void *)hdr;
+> +
+> +		*req_size = sizeof(*req);
+> +		if (len < *req_size)
+> +			return 0;
+> +		bound = smb2_query_info_rsp_bound(req->InfoType, req->FileInfoClass);
+> +		return bound ? max(min_payload, bound) : 0;
+> +	}
+
+-- 
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
 
