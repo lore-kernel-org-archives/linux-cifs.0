@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755539;
-	b=MQ06CSiHez7R81m1Xhtf/gLxqft5b31zbrSSAXYzcLkMsYLxgOz6Dy2fd7+a1h7dO6v6
-	 ehoyqApdgPgcPx19okhUw+t4u3rHv2NLVkVx5dADQc4IQrZZlaSHoh1K+U7P770Rt/BhF
-	 dek1j3Em1Y704HlKh980rZ+24zYB20CUSa+Mt9F/VrqQlOnf6hmrGkCrm1oW+iCI5bqtZ
-	 whDtyy/88wvoe47s0kXQNdvMi7eFyr0HCdzpqFdXJ5tvEZ79NGV7hgttrt5X98xR0K1q0
-	 0ara5l+TlOW+ravXNsuelVH+gOQ9CyXoh2Nf6rupsfgx4nIJeC1aV0Tf1Mb4YoO5qWQ==
+	t=1796756596;
+	b=wGibqZYUeXpXJNd4tcuaOqQ6b/VbZZ52oGoXMiBILkhbUdhs0b6Qk9Pi1Ob9z67/giTD
+	 9YpPTyRQiENMwwehH80EPseADnMzZ+uVAi3oOr6OyoieD+x0zBhqWvqhyhrZ5Iyl419fG
+	 6mdjvtFnHhSfTQHFjCralqpoo26ELowNSbbJYKoJO9bINayY1t4wjtBh4+DvBm99eqnCj
+	 ZQj0WcW+mZdA5InQRaf3HHXRzGO6xWEVSmodzDAxxEnSCw+1GRDTiI0EkYUY5diE5ZSsA
+	 c+nMtIQweWiBwXZzFBn/Cj/0PptDYL960zY0u/7RLiQiEpm9mLHcRaPEb3r2UzPU9sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756596;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=INK19baOPGlax64Xnncec9ADUFEg/ry580UK8KhhhYs=;
-	b=frXfdtIKF/Y3qG67jI4HZe3VMT6K3ba0D7RtgiFFqlv7lztlz4neOD80CjnKmPMG0MWo
-	 +DeGxm5D1j00jnC0Giu60p9W8fYUVC99p7Dv+wt62qA3sNwEc2C6bQXtb2LxoyQJ89Jx5
-	 pu/chsJw6Omaz9c36HnfV+iyIy5c1DCRHkA5Pb6cjhZfalUz/gYQze4uDk+prRRegcozy
-	 6zMExCxxoY9AqNbKdwRA5ASBNRbXEvzAhNUzWulDyEWKxSpkyFw3hatalHFVOYbJaQLGA
-	 /TPTPYD+BvcTW/sZw6DZ18uoYOKqgW0J2wgWmpNlgkpcZcG1vMDzrVknh2Q9tuYPS5A==
+	bh=a8oW4Qt89KyrvxMv8j2zDqyRby4X2thQQNOIoW/J+kw=;
+	b=vqgJHJapDXd5rVFPi9fx8bdAjO1SbdWC7tq62rdNZPsgbXi3oj8yonuov6su/Owe1u/5
+	 eWXr5C3mwcAGcBy3rhD0ljETypFjKGz3oabXopPtTlzSSu9L/+OOgJ6wL/XCLe95phADX
+	 2bfjKfo0IZQOmPHHBfYlD7j+GDpcdfof711QeMCtm3Mi5g2nqELFur/u4l4/uWs0REF7X
+	 90k8GLCTkBgajZmHgaNPh/wUP8t/sFDQ2pAUkhkSgJQ5wRBkaEJJKeccyMfgHuYhp+30W
+	 vz2Nzy/oy3cmU8z9pLKc6LLNcycXqmx3Qw4tBIxMVfwO1U0sSDBFCyqWjaejJeV6g2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zo5H/miQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITZc1rVH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB34606A31D;
-	Tue,  8 Dec 2026 18:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED1F606A33E;
+	Tue,  8 Dec 2026 19:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zo5H/miQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6230C1F0092B;
-	Tue,  8 Dec 2026 18:45:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITZc1rVH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17B91F0092B;
+	Tue,  8 Dec 2026 19:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755539;
-	bh=INK19baOPGlax64Xnncec9ADUFEg/ry580UK8KhhhYs=;
+	s=k20260515; t=1796756596;
+	bh=a8oW4Qt89KyrvxMv8j2zDqyRby4X2thQQNOIoW/J+kw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zo5H/miQ3BepM7Ie2nEfMqV5ytiAau7BqYi9QkJUQLq1YGEl8MvYeMajQjOPrq3a/
-	 vIDqjJeuq5Jae2OHqLj4le43TCzkMB0uQh5BLchQW/EXA2zZkdqMQyawoU3rJ/FtG0
-	 e2TvOVFbYZ1OCRaalGYjc2XNDrPLzZ3LBN7vkZl+rYSiOS9vhOeOcnFgoCKuiXB46S
-	 hS299Q2mXcEJBmg4Xj9GF8qkIahEe2DSCUOp+zkRep2PN5vReSVmEwL3bIKxAMfgRL
-	 IpmeyxHue3Qpw2Fos1uJ5DQRFplkMPo43yoZHQF1bvIjLZ1U/DaW9QCeOo8tNVqJjk
-	 7TcPMJo270NLA==
-Message-ID: <sashiko-outbox-257269@kernel.org>
+	b=ITZc1rVHmm5TZKOESIKq0A6uxvKcyQ8j5aHWsMqDKU8ojUUAQHsz6PJPJCr5PDGsu
+	 myEK7YBH9sXJRmwkRXgvtYKdbYw7dnRsHWTgi+b2EPe1eIj6Zm3MkL5IZbmLCA5FHF
+	 hlPTSgmDYjlwdMOKs/wOtaCWkYJdfqKQoUC3u4a4DMEiJ/53VHilkZwiQyXrR/gMxp
+	 xqNq4jxFkHeOEvCw7PupupDlRd4GEiL5ZFxpElKHtsaT+7BDiY3pDiWPVu4bgxfpfn
+	 pxkDp1vsak5zqsfEOV0vRQiycgU94lwNzW2PCb/TH7o2pADQ0Gt6pUAfM2daGFbo3B
+	 lNIGQFEPzOPrQ==
+Message-ID: <sashiko-outbox-257297@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 06/12] fs: add UAPI implementation of xflags masks to
- fileattr API
+Subject: Re: [PATCH v7 07/12] fs: add missing FS_XFLAG_PROJID xflag
 Reply-To: sashiko-reviews@lists.linux.dev
 To: koraynilay <koray.fra@gmail.com>
 Cc: ntfs@lists.linux.dev, linux-cifs@vger.kernel.org, dsterba@suse.cz, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261208174557.468649-7-koray.fra@gmail.com>
+In-Reply-To: <20261208174557.468649-8-koray.fra@gmail.com>
 References: <20261208174557.468649-1-koray.fra@gmail.com>
- <20261208174557.468649-7-koray.fra@gmail.com>
+ <20261208174557.468649-8-koray.fra@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -63,120 +62,67 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:45:38 +0000
+Date: Tue, 08 Dec 2026 19:03:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] fs: deleting FILE_ATTR_SIZE_VER0 and FILE_ATTR_SIZE_LATEST
-  breaks UAPI
-- [Medium] fs: file_attr_to_fileattr() fails to reject upper 32 bits of
-  fa_xflags_rw_mask
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] fs: ~FSX_FILEATTR_MASK misses upper rw_mask bits in
+  file_attr_to_fileattr()
 --
 
-commit 3258caec1942de1bc6139d9c21662192e0edf41e
+commit 673d7e630bca767c049a371853d723dbe5f9b189
 Author: koraynilay <koray.fra@gmail.com>
 
-fs: add UAPI implementation of xflags masks to fileattr API
+fs: add missing FS_XFLAG_PROJID xflag
 
-This commit extends struct file_attr with fa_xflags_rw_mask and
-fa_xflags_ro_mask, adds the AT_FILEATTR_MASKS flag for file_getattr() and
-file_setattr(), and moves the FILE_ATTR_SIZE_* macros into
-include/linux/fileattr.h.
+This commit adds FS_XFLAG_PROJID to the UAPI header and wires it into
+FSX_FILEATTR_MASK, FSX_FSXATTR_SET_MASK, and the fileattr conversion
+helpers so file_getattr() and file_setattr() with AT_FILEATTR_MASKS can
+handle project IDs via masks.
 
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index c6eab118db4ec..68416bb900d51 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index 164d8273d5a50..8dcabbb294fa9 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -52,13 +52,19 @@
 
 [ ... ]
 
-> @@ -167,15 +170,49 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->  static int file_attr_to_fileattr(const struct file_attr *fattr,
->  				 struct file_kattr *fa)
->  {
-> -	__u64 mask =3D FSX_FSXATTR_MASK;
-> +	bool use_masks =3D fa->use_masks && fa->has_masks;
-> +	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
-> +	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-> =20
->  	if (fattr->fa_xflags & ~mask)
->  		return -EINVAL;
-> =20
-> -	fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
-> -	fa->fsx_extsize =3D fattr->fa_extsize;
-> -	fa->fsx_projid =3D fattr->fa_projid;
-> -	fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +	if (!use_masks) {
-> +		fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
-> +		fa->fsx_extsize =3D fattr->fa_extsize;
-> +		fa->fsx_projid =3D fattr->fa_projid;
-> +		fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +		return 0;
-> +	}
-> +
-> +	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Pass xflags clamped to the rw_mask, so the rest of the code can
-> +	 * assume that if a flag is not in fsx_xflags, it isn't being changed.
-> +	 */
-> +	fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
-> +	fa->fsx_xflags_rw_mask =3D rw_user_mask;
+>  /* All xflags supported by VER1+ file_[gs]etattr() with AT_FILEATTR_MASK=
+S */
+>  #define FSX_FILEATTR_MASK \
+> -	(FSX_FSXATTR_MASK)
+> +	(FSX_FSXATTR_MASK | FS_XFLAG_PROJID)
 
 [Severity: Medium]
-Can unknown flags in the upper 32 bits of fa_xflags_rw_mask bypass this
-validation check?
+Does ~FSX_FILEATTR_MASK leave the upper 32 bits of fa_xflags_rw_mask
+unvalidated in file_attr_to_fileattr()?
 
-FSX_FILEATTR_MASK inherits the 32-bit unsigned int type of FS_XFLAG_HASATTR
-(0x80000000), so ~FSX_FILEATTR_MASK is evaluated as 32-bit unsigned int and
-zero-extended to u64, leaving bits 32..63 clear.
+FSX_FILEATTR_MASK evaluates to a 32-bit unsigned int (inherited from
+FS_XFLAG_HASATTR, 0x80000000).  In file_attr_to_fileattr(), negating it
+before promotion to u64 zero-extends the mask, leaving bits 32..63 clear:
 
-A file_setattr() call with AT_FILEATTR_MASKS and a mask such as
-(1ULL << 32) | FS_XFLAG_NOATIME therefore succeeds while silently dropping
-bit 32 on assignment to u32 fa->fsx_xflags_rw_mask, breaking forward
-compatibility for future 64-bit xflags.
+fs/file_attr.c:file_attr_to_fileattr() {
+	...
+	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
+	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
+	...
+	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
+		return -EINVAL;
+	...
+	fa->fsx_xflags_rw_mask =3D rw_user_mask;
+	...
+}
 
-Using ~mask (already u64) validates all 64 bits.
+A file_setattr() call with AT_FILEATTR_MASKS passing an unknown bit in
+bits 32..63 alongside a valid lower flag (such as (1ULL << 32) |
+FS_XFLAG_PROJID) bypasses the check and is silently truncated to u32
+instead of returning -EINVAL.
 
-[ ... ]
-
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index a13c7b32a1bd0..d402db1a2254f 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-
-[ ... ]
-
-> @@ -238,11 +263,10 @@ struct file_attr {
->  	__u32 fa_nextents;	/* nextents field value (get)   */
->  	__u32 fa_projid;	/* project identifier (get/set) */
->  	__u32 fa_cowextsize;	/* CoW extsize field value (get/set) */
-> +	__u64 fa_xflags_rw_mask;/* supported writable xflags (get) / flags to s=
-et (set) */
-> +	__u64 fa_xflags_ro_mask;/* supported read-only xflags (get) */
->  };
-> =20
-> -#define FILE_ATTR_SIZE_VER0 24
-> -#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
-> -
->  /*
->   * Flags for the fsx_xflags field
->   */
-
-[Severity: High]
-Does removing FILE_ATTR_SIZE_VER0 and FILE_ATTR_SIZE_LATEST from this UAPI
-header break compilation of existing userspace callers?
-
-Both macros were published in include/uapi/linux/fs.h by commit be7efb2d20d6
-("fs: introduce file_getattr and file_setattr syscalls").  Userspace code
-passing either macro as usize to file_getattr() or file_setattr() will fail
-to build against updated headers.
-
-Now that sizeof(struct file_attr) grows from 24 to 40 bytes, callers wanting
-the VER0 layout also depend on FILE_ATTR_SIZE_VER0 staying in UAPI alongside
-a backwards-compatible FILE_ATTR_SIZE_LATEST.
+This breaks forward compatibility for future 64-bit xflags.  Checking
+rw_user_mask & ~mask (as already done for fattr->fa_xflags) or widening
+FSX_FILEATTR_MASK to u64 would validate all 64 bits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174557.4686=
-49-1-koray.fra@gmail.com?part=3D6
+49-1-koray.fra@gmail.com?part=3D7
