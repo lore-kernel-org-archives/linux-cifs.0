@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757654;
-	b=mUpu5/H0Bz97zw1C4XCWomdjUgIUlcrr+CD8jKjVSON9F03pRBVnrl+P9fqoydIcR+cY
-	 1yLPMHD0EbxGS24HcbXAs+Cgq+fakL08Nbew/EXyj/HNPdLGunRObOXlzP0vbPUi5gAPF
-	 QsxNeCuOMG/NjoqoMXG4bRm8jhCsvJ96s1fxgTE9GgZDrHd/dVKYNqoLwIwx2+n6VugDd
-	 /ErALm262LCysZRlmwNXkc3K5pVwTnEJNo/HJKt9SgeqTGPwTQnfRYuLnHVgpzglw217J
-	 Z/yT2vUSzwca6x2ZOPh0Lcu75Kdm9LtXM4dlu8bZxAt3Fr1fwONPq9rkRCnhrLsGgUA==
+	t=1796758924;
+	b=WaZvvVQln40H+REDg+YQ0jQvf1X9sb9H72uxDW4ymhu+Sy/W+pepbfbYXCXTJmp/5g/T
+	 QkZ7BGUMSWUtm+JyTzKP0C4zff2E2C5lIRNPazid1shkLTZLf2z3sgk+e/A/qXDZv3jSq
+	 pyg2AtlBpfV5TG5RRIsE/uAiSVGesKEVuzIrVHjbmgsiGnEkQzoyhe/rP8fNUj26hT418
+	 ai/6TB4ZO0J6eOORgPYiwj7bQpe9CAbsEfodBTbWajVQbshso5ZeBOPNf2+O/s2imu85l
+	 +Fr5mlw+Mfa7MHZysGepO5eND34eABaVjM7YxeSOEwmc8Zr751UZfjMy+7LymGwK2oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758924;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6b6PiHKOS7hWwS+Z7BuBscA85tCwgjCZmqNI5OIqssk=;
-	b=TFMK0vGYEondG/gUqkRV2kXwuWEaLtfxVGA+jPRx8PcexrcJ5sYCv5T3mLPFbHr9LFJG
-	 epzwpO5JY3ksikI9Z/asijicQVL2d2fcXf5vAPKbr0vJues++XJqufgQ8ryy1ek2Zh2GP
-	 WgJVey7V74ADvI2K+VCG6rXJQBjTnkxj/LDqtdCKltmjrCpCC4oJho0EHdzceQN9HuOff
-	 gYZB1LjLl72G46X4tGeMjwNJ5eCzA/8C6RKOJeuUEBYr8Uo99slP/daIbgfoN6VKYRPgW
-	 DQmDzEtVaNaAsdr7y3utP4UkOdnlEePx+vpnEEVvG0BmhxPMdh7DNQj7eBBRNhaGHkw==
+	bh=5/ItN4jkbve1XgTH/4I4nJ/PEO6KGKg53eMXL+UJvzM=;
+	b=dZ84ZSRHK4rwr6Lnwbg7MTz6EFixra+ggjIuM4g5GA6DhYqpCt4yPMUNgNufuiOOF24S
+	 7yag7doWM6JRFLU6HNSy/oSaxNWoKDo9jbJoQcsJCfFcNJA0BZzOKkEuSWXuB1TLo9VaK
+	 tLR3CpeJXms0I3wz/0xlcmXWptGDd8pJLEoia86j40MATI4YBQUQJbBTrR6WOwJIhed78
+	 N5K3ohz8uGcbXcMF/iGyXepjZx84QZqXg5MYU3MyFkbsB9CdoIfMVi8Hz2TzcRKQ3vHDO
+	 b2KS4ROhU2Nm8kJL8M9e3xXrFsd6hW5ASfSOyqHcNp/j22r04+DHl6rLS9eBSZAfEtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="htL/e57y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nI8HjAR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF704606A31D;
-	Tue,  8 Dec 2026 19:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D66B606A31D;
+	Tue,  8 Dec 2026 19:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htL/e57y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A121F00A12;
-	Tue,  8 Dec 2026 19:20:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nI8HjAR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C8D1F00A04;
+	Tue,  8 Dec 2026 19:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757654;
-	bh=6b6PiHKOS7hWwS+Z7BuBscA85tCwgjCZmqNI5OIqssk=;
+	s=k20260515; t=1796758924;
+	bh=5/ItN4jkbve1XgTH/4I4nJ/PEO6KGKg53eMXL+UJvzM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=htL/e57ywAyPRlQa/gI8ZRXx1AMNlZ9BDjkyIMV9kQBsr50uQi0mCLP88dP0jsVz6
-	 Mm87RUBz2mPuggJpFLGeqfIUQrUYbBxzBU5swGk15c3f8qR3RjSjzIdrz5L54Gg7vb
-	 S+sfGxfM8DYQ7gn1WvX5YKUh1uRvsPlotU/zsLW9M+yQ4TGQqINAvD3zXoZKlfPfBC
-	 6sA0ejV/Tl2a1iPxkza9MeFi+7cJeCheDyJPpXWnwx0fS3L64rxy06J5eCh1Y2pITu
-	 G95gVo1Ow9tZ+qNGx8f63EAnjIK8RW8gDW1/wy3QM1YmdSPgCioYrFM5lXtDCJPr3q
-	 JzgXepFvUr7Bg==
-Message-ID: <sashiko-outbox-257311@kernel.org>
+	b=nI8HjAR1PuWjcT4igjAWn7rYo5Ivgail+4LDMloA8ly/9/Ul4EmOLov/SGkMpM0EW
+	 F+jYSyhd+sXux5Zh9229qY8wCtqiBQdoSg5I3Vftto81prKtmsRrOEMvvQ20nSmNEo
+	 Jeq+Gq943KJDW/2wwCHO5RxiAG92M93Bx57vJ1JmhvEmY2QwQmeKsSWYR1Ln/9T9gu
+	 CusASdfrdWJHyQl0Gxx1w9va4fSeqlnWYuYhouveBmvQFCfllhQeugGGrd/Ize09Ww
+	 amjBcD7Rt9WFpPL9tLSvWcC2nD375yDbiIdL47mNPp9NaD1KieskcF7Wds+eoOBCIt
+	 1Nx/dGsw0rLFg==
+Message-ID: <sashiko-outbox-257346@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/12] fs: let filesystems report fileattr masks on
- get only
+Subject: Re: [PATCH v7 09/12] fs: advertise COMPR/ENCRYPT xflags in
+ file_getattr()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: koraynilay <koray.fra@gmail.com>
 Cc: ntfs@lists.linux.dev, linux-cifs@vger.kernel.org, dsterba@suse.cz, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261208174557.468649-9-koray.fra@gmail.com>
+In-Reply-To: <20261208174557.468649-10-koray.fra@gmail.com>
 References: <20261208174557.468649-1-koray.fra@gmail.com>
- <20261208174557.468649-9-koray.fra@gmail.com>
+ <20261208174557.468649-10-koray.fra@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -63,69 +63,53 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:20:53 +0000
+Date: Tue, 08 Dec 2026 19:42:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] fs: 32-bit ~FSX_FILEATTR_MASK misses upper 32 bits of
-  fa_xflags_rw_mask
+- [Low] fs: FS_XFLAG_ENCRYPT reported on non-fscrypt NTFS contradicts
+  docs
 --
 
-commit 58c559b7cdc5976e2a5d24fe58c3c6880a526a2c
+commit 0c5bbda1e02fc2e39b48f8c0f6e8288072376018
 Author: koraynilay <koray.fra@gmail.com>
 
-fs: let filesystems report fileattr masks on get only
+fs: advertise COMPR/ENCRYPT xflags in file_getattr()
 
-This commit adds a transitional get_only_masks selector to struct
-file_kattr so filesystems can report xflags masks on get while still
-receiving converted unmasked requests on set.
+This commit introduces FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and maps them
+in fileattr_fill_flags() and fileattr_fill_xflags() so file_getattr() and
+FS_IOC_FSGETXATTR report them, while updating ntfs_fileattr_set() and
+cifs_fileattr_get() accordingly.
 
-Link: https://lore.kernel.org/DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com
+Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com/
 
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 1f335dec37c59..1ae4cf0bdea8e 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -405,7 +405,7 @@ static int fileattr_set_from_masks(struct file_kattr =
-*fa,
->  static int fileattr_set_convert(struct file_kattr *fa,
->  				const struct file_kattr *old_ma)
->  {
-> -	bool fs_has_masks =3D old_ma->has_masks;
-> +	bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_masks;
+> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+> index 337bb00b0e64e..54d970dd30dc5 100644
+> --- a/include/uapi/linux/fs.h
+> +++ b/include/uapi/linux/fs.h
+> @@ -295,6 +295,8 @@ struct file_attr {
+>  #define FS_XFLAG_CASEFOLD	0x00040000	/* case-insensitive lookups */
+>  #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
+>  #define FS_XFLAG_PROJID		0x00100000	/* project ID */
+> +#define FS_XFLAG_COMPR		0x00200000	/* Compress file */
+> +#define FS_XFLAG_ENCRYPT	0x00400000	/* Encrypted file */
 > =20
->  	/* Pass a masked request as-is if the filesystem supports masks. */
->  	if (fa->has_masks && fs_has_masks)
+>  #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
 
-[Severity: Medium]
-In file_attr_to_fileattr() (added earlier in this series in commit "fs: add
-UAPI implementation of xflags masks to fileattr API"), does
-~FSX_FILEATTR_MASK fail to reject unknown bits in the upper 32 bits of
-fa_xflags_rw_mask?
+[Severity: Low]
+As reported by Eric Biggers on v3 [1], does FS_XFLAG_ENCRYPT have a
+filesystem-specific meaning rather than being limited to fscrypt?
 
-fs/file_attr.c:file_attr_to_fileattr() {
-    ...
-	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
-	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-    ...
-	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
-		return -EINVAL;
-    ...
-	fa->fsx_xflags_rw_mask =3D rw_user_mask;
-    ...
-}
+fileattr_fill_flags() translates FS_ENCRYPT_FL into FS_XFLAG_ENCRYPT for
+all filesystems, so ntfs and ntfs3 report it for native NTFS encryption,
+which is unrelated to fscrypt.  However, commit "docs: add fileattr API
+documentation" still documents it strictly as an fscrypt flag.
 
-FSX_FILEATTR_MASK is a 32-bit unsigned int, so ~FSX_FILEATTR_MASK is
-evaluated in 32 bits and zero-extended to u64, leaving bits 32..63 clear.
+If FS_XFLAG_ENCRYPT is meant to cover filesystem-specific encryption, the
+documentation should say so.
 
-If userspace calls file_setattr() with AT_FILEATTR_MASKS and sets an
-unknown upper bit in fa_xflags_rw_mask alongside a valid lower bit, the
-check passes and the upper bits are silently truncated on assignment to
-fa->fsx_xflags_rw_mask, returning 0 instead of -EINVAL.
-
-Using ~mask instead of ~FSX_FILEATTR_MASK (since mask is already u64
-FSX_FILEATTR_MASK when use_masks is true) would check all 64 bits.
+[1] https://lore.kernel.org/r/20261207213003.GF1010416@google.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174557.4686=
-49-1-koray.fra@gmail.com?part=3D8
+49-1-koray.fra@gmail.com?part=3D9
