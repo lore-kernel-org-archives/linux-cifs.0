@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766712;
-	b=jgGI4jipaiFDl7QOmkszCrLx6pNPMa8D/A8rNCNZ9Lfy8PJtQbVUq3Fsp3Qw2wvFCDMn
-	 Q0P2pS24vRkVzcrj2tVJdZ05MVX2+hfSVMiAc5x8Hkevff86cHN5xw9vS/aTraPhsrEce
-	 m9T0HnrULmDjAd2IRrugvfmRkXtPMcuSMu9aypJfDK2rswuDlV+DSUsC6yrKapWYFsJJ1
-	 2YPJxdQZQ56EJkMbntGIL/ndb0LCg5LtQdwGUd4nOK2TMqM5KtXCkGFua2YqosqSh2cxU
-	 Qu3ji9Wz13Ur2XjiQcWIsI43krsc3MkoBrfb0mRpqj4s/ePm4hEkeH0vZCJVhQ0UTZw==
+	t=1796782364;
+	b=PuNJUK349jtvoy39eYihlrCbPdY3towCZ54VdMhsjGbFg/3cifSGqjMc3umXpPgQ1WEF
+	 Nqif3yA4WkiILyJ1JsBTCgMCu0i58A7NgzouVvMVLNwECd5t4ddb1AxhE6HR3ZUXebPBp
+	 gzrMh4cpd+a609U8enHu4belm9uab9PrR1j4X+C7Q4bG7gC9hc9Jnr+GJbs8LRFC3yRf4
+	 T0nCC4eIs+Mb60uc+n35iuby4frrwiiwK8J16J21Utke2hTmEPpsELSo56cufFqHzovYD
+	 fFzuVpDx0+yBuQ6RSMfn1ADEnp95D0aI4dEL7D+p0J6HzyQ9SHFv2PbAppzRN8x4mOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766712;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XJVKUB/MeQDFs7aJ24WgVUkkNFQrlZJZbFsGGN9LUrU=;
-	b=gXdHaZyhnPHOs9VQCcT8meRTERcFR3aRQ4of+SDI/IPAH9StAgj4cR5K4rMQ4fqBxXha
-	 eAGoInID05NYihrwiv+IBHz1szeafy+XeNrlcwScnb9gm1NTttqvBKG2hfOIm4vgZcXmc
-	 kavBhalUUOeG/b8goMe8lXLxq02dIUz+Hq9HjQh26xvXZiR8oany3ziqhMY1WRCsyafiW
-	 C952J8eKGoIzYFXccZzW0XTknqnzRBRg8USMKm8l+m1R+Re3BGf+udXRuUb7eJYTxW/ke
-	 dM4r0vgHvL0hgDmYzfr6jxOC/ZQgl3QOHeooNO4dnjfDXHYYif7QT1rKQ2rcX0aT3UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vrtkjw3MsK4596cvzLasCQlgGtgvZ6jeYHBAb3/ENgc=;
+	b=iFz8d0TZ6O6UTf0TuHtVllL/rFZTxEVLAY8GFFjWa+tRFQIk5EEOu3C0o+yGvK8olp/2
+	 Uw2PR6eDYIzQ1ffhON0DDVahNWhgQfZ6ZKxZfp1pJDpL/5L49JQiJzqn6J3YGXZLrpFFr
+	 qS4fWoJCDwnzIZ+NTrxMAdGTM7lVMGSqUmXiKjyqESTrDpBQYSUZZxbUOzBEnMK/ji0je
+	 w3EdAEG9ToTiwvCNBmjDif0yuYR6659FnZv2gqXFLCbOFtDRV1SfBdjABapDAGIEwMsqi
+	 XxNA4jJMPT7Re6+u4fHR4nzUFUyUbNd+z2TQEiXI2m9gStSFE38f4K61DK8p1zrG0xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eiya7TC0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6bW0Kr3;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5299B606A33F
-	for <linux-cifs@vger.kernel.org>; Tue,  8 Dec 2026 21:51:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7108D606A31D
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 02:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7108D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eiya7TC0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0421F00A07;
-	Tue,  8 Dec 2026 21:51:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766711;
-	bh=XJVKUB/MeQDFs7aJ24WgVUkkNFQrlZJZbFsGGN9LUrU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Eiya7TC0vNIzRGbAgL8MWiD7kl4sSVwNuhfYk176zrvh63Ur/Wq+wC3qnV1WY2/mb
-	 7+YOZbiIY+3c9ftvH4Ivk9Am/WJoKMNjk1Qwg4wZTj1FtS1TSpqVENF5K3AAB4ORtC
-	 6++U0DOaNa9jDYLW8ZJWvu3+oFnNAkfdVTrsQ4U6/kEmJvQYnVbYPsZDwGzmYs5UOT
-	 cOI+Sd5G0q8b7rnNvEkAuM+6wu4tcmi3YNhujYX/1G+8Y6KiwvEfrPBGO1gtHWin/Q
-	 7zSD4eiQQAgcpZMQcxhP4mhfhp70v/Evhn6bdu/aKzUjICcM18xYeWZTCBqy5LEMBr
-	 xWtgT8ReCDFQA==
-Message-ID: <sashiko-outbox-257564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] ksmbd: build a response when the connection state
- stops a request
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Claesson" <andreas@aclaesson.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com>
-References: <20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6bW0Kr3
+Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f08b80a840so2737975ad.1
+        for <linux-cifs@vger.kernel.org>; Tue, 08 Dec 2026 18:12:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796782364; x=1797387164; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vrtkjw3MsK4596cvzLasCQlgGtgvZ6jeYHBAb3/ENgc=;
+        b=Z6bW0Kr3Hev/2oHQQvmWxo8km0NBS3SflRDU5gGTfa2eAt4tJ9O7D8RSbx7CE6akhu
+         SYWlYwTBdxxcxsTZOxt8uWBmRO5lG7wQBDrN2Q7DkPvgyqDdHc43h9LnI5whZoB1gXnL
+         OqbZ9QezNkMWlbJfSj+rqR4CHJCTZL7blriLWdXMvNkiEV0g5qM+fj0ApAyMTQMOls1t
+         GkJ4Zl3o4W4jo2q/L7jd3jnvFErwf2yDtPxkRI19ejaGzuxcfbQuw0bo9lzApGuu+JUU
+         3lPqcbwDxvfQbSm0x2hndWmfB+CCM2cu9CDRGndbSfs07hYDoTSby9DfNNoM//O7d7HQ
+         uE3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782364; x=1797387164;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vrtkjw3MsK4596cvzLasCQlgGtgvZ6jeYHBAb3/ENgc=;
+        b=oN7H0RaFgOifd0BGsCQfDAAZ6DJSGUSn8HCHjrrwe53Snkl+OB91XTx8qNBQbZ5YIe
+         ZQYP8Rrw5/XRA7aMPgJg1lJALBFBbNuAzZwHN4EP1yhiRYBEYhG/1B9GUsLhIcOphvt/
+         1M/NY5IQHgU3T+KrQANb03GEA/G0kQGHJ1/TPjaAKX4JrmSz+aOqIiftIe5iDeRvkBfC
+         5VhqCIzF0Ul7O2qLYxAmKOmSej3+rAkCrtjJsMNvfzEeqDTfyduxwkasvC/eL9gYznqm
+         JqAMtE0iJ62LuICAWevxs7lyWqLP3YDH102m3WkNny7AYyhf4g1sPo7uzebW0Q9LtwKv
+         IRlg==
+X-Forwarded-Encrypted: i=1; AL+hErFIRVng99TQnGF/9guWJiD4vpLue7M3fMFUjIDkJUrud+yGfA621kylZU3ijYpv650VoMiTAouWgBRI@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dq7EiQEMLnHRjqjxptBNO28jPmFSEIgOdWfhA01p9P+1BB70r
+	cNF4nCHf2f0Ism1ilTMQ3gtLwTE6h88qON0auuL2T+7Z458CPjJ+nu1lvqVHvlwbPmS4SM9t
+X-Gm-Gg: AZFdTZdzV5zB47VtdpsKflbIvwxmsEDJlmO+0Cx6B+jtyuLMx6QCOiH9U9DIAswnAjV
+	1Lh+0m9781NyVm+0j/qKe+BhjAKjL7xSnlkNKTO3orsEi8SkGwHw+z0SLFW3z6co8Q1zQvcfIiY
+	CsRTtjmlzieI4+LPPE1tT6fTj6csgSMd5FBX06GXEr36dDXh+9R6QN7lbm+9DBmbJy9VB07Zl4e
+	9t38w8QKjFhpikvGPh4PSSUvvonTLOM2OUBJPUrEefSlp0vmrtOtgtLSQCNGGuSo/hNQDjQWOCX
+	jDAwwidphueMsMD8V9RCWIYiH+bOaOZ9BtopyuCfX7rv107R4MLJK9p3p5KOYNTFEJqxrgNTqXT
+	95VT+GvJ0PO9gg8C0P1neCVLt82DA50ZIii1mEui3qGLPCcMxxua5fi3BW3kvtHLrOqiqEWH9CA
+	85UYBRDAszSAZxGzmYAOCwCrbF4uCsp/cg5ISwmwQzRyE6lGRSc6MX4wSb6YMS36Wb8F1i7SH2b
+	+RTxIY3Ud7R0vHOW4D9YgQ7lfXlzPki/z8UyeSJJTkE+dfcguHIyRrK7g/7TxvUWxMZiaqgfsXo
+	LC/ixHqzDnZ6NtK0bVxT1bDp/TnyW3ozLhtmWTg=
+X-Received: by 2002:a05:6a21:60c3:b0:3e2:a849:64c0 with SMTP id adf61e73a8af0-41c5bad2511mr1311420637.51.1796782363658;
+        Tue, 08 Dec 2026 18:12:43 -0800 (PST)
+Received: from localhost.localdomain ([111.55.8.72])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174719609sm436646a12.16.2026.12.08.18.12.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:12:43 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Steve French <stfrench@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH 0/4] ksmbd: enforce SMB3 session protection policy
+Date: Wed,  9 Dec 2026 10:12:28 +0800
+Message-ID: <20261209021232.197402-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,100 +99,72 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:51:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: non-atomic credit update in ksmbd_charge_req_credits()
---
+This series fixes how ksmbd decides whether an SMB3 session must be
+signed or encrypted.  Today the server treats "a cipher was negotiated"
+as "this session is encrypted": it clears sess->sign, never records a
+mandatory-encryption state, and never checks on receive that a request
+which should be encrypted actually is.  A client that asked for
+signing, or an administrator using "server signing = mandatory", can
+therefore end up on a session that accepts plaintext and unauthenticated
+requests.
 
-commit 4d5ea2038b4f82c0529bbf31994f405d568a72b2
-Author: Andreas Claesson <andreas@aclaesson.com>
+Patch 1 records the mandatory state, keeps the negotiated signing
+requirement when encryption is not required, and rejects plaintext
+requests.  Patch 2 denies SMB2.0/2.1 sessions when encryption is
+mandatory, since those dialects cannot carry a transform header.
+Patch 3 stops deriving encryption keys from the all-zero key of guest
+sessions.  Patch 4 uses the full GSS session key for AES-256, matching
+what the client already does.
 
-ksmbd: build a response when the connection state stops a request
+The relevant rules are in MS-SMB2 3.3.5.5.3 (session setup, steps 10 and
+11) and 3.3.5.2.9 (request admission).  The series applies to
+ksmbd-for-next tip 1779a66b47d8 and was built with W=1; checkpatch is clean.
 
-This commit builds an SMB2 error response when the connection is exiting or
-needs to reconnect, instead of writing STATUS_CONNECTION_DISCONNECTED with
-the SMB1 header layout. It also validates and charges signed or encrypted
-requests and moves compound response finalization into
-smb2_end_compound_rsp().
+Runtime tests used the earlier v7.4-rc4 pair and two
+ksmbd-for-next-1779a66 kernels (unpatched and tip + this series),
+ksmbd-tools 3.5.7 and an SMB 3.1.1 client:
 
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index 962f12e969ba6..c58d7f4080f53 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
+  - stripping SMB2_FLAGS_SIGNED from a WRITE and rewriting its data:
+    base accepted the request and stored the modified data; patched
+    returned STATUS_ACCESS_DENIED.
+  - plaintext TREE_CONNECT/WRITE on a session that negotiated
+    encryption: base accepted them; patched returned
+    STATUS_ACCESS_DENIED.
+  - a guest session forced to AES-128-CCM with the all-zero key: base
+    accepted the write and the captured transform frame could be
+    decrypted offline from the zero-key derivation; patched closed the
+    connection at the first encrypted request.
+  - krb5 + AES-256-GCM: base authenticated but closed the connection on
+    the first encrypted PDU because the KDF used 16 bytes of the
+    32-byte GSS key; patched completed write and read.  A KUnit vector
+    test confirms the derived key switches from the 16-byte to the full
+    32-byte SP800-108 output.
 
-[ ... ]
+Regression checks on the same rigs: SMB 2.1 with encryption=auto still
+authenticates, writes and reads; guest plaintext access still works; a
+normal SMB 3.1.1 session with signing=mandatory is unaffected; only
+SMB 2.1 with encryption=mandatory is rejected (STATUS_ACCESS_DENIED).
 
-> @@ -167,6 +160,105 @@ static int ksmbd_set_failed_rsp_credits(struct ksmb=
-d_work *work)
->  	return 0;
->  }
-> =20
-> +/*
-> + * A request that was validated has used its MessageId. If it is not
-> + * answered through smb2_set_rsp_credits(), take its credits off the tot=
-al
-> + * here, so that the total stays in step with the sequence window.
-> + */
-> +static void ksmbd_charge_req_credits(struct ksmbd_work *work)
-> +{
-> +	struct smb2_hdr *hdr =3D ksmbd_req_buf_next(work);
-> +	struct ksmbd_conn *conn =3D work->conn;
-> +	unsigned short charge;
-> +
-> +	if (hdr->Command =3D=3D SMB2_CANCEL)
-> +		return;
-> +
-> +	charge =3D max_t(unsigned short, le16_to_cpu(hdr->CreditCharge), 1);
-> +	spin_lock(&conn->credits_lock);
-> +	if (charge <=3D conn->total_credits)
-> +		conn->total_credits -=3D charge;
-> +	spin_unlock(&conn->credits_lock);
-> +}
+The F1-F4 and regression results above were reproduced on both the
+v7.4-rc4 and 1779a66 pairs; the rebased series builds with W=1.
 
-[Severity: Medium]
-Can ksmbd_charge_req_credits() race with smb2_validate_credit_charge() on a
-concurrent worker and cause valid requests to fail credit validation?
+The series does not change the default signing policy; it only honors
+the signing/encryption requirements that were negotiated or configured.
 
-When ksmbd_verify_smb_message() succeeds in ksmbd_conn_state_rsp(),
-smb2_validate_credit_charge() adds the charge to conn->outstanding_credits
-and stores it in work->credit_charge. If check_sign_req() then fails,
-ksmbd_charge_req_credits() subtracts the charge from conn->total_credits.
+Hang Nan (4):
+  ksmbd: enforce mandatory encryption and keep required signing
+  ksmbd: deny SMB2.0/2.1 sessions when encryption is mandatory
+  ksmbd: do not derive encryption keys for guest sessions
+  ksmbd: use the full session key for AES-256 encryption keys
 
-Because work->credit_charge is not released from conn->outstanding_credits
-until a separate credits_lock acquisition at the send label in
-__handle_ksmbd_work(), the credits are double-counted in the gap:
+ fs/smb/server/auth.c              | 40 ++++++++++---
+ fs/smb/server/mgmt/user_session.h |  2 +
+ fs/smb/server/server.c            | 19 +++++--
+ fs/smb/server/smb2pdu.c           | 93 ++++++++++++++++++++++++-------
+ 4 files changed, 123 insertions(+), 31 deletions(-)
 
-CPU0 (Worker 1)                     CPU1 (Worker 2)
-ksmbd_conn_state_rsp()
-  ksmbd_verify_smb_message()
-    smb2_validate_credit_charge()
-      outstanding_credits +=3D 1
-  check_sign_req() fails
-  ksmbd_charge_req_credits()
-    lock(credits_lock)
-    total_credits -=3D 1
-    unlock(credits_lock)
-                                    smb2_validate_credit_charge()
-                                      lock(credits_lock)
-                                      outstanding + 1 > total_credits
-                                        <-- spurious credit failure
-                                      unlock(credits_lock)
-__handle_ksmbd_work() (send:)
-  lock(credits_lock)
-  outstanding_credits -=3D 1
-  work->credit_charge =3D 0
-  unlock(credits_lock)
+-- 
+2.56.1
 
-With total_credits of 2 and outstanding_credits of 0, Worker 1 leaves both
-at 1 during that window, so Worker 2's valid 1-credit request fails
-validation in smb2_validate_credit_charge().
-
-Subtracting work->credit_charge from conn->outstanding_credits and zeroing
-work->credit_charge under the same conn->credits_lock hold, as
-smb2_set_rsp_credits() does, would keep the update atomic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-ksmbd-conn=
--state-rsp-v5-1-4772b740f4c3@aclaesson.com?part=3D1
