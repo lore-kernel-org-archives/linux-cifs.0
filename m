@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796638;
-	b=v3OD6nOQAwwmtx7QTFthh6jnOtC/QnfePMyvAfd3C1H6sNbtrlX6LmKcYrLLg/QKBxb9
-	 Dw0zUGTIrWnHT7ogJ6/PluSJ/0FrJ9gyyntaZj4nklmCJSB7+kfyHAk4hs6P2OOWFAG3S
-	 taGkWx90XtYKgvXAY/gTYqDb/i4XmD0yYFqG3MqILiGnVDJgySYO7wgPA3v9BYlrjLd78
-	 w9UJVE3VDfqhYyVR8AJEcCgBGTCO4aTU71uOokej1jVqftAe7epxBKr7DvecZGOSRc6nM
-	 4QYCmH245EXJbS+WklrPSyfRQYGu/b1rXJ2iFw0JsIBnNStZE+WGr3TkCRaHUJ3w2kA==
+	t=1796796958;
+	b=0E3ZjuribyXytIXMBcJpoBfHKsukd9ryFYLi8obDtLTAt6I9Okg0NhXvNrZiSdWPHufD
+	 la1ziMqlGh6zz7ld7fc0+sxGfjzOWYmgVwS5UFG0AzL63mc6xcu8/cOFEI/M6ApA2eZgv
+	 3ZRFbXnrmIixmjVFgtK5CCJOhUjw0jFRKQTPdoz19EICsSTJYAn2K4OUShsBlFXVO+rRz
+	 LcWUWzkTENf9Xt+KmXNWwhh/rn95Zecdju1hQepeCOy6IzGzgdVUX7eAcDcPpjFFpQGsC
+	 K15Cu+XBbTtxh/CsbMDsrA6TzUDPevukgxdShceqmLLnyDHXvyBXBxg4WWeiKWKsJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796638;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pXNaER6YMEkX/uyqBauWgzgppguUhFB5WPc2wc5xvfg=;
-	b=EqRLmjQ8JCIT5o9oapChn7oP/Ockamq/ycECt2nKVeu4kl1mTgT8Em4Pitv36ZPaPUZ2
-	 rMLmwBTcavyM8y5HZh4XnNjiV2eUZcKPmQOttjJz+kwusSJWezQfQFX1fWl93J0AlTuZe
-	 DrPq20VJMXtDRUjBDHvwY9e9ODzh29A0hK0fYWWyPwS8TtJ3ECht8mnzzvtKexV1KkiRO
-	 0XM6mc4Y0uT04Cx+A3CR66otM1+0C5mhtNlLaHS2nXNJBjJYdqECEdMAZgm9bNKFpKPGP
-	 DS7RUTKucDVkGofn3grg/htCGOhVUG1IgvzQ6FkDqRWILcoDbXTQgXCY5FP4ytJuFbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796958;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=SVOeYkq12Eb+dsGb9WoFnbhmoV0UL58SQtpMEQ0cMpQ=;
+	b=1ONe3lxqAYmmLtglZ/GnS0hV7c/320OdghBpN5wne4QdOMRXXgI5+YEgqaanNCIBm+mk
+	 e00xOGwGAcNLaB7gPDCdAu6BKVpjAoPBQnPKXDvEZYzVVSDmpjYGXp5/lyUlIbbGdWWHs
+	 FphZwVt0eyFSoVm5trRZKnmEnxMb9xLofznU6BT5Rm/1/cCxixHNMfEgDpka5NQQzWaFD
+	 sOsF08GSaYrWf1X2eBU4xgG7no6M81vFeR5t2xGhjEdmMH4i5YAX68UbXJ6M3lJt4WMC4
+	 cBe9mVMTqpEJg1435p/Lu6hyhIA1/JkVmtAoOkgGgrfGhsD/OY4u6lkdhab8oFTwmEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJHcahys;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DE5CqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D22606A320
-	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 06:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4F4606A32D
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 06:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJHcahys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4681F00936;
-	Wed,  9 Dec 2026 06:10:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DE5CqM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66471F00A06
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 06:15:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796796637;
-	bh=pXNaER6YMEkX/uyqBauWgzgppguUhFB5WPc2wc5xvfg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JJHcahyssbBkRqDFOkGwEiuOBZS6lulgNNNrZSo6+34IbnXlbHW5RgWqtUcuLl36Y
-	 ATxeeyxwb5+8oEdwfwVjr97EBaXD95sjPKGfxWQnguz3mNJyiBgQ1+wH1Oy56/fU3f
-	 UKXp8DJ1SR2SnCb7rpm63Lgeacbv3TVGyhgejJPdQw2/ahLbnnyX8+WiPYHQxll7vq
-	 FJGHFXjAwoE6h8Yj1xIOPIlU+oS/TsYI7uuCI0vffpzGKwsb+Ejs9eaUQvfCKWjK2X
-	 UV2YTQOHuzXfR5xzuQLdcSeclWJJXyd6QjLfqzjkcA4uRpeEIe+sDSwP1lAbCWznqR
-	 p4acyinrL6FdQ==
-Message-ID: <sashiko-outbox-258098@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: apply traditional oplock breaks on SMB3
- connections
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Graham" <petegeeg@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261209054415.83c7b6001126a819@gmail.com>
-References: <20261209054415.83c7b6001126a819@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796796957;
+	bh=SVOeYkq12Eb+dsGb9WoFnbhmoV0UL58SQtpMEQ0cMpQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=E7DE5CqMbYhhYmJOEC6GkONvKaV3v0SywyXLMAyQFW/BQhky44RT4cU3PqHZ3XP8m
+	 7W96Yh9dxyvVuaxGGTqxWkocCrMbKC5Yr0UXNohp+CTJKQIrR5/cEKdWtXf8lUrQbp
+	 WFeUnEDEKE2GpwAJxFTMTmaNvebLbWysWwPKOTw1kIO79xzuhQfX5RyU1rLpiX7jqa
+	 iccQ/Z53tR5JTHlEbfCuzpEP3FGCx0QI6tAd7Cj6aL6cwtWJyuEIlp9AKdI2Je6X/G
+	 LgrQ9pdBJ07Gh35qSaJZqV/E+N2YA6mbnTZ1iSL5K1KziSga3eZOhptbOR5p+Zi/qy
+	 g9xkYAto2xadg==
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so677031a12.2
+        for <linux-cifs@vger.kernel.org>; Tue, 08 Dec 2026 22:15:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEDx1o5ArMnstBQYGWZKO4WO890I3f+DWiohkWXGJ6RDBcXQvEmQLE+wzxPOSyTwJJKSjUHruV2/bXu@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhs2MEYkP8q0XfO/OgXrAacIhxnO3rKcYH7g//kAiL3hFPuzW9
+	wP7DNFoZgRLcazAIadsCIceAd/1a3uG9TXc9UND/ktBmzbG3K9rWRNxW2UCUmEXDvfSQhOe/Ij4
+	Egt4tKidj8+DYZiJunAmdbXcNihZE0MA=
+X-Received: by 2002:a05:6402:1f07:b0:6bc:a8dc:5503 with SMTP id
+ 4fb4d7f45d1cf-6be65e2ae30mr945149a12.13.1796796956413; Tue, 08 Dec 2026
+ 22:15:56 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,60 +59,44 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:10:37 +0000
+References: <20261207170958.3058447-1-icb@fastmail.org>
+In-Reply-To: <20261207170958.3058447-1-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 9 Dec 2026 15:15:43 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-au+qakCjpf1owMD8WGyXMN0YVmnUXg-4CQnQ1jzD6Og@mail.gmail.com>
+X-Gm-Features: Aa3M54oF0zLTWJN8DLfiUqv7m_NpZjl4Pj4rRViQbcN6lifPCHTP_BDzvuuHwSI
+Message-ID: <CAKYAXd-au+qakCjpf1owMD8WGyXMN0YVmnUXg-4CQnQ1jzD6Og@mail.gmail.com>
+Subject: Re: [PATCH v4] ksmbd: delete only the stream whose handle has delete-on-close
+To: Ian Bridges <icb@fastmail.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Gael Blivet <gael.blivet@gmail.com>, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] smb: client: smb3_downgrade_oplock() sets lease_granted on
-  oplock breaks
---
+> @@ -5470,6 +5545,19 @@ int smb2_open(struct ksmbd_work *work)
+>                 goto err_out;
+>         }
+>
+> +       /*
+> +        * A delete-on-close open needs the rights to remove the stream. An
+> +        * open that wrote the stream already had them. Check before the share
+> +        * mode check and the oplock break, like the other access checks.
+> +        */
+> +       if (stream_name && req->CreateOptions & FILE_DELETE_ON_CLOSE_LE &&
+> +           !stream_wrote &&
+> +           ksmbd_vfs_may_remove_stream(&fp->filp->f_path, fp->filp->f_cred)) {
+The ksmbd_vfs_may_remove_stream() check can fail after fp has been
+added to m_fp_list. During that window, concurrent CREATE can treat
+this FP_NEW handle as an existing open in
+ksmbd_smb_check_shared_mode() and return STATUS_SHARING_VIOLATION if
+the share modes conflict, even though this open will fail the
+permission check.
 
-commit 8cec07cf3477c35e81f73d3efb6542af8532cad0
-Author: Peter Graham <petegeeg@gmail.com>
-
-smb: client: apply traditional oplock breaks on SMB3 connections
-
-This commit updates smb3_downgrade_oplock() to apply oplock breaks with
-epoch 0 unconditionally without overwriting cinode->epoch.
-
-> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-> index 8783738a31ada..95b865f4a54af 100644
-> --- a/fs/smb/client/smb2ops.c
-> +++ b/fs/smb/client/smb2ops.c
-> @@ -4476,9 +4476,11 @@ smb3_downgrade_oplock(struct TCP_Server_Info *serv=
-er,
->  	__u16 old_epoch =3D cinode->epoch;
->  	unsigned int new_state;
-> =20
-> -	if (epoch > old_epoch) {
-> +	/* Traditional (non-lease) oplock breaks carry no epoch (0). */
-> +	if (!epoch || epoch > old_epoch) {
->  		smb21_set_oplock_level(cinode, oplock, 0, NULL);
-> -		cinode->epoch =3D epoch;
-> +		if (epoch)
-> +			cinode->epoch =3D epoch;
->  	}
-> =20
->  	new_state =3D cinode->oplock;
-
-[Severity: Medium]
-Does calling smb21_set_oplock_level() here flip cinode->lease_granted to
-true on traditional oplock breaks?
-
-smb21_set_oplock_level() sets cinode->lease_granted =3D true and only calls
-smb2_set_oplock_level() if SMB2_OPLOCK_LEVEL_EXCLUSIVE is set.  Breaking a
-Batch or Exclusive oplock to SMB2_OPLOCK_LEVEL_II or SMB2_OPLOCK_LEVEL_NONE
-misses that check and leaves cinode->lease_granted true without leasing.
-
-Later opens in smb2_compound_op() or smb2_query_mf_symlink() then request
-SMB2_OPLOCK_LEVEL_LEASE (0xFF) with no lease create context when
-SMB2_GLOBAL_CAP_LEASING is absent.  Strict servers then fail
-smb2_query_mf_symlink() with -EINVAL, and ksmbd skips oplock handling.
-
-Calling smb2_set_oplock_level() instead of smb21_set_oplock_level() when
-!(server->capabilities & SMB2_GLOBAL_CAP_LEASING) or !cinode->lease_granted
-would keep cinode->lease_granted false for traditional oplock breaks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209054415.83c7=
-b6001126a819@gmail.com?part=3D1
+> +               rsp->hdr.Status = STATUS_ACCESS_DENIED;
+> +               rc = -EACCES;
+> +               goto err_out;
+> +       }
+> +
+>         if (file_present || created)
+>                 path_put(&path);
+>
