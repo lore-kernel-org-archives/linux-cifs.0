@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783745;
-	b=NPVzPQp/HO0t3dH3vPH7kOeYOMEUsLaZUm5i+aaPDH3/uYJsKHEbmQ9b3Bl1SlZXg15y
-	 MWg5OghPS3r2+ulPCBcBULXnbVL8+dk8sSB5U9blyr1cnnmnyoVGtRspzD47w3K12JE0v
-	 00geB/lZqFw2ZNoJn0aT3zlEyRAtwlvLx6sIfIBPnZsYeO5QrIQIOKtxt73jXsvK/Rsst
-	 UfJWk/FZSihrB2NGxwWhFrO2lWZb2uDiwZ1FQYfqUISHr/3cBn80oPNlrr8gIdYbMwUHo
-	 yISgxdwza9jx0zWe1qIZEnjNjmMW24lx1x7hhIxVpyduyzBo5F1Vn9L+U+Hgoik8pWg==
+	t=1796795337;
+	b=tH7OdlFf+NGUDehzK8FNPAigrF+lYIas/ffLdXhp8WDEby3gc8gNcOtfRlUuVkHeKOcx
+	 +cowIGsqL7FSkSO2wnBT8OFecDWniqTLiUIFh/OnOAdJz4jtX8cbl5sKV+vIFs1BRoB7d
+	 UF49apKhEi7anMog3Mly3iBv/DDhoo6yiQlnq9Zm+5dqeA4BNFUsV5OML7Zz8hhhQYeJo
+	 XZpX19uyADitjbagbnGEDd8XKkLgNLDkGQjzFsMO4Z2QqUyfcZAyLQ7oTGJsV4jpTDbv2
+	 D6pJcaRyStjL1wc7AQzWR2HzDNOWA2V5EdMpyDSGP7rvEFQWX/IpBxBKjvqlCRqesWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783745;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fraoF5j1Eq7OVO60k0wMp6Hq2ozl6ZhXG4znyNW2j50=;
-	b=sBjwuG1yy7r8IsrdZ/rZi29uykSYKP/WfQVQNpC17/LXJBrrOH4VE/SXVGbRj9INJQQO
-	 ymqBFsZacoovGU9ULaOj3DbzUKNeMLKIHbf9FvPTUHHj191WncsmRnBcuUAyBUHHALem/
-	 oktZgLQfcy8wEhNkVqVMuFSE30brpKUkNIHKdeYyDJXnD9TxEmf4TyCaGmUtSN4EXBz04
-	 6tDp0Ydt5XElXoIhrrQPmHDUZbv0sKFmDbfXRFFjxS5e7LEh7CCeHX5CaVCJIirsUQ7Hf
-	 y5elaFRxfUrRciMgd2vAyB28QU1QFsXcyf1zZTPsCwFqY0liPhMJ14dHItrxpX5T1pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oSIzyau9VywkbNG81DIxWqO/KX58+DRCcEg74idkVI8=;
+	b=Cbgy5919k1+pAu/8UgBs/wb3z6v/xyJ3898bQbhnGDAPbM2JquG9Q/fOA9rZSwC6DyRB
+	 d+Tcx4KqqGPtdOtK7gQ9WhIULgY4MHLqFfUKm5sf8H6LiY6X7cAeRQ+nv1WHnZO/X02Eq
+	 Y6XyM8R3+/hyarhcUFAlFVttBQZplJhIcvHRMQTPxlpJxMzfJMsyFxCQpOjotuW0EI8JM
+	 T2YfYIPYT5TnpVX6rr594kSjmHIobX6sDtq5PjM5Otzc5gqOoWjG/Eo2OUOpEvlb4rMmj
+	 +4ooHJby+DXGBesH0M4Sqi8Twjp4BZafViPKl0KvawK0PCOjVAdyVoUEFROss0zNVkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQrtYsgw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Has88EMR;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359E9606A32D
-	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 02:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4663D606A320
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 05:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4663D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQrtYsgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4A31F00A06;
-	Wed,  9 Dec 2026 02:35:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796783744;
-	bh=fraoF5j1Eq7OVO60k0wMp6Hq2ozl6ZhXG4znyNW2j50=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WQrtYsgwB2s4URrrD33nJP9EA0wnvr4ddAVgvRVnTsNLxjKs7ucBkJMDQVWK8ttqm
-	 yDH3pacw3nOoC/ImoStjytbPwgbzaCVAFMhlda93NZ/74Ndbxw09Ca/3X6FPbTYtPp
-	 Pj1R1zZ73sJBsfm4fMlXeMk2hy/RlrmCO2RYjBxVrsapZxIEkt+UaLbczCLK9yYQGB
-	 XdGwZpGzLuEswZVM5L+m1kZIElTjPjaj7PwdZIKyLePZWlXvjh1CYGlFN8ydGtOWxU
-	 kYNKAq+hixuraIZf2DzmR/LU9yww3zAqyVLqRJnBLgtdI9eBHO2R/xzsu6YO8AvmOL
-	 HSMAbj6MKuJmw==
-Message-ID: <sashiko-outbox-257893@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] ksmbd: enforce mandatory encryption and keep
- required signing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hang Nan" <nanx95726@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261209021232.197402-2-nanx95726@gmail.com>
-References: <20261209021232.197402-1-nanx95726@gmail.com>
- <20261209021232.197402-2-nanx95726@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Has88EMR
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-53644b28706so6522851cf.3
+        for <linux-cifs@vger.kernel.org>; Tue, 08 Dec 2026 21:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796795336; x=1797400136; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oSIzyau9VywkbNG81DIxWqO/KX58+DRCcEg74idkVI8=;
+        b=Has88EMRdLxTYFd5mmXoG9G2woXBaBM2YP49ScfkrtsI/T+cldaM+q0wO0TAmGb26C
+         gJFpXscecf9pAvfWGVa1wUqW4XZqqpKj08OZ0+FkgFtw31x148nzpYCj0riNRI6c7q4K
+         A92O7VnflnJZ+m6U2dHdtlxiA4dXcaBR3QwqiXjy8jZXP4wtAqsI0gYtVEM4tOAfzuYi
+         7QUxVgX8PmsSOPKvMLi8b+TputnxTh7jneP2pOi2vN5AeteR4gr900zudpAUf8DP9KO9
+         46yIWTELd7eYAp7WTgm5SxMChs1F1KB8/Nw1XXj58DiCq007sFfMuI24PcVyQ2n/rNUB
+         L/AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796795336; x=1797400136;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oSIzyau9VywkbNG81DIxWqO/KX58+DRCcEg74idkVI8=;
+        b=sjuNeWfh6qZr3A0VDQvvwC/6YKwN0tJsKTocbZ6FaIV53ODo0I6xSDSEt6HirrGmfh
+         5KB8Eg38wCACGv/Z0UVzqGWaOo+w0BPNhPOIpNSF/txYPxVDLELrx8ZnV2yIZojDSRRj
+         VSDWZK/9PZEBS8UIoA95ITaxK5E83uvKtqYKVeDsDoYT3GQwh2rczFa90tVofCdj66yP
+         dh7sdwjSTFpHNwX3URlsCL6uSOKr119r4d7ZP93knNyqbdiD972QqZQVcC8uoKChA5RY
+         a4gkvZIJZ6jBlNnMv2MMlZul5rITe8CkNczQM/8HlV90IQy/2PWHUef2wPRYjVarTh8j
+         8AOg==
+X-Forwarded-Encrypted: i=1; AL+hErHch1zGlJjCDt9w9rwc10xIoLAfpRDxeVL6ZW8SeaxGs6Y8CCviJpmh2lyKa0Ux2oLSuWHqZjihborK@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Hz91o6KqE4pdpOUOHvDPaaISr78v1SAFqldywWbOIalVUi8+h
+	pc+ypf7bA0JuR9IFou/d6pqzkzQDIvBMLtABivTeI5HR/tOv4t3L+1AZ
+X-Gm-Gg: AZFdTZe9R/+ZU9kfwJMw3T2OuzYpfRGRqVh4WCojHH7dCg8Y+p/+NxMoryqKIb9yclN
+	tjFqHylGaZIpi3LzgjIDjH3bnbFEvFAxv60tos6JqIM3UqAWsvDyC+CzoLx0Hp+ozfUD5VjvRIb
+	UqDnSULD+DpPjKpvD2MaCQuHuWG2Dt6ALiEJ+afTzeQStwzSp4+gQy77Ejo0cpZNJzV0xe+n4jy
+	gcUSZ8S4/D7ta1FiVlApoEEkjaXi0zRVp+CQvzQXceIOWATNk25LNAkMTiUGF/t4MXBqBgmYki5
+	3KvOUZis4dWosFro4fgqYNKR75D3GDgEjXQrJw4IcAiVy/38LSJ4U5uq70nxKrdp0a9Kf+IM6Xc
+	iDFpjV6rBDxljcn+KLmFYJcKNmakMD9eMoN38pqLPHqOmEWGFWf0LuIttahTxXpClZ6Q4rk6d1d
+	L6Y4lNkS6MIbqn7fPNU9Cbx+rAXoyU1+uZm3J2YMn0Z9UFs5n9O5WfZDECevxqfebNTGLyhNAN+
+	lTOTgHfuN01i8qIZ4rqTRXhdnSTM2BYeNp9JGeocB5JOZieVG+8mRaQwyxQyBHBhb/E5k5QaoDu
+	ZKslZnWFLi+Ym7q2ywWw
+X-Received: by 2002:a05:622a:508:b0:535:f9dd:cb97 with SMTP id d75a77b69052e-55e7da6b654mr21276821cf.48.1796795336361;
+        Tue, 08 Dec 2026 21:48:56 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-923c3125d23sm10850566d6.9.2026.12.08.21.48.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 21:48:56 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Paulo Alcantara" <pc@manguebit.org>,
+ "Namjae Jeon" <linkinjeon@kernel.org>
+Cc: "Steve French" <stfrench@microsoft.com>,
+ "Ronnie Sahlberg" <ronniesahlberg@gmail.com>,
+ "Shyam Prasad N" <sprasad@microsoft.com>, "Tom Talpey" <tom@talpey.com>,
+ "Bharath SM" <bharathsm@microsoft.com>, <linux-cifs@vger.kernel.org>,
+ <samba-technical@lists.samba.org>, <stable@vger.kernel.org>
+Subject: [PATCH] smb: client: apply traditional oplock breaks on SMB3 connections
+Date: Wed, 09 Dec 2026 00:44:15 -0500
+Message-ID: <20261209054415.83c7b6001126a819@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,234 +98,52 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:35:44 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] ksmbd: __handle_ksmbd_work() lacks !work->encrypted guard for
-  signing
-- [Medium] ksmbd: late enc_required check in smb2_sess_setup()
-  expires/unregisters sess
-- [Medium] ksmbd: smb2_sess_setup() skips smb2_sess_encrypted_req() for
-  enc_required
-- [Medium] ksmbd: missing smp_load_acquire() on sess->state in
-  smb2_check_user_session()
-- [Low] ksmbd: missing Fixes trailer on security bug-fix commit
---
+On SMB 3.x mounts, the client ignores traditional (non-lease) oplock
+breaks.  smb2_is_valid_oplock_break() passes epoch 0 for them, and
+smb3_downgrade_oplock() only applies a break with a newer epoch, so the
+cached oplock level is never lowered.  With a server that grants
+oplocks (ksmbd by default, or Samba with "smb2 leases = no"), reads
+return stale data after another client writes, and a later local write
+can overwrite that client's data on the server.
 
-commit 81194ef77d6ba7b03b4f1d3e88ec2bdc2bca7944
-Author: Hang Nan <nanx95726@gmail.com>
+Apply a break with epoch 0 unconditionally, as smb2_downgrade_oplock()
+does.  This covers traditional oplock breaks and lease breaks without
+an epoch (v1 leases).  Breaks with a nonzero epoch keep the ordering
+check, and an epoch-0 break leaves cinode->epoch unchanged, so later
+v2 lease breaks are still ordered.
 
-> ksmbd: enforce mandatory encryption and keep required signing
->
-> smb3_encryption_negotiated() only reports whether a cipher was
-> negotiated.  It does not mean that this session must be encrypted, but
-> the session setup code treated it that way: whenever it was true,
-> sess->sign was cleared, and SMB2_SESSION_FLAG_ENCRYPT_DATA was only
-> written into the response when the global encryption flag was set.
->
-> The mandatory state was never recorded, so the receive path only
-> enforced signing when sess->sign was true and never enforced session
-> encryption at all.  A client that requested signing (or an
-> administrator using "server signing =3D mandatory") therefore ended up
-> with a session that neither required signatures nor rejected plaintext
-> requests, even with "smb3 encryption =3D mandatory".  An on-path attacker
-> could strip SMB2_FLAGS_SIGNED and modify a request, or inject plaintext
-> requests into a session that was supposed to be encrypted.
->
-> Track the mandatory state in sess->enc_required, keep the negotiated
-> signing requirement when encryption is not mandatory, and reject
-> plaintext requests for an encryption-required session.  Binding
-> SESSION_SETUP is exempt from the encryption check because it is signed
-> but not encrypted; a non-binding SESSION_SETUP (reauthentication) is
-> checked in smb2_sess_setup().
->
-> Signed-off-by: Hang Nan <nanx95726@gmail.com>
+Fixes: 9bd454083668 ("CIFS: Properly process SMB3 lease breaks")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
+---
+Tested on v7.4-rc6 with a two-client test against ksmbd: the stale
+reads and the lost write reproduce without the patch and not with it.
+A reproducer is available on request.
 
-[Severity: Low]
-This fixes security bugs in SMB3 session encryption and signing
-enforcement.  Should it include:
+ fs/smb/client/smb2ops.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-  Fixes: 37ba7b005a7a ("ksmbd: set SMB2_SESSION_FLAG_ENCRYPT_DATA when enfo=
-rcing data encryption for this share")
-  Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-
-[ ... ]
-
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index a376e2bed59b7..9b0dd394746fc 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
-> @@ -203,10 +203,21 @@ static int __process_request(struct ksmbd_work *wor=
-k, struct ksmbd_conn *conn,
->  	}
-> =20
->  	signed_req =3D conn->ops->is_sign_req && conn->ops->is_sign_req(work, c=
-ommand);
-> -	if (work->sess && work->sess->sign && !work->encrypted &&
-> -	    !signed_req) {
-> -		conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
-> -		return SERVER_HANDLER_ABORT;
-> +	if (work->sess && !work->encrypted) {
-> +		/*
-> +		 * A session established with mandatory encryption must not
-> +		 * accept plaintext requests.  SESSION_SETUP is exempt here:
-> +		 * a binding request is signed but not encrypted, and a
-> +		 * reauthentication request is checked in smb2_sess_setup().
-> +		 */
-> +		if (work->sess->enc_required && command !=3D SMB2_SESSION_SETUP_HE) {
-> +			conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
-> +			return SERVER_HANDLER_ABORT;
-> +		}
-> +		if (work->sess->sign && !signed_req) {
-> +			conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
-> +			return SERVER_HANDLER_ABORT;
-> +		}
->  	}
-
-[Severity: Medium]
-Can a pipelined plaintext SMB2_CANCEL race with session setup completion
-and read a stale work->sess->enc_required =3D=3D false on weakly-ordered
-architectures?
-
-smb2_sess_setup() publishes sess->enc_required with
-smp_store_release(&sess->state, SMB2_SESSION_VALID), but
-smb2_check_user_session() reads work->sess->state with a plain load
-instead of smp_load_acquire().  For SMB2_CANCEL, both
-smb2_validate_credit_charge() and smb2_check_sequence_number() return
-early without taking conn->credits_lock, so no lock or acquire barrier
-orders the two loads:
-
-CPU0                                    CPU1
-smb2_sess_setup()
-  ntlm_authenticate()
-    sess->enc_required =3D true
-  smp_store_release(&sess->state,
-                    SMB2_SESSION_VALID)
-                                        smb2_check_user_session()
-                                          if (work->sess->state !=3D
-                                              SMB2_SESSION_VALID)
-                                        __process_request()
-                                          if (work->sess->enc_required)
-                                            <-- sees false, bypasses check
-
-This is also a data race against smp_store_release(&sess->state,
-SMB2_SESSION_VALID) for any pipelined command.  Replacing the plain loads
-of work->sess->state in smb2_check_user_session() with
-smp_load_acquire(&work->sess->state) pairs with the release store.
-
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 44b4f4b277e25..f9c242caf8647 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -2452,13 +2452,15 @@ static int ntlm_authenticate(struct ksmbd_work *w=
-ork,
->  			!(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
->  		conn->ops->generate_encryptionkey(conn, sess);
->  		sess->enc =3D true;
-> -		if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)
-> +		if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION) {
->  			rsp->SessionFlags =3D SMB2_SESSION_FLAG_ENCRYPT_DATA_LE;
-> -		/*
-> -		 * signing is disable if encryption is enable
-> -		 * on this session
-> -		 */
-> -		sess->sign =3D false;
-> +			sess->enc_required =3D true;
-> +			/*
-> +			 * Encryption covers every request of this session,
-> +			 * so signing is redundant.
-> +			 */
-> +			sess->sign =3D false;
-> +		}
->  	}
-
-[Severity: High]
-Does keeping sess->sign true alongside sess->enc here (and in
-krb5_authenticate()) cause __handle_ksmbd_work() to sign every encrypted
-response?
-
-When global encryption is not mandatory, both sess->enc and sess->sign
-now remain true on sessions with required signing, such as per-share
-encryption or client-requested encryption with mandatory signing.  Unlike
-smb2_send_interim_resp(), __handle_ksmbd_work() does not guard signing
-with !work->encrypted:
-
-fs/smb/server/server.c:__handle_ksmbd_work() {
-    ...
-	sign_rsp =3D work->sess &&
-		   (work->sess->sign ||
-		    smb3_11_final_sess_setup_resp(work) ||
-		    conn->ops->is_sign_req(work, command));
-    ...
-}
-
-As a result, every encrypted response (including large SMB2_READ
-payloads) takes sess->chann_lock, sets SMB2_FLAGS_SIGNED, and runs a
-full-payload smb3_set_sign_rsp() pass right before encrypt_resp()
-AEAD-encrypts it, and encrypted compound prefixes are also re-signed in
-smb2_send_interim_compound_prefix().  That violates MS-SMB2 3.3.4.1.1
-and adds heavy redundant signing and lock overhead to the encrypted I/O
-path.  Guarding sign_rsp with !work->encrypted avoids this regression.
-
-[ ... ]
-
-> @@ -2896,6 +2900,17 @@ int smb2_sess_setup(struct ksmbd_work *work)
->  	work->sess =3D sess;
->  	installed =3D true;
-> =20
-> +	/*
-> +	 * A non-binding SESSION_SETUP (reauthentication) must not travel in
-> +	 * plaintext once the session requires encryption.  Binding requests
-> +	 * are signed but not encrypted and are handled above.
-> +	 */
-> +	if (sess->enc_required && !work->encrypted &&
-> +	    !(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
-> +		rc =3D -EKEYREJECTED;
-> +		goto out_err;
-> +	}
-> +
->  	negblob_off =3D le16_to_cpu(req->SecurityBufferOffset);
->  	negblob_len =3D le16_to_cpu(req->SecurityBufferLength);
->  	if (negblob_off < offsetof(struct smb2_sess_setup_req, Buffer)) {
-
-[Severity: Medium]
-Does jumping to out_err with sess still non-NULL expire or unregister
-the session when rejecting a signed plaintext reauthentication?
-
-This check runs after smb2_sess_setup() has already switched a
-Kerberos-expired session's state to SMB2_SESSION_IN_PROGRESS and
-installed work->sess =3D sess.  Because sess is not put and cleared to NULL
-before goto out_err (as the protection check just above does), out_err
-unregisters a Kerberos-expired session via ksmbd_session_unregister()
-(tearing down its tree connects and open files) and forcibly expires an
-active SMB2_SESSION_VALID session.
-
-Leaving sess non-NULL can also trigger the 5-second ssleep(5) delay and
-NEED_RECONNECT transition under conn->srv_mutex when
-KSMBD_USER_FLAG_DELAY_SESSION is set, and drops an inherited prev_sess in
-compound requests.  Moving this check into the non-binding else branch
-before mutating sess->state, with ksmbd_user_session_put(sess) and
-sess =3D NULL before goto out_err, avoids these state corruptions.
-
-[Severity: Medium]
-Can a related SMB2_SESSION_SETUP chained inside a compound encrypted
-under another session bypass this enc_required check?
-
-On a multi-session connection, ksmbd_check_transform_session() allows a
-chained SMB2_FLAGS_RELATED_OPERATIONS command to carry a different
-SessionId than the outer transform, and ksmbd_smb2_check_message() only
-rejects binding SESSION_SETUP in compounds.  Because work->encrypted is
-set from the first session's transform, a signed non-binding
-SESSION_SETUP for an enc_required session passes without being encrypted
-under its own key, and after work->sess is replaced,
-__handle_ksmbd_work() encrypts the whole compound response with the
-target session's key instead of the first command's session key.
-
-Checking !smb2_sess_encrypted_req(work, sess) instead of !work->encrypted
-matches the check just above and ensures the outer transform belongs to
-sess.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209021232.1974=
-02-1-nanx95726@gmail.com?part=3D1
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a3..95b865f4a 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -4476,9 +4476,11 @@ smb3_downgrade_oplock(struct TCP_Server_Info *server,
+ 	__u16 old_epoch = cinode->epoch;
+ 	unsigned int new_state;
+ 
+-	if (epoch > old_epoch) {
++	/* Traditional (non-lease) oplock breaks carry no epoch (0). */
++	if (!epoch || epoch > old_epoch) {
+ 		smb21_set_oplock_level(cinode, oplock, 0, NULL);
+-		cinode->epoch = epoch;
++		if (epoch)
++			cinode->epoch = epoch;
+ 	}
+ 
+ 	new_state = cinode->oplock;
+-- 
+2.53.0
