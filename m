@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799629;
-	b=h8kiR/9fNZLDs/IUpZnp12BdYTklwevETHB87oFQlcApYiXeMsyPdh1pxZKcPq8j6yNo
-	 Vkm3Eb9xfT7TvW8QSRh/L1y66kYW5zMQ4JjF0HGC6YhYcvPQmhvhJ06cuVk1mjOcTRKxD
-	 mhmFeS4Xt+Tg3TFnxw0YNnRhGxbzNA4/9ntuI6/KnRZOwoAchTZXcrnXw1IqGvX5cmiFC
-	 NlnmpLrY1dfc6JDCCxQ14LhN/7EWYcNdTrg5M/QLFaZZXggVxM/JzjW+BJt/G55vimDBT
-	 Jt4rU9RdC5E3XkukiSEFJxOYnM/TC13XSQE+cJyat2HJzFa7u9Pts1u5e+1lsvTiqUg==
+	t=1796799702;
+	b=UxBLsh7eUd+WH96X5Ffk6a08TVF5DpIpdoU9lFCJq9Fuv297n6T67cKvVu7D1l0gnd8X
+	 vFCS23e75ChfG+8COrpAlIXMt9H9eoztiZVX59pfEwBDLuV4FtbauiuIlEjWbcEAPJdSu
+	 28b2fCk1nRgHsm4CO3CWWdqLqmGq3gdkVUixsifl7IJ4Hw00b9cN/mZwQQZMEww7J9n+t
+	 X54IXYg3GrcFWwyr+bpIjlynJuG7ievIamon3MOb3Au7JhFxNDonXCu7HpEY/LVYsWNDB
+	 BfFJWMKj8K0dA+iQvFKQ8UJ0xm/zp9BQAW1hGmNsxEgncldbBzgSfxA8eNdJ7oji1Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799702;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=H6mQN+qzJWcwPLjxJob/U8U1bm//j2BC0lk6LAQpnKc=;
-	b=g6itefHdtwrXuFCU0UK9ptukS3e3yIOCzlTSqijqdpcH/nZK89sQaU4HqSe4voNR2nVJ
-	 Lqsse9vSxSnJokQjmsKlrgNarOCI8Imwgm45pFMTvugz9zvxjUDUPtTHwbMffxG+KgpRA
-	 d941VoEPomz1tfK7aCPiM0ycWQzKVADf1827tmQasjQqYOd5LnZIfU66u4f4DdUmVrFdR
-	 Cajw4Nk/k6HR1ljJ98ASrg/TAPUI6xp9uXqUt3QtJfnytUpAkbGSYCFnsX/9ao/Mn+ExC
-	 KQ7Jtc7IOLs9fsrlrDBNI5gxvw5R8zO0eHrfYZoaUZ+YiRY2X3yhFEmJ54CwGjpMMew==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GjXjt8KDIh3i5ZgrtWIHbqRaFH2vLs78rpmzpp4WoPI=;
+	b=RCa0TiMgsosq4Dzm+HYYbQqNRrMIO/YC7GlwNvMc28tc6y0QzsoBq69PISRP8G3ueBBU
+	 +Zf+93BsjVd1HbZjKilWTCVxuAVP58hM1KYkK9OMvFToNRsNaog3rAh1r2cjNHzEv+Xn3
+	 jBlL3RA7phlCzzCa+4VQv8IKSf3sif8BSzfSv72kqBKtAbLGICeDkSL6T+yTe1ibfiODM
+	 xuUVKfhlx/siNPewRB3oeaFUpxBEH3xVhulPI1FVfCLtJPIyX3CXlT50PgzyQ0plANpKj
+	 naAQq+hEAtKAUJB6MbKqN05UO/4DTSpz/oTiKMsPv84uZlLwEKAPO8DHXyt1mJJ629g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IkUD72se;
-	arc=none smtp.remote-ip=95.215.58.251
-Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="D3i9b3/R";
+	arc=none smtp.remote-ip=95.215.58.35
+Received: from mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E41A606A31D
-	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 07:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E41A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A4E606A69F
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 07:01:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A4E606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IkUD72se
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D3i9b3/R
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=drWgwqisF1eXbRBcn/9+JW6NKooDJH+D0fMDZyOXT4s=;
+DKIM-Signature: a=rsa-sha256; bh=Z0U8OETdah3VGP4SLXJ5VAA1MzgstKRT9iz0r8ahI4Q=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796799626; v=1; x=1797404426;
- b=IkUD72sePB5cZOBZfi5gSo4K0RBrcEXMJwHx9hXTYYgwL0346HQCWbGezi0CvSIcIn6qupFV
- K3VR7efxZsB5PDA2YDnwV5W6H65gBZ8IexH3MyzU5sFpar/Hcl/EbMJQq7rWgwN4rsIlfs/lTNV
- Uc+RWDMsSLgvS9Gsr6vN/Sd0=
+ t=1796799699; v=1; x=1797404499;
+ b=D3i9b3/Ryg+maQbTvqsl09GA4dmFQEAV3momRmhDQVOBKWRwwiAubpr0+oAc7QXgO+3CSuFg
+ txh90Ez7OI/AAgpk8oEoVU/G70fNrAJBRA6Makla42smPuo2X1kiRO94cpm8oqI2MY7AUMOpamd
+ cGC1M3IqtW8YEtMK2nB2xDo8=
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 81ba5bd444eed029;
-	Wed, 09 Dec 2026 07:00:25 +0000
-X-Mizu-Trace-ID: 81ba5bd444eed029
+Received: by smtp.migadu.com with ESMTPS id 912aa7c8548357f7;
+	Wed, 09 Dec 2026 07:01:39 +0000
+X-Mizu-Trace-ID: 912aa7c8548357f7
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <d0673952-b27e-40c7-a770-53dae0ae1c1b@linux.dev>
-Date: Wed, 9 Dec 2026 15:00:21 +0800
+From: Huiwen He <huiwen.he@linux.dev>
+To: linkinjeon@kernel.org
+Cc: linux-cifs@vger.kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com
+Subject: [PATCH v2 0/3] ksmbd: use smaller reply buffers for metadata operations
+Date: Wed,  9 Dec 2026 15:01:32 +0800
+Message-ID: <20261209070135.4131681-1-huiwen.he@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -58,72 +65,32 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] ksmbd: shrink reply buffers for FILE_ALL_INFORMATION
- and POSIX queries
-To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linkinjeon@kernel.org
-Cc: linux-cifs@vger.kernel.org, senozhatsky@chromium.org, tom@talpey.com
-References: <20261208070059.3814645-1-huiwen.he@linux.dev>
- <20261208070442.3815202-3-huiwen.he@linux.dev>
- <5de62701-e003-4b33-a903-d5e3496f90dc@chenxiaosong.com>
-Content-Language: en-US
-From: hehuiwen <huiwen.he@linux.dev>
-In-Reply-To: <5de62701-e003-4b33-a903-d5e3496f90dc@chenxiaosong.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion. Most of the speedup from patch 3 comes
-from shrinking the compound reply buffer from over 4 MiB to ~9 KiB,
-so kmalloc() can satisfy the allocation and kvzalloc() no longer
-falls back to vmalloc().
+From: Huiwen He <hehuiwen@kylinos.cn>
 
-Although shrinking it further to ~2 KiB (when OutputBufferLength <= 1 
-KiB) did not show a noticeable speedup in my rsync tests, it does
-reduce memory usage. I will update this in v2.
+This series reduces reply buffer allocations for common SMB metadata
+operations.
+
+Since v1 [1], patch 3 also caps the space reserved for POSIX query data
+in compound replies at the client's OutputBufferLength, as suggested by
+ChenXiaoSong.
+
+[1] https://lore.kernel.org/linux-cifs/20261208070059.3814645-1-huiwen.he@linux.dev/
 
 Thanks,
 Huiwen
 
-在 2026/12/8 21:28, ChenXiaoSong 写道:
-> For `SMB_FIND_FILE_POSIX_INFO`, we can get a smaller `bound`:
-> 
->      size_t hdr_len = offsetof(struct smb2_query_info_rsp, Buffer);
->      bound = smb2_query_info_rsp_bound(req->InfoType, req->FileInfoClass);
->      bound = hdr_len + min_t(size_t, bound - hdr_len, le32_to_cpu(req- 
->  >OutputBufferLength));
-> 
-> Since SMB_FIND_FILE_POSIX_INFO converts the pathname in a temporary 
-> buffer and only copies it into the response buffer after checking 
-> `name_bytes > max_len - fixed_len`:
-> ```
-> find_file_posix_info()
-> {
->      ...
->      if (name_bytes > max_len - fixed_len)
->      ...
->      if (!name_iov->iov_base) {
->          memcpy(&file_info->Sids[36], utf16_name, name_bytes);
->          kfree(utf16_name);
->      }
->      ...
-> }
-> ```
-> 
-> On 12/8/26 15:04, Huiwen He wrote:
->> @@ -988,6 +1017,15 @@ static size_t smb2_chained_rsp_bound(const 
->> struct smb_version_values *vals,
->>       case SMB2_CLOSE:
->>           *req_size = sizeof(struct smb2_close_req);
->>           break;
->> +    case SMB2_QUERY_INFO: {
->> +        const struct smb2_query_info_req *req = (const void *)hdr;
->> +
->> +        *req_size = sizeof(*req);
->> +        if (len < *req_size)
->> +            return 0;
->> +        bound = smb2_query_info_rsp_bound(req->InfoType, req- 
->> >FileInfoClass);
->> +        return bound ? max(min_payload, bound) : 0;
->> +    }
-> 
+Huiwen He (3):
+  ksmbd: return long pathnames in standalone POSIX file queries
+  ksmbd: shrink reply buffers for CREATE, SET_INFO and CLOSE compounds
+  ksmbd: shrink reply buffers for FILE_ALL_INFORMATION and POSIX queries
+
+ fs/smb/server/smb2pdu.c | 208 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 168 insertions(+), 40 deletions(-)
+
+
+base-commit: 43dc36660aff09d415b2949d3498c94763798b21
+-- 
+2.43.0
 
