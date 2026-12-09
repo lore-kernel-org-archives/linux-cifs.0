@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796448;
-	b=07vVNZEBZr3lXUFiAjJQq7YJGWLAclo7qJkj+GYdERTcqU/w8nFNLLh7+lw7TNDixFL/
-	 csBUJItUYQdK4w8GkCBPdN/4EPnNJij0gGMiKbrYSNgf9WJAuY8k0US7VofMQGFXeKDWD
-	 uncb+cjuDskn7UjiiAzKURTub0vJ92Ba6cbNrVxFVETceiKOtgIJMtAQcAOSxCHZy2HmL
-	 U7UFbMU+/oMGMXK8bB1afpoRcvSkhynAcOsnS99Em1kslH4NVumoGX2bf5sPgDvK/WJb0
-	 hx3Ty40dEgOojt+T1VCTCuASHWfX7AFJ2Bt8pB7EYmN2WndrzizCFMHCk5rkjK8gJRQ==
+	t=1796796638;
+	b=v3OD6nOQAwwmtx7QTFthh6jnOtC/QnfePMyvAfd3C1H6sNbtrlX6LmKcYrLLg/QKBxb9
+	 Dw0zUGTIrWnHT7ogJ6/PluSJ/0FrJ9gyyntaZj4nklmCJSB7+kfyHAk4hs6P2OOWFAG3S
+	 taGkWx90XtYKgvXAY/gTYqDb/i4XmD0yYFqG3MqILiGnVDJgySYO7wgPA3v9BYlrjLd78
+	 w9UJVE3VDfqhYyVR8AJEcCgBGTCO4aTU71uOokej1jVqftAe7epxBKr7DvecZGOSRc6nM
+	 4QYCmH245EXJbS+WklrPSyfRQYGu/b1rXJ2iFw0JsIBnNStZE+WGr3TkCRaHUJ3w2kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796448;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gu238LkMK4iq4q0JPCNMuRM5TaoXu/I408+cguH8i+0=;
-	b=m+Lu2J2+/XAMqFzhiqhY0nWIOWohDXEGxlmTFJyRVCoWV//wagRzL0cOD5oMPZi91AXV
-	 YxZkbDQhA2r/T5BJGtpzMsG+xaZdoq/u3osU8zE7a/xSO1bzd4c009HPUSsRSmuWQJ7U2
-	 h5MwL5CUUlKdBkyu9pQvLYVD9t1F7QWjJKNplHcb+i1LH2kVEaVvUzdRDNaHYngKJS48D
-	 hMlL8OIxmHjv42Fph+yyRD3B4E02nKw3Z4tAMnVi9+wQtYykD6QP+UyUJbFKca6J1AuR7
-	 Ni5COwXgviuirFxsUBMpzocQg4zYOwgMvUBKKPstYvu7oE51bj0jrnz/qL+etOziARQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796638;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pXNaER6YMEkX/uyqBauWgzgppguUhFB5WPc2wc5xvfg=;
+	b=EqRLmjQ8JCIT5o9oapChn7oP/Ockamq/ycECt2nKVeu4kl1mTgT8Em4Pitv36ZPaPUZ2
+	 rMLmwBTcavyM8y5HZh4XnNjiV2eUZcKPmQOttjJz+kwusSJWezQfQFX1fWl93J0AlTuZe
+	 DrPq20VJMXtDRUjBDHvwY9e9ODzh29A0hK0fYWWyPwS8TtJ3ECht8mnzzvtKexV1KkiRO
+	 0XM6mc4Y0uT04Cx+A3CR66otM1+0C5mhtNlLaHS2nXNJBjJYdqECEdMAZgm9bNKFpKPGP
+	 DS7RUTKucDVkGofn3grg/htCGOhVUG1IgvzQ6FkDqRWILcoDbXTQgXCY5FP4ytJuFbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lhv0NMGh;
-	arc=none smtp.remote-ip=95.215.58.14
-Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJHcahys;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F822606A32D
-	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 06:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F822606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D22606A320
+	for <linux-cifs@vger.kernel.org>; Wed,  9 Dec 2026 06:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lhv0NMGh
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IztsizVvvXOZ6DrP7JxXUmybpXR05TdJEM2cKUEiadc=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796796445; v=1; x=1797401245;
- b=lhv0NMGhGeT3iRC7HsQet9HQ9Jbry3uDVbDCUDLsvg2+ZKlfJdnSasEO5NSVOg6L8u5OyEH4
- /RI83gjR8oSm4tOlTEgpCQEznWt4UQbVDe3ATHVd49CkUnfpN0b41V6N5TmBvxKE720JuGiwc4Q
- TUBTa9nkoyIeVUnRIfM4u3SZ9dr18j2CmLg8ujx3uD6yx5iWTQoC0CxiIy4Ne1Y0hwFmET50yM9
- dM1g/cpN5Z96g06W2eoao0mBGPfoy4Nj5WmWdTckp78J9vWDia0ZzndONKQ0Vqu+J81J38SGwaK
- tbgcDxwfzvlscV5S8ivhkQWGkBIoajkoWmPLkrxrs560A==
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5001d398e300016b;
-	Wed, 09 Dec 2026 06:07:24 +0000
-X-Mizu-Trace-ID: 5001d398e300016b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9159fcc2-ff7a-4429-8b3e-1ff5fb41ff70@chenxiaosong.com>
-Date: Wed, 9 Dec 2026 14:07:20 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJHcahys
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4681F00936;
+	Wed,  9 Dec 2026 06:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796796637;
+	bh=pXNaER6YMEkX/uyqBauWgzgppguUhFB5WPc2wc5xvfg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JJHcahyssbBkRqDFOkGwEiuOBZS6lulgNNNrZSo6+34IbnXlbHW5RgWqtUcuLl36Y
+	 ATxeeyxwb5+8oEdwfwVjr97EBaXD95sjPKGfxWQnguz3mNJyiBgQ1+wH1Oy56/fU3f
+	 UKXp8DJ1SR2SnCb7rpm63Lgeacbv3TVGyhgejJPdQw2/ahLbnnyX8+WiPYHQxll7vq
+	 FJGHFXjAwoE6h8Yj1xIOPIlU+oS/TsYI7uuCI0vffpzGKwsb+Ejs9eaUQvfCKWjK2X
+	 UV2YTQOHuzXfR5xzuQLdcSeclWJJXyd6QjLfqzjkcA4uRpeEIe+sDSwP1lAbCWznqR
+	 p4acyinrL6FdQ==
+Message-ID: <sashiko-outbox-258098@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] smb: client: apply traditional oplock breaks on SMB3
+ connections
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Peter Graham" <petegeeg@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261209054415.83c7b6001126a819@gmail.com>
+References: <20261209054415.83c7b6001126a819@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,29 +60,60 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] ksmbd: build a response when the connection state
- stops a request
-To: andreas@aclaesson.com, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey
- <tom@talpey.com>, Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org
-References: <20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 06:10:37 +0000
 
-There is no need to add the Assisted-by tag for now:
-https://lore.kernel.org/lkml/20261013121501.3738437-1-sashal@kernel.org/
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] smb: client: smb3_downgrade_oplock() sets lease_granted on
+  oplock breaks
+--
 
-On 12/9/26 05:33, Andreas Claesson via B4 Relay wrote:
-> Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-> Assisted-by:Claude:claude-mythos-5-2
-> Signed-off-by: Andreas Claesson<andreas@aclaesson.com>
+commit 8cec07cf3477c35e81f73d3efb6542af8532cad0
+Author: Peter Graham <petegeeg@gmail.com>
 
--- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+smb: client: apply traditional oplock breaks on SMB3 connections
 
+This commit updates smb3_downgrade_oplock() to apply oplock breaks with
+epoch 0 unconditionally without overwriting cinode->epoch.
+
+> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+> index 8783738a31ada..95b865f4a54af 100644
+> --- a/fs/smb/client/smb2ops.c
+> +++ b/fs/smb/client/smb2ops.c
+> @@ -4476,9 +4476,11 @@ smb3_downgrade_oplock(struct TCP_Server_Info *serv=
+er,
+>  	__u16 old_epoch =3D cinode->epoch;
+>  	unsigned int new_state;
+> =20
+> -	if (epoch > old_epoch) {
+> +	/* Traditional (non-lease) oplock breaks carry no epoch (0). */
+> +	if (!epoch || epoch > old_epoch) {
+>  		smb21_set_oplock_level(cinode, oplock, 0, NULL);
+> -		cinode->epoch =3D epoch;
+> +		if (epoch)
+> +			cinode->epoch =3D epoch;
+>  	}
+> =20
+>  	new_state =3D cinode->oplock;
+
+[Severity: Medium]
+Does calling smb21_set_oplock_level() here flip cinode->lease_granted to
+true on traditional oplock breaks?
+
+smb21_set_oplock_level() sets cinode->lease_granted =3D true and only calls
+smb2_set_oplock_level() if SMB2_OPLOCK_LEVEL_EXCLUSIVE is set.  Breaking a
+Batch or Exclusive oplock to SMB2_OPLOCK_LEVEL_II or SMB2_OPLOCK_LEVEL_NONE
+misses that check and leaves cinode->lease_granted true without leasing.
+
+Later opens in smb2_compound_op() or smb2_query_mf_symlink() then request
+SMB2_OPLOCK_LEVEL_LEASE (0xFF) with no lease create context when
+SMB2_GLOBAL_CAP_LEASING is absent.  Strict servers then fail
+smb2_query_mf_symlink() with -EINVAL, and ksmbd skips oplock handling.
+
+Calling smb2_set_oplock_level() instead of smb21_set_oplock_level() when
+!(server->capabilities & SMB2_GLOBAL_CAP_LEASING) or !cinode->lease_granted
+would keep cinode->lease_granted false for traditional oplock breaks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209054415.83c7=
+b6001126a819@gmail.com?part=3D1
