@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913647;
-	b=dw/nFBGFLmGKxTCeNsc9MBaSEs8CuQByBvLiVTr4HUmpqPjJMWCIWq16fGeNpnFNbCCR
-	 lH/0w3KUGaAMpghq6B8FCclCPkfCHCjHyiVzJlsEFyb7zKtFQuhpzrYH1S/ieMr9a/jzB
-	 c/UrRpOEmdz8ZafbuMKpLngMDb0Mch2rR90Y67VBm2vLugTHcdDZUMWG8BAU0CecqK23e
-	 2jC5WifP5cjJiYWk5fN6veg1CEdzc1Kc0K4r/KyGSUEYTVnhh7oiu0RN7DB7A92lL+FXL
-	 EMGdjpNUx/M/t6tdv6fYyzsgLDwhtd+7BdCOWoY6UtLr47Rb78cs6ZEhiG6OlA1Obow==
+	t=1796913972;
+	b=ACPeOkiSFPTwhZ/MV26tzh2ita83mLC1iOI3I3b91dN1Dtqr0O+mA6ToeeFp6klLvcZM
+	 QSfXOnim4gfs8O/pWzPIOCJFCMrxakxE1Yw74jVqSOBokys7JJ3zxcNMzkEyBebIzrKZX
+	 10FRtvURcQy6P6qM6zCc74rTqu/OPRduQn+KmqkI5D0NuQz4vlfegePTKnV8GkR2Kc2nn
+	 18SlQVwk6tIfj6XP1QvurbC1NvEsWBu+KEi3q8gu41GTSj6tjyg+3WycXGHfivOG2gJZ9
+	 SzYK2lBXYaotW6/ACy2obc963IMjKqQzle6ADaefwHPCsnnCkZtqfKi21ibQRHQJKZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913972;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mjIg3o1RcdKpPA+DNhGsbUZ179y8d9rEiKO8CQ3WbE8=;
-	b=4gIHI3YKBuHsTs2dnPNXJO2OTRuavApIBScy9lwRw/BgE9w6ZK0AM88XleyBHfbBu5tj
-	 7STbe438a+VAnFxrOJvYdWSM86FIYgi+3RZpe7MEa7lC/UU931m+r7KHaI3WYT0r1pnqk
-	 O2Jr/RipHORx7YWjZ8khqfKJD5xgim+U4cDtCgd/EGntn+P0qliiAFyxaaSV8hmqtH9zZ
-	 iRHX9ujrqYoPhB7a/XsZYDUlqe6u7HbeEz+aEl29zHieYT2XGLCRg3tmSTt7y21ZjNNkX
-	 w+mkS5UjEY9sS4e80+nQb0V3jbBylSFriWTz+9bS30baiOX4vobbpaOFzOsGf6MgWeA==
+	bh=qFy/VLYXcQ1zIjfdMS9OOGXd+X1TrCNq7Eui6Q8SV8c=;
+	b=lMTs6lJCFDnS+Hz/ztR+SjmMrBf8wWIk2+Ez5zFr3XcZ+iOYKfowG33p3zyKY2ovZPvw
+	 RO5PLmx9I6238dld66A13zGhgEozAtUGC7JkHzvFlvTOLR1ArXe7AOYAO42g6OfGWa2Qx
+	 t4IftbAznJ8Yk01zjL1aEYOF2XdvkW4gPljHY5+Ghhl8vOzdmjB1cGxD88tJm+XlW5gWZ
+	 Qr/UxapdwUWzjHqnEhZ6mpQpUuEFgxh1+o6B/SK6OWmWZ4VQ3FvdvGTcYd6M2cJ9Dtduu
+	 s9OOW/asU0jARygnUyODf9bAOHvE3h95+CKmg0gj3gJnHvuFdqAW9e1DaQiLvdtZVYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo1qx9FO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYsemTOc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CBD606A327
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 14:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226FE606A327
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 14:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo1qx9FO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989581F00A07;
-	Thu, 10 Dec 2026 14:40:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYsemTOc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55E91F0092B;
+	Thu, 10 Dec 2026 14:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913646;
-	bh=mjIg3o1RcdKpPA+DNhGsbUZ179y8d9rEiKO8CQ3WbE8=;
+	s=k20260515; t=1796913971;
+	bh=qFy/VLYXcQ1zIjfdMS9OOGXd+X1TrCNq7Eui6Q8SV8c=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Oo1qx9FO68DNwFP7U6B7Kwmv3Vs1oA38AnPI6u/fOHVaGF5S1XwJtWVHn/77oQp8y
-	 TQEB3Ha8xZJ3MNvvV+QPdn/K3vMZ2shmZdKCUYIBoh/HCpLlDQq4KrukOhxxZqgS0K
-	 T99i/3gl7zrVDyifHxernfdfiCYLG6bWZcqOOXeuLhNz007kd+JA0NLO8shi7k3Npf
-	 Yqv66Ce9mOn7jd0TVPHb7HnSPs9ohBHHbXr2ZaSSH2t+k2f57LCNznTRypym7XOjB9
-	 QCHDpxEtubf3UynEvY8T4LtOU2FKgAcdQwZrFFZKCOBU9Q1yCDFNi4GErOlpoHmKsA
-	 DDXiSR5sr35oA==
-Message-ID: <sashiko-outbox-261328@kernel.org>
+	b=QYsemTOczSqKNiVpq4Qi6I3SDyNRyPZjB+hsj6sc+ggQeo1eHJeFmYUmymVlEBJUs
+	 Jlr+NCcrypQq+1Bt3DD1ui+bKsqhNEg/qMkv1ctXwDjnbbQvZDqHryf7kipCC8hR7j
+	 iyvaJeinAEXPQJ1iPyoaQHbZLRKGM5gP9Tx6YrJ1eSV9b0v3bZAdHlP/fgoWgw6Lkb
+	 uPtYOeh0hGXWhb+CcYHkCa90m06qBrVmNd/ve71LNR1kA/dnlpcWPM5CgO7o5Zww/S
+	 8Sjpvkrlk/BqXcHged/LzhAABqQLIBWeOI25ehtKeM1TSaDtoPEV6XFHIAjR+eAujx
+	 cNAn7e7RjzsDA==
+Message-ID: <sashiko-outbox-261343@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] smb: client: drop the byte-range lock if the VFS
- rejects it
+Subject: Re: [PATCH 1/5] smb: client: send non-cached strict writes directly
+ to the server
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261210142448.733335-5-pc@manguebit.org>
+In-Reply-To: <20261210142448.733335-2-pc@manguebit.org>
 References: <20261210142448.733335-1-pc@manguebit.org>
- <20261210142448.733335-5-pc@manguebit.org>
+ <20261210142448.733335-2-pc@manguebit.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,150 +60,95 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:40:46 +0000
+Date: Thu, 10 Dec 2026 14:46:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] smb: client: use-after-free reading lock->id after
-  cifs_lock_add_if()
-- [Medium] smb: client: cifs_lock_undo() leaks stacked locks and stuck
-  waiters
-- [Medium] smb: client: cifs_lock_undo() leaks server lock on signal or
-  unlock error
+- [High] smb: cifs_strict_writev() skips generic_write_sync() on async
+  -EIOCBQUEUED
+- [High] smb: cifs_strict_writev() zaps cache and oplock before async
+  write runs
 --
 
-commit 079d326a75788bb72cfbd7606fc37c2cc7ea9842
+commit f8cae8b0ea871a0a3279e84a531be432dfb82d07
 Author: Paulo Alcantara <pc@manguebit.org>
 
-smb: client: drop the byte-range lock if the VFS rejects it
+smb: client: send non-cached strict writes directly to the server
 
-This commit assigns a unique id to each cifsLockInfo and adds
-cifs_lock_undo() to remove the entry, wake its waiters, and unlock the
-range on the server when locks_lock_file_wait() fails in cifs_setlk().
+This commit changes cifs_strict_writev() to call
+netfs_unbuffered_write_iter() followed by generic_write_sync() instead of
+netfs_file_write_iter() when the inode has no write oplock or lease.
 
 > diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-> index d20655fae6bad..c359ad5f1be4f 100644
+> index e7ed1ad58f378..3ca9d976d5a10 100644
 > --- a/fs/smb/client/file.c
 > +++ b/fs/smb/client/file.c
-
-[ ... ]
-
-> @@ -2343,6 +2346,45 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struc=
-t cifsLockInfo *lock,
->  	return rc;
->  }
-> =20
-> +static bool lock_range_stacked(struct cifsFileInfo *cfile,
-> +			      struct cifsLockInfo *lock)
-> +{
-> +	struct cifsLockInfo *li;
-> +
-> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
-> +		if (li !=3D lock && li->offset =3D=3D lock->offset &&
-> +		    li->length =3D=3D lock->length)
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
-> +static void cifs_lock_undo(struct cifsFileInfo *cfile, u64 id, unsigned =
-int xid)
-> +{
-> +	struct cifsInodeInfo *cinode =3D CIFS_I(d_inode(cfile->dentry));
-> +	struct TCP_Server_Info *server;
-> +	struct cifsLockInfo *li;
-> +
-> +	server =3D tlink_tcon(cfile->tlink)->ses->server;
-> +	cifs_down_write(&cinode->lock_sem);
-> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
-> +		if (li->id !=3D id)
-> +			continue;
-> +		if (!cinode->can_cache_brlcks) {
-> +			if (lock_range_stacked(cfile, li))
-> +				break;
-
-[Severity: Medium]
-Does breaking out on lock_range_stacked() leave the rejected cifsLockInfo
-stuck on cfile->llist->locks and its waiters asleep?
-
-Breaking here skips list_del(), cifs_del_lock_waiters(), and kfree().
-When two owners share a cfile (for example, parent and child taking F_RDLCK
-on the same range) and the second owner's locks_lock_file_wait() fails, its
-entry stays on cfile->llist->locks.  The first owner's unlock skips it due
-to the owner check in smb2_unlock_range(), and closing the second owner's
-fd never calls cifs_lock() once flc_posix is empty, leaving the ghost lock
-blocking later conflicting locks until cfile is closed.
-
-lock_range_stacked() also ignores li->type, so a failed FL_OFDLCK upgrade
-from F_RDLCK to F_WRLCK on the same range matches the existing read lock
-and leaves the exclusive entry behind to block other handles.  Even for a
-same-owner stacked lock on a non-stacking server, keeping both entries
-causes a later unlock to batch two unlocks for the same range, failing the
-second and rolling back both.
-
-> +			server->ops->mand_lock(xid, cfile, li->offset,
-> +					       li->length, li->type, 0, 1,
-> +					       false);
-> +		}
-> +		list_del(&li->llist);
-> +		cifs_del_lock_waiters(li);
-> +		kfree(li);
-> +		break;
-
-[Severity: Medium]
-Can server->ops->mand_lock() fail with a pending signal here and leak the
-server-side byte-range lock?
-
-When locks_lock_file_wait() fails with -ERESTARTSYS due to a signal, the
-signal is still pending when cifs_lock_undo() runs.  On both SMB1 and
-SMB2/3, __smb_send_rqst() returns -ERESTARTSYS immediately if
-fatal_signal_pending(current) is true without sending the unlock (for
-example, SIGKILL while another process still holds cfile open).
-
-On SMB1, CIFSSMBLock() also keeps CIFS_INTERRUPTIBLE_WAIT set for
-non-blocking unlocks, so wait_for_response() aborts on any pending
-non-fatal signal as well.  Because cifs_lock_undo() ignores the return
-value and frees li anyway, client tracking is lost while the server retains
-the lock until cfile is closed, blocking overlapping locks from other
-handles.
-
-[ ... ]
-
-> @@ -2938,6 +2981,7 @@ cifs_setlk(struct file *file, struct file_lock *flo=
-ck, __u32 type,
->  			kfree(lock);
->  			return rc;
->  		}
-> +		lock_id =3D lock->id;
->  		if (!rc)
->  			goto out;
+> @@ -3631,8 +3631,10 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_=
+iter *from)
+>  	 * affected pages because it may cause a error with mandatory locks on
+>  	 * these pages but not on the region from pos to ppos+len-1.
+>  	 */
+> -	written =3D netfs_file_write_iter(iocb, from);
+> +	written =3D netfs_unbuffered_write_iter(iocb, from);
+>  	cifs_update_i_blocks_after_write(iocb, written);
+> +	if (written > 0)
+> +		written =3D generic_write_sync(iocb, written);
 
 [Severity: High]
-Is reading lock->id after cifs_lock_add_if() a use-after-free?
+Can async O_SYNC or O_DSYNC writes skip generic_write_sync() here?
 
-When cinode->can_cache_brlcks is true, cifs_lock_add_if() links lock onto
-cfile->llist->locks, drops cinode->lock_sem, and returns 0.  Because
-vfs_lock_file() does not serialize concurrent f_op->lock() calls on the
-same struct file, another thread with the same lock owner can unlock and
-free lock before cifs_setlk() reads lock->id:
+For an async kiocb from io_uring or Linux AIO,
+netfs_unbuffered_write_iter_locked() queues netfs_unbuffered_write_async()
+on system_dfl_wq and returns -EIOCBQUEUED.  Because written is negative,
+generic_write_sync() is skipped.
 
-CPU0                                CPU1
-cifs_setlk()
-  cifs_lock_add_if()
-    list_add_tail(&lock->llist, ...)
-    up_write(&cinode->lock_sem)
-                                    smb2_unlock_range()
-                                      cifs_down_write(&cinode->lock_sem)
-                                      list_del(&li->llist)
-                                      kfree(li)
-  lock_id =3D lock->id;  <-- use-after-free
+Neither netfs_unbuffered_write_done() nor the io_uring/AIO ki_complete()
+callbacks flush the file on completion.  This is a durability regression
+from netfs_file_write_iter(), which ran synchronously and always called
+generic_write_sync().
 
-If the freed slab slot is reused for a new cifsLockInfo, lock_id captures
-another lock's id and a failing locks_lock_file_wait() causes
-cifs_lock_undo() to delete and unlock an unrelated active lock.  Saving
-lock_id right after cifs_lock_init() succeeds avoids dereferencing lock
-after publication.
+Non-O_DIRECT io_uring writes also incur an extra workqueue hop from io-wq
+to system_dfl_wq.
+
+>  	if (CIFS_CACHE_READ(cinode)) {
+>  		/*
+>  		 * We have read level caching and we have just sent a write
+
+[Severity: High]
+Do cifs_zap_mapping() and cifs_reset_oplock() run too early when
+netfs_unbuffered_write_iter() returns -EIOCBQUEUED?
+
+For a non-O_DIRECT async write, netfs_unbuffered_write_iter_locked()
+creates the request with origin NETFS_UNBUFFERED_WRITE, queues
+netfs_unbuffered_write_async(), and drops inode->i_rwsem without
+incrementing i_dio_count.
+
+Because i_dio_count stays 0, concurrent reads and page faults do not wait
+for the queued write, and netfs_unbuffered_write_done() skips
+invalidate_inode_pages2_range() for NETFS_UNBUFFERED_WRITE:
+
+CPU0                    CPU1                  kworker
+cifs_strict_writev()
+  netfs_unbuffered_write_iter()
+    queue_work(...)
+    netfs_end_io_direct()
+    return -EIOCBQUEUED
+  cifs_zap_mapping()
+  cifs_reset_oplock()
+                        filemap_fault()
+                          caches pre-write
+                          data from server
+                                              netfs_unbuffered_write_async()
+                                                sends SMB2 WRITE
+                                              netfs_unbuffered_write_done()
+                                                skips invalidation
+                                                <-- stale data cached
+
+With no post-write invalidation or oplock reset on async completion, later
+reads or mmap accesses permanently see stale pre-write data.  A concurrent
+open() in that window can also re-acquire a lease, letting later buffered
+writes race out of order with the queued unbuffered write.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210142448.7333=
-35-1-pc@manguebit.org?part=3D4
+35-1-pc@manguebit.org?part=3D1
