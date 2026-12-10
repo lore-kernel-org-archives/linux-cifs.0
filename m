@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941457;
-	b=SSvO5cr+z093D4uGliyBbCCnzpt7O8S9VLMjFLD/V3N4m5Wb+lOSu+6M9y4u5Egw37u7
-	 FMNLAOllrBY1N5f2SKE25yIzIxQIt8cKyjlkOD62IQ1ZYHV6erDMgyQvXMhu/RxLHsmgC
-	 Oyx/mO+JXhcxIpjpCLQez6M7e0jicyAWsdIzQqasX+idM6RPf9i3EFIKJeEH2spU5Bh4c
-	 eTdWLTH2Ci5giKLbzmZ+BnHNuv7/q5TWyIGQOrNM57MPXNR/+oDCpbap2L0FgBGl/OAn/
-	 73YrtdZFxLlEKTgaY2rQFBkMGDarul+zNrl2Gwy5Jhr6KsfDG4nsdPWFjyOfzgIH/WA==
+	t=1796945581;
+	b=l0nvnL//lz9vK8qIQbf/XNv9rY3N/RxiF2E0PRW8iM5H+1NjzJcO543ilbGICEDRPcML
+	 Gd6Xhltgfa9XirUtqzcxe+jL4r9Nky0XgjakXxC8U/QK5spwhhQ2v5udBOGabj6ntenN2
+	 2Q7W1/PFb6MTbZFfJ5BNUWc1IE/EmNBobJHwzCbZNt688K4oKlAHfYvbUh58NcNK+8kP0
+	 lRoo6RRYnKDGTH+i7/NzBVskGTnomXigHwbOlvwEyEsLLnVhp1gnw8zrf08G2oDSipWcM
+	 SRp7+M6nMsgh4lnCWoTrYTZkXD7sUUGFc+FgPSSRu/4ZC5TIK+upzb44UlKfa1TbnCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945581;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=13H8ZTD6fvl8iUDCFbwSBRrBlPqjZp33efR/kKbTI04=;
-	b=Vm/QLFMCHTnf+LiWK/OhER4wJV2QMiJlXdYsfpFxiX4UnYrPxFvoldihbDf00Yn8ZChk
-	 Or2ek5b5DaKWHfPi9L06CiHq98MABg8v8sfvOw0Z1SPnMTngzn8TZG2HNDOSE/MIqg18f
-	 /xZKtEHF+57aiSC+I5fttKjXhehlyxrflM5mlgfsUDX2FOAGMx5DQ21noxTejQrM9cOTi
-	 0Y40Wd47a6DqLn+7blcT8BXoxllClhGH+1692Omp0GDGKWL4BtIPNGMhxfYNZVJaNCZmE
-	 lBYE34GSqSXN2tcXlt/rh9GebpbohjCMPW0lSlK422n8m4bHv4KmgKYTBqzj3tZ9P0Q==
+	bh=oMKO6BFKml6ORjKFASS2m6hbJnxk/+QK/RzeTAzutw0=;
+	b=C9IuPtaNJqlI7ZzrJVV977ER+NU33pll/roxOBYXxyLvgLE6e8bTZvERDO4e3DvDQgfs
+	 JTWfSzOv0UJqnQmDaaTp5/KOt6nRglJv6zMaMViEQBB54jPRwqY/0ZKVO7h671KPgxnaD
+	 7UnubxsB6EAQ/60AGivT7sYvDjNDpMhxOh61CDRB4HRMN4DsJ4p6bQSJUYKn4nFXH+Pet
+	 3OlmpPZOWP4V/IJ529JbPW1L/xEp87EpMk4MJ4pQeEMwCoIbJvBwfDUYDGhj6l9LUgd/w
+	 fTFrbWlWLPs0g9COKrXT6cr4q/5xQ9+Bm8Pwk0qEMi9aniLvp2+8WTcYyYwQ1gRoogQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=P4OPGcK3;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z5NFPInO;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=H961NEEm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P4xv88x2;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B28606A31D
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 22:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B28606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C027606A31D
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 23:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C027606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=P4OPGcK3;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z5NFPInO
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 44E2D7A01FD
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 17:24:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 17:24:16 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=H961NEEm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P4xv88x2
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7E4CB1D002C9
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 18:32:59 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-09.internal (MEProxy); Thu, 10 Dec 2026 18:32:59 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796941455; x=
-	1797027855; bh=13H8ZTD6fvl8iUDCFbwSBRrBlPqjZp33efR/kKbTI04=; b=P
-	4OPGcK3awhFCKm0WCY9WrYHPTHwwfAMHS5U1smhhgfmj1ktHiw1L0iiVIJytt8vG
-	wXybDxt5L3XXEJGKO6MpR6DTkruCQccs//qG/y+TEz0r0jo+LmzS+ZBmf47DEsvM
-	iw+J8B3wSlwedBVGO50SEdoCVPjPUBVbRGIEpl1EA+bGV4VsRMWyP1OUS5bj57X8
-	qVM9r1b6Lz2e7uSS7+3bqjzjrVeezgatqcFv3y6J+3b23HZtB3EAW5Zc0uw/YkN4
-	fDJb2kbp09hNmjjrPtWDLpQ1yPsjkkYaCBEobXIeQnElzHHle9TGAN1HYJnx9t5C
-	Zlv8WDALHSRn6wJ77BoeA==
+	:reply-to:subject:subject:to:to; s=fm1; t=1796945578; x=
+	1797031978; bh=oMKO6BFKml6ORjKFASS2m6hbJnxk/+QK/RzeTAzutw0=; b=H
+	961NEEmKiz71EUsqt/yLYCOFgPewXyLh3WODDuHnBEegbbCc99M+OHXvztx8pk/2
+	dUEaH5c7tCTiMrmVW/YM93XJ1afodva8wqoF+uzcOYJCjICbaEfG9HHrbBFU4KYC
+	jCyNNcJrdoTpVnmS+Je2yAfQjtea258q+wPIPt4mpSygAPfq3dzBG+F+CSZViMNp
+	vS0aCUQe8ZL2wfcq5oYqHjWdVZJ0ZRF7K5+dRCvFd2S2oD1fS/C1imPz6XBJjuYY
+	VSivut1JK64qs79/OZFY2rxaS4bUnySzXcNxmVsMQzYaCBgC+w7mxdWhH4sEkn9y
+	EtrWSYM/0MUid3sNi6Y9w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796941455; x=1797027855; bh=1
-	3H8ZTD6fvl8iUDCFbwSBRrBlPqjZp33efR/kKbTI04=; b=Z5NFPInORIYBjzlJ+
-	4pnSC7HO7Ze6WP2DNZ8+GIaxMyhXM0tGdxiqqZfbE5g2Sr0ClGtkRWorLEJOTT1g
-	8s7DSxDaccbhPi/kwwmooNpayh/7TEJDvwCzSvuJnur9nUiLeDEFxqf5jFdjwZmr
-	01XVtrk19int8b3wi8wGxjrHlhYPTx97BeCljUsGuwAKhcIDKjqQ9kTCl4E476rG
-	wNUuP6LJC1TshgG9ZMEg7u0BHfx/G+iM+ui90F+f9M4+9mNmPrDLt3o3ruNxmyEW
-	RIcOWJEX40lcRtS/s9e2jsXP3xmrmVIKtNDHJnTWovsGxm8Ovfk3vhjfz/YpRT4F
-	Bb2Hg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796945578; x=1797031978; bh=o
+	MKO6BFKml6ORjKFASS2m6hbJnxk/+QK/RzeTAzutw0=; b=P4xv88x2W4DetQn3O
+	0jQwSB+Xzs2W6AQiwMjVXQdTsFDany8dwxVfOLJ+DeHG0Oyu8wSyIr8e6r7xjvgp
+	NWbdV/z8dCwAcYa2UCSyoo9vWryg3315UyAFE06y5SRUA7xz4Nu/9TZQtSVxzFDN
+	Y4JlV+UeqxmZPKKiaDsmY/hokBRz0DJk34cLnDdft88oDdsLxwlnkR0FSGr+jZ6n
+	w3sR5rmthR1UwurkMvhP2Q3iaUo64WqFV4n8fDPY7TE9t7Gaa5dWwQgVdgyH40B3
+	DevBjUrwrqWr4FxBEFOcsVawxaVyHNlbO3gia4NZdmnqYrP8U/HPzzo4GUA6jcEc
+	CuugQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796941455; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1796945578; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Y4TkJjECFrWny/TVu9U7CwbovE5VG9tHktWeS5qJqCpq9vk
-	Wz32UCMbF0fytReJJcJo83IIUnj5xQiv86XKiod1hD57Yck3ybBgebfIP9AXnG3d
-	gZgZUur6KyGRUG2ToUigpM9VNDasq5aP5AZ/haN8cjSM7aZ3HgkDuu2Dic8yzfkx
-	ihdXf2azPC/9r/YT4hUWwrGEs4SPVlSA8m7tzXsx1tg3Yy0dhy1oq02Lea/eS03X
-	6F6qKoURWLGlWsbYTZev2TJSeN4Drpk88May/LjQVKM0Vs3IHxBUBhY0vRst7EP2
-	mR2hXb/fu23Ly2eaLkAx/wPdlif66ohgae81oSQ==;
+	s=fm1:rsa-sha256:Xgo/C2Bws3ypplrVyyXPkT3pvaaqvyTzUcmbGE9QdPIu9me
+	5bKMtX1LaFPCO8TmO9sNVL2gh/jTlQt97H+a23uPxAUzlatVb+KQXrCHy503NjcI
+	0+keb+5RqGD2TV25ykfuocFgGjNXocax6AA8YC7qUw7AW5jxCmBi2si7BKl0mB++
+	H8rT4a8IkF1O7QQQ9zbmPLqx3zpnE7rb5WQN2sGYullv5JJTzjIinrrBZtvuUjWc
+	cNdoTR9d+H1qr/3SMlfLS2KPCfJoS89eP35ljClxEAkcO87K/ziiRKCjEnC9uAXT
+	T4L047zQ7pzM3YiO/Qpz3naCQQTMUKSefeORx4A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m+UPzX8+TFqCnLN0DAgyZkbfYsrjlRne5A1y1m1A1O8=:BFPkMYknVr7YCWt3B5f65W+51B6KNmPmS+QxrgvWl5A=;
-X-ME-Sender: <xms:jiYba3M56iYNdi0V698nnU8riiEJ7P00omXvixlKxX7OjSFMwESKzQ>
-    <xme:jiYba0PMKbBs0xXsyGYQsXXiGGULx46wMP1bEatPPILXD8wrRwhchwvFRXKIgLR_x
-    RiCDu99ozTQxAlPUgjzcJmyA1ZfSTKosR-hsVYHQwqaBfjaqlM5w4Y1>
-X-ME-Received: <xmr:jiYba4gGWOKC8j4pPQ98pQVVDeJIxe1MG1uprhZbKyoA7KfvhUwxb9lPzWKrCH_9>
-X-ME-Proxy-Cause: dmFkZTFL2LN7Q+8ypbB7GLHbErRDhMIpNTbXt+Ll/ksp2+3K0Bdcs4pWyn/G4T1If26EA2
-    roq6D7tW1jAQoB5mynoSqzl0nO9Zq4QYeU5ExopHwpMBTR6AdkPfgyfAAo5MnELIWt8I2Z
-    tQeuj18fLDPIDolVf58s2u4TKEziblLBCQwm8V7Rz+BDPEkJz5IgWVAkfa/bQRDbnYwNqc
-    qvErCk2uGHlE8MPuuvhb/wYFvCcg2Pu79ev1oxx2wr7f8MM5jV6P4DFt5SLn00LsnHKgso
-    wvCo45ZnTJZ1q39lVhmkLKZRkn/xtK31JRggRJ59gcbvbh+2B6vdhDC4xL8+Zy/HZiTlUh
-    jur3p1VmB3TuPVUooD54O2LBm6DcESkNVwoewXt9MiIlTMDCffgiw9owXGdyQd8Uohr5FT
-    1Aj9gilibKAl4eqlKPbM2xtaNypKEOQEMa6QKSCvYNzUpypaFtWItnlq0F5YGicVaLgm2u
-    ZgKETJcdAuoWIWll7Rpeg25hXTTjqrB5ZsySWWYfXEqEK1KqPPPAoo9eJMDqMEwflOHEe3
-    7JDPF0RG65s6lS/CoQVjDqcJWq5lmtp3CmtMA9+HRQemIGObCf2RcrhW4H/KlSngMpzuma
-    cjISMHPwwL0VPbr+/Wwwe76mvsyb/UC/JOWZ6IbDAd6pfgTZyp7QVX6p6Dmg
-X-ME-Proxy: <xmx:jiYbaxtmaPnzyyOBmbBAFbGdoUovLO3Gr-_wQ5WWjPwrvO3HZmZQrg>
-    <xmx:jiYba-SPyM-nEeXMe28aQB99Fk-XzEBEUcQp1KD4XFu8KzLCCMWX_w>
-    <xmx:jiYba917KVouJesUX7GzLtzDnPP-SBcZG7EyRf-aujb62A_8Udy8hQ>
-    <xmx:jiYba7umiPJ07zWVSKBDJ1Jq9mIy0Hd9Cj4DoSESUSgAQ15xy1MIWg>
-    <xmx:jyYba2CKWZky8kXsiDu3QygKrg3a7KdTQ2JcE0iS-KDUcUD07kysQpx0>
+Message-Instance: m=1; h=sha256:GjH3iHmDXIGmD3qjJe5WsYZi+p4YdlprjcIa2l76ZB4=:ESy2+pnJ7h0ZHYJZ5bxyZm+D/2xPiH57GXqHjRG5+ts=;
+X-ME-Sender: <xms:qTYba6uU8S1btx8qqzq0epQ3u0RkIS-29Wh0dIqySPRrs2--BK8Kyw>
+    <xme:qTYbaxvz3_Gpg0CeOqZIrcaaVBPTfRKgZd4l5altA94KpcpUrGbvaTC0ZwWUCYzuU
+    HTWWZFtjJeqYpFGqcsjtkpf4kIiE9UxwvEsdaK9X-jjDj8TsXFpzUOE>
+X-ME-Received: <xmr:qTYba4Cg7KIVnbvEovuMrdH7j_dGbd44JKJvVg__u9tPirUqJ2hRA3iRA3Tt8xYP>
+X-ME-Proxy-Cause: dmFkZTFCVL3ogt9B/oOXzix2hD7FVHqpV9cLsyF9umoUL4hx9b8iYNKgt3N+nXbBpdWPev
+    BQW+n8Ccajv4HhNohNi7PWNAVQUjDyASZeb4ZYaovGO3Q5U5dVs3JReD553jQ9Mtllj//A
+    1Sfm4xO44Gf8AjCOSCY+oPGrvoFPKO3XrRG2minIYxJnLhW0CaI5t6rLX5l5vj+Uf6gwI1
+    dVhGGZgozphQIcaGXrhAD0+9MtOqmC+pJZ33JZNuGXLarco2fKGqaaEPSFqPIWG7ZBSvB+
+    Wupwl6NPF7jWWvyo7JBLktiD/jpNzlx7hdLqr6fuddMd529Jvp5WPUbvpYmf9/ly++dMsd
+    cn0FDarWsN3/9AfnR4jm2phncI/7fmc+q/FrC4FWsUipJoxwWqDq0+Z6BiD16d14yQu9g0
+    NIrUXYeyHt66ljM1YPU5LzT61dZuk6hLR0+e3YzT1/s+q/KBq8i9uihCj3/vWg2CZoXVF4
+    mKnmNA4PrLpr6cjYNYgC+MUGY9OgkOaHXf0j7/3GfwGx2ivUprGmWYw9YshKY6pnDEG8ms
+    Dr6SQBENd/ycEW/0TXxaQ90YrqFvQjklyn2A0ZlNs4+JZdt6GqCUj6wsYcYVV+fCOtbaWQ
+    yr2yk5eyk+E68V342F6idYpn2ik/8Q+TK+t6RmO37j7XkvfSu3l6mlJMatpA
+X-ME-Proxy: <xmx:qTYba7PEonuKdrvjKPeaxFkVCSEWzOUaNlkEg98IEfcJy1Nb2M3JCQ>
+    <xmx:qTYba5xmv7dMvncM9aGPAx01qsUdUcSGZL3Q3112lNb5syzjucBW3A>
+    <xmx:qTYbazU4zGQ6XYTGK1FHK0vAvcGGc7n2VA5U12cv9d7gNsSma3IjEQ>
+    <xmx:qTYbazPoKaAVbqdLfK-ujDZxUJnpyfy-R7yOy6xNTTZMOjrtzxHd5A>
+    <xmx:qjYbazgtUT6rN4BPhkgqHWsR_7_oX4TLwTaHNeTHhkaXIPU3-nUCVsrW>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 17:24:13 -0500 (EST)
+ 10 Dec 2026 18:32:57 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
 To: Shawn Shao <shawnq1@163.com>
 Cc: linkinjeon@kernel.org,
@@ -114,12 +114,12 @@ Cc: linkinjeon@kernel.org,
 	chenxiaosong@chenxiaosong.com,
 	linux-cifs@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: honor DACL denials on explicit opens
-Date: Thu, 10 Dec 2026 16:24:05 -0600
-Message-ID: <20261210222405.2970385-1-icb@fastmail.org>
+Subject: Re: [PATCH] ksmbd: check rights for requested security fields
+Date: Thu, 10 Dec 2026 17:32:51 -0600
+Message-ID: <20261210233251.3014277-1-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210052926.439685-1-shawnq1@163.com>
-References: <20261210052926.439685-1-shawnq1@163.com>
+In-Reply-To: <20261210052933.439708-1-shawnq1@163.com>
+References: <20261210052933.439708-1-shawnq1@163.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -131,46 +131,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 05:29:26AM +0000, Shawn Shao wrote:
-> @@ -1842,8 +1843,11 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
->  	if (strict) {
->  		access_bits &= granted;
->  	} else {
-> -		access_bits |= FILE_READ_ATTRIBUTES | READ_CONTROL |
-> -			WRITE_DAC | DELETE;
-> +		access_bits |= smb_parent_derived_rights(conn, path, uid,
-> +							 authenticated,
-> +							 granted & ~access_bits);
-> +		if (is_owner && !owner_rights)
-> +			access_bits |= READ_CONTROL | WRITE_DAC;
->  	}
+On Thu, Dec 10, 2026 at 05:29:33AM +0000, Shawn Shao wrote:
+> +	/* The descriptor parser may consume fields irrespective of these flags. */
+> +	need_write_dac |= dacl_offset || (sd_type & DACL_PRESENT);
+> +	need_write_owner |= owner_offset || group_offset;
 
-Does this make an owner's MAXIMUM_ALLOWED open fail when the POSIX ACL
-entry for a group whose gid equals the owner's uid decides it?
+Does this refuse chmod from the Linux cifs client on a cifsacl mount?
 
-The maximal block earlier in the function still gives the owner
-FILE_READ_ATTRIBUTES and DELETE, and granted keeps them. The POSIX ACL
-entry then replaces access_bits and jumps to check_access_bits. This
-branch no longer adds those two rights back, so granted & ~access_bits
-is not zero.
-
-> @@ -1624,7 +1624,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
->  			obj_deny = true;
->
->  		if (!compare_sids(&sid_owner_rights, &ace->sid)) {
-> -			owner_rights = true;
-> +			if (!(ace->flags & INHERIT_ONLY_ACE))
-> +				owner_rights = true;
->  			if (!is_owner)
->  				goto next_ace;
->  		}
-
-Can an ACE that is not for OWNER RIGHTS take away the owner's implicit
-rights here?
-
-compare_sids() compares only the sub-authorities both SIDs have, so an
-ACE for S-1-3-4-777 also sets owner_rights. The owner then loses the
-implicit WRITE_DAC.
+For chmod, the client opens the file with WRITE_DAC only and sets only
+DACL_SECURITY_INFORMATION. Its descriptor always carries the owner and
+group SIDs as well (build_sec_desc() and copy_sec_desc() in
+fs/smb/client/cifsacl.c). These lines then ask for WRITE_OWNER, so the
+request fails with STATUS_ACCESS_DENIED.
 
 Thanks,
 Ian
