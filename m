@@ -1,57 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892270;
-	b=QBIYxK411hSz4a9FiLUeNgytqi8bUib/lKYBMLNkqqci3tzbUxhl1Fq6kYZOJMgY17d0
-	 EEFmjeYAnJDR4TnJp0raPLGh8uAC4e2djEIW5SxEtTueNFs6ZGi2111Ow/AgRto3VWJ8z
-	 PgSssy5Kk42vhyAzeRUocrFzEVBymYdUkvWzcbztF4eb3XkPK1oNiulxJx+9MRHUE1A85
-	 LYhZIPFHqeC1YYuRJRTUuP0cy7Jy8EmD5skUiiin4F4Q+uztuHKIeYO761Isag8pmj8Op
-	 LIY1QxalUMk0ZGOUPgOmk+wAU9Kk22tyUMUtvbSD34CsLkstDko1JohdRBPQeBwXhLQ==
+	t=1796892771;
+	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
+	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
+	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
+	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
+	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892270;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hEegN1jLb+EaD11SiO3Up3dt9sTPcRQbVB1oV7ELC+0=;
-	b=DWTQ1clo1V3udUAViRX17ZwD19Q5aOWvaHEdqnbmGjjbzPl80RNPHERLGA7mGIFpFrAh
-	 I4rgLRSA83HruqspcXOeg4nWEWfuLFoDpdxEa+pBEr/Ictkj+CRNGbWWe01PhS/4+ONck
-	 5uDljTt1EqpEUhufDIKGFnheBlyWO9nKGXyy5wgNpT/Y/S8lnEitCfGYFDO/dqlh6I3/b
-	 4tgRP8z0hcM73RlM8KoAi7yBR0vy9cppHdy2VUe5D2ngydxhaqSJUe1TNyV8cIlm/jBhS
-	 3nlignwEA1ABpl4/MW3vEhbq6CmKhC6EjfPUKA/jGfFAUSK9JtmhuwCAAXCqSE4gpsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
+	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
+	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
+	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
+	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPU70jIt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4144460A2621
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPU70jIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF6B1F0092B;
-	Thu, 10 Dec 2026 08:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892270;
-	bh=hEegN1jLb+EaD11SiO3Up3dt9sTPcRQbVB1oV7ELC+0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nPU70jItZh0GYQyvhAlFj8cErXEu6gMFdo/HlTIE/qw1XKzyfBzlyeYF03QKhYKHO
-	 rg/Oaf0Mzu5QOpF6l4HUvhSQXul5w0gMKUQOFiWZIPUKmAf2YDXQQdQ39HD3S6vwgv
-	 SffE3HNff+H00NlGMnkVLJWNec06m3N3j6Xd8vlJkMx/8Zk+N+vlq3X1aYrKZd0zq6
-	 0VrgGzje8KnPVP7QjBENobHV6oAoPbtyRzjP9JbNBSxjz4ghC/odI04JOiqX5eL34g
-	 Y70p1fQl8llpcmGDlXT2aeimHLaNWbvPXL1I1VZkv9YokYd/gH+/UgfrgZGrgBejLd
-	 E/8i+H04/fwEg==
-Message-ID: <sashiko-outbox-260558@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/7] ksmbd: require signing on sessions that
- negotiated encryption
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "RootSys GmbH Research" <team@rootsys.at>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <183ba3f2d512a724c11eba9b7d3c66faaa2676ed.1796889999.git.research@rootsys.at>
-References: <cover.1796889999.git.research@rootsys.at>
- <183ba3f2d512a724c11eba9b7d3c66faaa2676ed.1796889999.git.research@rootsys.at>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,235 +104,25 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:44:29 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ksmbd: corporate group identity used in Signed-off-by trailer
-- [High] ksmbd: unrelated chained ECHO switches work->sess without
-  clearing work->tcon
-- [Medium] ksmbd: unrelated chained ECHO clobbers work->sess for later
-  compound commands
-- [Medium] ksmbd: early smb2_sess_setup() error leaves work->sess and
-  signs wrong key
---
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
-commit e1d9b0686111b0ee33d18cb7911a02eb475d174b
-Author: RootSys GmbH Research <research@rootsys.at>
+That is an insane Cc/To list...
 
-> ksmbd: require signing on sessions that negotiated encryption
->
-> ntlm_authenticate() and krb5_authenticate() clear sess->sign whenever
-> smb3_encryption_negotiated() is true, that is whenever the client
-> offered a cipher in NEGOTIATE. Offering a cipher does not mean the
-> client will encrypt: unless the server sets
-> SMB2_SESSION_FLAG_ENCRYPT_DATA, the client keeps sending plaintext
-> requests and signs them because signing is required.
->
-> __process_request() only refuses an unsigned plaintext request when
-> sess->sign is set, so on a server with "server signing =3D mandatory",
-> or for a client that sent SMB2_NEGOTIATE_SIGNING_REQUIRED, unsigned
-> plaintext requests are executed as soon as the client offered a
-> cipher. The Linux client always offers one, and so do current Windows
-> clients. An attacker on the path between client and server can then
-> inject requests that run with the victim's session and tree
-> connections, which mandatory signing is meant to prevent; commit
-> 2bebf2470af1 ("ksmbd: enforce signing required by the session") closed
-> this only for sessions that did not negotiate encryption.
->
-> sess->sign_required already records that signing was required when
-> the session was set up. Use it in the request gate too.
->
-> A guest or anonymous session got sess->sign and sess->sign_required
-> whenever the client sent SMB2_NEGOTIATE_SIGNING_REQUIRED, although it
-> has no key the client could sign with; the Linux client sends the bit
-> for a guest mount when the server requires signing, and does not sign
-> on a guest session. On SMB 3.x this was hidden by the cleared
-> sess->sign and would now refuse every request of such a guest session.
-> Set neither for a guest or anonymous session, whatever the client
-> sends, as Samba does. A guest then gets an unsigned session under
-> "server signing =3D mandatory", as before, whether or not it sent the
-> bit.
->
-> Leave an unsigned SMB2 CANCEL to smb2_cancel(): MS-SMB2 3.3.5.16
-> verifies the session of a CANCEL only when it is signed, and a CANCEL
-> is never answered, so refusing it would send a response that the
-> client does not expect and leave the request it cancels pending. This
-> also applies to sessions that keep sess->sign, which so far refused an
-> unsigned CANCEL as well.
->
-> smb2_check_user_session() does not look up the session of a NEGOTIATE
-> or a SESSION_SETUP, so one later in a compound still has the session of
-> the operation before it; leave them out of the check, as when they come
-> first. smb2_sess_setup() checks the session it reauthenticates itself.
->
-> Nor did it look up the session of an ECHO later in a compound, which
-> then ran in the session of the operation before it: an unrelated ECHO
-> with SessionId 0 after a signed request was refused under that session.
-> Unless such an ECHO is related, look up the session it names, as for
-> one that comes first (MS-SMB2 3.3.5.17). An unsigned plaintext ECHO
-> that names a session which requires signing is still refused, as
-> 3.3.5.17 and 3.3.5.2.4 require.
->
-> Found with AI-assisted code review and testing.
->
-> Fixes: 2bebf2470af1 ("ksmbd: enforce signing required by the session")
-> Cc: stable@vger.kernel.org # 7.2.x: e1b357794105: ksmbd: verify the signa=
-ture of session binding requests
-> Cc: stable@vger.kernel.org # 7.2.x: 9834c8c44feb: ksmbd: sign with the ne=
-gotiated SMB 3.1.1 signing algorithm
-> Cc: stable@vger.kernel.org # 7.2.x: 4e23a40e3e69: ksmbd: use the channel =
-signing key for session setup on a bound channel
-> Cc: stable@vger.kernel.org # 7.2.x
-> Signed-off-by: RootSys GmbH Research <research@rootsys.at>
-
-[Severity: High]
-Should the Author and Signed-off-by tags name an individual human
-contributor rather than a corporate research group and shared mailbox?
-
-Documentation/process/submitting-patches.rst requires DCO 1.1
-certification under a known personal identity for a single primary author
-(recording organizational affiliation alongside the name, such as
-"Patch Author (Company) <author@example.com>").  Since this patch was
-found with AI-assisted review and testing,
-Documentation/process/coding-assistants.rst also requires the human
-submitter to sign it off personally.
-
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index 9ebb1202e0c79..08604ddcef5ed 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
-> @@ -170,6 +170,24 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd=
-_work *work)
->  #define SERVER_HANDLER_CONTINUE		0
->  #define SERVER_HANDLER_ABORT		1
-> =20
-> +/*
-> + * smb2_check_user_session() does not look up the session of a NEGOTIATE
-> + * or a SESSION_SETUP, so one later in a compound still has the session =
-of
-> + * the operation before it; smb2_sess_setup() checks the session it sets=
- up
-> + * itself. A CANCEL is not verified unless it is signed (MS-SMB2 3.3.5.1=
-6).
-> + */
-> +static bool ksmbd_req_in_sess(u16 cmd)
-> +{
-> +	switch (cmd) {
-> +	case SMB2_NEGOTIATE_HE:
-> +	case SMB2_SESSION_SETUP_HE:
-> +	case SMB2_CANCEL_HE:
-> +		return false;
-> +	default:
-> +		return true;
-> +	}
-> +}
-> +
->  static int __process_request(struct ksmbd_work *work, struct ksmbd_conn =
-*conn,
->  			     u16 *cmd)
->  {
-> @@ -203,7 +221,12 @@ static int __process_request(struct ksmbd_work *work=
-, struct ksmbd_conn *conn,
->  	}
-> =20
->  	signed_req =3D conn->ops->is_sign_req && conn->ops->is_sign_req(work, c=
-ommand);
-> -	if (work->sess && work->sess->sign &&
-> +	/*
-> +	 * sess->sign is cleared once encryption is negotiated, even when the
-> +	 * client does not encrypt, so check sess->sign_required as well.
-> +	 */
-> +	if (work->sess && (work->sess->sign || work->sess->sign_required) &&
-> +	    ksmbd_req_in_sess(command) &&
->  	    !smb2_sess_encrypted_req(work, work->sess) && !signed_req) {
->  		conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
->  		return SERVER_HANDLER_ABORT;
-
-[Severity: Medium]
-Can allowing an unsigned chained SMB2_SESSION_SETUP through
-ksmbd_req_in_sess() cause smb2_sess_setup() to sign an error response
-with the preceding session's key?
-
-When a chained SMB2_SESSION_SETUP follows a command on a session S1 that
-has S1->sign set, work->sess still points to S1 because
-smb2_check_user_session() returns 0 early.  If smb2_sess_setup() fails
-before allocating or looking up sess (for example returning -ENOENT on an
-unknown SessionId), out_err only clears work->sess inside if (sess) and
-skips prev_sess cleanup when work->sess is still set.
-
-Because __process_request() returns SERVER_HANDLER_CONTINUE on a negative
-return from cmds->proc(), __handle_ksmbd_work() then signs the failed
-SESSION_SETUP response with S1's key even though the response carries the
-SESSION_SETUP's own SessionId.  An on-path attacker who replaces a
-trailing command in a signed compound on S1 with an unsigned
-SMB2_SESSION_SETUP can also use this as a limited signing oracle over the
-error-response header fields.
-
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 5b2bdab10983d..ed303529116cd 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -1101,12 +1101,21 @@ int smb2_check_user_session(struct ksmbd_work *wo=
-rk)
-> =20
->  	sess_id =3D le64_to_cpu(req_hdr->SessionId);
->  	if (cmd =3D=3D SMB2_ECHO_HE) {
-> +		bool related =3D work->next_smb2_rcv_hdr_off &&
-> +			       (req_hdr->Flags & SMB2_FLAGS_RELATED_OPERATIONS);
-> +
->  		/*
->  		 * ECHO remains valid without a live session, including after
->  		 * LOGOFF. Attach an existing session only to authenticate a signed
->  		 * ECHO and sign its response; a stale SessionId is not an error.
-> +		 * Unless it is related, an ECHO later in a compound names its own
-> +		 * session, not the one of the operation before it.
->  		 */
-> -		if (!work->next_smb2_rcv_hdr_off && sess_id)
-> +		if (!related && work->sess && work->sess->id !=3D sess_id) {
-> +			ksmbd_user_session_put(work->sess);
-> +			work->sess =3D NULL;
-> +		}
-> +		if (!related && !work->sess && sess_id)
->  			work->sess =3D ksmbd_session_lookup_all_states(conn, sess_id);
->  		if (work->sess && !smb2_session_kerberos_expired(work->sess)) {
->  			/* Pairs with smp_store_release() in smb2_sess_setup(). */
-
-[Severity: High]
-Does switching work->sess on an unrelated chained SMB2_ECHO without
-releasing and clearing work->tcon allow a later command in the compound
-to hijack the previous session's tree connection?
-
-In a 3-command compound [Cmd1(S1, T1), unrelated ECHO(S2), Cmd3(S2,
-TreeId=3DT1->id or UINT_MAX)], smb2_check_user_session() replaces
-work->sess with S2 and returns 0, so __handle_ksmbd_work() skips
-get_ksmbd_tcon() and leaves work->tcon pointing to S1's T1.  On Cmd3,
-smb2_get_ksmbd_tcon() checks that S2->tree_conns is non-empty and that
-work->tcon->id matches, without verifying that work->tcon belongs to S2,
-so Cmd3 runs under S2 against T1's share_conf and flags and bypasses
-per-user share access checks.
-
-This also creates a data race in ksmbd_open_fd(), which checks
-T1->t_state under S2->tree_conns_lock while ksmbd_tree_conn_disconnect()
-updates T1->t_state under S1->tree_conns_lock.  In addition,
-ksmbd_open_fd() inserts the opened ksmbd_file holding a reference to T1
-into S2->file_table, so logging off S1 never closes it and leaves the
-non-refcounted T1->user pointer dangling after S1 is destroyed.
-
-Putting and clearing work->tcon whenever smb2_check_user_session() drops
-work->sess would prevent this cross-session reuse.
-
-[Severity: Medium]
-Does clearing or replacing work->sess on an unrelated mid-compound
-SMB2_ECHO also break later unrelated commands on the original session?
-
-For a compound [Op1(Session A), unrelated ECHO(SessionId 0), unrelated
-Op3(Session A)], ECHO drops Session A and leaves work->sess NULL (or set
-to another session B).  On Op3, smb2_check_user_session() takes the
-work->next_smb2_rcv_hdr_off branch, which does not look up
-req_hdr->SessionId for non-ECHO commands, so Op3 is now rejected with
-STATUS_INVALID_PARAMETER (-EINVAL) instead of succeeding on Session A.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796889999.gi=
-t.research@rootsys.at?part=3D4
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
