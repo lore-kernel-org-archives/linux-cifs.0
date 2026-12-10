@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881377;
-	b=CFR1Z6vDYLitNMDzpDhqcCmsVkEEIZxHb9HoZ9oBDBJ41XCEOGpSx9srMy2wc5kFPZ35
-	 v+KJT4nnZRNWbx4pLLKnJHGcecVxspbvYNzaUcSmoKpUqWhXf8U7wja0JRej+YBaqdpLS
-	 +esCO98TACf2TNYyemosi/7BEgEM4rAlXNV5mSeKVxWcN5c8ehO0seR16XaKDA1OxhPwI
-	 MIZ9s9zWLUmXs/Zm3Rz3JPoIAfXNQghIx+Jd4ZoA5pGUHlTO/DI+gTNsDzjdCK0m8+Ij1
-	 e8hwQWeQcZ/h2i0Hl+FfPDFGCQAwQeYR28C8mSek1WHR8qE5ELnju/S4YIEdSY5pqpA==
+	t=1796881826;
+	b=zMJWaWu45CMKxSmHa2WU2xHNo9v3gBO+/JSKNM5CdCsGrM08c4T6hNTRegVXXS3ByxBO
+	 H9Kjmz5uuftIzWj+vvsp/d2UOBUB5VArvaaVkLnhyx/iFbeT7bYbPQ5tS5HNhw1901Y6q
+	 3DbUWtydzKeYS6ACS0slGnJUlh41cGVoPa0hCYwb/d+W7HwVzK1K69bDc+B3TIRzPqQhG
+	 rSP9GAZ7ZohUSkVDivDVk0fFAUAX/ck67/ueymQ8hl1yqadB3aavSmnfd4I+Sp7dimD+C
+	 +OwhDjBBwqZ1VGTk8D8HKQYB+l3J+LQjct8cKTmIkAEVgt9VWjcm2dxu/p2hIbNMcXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881826;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=L7ypRAYfdfNxVVrzVN5UuGTNJLEmpB3+5hgBZ9t97V0=;
-	b=mYB0XjWeLmj8sUjnJinA5VN83EfdfSCS2kcphDCv+x+QINSXyN3iJKeMa5opuXqVDRFN
-	 jYxVOPT5b3MH6jkD+KnPSq3vHmDWEwzv1BV1lVnIAwl00FpqTR1gLsby5z94bt49bQP64
-	 lI3wMuMoCB7+J4R3FuueAw3kFE9KlZWhmjyJkop6g2nLFGanetUQ02mSnw4sKnJsXoLAu
-	 gw9WqoBpuWlZeylKzXIk9q0dt/nJwCJDv9FrOBrIEnjw88576tHoW+alRqxl7QUlTgQtg
-	 oSEMP9YA40anYGr9B0qahAWuN1RlFzBzpPHzttgwobKwxom+a4/Wbk1yJ1a5ncnlLWA==
+	bh=5j/EuIIIzFVHuwFD1ugwFloVMwTD9NqVZJ48jxVbyBM=;
+	b=sA/hei/GjHfJ8VR2m6bNaIFxvuuY5pn7OUFtNXPnEVt6J2g7y95FIYlwSUI+85zFdPlk
+	 SvHfA6kamuli49DfzrcoKf+weoeelOa0VjCUn2k4H54fGp3T1OdjYuyt0Ab8m1Lladivb
+	 hTFZgk0ygZsSjX6ebHAh4t9NLkKL+aAjF6MFwPb6TLrb1WRUcGx6yIJO37b33k4uE9/uI
+	 A36lZAGJlSX0oY9THD4Grx3/OFveE/TaT6xadUbHoqNJ1RniERlIwhfxZ8WODIw/sZSaJ
+	 I14dt/rp6yStyC8gTlct1whHw//e3R2h9hn22jL1EeXDakxBAtism5DL7iVLpk10B/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5LF4HJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIk21NJG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606A6606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 05:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8761A606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 05:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5LF4HJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52A31F00A10;
-	Thu, 10 Dec 2026 05:42:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIk21NJG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABE81F00936;
+	Thu, 10 Dec 2026 05:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881376;
-	bh=L7ypRAYfdfNxVVrzVN5UuGTNJLEmpB3+5hgBZ9t97V0=;
+	s=k20260515; t=1796881826;
+	bh=5j/EuIIIzFVHuwFD1ugwFloVMwTD9NqVZJ48jxVbyBM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W5LF4HJypB1lpLNEBgOViF8Q7FInk/5bxsE0iACIpoEoAimokhaF4TS+DY1llha94
-	 gacpEIGG0cNLX1WRiDWCrLX4y8Rm6GDeGZ/ZlN6mep/vXSVtrb8j4L+kTI0mm4qyLq
-	 zfnShUJuL8GpYBzr53+1FuFR4nsMKlngknUBbeHrp9TDUVJ0kRa2GiCAPs4haSM9gd
-	 5WSwb/i6jf0auEiv81evPyLSdL6m0OkeIZ4YCYH8MjwTCK9RCEviwxing2t0KheKrA
-	 xHw7epscyaMwoIIGH/fsUVEakrLJcCO893jlpgdTqOH80eplQVFTPDnRVwJ07WD1Vy
-	 tDlGdoFV9Zu0g==
-Message-ID: <sashiko-outbox-260269@kernel.org>
+	b=NIk21NJG3YLEYDvo6OypqDMSQSl5uu7x4FKfWBu0puG8rvZvjJvF87ZEHHSL/V66w
+	 DEo1SDeF6sxB2w+2A5qQYqWa7ncw5PfhxigA8R2vk918POUhLkJg4CQTnkcneVA+Ye
+	 1PxPpJ/KDFV88B4MVh0alq86wqgXjaCMcNf1HN1FjhZknIENK9scsFdi60ZmaOpA4a
+	 e43vMAA/GjCSBrmJOkbrTkp6ZI96FgLbMn18ew1Cftmk6revJ1ItM2+RF98fmcA193
+	 7s/4nBIs+RiEZDZL4dmed5eC5eQdKnv6j75Eho9XPRWk0Hht6P95gFQK/zne3nrEvf
+	 BsomtAa2jKPoA==
+Message-ID: <sashiko-outbox-260280@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: check rights for requested security fields
+Subject: Re: [PATCH] ksmbd: honor DACL denials on explicit opens
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shawn Shao" <shawnq1@163.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261210052933.439708-1-shawnq1@163.com>
-References: <20261210052933.439708-1-shawnq1@163.com>
+In-Reply-To: <20261210052926.439685-1-shawnq1@163.com>
+References: <20261210052926.439685-1-shawnq1@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,141 +59,173 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:42:56 +0000
+Date: Thu, 10 Dec 2026 05:50:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] ksmbd: smb_check_set_sec_access() breaks cifs.ko chmod/chown
-  and owner updates
-- [High] ksmbd: WRITE_OWNER-only handle still wipes ACLs via
-  set_info_sec()
-- [Medium] ksmbd: smb_check_set_sec_access() ignores unsupported SECINFO
-  flags
+- [Medium] ksmbd: smb_check_perm_dacl() maximal owner rights cause POSIX
+  fallback -EACCES
+- [Medium] ksmbd: smb_check_perm_dacl() uses prefix compare_sids() for
+  owner_rights
+- [Medium] ksmbd: wasted parent DACL lookup on guaranteed-denied opens
+  in smb_check_perm_dacl()
+- [Medium] ksmbd: smb_check_perm_dacl() leaves stale granted bits on
+  POSIX ACL fallback
+- [Low] ksmbd: Fixes trailers cite refactoring commits instead of
+  introducing commits
 --
 
-commit 87539411b751e62aa001cf3560c5d2c229885c5f
+commit 0857a1697d007395f91dc748b1e12181944dbe77
 Author: Shawn Shao <shawnq1@163.com>
 
-ksmbd: check rights for requested security fields
+> ksmbd: honor DACL denials on explicit opens
+>
+> smb_check_perm_dacl() adds READ_CONTROL, WRITE_DAC, DELETE and
+> FILE_READ_ATTRIBUTES after evaluating the DACL for a non-strict access ch=
+eck.
+> An explicit SMB2 CREATE can therefore receive one of these rights even wh=
+en
+> its DACL denies it. smb2_open() stores the returned mask in fp->daccess, =
+so an
+> authenticated client on a writable ACL_XATTR share can use the unintended
+> WRITE_DAC right to replace a file's DACL when the share's filesystem iden=
+tity
+> can update its ACL xattr.
+>
+> Derive DELETE and FILE_READ_ATTRIBUTES from the parent DACL. Grant the
+> implicit READ_CONTROL and WRITE_DAC rights only to the owner when no appl=
+icable
+> OWNER RIGHTS ACE replaces them. An inherit-only OWNER RIGHTS ACE does not
+> apply to the current object.
+>
+> Fixes: e5f42cb75772 ("ksmbd: support access-based directory enumeration")
+> Fixes: 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER RIG=
+HTS ACEs allow")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-This commit replaces the combined FILE_WRITE_DAC_LE | FILE_WRITE_OWNER_LE
-check in smb2_set_info_sec() with smb_check_set_sec_access(), which checks
-handle rights against both addition_info and the fields present in the
-supplied security descriptor.
+[Severity: Low]
+Both Fixes tags point to commits that only refactored or re-indented the
+affected code rather than introducing the bugs, which can cause stable
+backports to miss older affected kernels.
 
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index a5601d170d232..ee5ce83cf16de 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -9257,11 +9257,14 @@ static int smb2_set_info_sec(struct ksmbd_file *f=
-p, int addition_info,
->  			     char *buffer, int buf_len)
->  {
->  	struct smb_ntsd *pntsd =3D (struct smb_ntsd *)buffer;
-> +	int rc;
-> =20
->  	fp->saccess |=3D FILE_SHARE_DELETE_LE;
-> =20
-> -	if (!(fp->daccess & (FILE_WRITE_DAC_LE | FILE_WRITE_OWNER_LE)))
-> -		return -EACCES;
-> +	rc =3D smb_check_set_sec_access(fp->daccess, addition_info, pntsd,
-> +				      buf_len);
-> +	if (rc)
-> +		return rc;
-> =20
->  	return set_info_sec(fp->conn, fp->tcon, &fp->filp->f_path, pntsd,
->  			buf_len, false, true,
+Commit e5f42cb75772 ("ksmbd: support access-based directory enumeration")
+only moved the existing unconditional allowance into the else branch, and
+commit 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER RIGHTS
+ACEs allow") only un-indented the owner_rights assignment.  Should these be:
 
-[Severity: High]
-Can a handle holding only FILE_WRITE_OWNER_LE still wipe the file's POSIX
-ACLs and Windows DACL through this path?
-
-If a client sends OWNER_SECINFO with a 20-byte smb_ntsd that has
-dacloffset =3D=3D 0 and DACL_PRESENT clear, smb_check_set_sec_access() only
-requires FILE_WRITE_OWNER_LE and returns 0.  parse_sec_desc() then returns
-0 early without parsing the descriptor.
-
-set_info_sec() unconditionally calls ksmbd_vfs_remove_acl_xattrs(), and
-because smb2_set_info_sec() passes type_check =3D false, it also skips its
-DACL_PRESENT guard and overwrites security.NTACL with the DACL-less
-descriptor on KSMBD_SHARE_FLAG_ACL_XATTR shares.
-
-On later opens, smb_check_perm_dacl() sees !dacl_offset and returns 0,
-bypassing Windows DACL enforcement and granting unrestricted access.
+  Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+  Fixes: 5d47ebb2795d ("ksmbd: honor owner rights ACEs in maximal access")
 
 > diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 6b5f22d6280c1..f1af205fe7d99 100644
+> index 6b5f22d6280c1..f1ae23558be7d 100644
 > --- a/fs/smb/server/smbacl.c
 > +++ b/fs/smb/server/smbacl.c
-> @@ -1860,6 +1860,43 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, c=
-onst struct path *path,
->  }
->  EXPORT_SYMBOL_IF_KUNIT(smb_check_perm_dacl);
+> @@ -1624,7 +1624,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, co=
+nst struct path *path,
+>  			obj_deny =3D true;
 > =20
-> +int smb_check_set_sec_access(__le32 daccess, int addition_info,
-> +			     const struct smb_ntsd *pntsd, int ntsd_len)
-> +{
-> +	const int dacl_info =3D DACL_SECINFO | PROTECTED_DACL_SECINFO |
-> +		UNPROTECTED_DACL_SECINFO;
-> +	const int owner_info =3D OWNER_SECINFO | GROUP_SECINFO;
-> +	bool need_write_dac, need_write_owner;
-> +	unsigned int dacl_offset, owner_offset, group_offset;
-> +	int sd_type;
-> +
-> +	if (!pntsd || ntsd_len < (int)sizeof(*pntsd))
-> +		return -EINVAL;
-> +
-> +	need_write_dac =3D addition_info & dacl_info;
-> +	need_write_owner =3D addition_info & owner_info;
-> +	sd_type =3D le16_to_cpu(pntsd->type);
-> +	dacl_offset =3D le32_to_cpu(pntsd->dacloffset);
-> +	owner_offset =3D le32_to_cpu(pntsd->osidoffset);
-> +	group_offset =3D le32_to_cpu(pntsd->gsidoffset);
-> +
-> +	/* The descriptor parser may consume fields irrespective of these flags=
-. */
-> +	need_write_dac |=3D dacl_offset || (sd_type & DACL_PRESENT);
-> +	need_write_owner |=3D owner_offset || group_offset;
-
-[Severity: High]
-Does forcing handle rights for unrequested descriptor fields break Linux
-cifs.ko chmod and chown?
-
-For chmod, cifs.ko (build_sec_desc() -> copy_sec_desc() -> set_smb2_acl())
-populates non-zero osidoffset and gsidoffset while requesting only
-CIFS_ACL_DACL on a WRITE_DAC-only handle.  Because those offsets are
-non-zero, this demands FILE_WRITE_OWNER_LE and rejects chmod with -EACCES.
-
-The same regression hits WRITE_OWNER-only chown/chgrp when dacloffset and
-DACL_PRESENT remain set.  A FILE_WRITE_OWNER_LE-only handle also cannot
-change ownership at all: setting DACL_PRESENT fails here with -EACCES, and
-clearing it makes parse_sec_desc() return early without reading the SIDs.
-
-Checking handle rights against addition_info and having parse_sec_desc()
-and set_info_sec() update only the requested sections would avoid breaking
-these requests.
-
-> +
-> +	if (!need_write_dac && !need_write_owner)
-> +		return -EACCES;
+>  		if (!compare_sids(&sid_owner_rights, &ace->sid)) {
+> -			owner_rights =3D true;
+> +			if (!(ace->flags & INHERIT_ONLY_ACE))
+> +				owner_rights =3D true;
+>  			if (!is_owner)
+>  				goto next_ace;
+>  		}
 
 [Severity: Medium]
-Should unsupported addition_info flags be rejected here instead of being
-ignored when combined with supported flags or turning into -EACCES?
+Can a non-inherit-only ACE with a SID sharing the S-1-3-4 prefix (such as
+S-1-3-4-777 or S-1-3) falsely set owner_rights here and strip the owner's
+implicit READ_CONTROL and WRITE_DAC rights on explicit opens?
 
-Unlike smb2_get_info_sec(), which rejects bits outside the supported
-OWNER/GROUP/DACL flags with STATUS_NOT_SUPPORTED, this function ignores
-extra flags such as SACL_SECINFO or LABEL_SECINFO when paired with a
-supported flag.
+compare_sids() only compares min(num_sat, num_saw) sub-authorities, while
+explicit opens later in this loop require an exact match via
+smb_sid_is_owner_rights(&ace->sid).  Because check_access_bits now gates
+READ_CONTROL | WRITE_DAC on !owner_rights, such an ACE grants nothing yet
+causes explicit opens by the owner to fail with -EACCES.
 
-For example, DACL_SECINFO | LABEL_SECINFO succeeds without
-FILE_WRITE_OWNER_LE, and set_info_sec() stores the raw client pntsd
-(including sacloffset and unsanitized type bits such as SACL_PRESENT) in
-security.NTACL, which build_sec_desc() later ORs into query responses.
+Using smb_sid_is_owner_rights(&ace->sid) here avoids the prefix match.
 
-When only unsupported flags are passed, falling through to -EACCES also
-returns STATUS_ACCESS_DENIED instead of STATUS_NOT_SUPPORTED.
+> @@ -1842,8 +1843,11 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, c=
+onst struct path *path,
+>  	if (strict) {
+>  		access_bits &=3D granted;
+>  	} else {
+> -		access_bits |=3D FILE_READ_ATTRIBUTES | READ_CONTROL |
+> -			WRITE_DAC | DELETE;
+> +		access_bits |=3D smb_parent_derived_rights(conn, path, uid,
+> +							 authenticated,
+> +							 granted & ~access_bits);
+> +		if (is_owner && !owner_rights)
+> +			access_bits |=3D READ_CONTROL | WRITE_DAC;
+>  	}
+> =20
+>  	if (granted & ~access_bits) {
+
+[Severity: Medium]
+Does leaving FILE_READ_ATTRIBUTES | DELETE in the maximal-access owner
+block earlier in smb_check_perm_dacl() now cause a regression on the POSIX
+ACL fallback?
+
+fs/smb/server/smbacl.c:smb_check_perm_dacl() {
+    ...
+	if (maximal) {
+		if (is_owner && !owner_rights)
+			access_bits |=3D READ_CONTROL | WRITE_DAC |
+				FILE_READ_ATTRIBUTES | DELETE;
+    ...
+		granted =3D requested | access_bits;
+
+When the POSIX ACL fallback matches a write-only or zero-permission entry,
+mode_to_access_flags() overwrites access_bits without DELETE (and without
+FILE_READ_ATTRIBUTES for mode 02) and jumps to check_access_bits.
+
+Because check_access_bits no longer unconditionally restores those bits,
+smb_check_perm_dacl() returns -EACCES when the parent lacks
+FILE_DELETE_CHILD or FILE_LIST_DIRECTORY.  In smb2_open(), that fails the
+entire open when SMB2_CREATE_QUERY_MAXIMAL_ACCESS_REQUEST is present.
+
+On non-POSIX paths, that block also still grants owners
+FILE_READ_ATTRIBUTES and DELETE even when neither the file nor parent DACL
+allows them.
+
+[Severity: Medium]
+Can the POSIX ACL fallback leave stale bits in granted when it overwrites
+access_bits before jumping to check_access_bits?
+
+When a maximal-access check (for example via maximal_access_ctxt in
+smb2_open() or smb2_handle_app_instance_id()) sees an applicable OWNER
+RIGHTS ACE granting READ_CONTROL, WRITE_DAC, DELETE, or
+FILE_READ_ATTRIBUTES, those bits are copied into granted.
+
+If the POSIX ACL fallback then runs and mode_to_access_flags() resets
+access_bits for a mode 02 or 00 entry without updating granted,
+check_access_bits no longer restores those bits when owner_rights is true.
+
+That causes granted & ~access_bits to trigger an unnecessary parent xattr
+lookup in smb_parent_derived_rights() and return -EACCES, rejecting valid
+opens.  Recomputing granted for maximal requests before jumping to
+check_access_bits would keep them in sync.
+
+[Severity: Medium]
+Does calling smb_parent_derived_rights() unconditionally here do a full
+parent DACL lookup on opens that are already guaranteed to fail with
+-EACCES?
+
+smb_parent_derived_rights() can only return a subset of DELETE |
+FILE_READ_ATTRIBUTES, and it only returns early when want lacks both bits.
+On any denied open that also lacks another right (such as GENERIC_READ or
+GENERIC_ALL), check_access_bits will still fail regardless of the parent.
+
+Even so, smb_parent_derived_rights() runs dget_parent(), a recursive
+smb_check_perm_dacl(), and ksmbd_vfs_get_sd_xattr() (xattr reads, POSIX
+ACL fetches, NDR handling, and SHA-256) on the parent before discarding
+the result.
+
+Applying the is_owner && !owner_rights grant first and calling
+smb_parent_derived_rights() only when the remaining missing bits are
+non-zero and contained in DELETE | FILE_READ_ATTRIBUTES avoids this
+overhead.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210052933.4397=
-08-1-shawnq1@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210052926.4396=
+85-1-shawnq1@163.com?part=3D1
