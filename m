@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890664;
-	b=yt0WQ/ZBMZOLaYhq4ljaAfrADGONxzSn3LAFiff2F9eykezkTO+5U1Ychu23unkrAZG6
-	 PfA+GMqePyHgcW+ru16qFUrpHevXkmx09uK2xG1kelVl/3tu0USv+B7f3kvGh7l4Z5h77
-	 Kg1gsHiVAk88e9IUNgH/KkzOPIL7MOdYWELO9lguU8YrrbAFzRYZFP0/TF5baKY5NtmMr
-	 nCCV0ExHugePCyoUX0KPqp+VdvE43kTVz70OeKR0dDLFFvLXwE/Oa5o81vep7k/vVenN8
-	 Jl+rTvZMbicPJAwOUT11Oxx1Cv4K4BztohK3Ewb4PsioPGA8LALh/IZIBoYBdf6A2zQ==
+	t=1796890665;
+	b=kSwYI63SEX5CXcJzGmxzhqoMqgOgbk1R0n0F51b+05wUDlMYd9aZ66E1eMo9yIYmCw8o
+	 Lt0ZGV7QYCl5gF7CJ7znrdvFzTvMvXo9DAaXm9f2YKqqXUprWq7Gm8bLrhvsD1iWB6GnQ
+	 C0yckmlUL1oHPG6cdbZDW5vveRbZVN9FKMGhUbwXFh5feqnydAPtB6zj6szyUwTKip06n
+	 5kvnLfaDhwoq1cUde9arT0F8tjYaqzHwoIMB70mW905dKZV419bz7n521Gq/pYmPkmiHy
+	 4zwrEIHkyMIbDeDWpUFk/D3uHVcAZF17eFtYy9PtzgQXxMq20Ro6X4q70nnCsInd6Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K7h3LbsHgsRmnLdPY4CoZ6+WmtIvm77oBA+Kvve1bBU=;
-	b=iFhmWZxd0zMuQD0kCaH+ThsmWxPryI079kg7SRJbih4BWZse2gTq35bOR3Kb7G7Tn26y
-	 yBBZXT+0pj3klJq+Q0rpNkhSSIV3CGQA0yiejDh3tLqMjUA4xWcO1SwGDdL7boD84YfGj
-	 9n/DmRHX8hKw4mCo7WB+AII45YMacIYiDaS3o8nW3mUVU8I2aV7DpH/ouU+oLhQKnuS4Q
-	 9mnQDPOrx9odQEkBWbyEa0eGNeKjPVT53nZTx41hkKJBaaB4gA+fDK8j/gvtMtNFC3LTB
-	 XrxwIQ5Ghg7LPfYvK/85pQ4RBkyite9KZiT6eTHwVt6SgLyrF6jhRTzsy+B/GNYIEgA==
+	bh=fcdOOYjYMRPAU28ivvB4/R1gxAaOfr+O7Bb00yu2Ntk=;
+	b=G7S2uRpoE2xmGDFfzIqXEcOLZIFuhGQ1ROoPJ0VGzE4qVX78brM2RCxkYjQdAr5utcCu
+	 4vvSErr92EKRk37QyTkdK3Rvvdnw8CR9Qw2yEpJgGYX4AfFXQEF7UYm53tUMoM4xjDxXL
+	 vAK+xA28qRlruz2xmycBPrh6AT6qrpPNJ8nr1MokyielirJNl3HRXVj6Sz6z1Qp4sezyA
+	 zMsfgwJQ6FRimD+yiDQaDt3wcqXGoZieWyAsGNffXNRdwsHDB9wUzy8iQ8Qy6Z4ILk8h5
+	 urGBMqN2xBd3uzSUHB/wbF4xs/m8Rjz6lRyM25gdOORwurqIvofVn027JQcv7jSbfsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rootsys.at;
 	spf=pass smtp.mailfrom=rootsys.at;
-	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=KlLGde3c;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=LAGZZtMP;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59397606A329
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59397606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2518C606A325
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2518C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=KlLGde3c
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so11855885e9.3
+	dkim=pass (2048-bit key) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=LAGZZtMP
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e3b22e971so991634f8f.0
         for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 00:17:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=rootsys.at; s=google; t=1796890663; x=1797495463; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K7h3LbsHgsRmnLdPY4CoZ6+WmtIvm77oBA+Kvve1bBU=;
-        b=KlLGde3cmbbbt6bmiRzWeXW/IagZRYnp6YTyw5nI+nqNv//l92YuoQ2GdNgCci+2f2
-         H8hLGKoNoolpkx5vtTK6v9YzSoCco6mblwJ/mHAdNLxuTENKRCBvAJOR2Dk/ZbM6zbti
-         +XfEUB7ZTQf9WnZUWRcj+Sd/VkDaK38PNRKb48j5d+LO4Z2ocEaSAYOx/NZeMtmzFV3s
-         h89hMny3tycZG9gxPqZ5oVlf4O72QyOiUXA8kPP2KjrwIHDPm9k16ytWnqyqwYJa2YK9
-         s7e5hUxfzty3ONkQEWmOVDv2N5fT4EMY7v+p+DUmYhqKHvP2xSkXZIaegHt1/jDzv0QV
-         Ax3Q==
+        bh=fcdOOYjYMRPAU28ivvB4/R1gxAaOfr+O7Bb00yu2Ntk=;
+        b=LAGZZtMPqKLuFfrHUwAY7TaKm0B8mhR6pyTzerFmb5foxzt6R9Q7zsUu/zbVCaWavm
+         O4JyQC3SojNMUIUEFHEuBDrxGymQE9UbdaITI8yVMTrCoswJ8Vqf7Jg5EWOl3MDCJEFj
+         APadey3NbEpCrEwWcWomDAZwdAMEl2u38OgCGmWOsTLWl6J3ecozwIe4ZqfFG2iW2P1Q
+         iehhVwXQcEALdynBePPWIdTQGf5jkCBVObzkkctYQfmMXwzZZ/4etdL6QndCEJwgB7jp
+         3ngfgsG+KvbTC436RhRdrxd7C8HkIzbEDDhP9iMvqRwZLDusKYDWAg+cM6yh8q350D3V
+         PiwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796890663; x=1797495463;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K7h3LbsHgsRmnLdPY4CoZ6+WmtIvm77oBA+Kvve1bBU=;
-        b=cDFfS/Iptp8bFu9OvlXh4CtCekc7Mxba/vcyR+ZpAW6z+1Lju5JseSSl0sRPZV8aY0
-         xnczP7LKXcfJIOB3urzeFR2VaMf8VeBw0QjZthmPcOH/9OVI6ym9fLFbknHXI8Xo1Vnn
-         nmasIBbfuHSARFgF3kV0H0GC5pt/t+28SR5cmwp0smLvXY3L8o9nzDUIVPys9Ch0E8Tz
-         E2da4Hhk9le+OU1xxAoFK2nT0W4qPQRpUPuYli61CwUZsMZE5PMDGuhvSvG0mbBj5LTc
-         V67m+0+YuE/VA7+aBzfvKe1qaIgfWrn0LI8L5rViqf7yEwaNzoEOVhvezlHJ21ahDt3v
-         04XQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8NzpA6h3fJputMPlfXdLBaAYnhEdFxv5ZrcV5sZXYEyyavU6B19uniGL1adDZXsY5cgys7zhOPl9Q@vger.kernel.org
-X-Gm-Message-State: APuU4Z80fVmgyxZ+JB5Cvf51zQ+8ryyWNKEKonSqI/UF1xeq5spimiuA
-	2noNmx6x9++ijN38hSu/6EhlcCTcg1OX6/TuUtiV/3GN7spsAtxkkuVWrYyYuGFiMZDw
-X-Gm-Gg: AZFdTZeGlHvhFY7IFzT9Oax768KC13Cr6RKjqn0MHBgbTASRmIFYoGoSu7cbsB3mSwD
-	+r97+zW8LccWesHz3c7S98MzonQTsgEP0StI1vG+glMLQaS6xY4t3DlFLdXagGKHnfFCTj8o+3s
-	z2mZRIDwTVLHsZy7kMFqddwJ0WhJ24jZ4Qa5SoMU0QDREbUwmvS6DYN1rA78T4Eu7+gu5RUVpsh
-	uo1921PpXudLfCgldBu/PdQ9wobYD3vAFzxiegZ4ocmd4JS4wn1X+UpJM8euowLX89MTi7X0Wbg
-	dQdQP8TTadSsilUtM1vu6PH5yq0mkASQ7ZZmpujPXt4yCf+g2lONbWqlHXefm747R7tJTcXnXWJ
-	L9FFzLltmaCp/cHpWbSb7bitK7/OxKlZlgtMKTFfbdz0wbPyJtHUJ8L9vq7AIb4YmPxT0Rkijxw
-	NzOV53jfzzwOIWPO0sJ+ETbAXa9iLqhRnNlMO707UPOW5Y/LWij4iiLJqC8OIC9lyI4Zfg0Qfsw
-	+w3jAdlOowXNPMT2QOdW8DJZyVIb4BCg8yq1oV9txYvMYOcwfTXXtQ/NkMMEalu0tOTDHTXUUKL
-	R27RV9E61glADt1DbBKcjfqOJBRv2GhAkRs32oYunLJysU+wW3QbmuquloKgW7F2dh5+
-X-Received: by 2002:a05:600c:3b89:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bc19d9d88cmr29432165e9.19.1796890662778;
-        Thu, 10 Dec 2026 00:17:42 -0800 (PST)
+        bh=fcdOOYjYMRPAU28ivvB4/R1gxAaOfr+O7Bb00yu2Ntk=;
+        b=k4npQmoUH1UGQO9M2kwBbAlwVWzcis/zBTP0Rr9sjFzkYDCbLc9/dToLrMddBKu8Wq
+         DG+b8EsPfQkbV2CViiJzydXH9ii5jBYG96jAZ/iCXC72zEfThCqeWM5FZEES2H2jyH7B
+         F7rWC0L6l2nizXKt6O91T2x4tFrt/LYKNyd0NOx2abinMJo6xcov/9CdE5af90vG+eFa
+         IVRvqZgCqn31YLGOWZ5OWDASp62UpMoGp8ra6s1Tjbom6HJ2f2eV4/N76u6bzIXjlwvY
+         N0VA823XNZBQPaBwGp2EVy7kXm8igk/257yMSxm3UZERzrlNPVkI8drSjlONMFqxQy0H
+         mwoQ==
+X-Forwarded-Encrypted: i=1; AL+hErGaohZEiQGjeslVd+oRt02FOFdyEk6T3NRrsbuTGdxcyB6Gz/cdSRmwJsUAufeI09YZIkihJ3ha//EZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSjO2U/UDzoyuf5lSmQGJfh/hKgBrDt3yQFddrMSaeee4drTV6
+	omU19Ds3xx9j7v7NYsgtL1H9S2S3Wvob7EVT8OGstzbqxHvKJh+bNci3ckiDb07g4Yuy
+X-Gm-Gg: AZFdTZdQrexKnvWcQGd0AjwOPtkOegwi694QLO3hPFZ0SOVYgWv40ivU3Lq2n4FWFhr
+	UwLBAFKDLfHS3BTOy0OMUhwHUcXxf5wpCRYLhjKsDGH4kBqo0+nqZ7hInuIe1J0YW/116pHMnzN
+	jrUxkTTJ/FKzrHgRPzhlUx2Zo1D6Fj0KyAM6J1y+EwnpHcHXcvVAW8tBrS75Lbkq8op80dFSDdJ
+	QhlDQb78+NKdARPEBUG2WrQ/38QafX8nLdBt3pWcoRMVMHwyLgLlQz9nRfPn5C0M1NeyYJmlKr6
+	FRpT6qLY7VkbYNvCqu3ukDo6hVCnlXllK08YkTKa3jg3FnDX1sTwWF4V4rFINvNX9M/Ub3vUpq2
+	9Mv9BgxdC40O7BxBIYxzbNBqdWmCU+HHBecKUNhNaR5kEc7//TBnYb+8tya+5ue5sZlPKSh+6i2
+	7TlKKmB/O4smPfIO+YV6MOIg/M2sPzQDNQM6fzTmWH5N4VBzmuwO8vtnqWalMyw4o1/ujGYS4tC
+	Q20KedWBVnDQv9ELl0dujxIJ1e2/dN0BPzc7D9mHyCmR98MqWNsbnTsHxvDPdpLAEuGcD+Y709S
+	/I7StMaOub2o7ghuFV1+qVjBn4S/5x3wA6+4gGuibbq5wAHIHXv6eXQr1m4kShELKj1X
+X-Received: by 2002:a05:6000:27dc:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4e0453c72e7mr7138795f8f.9.1796890663551;
+        Thu, 10 Dec 2026 00:17:43 -0800 (PST)
 Received: from rootsys.at (clnet-p065-070.ikbnet.co.at. [83.175.65.70])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm6244001f8f.15.2026.12.10.00.17.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 00:17:42 -0800 (PST)
+        Thu, 10 Dec 2026 00:17:43 -0800 (PST)
 From: RootSys GmbH Research <team@rootsys.at>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
@@ -87,9 +87,9 @@ Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	linux-cifs@vger.kernel.org,
 	RootSys GmbH Research <research@rootsys.at>
-Subject: [PATCH v6 2/7] ksmbd: check the session state with acquire semantics
-Date: Thu, 10 Dec 2026 09:17:34 +0100
-Message-ID: <0740c54d6d643879c130f3517a1ed50b514267b7.1796889999.git.research@rootsys.at>
+Subject: [PATCH v6 3/7] ksmbd: treat a request as encrypted only for the session that encrypted it
+Date: Thu, 10 Dec 2026 09:17:35 +0100
+Message-ID: <a590bf33e4d0bbf814ef89d99b4bc8f9c4267bfc.1796889999.git.research@rootsys.at>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <cover.1796889999.git.research@rootsys.at>
 References: <cover.1796889999.git.research@rootsys.at>
@@ -106,78 +106,151 @@ Content-Transfer-Encoding: 8bit
 
 From: RootSys GmbH Research <research@rootsys.at>
 
-smb2_sess_setup() publishes an authenticated session with
-smp_store_release(&sess->state, SMB2_SESSION_VALID), after generating
-its keys and setting sess->sign, sess->sign_required and sess->enc.
-smb2_check_user_session() tests the state with plain loads, so a request
-on the same connection that is processed concurrently with the final
-SESSION_SETUP, which ksmbd allows, can see the session valid on a weakly
-ordered CPU and still read the requirements from before they were set.
-The checks in __process_request() then treat a session that requires
-signing as one that does not.
+A compound in a transform is decrypted with the key of the session named
+in the transform header, and ksmbd_check_transform_session() makes the
+first and every unrelated operation name that session. A related
+operation goes on in the session of the operation before it, so after a
+related SESSION_SETUP that authenticates another session, the rest of the
+compound runs in that session although its key never protected them.
 
-Read the state with smp_load_acquire() in smb2_check_user_session(), as
-the binding paths of smb2_sess_setup() already do.
+The signing check in __process_request() and the share encryption check
+in __handle_ksmbd_work() accept any request with work->encrypted set, so
+they accept these. A client with a session of its own can thus relay
+another user's NTLM authentication in such a compound and act as that
+user on a share that requires encryption or with signing required, which
+both settings exist to prevent.
 
-Found with AI-assisted code review.
+Accept an encrypted request in place of a signed one only if it was
+encrypted with the key of the session it runs in, as
+smb2_sess_encrypted_req() already checks for a reauthentication, and
+export that helper for server.c.
 
-Fixes: e1b357794105 ("ksmbd: verify the signature of session binding requests")
+smb2_sess_encrypted_req() compares the SessionId of the first header
+with the id of the session, which is not enough within one compound: a
+LOGOFF and a failing SESSION_SETUP can release the id of the session
+that encrypted the compound, and a later related SESSION_SETUP can give
+it to another session, whose requests then pass. Keep the reference to
+the session whose key decrypted the request in the work until the
+request has been handled, and compare that session instead.
+
+Found with AI-assisted code review and testing.
+
+Fixes: 2bebf2470af1 ("ksmbd: enforce signing required by the session")
+Fixes: 50a400cff59f ("ksmbd: add per-share SMB3 encryption enforcement")
+Cc: stable@vger.kernel.org # 7.2.x: 4e23a40e3e69: ksmbd: use the channel signing key for session setup on a bound channel
+Cc: stable@vger.kernel.org # 7.2.x
 Signed-off-by: RootSys GmbH Research <research@rootsys.at>
 ---
- fs/smb/server/smb2pdu.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ fs/smb/server/auth.c       |  2 +-
+ fs/smb/server/ksmbd_work.h |  2 ++
+ fs/smb/server/server.c     |  8 +++++---
+ fs/smb/server/smb2pdu.c    | 18 +++++++++---------
+ fs/smb/server/smb2pdu.h    |  2 ++
+ 5 files changed, 19 insertions(+), 13 deletions(-)
 
+diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
+index 9c143ac43042..73f4fa42ea40 100644
+--- a/fs/smb/server/auth.c
++++ b/fs/smb/server/auth.c
+@@ -817,7 +817,7 @@ static int ksmbd_get_encryption_key(struct ksmbd_work *work, __u64 ses_id,
+ 		sess->smb3decryptionkey;
+ 	memcpy(key, ses_enc_key, SMB3_ENC_DEC_KEY_SIZE);
+ 	if (!enc)
+-		ksmbd_user_session_put(sess);
++		work->tr_sess = sess;
+ 
+ 	return 0;
+ }
+diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
+index ef9fd66f3f7f..44dda5d1bf51 100644
+--- a/fs/smb/server/ksmbd_work.h
++++ b/fs/smb/server/ksmbd_work.h
+@@ -35,6 +35,8 @@ struct ksmbd_work {
+ 	struct ksmbd_conn               *conn;
+ 	struct ksmbd_session            *sess;
+ 	struct ksmbd_tree_connect       *tcon;
++	/* Session whose key decrypted the request, held until it is handled */
++	struct ksmbd_session            *tr_sess;
+ 
+ 	/* Pointer to received SMB header */
+ 	void                            *request_buf;
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index a376e2bed59b..9ebb1202e0c7 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -203,8 +203,8 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+ 	}
+ 
+ 	signed_req = conn->ops->is_sign_req && conn->ops->is_sign_req(work, command);
+-	if (work->sess && work->sess->sign && !work->encrypted &&
+-	    !signed_req) {
++	if (work->sess && work->sess->sign &&
++	    !smb2_sess_encrypted_req(work, work->sess) && !signed_req) {
+ 		conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
+ 		return SERVER_HANDLER_ABORT;
+ 	}
+@@ -382,7 +382,7 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
+ 				if (work->tcon &&
+ 				    test_share_config_flag(work->tcon->share_conf,
+ 							   KSMBD_SHARE_FLAG_ENCRYPT_DATA) &&
+-				    !work->encrypted) {
++				    !smb2_sess_encrypted_req(work, work->sess)) {
+ 					conn->ops->set_rsp_status(work,
+ 								  STATUS_ACCESS_DENIED);
+ 					goto send;
+@@ -501,6 +501,8 @@ static void handle_ksmbd_work(struct work_struct *wk)
+ 	atomic64_inc(&conn->stats.request_served);
+ 
+ 	__handle_ksmbd_work(work, conn);
++	if (work->tr_sess)
++		ksmbd_user_session_put(work->tr_sess);
+ 
+ 	ksmbd_conn_try_dequeue_request(work);
+ 	ksmbd_free_work_struct(work);
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 44b4f4b277e2..38ef980fcfe8 100644
+index 38ef980fcfe8..5b2bdab10983 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -1108,9 +1108,10 @@ int smb2_check_user_session(struct ksmbd_work *work)
- 		 */
- 		if (!work->next_smb2_rcv_hdr_off && sess_id)
- 			work->sess = ksmbd_session_lookup_all_states(conn, sess_id);
--		if (work->sess) {
--			if (!smb2_session_kerberos_expired(work->sess) &&
--			    work->sess->state != SMB2_SESSION_VALID) {
-+		if (work->sess && !smb2_session_kerberos_expired(work->sess)) {
-+			/* Pairs with smp_store_release() in smb2_sess_setup(). */
-+			if (smp_load_acquire(&work->sess->state) !=
-+			    SMB2_SESSION_VALID) {
- 				ksmbd_user_session_put(work->sess);
- 				work->sess = NULL;
- 			}
-@@ -1136,7 +1137,8 @@ int smb2_check_user_session(struct ksmbd_work *work)
- 			return -EINVAL;
- 		}
- 		smb2_session_kerberos_expired(work->sess);
--		if (work->sess->state != SMB2_SESSION_VALID) {
-+		/* Pairs with smp_store_release() in smb2_sess_setup(). */
-+		if (smp_load_acquire(&work->sess->state) != SMB2_SESSION_VALID) {
- 			pr_err("compound request on a non-valid session (state %d)\n",
- 					work->sess->state);
- 			if (smb2_session_kerberos_expired(work->sess) &&
-@@ -1155,7 +1157,12 @@ int smb2_check_user_session(struct ksmbd_work *work)
- 			return smb2_session_expired_cmd_allowed(cmd) ?
- 				1 : -EKEYEXPIRED;
- 		}
--		if (work->sess->state != SMB2_SESSION_VALID) {
-+		/*
-+		 * Pairs with smp_store_release() in smb2_sess_setup(), so that
-+		 * a request that sees the session valid also sees the keys and
-+		 * the signing and encryption requirements set up with it.
-+		 */
-+		if (smp_load_acquire(&work->sess->state) != SMB2_SESSION_VALID) {
- 			/*
- 			 * Keep the reference for an encrypted request so the caller can
- 			 * return STATUS_USER_SESSION_DELETED encrypted with the old key.
-@@ -3097,7 +3104,7 @@ int smb2_sess_setup(struct ksmbd_work *work)
- 			/*
- 			 * The session's keys are generated by now. Pairs with
- 			 * smp_load_acquire() where a binding request is
--			 * verified with them.
-+			 * verified with them, and in smb2_check_user_session().
- 			 */
- 			smp_store_release(&sess->state, SMB2_SESSION_VALID);
- 		}
+@@ -2652,17 +2652,17 @@ static bool smb2_sess_needs_protection(struct ksmbd_session *sess)
+ 
+ /*
+  * Was the request encrypted with this session's key? It was decrypted
+- * with the key of the session in the transform header, which
+- * ksmbd_check_transform_session() matched with the first header. A
+- * related operation later in the compound may name another session.
++ * with the key of work->tr_sess, the session in the transform header,
++ * which ksmbd_check_transform_session() matched with the first header. A
++ * related operation later in the compound may name another session, such
++ * as one that a SESSION_SETUP earlier in the compound has authenticated.
++ * Compare the sessions, not their SessionIds: a LOGOFF earlier in the
++ * compound can release the id, and a SESSION_SETUP can then reuse it.
+  */
+-static bool smb2_sess_encrypted_req(struct ksmbd_work *work,
+-				    struct ksmbd_session *sess)
++bool smb2_sess_encrypted_req(struct ksmbd_work *work,
++			     struct ksmbd_session *sess)
+ {
+-	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
+-
+-	return work->encrypted && sess->enc &&
+-	       le64_to_cpu(hdr->SessionId) == sess->id;
++	return work->encrypted && work->tr_sess == sess;
+ }
+ 
+ int smb2_sess_setup(struct ksmbd_work *work)
+diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
+index 3edd7747b96f..49e7be19d83c 100644
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -412,6 +412,8 @@ int smb3_encrypt_resp(struct ksmbd_work *work);
+ bool smb3_11_final_sess_setup_resp(struct ksmbd_work *work);
+ int smb2_set_rsp_credits(struct ksmbd_work *work);
+ bool smb3_encryption_negotiated(struct ksmbd_conn *conn);
++bool smb2_sess_encrypted_req(struct ksmbd_work *work,
++			     struct ksmbd_session *sess);
+ 
+ /* smb2 misc functions */
+ int ksmbd_smb2_check_message(struct ksmbd_work *work);
 -- 
 2.43.0
 
