@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881826;
-	b=zMJWaWu45CMKxSmHa2WU2xHNo9v3gBO+/JSKNM5CdCsGrM08c4T6hNTRegVXXS3ByxBO
-	 H9Kjmz5uuftIzWj+vvsp/d2UOBUB5VArvaaVkLnhyx/iFbeT7bYbPQ5tS5HNhw1901Y6q
-	 3DbUWtydzKeYS6ACS0slGnJUlh41cGVoPa0hCYwb/d+W7HwVzK1K69bDc+B3TIRzPqQhG
-	 rSP9GAZ7ZohUSkVDivDVk0fFAUAX/ck67/ueymQ8hl1yqadB3aavSmnfd4I+Sp7dimD+C
-	 +OwhDjBBwqZ1VGTk8D8HKQYB+l3J+LQjct8cKTmIkAEVgt9VWjcm2dxu/p2hIbNMcXw==
+	t=1796884356;
+	b=whwy8s+bgsru+OOeLU789rLDJ8gHACberfoMNtuxKNCIcnYRydikwGsPUVdN02Y2ybkA
+	 88DagEUOEJUaRoCJNmX8uLagxyt4MN0Me7SIVqbztdJQKG67H8nAmP0+mjTH9/6zMQlK8
+	 d6aoMqz0jnPSKEPMRC1/ICM7S7kBBtApWph7JGtMZJKS8I0iJc4IsUQP6+JgnoyG8PeDC
+	 fct7flRdktyHcCKnCA2p66rlG8iaV9BhEaF0FdUyADA01sSX0/igSvQ5w7tRx/axU4+Kr
+	 fFJmVDSib6HLn4Z7BC5mvIT72uS5wRW4a05bBeo1phToyOpEjaq9nCOEwoH1RKkNJug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5j/EuIIIzFVHuwFD1ugwFloVMwTD9NqVZJ48jxVbyBM=;
-	b=sA/hei/GjHfJ8VR2m6bNaIFxvuuY5pn7OUFtNXPnEVt6J2g7y95FIYlwSUI+85zFdPlk
-	 SvHfA6kamuli49DfzrcoKf+weoeelOa0VjCUn2k4H54fGp3T1OdjYuyt0Ab8m1Lladivb
-	 hTFZgk0ygZsSjX6ebHAh4t9NLkKL+aAjF6MFwPb6TLrb1WRUcGx6yIJO37b33k4uE9/uI
-	 A36lZAGJlSX0oY9THD4Grx3/OFveE/TaT6xadUbHoqNJ1RniERlIwhfxZ8WODIw/sZSaJ
-	 I14dt/rp6yStyC8gTlct1whHw//e3R2h9hn22jL1EeXDakxBAtism5DL7iVLpk10B/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884356;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
+	b=bTOG7FoGhBSMjCNYxttHH2VzLjKGmD3xYYBqiHjEfNRWmbo5K4ntOM5Gc0Uz5CVsUx72
+	 0HFc093V774aiUgzxlusSZMW6qOxpe6KpZCtYTk0j7HC8o5eF9wi5UkQRRokX89QoD4yo
+	 A2rg0GC3mr700jJj8Ftla79lgxZ/HRSvdNqlo5eMYw3/1AM2hGy738PSB2djYWPdNbCvS
+	 6C0p9nT3/hzOdHiKZgupZgbss82LXMeNFd5aMN8bho/RBgDIEI7Cvbg8lIs4bpssiUJMj
+	 nwEKLvDHrDV74nF0Rr11qVxvYXZUj59U0rX9e2DXOG3GafN7Pt0he5TWDxIEdfSWQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIk21NJG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=MpDfBWPp;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8761A606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 05:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB102606A323
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 06:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB102606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIk21NJG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABE81F00936;
-	Thu, 10 Dec 2026 05:50:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881826;
-	bh=5j/EuIIIzFVHuwFD1ugwFloVMwTD9NqVZJ48jxVbyBM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NIk21NJG3YLEYDvo6OypqDMSQSl5uu7x4FKfWBu0puG8rvZvjJvF87ZEHHSL/V66w
-	 DEo1SDeF6sxB2w+2A5qQYqWa7ncw5PfhxigA8R2vk918POUhLkJg4CQTnkcneVA+Ye
-	 1PxPpJ/KDFV88B4MVh0alq86wqgXjaCMcNf1HN1FjhZknIENK9scsFdi60ZmaOpA4a
-	 e43vMAA/GjCSBrmJOkbrTkp6ZI96FgLbMn18ew1Cftmk6revJ1ItM2+RF98fmcA193
-	 7s/4nBIs+RiEZDZL4dmed5eC5eQdKnv6j75Eho9XPRWk0Hht6P95gFQK/zne3nrEvf
-	 BsomtAa2jKPoA==
-Message-ID: <sashiko-outbox-260280@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: honor DACL denials on explicit opens
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261210052926.439685-1-shawnq1@163.com>
-References: <20261210052926.439685-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=MpDfBWPp
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1273354f8f.3
+        for <linux-cifs@vger.kernel.org>; Wed, 09 Dec 2026 22:32:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rootsys.at; s=google; t=1796884354; x=1797489154; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
+        b=MpDfBWPpL0rSG4AsgU2h8cvDfB8g69L4QpK3uoFQJC3k7w5UUnzLR4m+KknfxoIunP
+         4T9tasPr9fVhqxF5cEfIBv29GENLLaRggRfEUTIrJlKuDB2pImYcZ6NU2L+vN3Z2GRC0
+         SsFvm4Ofd+OlPiAAIhitKipd3bunLnW89Hmvjlk6qfBcUDXDgLhJJ3GkP0B0c5hhg0Fb
+         MRZ+VYBxxe92MtGALHvzlkBdnjmDca3VJSdJmm7VpO9s/AMVuYhYrSwFqB6acE+QmDAj
+         EpxFoXbEKqfqJBEmmEmF+PkriM9JZLhV5E2+J3WA3g3YogaIzT9C8wLlIb+HsJOOnqdL
+         Y1mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796884354; x=1797489154;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
+        b=gM9VX5pQmqsn+UinOijfYGthXqTsvPR9sXmHqoJOeet5ofA9rDw/5A3zWImxAyM+4p
+         L4o20nPKmgd0vi8oAVT7IgBYTLkf4x8NT2uU4oUPwc0mDiCy69RVGo9RVBBJdxwfgSsr
+         YTeM28ed2nLfRLTsKD7NN2UAaRru37I0vAHn1lWnHynUKwJZEiPSX2JInTettB6iOQZ6
+         0fl52hqZTCKZHy+Nxfj/NFhzse1hLCagSGTUlI3yrKe0oSVripNwJH3JiHNT7bSDVyBj
+         1gh3WNzGYsPMkwppj6FurfcAyvvY53Khr+kWGWI2BwHfyNQrQMSJ4s3TlalcY5ZIl625
+         COlw==
+X-Forwarded-Encrypted: i=1; AL+hErGzKSDAD0U+9ix7lOXdaJvRsvK3afCYMgPVybY68AzZd1JTmsiHch3uQ9pUWf4d8+6NpIfaUiQsNtLk@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKyPMzriCrLDsRA1rrMRz3ZYpwBI8ncfPDcJTJ+1s+jS5Bpak9
+	Ij+xmAIS283ppdqb3GpIDgQwYJscP7eeCLhAnFsxnM1+aD12lqsAfIk7TK3L9226P5Kf/A7Jjje
+	5H+gKd/xy
+X-Gm-Gg: AZFdTZdcB8jd4FXg0tCH/10Cc8QotvC/TJjEVJ7Mz8Faaoe/bxwijAfT8FguR1k9VZz
+	EAbpUAhH3JiOeC3apuqw6Go2Cb9bDNXpfGD8u4G3xRspdxbLFLyqyVIlf+fNMgSPdHPqkKwKKPs
+	riIoAM+QkNPD1ze7f/T6J9r3WN6fdqxsiaPsSNfWK1r2thWaYFzq8igzlJ3la7X38VmoLznnuc8
+	Sz4EnTveExY/bWp70pZfL+Msg+05iNFbX5GP0jxoLimJusYjkUYdpo+Z5uKFljfJ0e1V0+ulFTZ
+	ixWzzYt+xBfjh4cqakiQhxAdizSlwDDC/avPp4ri1A92BagBEfeX2/eUCqta6rN6YbwhtCAp18w
+	rwR8vMb72n0LvUUSxU/LmD7oeg7oRiaXomskFPEWsoNfPj6p8OOPeJztaHsBgMiBv7sI9DNjqvF
+	7ylQzO/uA+g4p7vvmsY95WZJ5B7mImPnKcCyXfgTMj51mDYZCF0bWPU6xzokum3eyqh8UH4N7pW
+	R264uEusvhU4wk73IF/Di9Zwfmn6Pi9IaQNLQaWpnJbbAvgkG4uvVNz0HC+vfgI5F4b1ChkNQiL
+	egsESZiU2kXNWWuAR/TU9znvdiMV6Ynq/gRFSyeKXGtcKS63GaP5sisutj5UBnZogCSzaQ==
+X-Received: by 2002:a05:6000:2007:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4e049abfc1emr7773957f8f.32.1796884354063;
+        Wed, 09 Dec 2026 22:32:34 -0800 (PST)
+Received: from rootsys.at (clnet-p065-070.ikbnet.co.at. [83.175.65.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671715sm10046165f8f.27.2026.12.09.22.32.33
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 22:32:33 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
+To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: RootSys GmbH Research <research@rootsys.at>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ian Bridges <icb@fastmail.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org
+Subject: Re: [PATCH v4 0/7] ksmbd: enforce mandatory signing and encryption on requests
+Date: Thu, 10 Dec 2026 07:32:32 +0100
+Message-ID: <20261210063232.87762-1-team@rootsys.at>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <B06217D7-C73F-4453-9527-C5CFCA57AC49@gmail.com>
+References: <cover.1796796235.git.research@rootsys.at> <B06217D7-C73F-4453-9527-C5CFCA57AC49@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,173 +103,68 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:50:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ksmbd: smb_check_perm_dacl() maximal owner rights cause POSIX
-  fallback -EACCES
-- [Medium] ksmbd: smb_check_perm_dacl() uses prefix compare_sids() for
-  owner_rights
-- [Medium] ksmbd: wasted parent DACL lookup on guaranteed-denied opens
-  in smb_check_perm_dacl()
-- [Medium] ksmbd: smb_check_perm_dacl() leaves stale granted bits on
-  POSIX ACL fallback
-- [Low] ksmbd: Fixes trailers cite refactoring commits instead of
-  introducing commits
---
+From: RootSys GmbH Research <research@rootsys.at>
 
-commit 0857a1697d007395f91dc748b1e12181944dbe77
-Author: Shawn Shao <shawnq1@163.com>
+Hi Michalis,
 
-> ksmbd: honor DACL denials on explicit opens
->
-> smb_check_perm_dacl() adds READ_CONTROL, WRITE_DAC, DELETE and
-> FILE_READ_ATTRIBUTES after evaluating the DACL for a non-strict access ch=
-eck.
-> An explicit SMB2 CREATE can therefore receive one of these rights even wh=
-en
-> its DACL denies it. smb2_open() stores the returned mask in fp->daccess, =
-so an
-> authenticated client on a writable ACL_XATTR share can use the unintended
-> WRITE_DAC right to replace a file's DACL when the share's filesystem iden=
-tity
-> can update its ACL xattr.
->
-> Derive DELETE and FILE_READ_ATTRIBUTES from the parent DACL. Grant the
-> implicit READ_CONTROL and WRITE_DAC rights only to the owner when no appl=
-icable
-> OWNER RIGHTS ACE replaces them. An inherit-only OWNER RIGHTS ACE does not
-> apply to the current object.
->
-> Fixes: e5f42cb75772 ("ksmbd: support access-based directory enumeration")
-> Fixes: 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER RIG=
-HTS ACEs allow")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+thanks a lot for testing v4 this thoroughly.
 
-[Severity: Low]
-Both Fixes tags point to commits that only refactored or re-indented the
-affected code rather than introducing the bugs, which can cause stable
-backports to miss older affected kernels.
+> 1) 3/7: after LOGOFF(A) and a failing SESSION_SETUP in one compound,
+> user B's session gets A's old id and its TREE_CONNECT succeeds on v4
+> (3.0.2). The CREATE after it fails, so no file access, but the check
+> can be passed by another session. Comparing session pointers, as
+> Sashiko suggests, should fix it.
 
-Commit e5f42cb75772 ("ksmbd: support access-based directory enumeration")
-only moved the existing unconditional allowance into the else branch, and
-commit 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER RIGHTS
-ACEs allow") only un-indented the owner_rights assignment.  Should these be:
+Agreed. In v5 the work holds a reference to the session whose key
+decrypted the request, taken when the transform is decrypted, and
+smb2_sess_encrypted_req() compares that session with the one it is
+asked about instead of comparing SessionIds.
 
-  Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-  Fixes: 5d47ebb2795d ("ksmbd: honor owner rights ACEs in maximal access")
+> 2) 4/7: a guest login with SIGNING_REQUIRED in SESSION_SETUP now gets
+> ACCESS_DENIED on TREE_CONNECT, even with the default configuration
+> (works on base). Under mandatory signing, a guest that only sends
+> SIGNING_ENABLED still gets an unsigned session. Guest should follow
+> one rule regardless of what the client advertises.
 
-> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 6b5f22d6280c1..f1ae23558be7d 100644
-> --- a/fs/smb/server/smbacl.c
-> +++ b/fs/smb/server/smbacl.c
-> @@ -1624,7 +1624,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, co=
-nst struct path *path,
->  			obj_deny =3D true;
-> =20
->  		if (!compare_sids(&sid_owner_rights, &ace->sid)) {
-> -			owner_rights =3D true;
-> +			if (!(ace->flags & INHERIT_ONLY_ACE))
-> +				owner_rights =3D true;
->  			if (!is_owner)
->  				goto next_ace;
->  		}
+Agreed. MS-SMB2 3.3.5.5.3 sets Session.SigningRequired from the
+client's SIGNING_REQUIRED bit even for a guest, but a guest or
+anonymous session has no key the client could sign with. Samba drops
+the signing requirement for guest and anonymous sessions ("force no
+signing" in smbd_smb2_auth_generic_return()) and refuses a guest only
+when encryption is required. v5 does the same: ntlm_authenticate() and
+krb5_authenticate() no longer set sess->sign or sess->sign_required for
+a guest or anonymous session, whatever the client sends, so a guest
+gets an unsigned session under mandatory signing as on base, and 6/7
+still refuses guests under mandatory encryption.
 
-[Severity: Medium]
-Can a non-inherit-only ACE with a SID sharing the S-1-3-4 prefix (such as
-S-1-3-4-777 or S-1-3) falsely set owner_rights here and strip the owner's
-implicit READ_CONTROL and WRITE_DAC rights on explicit opens?
+> 3) 4/7: a standalone unsigned ECHO with the session's id is answered
+> on base and refused on v4 under mandatory signing. The compound case
+> is refused on base too.
 
-compare_sids() only compares min(num_sat, num_saw) sub-authorities, while
-explicit opens later in this loop require an exact match via
-smb_sid_is_owner_rights(&ace->sid).  Because check_access_bits now gates
-READ_CONTROL | WRITE_DAC on !owner_rights, such an ACE grants nothing yet
-causes explicit opens by the owner to fail with -EACCES.
+The standalone case is intended. MS-SMB2 3.3.5.17 verifies the session
+of an ECHO that is signed, or that is not encrypted and has a non-zero
+SessionId, and 3.3.5.2.4 fails an unsigned request on a session with
+SigningRequired with STATUS_ACCESS_DENIED. 7/7 treats a plaintext ECHO
+on a session that must encrypt the same way. Sashiko's compound case is
+different: an unrelated ECHO with SessionId 0 after a signed request
+names no session, but work->sess is still the earlier one. v5 applies
+the ECHO rule of 7/7 to the signing check too, so that ECHO is
+answered, and one that names the session is still refused.
 
-Using smb_sid_is_owner_rights(&ace->sid) here avoids the prefix match.
+> Also worth noting in 6/7: SMB 2.1 clients are refused under mandatory
+> encryption (cifs vers=2.1 mounts work on base, EACCES on v4).
 
-> @@ -1842,8 +1843,11 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, c=
-onst struct path *path,
->  	if (strict) {
->  		access_bits &=3D granted;
->  	} else {
-> -		access_bits |=3D FILE_READ_ATTRIBUTES | READ_CONTROL |
-> -			WRITE_DAC | DELETE;
-> +		access_bits |=3D smb_parent_derived_rights(conn, path, uid,
-> +							 authenticated,
-> +							 granted & ~access_bits);
-> +		if (is_owner && !owner_rights)
-> +			access_bits |=3D READ_CONTROL | WRITE_DAC;
->  	}
-> =20
->  	if (granted & ~access_bits) {
+That one is intended: 2.1 cannot encrypt, and MS-SMB2 3.3.5.5 fails the
+SESSION_SETUP with STATUS_ACCESS_DENIED when encryption is required and
+the client cannot encrypt. On base the vers=2.1 mount works because it
+gets a plaintext session under "smb3 encryption = mandatory", which is
+one of the things the series fixes. The 6/7 changelog will say so
+explicitly.
 
-[Severity: Medium]
-Does leaving FILE_READ_ATTRIBUTES | DELETE in the maximal-access owner
-block earlier in smb_check_perm_dacl() now cause a regression on the POSIX
-ACL fallback?
+On the Signed-off-by, which Sashiko raised again on v4: thanks for the
+note on the v3 thread, we will sort it out before v5.
 
-fs/smb/server/smbacl.c:smb_check_perm_dacl() {
-    ...
-	if (maximal) {
-		if (is_owner && !owner_rights)
-			access_bits |=3D READ_CONTROL | WRITE_DAC |
-				FILE_READ_ATTRIBUTES | DELETE;
-    ...
-		granted =3D requested | access_bits;
-
-When the POSIX ACL fallback matches a write-only or zero-permission entry,
-mode_to_access_flags() overwrites access_bits without DELETE (and without
-FILE_READ_ATTRIBUTES for mode 02) and jumps to check_access_bits.
-
-Because check_access_bits no longer unconditionally restores those bits,
-smb_check_perm_dacl() returns -EACCES when the parent lacks
-FILE_DELETE_CHILD or FILE_LIST_DIRECTORY.  In smb2_open(), that fails the
-entire open when SMB2_CREATE_QUERY_MAXIMAL_ACCESS_REQUEST is present.
-
-On non-POSIX paths, that block also still grants owners
-FILE_READ_ATTRIBUTES and DELETE even when neither the file nor parent DACL
-allows them.
-
-[Severity: Medium]
-Can the POSIX ACL fallback leave stale bits in granted when it overwrites
-access_bits before jumping to check_access_bits?
-
-When a maximal-access check (for example via maximal_access_ctxt in
-smb2_open() or smb2_handle_app_instance_id()) sees an applicable OWNER
-RIGHTS ACE granting READ_CONTROL, WRITE_DAC, DELETE, or
-FILE_READ_ATTRIBUTES, those bits are copied into granted.
-
-If the POSIX ACL fallback then runs and mode_to_access_flags() resets
-access_bits for a mode 02 or 00 entry without updating granted,
-check_access_bits no longer restores those bits when owner_rights is true.
-
-That causes granted & ~access_bits to trigger an unnecessary parent xattr
-lookup in smb_parent_derived_rights() and return -EACCES, rejecting valid
-opens.  Recomputing granted for maximal requests before jumping to
-check_access_bits would keep them in sync.
-
-[Severity: Medium]
-Does calling smb_parent_derived_rights() unconditionally here do a full
-parent DACL lookup on opens that are already guaranteed to fail with
--EACCES?
-
-smb_parent_derived_rights() can only return a subset of DELETE |
-FILE_READ_ATTRIBUTES, and it only returns early when want lacks both bits.
-On any denied open that also lacks another right (such as GENERIC_READ or
-GENERIC_ALL), check_access_bits will still fail regardless of the parent.
-
-Even so, smb_parent_derived_rights() runs dget_parent(), a recursive
-smb_check_perm_dacl(), and ksmbd_vfs_get_sd_xattr() (xattr reads, POSIX
-ACL fetches, NDR handling, and SHA-256) on the parent before discarding
-the result.
-
-Applying the is_owner && !owner_rights grant first and calling
-smb_parent_derived_rights() only when the remaining missing bits are
-non-zero and contained in DELETE | FILE_READ_ATTRIBUTES avoids this
-overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210052926.4396=
-85-1-shawnq1@163.com?part=3D1
+Thanks,
+RootSys GmbH Research
