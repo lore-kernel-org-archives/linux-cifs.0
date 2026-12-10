@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935936;
-	b=lKaAb33ZR0BIRuiI6wsLYIsJiGxBHAtHz8T65RUWNH17WIVYSFL1C+Vk06fHSvA6nznk
-	 QV0Tr00unxoZQryujXM5Ggv/36Bnt3UgZfTlmUjeNu2KRe06qcJPJajmTj0JFqTpOy9mw
-	 F/2h2V8pm7ZhdhuWtRXHjlyVL1EukkqxorK+qzza1ocdk3AzsY0oye2CSfASOGGttThM8
-	 +L/rur9bvCvpkU7Ps04nGJK9oMKLNYzKmHKnbN+xsb4C1FfX8ARlCtkauM7nBdLWILXUR
-	 OJn+CZOwae1mH7DVRtYSOdzYe9NgP41biTRQMGnD9q4zx41rgSk5NgJUjz2qlk7xMjA==
+	t=1796937175;
+	b=dWtgNBwF+QIGgsXVdb3WuwVLUH9rVDZRjjpn1xzlaQBVWD0pxB1ijpOP3c96i/xUi1Wr
+	 SSTrGQv9H+KSba8F2DMSA0VcdepX7ALjvUrzXLnICHaEoJHKHNFkiCKmbJ9+SeigQE+63
+	 dWIu/dgeVyz0A1Wmcm5hgYPq7NHA2P92XkrvQ2NEDOOcaf8mwX6mClTcyPaEy7rHXmo7k
+	 Iyfbj30RMaXUG8ZOeC2zgcCR/AOyuKA1Oi+L+JaUfRF/geNsstfH4ovOB/9P2bNBGdpMm
+	 m5eQC0lArKpcBc9+dXVPJtDCrwtgwmZv2hS7mnFCsppodBRyAumfzHzWMmQXHIdstvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935936;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cn6gx5EJR/yuESfmKiWyyisuzwPXwaY1peuEz6ZtrYA=;
-	b=VjCprqN9tiDd0KUbCNBJ9j4vW2dJvODv4QI3WXpIr804nPxL8KDFCe6GUAe6ab5RmJvM
-	 9qq/bqf7cpk3f40wWk/iOhsS3SOB620EfeO3KFeSDPC6DrzNqpcr6dzBhMohVuY73RL3v
-	 lFQ9Go4tmkpzmXv+MYOd4xlDp/ifNmTOxc3KsdZm3gitpon6LeDSG6cUC8uLG2wJcfM9y
-	 36m8Dizn65pg9fR+w8kSxyrFl8S/ab761d6D89H1TTSGs+MuF9sRmdgyr2jiV0LJWqFiD
-	 GXcZru7EJXzbglJGlgd/Ps3XHfhuH0HrIfMecgsoDCfB3Z2JLWeMpfHxySR2SrC+sQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937175;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SsObMmlIRoKw8FxkxwCX8YL+A5RmvcH2WZb5eTTLuPU=;
+	b=BW9qTSjfGessAISEOOvZEieBjEUz6K+TnyggXJVBJHIQJV1icWtMbt0kF8piJmzT/Y33
+	 mLd431p7+Vrje0fEFXvkcIQcOxE+f0wAdZFsAFcgKMrUETl1xWCN20EFWFsVztwZCITXS
+	 gX0PZrhMtK2TqHlPhC4z9f+xemuHWF4Q9OioBy4g62BOJWyff/UHiMSaZEauOJjwQCGhs
+	 D11wpW+wnC55CcJDE7VtH+dTefAdhYf5m0J8uNDolCcT3eC/y6f0zT1AQcIEZSht4kNoF
+	 zzZ36lgTsBpfhxhcbzgDcdyvmEfq/ZNlx0z14zZe5p/Lm+5rM98JORPWNhBz6QY+UfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=SACHRO0S;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXTyctK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A911C606A32D;
-	Thu, 10 Dec 2026 20:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A911C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC89606A31D
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 21:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=SACHRO0S
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
-	Content-ID:Content-Description;
-	bh=cn6gx5EJR/yuESfmKiWyyisuzwPXwaY1peuEz6ZtrYA=; b=SACHRO0StuBttimbAF1IodfEW/
-	i0msAWqh7SmAYVLE35YUZPrxEvrUcQdG8iVkWKnvOijl7UhSavSEHIhvoR7qi/tmrc521Kqmk7A8J
-	IlMVLqO66C39ahuMAy4T5XrUyHv1lVYX0HOSmWUesdSmsbm4t6ylkokFDi84u7rfztwIF5wrxCR/+
-	aOmGc9tFjTMUA313ZuUqJZQt6991zqBQXIv2SNAhe1SrIdBUlDCnQJXb/Os+e/BYxETNsNLgwfZRf
-	ICW4nKFdASEdZiSrZ0hoDTwhUHFBMfiBQCLyb/G5EIwNoSN+fkGwBEfGmHeT8qrhXIGdYJOGBYb5k
-	EW4I2Qvg==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xbl7V-00000000BEd-2wB1;
-	Thu, 10 Dec 2026 17:52:05 -0300
-From: Paulo Alcantara <pc@manguebit.org>
-To: linux-cifs@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Rob Swindell <rob@synchro.net>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/5] smb: client: compare lock owners in byte-range lock conflict checks
-Date: Thu, 10 Dec 2026 17:52:02 -0300
-Message-ID: <20261210205204.811155-4-pc@manguebit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210205204.811155-1-pc@manguebit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXTyctK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54BE41F00936;
+	Thu, 10 Dec 2026 21:12:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937175;
+	bh=SsObMmlIRoKw8FxkxwCX8YL+A5RmvcH2WZb5eTTLuPU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=EVXTyctKm/rMDHtXbEfiKmNLEjKl8mrb2OosXN7vlFR+0lxIMjYrjtQN7442tL+HU
+	 YZiugJAwFsxarfn/nkAyTr/NNRZbea6cI9c1NydZbevOBYZecQ8MtE2iY2M4gU1txj
+	 XyRNKfrYpIwQE4WmsE80jIzRj/YGbpuZImUkcihth15n+QczyfZB6v8PFfwqC41azX
+	 Gv7LUJIYEjJSX5ruNfutccLNHEpxlARI7KQm016Ky8Fb/i87obxmK2mAr0D/eh1MJj
+	 xaN+ego2G6TptGGC5kSJH38QYE159fwqqbD0MwxuvVMwGvp2Bi6pwDROQ0SKiy8fGH
+	 DhIbbDUhJCJBw==
+Message-ID: <sashiko-outbox-262075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/5] smb: client: drop the byte-range lock if the VFS
+ rejects it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261210205204.811155-5-pc@manguebit.org>
 References: <20261210205204.811155-1-pc@manguebit.org>
+ <20261210205204.811155-5-pc@manguebit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -71,150 +60,175 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 21:12:54 +0000
 
-Since deferred close, independent opens of a file may share the same
-cifsFileInfo and SMB handle, so comparing fids no longer tells whether
-two locks belong to the same owner.  cifs_find_fid_lock_conflict()
-therefore lets OFD locks from different opens, or a shared lock on top
-of another owner's exclusive lock in the same process, through to the
-server, and the VFS rejects them afterwards.  The entry and the server
-lock are then left behind and block every later overlapping lock.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] smb: client: cifs_lock_undo() fails to clean up lock on
+  pending signal
+- [Medium] smb: cifs_lock_undo() relies on racy cinode->can_cache_brlcks
+- [Medium] smb: client: lock_range_stacked() misses other owners' locks
+  on shared cfile
+- [Medium] smb: client: cifs_lock_undo() keeps rejected OFD write lock
+  upgrade
+--
 
-Compare lock owners rather than fids/tgids when checking lock requests.
+commit 7d66bbb4d09f7f73f15d0232ef1f156fd82a84fd
+Author: Paulo Alcantara <pc@manguebit.org>
 
-Fixes: c3f207ab29f7 ("cifs: Deferred close for files")
-Reported-by: Rob Swindell <rob@synchro.net>
-Closes: https://lore.kernel.org/linux-cifs/7a4fe014-a4c8-469c-83bf-17f3b8669920@synchro.net/
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
----
- fs/smb/client/cifsproto.h |  3 ++-
- fs/smb/client/file.c      | 34 ++++++++++++++++++++++------------
- 2 files changed, 24 insertions(+), 13 deletions(-)
+smb: client: drop the byte-range lock if the VFS rejects it
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 15123c7b9373..dc27614c4e60 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -248,7 +248,8 @@ bool cifs_reopen_persistent_handles(struct cifs_tcon *tcon);
- 
- bool cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset,
- 			     __u64 length, __u8 type, __u16 flags,
--			     struct cifsLockInfo **conf_lock, int rw_check);
-+			     fl_owner_t owner, struct cifsLockInfo **conf_lock,
-+			     int rw_check);
- void cifs_add_pending_open(struct cifs_fid *fid, struct tcon_link *tlink,
- 			   struct cifs_pending_open *open);
- void cifs_add_pending_open_locked(struct cifs_fid *fid,
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 86ff74624645..21047ea4eaba 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -2171,11 +2171,19 @@ cifs_del_lock_waiters(struct cifsLockInfo *lock)
- #define CIFS_READ_OP	1
- #define CIFS_WRITE_OP	2
- 
-+static inline bool same_lock_owner(struct cifsLockInfo *li,
-+				   fl_owner_t owner, int rw_check)
-+{
-+	if (rw_check == CIFS_LOCK_OP)
-+		return li->owner == owner;
-+	return current->tgid == li->pid;
-+}
-+
- /* @rw_check : 0 - no op, 1 - read, 2 - write */
- static bool
- cifs_find_fid_lock_conflict(struct cifs_fid_locks *fdlocks, __u64 offset,
- 			    __u64 length, __u8 type, __u16 flags,
--			    struct cifsFileInfo *cfile,
-+			    fl_owner_t owner, struct cifsFileInfo *cfile,
- 			    struct cifsLockInfo **conf_lock, int rw_check)
- {
- 	struct cifsLockInfo *li;
-@@ -2195,10 +2203,12 @@ cifs_find_fid_lock_conflict(struct cifs_fid_locks *fdlocks, __u64 offset,
- 		}
- 		if ((type & server->vals->shared_lock_type) &&
- 		    ((server->ops->compare_fids(cfile, cur_cfile) &&
--		     current->tgid == li->pid) || type == li->type))
-+		      same_lock_owner(li, owner, rw_check)) ||
-+		     type == li->type))
- 			continue;
- 		if (rw_check == CIFS_LOCK_OP &&
- 		    (flags & FL_OFDLCK) && (li->flags & FL_OFDLCK) &&
-+		    li->owner == owner &&
- 		    server->ops->compare_fids(cfile, cur_cfile))
- 			continue;
- 		if (conf_lock)
-@@ -2213,7 +2223,7 @@ cifs_find_fid_lock_conflict(struct cifs_fid_locks *fdlocks, __u64 offset,
- 
- bool
- cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
--			__u8 type, __u16 flags,
-+			__u8 type, __u16 flags, fl_owner_t owner,
- 			struct cifsLockInfo **conf_lock, int rw_check)
- {
- 	bool rc = false;
-@@ -2222,8 +2232,8 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
- 
- 	list_for_each_entry(cur, &cinode->llist, llist) {
- 		rc = cifs_find_fid_lock_conflict(cur, offset, length, type,
--						 flags, cfile, conf_lock,
--						 rw_check);
-+						 flags, owner, cfile,
-+						 conf_lock, rw_check);
- 		if (rc)
- 			break;
- 	}
-@@ -2251,8 +2261,8 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
- 	down_read(&cinode->lock_sem);
- 
- 	exist = cifs_find_lock_conflict(cfile, offset, length, type,
--					flock->c.flc_flags, &conf_lock,
--					CIFS_LOCK_OP);
-+					flock->c.flc_flags, flock->c.flc_owner,
-+					&conf_lock, CIFS_LOCK_OP);
- 	if (exist) {
- 		flock->fl_start = conf_lock->offset;
- 		flock->fl_end = conf_lock->offset + conf_lock->length - 1;
-@@ -2299,8 +2309,8 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struct cifsLockInfo *lock,
- 	cifs_down_write(&cinode->lock_sem);
- 
- 	exist = cifs_find_lock_conflict(cfile, lock->offset, lock->length,
--					lock->type, lock->flags, &conf_lock,
--					CIFS_LOCK_OP);
-+					lock->type, lock->flags, lock->owner,
-+					&conf_lock, CIFS_LOCK_OP);
- 	if (!exist && cinode->can_cache_brlcks) {
- 		struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
- 
-@@ -3585,7 +3595,7 @@ cifs_writev(struct kiocb *iocb, struct iov_iter *from)
- 	if ((cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NOPOSIXBRL) &&
- 	    (cifs_find_lock_conflict(cfile, iocb->ki_pos, iov_iter_count(from),
- 				     server->vals->exclusive_lock_type, 0,
--				     NULL, CIFS_WRITE_OP))) {
-+				     NULL, NULL, CIFS_WRITE_OP))) {
- 		rc = -EACCES;
- 		goto out;
- 	}
-@@ -3761,7 +3771,7 @@ cifs_strict_readv(struct kiocb *iocb, struct iov_iter *to)
- 		if (!cifs_find_lock_conflict(
- 			    cfile, iocb->ki_pos, iov_iter_count(to),
- 			    tcon->ses->server->vals->shared_lock_type,
--			    0, NULL, CIFS_READ_OP))
-+			    0, NULL, NULL, CIFS_READ_OP))
- 			rc = netfs_unbuffered_read_iter_locked(iocb, to);
- 		up_read(&cinode->lock_sem);
- 		netfs_end_io_direct(inode);
-@@ -3774,7 +3784,7 @@ cifs_strict_readv(struct kiocb *iocb, struct iov_iter *to)
- 		if (!cifs_find_lock_conflict(
- 			    cfile, iocb->ki_pos, iov_iter_count(to),
- 			    tcon->ses->server->vals->shared_lock_type,
--			    0, NULL, CIFS_READ_OP))
-+			    0, NULL, NULL, CIFS_READ_OP))
- 			rc = filemap_read(iocb, to, 0);
- 		up_read(&cinode->lock_sem);
- 		netfs_end_io_read(inode);
--- 
-2.56.1
+This commit adds cifs_lock_undo() to remove a client byte-range lock entry
+and unlock it on the server if locks_lock_file_wait() fails in cifs_setlk().
 
+> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+> index 21047ea4eaba8..b3d30f9a6191b 100644
+> --- a/fs/smb/client/file.c
+> +++ b/fs/smb/client/file.c
+
+[ ... ]
+
+> @@ -2343,6 +2346,48 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struc=
+t cifsLockInfo *lock,
+>  	return rc;
+>  }
+> =20
+> +static bool lock_range_stacked(struct cifsFileInfo *cfile,
+> +			      struct cifsLockInfo *lock)
+> +{
+> +	struct cifsLockInfo *li;
+> +
+> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
+> +		if (li !=3D lock && li->owner =3D=3D lock->owner &&
+> +		    li->offset =3D=3D lock->offset && li->length =3D=3D lock->length)
+> +			return true;
+> +	}
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can lock_range_stacked() miss locks held by other owners on a shared cfile?
+
+When !cinode->can_cache_brlcks, cifs_lock_add_if() drops cinode->lock_sem
+before cifs_setlk() sends mand_lock() over the wire.  Two distinct owners
+sharing the same cfile (such as parent and child after fork(), or mixed
+F_SETLK and F_OFD_SETLK on one fd) can race across that window:
+
+CPU0 (owner A, F_WRLCK)           CPU1 (owner B, F_RDLCK)
+cifs_lock_add_if() -> 1
+                                  cifs_lock_add_if() -> 1
+mand_lock(EXCLUSIVE) -> 0
+cifs_lock_add(lock_A)
+locks_lock_file_wait() -> 0
+                                  mand_lock(SHARED) -> 0
+                                  cifs_lock_add(lock_B)
+                                  locks_lock_file_wait() -> -EAGAIN
+                                  cifs_lock_undo(lock_B)
+                                    lock_range_stacked() -> false
+                                    mand_lock(UNLOCK)  <-- drops lock_A
+
+On SMB2/3 servers, a shared lock on the same Open as an exclusive lock is
+allowed to stack, and an unlock on that range prefers releasing the exclusi=
+ve
+lock first.  Owner A's exclusive lock is silently dropped on the server whi=
+le
+the client and VFS still assume owner A holds it.  Simply removing the
+li->owner =3D=3D lock->owner check would instead leave owner B's rejected l=
+ock
+stranded on cfile->llist->locks because owner B will never unlock it.
+
+> +static void cifs_lock_undo(struct cifsFileInfo *cfile, u64 id, unsigned =
+int xid)
+> +{
+> +	struct cifsInodeInfo *cinode =3D CIFS_I(d_inode(cfile->dentry));
+> +	struct TCP_Server_Info *server;
+> +	struct cifsLockInfo *li;
+> +	int rc;
+> +
+> +	server =3D tlink_tcon(cfile->tlink)->ses->server;
+> +	cifs_down_write(&cinode->lock_sem);
+> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
+> +		if (li->id !=3D id)
+> +			continue;
+> +		if (!cinode->can_cache_brlcks) {
+
+[Severity: Medium]
+Is cinode->can_cache_brlcks safe to check here for deciding whether to unlo=
+ck
+on the server?
+
+cifs_setlk() drops cinode->lock_sem before calling locks_lock_file_wait(),
+while smb2_set_fid() and cifs_set_fid() overwrite cinode->can_cache_brlcks
+under cinode->open_file_lock without holding cinode->lock_sem:
+
+CPU0 (cifs_setlk)                 CPU1 (cifs_open)
+mand_lock(LOCK) -> 0
+cifs_lock_add(li)
+locks_lock_file_wait()
+                                  cifs_new_fileinfo() (RHW lease)
+                                    smb2_set_fid()
+                                      can_cache_brlcks =3D true
+locks_lock_file_wait() -> err
+cifs_lock_undo()
+  can_cache_brlcks =3D=3D true
+  kfree(li)  <-- server lock leaked
+
+cifs_new_fileinfo() only resets read-only oplocks when mandatory locks exis=
+t,
+so a concurrent open that upgrades to a write lease flips can_cache_brlcks =
+to
+true and causes cifs_lock_undo() to free li without unlocking on the server.
+In the opposite direction, if can_cache_brlcks turns false without pushing =
+li
+(for example, when cifs_push_locks() fails push_mand_locks() yet still clea=
+rs
+can_cache_brlcks), mand_lock() fails with -EIO and leaves li stranded on
+cfile->llist->locks.  Tracking on each cifsLockInfo whether it was acquired
+or pushed on the server would avoid this race.
+
+> +			if (lock_range_stacked(cfile, li))
+> +				break;
+
+[Severity: Medium]
+Does breaking out on lock_range_stacked() strand a rejected OFD write lock
+upgrade?
+
+cifs_find_fid_lock_conflict() allows a same-owner FL_OFDLCK upgrade from
+F_RDLCK (L1) to F_WRLCK (L2) on the same cfile and range.  If L2 is added to
+cfile->llist->locks and locks_lock_file_wait() then fails (for instance,
+colliding with another owner's F_RDLCK that raced in while lock_sem was
+dropped), lock_range_stacked() ignores li->type, matches L1, and returns
+true.
+
+cifs_lock_undo() then breaks out without removing L2 or calling
+cifs_del_lock_waiters(li), leaving the rejected exclusive lock on
+cfile->llist->locks to block future overlapping shared locks and strand
+waiters queued on L2->blist while the VFS only holds F_RDLCK.
+
+> +			rc =3D server->ops->mand_lock(xid, cfile, li->offset,
+> +						    li->length, li->type, 0, 1,
+> +						    false);
+> +			if (rc)
+> +				break;
+
+[Severity: Medium]
+What happens when locks_lock_file_wait() fails with -ERESTARTSYS due to a
+pending signal?
+
+Signal interruption is a primary failure path for blocking F_SETLKW and
+flock() calls, and current still has the signal pending when cifs_lock_undo=
+()
+invokes server->ops->mand_lock().  On SIGKILL, __smb_send_rqst() sees
+fatal_signal_pending(current) and returns -ERESTARTSYS before transmitting
+the unlock PDU on both SMB1 and SMB2/3, so cifs_lock_undo() breaks out and
+leaks both the server lock and the cifsLockInfo entry if another task shares
+the open file.
+
+On SMB1, CIFSSMBLock() also sets CIFS_INTERRUPTIBLE_WAIT on non-blocking
+unlocks, so any caught non-fatal signal causes wait_for_response() to return
+-ERESTARTSYS after the unlock PDU is already on the wire, leaving a ghost
+cifsLockInfo on cfile->llist->locks with its waiters unwoken.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210205204.8111=
+55-1-pc@manguebit.org?part=3D4
