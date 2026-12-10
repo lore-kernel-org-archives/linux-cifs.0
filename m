@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899647;
-	b=fyIBFsPegazrmZwJnL7z5EvFwE++7gTXz+7j9jpxk4RmCPYA22ECQ2cdViRnK0nFsfag
-	 XO5B+aSwwl6vTzpCcyrBZwtw9EIsyiAMh69NMgAwAIAKiKgHwnGYKyiUk66SYXLauId8B
-	 DhSRSEO7SeVA7l0H1zjwz7nv03D8vITu8Zyl2KTDemhSIyN2uJ/w03OoB+xTiaPyY2bQj
-	 ZWerccFKZ4sS5kMOVIq4ck0fu7B2ga6OBfdXMoI/boKRfntADuBMiG6v+CzEM90RqvF+V
-	 4jbYtAdPlCu0W4seI6SuML9ZeCbBX+O9iFMbxjC40xxgN8SLNhKnImhe+6rZbRQl/KQ==
+	t=1796899654;
+	b=aRUHuV5Zh0RO3plAjxSmlasX4//IhBEp+rMFkDEJ8aqGQaMgb3WW9Am0fcLTRNjts1fm
+	 CakBfwQFJSHQM5oWNWhFZyD5legqCQ6z1bkT790Ej9ChQGxlD69txQ/gWu7DYoi1WPS3V
+	 YR83SH5w3RrnUkSUzfmgQREovfScbvFilOKC/GcmoiCAjI9MhGqaPEA7jSGaF/F+e5GbV
+	 r25jUjSCgJ84rpZH75V+25fNzn2uuHuWFduDEDfPNIMb8Vdypbd9iQIQ23UAI0W5ccc6H
+	 RjaQr6UQ3bFsyX+RXeeflpN6T2p1M9DbJLj5FBIL1chp0IIwtpmIUAwNNmIS51N6eWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899654;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=;
-	b=DYFLdOoIbgzm+y3abO82SUO92xVNtToquWe2Gn8MGTRpxhC5CuP4l/6TcamK6CEnDBMp
-	 qW7mtRZleM92I/VreumB/sRUMk8301iF30Gi9T80fpifbqp7nktJqVP14RYNTTNMpxZX2
-	 4SdolTd8+dHCk/JguiJUibehBmiHSRZFkmQG/4z93FwgtkaHAmZAd5YaiE8B0UVzXpGe/
-	 /TLSy614p3wqWclVDHsv0q+A1U4gTwRQEVwIaKv9MpsJBdrnZlfC7efA3rXqcCn0mJmxa
-	 Ownid+gtIWYakvXJ3LV4zZC1M/TkaUjHdah7eMN26YAcWrke6xwdvXpF/iYb+oO8hig==
+	bh=F7jDgn+gw4mgQeON3DcFLqYGUgpJMs+ZoDClPisOfdg=;
+	b=hEFkq3kPRapCO33rK3EGhEDpp61v4En8N10+hJD+chjl2D5Lrkwh2IeXFEFvTXrmeR8S
+	 J0uBXR28iC1/wcRb4sAFRzRSJn8FLolO/geheSz90ULV8AfN77FlFaiHAlJZnQ+2GD2tb
+	 h2KdibOTZFj63yFhFHA8ytGT3krP0wU0s9Dn83ZP9vEmGDX86aUirxjiERPSM6je/Quen
+	 kUfH49AJXmoMcGSPIls7PrgmoeyZZ10WR7+BOuEMlVXDlwowNCpkHe8yweJ5eOQqV/OqT
+	 1uWnLJQmURat9bgLHSJ5/J0nvcqiIzDb5Nw333gQHdw4CkgoTjZ8R/zBU6lj2tQrRfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=15+n9t9N;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=OwiS0TV5;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC40606A32E;
-	Thu, 10 Dec 2026 10:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC40606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF619606A687;
+	Thu, 10 Dec 2026 10:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF619606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=15+n9t9N
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=OwiS0TV5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=; b=15+n9t9NrfTai+qx3ea2koRadr
-	6vVkJxX+kyYBVdokoNtW5JCdvddt2Zi5qiue6eJhLZoV3WteYKDV3QsY5naww9Ye4HkWHBraRGVtJ
-	3YZ8SP/I5NZb81j/x+/tSR0xPu5d6oo4WWCynBQvPCmN9vjQ5T4s2Yevo+OEBylUjeTeqsxgu+zI0
-	eDwVv5sKB5Jy0ELJe/bxCai0fyYpNmP6JORCp54qYAo+EzWfrUUW+d+CpwjQbz18/GKAKu/thRx4r
-	1Lc9F+JjV5SxyK/ep1drAU5Fy4k4VVMy5dnWzliTiRNsFW3e9IfsJQSdHD6bt17tu+sRKBDwUShWl
-	lDjADxvC1NFRzPoROhK47LzYLD+CulYD7cTQ7Q7Vf6/u0Zp59z8pwQr+t1jgI+HyEDDpn404Bw5cu
-	3+rXv3FwIrkWpuEKpCG9vHypvQcXMztuv0YKj8wkFf46bYWP2HbegPt3lHb7GkYlraZUIHWGNZxJJ
-	o+UlyjqC7TRioBx6Ws1Kissy;
+	bh=F7jDgn+gw4mgQeON3DcFLqYGUgpJMs+ZoDClPisOfdg=; b=OwiS0TV5IXxRKrc3PkGz6fbe1t
+	D0M2XqlguZneDyhwuYjwWTOBOGtmrlrYBWN4pHJXzGYF/e6o8mx1k5TATrGg5eY7DHzM89wm5Tve2
+	mv3A3a8wkYmG93FViKDyrONzXRik9TITSBpW5qqWDjpHJE0pRt9845lz6X6xEyrlZlVMNlIdabUnS
+	P+ot0iUX3SLYRlYJcm7PYbj52ZbQBlXMRs/oV7jL/xC0aulBoGKg7I8X6Qzra4XQL7TbiKlBXdJcL
+	3jIP1G7bVzH7JJmC1DVnU/04JEiDM3h4AtaRWq8lPDqZ9Dt8egpuLHNy2d+v4Uo1FaGG3Fxzvjb2V
+	aSYbD038KVG6dhNc7mQHa0H2epTYWoDV6crJ1bzvqkICD95Y0wzxpyES/CYnsBh6VOXgOQ7g5O+z+
+	RhgAVWOnjRnz++/Cf7qeDxIajkxvRThK+SAvq76RvzBbPVpZ3MC/dLtyYnEHyClxeip21t/r68NPJ
+	mx4s67+2b7CSalLh93n+rX5z;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xbbgJ-00000001qHy-1243;
-	Thu, 10 Dec 2026 10:47:23 +0000
+	id 1xbbgO-00000001qII-3NGE;
+	Thu, 10 Dec 2026 10:47:28 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
 	stable@vger.kernel.org,
+	Eduard Zateev <hackerowskiy@gmail.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
@@ -60,9 +61,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 01/14] smb: client: don't add a decrypted mid back to an exiting server
-Date: Thu, 10 Dec 2026 11:46:59 +0100
-Message-ID: <5f9c84ca9a7578912247a9f6aa7e99d188d5e4e5.1796897634.git.metze@samba.org>
+Subject: [PATCH v5 02/14] smb: client: use kref for the TCP_Server_Info object references
+Date: Thu, 10 Dec 2026 11:47:00 +0100
+Message-ID: <bddfe86955be86d5d23c6a206d7b36ea4da1f7a7.1796897634.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796897634.git.metze@samba.org>
 References: <cover.1796897634.git.metze@samba.org>
@@ -77,23 +78,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If handle_read_data() fails in smb2_decrypt_offload(), e.g. for a
-STATUS_PENDING interim response, the mid is added back to
-pending_mid_q, unless the server needs a reconnect. The decrypt
-offload work runs on decrypt_wq, so this can happen after
-clean_demultiplex_info() completed all pending mids with
-MID_SHUTDOWN. Nobody completes the mid added back then, so the
-request waits forever, and the mid keeps pointing to the server,
-which clean_demultiplex_info() frees after its 46 second wait.
+The struct TCP_Server_Info lifetime references (obj_refs) currently
+have exactly two holders, the session side and the cifsd thread, both
+in connect.c.
 
-While the server is exiting, complete the mid with MID_SHUTDOWN, as
-clean_demultiplex_info() does, instead of adding it back. The status
-is checked under srv_lock, and cifs_put_tcp_session() sets
-CifsExiting under srv_lock before cifsd exits, so a mid added back
-before that is still completed by clean_demultiplex_info().
+Convert obj_refs to struct kref, move the free code into a release
+function and add cifs_tcp_server_get() and cifs_tcp_server_put(), so
+that the next commit can let in-flight requests hold a reference from
+other files.
 
-Fixes: 1254100030b3 ("smb3: Handle error case during offload read path")
+As the next commit lets every request and mid take a reference, move
+obj_refs next to credits, in_flight and req_lock, which are written for
+each request anyway, so the per-request get and put don't bounce the
+cacheline with tcpStatus, ops and vals, which cifsd reads for every
+received PDU. It fits into the hole after req_lock, so the size of the
+struct doesn't change.
+
+No functional change.
+
+Fixes: 482c117c6dbe ("smb: client: hold server info until cifsd exits")
 Cc: stable@vger.kernel.org
+Cc: Eduard Zateev <hackerowskiy@gmail.com>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
@@ -105,32 +110,118 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/smb2ops.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ fs/smb/client/cifsglob.h  |  9 ++++++++-
+ fs/smb/client/cifsproto.h |  2 ++
+ fs/smb/client/connect.c   | 27 ++++++++++++++++++++++-----
+ 3 files changed, 32 insertions(+), 6 deletions(-)
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 8783738a31ad..91a32920aeab 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5384,6 +5384,18 @@ static void smb2_decrypt_offload(struct work_struct *work)
- 				spin_unlock(&dw->server->mid_queue_lock);
- 				spin_unlock(&dw->server->srv_lock);
- 				mid_execute_callback(dw->server, mid);
-+			} else if (dw->server->tcpStatus == CifsExiting) {
-+				/*
-+				 * clean_demultiplex_info() may already have
-+				 * completed the pending mids, so a mid added
-+				 * back now would never complete, finish it
-+				 * like clean_demultiplex_info() does.
-+				 */
-+				spin_lock(&dw->server->mid_queue_lock);
-+				mid->mid_state = MID_SHUTDOWN;
-+				spin_unlock(&dw->server->mid_queue_lock);
-+				spin_unlock(&dw->server->srv_lock);
-+				mid_execute_callback(dw->server, mid);
- 			} else {
- 				spin_lock(&dw->server->mid_queue_lock);
- 				mid->mid_state = MID_REQUEST_SUBMITTED;
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 3bfa9b1bacf5..9a6834f633cd 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -16,6 +16,7 @@
+ #include <linux/scatterlist.h>
+ #include <linux/mm.h>
+ #include <linux/mempool.h>
++#include <linux/kref.h>
+ #include <linux/refcount.h>
+ #include <linux/workqueue.h>
+ #include <linux/utsname.h>
+@@ -682,7 +683,6 @@ struct TCP_Server_Info {
+ 	spinlock_t srv_lock;  /* protect anything here that is not protected */
+ 	__u64 conn_id; /* connection identifier (useful for debugging) */
+ 	int srv_count; /* reference counter */
+-	refcount_t obj_refs; /* struct lifetime: srv_count users + cifsd */
+ 	int rfc1001_sessinit; /* whether to estasblish netbios session */
+ 	bool with_rfc1001; /* if netbios session is used */
+ 	/* 15 character server name + 0x20 16th byte indicating type = srv */
+@@ -713,6 +713,13 @@ struct TCP_Server_Info {
+ 	unsigned int in_flight;  /* number of requests on the wire to server */
+ 	unsigned int max_in_flight; /* max number of requests that were on wire */
+ 	spinlock_t req_lock;  /* protect the two values above */
++	/*
++	 * struct lifetime, see cifs_tcp_server_get(), every request and
++	 * mid takes a reference, so it's next to the other fields written
++	 * for each request, not in the read-mostly cacheline with
++	 * tcpStatus, ops and vals
++	 */
++	struct kref obj_refs;
+ 	struct mutex _srv_mutex;
+ 	unsigned int nofs_flag;
+ 	struct task_struct *tsk;
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 15123c7b9373..f6c95a47525b 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -278,6 +278,8 @@ void cifs_mark_open_handles_for_deleted_file(struct inode *inode,
+ struct TCP_Server_Info *cifs_get_tcp_session(struct smb3_fs_context *ctx,
+ 					     struct TCP_Server_Info *primary_server);
+ void cifs_put_tcp_session(struct TCP_Server_Info *server, int from_reconnect);
++void cifs_tcp_server_get(struct TCP_Server_Info *server);
++void cifs_tcp_server_put(struct TCP_Server_Info *server);
+ void cifs_put_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace);
+ 
+ void cifs_release_automount_timer(void);
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 064b70bf1fdf..3766f486727a 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1084,10 +1084,10 @@ cifs_enable_signing(struct TCP_Server_Info *server, bool mnt_sign_required)
+ 	return 0;
+ }
+ 
+-static void cifs_tcp_server_put(struct TCP_Server_Info *server)
++static void cifs_tcp_server_release(struct kref *kref)
+ {
+-	if (!refcount_dec_and_test(&server->obj_refs))
+-		return;
++	struct TCP_Server_Info *server =
++		container_of(kref, struct TCP_Server_Info, obj_refs);
+ 
+ 	cifs_crypto_secmech_release(server);
+ 	kfree_sensitive(server->session_key.response);
+@@ -1097,6 +1097,23 @@ static void cifs_tcp_server_put(struct TCP_Server_Info *server)
+ 	kfree_sensitive(server);
+ }
+ 
++/*
++ * References of the struct TCP_Server_Info memory, unlike srv_count,
++ * which controls the connection and the cifsd thread. Holders are the
++ * session side (dropped by cifs_put_tcp_session()), the cifsd thread
++ * (dropped at the end of clean_demultiplex_info()) and anything else
++ * that may still use the struct without holding srv_count.
++ */
++void cifs_tcp_server_get(struct TCP_Server_Info *server)
++{
++	kref_get(&server->obj_refs);
++}
++
++void cifs_tcp_server_put(struct TCP_Server_Info *server)
++{
++	kref_put(&server->obj_refs, cifs_tcp_server_release);
++}
++
+ static noinline_for_stack void
+ clean_demultiplex_info(struct TCP_Server_Info *server)
+ {
+@@ -1796,7 +1813,7 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+ 		rc = -ENOMEM;
+ 		goto out_err;
+ 	}
+-	refcount_set(&tcp_ses->obj_refs, 1);
++	kref_init(&tcp_ses->obj_refs);
+ 
+ 	tcp_ses->hostname = kstrdup(ctx->server_hostname, GFP_KERNEL);
+ 	if (!tcp_ses->hostname) {
+@@ -1939,7 +1956,7 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+ 		goto out_err_crypto_release;
+ 	}
+ 	/* Keep the server alive until the demultiplex thread has exited */
+-	refcount_inc(&tcp_ses->obj_refs);
++	cifs_tcp_server_get(tcp_ses);
+ 	/* thread created, put it on the list */
+ 	spin_lock(&cifs_tcp_ses_lock);
+ 	list_add(&tcp_ses->tcp_ses_list, &cifs_tcp_ses_list);
 -- 
 2.43.0
 
