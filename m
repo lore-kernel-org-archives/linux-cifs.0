@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928953;
-	b=Yo14BezBfOcyNCbD5SUiR8cHUHiokZAGsqKUH7PHpzHD7/+IfspKkT2rk4Zox2EFr1XZ
-	 DZZd+A0kHfNwZsZdsLOQoUMN6ev0AS05AqKnVEvG5vtagRodT6MwAWOobSj/fBZVHV/R2
-	 H3tDPBTkw1bqSou+yOL1Qu98NF9BwcjJuL6FK1EEwYGsLA368ZOl5ZxqbsmxK3kiIACVN
-	 D/QJQUlKjEAa+fbmWivyuYfOGfHJvW7fL4N88zRizuKEx45bey3clGRBchg+dS8X9mOC+
-	 mwmIC7tfRpi5NeHHxKcqj20QfpOYwbEZsOuF/4Tg6k4DkzCtFiVdqDIWv0riJ/SZVoQ==
+	t=1796935936;
+	b=p2QdnClHgl+o/pDIgC2j8dEM2K6BxgZ1/cMLNg7S4nR/oj2uRr5K21OfPQ9BcwuRazVt
+	 snWAwcFnDqaE2emeaKNvQNv+s156ucmYjzgQcG3UoTibRW8P59nvAk6OXu+o0fslD4pF5
+	 qsN0+jsRgknxrNQ+C9eoX6QBpu5qZYsV0Kb+w13z2N+d+t7sZPckJFRiLtVOsnNPTBsVz
+	 MnK3De+OhAUGO5YYrQq4qrZOg+hd0fBV9V+M5XPgo0ZzKoeBg4Qe+qRR/Epqi/y5IMuqc
+	 di7v81XHC2tP+yJO7q+/Z3ab77WjeB983A47QBsW9GaD9TAGKDiURQ6DwP6LVrwGB6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928953;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4154jC2uzQHEwnPp6jIsQbFt2K5gEMrLAMSyV1/eSBk=;
-	b=Aa4ykohifcoNc6SSPU72nJiLty/UOvNOkjD9mebw0VEhI9LiSkE0XV98aTwAhs8ra+XC
-	 +v7S86auTKoJeW0KlAAtu7p6GACKg4owo7tykCBVSKpevc40t+aAu90yk/9io7ClFRPQP
-	 kJF3XRbB8svxZzQfzgD8RTNYE+pe2L+/D9uvp++t85Ds4aPVOc4kKvJlePc+ZjkMWHLbX
-	 GiEuv6oQNDBYMtxT2nj9mCniafJNDA7lHDZgAbpKabhpBEAgCpT0k04Y+Yv47o9ktkXVk
-	 J2y5zzpQEhM2Ykui7bH8NC/RRaYHhsqBv5XGBcSHXPorcTQZ6delrUpAhE9ZEeTj2LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935936;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uUfkraychNH/oE6bk5GfZZXoSYsgbLJpUEeltynYwmE=;
+	b=Qbgi/xs6yFNzqOV/OOP6oF931g/CIgNrIX63BL5yrEhiUk5XugCvxnYOVkgKOsOAIMYZ
+	 o+K6xGKVN9bJuLbQMQn1a3/blInzgJQn8AJCfB8bAIPgDEL9JepKFc7xJ9DyPGUPxBgTd
+	 DmCbJOIe/xhAhHcX2z0y39l4xu9pjcV2cQLbRJBPzlI/KvtqkC4wRHGCICrM68QLx6CFl
+	 C9Zt97b9k+wIDJfaMW8O4bNwvzXHV2ttu26niVevKgjVUYeHJe43EmkiQWrVp8NeuWscT
+	 6G8jRzSanNYXR3sb6oumZAjZmCT4EavUHtVgLRaK3SXIFFmueFFvj8uZfFfPm3BV/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eywQnTyk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=DhWzCiyE;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480FE606A325
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 18:55:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F53606A31D;
+	Thu, 10 Dec 2026 20:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F53606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eywQnTyk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D966A1F0092B;
-	Thu, 10 Dec 2026 18:55:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928953;
-	bh=4154jC2uzQHEwnPp6jIsQbFt2K5gEMrLAMSyV1/eSBk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eywQnTykvroB8aXiYt04TMnCk5d51qoo7HQFJSwfKRJUVPbu0FuhW2pQyqrxEOAM8
-	 rY+2lDrlGhxPj4ZORb1uFdGApGbVx32xMwz7BZkyCFwDLsuPCPyu+RS3LJqf78XDNj
-	 ywUxjql9N9vq6E5ezfNNXOUcH2jL+LvatfVn6S9ytctH9bH3SiZibipcGGL3TVEGet
-	 32hQr6e969yiF0/LKM1ITlzShvhl8v65FF10Npkb+BPlUfwDwQRJg3kZkt0rjRGpeo
-	 10SCcvKeMf2R0nCScleWzowcc1NJsSMklVFifgSkreJ8+WFJhdew5JEybMOIYLcWSr
-	 f9PiIcj2ZiJKg==
-Message-ID: <sashiko-outbox-261881@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: do not match Authenticated Users for guests
- asking for MAXIMUM_ALLOWED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hasan Flayyih Abdullah" <fleyah33x@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261210184233.287-1-fleyah33x@gmail.com>
-References: <20261210184233.287-1-fleyah33x@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=DhWzCiyE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
+	Content-ID:Content-Description;
+	bh=uUfkraychNH/oE6bk5GfZZXoSYsgbLJpUEeltynYwmE=; b=DhWzCiyErBmjV7JMN2cRQ4aYNJ
+	2Ob7ltgnGYm+eHXEsUhu9pqXSnhTHwsS13e2QTNX5SpVou2aF81w/jxT6IGtCAEnQx/m810pL/Qby
+	MaRoVxqarX6G5kmY10FSNR/dX5zkGorp1f/rEyxMub+y0qZ0YvgKuzERkRK5fVc5lo1fsZ/zYYgxA
+	cBbvQkJrWf5WaDhZVRNZwqMONVylSExCtC/J5yQmr9rik5GSNw0vLtV9/oxCyMyKY7FRemJnw+bxk
+	7swUISkB0m18ruytHnwIKxiAnnrS6VFMdBDGM0609KOY+d1zvfTey4DoM1tQdswoMX7J3f0wW703j
+	Cav+A3Gw==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xbl7W-00000000BEn-1iFK;
+	Thu, 10 Dec 2026 17:52:06 -0300
+From: Paulo Alcantara <pc@manguebit.org>
+To: linux-cifs@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Rob Swindell <rob@synchro.net>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 5/5] smb: client: don't drop own exclusive lock when testing for conflicts
+Date: Thu, 10 Dec 2026 17:52:04 -0300
+Message-ID: <20261210205204.811155-6-pc@manguebit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210205204.811155-1-pc@manguebit.org>
+References: <20261210205204.811155-1-pc@manguebit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,38 +71,60 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:55:52 +0000
+Content-Transfer-Encoding: 8bit
 
-> smb_check_perm_dacl() matches the Authenticated Users SID for every
-> session when an open asks for MAXIMUM_ALLOWED:
->=20
-> 	bool authusers =3D authenticated || open_max;
->=20
-> Commit 20bed0d6ff62 ("ksmbd: evaluate the DACL in order for explicit
-> access requests") stopped guest and anonymous sessions from matching
-> Authenticated Users, because guests could read files granted only to
-> Authenticated Users. That holds for explicit requests only. A guest that
-> puts MAXIMUM_ALLOWED in DesiredAccess still gets the rights of an
-> Authenticated Users ACE.
->=20
-> With a share that has "guest ok =3D yes" and "map to guest =3D bad user",
-> and a file whose DACL is owner full access plus S-1-5-11
-> FILE_GENERIC_READ, set by the owner over SMB:
->=20
->   guest, DesiredAccess FILE_READ_DATA  -> STATUS_ACCESS_DENIED
->   guest, DesiredAccess MAXIMUM_ALLOWED -> open succeeds, READ returns
->                                           the file content
->   guest, MAXIMUM_ALLOWED on a file with
->   only the owner ACE                   -> STATUS_ACCESS_DENIED
->=20
-> Match Authenticated Users only for authenticated sessions, whatever the
-> request.
->=20
-> Fixes: cc2f133e80eb ("ksmbd: fix maximum allowed access checks")
-> Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+When no local lock conflicts, cifs_getlk() probes the server by taking
+and releasing a lock on the tested range.  If the handle already holds
+an exclusive lock on that exact range, the shared probe is stacked on
+it and the server releases the first lock matching the range, i.e. the
+exclusive one.  F_GETLK or F_OFD_GETLK on a range locked by the same
+owner thus drops that lock on the server.
 
-Sashiko has reviewed this patch and found no issues.
+No other client can hold an overlapping lock then, and the caller's own
+lock doesn't conflict with it, so report F_UNLCK without probing.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210184233.287-=
-1-fleyah33x@gmail.com?part=3D1
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+---
+ fs/smb/client/file.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index b3d30f9a6191..2fd907012aa4 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -2244,6 +2244,19 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 	return rc;
+ }
+ 
++static bool excl_lock_same_range(struct cifsFileInfo *cfile, __u64 offset,
++				 __u64 length, __u32 shared_type)
++{
++	struct cifsLockInfo *li;
++
++	list_for_each_entry(li, &cfile->llist->locks, llist) {
++		if (li->offset == offset && li->length == length &&
++		    !(li->type & shared_type))
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * Check if there is another lock that prevents us to set the lock (mandatory
+  * style). If such a lock exists, update the flock structure with its
+@@ -2274,7 +2287,9 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 			flock->c.flc_type = F_RDLCK;
+ 		else
+ 			flock->c.flc_type = F_WRLCK;
+-	} else if (!cinode->can_cache_brlcks)
++	} else if (!cinode->can_cache_brlcks &&
++		   !excl_lock_same_range(cfile, offset, length,
++					 server->vals->shared_lock_type))
+ 		rc = 1;
+ 	else
+ 		flock->c.flc_type = F_UNLCK;
+-- 
+2.56.1
+
