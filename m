@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891814;
-	b=LS56mtMJ7tUiZLuF9Sf+Kc3mAesvIAfZNJ6cFYGoHXze9yEugs//Hq4VTr4srNSf1RcX
-	 DB4AfuRXyQinBwo3Z6JlPi0FundJa3ffJU69oeob1IlqUjic27m67VDn+PJnJdTRQmhnl
-	 B1+gtLIUdf/EjLcQQ7D0bW2VtOcy2ZnWeKTSeaF4I6DTZXeXRIv5GB2/wOKzq70fj93Gh
-	 WtpIAjoERB2F8vH+iSwMfqPWzHo4ETZogA8xyO1Y/5Zw3qEKNcSiI+LIla9FqxTaE0ekJ
-	 3Bd784GOhdnUXMP3enupoRCRtp+BWZpAVNAj/7jcIWRuC9HfFW5/27uX/pHhrZHPxYg==
+	t=1796891825;
+	b=b09kxCJ+OF22Kipc4hIrJ+8NLoAYhMdIuSKd8qNoEVcM4nTloffnmpBXN1MJGRb5YTOO
+	 Ib9WZ17svNNgrb5PkaUsMpAviDBP9J3NiQqo19ix6X1/p0807l8nI3d1cCPl8J/OIrWlr
+	 At3+OCzDv6+gQFWy/orWHdd0rEQB/lB6BOOcBmUyLtwFFmVgpxM8dEy050XA0YpbbDgoi
+	 k6iee/Yb3hyw+3CTva4N+lqshlCQCa7KPBnEbgsf948KDG5a7zC91Wi0/xEqiC21YTCHS
+	 9sqLb/UX/Ug5M8V2J/aDBx2gH3J1X9GMUkgzWUZDXQb6yAaaJDc0TkAn9qmk7xkClkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891825;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JrB249aa6LvC2Xpc7jb+kwMmH7pNtyr+4ssePvb/SOw=;
-	b=XIBw9TqxaaoeD7CcpZNfispJMdLNfIAY3kKPKQDFacW3vXyX4DMweTFCJbgqTNcRmah5
-	 jRjxmwPpmRAz463JBTLR4GofUvY9+xBMgSBCj+8pwQUqwiuP+bCAa9KTO5XzRgWC41bd9
-	 HOCgJUM3wuCkSUoNio3J4JOqgkv6u8BGMIcSwlhjHeqdegsZDG9bTBFS+uF55MHSF+Y+j
-	 DffBh6+yWdTvMYMyYF6bWp1NODRieOf/3UligSbDXNQNKZFgjpjJtsBPPzEHW8h8SGZ5w
-	 /Cepk+ko7BByK69U6wJJEl5VMjEVhPRGeGaPY6pm6c6xAHtvM87G7nQCt0hwveKKf+g==
+	bh=81vRzZwawcxjwPKrhRW02Jyp4dZODoZylfFcM2+pF2o=;
+	b=38yyF7i+TTOM+irWZ1kNTcx2Dhg3e4sZ5cEcwsD5jFran+K+LPYohGX9FihmYUzVl5z3
+	 ZxOabhziK4gQORh3NoaaCVASqdRqkXiIqtngsKED3LuZmy611dK2qjkcja1LtlnYZIr39
+	 YxrQ84TpfUy4ID9KuqVuvMk6VpMaGGLeq+nYnRf4XyMpt8DHYQo8DrxTvHLzkRbWMaX5m
+	 1TTOiW9kb4SfLih6cOKjGCRjLiCY4OJCHcGs24ixeXvan87yHSObHdrGei6lMZQh5Hk3s
+	 1apefKS56ct3Bokre3yiOs8l6W+00BpgKCPIinNgtvcTgLhEFjFn60YoBaCafHrxhzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRlKoTMa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sfhy/8/e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F5F606A339
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D577606A688
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRlKoTMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72A61F00A04;
-	Thu, 10 Dec 2026 08:36:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sfhy/8/e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB31E1F00A18;
+	Thu, 10 Dec 2026 08:37:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891814;
-	bh=JrB249aa6LvC2Xpc7jb+kwMmH7pNtyr+4ssePvb/SOw=;
+	s=k20260515; t=1796891825;
+	bh=81vRzZwawcxjwPKrhRW02Jyp4dZODoZylfFcM2+pF2o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RRlKoTMa475pWHv61Bk5kX0t4XDidoeeaAnVgWumRvmTlgO5n/wkRyIDWawfWQTV1
-	 QgtYFYW8toNM31/nV37U7bZkGCbA0QF50EGiE80j7OcKowXx0GvkH0c+jGQSDD9yoQ
-	 fJnBHxHvQ9JmCOgBNvenhcFYWQPS3Cri6E5WVAhXCuKazCmekJ5xCilloTDtrSqfuY
-	 sguc3CwfRNr/8IOjlEUEiuyaLKTNZUZv6IxMa0MiBoJTTdhfv27HOyfsSs11v36O2B
-	 KSZb8PDWtw2GFRS9Elt8MJHyVVYAP/L45a53lWgY36pkAhA0GEumeIJASu4bsBaijo
-	 3sxsTPK7y0/uw==
-Message-ID: <sashiko-outbox-260542@kernel.org>
+	b=Sfhy/8/eAAuf9fqGtBB4iYxC/b7MGHs21S6NkNtupk6QpIA6r7HIcRD1w0faeM+34
+	 U77H9SR10g55ITo5lTEXC5MY6VpKheBTvAs+SWNOQsyAriUvUy3uTZei1gb+cJ5jvz
+	 W9Ba79NNFQS5D1ZZJOJZk8/Nd0RPl/7cY2oh8fqcQQgnRKJh+DF/im9ko+6Q8Y4/dG
+	 86OhPKIGdvgyaFcrP7bb6k1WExx7fPSy6yebtujvdxhcJvVeOxS6iz2Z3Kg7RhizmI
+	 MQJmtfZ7vk79pLlsaj6vC65tpCAqfR/D43VLQTd0m+US9JDdhMOM6kiW4YBD8Awwur
+	 wWyvo0VlHi0Iw==
+Message-ID: <sashiko-outbox-260544@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/7] ksmbd: refuse a binding request without a
- SessionId
+Subject: Re: [PATCH v6 2/7] ksmbd: check the session state with acquire
+ semantics
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "RootSys GmbH Research" <team@rootsys.at>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <f47df1153ac488417f8ff5769ddc9056b03d88c5.1796889999.git.research@rootsys.at>
+In-Reply-To: <0740c54d6d643879c130f3517a1ed50b514267b7.1796889999.git.research@rootsys.at>
 References: <cover.1796889999.git.research@rootsys.at>
- <f47df1153ac488417f8ff5769ddc9056b03d88c5.1796889999.git.research@rootsys.at>
+ <0740c54d6d643879c130f3517a1ed50b514267b7.1796889999.git.research@rootsys.at>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,57 +61,71 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:36:53 +0000
+Date: Thu, 10 Dec 2026 08:37:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ksmbd: Signed-off-by uses corporate group identity instead of
-  an individual
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ksmbd: Signed-off-by uses corporate entity alias instead of
+  human identity
+- [Low] ksmbd: Fixes trailer cites prerequisite commit e1b357794105
 --
 
-commit 38a8568de842d5f9b35b8af29f7ff0b3acaccd64
+commit 230f0daef40bc4ac4506f85999adc5a9021bfab4
 Author: RootSys GmbH Research <research@rootsys.at>
 
-> ksmbd: refuse a binding request without a SessionId
+> ksmbd: check the session state with acquire semantics
 >
-> smb2_sess_setup() handles a SESSION_SETUP with SessionId 0 as the start
-> of a new session and clears conn->binding, whatever its Flags say. The
-> authentication paths, though, decide whether to derive encryption keys
-> from the request's SMB2_SESSION_REQ_FLAG_BINDING bit. A request with
-> SessionId 0 and that bit set therefore sets up a new session without
-> encryption keys: sess->enc stays false, and with "smb3 encryption =3D
-> mandatory" the response does not carry SMB2_SESSION_FLAG_ENCRYPT_DATA.
-> A client, or an attacker relaying a client's NTLM authentication, gets
-> a plaintext session from a server that requires encryption.
+> smb2_sess_setup() publishes an authenticated session with
+> smp_store_release(&sess->state, SMB2_SESSION_VALID), after generating
+> its keys and setting sess->sign, sess->sign_required and sess->enc.
+> smb2_check_user_session() tests the state with plain loads, so a request
+> on the same connection that is processed concurrently with the final
+> SESSION_SETUP, which ksmbd allows, can see the session valid on a weakly
+> ordered CPU and still read the requirements from before they were set.
+> The checks in __process_request() then treat a session that requires
+> signing as one that does not.
 >
-> A binding request always names the session it binds to (MS-SMB2
-> 3.2.4.2.3, 3.3.5.5). Fail one without a SessionId with
-> STATUS_INVALID_PARAMETER, as Samba does, and use conn->binding in
-> ntlm_authenticate() and krb5_authenticate(), which is what the rest of
-> both functions already looks at. A request with a SessionId and the
-> bit set either binds, with conn->binding set, or is refused before it
-> reaches them, with multichannel off too, by the binding checks in
-> smb2_sess_setup(); for those the switch changes nothing.
+> Read the state with smp_load_acquire() in smb2_check_user_session(), as
+> the binding paths of smb2_sess_setup() already do.
 >
-> Found with AI-assisted code review and testing.
+> Found with AI-assisted code review.
 >
-> Fixes: f5a544e3bab7 ("ksmbd: add support for SMB3 multichannel")
-> Cc: stable@vger.kernel.org
+> Fixes: e1b357794105 ("ksmbd: verify the signature of session binding requ=
+ests")
+
+[Severity: Low]
+Should the Fixes tag cite the commits that introduced the plain state loads
+in smb2_check_user_session() rather than e1b357794105 ("ksmbd: verify the
+signature of session binding requests")?
+
+Commit e1b357794105 ("ksmbd: verify the signature of session binding
+requests") did not touch smb2_check_user_session(); it only added the
+smp_store_release() in smb2_sess_setup(), making it a backport prerequisite
+rather than the commit that introduced the ordering bug.
+
+The plain work->sess->state checks were introduced by a47634cd729b ("ksmbd:
+expire SMB sessions when Kerberos tickets expire") and 609ca17d869d ("ksmbd:
+reject non-VALID session in compound request branch").  Citing a
+prerequisite in Fixes can mislead stable backport selection.
+
 > Signed-off-by: RootSys GmbH Research <research@rootsys.at>
 
 [Severity: High]
-Should the Signed-off-by trailer identify an individual human contributor
-instead of a corporate group and role mailbox?
+As reported by mixalhs on v1 [1], does this Signed-off-by satisfy the
+Developer Certificate of Origin (DCO) requirement?
 
-Documentation/process/submitting-patches.rst requires the first
-Signed-off-by entry to identify a single known author, and
-Documentation/process/coding-assistants.rst states that only humans can
-legally certify the Developer's Certificate of Origin.
+Both Author and Signed-off-by name a corporate entity and shared team
+mailbox rather than an individual human contributor.  For an AI-assisted
+patch, Documentation/process/coding-assistants.rst requires the human
+submitter to add their own Signed-off-by to certify the DCO.
 
-Without a personal Signed-off-by from the responsible human contributor
-(with any company affiliation appended to their name rather than replacing
-it), the patch cannot be merged into mainline.
+Per Documentation/process/submitting-patches.rst, the primary Signed-off-by
+identifies a single author (with optional company affiliation in
+parentheses), and Documentation/process/5.Posting.rst states that code
+without a proper sign-off cannot be merged into mainline.
+
+[1] https://lore.kernel.org/r/D3CC3C6A-0F15-4533-9687-F776DD1BED94@gmail.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796889999.gi=
-t.research@rootsys.at?part=3D5
+t.research@rootsys.at?part=3D2
