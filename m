@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886848;
-	b=cDm3mH9q4mIITmBVo/MkugHlElAO/tIckpNLvYTRf5LSdknuQL+clmpI7m98fmKnO0Mv
-	 hkg0eZziuPJ9q3wKYFBNZZgKMpsuj3FWOEZVHfKyHC0F1Bmsa+P5opuYmBLPqV92C9wjg
-	 a/+Okg7xmmGCouGV8mHqTXnO/V7JqPZYrrZ1jguCM67ENJLBPaYnxiScwOD2R530xgiK0
-	 Vzt/KRGb1nKA4ioEDdmvxV3HhSPxNA//IMFEC/+d0NjcAGKjjn5K5YRe8/vCjPAbP/ymS
-	 K2cpLS4A4ahRK6Ns9bScNSsCoEILWtEakaJsIkFRDgb+RYE4Hoe8Dkn+VJIZIqmGXJA==
+	t=1796887200;
+	b=2j0AdVPTj1257sTis7OQusBmurqiAX/eYhwvJycjNuxSUrJBT5fzOvHEMCOY5JUUo2Q1
+	 RsiKkvB4qA3rGBAW450YGQNEzJfYAYvRnwo3HQSBugwSBKouX029/+Qx54Of9HEaPIJf1
+	 2IZnuwsq0KqBhcUARpug5lBFqL5uhBzTTLEdYQsmDBTLCh+UFuG474dg7ZZ+Q2DIWEXIH
+	 F0w80/bYjU9RTZpKcl/PegKxiNSL3cDrF+OsXtJOKszqKEpx5Z/6K2ffN1H8eEE/lQkWl
+	 8OVDPZGfoh98IosBIdKJyhm7vTbV2rgF6UeCUMXtg41trOVSwyJuZRjuX3deoeWMQOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886848;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hhpPF+k4wh0Ije3xVeHK/4zZ85E7gAEmLblQ+mbaOJY=;
-	b=JYJUuih+cIn+IeuFMOj4GeUZLa1ix3sVX9yf0Qt445gwppfQqh8yUOrGq/CcIubdLnfx
-	 IodDHZF+Lbn8HZs8RwEIwANYnZdo1ATyPPSk/92TG0HZSSpRq8q43y1ciYHA2QBkBk07Y
-	 eaaac1qttv/mPcB8YCCnybzA7aAJvTA0FmX+fsM/LVUVBzsv4A2KO+zgKdq7nH8QKgszj
-	 MO4Kjzl3AJ701U2WxKmGEf1eIA7asy52QH+0Bmfh6pGVwWQRA2gGXkEg8PSCjIUmRDHBd
-	 xBseS+DdT7rggdj0ZC6Q60Ge//prEEC+z6q0FCdKAqI+k+Pm/z4ukfNHMlHif5pynvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Mx5gXcn/BlFw9k6PytaPVDe68dzTScnG94NO6wpHp5k=;
+	b=31ge+xKhU1EsTGTnX+Gsz6H3IDmEua3OTTjYw/rjEU7kGrU0E5oBFhlZTvC9dy6GxNrn
+	 FDSGUdRTBc5bAWFSHQ9QDSwzo546aHxZDz2WF6ckkoKbEQSJFLupKdpjU1n/9Wsj7UdT7
+	 XsJIXTs6+jABkja7d77VTEHMpMSnDG68PPmIM1toiOyXHxIbgqM+6awtCUfG2E7auRqId
+	 Cmlfyn5a3OIrwbgvqy52eSqxpVm/CjJaTw0W4+QI1MXcfhJBzADjiBBN5k5akXVT0qFnC
+	 pbCX9Mt38E257TOzXndGw8ObBD0MWeY9VjHDS34huMnLjEsVLQZ+n8XbEi5Lq2tM15w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYPALkE1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=YitDUftV;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0B1606A31D
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 07:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD3B606A31D
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 07:19:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYPALkE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266AE1F0092B;
-	Thu, 10 Dec 2026 07:14:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886848;
-	bh=hhpPF+k4wh0Ije3xVeHK/4zZ85E7gAEmLblQ+mbaOJY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OYPALkE1N3Oap8NvymGN9GnnuPb5siqob8GD85BmC6JJYJBVofOWfG3GmKUnb/wmg
-	 kMljeGvQNleC+h590xEZ+F3qcZr30rNhGZQKwxtGAiDz19h6ugVlz4e+qtA6FsTceT
-	 bHL2bJOTGyeusfNCPi6wvb7HK16+ihCqOPADOBM0UoZXxv9HNyBTl/FxsjGPl6qezb
-	 XdsWcZmlXeYnhfm2NIo0elFQK0oaYlCi8AB4gdeSudB52lknBh3iI/SAS95xcQKmf0
-	 klSV+j/gps/4wJl+ISneO/MuftGhkcmbEknoFmiyzku/NdgqcqsShMqVxQPY3FPdYr
-	 2HSOB76nK5vaw==
-Message-ID: <sashiko-outbox-260385@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/7] ksmbd: check the session state with acquire
- semantics
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "RootSys GmbH Research" <team@rootsys.at>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <0740c54d6d643879c130f3517a1ed50b514267b7.1796885680.git.research@rootsys.at>
-References: <cover.1796885680.git.research@rootsys.at>
- <0740c54d6d643879c130f3517a1ed50b514267b7.1796885680.git.research@rootsys.at>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=YitDUftV
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so271371f8f.3
+        for <linux-cifs@vger.kernel.org>; Wed, 09 Dec 2026 23:19:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rootsys.at; s=google; t=1796887198; x=1797491998; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Mx5gXcn/BlFw9k6PytaPVDe68dzTScnG94NO6wpHp5k=;
+        b=YitDUftVEJrwouMmvKlwtUa5WzqEU8mj+ZsMsT0tp8KL2L6MHej9i03WvxSQUap+Xl
+         nrN1W9EkwNL4+14O7oclBleZbO4k4c2cENQp2ifDtTnnOFjADKBbwd6VKhJ2BHsGnEb8
+         QGUhuM65/ifsEFQlVEwK7lf9IjSFRwppgpRHqtU6UY4rjkyGAARrT42recRqmvLxRqNF
+         dQ/CziUgtOn2W9M51CscCDWR44pvCC1BcvhnpoUlpsn87xM29kzBksUNQd42V1pqbuEU
+         w5Dg3Te9Ow6ulDq2gIoh8xsPJPIaCI1qJjyJizTOameGQaF50XjneElWeO9GmsBs4WuO
+         vEvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796887198; x=1797491998;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mx5gXcn/BlFw9k6PytaPVDe68dzTScnG94NO6wpHp5k=;
+        b=vDOGbCiQ4JNcPeocSqcCfwVufpBlcouYluNXnl4oVheiVc07UvSYK/g+g5tJh0vG1h
+         b4bGkKxlALq/58+PB6wjhrt1K27mDAYj4VHg+LVtBBA8CtoZgse/CKtBLTXqhM4IFoCs
+         Ei/XpmxMRUZpak1Pc62EeBxV52lx7VNsrlzn3bXIENbCl1/7rySISUZlS2rz2BbEsw3j
+         FMWbPTTEvYFAx286t+zpW7JOz/LniOojixr1c0wi12Um/Sjs2BGghfI65s6PUaJU3hZV
+         79bti43qH/+Ac1FXxYzQ/in4aRG9MU3hk/UPZuNoXtOA1JYzYRlgNJUt4cKCrNzKHcZz
+         0YWg==
+X-Forwarded-Encrypted: i=1; AL+hErG8awRctrMOfylXD60cYNAqFoC0lroS8kZPFNCOAFGvNizFfBr2A7sN8r58ZluOZ/uhDhuteZ9qmpf5@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaeKMAZ6z1jZs63Tjyh7EtY1tDsL0VFP4suJRmhKKqEd55MqLB
+	KbcQZAJ8Q3BwrHCNwlTH1UoT0+uuUVV9NK6/zICoXdfpH4OWRYhR3r0XUyq20CWGaL1Z11/xmhn
+	kKhM2+Wu2
+X-Gm-Gg: AZFdTZe09eQouHATtfeQLP5fnjF1vkh62GvzrDId5NX1ujU9YTx9xlXw++qQUFxV4o6
+	SZi6HkdovOuuWlRQyXbtroCZXG3fFrNoC2rkEip5JaP5Yi0IQ9X5PIMhtv8OVO8fZKWbd8zfU0P
+	/wAmzx7WoYYR1ZHLb0Vj7ZDfczZXKvmXGRdqbBWFT26fENl0JhkDqxiz/GTOqdq1/n+86OY+j/Y
+	bpf0Z5F31/dmHixTLlqs7Bni5dGtfTtmUEYvi9+M1onGh+plbaGovL+wG7ihpEVh32W1N+MgScZ
+	OtZjPk4XLpd9ymLzSlDm1cWq8yf2gUy/ApbWDHPWOOeHlhqaegsVomajZU5LUEeu64ij2Vay3PH
+	TK1ux9SHZHrBGzkuEf5KEqh9gIpZD6w2JH14nuIU/WBsXKyOn4sLxVU65LDXmfZ6nC8nAMOf45w
+	sjuBzXX6CvoVKgtN49zvF9Y6X46L4ddoZk5U30joWOEoBYFCWpvgQL8BrKUF/Z21zITNfSwHvdx
+	676sMPWmuK5Hr2qjGiEKpWoN5if6gt2a1B+vMUh4lKtFsdN5fUtAhwFAA/FBRqBbdmd/ctB5nDS
+	9+QrmEZ2ZRjfLMHddE/3aM003xLcf6m2NbjsldfT37hBZogqz7eFXk7bDtn4b+q9bzaN
+X-Received: by 2002:adf:f112:0:b0:4a9:32c9:a6c with SMTP id ffacd0b85a97d-4e04a735964mr6666923f8f.50.1796887198121;
+        Wed, 09 Dec 2026 23:19:58 -0800 (PST)
+Received: from rootsys.at (clnet-p065-070.ikbnet.co.at. [83.175.65.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm11427273f8f.52.2026.12.09.23.19.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 23:19:57 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
+To: sashiko-bot@kernel.org
+Cc: RootSys GmbH Research <research@rootsys.at>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	linux-cifs@vger.kernel.org
+Subject: Re: [PATCH v5 2/7] ksmbd: check the session state with acquire semantics
+Date: Thu, 10 Dec 2026 08:19:56 +0100
+Message-ID: <20261210071956.57208-1-team@rootsys.at>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <sashiko-outbox-260385@kernel.org>
+References: <0740c54d6d643879c130f3517a1ed50b514267b7.1796885680.git.research@rootsys.at> <sashiko-outbox-260385@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,70 +99,23 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:14:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ksmbd: Signed-off-by uses corporate role alias instead of human
-  identity
-- [Low] ksmbd: inaccurate Fixes trailer citing prerequisite e1b357794105
---
+From: RootSys GmbH Research <research@rootsys.at>
 
-commit f1d3cb80e81ef8ee98ce316311ee0f17368502e5
-Author: RootSys GmbH Research <research@rootsys.at>
+> Does the Fixes tag point to the right commit?  Commit e1b357794105 ("ksmbd:
+> verify the signature of session binding requests") never touched
+> smb2_check_user_session(); it only added smp_store_release() in
+> smb2_sess_setup() and smp_load_acquire() on the binding paths.
 
-> ksmbd: check the session state with acquire semantics
->
-> smb2_sess_setup() publishes an authenticated session with
-> smp_store_release(&sess->state, SMB2_SESSION_VALID), after generating
-> its keys and setting sess->sign, sess->sign_required and sess->enc.
-> smb2_check_user_session() tests the state with plain loads, so a request
-> on the same connection that is processed concurrently with the final
-> SESSION_SETUP, which ksmbd allows, can see the session valid on a weakly
-> ordered CPU and still read the requirements from before they were set.
-> The checks in __process_request() then treat a session that requires
-> signing as one that does not.
->
-> Read the state with smp_load_acquire() in smb2_check_user_session(), as
-> the binding paths of smb2_sess_setup() already do.
->
-> Found with AI-assisted code review.
->
-> Fixes: e1b357794105 ("ksmbd: verify the signature of session binding requ=
-ests")
+That is deliberate. The plain loads in smb2_check_user_session() are
+older, but before e1b357794105 smb2_sess_setup() set the state with a
+plain store too, so an acquire there had nothing to pair with.
+e1b357794105 added the release store and made the binding paths read
+the state with acquire; this patch does the same for the remaining
+reader, and it only makes sense where e1b357794105 is applied. If
+Namjae prefers a47634cd729b and 609ca17d869d in Fixes, with
+e1b357794105 as a prerequisite, we will change it.
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  Commit e1b357794105 ("ksmbd:
-verify the signature of session binding requests") never touched
-smb2_check_user_session(); it only added smp_store_release() in
-smb2_sess_setup() and smp_load_acquire() on the binding paths.
-
-The plain SMB2_SESSION_VALID checks in smb2_check_user_session() came from
-a47634cd729b ("ksmbd: expire SMB sessions when Kerberos tickets expire") and
-609ca17d869d ("ksmbd: reject non-VALID session in compound request branch").
-
-Citing a prerequisite in Fixes can mislead stable backport tools.  Should
-Fixes point to the introducing commits instead, with the prerequisite noted
-on a Cc: stable@vger.kernel.org tag if needed?
-
-> Signed-off-by: RootSys GmbH Research <research@rootsys.at>
-
-[Severity: High]
-As reported by mixalhs on v1 [1], does this Signed-off-by satisfy the
-Developer Certificate of Origin (DCO) requirement?  Both Author and
-Signed-off-by use a corporate team name and shared mailbox rather than an
-identifiable individual contributor.
-
-Documentation/process/submitting-patches.rst requires a known individual
-identity for primary authorship (with optional company affiliation in
-parentheses), and Documentation/process/coding-assistants.rst requires the
-human submitter of an AI-assisted patch to add their own Signed-off-by.
-
-Without a valid individual sign-off, the patch cannot be merged into
-mainline per Documentation/process/5.Posting.rst.
-
-[1] https://lore.kernel.org/r/D3CC3C6A-0F15-4533-9687-F776DD1BED94@gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796885680.gi=
-t.research@rootsys.at?part=3D2
+Thanks,
+RootSys GmbH Research
