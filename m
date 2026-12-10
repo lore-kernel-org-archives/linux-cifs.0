@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884356;
-	b=whwy8s+bgsru+OOeLU789rLDJ8gHACberfoMNtuxKNCIcnYRydikwGsPUVdN02Y2ybkA
-	 88DagEUOEJUaRoCJNmX8uLagxyt4MN0Me7SIVqbztdJQKG67H8nAmP0+mjTH9/6zMQlK8
-	 d6aoMqz0jnPSKEPMRC1/ICM7S7kBBtApWph7JGtMZJKS8I0iJc4IsUQP6+JgnoyG8PeDC
-	 fct7flRdktyHcCKnCA2p66rlG8iaV9BhEaF0FdUyADA01sSX0/igSvQ5w7tRx/axU4+Kr
-	 fFJmVDSib6HLn4Z7BC5mvIT72uS5wRW4a05bBeo1phToyOpEjaq9nCOEwoH1RKkNJug==
+	t=1796885886;
+	b=T2QHbG8pdWxcHVGcSWXCp6dOU8lx4na5EnIr86yQ2ZxMtYyx2ywEtjONb5ZTcnS6Yniq
+	 VWlg9lpzYK03zN17ZzKjxoe3KvIcBfHNHHxeld9hqfCXLEyfWo33O3lRLGgKnoHY/B7Mo
+	 WRuR+hIm/qrk9EXKACoOPKMsuzbY2iJbh3sqlRrL60ksLT+sadcn2seWBFcGxxJuUJFSd
+	 PliJDWmDh7Kdkh1/eq3giw4y77xQIpjVlKF8apL2ONoc2TZQXNlkyQW33w3z5jh7gSY66
+	 llx5p7fZIsFH+lHlP0IWCNuQ+r0ThrKVJk5N4zMEFQYx3Xg6WnQaLjc2YO65QYTQB2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885886;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
-	b=bTOG7FoGhBSMjCNYxttHH2VzLjKGmD3xYYBqiHjEfNRWmbo5K4ntOM5Gc0Uz5CVsUx72
-	 0HFc093V774aiUgzxlusSZMW6qOxpe6KpZCtYTk0j7HC8o5eF9wi5UkQRRokX89QoD4yo
-	 A2rg0GC3mr700jJj8Ftla79lgxZ/HRSvdNqlo5eMYw3/1AM2hGy738PSB2djYWPdNbCvS
-	 6C0p9nT3/hzOdHiKZgupZgbss82LXMeNFd5aMN8bho/RBgDIEI7Cvbg8lIs4bpssiUJMj
-	 nwEKLvDHrDV74nF0Rr11qVxvYXZUj59U0rX9e2DXOG3GafN7Pt0he5TWDxIEdfSWQdg==
+	bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+	b=Cok0fyN4+sU/3Pu/4Q4xSx7DTSQSMIkBhoGhgy0HA+JLAmxUNFojmzKUJG1XJsI4Qh38
+	 WlsDwAHGKEN6ljwjADCmE09srThswQH6BWxD52fTHO5O0k251sMMBR8g8W0/5CKop6137
+	 SGZqnBCFKxdysuqjS79WfRI8O4W0kFUrwhcJ+BGlG7N0csHn7r3xmMq7K2ADhVhJQPTXd
+	 PJ4Y9GxlRlyU1t+q4T/H0G5GC07vsgrDWOPlVemWj/N/YIoz/n8s+iFI43QcLxF9DIxrY
+	 h2NYxlXhmDKIYIldugNImpe40PcsQPGMpdq+I3eOayMm1VOliZsXZHNa/EjNzahWofw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rootsys.at;
 	spf=pass smtp.mailfrom=rootsys.at;
-	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=MpDfBWPp;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=kUd2iRC0;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB102606A323
-	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 06:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB102606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F084C606A32D
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 06:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F084C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=MpDfBWPp
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1273354f8f.3
-        for <linux-cifs@vger.kernel.org>; Wed, 09 Dec 2026 22:32:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=kUd2iRC0
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1074893f8f.3
+        for <linux-cifs@vger.kernel.org>; Wed, 09 Dec 2026 22:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rootsys.at; s=google; t=1796884354; x=1797489154; darn=vger.kernel.org;
+        d=rootsys.at; s=google; t=1796885884; x=1797490684; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
-        b=MpDfBWPpL0rSG4AsgU2h8cvDfB8g69L4QpK3uoFQJC3k7w5UUnzLR4m+KknfxoIunP
-         4T9tasPr9fVhqxF5cEfIBv29GENLLaRggRfEUTIrJlKuDB2pImYcZ6NU2L+vN3Z2GRC0
-         SsFvm4Ofd+OlPiAAIhitKipd3bunLnW89Hmvjlk6qfBcUDXDgLhJJ3GkP0B0c5hhg0Fb
-         MRZ+VYBxxe92MtGALHvzlkBdnjmDca3VJSdJmm7VpO9s/AMVuYhYrSwFqB6acE+QmDAj
-         EpxFoXbEKqfqJBEmmEmF+PkriM9JZLhV5E2+J3WA3g3YogaIzT9C8wLlIb+HsJOOnqdL
-         Y1mA==
+        bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+        b=kUd2iRC0wZLjGsCSSu4sQLXZgdkP283WxDKdyw40ohDQQRaourKUnSrQQGHor61mve
+         aQm/ZUJdwKR3+O3T6wfu1OBhYxJCpehzDox1g7df3XPU73VUzb4SOw91TnOKn4Q1Kpcw
+         r22gPy4XFKt4ZlOsnM7bUrFzaKCMW1XZdUH7SZwwbcu1XLvTAr2sW0ZXL5chKPMMr9L8
+         SViyRWgBKZjecH8+IJMhhPUHeVzNbO1K7GXUZCEHHiQWaIlTEkJ8Ju/7Blz6Xo+daN+i
+         0E1nxeCEXhL9b7iRLjKG4qC9HwCSlx4NiXdwKyOyN44qjjDn1TILm3ScrIGo5VWaTj/G
+         v41Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884354; x=1797489154;
+        d=1e100.net; s=20260707; t=1796885884; x=1797490684;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H+izQ0J/3b+PJeFHkkbvwJNYthCEhL96O1ijNQxlySA=;
-        b=gM9VX5pQmqsn+UinOijfYGthXqTsvPR9sXmHqoJOeet5ofA9rDw/5A3zWImxAyM+4p
-         L4o20nPKmgd0vi8oAVT7IgBYTLkf4x8NT2uU4oUPwc0mDiCy69RVGo9RVBBJdxwfgSsr
-         YTeM28ed2nLfRLTsKD7NN2UAaRru37I0vAHn1lWnHynUKwJZEiPSX2JInTettB6iOQZ6
-         0fl52hqZTCKZHy+Nxfj/NFhzse1hLCagSGTUlI3yrKe0oSVripNwJH3JiHNT7bSDVyBj
-         1gh3WNzGYsPMkwppj6FurfcAyvvY53Khr+kWGWI2BwHfyNQrQMSJ4s3TlalcY5ZIl625
-         COlw==
-X-Forwarded-Encrypted: i=1; AL+hErGzKSDAD0U+9ix7lOXdaJvRsvK3afCYMgPVybY68AzZd1JTmsiHch3uQ9pUWf4d8+6NpIfaUiQsNtLk@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKyPMzriCrLDsRA1rrMRz3ZYpwBI8ncfPDcJTJ+1s+jS5Bpak9
-	Ij+xmAIS283ppdqb3GpIDgQwYJscP7eeCLhAnFsxnM1+aD12lqsAfIk7TK3L9226P5Kf/A7Jjje
-	5H+gKd/xy
-X-Gm-Gg: AZFdTZdcB8jd4FXg0tCH/10Cc8QotvC/TJjEVJ7Mz8Faaoe/bxwijAfT8FguR1k9VZz
-	EAbpUAhH3JiOeC3apuqw6Go2Cb9bDNXpfGD8u4G3xRspdxbLFLyqyVIlf+fNMgSPdHPqkKwKKPs
-	riIoAM+QkNPD1ze7f/T6J9r3WN6fdqxsiaPsSNfWK1r2thWaYFzq8igzlJ3la7X38VmoLznnuc8
-	Sz4EnTveExY/bWp70pZfL+Msg+05iNFbX5GP0jxoLimJusYjkUYdpo+Z5uKFljfJ0e1V0+ulFTZ
-	ixWzzYt+xBfjh4cqakiQhxAdizSlwDDC/avPp4ri1A92BagBEfeX2/eUCqta6rN6YbwhtCAp18w
-	rwR8vMb72n0LvUUSxU/LmD7oeg7oRiaXomskFPEWsoNfPj6p8OOPeJztaHsBgMiBv7sI9DNjqvF
-	7ylQzO/uA+g4p7vvmsY95WZJ5B7mImPnKcCyXfgTMj51mDYZCF0bWPU6xzokum3eyqh8UH4N7pW
-	R264uEusvhU4wk73IF/Di9Zwfmn6Pi9IaQNLQaWpnJbbAvgkG4uvVNz0HC+vfgI5F4b1ChkNQiL
-	egsESZiU2kXNWWuAR/TU9znvdiMV6Ynq/gRFSyeKXGtcKS63GaP5sisutj5UBnZogCSzaQ==
-X-Received: by 2002:a05:6000:2007:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4e049abfc1emr7773957f8f.32.1796884354063;
-        Wed, 09 Dec 2026 22:32:34 -0800 (PST)
+        bh=baX0uOuAFizNTsTDSKWrZnJ1i/LidaT/qdEz9s6Znmg=;
+        b=xn3nBLmmlj1fSx9C4jjNCAgXYeIMjcwoIABriGqeDLZpYDNSUBaTnENqExRNy1a/mM
+         ecld4tNUhrZYPGWsZXd3viXgWfNTlmQB91w66MA0DFRNYL6CwG3E7twIqyrxd/o4PD1W
+         UcLRWGdBcBmipsKnRXsLvGFnQ3Nyqg3uz7Ldt/GfdNea0V3XNswivFmSDaNuTC+0+u9I
+         Qq5Ky+zIgp8OrC2tRV0468L6M7BV4cafxmRGreO9XH294x3KE1kijOEgV15SIaEujVsB
+         hcW4K6y4JupHAUL4CatdkT7rcfW412SnAqpCWmLaiusDm/ttN9ViSUeDtQDPudNTKxpW
+         xmYA==
+X-Forwarded-Encrypted: i=1; AL+hErE3Zg78Exdp2wI48zyB/+QSGEsXj9GvEjAZIi3cbv4lL2J+HNifr+zVvA/lcIhtyiduZTGcTRMFQEVA@vger.kernel.org
+X-Gm-Message-State: APuU4Z+u6nGBiV6B2L4wCdH1nHpVxsDUnDb5sMAhVC7nMweoWUQnA7Lt
+	MFEviRAGdDk2ldyQdNfw1E7jA91VzAs/dDmG/gqQnJPyxZbZq0SqeFlBf73yHmPqWyHG
+X-Gm-Gg: AZFdTZcqzDQ7U6porhQxmShxF7DYJosy+HYofW4CjakjsmI3SoycjKXYyCGNCcG1/Tk
+	n84u6hi8ltb5nQ9FoECMJcSnYeYgUtvROn1GdbLggidUYad75M3AzJHDeJXiOlo/i5lqFtggPE7
+	bIk1qkqIjIjdEqbhsAeQsDDSHY56dmD0pmNcKfE9C1XqkzPDIHHbBgRMBYgrzd7moDn23R5Nu6Z
+	E2jg5iUSFskzvejwmRqHqyiA5i4FaYi7Zch+4LPDjy2EBkMfgBCLbGB4SB7s0aD5t7ve1N9jNDK
+	uKNJl3NE6FjnksVnpAYyRn15i+EE9Q2zNYIiqgQxprbg/J3/bvUhWEgsk+0kzInImJGdwNDjE7e
+	VVShSAYyG9kXnmHkCH2u4L9qfmvXn6/f2BpWDThm13wR+7HbHwGzKh3UduvNhGKQ4siYYHUTKd2
+	D3r0QHMsD9q+uKtcE/AHA5XxUTiH85nY+YEPMy7v5OOcmCxPZ40Vk3W8sIFOF0hfJUV4OyNeD7I
+	rP+zqHLkv6XMc/ZbQ5phHOI6V1KvnUfP3zbJrxb4Y5/vq1a3zpc2wWofFKrkV23g2/dKZQGhWLP
+	3PivuvbXwXF5zL+rVw+ZqNc0gJyG0VO0VD9+zhZ17J+AajP/tJzMzmZxqmaCd4S2GJjc
+X-Received: by 2002:a05:600c:3553:b0:4b7:6b96:e431 with SMTP id 5b1f17b1804b1-4bc0ed2841dmr101008865e9.28.1796885884365;
+        Wed, 09 Dec 2026 22:58:04 -0800 (PST)
 Received: from rootsys.at (clnet-p065-070.ikbnet.co.at. [83.175.65.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671715sm10046165f8f.27.2026.12.09.22.32.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm11172458f8f.44.2026.12.09.22.58.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 22:32:33 -0800 (PST)
+        Wed, 09 Dec 2026 22:58:04 -0800 (PST)
 From: RootSys GmbH Research <team@rootsys.at>
-To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Cc: RootSys GmbH Research <research@rootsys.at>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
 	Ian Bridges <icb@fastmail.org>,
 	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org
-Subject: Re: [PATCH v4 0/7] ksmbd: enforce mandatory signing and encryption on requests
-Date: Thu, 10 Dec 2026 07:32:32 +0100
-Message-ID: <20261210063232.87762-1-team@rootsys.at>
+	linux-cifs@vger.kernel.org,
+	RootSys GmbH Research <research@rootsys.at>
+Subject: [PATCH v5 1/7] ksmbd: keep negotiated capabilities per connection
+Date: Thu, 10 Dec 2026 07:57:55 +0100
+Message-ID: <9fc75f27e177ec12f1b40f353de2b9ce7eb14f0b.1796885680.git.research@rootsys.at>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <B06217D7-C73F-4453-9527-C5CFCA57AC49@gmail.com>
-References: <cover.1796796235.git.research@rootsys.at> <B06217D7-C73F-4453-9527-C5CFCA57AC49@gmail.com>
+In-Reply-To: <cover.1796885680.git.research@rootsys.at>
+References: <cover.1796885680.git.research@rootsys.at>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -107,64 +106,114 @@ Content-Transfer-Encoding: 8bit
 
 From: RootSys GmbH Research <research@rootsys.at>
 
-Hi Michalis,
+init_smb2_1_server(), init_smb3_0_server(), init_smb3_02_server() and
+init_smb3_11_server() point conn->vals at the static
+smb21/smb30/smb302/smb311_server_values tables and then OR capability
+bits into conn->vals->req_capabilities. Those bits therefore land in
+the table shared by every connection of that dialect and are never
+cleared, not even by restarting the server or changing its
+configuration; later NEGOTIATE responses advertise them.
 
-thanks a lot for testing v4 this thoroughly.
+For SMB 3.0 and 3.0.2 this changes security decisions:
+smb3_encryption_negotiated() tests req_capabilities, so once a single
+client has offered SMB2_GLOBAL_CAP_ENCRYPTION, every later session of
+that dialect is treated as having negotiated encryption, including
+sessions of clients that never offered it. An attacker can trigger this
+with one NEGOTIATE.
 
-> 1) 3/7: after LOGOFF(A) and a failing SESSION_SETUP in one compound,
-> user B's session gets A's old id and its TREE_CONNECT succeeds on v4
-> (3.0.2). The CREATE after it fails, so no file access, but the check
-> can be passed by another session. Comparing session pointers, as
-> Sashiko suggests, should fix it.
+In the default "smb3 encryption = auto" mode, such a later SMB 3.0
+client that offered no encryption gets sess->enc set and sess->sign
+cleared in SESSION_SETUP, but is not told to encrypt. With mandatory
+signing, its unsigned plaintext requests then pass __process_request(),
+which only checks sess->sign. That is the gap "ksmbd: require signing
+on sessions that negotiated encryption" closes for clients that do
+offer a cipher; here it opens for a client that never did.
 
-Agreed. In v5 the work holds a reference to the session whose key
-decrypted the request, taken when the transform is decrypted, and
-smb2_sess_encrypted_req() compares that session with the one it is
-asked about instead of comparing SessionIds.
+Give each connection its own copy of its dialect's table and set the
+capability bits there.
 
-> 2) 4/7: a guest login with SIGNING_REQUIRED in SESSION_SETUP now gets
-> ACCESS_DENIED on TREE_CONNECT, even with the default configuration
-> (works on base). Under mandatory signing, a guest that only sends
-> SIGNING_ENABLED still gets an unsigned session. Guest should follow
-> one rule regardless of what the client advertises.
+Found with AI-assisted code review and testing.
 
-Agreed. MS-SMB2 3.3.5.5.3 sets Session.SigningRequired from the
-client's SIGNING_REQUIRED bit even for a guest, but a guest or
-anonymous session has no key the client could sign with. Samba drops
-the signing requirement for guest and anonymous sessions ("force no
-signing" in smbd_smb2_auth_generic_return()) and refuses a guest only
-when encryption is required. v5 does the same: ntlm_authenticate() and
-krb5_authenticate() no longer set sess->sign or sess->sign_required for
-a guest or anonymous session, whatever the client sends, so a guest
-gets an unsigned session under mandatory signing as on base, and 6/7
-still refuses guests under mandatory encryption.
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@vger.kernel.org
+Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Signed-off-by: RootSys GmbH Research <research@rootsys.at>
+---
+ fs/smb/server/connection.h |  2 ++
+ fs/smb/server/smb2ops.c    | 19 +++++++++++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-> 3) 4/7: a standalone unsigned ECHO with the session's id is answered
-> on base and refused on v4 under mandatory signing. The compound case
-> is refused on base too.
+diff --git a/fs/smb/server/connection.h b/fs/smb/server/connection.h
+index 891612382d0f..adddcda735c6 100644
+--- a/fs/smb/server/connection.h
++++ b/fs/smb/server/connection.h
+@@ -55,6 +55,8 @@ struct ksmbd_transport;
+ 
+ struct ksmbd_conn {
+ 	struct smb_version_values	*vals;
++	/* this connection's copy of its dialect's values, see smb2ops.c */
++	struct smb_version_values	vals_copy;
+ 	struct smb_version_ops		*ops;
+ 	struct smb_version_cmds		*cmds;
+ 	unsigned int			max_cmds;
+diff --git a/fs/smb/server/smb2ops.c b/fs/smb/server/smb2ops.c
+index c5b3cf34494e..4a69c8832820 100644
+--- a/fs/smb/server/smb2ops.c
++++ b/fs/smb/server/smb2ops.c
+@@ -231,6 +231,17 @@ static struct smb_version_cmds smb2_0_server_cmds[NUMBER_OF_SMB2_COMMANDS] = {
+ 	[SMB2_CHANGE_NOTIFY_HE]	=	{ .proc = smb2_notify},
+ };
+ 
++/*
++ * The capability bits depend on the client and the configuration, so set
++ * them on a copy owned by the connection instead of on the shared table.
++ */
++static void ksmbd_conn_init_vals(struct ksmbd_conn *conn,
++				 const struct smb_version_values *vals)
++{
++	conn->vals_copy = *vals;
++	conn->vals = &conn->vals_copy;
++}
++
+ /**
+  * init_smb2_1_server() - initialize a smb server connection with smb2.1
+  *			command dispatcher
+@@ -238,7 +249,7 @@ static struct smb_version_cmds smb2_0_server_cmds[NUMBER_OF_SMB2_COMMANDS] = {
+  */
+ void init_smb2_1_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb21_server_values;
++	ksmbd_conn_init_vals(conn, &smb21_server_values);
+ 	conn->ops = &smb2_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -255,7 +266,7 @@ void init_smb2_1_server(struct ksmbd_conn *conn)
+  */
+ void init_smb3_0_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb30_server_values;
++	ksmbd_conn_init_vals(conn, &smb30_server_values);
+ 	conn->ops = &smb3_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -285,7 +296,7 @@ void init_smb3_0_server(struct ksmbd_conn *conn)
+  */
+ void init_smb3_02_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb302_server_values;
++	ksmbd_conn_init_vals(conn, &smb302_server_values);
+ 	conn->ops = &smb3_0_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+@@ -316,7 +327,7 @@ void init_smb3_02_server(struct ksmbd_conn *conn)
+  */
+ int init_smb3_11_server(struct ksmbd_conn *conn)
+ {
+-	conn->vals = &smb311_server_values;
++	ksmbd_conn_init_vals(conn, &smb311_server_values);
+ 	conn->ops = &smb3_11_server_ops;
+ 	conn->cmds = smb2_0_server_cmds;
+ 	conn->max_cmds = ARRAY_SIZE(smb2_0_server_cmds);
+-- 
+2.43.0
 
-The standalone case is intended. MS-SMB2 3.3.5.17 verifies the session
-of an ECHO that is signed, or that is not encrypted and has a non-zero
-SessionId, and 3.3.5.2.4 fails an unsigned request on a session with
-SigningRequired with STATUS_ACCESS_DENIED. 7/7 treats a plaintext ECHO
-on a session that must encrypt the same way. Sashiko's compound case is
-different: an unrelated ECHO with SessionId 0 after a signed request
-names no session, but work->sess is still the earlier one. v5 applies
-the ECHO rule of 7/7 to the signing check too, so that ECHO is
-answered, and one that names the session is still refused.
-
-> Also worth noting in 6/7: SMB 2.1 clients are refused under mandatory
-> encryption (cifs vers=2.1 mounts work on base, EACCES on v4).
-
-That one is intended: 2.1 cannot encrypt, and MS-SMB2 3.3.5.5 fails the
-SESSION_SETUP with STATUS_ACCESS_DENIED when encryption is required and
-the client cannot encrypt. On base the vers=2.1 mount works because it
-gets a plaintext session under "smb3 encryption = mandatory", which is
-one of the things the series fixes. The 6/7 changelog will say so
-explicitly.
-
-On the Signed-off-by, which Sashiko raised again on v4: thanks for the
-note on the v3 thread, we will sort it out before v5.
-
-Thanks,
-RootSys GmbH Research
