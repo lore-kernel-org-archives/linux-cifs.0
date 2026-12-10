@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899733;
-	b=E3cCNxMsF8s8dLDFP+mr78I3j4w/HIXBAC2qm1i3pXa9Wdk6DuwSr2ub/ACBDOKKgEgo
-	 xiEeawciJzSk40K0latHXpsWeDSuqCiq9x8LpYuMNRBfYLZo3j+EOx8cj2zFivsh6BVsR
-	 x3b/Lw8qwqmuK/EfjEv71/5r36j/VIpvy6AyH2Z02BcAyvItJohYVkzScmgPcIoDzoqG2
-	 xrqCm74vWdnFJjYd+cwqDg4Ypc7ymJVTVDUww5GXzZ3ywEvFQyTcPdx/PLkVivolhLAlx
-	 AXBtDQRszzyVO3BbRHgVWD7UCuDICw0SHuSR7sWE3aQOP94JxlA1CxFR7PHzsB6ddIQ==
+	t=1796900734;
+	b=ms7Sqg5podASfYKAoolziD9aPFemn8vZDtDQrthcrbb1uTOl6n5WefJq84K7h8TujYus
+	 z+EFBQFfyfFNLiqlmHPfXT5pz2b8VZ/Vn43m0VJDabFCaLG/ZCendkiwUxNip8hUCYZpC
+	 MOoW5ZUQmA9A40RwatJ5lROg/+sVmbovXkXVToV3oPiTgIgRWVNgG8HYOrLmrmYwbFikP
+	 AEPgza+MMl6YkcR8fGLqr24MMylef+stYi0iD8geJXIO4N6MIoffCAhUQhp21u4eq9xmU
+	 z7fTWR6bgs50JCOFlx9UMBwjAkssNhmtPWFJ0h21HKQTIp7ysLVw6ZhmrE6/bfqk6rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899733;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UZZYjsd30hLUUFWkRsuFs6GkEVqsWst0nVP5avu+WVc=;
-	b=s3OY1ARpswXQ8Qgocy29psv8U1i3JC204dq0MNZwAHiuZJFfdB2EbB3bsBA28Jc05zvX
-	 RgxW4b0lMEB0srGH/Tm7rx91Cmh+1+Tu7Z5Rfm2qryFDMXF/3VdLOLW5Osqg0cTzAQTF6
-	 8PGhyHf6S2Kr8y2tKXKXDyfZ89ljt34RZd+O9zYQQciBOCkUL3DkZXOqMtmcs3NQ/xz1U
-	 +YDeZRDqIhLESpYRH65WHmCPyCRICzoryL2kLyz1rQGtop3WECa/CmMBQbSzQgTtBwy15
-	 qyD+YIgQLYlKNpuTXFuQQ2UkNK74cR6WfDzB0uez7JNlxvxPUQrpMrTMNd7LSQ1PR8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900734;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Q2ngtNiLJd1E0qDyYfMT68q/frqRefZF3UX0tv16P8A=;
+	b=CYFm/zfq1p/skOKdKIRTfHE13s0vLNs6/Ja6wfOqZW6mWZXfOVU2ea2QdyMn4G3t29bD
+	 oIeU2/GVwIzCWd8/lJ6pyF5t+UDduuDH+J3Hp69xXcRyFs8g7V0NJSyZbOymPeC8R7Gh/
+	 SZ2wntU77cKSkB74gl+Pksri8Of+K160m7uQzMe2YWjQg9iTt9BFsPKF1o1fh68sqjyrt
+	 wSuKhN+OP8RwsJAmg8hVn3fY6uzEXV+3FC/L4xMY2O9bITU0X9yHyX8h5/llIYixHmtSm
+	 YQk0FM6cvnbgG+TRTPCJlQNRvrAiT6OUgemssFfolls6+qXaD4C1QdHBR8WjdFer7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2RED4Uw4;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clrRlNAW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772AE606A329;
-	Thu, 10 Dec 2026 10:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772AE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD033606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 11:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2RED4Uw4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=UZZYjsd30hLUUFWkRsuFs6GkEVqsWst0nVP5avu+WVc=; b=2RED4Uw4S1Xzf92kYAUuqUBcLa
-	7yT+vNBLnrEjeq3vGOsPnhId3dSzxZ6IwWy2peFzTbJqkPAtln1TSgVqVocTmv95KnSxppc+AmztR
-	2q5TluJEvTdKgGXOTj8xsvu26/P+J3tjFRvTx2Ux/ynT61DObK/ltq6+mXu3Appb27NXvYg0phnix
-	bXAv33LK8BNoisW3ZIjmHSZ2KGpWDQVwGg+BRVUdWl4DsO2uwITwNtXCG6rjjrMffy66obL7V7yVF
-	t3kukDWqzp1hbz2A3FhujguY6BZckTAohTKzPmhO1mlbLqjxqXMNvkLbl9pmnNxHCiTYFLdVNQn3g
-	Va0SRartXh/CUMcDH+OSgh1WsK+Wp6EBK2DJ96oLCHCjFfD+7EG89j4UV6GPvHBwvFlWPG9WwIArr
-	DGZJIYxPszTV7OiUXKWnvHkHtXyqpAGJFDJgP9h/vUGgL5i44/aUV3wWh0gGmgD9obj3ie9jSp8xy
-	9xTgh3TBdw9Ri/atsUV0RWwb;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xbbhe-00000001qUq-2qBG;
-	Thu, 10 Dec 2026 10:48:47 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 14/14] smb: client: use cifs_server_wait_for_exit_ms() for the replay back-off
-Date: Thu, 10 Dec 2026 11:47:12 +0100
-Message-ID: <fd8705e7b8ee58ff48518a2b2227d5ae163a2abe.1796897634.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796897634.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clrRlNAW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6711F00936;
+	Thu, 10 Dec 2026 11:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796900734;
+	bh=Q2ngtNiLJd1E0qDyYfMT68q/frqRefZF3UX0tv16P8A=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=clrRlNAWgsJ0ciSiwEN7snSykqP6vbgPEvhTc+oLYhaQeFkCjgCQ/FvwHCtjEoWvI
+	 zSP1BA1h4gCxdwIHwGIH8uO+66Ufet7f4kMOnrlZHpxTAA3+NbW0HG4QPkvvUM0x2F
+	 Eq+Cq0Rp8t9s1NOfnHZytSzP2hzGoEFf4M6wTRkjugJHZ31Dd0FqnEsFWBRcx5yu+E
+	 +6F2Wk+9uPjBdeQdaXH149LlTfjqHSf9EYM2rwqvdE67ucPzoWwz+qIGhoyX8BtDjh
+	 Yt90yGsPMLwhdN9HtetmAMEEBMlRF+yy3RlHhZXxPqjPiPelOP6PLxqHh0+klO2pIx
+	 r6vqsir4jjlAg==
+Message-ID: <sashiko-outbox-260874@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 09/14] smb: smbdirect: don't let the initial rdma_cm
+ handler free the cm_id
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <2f2bcbe2ad017c141fd9d5f2a8493e712e92a916.1796897634.git.metze@samba.org>
 References: <cover.1796897634.git.metze@samba.org>
+ <2f2bcbe2ad017c141fd9d5f2a8493e712e92a916.1796897634.git.metze@samba.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -75,319 +60,167 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 11:05:33 +0000
 
-The replay of a request after smb2_should_replay() backs off with
-msleep(cur_sleep), up to CIFS_MAX_SLEEP per retry. Use
-cifs_server_wait_for_exit_ms() instead, so the back-off ends once the
-server is exiting and the replay fails right away instead of
-sleeping first. The server waited on is the one the request uses,
-which cifs_pick_channel() returns with a reference since the previous
-patch, so it can't be freed during the back-off, also if its channel
-is removed meanwhile. A removed channel ends the back-off right away.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] smb: smbdirect: lockless first_error race in
+  smbdirect_connect_resolve_addr()
+- [Low] smb: smbdirect: smbdirect_socket_listen() discards first_error
+  for -EINVAL
+- [Low] smb: smbdirect: expected_event data race in
+  smbdirect_connect_resolve_addr()
+--
 
-The back-off of a write retry pass is shared by its subrequests, it is
-only recorded in req->slept if it wasn't ended early, so the
-subrequests on other channels still back off. The reopen in
-cifs_reopen_file_retry() picks a channel of the session for each
-attempt, so its back-off waits on the primary server of the session,
-which exits together with the session, instead of the channel of the
-subrequest.
+commit efa073a3c1d967bff4575b927c31c1550c33534a
+Author: Stefan Metzmacher <metze@samba.org>
 
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/cached_dir.c |  2 +-
- fs/smb/client/file.c       | 20 +++++++++++++++-----
- fs/smb/client/link.c       |  2 +-
- fs/smb/client/smb2inode.c  |  6 +++---
- fs/smb/client/smb2ops.c    |  8 ++++----
- fs/smb/client/smb2pdu.c    | 28 ++++++++++++++--------------
- 6 files changed, 38 insertions(+), 28 deletions(-)
+smb: smbdirect: don't let the initial rdma_cm handler free the cm_id
 
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 5e0e33d28815..43353cee215a 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -315,7 +315,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 91ed012b4972..16d0e4726eb0 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -188,7 +188,12 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
- 		}
- 		if (!cifs_io_should_replay(subreq))
- 			return rc;
--		msleep(subreq->cur_sleep);
-+		/*
-+		 * The reopen picks a channel of the session for each
-+		 * attempt, so wait on the primary server, which exits
-+		 * together with the session.
-+		 */
-+		cifs_server_wait_for_exit_ms(ses->server, subreq->cur_sleep);
- 	}
- }
- 
-@@ -473,10 +478,15 @@ static void cifs_issue_write(struct netfs_io_subrequest *subreq)
- 		container_of(subreq, struct cifs_io_subrequest, subreq);
- 	struct cifs_io_request *req = wdata->req;
- 
--	if (wdata->cur_sleep > req->slept) {
--		msleep(wdata->cur_sleep - req->slept);
-+	/*
-+	 * Only record the back-off for the other subrequests of this
-+	 * pass if it really happened, not if it ended early, because
-+	 * the server of this subrequest is exiting.
-+	 */
-+	if (wdata->cur_sleep > req->slept &&
-+	    !cifs_server_wait_for_exit_ms(wdata->server,
-+					  wdata->cur_sleep - req->slept))
- 		req->slept = wdata->cur_sleep;
--	}
- 
- 	if (unlikely(wdata->deferred || cifs_writeback_dying(subreq))) {
- 		subreq->work.func = cifs_issue_write_worker;
-@@ -649,7 +659,7 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
- 		goto not_sent;
- 
- 	if (rdata->replay && rdata->cur_sleep) {
--		msleep(rdata->cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, rdata->cur_sleep);
- 		rc = -EIO;
- 		if (cifs_io_aborted(rdata))
- 			goto failed;
-diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
-index 133b9e1bebe8..de49cf130ef2 100644
---- a/fs/smb/client/link.c
-+++ b/fs/smb/client/link.c
-@@ -422,7 +422,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 
- 	if (retries) {
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < num_rqst; i++)
- 			smb2_set_replay(server, &rqst[i]);
- 	}
-diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
-index 6a4d9ace9ece..5b0ee2efc302 100644
---- a/fs/smb/client/smb2inode.c
-+++ b/fs/smb/client/smb2inode.c
-@@ -541,7 +541,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 1; i < num_rqst - 2; i++)
- 				smb2_set_replay(server, &rqst[i]);
- 		}
-@@ -554,7 +554,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 0; i < num_rqst; i++)
- 				smb2_set_replay(server, &rqst[i]);
- 		}
-@@ -1176,7 +1176,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < ARRAY_SIZE(rqst);  i++)
- 			smb2_set_replay(server, &rqst[i]);
- 	}
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index f7a52b0d7996..671103ec38e1 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1362,7 +1362,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -1781,7 +1781,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -2674,7 +2674,7 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 	}
-@@ -3081,7 +3081,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		if (!cfid) {
- 			smb2_set_replay(server, &rqst[0]);
- 			smb2_set_replay(server, &rqst[2]);
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index eaafcc53ab68..1f6b9c69c08b 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3126,7 +3126,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -3427,7 +3427,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 
- 	/* Back-off before retry */
- 	if (cur_sleep)
--		msleep(cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, cur_sleep);
- 	if (oparms->replay)
- 		smb2_set_replay(server, &rqst);
- 
-@@ -3692,7 +3692,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -3887,7 +3887,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4098,7 +4098,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4283,7 +4283,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -4625,7 +4625,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -5560,7 +5560,7 @@ __SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -5970,7 +5970,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6117,7 +6117,7 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6250,7 +6250,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6378,7 +6378,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6463,7 +6463,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6566,7 +6566,7 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
--- 
-2.43.0
+This patch changes smbdirect_socket_rdma_event_handler() to keep
+sc->rdma.cm_id, schedule cleanup with the event error, and return 0 so the
+rdma_cm core does not destroy the cm_id on events arriving after
+smbdirect_socket_bind().  It also moves status checks and event handler
+replacement under rdma_lock_handler() in smbdirect_connect_setup_connection=
+()
+and smbdirect_socket_listen() and checks sc->first_error in
+smbdirect_connect_resolve_addr() and smbdirect_socket_listen().
 
+> diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+> index 98ee25c0c3341..d12ab06b6113d 100644
+> --- a/fs/smb/smbdirect/connect.c
+> +++ b/fs/smb/smbdirect/connect.c
+
+[ ... ]
+
+> @@ -64,17 +67,27 @@ EXPORT_SYMBOL_GPL(smbdirect_connect);
+> =20
+>  static int smbdirect_connect_setup_connection(struct smbdirect_socket *s=
+c)
+>  {
+> +	int ret =3D 0;
+> +
+> +	/*
+> +	 * The initial handler runs under the handler lock, it may have
+> +	 * recorded an error and changed the status, so check both and
+> +	 * replace it under the same lock, nothing reaches it after that.
+> +	 */
+>  	rdma_lock_handler(sc->rdma.cm_id);
+> -	sc->rdma.cm_id->event_handler =3D smbdirect_connect_rdma_event_handler;
+> +	if (sc->first_error) {
+> +		ret =3D sc->first_error;
+> +	} else if (sc->status !=3D SMBDIRECT_SOCKET_CREATED) {
+> +		ret =3D -EALREADY;
+> +	} else if (!smbdirect_socket_set_status(sc, SMBDIRECT_SOCKET_CREATED,
+> +						SMBDIRECT_SOCKET_RESOLVE_ADDR_NEEDED)) {
+> +		ret =3D sc->first_error;
+> +	} else {
+> +		sc->rdma.cm_id->event_handler =3D smbdirect_connect_rdma_event_handler;
+> +	}
+>  	rdma_unlock_handler(sc->rdma.cm_id);
+
+[Severity: Low]
+Can installing smbdirect_connect_rdma_event_handler() without updating
+sc->rdma.expected_event under rdma_lock_handler() cause a data race on
+sc->rdma.expected_event?
+
+On a bound socket, an RDMA_CM_EVENT_DEVICE_REMOVAL event can invoke
+smbdirect_connect_rdma_event_handler() right after rdma_unlock_handler(),
+reading sc->rdma.expected_event while smbdirect_connect_resolve_addr()
+writes RDMA_CM_EVENT_ADDR_RESOLVED without the handler lock.
+
+Setting sc->rdma.expected_event under rdma_lock_handler() here, as
+smbdirect_socket_listen() does, would prevent the data race.
+
+[ ... ]
+
+> @@ -100,6 +118,12 @@ static int smbdirect_connect_resolve_addr(struct smb=
+direct_socket *sc,
+>  	ret =3D rdma_resolve_addr(sc->rdma.cm_id, src_addr, dst_addr,
+>  				sp->resolve_addr_timeout_msec);
+>  	if (ret) {
+> +		/*
+> +		 * A recorded event, e.g. a device removal, is the
+> +		 * reason rdma_resolve_addr() failed, return its error.
+> +		 */
+> +		if (READ_ONCE(sc->first_error))
+> +			ret =3D sc->first_error;
+>  		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
+>  			"rdma_resolve_addr() failed %1pe\n",
+>  			SMBDIRECT_DEBUG_ERR_PTR(ret));
+
+[Severity: Medium]
+Can this lockless READ_ONCE(sc->first_error) still miss a concurrent device
+removal and return -EINVAL instead of -ENETDOWN?
+
+cma_send_device_removal_put() sets id_priv->state to RDMA_CM_DEVICE_REMOVAL
+under id_priv->handler_mutex before calling the event handler, while
+rdma_resolve_addr() checks id_priv->state under id_priv->lock without taking
+handler_mutex:
+
+CPU0                              CPU1
+                                  cma_send_device_removal_put()
+                                    mutex_lock(&id_priv->handler_mutex)
+                                    id_priv->state =3D RDMA_CM_DEVICE_REMOV=
+AL
+rdma_resolve_addr()
+  resolve_prepare_src() -> -EINVAL
+READ_ONCE(sc->first_error) =3D=3D 0   cma_cm_event_handler()
+  <-- returns -EINVAL               smbdirect_connect_rdma_event_handler()
+                                      cancel_delayed_work_sync(...)
+                                      smbdirect_socket_schedule_cleanup_lvl=
+()
+                                        sc->first_error =3D -ENETDOWN
+
+Because smbdirect_connect_rdma_event_handler() runs cancel_delayed_work_syn=
+c()
+and logs before setting sc->first_error, smbdirect_connect_resolve_addr() c=
+an
+observe 0 and propagate -EINVAL instead of -ENETDOWN, causing a soft mount =
+to
+misclassify the local device removal and wait for the next reconnect attemp=
+t.
+
+Taking rdma_lock_handler(sc->rdma.cm_id) before checking sc->first_error on
+the rdma_resolve_addr() failure path would serialize with
+cma_send_device_removal_put().
+
+> diff --git a/fs/smb/smbdirect/listen.c b/fs/smb/smbdirect/listen.c
+> index 30b730540e5f8..29c3c948d8318 100644
+> --- a/fs/smb/smbdirect/listen.c
+> +++ b/fs/smb/smbdirect/listen.c
+> @@ -111,11 +111,23 @@ int smbdirect_socket_listen(struct smbdirect_socket=
+ *sc, int backlog)
+>  			"try to listen on addr: %pISpsfc\n",
+>  			&sc->rdma.cm_id->route.addr.src_addr);
+> =20
+> +	/*
+> +	 * The initial rdma_cm handler runs under the handler lock, it may
+> +	 * have recorded an error and changed the status since the checks
+> +	 * above, e.g. for a device removal after smbdirect_socket_bind(),
+> +	 * so check again and replace it under the same lock.
+> +	 */
+> +	rdma_lock_handler(sc->rdma.cm_id);
+> +	if (sc->first_error || sc->status !=3D SMBDIRECT_SOCKET_CREATED) {
+> +		rdma_unlock_handler(sc->rdma.cm_id);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Low]
+Should this return sc->first_error when it is set instead of -EINVAL?
+
+If the initial handler recorded -ENETDOWN or -ENETUNREACH after
+smbdirect_socket_bind(), both this check and the earlier sc->first_error
+check at the top of smbdirect_socket_listen() discard it and return -EINVAL,
+unlike smbdirect_connect_setup_connection() and the later sc->first_error
+checks in this function.
+
+On the rdma_listen() failure path, a concurrent device removal can also make
+rdma_listen() return -EINVAL before smbdirect_listen_rdma_event_handler()
+sets sc->first_error.  Without rdma_lock_handler() and a sc->first_error
+check there, smbdirect_socket_listen() can record and return -EINVAL instea=
+d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796897634.gi=
+t.metze@samba.org?part=3D9
