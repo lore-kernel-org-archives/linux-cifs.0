@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+	t=1796893036;
+	b=wYMvRSgo61A0xYI/IUtxcGF24de65/J95pTll/EgEENnTzfmevbMYq+Fk0PRZiJTxQLN
+	 F4+kncFwqDy4vghuWcRLvdyAg4fIRT3ija5Oi7+IFEHIbixHE7tWRudh9CNpGprpzqvH9
+	 8m7hTb7I4CXbr4RlIJTgzHT9xWSmRbYMG0AGpe9qpT+cxJRNZrRM/3HK8Ombft5GhjjVi
+	 fZawVu8J/70kBoqP1ZyjnoSkDzw9G3zgSZcGfLIt+1J0drRiWmyjuvI1brcJO0PnMybP+
+	 mdYc6372E7Hh+JTqhk52Pdo2jUH1Upnvk4fXmipkWk10jhYsRTvf3YZf8FHQV7qNgTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=22CYXVR0FuSWVuOz1LCimtk3QVZTi2EhdTj3ilqk4Ok=;
+	b=jb12cyVEWQMWaNw2W8GdOzWC0CdZ1EUZ6sPqhCYk5Nfq48prmrDJQ/fb9mXcaQZyoQaT
+	 f2GqNHXXgG3MvqFb07hUi6vogcKOBVU1Y3U4ebZVRYdLgSiLYxfm/cN8kmybacE+leQoi
+	 bet3/xOaNwv+O75lQoCshkEdj0qmuob5aAg7QnFtMyEnpXMcbTez9ShH9qKKEXAR23MLo
+	 Gose011KONUYr0KLHLwVwnbLUYyqcdsoUfsgNFnvAGxxwEW8FEUnbj3EPNvNV5TJ8qeFg
+	 QZFnoXr7Qfy9Vx0y4E3BQoFyMz/Md2hRCBOFWjiHN8oWD/O4dJZC0U0zsf2xdmzMsFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=edDRgpUs;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4676E606A31D
+	for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 08:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4676E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=edDRgpUs
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so2078465e9.3
+        for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 00:57:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rootsys.at; s=google; t=1796893034; x=1797497834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=22CYXVR0FuSWVuOz1LCimtk3QVZTi2EhdTj3ilqk4Ok=;
+        b=edDRgpUsM6sFcG+SU2uTmzg21o0BSjhPCMhHuTyR59aLt6o4rB1qHOgdb3Q+haeIp5
+         t4Ox+lPI38zaVMx325vy41smI85rmA2DlanWzlixhGgBF5Dd09oAPbV+LUxIXc6KDEW2
+         JyHZfPvGT9qWdswb57fA/o6993pIWwtY4kNVHFRvyGKPRxr4M5Hfdh8NPe5aKCBKhgMb
+         bsNMRhJ3srmgeB8JpKWLY9sX49Ot8iPlErfe2n5KcYrthRVgljX4bV/mV4CWDVLLH8/3
+         zL+wClll/dgLEclNIFKuJ3SYXFbEdrdGcoCL5FbqPPbu2VLPOjl/JtNkZkflY8XWN66F
+         DojA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796893034; x=1797497834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=22CYXVR0FuSWVuOz1LCimtk3QVZTi2EhdTj3ilqk4Ok=;
+        b=hYAMpYuW4l0JOcNhCcAPkX9Fdbh5C045vqCI2voc7xou3naPdOISvDKWmeWdSvNDrY
+         3Mo8LhiDk+zs42oHSPkbUi/5rHLUB3n/8ZY8Tugbz9I/rJlV7cCLu9qpXtEo4Nx3cJh3
+         o0JFrv2Qi3LCZSY+NQhgNm2OwpeVAv9hwIQJEQY0DT+Wo8hB7XfRrGGmECfqoCLh1eM5
+         UaUi3DxL9FtDwZwA8dk2FHAinpMHXnR2EPJqJwQtm4AL7iDvNKfh+ZrLA48Us2S6CoxN
+         BrOLLo2ARGNBqWeviu98+FoD8CBNVFxC8JmES9uO8qAo5BOTE4fuPA/sAJNmQ5oh5DEy
+         ccPg==
+X-Forwarded-Encrypted: i=1; AL+hErFqR5DCR+0JgYoDoZ92xIFt2m8aH87qHQTcFnAawD6D72hz91X6+8CjlHjQpA9K4LmTYInclB9GZCQK@vger.kernel.org
+X-Gm-Message-State: APuU4Z82KNYJ73YQdBQf+jJAyBacGvWLSDlEoZuaaPfxXKqJjSngApEp
+	trEW8/WyvM11TlQgderY/uxB8+T1Y/lHgLkd3CaPFX/G4N7ty8aVqZYp0j3myPvfIcKs
+X-Gm-Gg: AZFdTZeGOOGNOkiiFQJ26FwcQAvZnmzf36e+EURE6vZa0iteQUUbDTLGF6X7O/WuL+u
+	dHJebNHFj8e312f8eEbEXhYBZjApfSRpLTcRovtOSh5m7mtY5DEEaJz9yOwbVYMHJaYp7N3NBfU
+	bnZN1dc4in6bEVY9i+LDn7TToUgVqvZehFenIL4MHappniv/31a5WMwIMAlbQXR7f9b2Cp3CsE7
+	pWJhL7kkG0QjEXJ7FigliULN/daeTrC6kx/HsDzmxnPxZmg7EreRVYlJjtPL5mPm5qClse0peG8
+	HRe0ZlEcLWV4j9bn284lZWvP33z2pTKrRI3UPwTL9IykVmyDeH6/S0E3bV/UVGsoWVnI0a37VE7
+	Q8pfq+Iqb+DWLmHw3aN70uvlP95jh3+OQ6jpnWO3DS+uhCxjdAboGVvVAs6dIqyjGZrnJCaUB4M
+	BRlz+fWuUJc4XHLSYb8fpK0QxLy06vciHkzjy2b91ZKyJodnulOSxHtbTkGG2PEyMq5M3/iUKyW
+	K6V3/zotayYFcASEUsiWM+7zkgyjd0tfS6ndVm83yQA5xPh0G5MsyZT/RS3vcwHgzJ9+YMR/qn9
+	7Q3aMgP/RLCv/FwaOqg2T1D5++ueFbUdBC20K8nuLTvZ/DOfxQJf2aUakGVJbNVZZkao
+X-Received: by 2002:a05:600c:83c3:b0:4bc:22df:90b4 with SMTP id 5b1f17b1804b1-4bc22df928bmr5838285e9.20.1796893034560;
+        Thu, 10 Dec 2026 00:57:14 -0800 (PST)
+Received: from rootsys.at (clnet-p065-070.ikbnet.co.at. [83.175.65.70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1be4dd2esm39331035e9.10.2026.12.10.00.57.13
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 00:57:14 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
+To: sashiko-bot@kernel.org
+Cc: RootSys GmbH Research <research@rootsys.at>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	linux-cifs@vger.kernel.org
+Subject: Re: [PATCH v6 3/7] ksmbd: treat a request as encrypted only for the session that encrypted it
+Date: Thu, 10 Dec 2026 09:57:12 +0100
+Message-ID: <20261210085712.21534-1-team@rootsys.at>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <sashiko-outbox-260540@kernel.org>
+References: <a590bf33e4d0bbf814ef89d99b4bc8f9c4267bfc.1796889999.git.research@rootsys.at> <sashiko-outbox-260540@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -104,25 +99,16 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
+From: RootSys GmbH Research <research@rootsys.at>
 
-That is an insane Cc/To list...
+Right, the session slot is released in ksmbd_session_destroy(), and
+with work->tr_sess holding the last reference that now happens after
+ksmbd_conn_write(), so a client at max_sessions_per_connection that
+sets up a new session as soon as it sees the LOGOFF response can get
+STATUS_INSUFFICIENT_RESOURCES.
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+The next version drops work->tr_sess in __handle_ksmbd_work() together
+with work->sess, before the response is written; the put in
+handle_ksmbd_work() stays for the paths that return early.
