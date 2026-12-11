@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997913;
-	b=j+6+2+OzMIdMZXFyh1eUuCslBYP3MNTvmfzfJiDTG3N78lMgJQKtM5ef3IBXMIwzTjtq
-	 4s+HFi8Ru7VJuM/5UpLrBr91wJ/JrUnoAfI/8ZNFcAI+bhDklKh9JiQ/GfHlU/uQQq7ht
-	 2iG+u5WzuskeH9rIfD6xkzogzpHNpmowDUiSpW+qcd82TLSxYXDh+D5Oe1OLJHCa6TzN5
-	 MiROO6GQt2erlSTHArOuc5i1OszBfRfKWbcrqpkq2hW9R+LqOibHzEII+tM69pJ3e6haM
-	 yRSzUuel5ATzV+klK97XJGs8UXFnyrx8BloHUwHvzN/k+aHVR6lcP5wKYFPW2gFWQXA==
+	t=1796997959;
+	b=SfyqCZLydSNwAwsypwEjlpDc+0KVoDHHpq7Yjbh/3lTxMe+z6826FBPz2m+IGS8dtmcq
+	 xpZ7mo+ykaP8dLPtQ5JfnXclX2tB5mjBUzKjOC2ycqF8Ygqx2VcTddch2NCWVYMPxZ/xT
+	 uCPZxcqqeRgnG8tycd4pcj4+3WJ6le6TPyzThaLilzQIP6RQoI22JxPP4t2kXIbDYDhzD
+	 tmk9srIR/HFobLxnh5mXXXazSz0/MDIHNXkssAyMMGhpbTjvZBfS3cK9mmgGWHN4e+vGC
+	 i1J2tp0ZP6vNiEbp8/kf0WzwCV0cn9b9jrD2lbH7C47UrOSycthK/YdqE0Gi7dIHgIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997959;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=w2TISi9zAzeevFQ1VylnFu1RgjXtzRdgUWBplEPNQRg=;
-	b=NihkpyNIwieIs5JnLB7zRxe7QKPMKEVNGWY7cwWJuqd5UQhW5c6bJjAc4UQWmSoEjy9p
-	 wkTq3PfUXZUqOpQSO8ae6UU3Ljr2gpzju8A55t4DnMfBxOGl/Bh0uFOV4l0TrgTxZzmKJ
-	 Ycq8BvJHX8wLfzh5Uk95Sg5XKINhTy2DbAtfz6QAOKa9jTl8xxd4MhgVtzOPa5r7vp0qd
-	 tRcXrxaI06team49Qrwmr4pYSgjrcw5GSIwYL7ZBX5Wf+zTJBvzRl7Fj58a+rUYVPZqLs
-	 myL6FgQSGAb7AKeE+kLlzP6y0Bu9jWYvEbEDmJjRY8clVzVJtknczFtjJLgc+6cnDFQ==
+	bh=unzp1tVlqGoursbSpBU01RmPAaj+gh07R/V6O6zs084=;
+	b=pBqKq7YCQCVzlg5/Pr069HvjUwij+bK7uYtWMi/HIPMR/GuXc9h2aVBoBjj2I19HIl9L
+	 mmC1QWxT0BBtgJStN0i8BZxX2aLQvGIY/96W1YcNxdBLp5PScbQdEmgVfumww66oYjCea
+	 +15tvJdU2/OsFejxvP5Ovo9JacAAIFHP45wqF32H59gbx1oxSgrWhHZ9wFwWOu32Zrkjb
+	 Md/+Xx41K8BlhNSQdh/yxjBzAu3/r9kxW5Lo0VEwgMttSVqnKbkYNKEW7kR1Tt01rDLU4
+	 2zFyeS0/T3+l624DLWHEaE9aspepnKQCjyCc+WqLx8uYpVUJzLJadjeCRniVQhgKY6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8wlUxZ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJNpuP1q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7CE606A31D
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 14:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594F4606A335
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 14:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8wlUxZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB751F0092B;
-	Fri, 11 Dec 2026 14:05:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJNpuP1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217E31F00A07;
+	Fri, 11 Dec 2026 14:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997912;
-	bh=w2TISi9zAzeevFQ1VylnFu1RgjXtzRdgUWBplEPNQRg=;
+	s=k20260515; t=1796997959;
+	bh=unzp1tVlqGoursbSpBU01RmPAaj+gh07R/V6O6zs084=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=N8wlUxZ8clRSNbmQKzF5rmgFc2zRvDQMwfWVbqhz7YhakscEcfvdDcHIksGV1FW5Y
-	 piiXfmdmjonR8lapwYVpHpBcWWwNcejjXsFtKjrp7bhuRw5bwd1LhazIiQHuBVysPr
-	 kOlRJ6Aha4WE2BAddUo9lOTUkQqyt934cp5hCA0td2OAjXcO8m/8rsCq5Y5cIfmO1j
-	 IlKx2KyCg6Qlg9BprzLp8eQ8pZ6+gmwF0SZX9DYr5dspf7tUiLTEKrNQg+CqSaT4HP
-	 +7KVVmiiVktFqfU+dpnRRt01jSQnwt20tHVJLxdVVnT7OslSni2eJawWaDTVzLTVOy
-	 p4MWkLcvRznhA==
-Message-ID: <sashiko-outbox-263607@kernel.org>
+	b=YJNpuP1q6+xubDuuJkpQhyUUJUFmsdTvD6CErK8qabR5qCC3FaPGxss6e9QLukxCn
+	 E5SoIyAO3f10KXBFa4ccIbHFs7r9vzb/UVCq9Ldu7vlrtNMI98XNyr35G2QMf6Dlvj
+	 vTZ7rRJuQ4jRjtPUo+3GU3TibleagGsSYuy7XElKtwSOA33FWtQdMM/J38ibOela6D
+	 I2EHa0ByfP41f9yKN4JHeSjUXgu3zFKurX8AlzNnMxNo/ni6hY8o072xnJDqNAHaru
+	 aD51iHsWy+ZSR5Ni2B/GZbTr/ZxSh0EhLwnBz1Xyri/nm9YEVTVcXqceGFIbHP0eAw
+	 I1EDIHsxiV+gg==
+Message-ID: <sashiko-outbox-263613@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 13/18] smb: client: soft mounts only wait until a
- reconnect attempt failed locally
+Subject: Re: [PATCH v6 08/18] smb: client: don't let cifs_call_async() clean
+ up after a handled response
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <34b055e73b009190a47eead562675f3ce0365586.1796995435.git.metze@samba.org>
+In-Reply-To: <28c077d7c1c944b444aaeec021f44282b4cddef2.1796995435.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
- <34b055e73b009190a47eead562675f3ce0365586.1796995435.git.metze@samba.org>
+ <28c077d7c1c944b444aaeec021f44282b4cddef2.1796995435.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,79 +60,95 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:05:12 +0000
+Date: Fri, 11 Dec 2026 14:05:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: cifs_reconnect_error_is_local() misses -EINVAL from
-  __inet6_bind()
+- [Medium] smb: client: __cifs_call_async() lacks reconnect when
+  handed_over is true
 --
 
-commit 3e792ba9bba1692fe8bd95750d6c243740af00d4
+commit 2fba78a620513e610e1f55a71a00d0f23ee7bcec
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: soft mounts only wait until a reconnect attempt failed locally
+smb: client: don't let cifs_call_async() clean up after a handled response
 
-This commit counts reconnect attempts that fail due to local errors in
-server->reconnect_local_failures and wakes server->response_q so that
-requests on soft mounts stop waiting instead of blocking for the full
-reconnect timeout.
+This commit takes an extra reference on the mid in __cifs_call_async()
+before queueing it and checks cifs_mid_handed_over_locked() after a
+failed send, returning 0 instead of deleting the mid if another thread
+has already found or dequeued it.
 
-> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-> index efbd67fbb59a3..2604402e6e237 100644
-> --- a/fs/smb/client/connect.c
-> +++ b/fs/smb/client/connect.c
+> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+> index 04e1e0f668e85..4f1f912178194 100644
+> --- a/fs/smb/client/transport.c
+> +++ b/fs/smb/client/transport.c
 
 [ ... ]
 
-> +static bool cifs_reconnect_error_is_local(struct TCP_Server_Info *server,
-> +					  int rc)
-> +{
-> +	switch (rc) {
-> +	case -ENETDOWN:
-> +	case -ENODEV:
-> +		return true;
-> +	case -EAFNOSUPPORT:
-> +		/*
-> +		 * E.g. IPv6 is disabled and the server's name resolves to
-> +		 * an IPv6 address after a DNS change.
+> @@ -781,19 +815,55 @@ __cifs_call_async(struct TCP_Server_Info *server, s=
+truct smb_rqst *rqst,
+
+[ ... ]
+
+> +		 * A mid that was only looked up, e.g. for an interim
+> +		 * response, gets its callback when the connection is
+> +		 * reconnected, which always happens after a failed send
+> +		 * of a request that reached the server.
 > +		 */
-> +		return true;
-> +	case -EPERM:
-> +		/*
-> +		 * A cgroup BPF program for connect or bind denied it, ICMP
-> +		 * errors never map to -EPERM.
-> +		 */
-> +		return true;
-> +	case -EADDRNOTAVAIL:
-> +	case -ENETUNREACH:
-> +	case -EHOSTUNREACH:
-> +	case -EACCES:
-> +		/*
-> +		 * These also come from ICMP errors of a router on the
-> +		 * way, or -EHOSTUNREACH if the server doesn't answer
-> +		 * ARP or neighbour discovery, e.g. while it restarts,
-> +		 * and -EADDRNOTAVAIL if no local port is free. They are
-> +		 * only local if there is no usable route to the server
-> +		 * here, e.g. as the source address is gone.
-> +		 */
-> +		return cifs_server_route_missing(server);
-> +	}
+> +		spin_lock(&server->mid_queue_lock);
+> +		/* the reference of the request and ours */
+> +		handed_over =3D cifs_mid_handed_over_locked(server, mid, 2);
+> +		if (!handed_over)
+> +			__delete_mid_locked(server, mid);
+> +		spin_unlock(&server->mid_queue_lock);
 > +
-> +	return false;
-> +}
+> +		if (handed_over) {
+> +			rc =3D 0;
+> +		} else {
+> +			revert_current_mid(server, mid->credits);
+> +			server->sequence_number -=3D 2;
+> +			release_mid(server, mid);
+> +		}
+>  		cond_sock_shutdown(server);
+>  	}
 
-[Severity: Low]
-Should cifs_reconnect_error_is_local() also handle -EINVAL?
+[Severity: Medium]
+Can this leave mid stranded on server->pending_mid_q if smb_send_rqst()
+fails without signaling a reconnect?
 
-When both dstaddr and srcaddr are IPv4-mapped IPv6 addresses and
-net.ipv6.bindv6only is enabled, generic_ip_connect() -> bind_socket() ->
-__inet6_bind() fails with -EINVAL before kernel_connect() is reached.
+Several error paths in smb_send_rqst() return an error while leaving
+server->tcpStatus as CifsGood and server->need_sock_shutdown false, such
+as __smb_send_rqst() returning -EAGAIN after a send timeout with
+total_len =3D=3D 0.
 
-Because -EINVAL is not matched here, the bindv6only check in
-cifs_server_route_missing() is bypassed and soft-mount requests fall back
-to waiting the full 10-second reconnect timeout.
+While CPU0 is in smb_send_rqst(), a peer can send an unsolicited
+STATUS_PENDING frame for the sequential MessageId:
+
+CPU0                              cifsd
+__cifs_call_async()
+  list_add_tail(&mid->qhead, ...)
+  smb_send_rqst()
+                                  smb2_find_mid()  /* refcount =3D 3 */
+                                  cifs_read_from_socket()
+  returns -EAGAIN (no reconnect)
+  cifs_mid_handed_over_locked()
+    /* refcount > 2 -> true */
+  rc =3D 0
+  cond_sock_shutdown()  /* no-op */
+  release_mid()  /* refcount =3D 2 */
+                                  cifs_handle_standard()
+                                    is_status_pending() -> -1
+                                  release_mid()  <-- mid stranded
+
+Because is_status_pending() runs before SMB2 signature verification and
+returns -1 without dequeuing mid or running its callback, mid stays on
+pending_mid_q with credits held and the netfs subrequest hung as long as
+the peer answers SMB2_ECHO.
+
+Calling cifs_signal_cifsd_for_reconnect(server, false) in the handed_over
+branch before cond_sock_shutdown(server) would ensure a reconnect always
+runs to complete any looked-up mid.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796995434.gi=
-t.metze@samba.org?part=3D13
+t.metze@samba.org?part=3D8
