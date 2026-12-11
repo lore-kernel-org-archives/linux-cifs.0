@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998377;
-	b=GRKeoyaJiB9McryJ9AixNkmFsj7Gr6qhqJaIgenMAgXcBMmqxeXrpui0t9vyc1OxdM/V
-	 i0082DevNZRNu4MQBndyF5fGMDEJql3QO7Ap9KRVrSiJtN4lrX7nlIB1iBloj8nPPmZbi
-	 eydVgIoHrKkX48SWYkweNzc9uJNi3MZmG1a+KgNuGl/p0bQO+x5xcbz+PRuehntsBBOX3
-	 k5zZ594cLoFUx9sDoVJBpa3h928MMwtfXdbuUiFwrJYAYF7QIX8uyRW2mOfZIhc6+5Zcy
-	 I8q0+pIYvml5swZBAQu4fYH9IjHkH+reZpmQ1CS/T8HGDT3C8RFJwiMN6jBY+ScfBqA==
+	t=1796998610;
+	b=FBy3b43FmiWE5ON65ceuOgt6xb+PgONYKHiU1AlJE8pPVwoIysFnyawpoL5/LXwUxyPg
+	 Ea+H/xzNoXRpEMFRClgYmsMFxGq229dsa7xEkb+uReAbxWQHfef3rwXGyjapz3q4WKeSH
+	 DuNGIosXIhf0LVm0s3Po8iMqJJFvPAd4T8lDZDrE7wK7hmMMqFJZfvJLX2lsPPsFquO2N
+	 EObksniT0OevOxrr7gOBogfKU1DIYgjx+lMRg2n9xU9mgb+IJrJJWPmLb62XdT5ZCZBOq
+	 Svab9ub08kazeEmfITn3xdjuSDMKGpdVw3l5WIM8iCkLAzELleI2SNInG1Mnb3PbuOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998610;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AoMeP/bNxciprvZbrN+Tp6AerXo4OsErHzopAd916v8=;
-	b=IYULBryzt/SQ0w8yeXhPhSdahT9gqaaNllUuZz+Z3mjUl/3zxlphOfxmsMmvXGL/YhBA
-	 uaiU524Bp8D3a5oJJ9DZX/ie6GDl55kPdpiuKW24hnpQWF50qEimHJ11EVAVdETUbcUgv
-	 0nWolN51ExJ+RAzbUyPBvJ1QyxzUCNqygEmgZo3HcH0iaBLseGyP7PRi2Vk8lRWMWYx6m
-	 JRt9h/5CUaUAAa2+9Q9IRalqFSSF4tZsZicfJS4NjHAzDNwxagAb3sMIQjT390SXDT8ER
-	 9QgG8wPaRCqufsddHNoLs/RJeSd0YWxoT6GlyGoLGACHdpPBtWxnQehT6dly2esGxvw==
+	bh=M0zUV6J4QnNI7qRThug8/Szsdr91VMqlVyr0uqv3Yu4=;
+	b=iVUwgS7w41pCi2VyLErOgLwx+NlQZwGPqW8Po1tq2CHXJ4ygO6EGW8ZbewCRuJzOTUzB
+	 TMAOIOCamhd+z+6fT4OB1NKujSnubnS2qQAA98XDFFXC0rvDF6yflXpuh0I0/5sdo5Kz6
+	 2kcWIFPDqygwMLYxV5iRfD+d/wPbTXaem7JVK2CSfEDAsK1XB9YYWLJCFCNzEi3HJM0FH
+	 tLFRs8oRKCsHigTDw9r58tkg7p4JzflOqtraxRoJ+wC3OCtN+HVhlwcHNSDEFeFbang2o
+	 UhtwGtRarlz9hMUm7fcenuD5kCrigOhsKa5x591JNN7wcyV8ahzs0fG/63PZKZp9nJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkVpfsQH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdxseTjo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8532D606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 14:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FB5606A330
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 14:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkVpfsQH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166021F0092B;
-	Fri, 11 Dec 2026 14:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YdxseTjo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634531F00A10;
+	Fri, 11 Dec 2026 14:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998377;
-	bh=AoMeP/bNxciprvZbrN+Tp6AerXo4OsErHzopAd916v8=;
+	s=k20260515; t=1796998610;
+	bh=M0zUV6J4QnNI7qRThug8/Szsdr91VMqlVyr0uqv3Yu4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=MkVpfsQHaV04LVp39swhYG9zUM39jaNf8UQbaYQ+iPz7wO949mUg+wD7xf83f4CTd
-	 5S7xIEQkAqHaZ8Bv+gqlHCMdYqHMmo/3sQXGnPEhmlM62v7cGq2/qCLoNBfiHW06CF
-	 dluFFqcwI+cQyfWlYSg1BcuQCUZ7KrT+Z10mWuMEIYYV08+kx8oD8Kq/fk1lzwCiQe
-	 kFIl5DzJaAHFyRaJ8B2sJnGBRcmek9t0/2jhfr2T35ezuXsfSCrvAk8UFAaesgwrHY
-	 dgL9vRSJcbGkOphAMTq4muqHoZhKLnpvaOvS9pVDXViIf+ri/7B3BzhngW2lSeQm2J
-	 JcmhPHt04ijgA==
-Message-ID: <sashiko-outbox-263633@kernel.org>
+	b=YdxseTjoXW76zEOzkejPY3uMk6xGsz+QZHl7/bu9Qmh6+BfPtIu0LbPmhi7B0Znjb
+	 d4jZk+23C4zKNw9wz1A5HMJ4C650kbP0gVFP4+k03OF+M/4f8B1g4HHu2OGkmfOR+o
+	 HEimVm7Mx8CYAxQgA5R7UPGQDDvppokNs+u0ZlRRb7H1Fi2Zv6s9mdZsEINyFY4Z81
+	 Oo3Cq4GylHfbT2BJsDVs1b+Apqj/T9HtYdESOmHUM8873MIdmV3MPsTPhZpyY661Vb
+	 5JIMMj3gEtY3AIxNz2UYq6961QHr9TbyTzXfg8sqsIXan1Kg9XB2iwoWjaYvNqDm+l
+	 thzuJfrOC/RTw==
+Message-ID: <sashiko-outbox-263643@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 16/18] smb: client: don't release the transport under
- a sending request on exit
+Subject: Re: [PATCH v6 17/18] smb: client: don't let compound_send_recv()
+ clean up after a response
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <2684e5345512fd4a15d789f294dfb2c91c1c0952.1796995435.git.metze@samba.org>
+In-Reply-To: <6835f5eb463474b4312d2c1b372dac9fe86992c1.1796995435.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
- <2684e5345512fd4a15d789f294dfb2c91c1c0952.1796995435.git.metze@samba.org>
+ <6835f5eb463474b4312d2c1b372dac9fe86992c1.1796995435.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,183 +60,152 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:12:55 +0000
+Date: Fri, 11 Dec 2026 14:16:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] smb: client: smb_send_kvec() skips fast-fail on CifsExiting
-  during exit
-- [Low] smb: client: missing Fixes trailer for dc96f01d54cc in
-  cifs_check_receive()
+- [Medium] smb: client: CIFS_NO_SRV_RSP handed-over error path leaks
+  in_flight and warns
+- [Medium] smb: __compound_send_recv() clears rc on handed_over mid
+  without reconnect
 --
 
-commit b2cbcd2d7c6ed4d112e88ae747f648844310c551
+commit 551074ccabb74b2b4d7c84f6bb9ccc1ad04bcebd
 Author: Stefan Metzmacher <metze@samba.org>
 
-> smb: client: don't release the transport under a sending request on exit
->
-> clean_demultiplex_info() releases server->ssocket and destroys the
-> SMB Direct connection without cifs_server_lock(), after just giving the
-> requests 125 ms to exit. But the senders use the transport under that
-> lock: __smb_send_rqst() and cond_sock_shutdown() use server->ssocket,
-> smbd_send() relies on server->smbd_conn not being destroyed while the
-> lock is held. A request that already passed the status checks can still
-> be sending, e.g. blocked in sock_sendmsg() for up to the send timeout,
-> when the server goes away, e.g. on umount or when a channel is removed:
->
-> CPU0                              cifsd
-> compound_send_recv()
->   cifs_server_lock(server)
->   __smb_send_rqst()
->     smb_send_kvec()
->       sock_sendmsg(ssocket)
->                                   clean_demultiplex_info()
->                                     msleep(125)
->                                     sock_release(server->ssocket)
->                                     server->ssocket =3D NULL
->     tcp_sock_set_cork(ssocket->sk)  <-- use-after-free
->
-> The same happens with smbd_send() and smbd_destroy().
->
-> Release the transport under cifs_server_lock(), like
-> cifs_abort_connection() does, which waits for a request that is still
-> sending. But such a request may wait until the connection breaks: an
-> SMB Direct send for send credits, which can take minutes, as cifsd no
-> longer processes the received messages that would grant them, a TCP
-> send for up to the send timeout, again after each partial progress.
-> So disconnect the transport first with the new
-> cifs_shutdown_transport(), which wakes up such a sender, before waiting
-> for the lock.
->
-> For SMB Direct it uses the new smbd_shutdown(), which holds the
-> smbdirect socket via a reference. For TCP it calls
-> kernel_sock_shutdown() on server->ssocket, which is safe, as only cifsd
-> changes it once the server is visible (see below), under
-> cifs_server_lock(), and the other callers hold that lock.
->
-> The reconnect has the same problem: cifs_abort_connection() took
-> cifs_server_lock() before the transport was shut down or destroyed, so
-> it shuts it down first now as well, the extra shutdown in
-> cifs_tcp_ses_needs_reconnect() right before isn't needed anymore.
-> cond_sock_shutdown() only shut down a TCP socket, so a failed
-> smbd_send() that left the connection up didn't trigger the reconnect,
-> it uses cifs_shutdown_transport() now as well.
->
-> A send that fails as the transport was shut down on purpose isn't
-> logged as an error anymore, if the reconnect or the exit was started by
-> the time the send failed.
->
-> SMB1 reconnected from cifs_check_receive() after a failed signature
-> check, mostly in the context of a request, which could replace or
-> release server->ssocket while cifsd still used it without a lock, or
-> create a new socket after clean_demultiplex_info() released the old one,
-> which nobody would release. Let cifsd do the reconnect instead, like for
-> all other errors, by marking the server for a reconnect and shutting the
-> transport down with cond_sock_shutdown(), which doesn't shut down a new
-> socket, if cifsd already reconnected meanwhile, so that only cifsd
-> changes the transport.
->
-> The 125 ms sleep, which only gave the requests time to stop using the
-> transport, is not needed anymore. cifsd now waits for every holder of
-> cifs_server_lock() before it releases the transport, also e.g. for a
-> DNS upcall of the DFS target matching, which is bounded by its timeout.
->
-> An iWARP connection is only disconnected gracefully, so a send that
-> already waits for its send completions still waits until the
-> connection breaks, e.g. the provider timeout if the peer is gone. An
-> abortive disconnect needs support in smbdirect, that's left for a later
-> change.
->
-> With multichannel the channel server of a request can also go away
-> while it's still sending, when the channel is removed. Together with
-> "smb: client: let in-flight requests hold a TCP_Server_Info reference"
-> and "smb: client: let cifs_pick_channel() return the channel server
-> with a reference", which keep the struct of the server alive, the
-> request no longer uses freed memory then.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: 050b8c374019 ("smbd: Make upper layer decide when to destroy the t=
-ransport")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-b2a5f33e-1077-4269-bc27-c519be418=
-784
-> Cc: stable@vger.kernel.org
-> Cc: Paulo Alcantara <pc@manguebit.org>
-> Cc: Namjae Jeon <linkinjeon@kernel.org>
-> Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-> Cc: Shyam Prasad N <sprasad@microsoft.com>
-> Cc: Tom Talpey <tom@talpey.com>
-> Cc: Bharath SM <bharathsm@microsoft.com>
-> Cc: linux-cifs@vger.kernel.org
-> Cc: samba-technical@lists.samba.org
-> Cc: linux-kernel@vger.kernel.org
-> Signed-off-by: Stefan Metzmacher <metze@samba.org>
+smb: client: don't let compound_send_recv() clean up after a response
 
-[Severity: Low]
-This also fixes cifs_check_receive() calling cifs_reconnect() directly in
-request context.  Should this include:
+This commit checks under mid_queue_lock whether any mid in
+__compound_send_recv() was already found or dequeued after smb_send_rqst()
+fails.  If so, it skips removing the mids and returning their credits,
+clearing rc to 0 so the caller waits for the responses or reconnect.
 
-  Fixes: dc96f01d54cc ("smb: client: terminate session upon failed client r=
-equired signing")
+> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+> index b00ba8857585e..cc7cdc86ba584 100644
+> --- a/fs/smb/client/transport.c
+> +++ b/fs/smb/client/transport.c
 
 [ ... ]
 
-> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-> index 7f5826ad8bb09..b00ba8857585e 100644
-> --- a/fs/smb/client/transport.c
-> +++ b/fs/smb/client/transport.c
-> @@ -232,9 +232,14 @@ smb_send_kvec(struct TCP_Server_Info *server, struct=
- msghdr *smb_msg,
+> @@ -1161,11 +1162,40 @@ __compound_send_recv(const unsigned int xid, stru=
+ct cifs_ses *ses,
+>  		cifs_save_when_sent(mid[i]);
 > =20
->  		/*
->  		 * If need to reconnect, blame it for any non-interrupt error
-> -		 * and bail out early, even if -EAGAIN;  reconnect will never
-> -		 * happen in parallel as cifs_reconnect() needs server mutex
-> -		 * (which we're already holding), so it's pointless to retry.
-> +		 * and bail out early, even if -EAGAIN; the transport may have
-> +		 * been shut down for the reconnect on purpose, which doesn't
-> +		 * need the server mutex, while releasing and replacing it
-> +		 * does, which we're holding, so it's pointless to retry.
-> +		 * The exception is ip_rfc1001_connect(), which cifsd calls
-> +		 * during the reconnect on a new socket, which isn't shut
-> +		 * down, there an -EAGAIN isn't retried either, e.g. with
-> +		 * noblockcnt it fails while the connect is in progress.
->  		 */
->  		if (unlikely(rc <=3D 0 && !is_interrupt_error(rc) &&
->  			     READ_ONCE(server->tcpStatus) =3D=3D CifsNeedReconnect))
+>  	if (rc < 0) {
+> -		revert_current_mid(server, num_rqst);
+> -		server->sequence_number -=3D 2;
+> +		/*
+> +		 * Like in __cifs_call_async(), the send may fail after
+> +		 * the requests reached the server, then the demultiplex
+> +		 * thread may already have found or dequeued a mid and
+> +		 * called its callback, which returns the credits of the
+> +		 * response. Only if that didn't happen for any of them,
+> +		 * we remove them and return the credits below. Otherwise
+> +		 * we wait for the responses like after a successful send,
+> +		 * the reconnect that follows the failed send completes
+> +		 * the remaining mids.
+> +		 */
+> +		spin_lock(&server->mid_queue_lock);
+>  		for (i =3D 0; i < num_rqst; i++) {
+> -			delete_mid(server, mid[i]);
+> -			cancelled_mid[i] =3D true;
+> +			/* only the reference of the request */
+> +			if (cifs_mid_handed_over_locked(server, mid[i], 1))
+> +				handed_over =3D true;
+> +		}
+> +		if (!handed_over) {
+> +			for (i =3D 0; i < num_rqst; i++)
+> +				__delete_mid_locked(server, mid[i]);
+> +		}
+> +		spin_unlock(&server->mid_queue_lock);
+> +
+> +		if (handed_over) {
+> +			cifs_server_dbg(FYI, "send failed with %d, but a mid was already hand=
+ed over\n",
+> +					rc);
+> +			rc =3D 0;
+> +		} else {
+> +			revert_current_mid(server, num_rqst);
+> +			server->sequence_number -=3D 2;
+> +			for (i =3D 0; i < num_rqst; i++) {
+> +				release_mid(server, mid[i]);
+> +				cancelled_mid[i] =3D true;
+> +			}
+>  		}
+>  		cond_sock_shutdown(server);
+>  	}
 
 [Severity: Medium]
-Should this fast-fail check also test for CifsExiting, like
-__smb_send_rqst() does?
+Does clearing rc to 0 here assume that smb_send_rqst() always triggered a
+reconnect?
 
-Once cifs_put_tcp_session() sets server->tcpStatus to CifsExiting, there is
-a window before cifsd reaches cifs_shutdown_transport().  If a sender
-holding cifs_server_lock(server) gets -EAGAIN during that window (for
-example with noblocksnd or after the 5-second send timeout), it skips this
-check and enters uninterruptible msleep(1 << retries):
+Several failure paths in smb_send_rqst() return an error without calling
+cifs_signal_cifsd_for_reconnect(), such as smb_send_kvec() returning -EAGAIN
+with total_len =3D=3D 0 on the 4-byte rfc1002_marker, leaving need_sock_shu=
+tdown
+false so cond_sock_shutdown() is a no-op.  If a peer sends an unsolicited
+response matching mid[0] of a compound while the send fails, handed_over
+becomes true even though no reconnect will follow.
 
-CPU0 (sender)                         CPU1 / cifsd
-cifs_server_lock(server)
-smb_send_kvec()
-  sock_sendmsg() -> -EAGAIN
-                                      cifs_put_tcp_session()
-                                        tcpStatus =3D CifsExiting
-  tcpStatus !=3D CifsNeedReconnect
-  msleep(1 << retries)
-                                      clean_demultiplex_info()
-                                        cifs_shutdown_transport()
-                                        cifs_server_lock(server)
-                                          <-- stalls on msleep()
+The unsent mids then stay in MID_REQUEST_SUBMITTED and wait_for_response()
+blocks with no timeout as long as the server answers echo requests; if
+interrupted, those mids remain on pending_mid_q and leak credits and
+server->in_flight until a later reconnect.
 
-Because msleep() does not wake on kernel_sock_shutdown(),
-clean_demultiplex_info() now stalls waiting for cifs_server_lock(server)
-(up to ~15 seconds across retries) and the sender can log a spurious
-stuck-send error.
+Calling cifs_signal_cifsd_for_reconnect(server, false) before
+cond_sock_shutdown() when handed_over is true would ensure the remaining
+mids are completed.
 
-The same happens if tcpStatus flips from CifsNeedReconnect to CifsExiting
-while cifsd is in ip_rfc1001_connect() -> smb_send_kvec() with noblocksnd,
-preventing cifsd from exiting until the retry sleeps finish.
+> @@ -1177,8 +1207,11 @@ __compound_send_recv(const unsigned int xid, struc=
+t cifs_ses *ses,
+>  	 * will not receive a response to - return credits back
+>  	 */
+>  	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
+> -		for (i =3D 0; i < num_rqst; i++)
+> -			add_credits(server, &credits[i], optype);
+> +		/* the callbacks of handed over mids already returned them */
+> +		if (!handed_over) {
+> +			for (i =3D 0; i < num_rqst; i++)
+> +				add_credits(server, &credits[i], optype);
+> +		}
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Can taking the goto out path when handed_over is true leak server->in_flight
+for CIFS_NO_SRV_RSP requests?
+
+For an SMB1 oplock break release (CIFSSMBLock() -> SendReceiveNoRsp()),
+CIFS_NO_SRV_RSP is set, so this branch still jumps to out without calling
+add_credits().  At out, cancelled_mid[0] is false, so delete_mid() removes
+mid[0] from pending_mid_q while cifs_demultiplex_thread() still holds a
+reference:
+
+CPU0                              cifsd
+__compound_send_recv()
+  smb_send_rqst() -> error
+    (sets CifsNeedReconnect)
+                                  cifs_find_mid() -> refcount =3D 2
+  handed_over =3D true, rc =3D 0
+  cond_sock_shutdown()
+  goto out (skips add_credits)
+  delete_mid() (dequeues mid)
+                                  standard_receive3() -> -ECONNABORTED
+                                    cifs_abort_connection()
+                                      (mid already gone, no callback)
+                                  release_mid()  <-- in_flight leaked
+
+Because smb_send_rqst() already initiated reconnect and socket shutdown,
+standard_receive3() can abort before calling mid_execute_callback(), leaving
+server->in_flight permanently incremented by 1.  If standard_receive3()
+instead completes before teardown, handle_mid() -> dequeue_mid() hits
+pr_warn_once("trying to dequeue a deleted mid").
+
+Gating the early exit on !handed_over, i.e.
+if (rc < 0 || (!handed_over && (flags & CIFS_NO_SRV_RSP))), would let
+wait_for_response() wait for the callback or reconnect instead of
+prematurely calling delete_mid().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796995434.gi=
-t.metze@samba.org?part=3D16
+t.metze@samba.org?part=3D17
