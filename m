@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996538;
-	b=ZwGDxbmuSLrCvAlCdSdi1ebICFuFdRJLjfjo0I2ZLZ3MkUZt5Is9dwdieUNfTvCo83en
-	 W6RGjOB5NlhHNh3vRsf+z7Nom8I6/y23XjS/ZQHSpDgUTbswOn380Xm2SFzJDbEfwUykH
-	 nZvmsw2vJ+Nx5F4FUnojLSxLuMmGh7ubjvtdUNQfgkI7hDrO3bDNhyT1Wgu5K7uq7t44S
-	 06cwYUTgpEiI8cHWAqPVEEp3+RoRjVcIFANiV3f+EalCDXMqm6t0yYNYZHqyWtvpO8PFl
-	 JRW5rfWPuZl5L5JdgNTpyVX1wI5nHJuAPYC4heBB+U5py1MpMNISytWiC/ekEhTgwPg==
+	t=1796997913;
+	b=j+6+2+OzMIdMZXFyh1eUuCslBYP3MNTvmfzfJiDTG3N78lMgJQKtM5ef3IBXMIwzTjtq
+	 4s+HFi8Ru7VJuM/5UpLrBr91wJ/JrUnoAfI/8ZNFcAI+bhDklKh9JiQ/GfHlU/uQQq7ht
+	 2iG+u5WzuskeH9rIfD6xkzogzpHNpmowDUiSpW+qcd82TLSxYXDh+D5Oe1OLJHCa6TzN5
+	 MiROO6GQt2erlSTHArOuc5i1OszBfRfKWbcrqpkq2hW9R+LqOibHzEII+tM69pJ3e6haM
+	 yRSzUuel5ATzV+klK97XJGs8UXFnyrx8BloHUwHvzN/k+aHVR6lcP5wKYFPW2gFWQXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996538;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Yctd2tfzJKxqpt011qJgl9cICVT+Fx10IIVxlV0rn+4=;
-	b=Sv6OKTzsO9sU+7mpFccnxfENeFw8DysYt/BjAIuKaRfoJk7LGYmjTadaEzwPU9oLAPSm
-	 t9rlDVQg3Sl32JJ2+hnTreBJ9LrGDGLaXYUzUSwjxIt9ySNmWe8Dvk65G4C2zS9kbTPYm
-	 LzqUTXRce//lDCRymsJax2dGVoNzcGceqpR1SqMeekhvZqSPYLCBOuz277Gn6ObLZ2IS0
-	 EYtyTaOEor0NgP3cKqxi6KscEHiC811PQNB6rVQi0u+YhCRWGMPVrNgJGb2vxx/U2oetk
-	 g88ndmx8mb+5Nx6t4eSMi4QIJcKHHz18KhrU663YJEdF9K0kbiH57niW2vqpwWI2eog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997913;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w2TISi9zAzeevFQ1VylnFu1RgjXtzRdgUWBplEPNQRg=;
+	b=NihkpyNIwieIs5JnLB7zRxe7QKPMKEVNGWY7cwWJuqd5UQhW5c6bJjAc4UQWmSoEjy9p
+	 wkTq3PfUXZUqOpQSO8ae6UU3Ljr2gpzju8A55t4DnMfBxOGl/Bh0uFOV4l0TrgTxZzmKJ
+	 Ycq8BvJHX8wLfzh5Uk95Sg5XKINhTy2DbAtfz6QAOKa9jTl8xxd4MhgVtzOPa5r7vp0qd
+	 tRcXrxaI06team49Qrwmr4pYSgjrcw5GSIwYL7ZBX5Wf+zTJBvzRl7Fj58a+rUYVPZqLs
+	 myL6FgQSGAb7AKeE+kLlzP6y0Bu9jWYvEbEDmJjRY8clVzVJtknczFtjJLgc+6cnDFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ow8zDYoi;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8wlUxZ8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937B2606A31A;
-	Fri, 11 Dec 2026 13:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7CE606A31D
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 14:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ow8zDYoi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=Yctd2tfzJKxqpt011qJgl9cICVT+Fx10IIVxlV0rn+4=; b=ow8zDYoiPCyVZeKKSZ4+QE+Lui
-	px318v/246QuEnTsjOiAZBzA2vq3iIxVZnBHRkFf6vjN3jaC0oEwv62I6TCGrZJxvfEYhdkxCr+Wy
-	MDQYP6IKnuYxaJXlYD1s+TnDoFVAl+8wQv+O+6cGWITCJ4wr4gJRMVSrKBlHg08mFXjwIKOkU0LaU
-	GTwtH/2isBWXtusI7s3VU0hJRRAL3PZFrLaYB3ek1UteQZoCm0ArcNcABdwlgnkvPXsgnLB+118m4
-	gG8ysUOOPV79m11hNS5XIL061LzzOV3N64RCdtN7rkgp/xgBksSMnsS11N7cAAybZAzzDMM5dvnJG
-	VsQr2Ps2DmgoRSGSjbtSBCNmZDFljZUhkdV/PqhSHtvuDA/2C7sPgBeCWIk9Wluv1tqeACWxBVG9U
-	Wm498jq8Lw4lcwsmC/B9GpNqL040hcSmfyczkM59EaT82WVkDwNMpaekzsc5aMIfgi3qdm1ULBoV4
-	79Q71Rets48Hek+QEy3Oyz3j;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xc0sz-00000002Dgq-0RMI;
-	Fri, 11 Dec 2026 13:42:10 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 18/18] smb: client: don't read from or reuse a failed socket
-Date: Fri, 11 Dec 2026 14:39:54 +0100
-Message-ID: <9a27b492e8f7d6b75491fbbff536f47028056755.1796995435.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796995434.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8wlUxZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB751F0092B;
+	Fri, 11 Dec 2026 14:05:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796997912;
+	bh=w2TISi9zAzeevFQ1VylnFu1RgjXtzRdgUWBplEPNQRg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=N8wlUxZ8clRSNbmQKzF5rmgFc2zRvDQMwfWVbqhz7YhakscEcfvdDcHIksGV1FW5Y
+	 piiXfmdmjonR8lapwYVpHpBcWWwNcejjXsFtKjrp7bhuRw5bwd1LhazIiQHuBVysPr
+	 kOlRJ6Aha4WE2BAddUo9lOTUkQqyt934cp5hCA0td2OAjXcO8m/8rsCq5Y5cIfmO1j
+	 IlKx2KyCg6Qlg9BprzLp8eQ8pZ6+gmwF0SZX9DYr5dspf7tUiLTEKrNQg+CqSaT4HP
+	 +7KVVmiiVktFqfU+dpnRRt01jSQnwt20tHVJLxdVVnT7OslSni2eJawWaDTVzLTVOy
+	 p4MWkLcvRznhA==
+Message-ID: <sashiko-outbox-263607@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 13/18] smb: client: soft mounts only wait until a
+ reconnect attempt failed locally
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <34b055e73b009190a47eead562675f3ce0365586.1796995435.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
+ <34b055e73b009190a47eead562675f3ce0365586.1796995435.git.metze@samba.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -75,111 +60,79 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 14:05:12 +0000
 
-If the server answers the NEGOTIATE with an RFC1002 negative session
-response, is_smb_response() calls cifs_reconnect_once(). If its only
-reconnect attempt fails in kernel_connect(), generic_ip_connect()
-released the socket and set server->ssocket to NULL, the server stays
-in CifsNeedReconnect and cifsd continues to read from server->ssocket,
-so sock_recvmsg() dereferences NULL. The same happens, also for SMB
-Direct without server->smbd_conn, if a failed read of an encrypted
-response made cifsd reconnect, the reconnect stopped as the server is
-exiting and receive_encrypted_read() then discards the rest of the PDU.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] smb: client: cifs_reconnect_error_is_local() misses -EINVAL from
+  __inet6_bind()
+--
 
-Let cifs_readv_from_socket() reconnect instead of reading, if there's
-no transport.
+commit 3e792ba9bba1692fe8bd95750d6c243740af00d4
+Author: Stefan Metzmacher <metze@samba.org>
 
-If bind_socket() or ip_rfc1001_connect() failed, the socket was kept,
-bound or connected, and the next attempt reused it, so that
-bind_socket() failed with -EINVAL again and again with srcaddr=, or
-kernel_connect() with -EISCONN. Release it like after a failed
-kernel_connect(), which is safe now.
+smb: client: soft mounts only wait until a reconnect attempt failed locally
 
-Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
-Fixes: a9f1b85e5ba8 ("CIFS: Simplify ipv*_connect functions into one (try #4)")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/connect.c | 33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+This commit counts reconnect attempts that fail due to local errors in
+server->reconnect_local_failures and wakes server->response_q so that
+requests on soft mounts stop waiting instead of blocking for the full
+reconnect timeout.
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 75242f9ef3e3..7460cdbfadb5 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1033,7 +1033,21 @@ cifs_readv_from_socket(struct TCP_Server_Info *server, struct msghdr *smb_msg)
- 
- 		if (server_unresponsive(server))
- 			return -ECONNABORTED;
--		if (cifs_rdma_enabled(server) && server->smbd_conn)
-+
-+		/*
-+		 * A failed attempt of cifs_reconnect_once(), see
-+		 * is_smb_response(), or a reconnect that stopped as the
-+		 * server is exiting, after which receive_encrypted_read()
-+		 * still discards the rest of the PDU, leaves no transport
-+		 * behind, reconnect instead of reading from it.
-+		 */
-+		if (cifs_rdma_enabled(server) ? !server->smbd_conn :
-+						!server->ssocket) {
-+			cifs_reconnect(server, false);
-+			return -ECONNABORTED;
-+		}
-+
-+		if (cifs_rdma_enabled(server))
- 			length = smbd_recv(server->smbd_conn, smb_msg);
- 		else
- 			length = sock_recvmsg(server->ssocket, smb_msg, 0);
-@@ -3776,7 +3790,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 
- 	rc = bind_socket(server);
- 	if (rc < 0)
--		return rc;
-+		goto release;
- 
- 	/*
- 	 * Eventually check for other socket options to change from
-@@ -3813,9 +3827,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 	if (rc < 0) {
- 		cifs_dbg(FYI, "Error %d connecting to server\n", rc);
- 		trace_smb3_connect_err(server->hostname, server->conn_id, &server->dstaddr, rc);
--		sock_release(socket);
--		server->ssocket = NULL;
--		return rc;
-+		goto release;
- 	}
- 	trace_smb3_connect_done(server->hostname, server->conn_id, &server->dstaddr);
- 
-@@ -3829,8 +3841,19 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 	    server->rfc1001_sessinit == 1 ||
- 	    (server->rfc1001_sessinit == -1 && sport == htons(RFC1001_PORT)))
- 		rc = ip_rfc1001_connect(server);
-+	if (rc < 0)
-+		goto release;
- 
- 	return rc;
-+
-+release:
-+	/*
-+	 * Don't let the next attempt reuse a socket that is already bound
-+	 * or connected, bind_socket() or kernel_connect() would fail then.
-+	 */
-+	sock_release(server->ssocket);
-+	server->ssocket = NULL;
-+	return rc;
- }
- 
- static int
--- 
-2.43.0
+> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+> index efbd67fbb59a3..2604402e6e237 100644
+> --- a/fs/smb/client/connect.c
+> +++ b/fs/smb/client/connect.c
 
+[ ... ]
+
+> +static bool cifs_reconnect_error_is_local(struct TCP_Server_Info *server,
+> +					  int rc)
+> +{
+> +	switch (rc) {
+> +	case -ENETDOWN:
+> +	case -ENODEV:
+> +		return true;
+> +	case -EAFNOSUPPORT:
+> +		/*
+> +		 * E.g. IPv6 is disabled and the server's name resolves to
+> +		 * an IPv6 address after a DNS change.
+> +		 */
+> +		return true;
+> +	case -EPERM:
+> +		/*
+> +		 * A cgroup BPF program for connect or bind denied it, ICMP
+> +		 * errors never map to -EPERM.
+> +		 */
+> +		return true;
+> +	case -EADDRNOTAVAIL:
+> +	case -ENETUNREACH:
+> +	case -EHOSTUNREACH:
+> +	case -EACCES:
+> +		/*
+> +		 * These also come from ICMP errors of a router on the
+> +		 * way, or -EHOSTUNREACH if the server doesn't answer
+> +		 * ARP or neighbour discovery, e.g. while it restarts,
+> +		 * and -EADDRNOTAVAIL if no local port is free. They are
+> +		 * only local if there is no usable route to the server
+> +		 * here, e.g. as the source address is gone.
+> +		 */
+> +		return cifs_server_route_missing(server);
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Should cifs_reconnect_error_is_local() also handle -EINVAL?
+
+When both dstaddr and srcaddr are IPv4-mapped IPv6 addresses and
+net.ipv6.bindv6only is enabled, generic_ip_connect() -> bind_socket() ->
+__inet6_bind() fails with -EINVAL before kernel_connect() is reached.
+
+Because -EINVAL is not matched here, the bindv6only check in
+cifs_server_route_missing() is bypassed and soft-mount requests fall back
+to waiting the full 10-second reconnect timeout.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796995434.gi=
+t.metze@samba.org?part=3D13
