@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996515;
-	b=BO5vSlYIxqRUVyo4umO/wYhNNuw12JU1pOAQCr8sS6k1ss+fuMPOkQd8eqNcylEmtcZj
-	 Ov2sPrg6q/0bn2O9iKVLt7f4LmrBono74G8tySvScmwt0ENdQPFO4PLFaf4jsBskItow+
-	 scgH8gilssedexNiaIpfcwxwJv9MplOQm6zlNiprufLQjaWvX81kJlVo+uvUTyG90qt+t
-	 XwJ8aSh7JcVm5XnBzDal81UxT1cJfk7gQwFRw/cA4WT6yH0rPo0qeNi388MNVuiYHrG9l
-	 9aPqrVFT1K9LhVRPbSXEcc4vM3XDlWRf8F/BqksZORE4u3muw1jcVeCYvSztQOEJsCQ==
+	t=1796996524;
+	b=4WnqDA60F6aY6fa8bSTm66GEWZj97eUI+Z8x9AGWacZI1KT8s/KwsKVFs3yzQ7pclhWT
+	 c0VR4pKnvnlKAs4oQaEZ7x/HMloKU/YEk9TtWlxl7Z7NO1b+vWfr1n6QbXyEltS7wnNsZ
+	 D9qeSwK/6ygg6CzX38zmDjK6MNTbxP932+bqM17KOZ0ObBGBYwJBXsDBRgIPwsBgy0w8N
+	 KnTbpduD0ne/qgP9ZlIsV0IjsnarkFlVou0P65oO2wmA9fPzchAsaHsrhc7dKECkGkMVj
+	 6iW2wNJknTAm08Hjk18Ac2JC/oxx+mVmDOwFMIDkRtPBD+U57bXqnOKPqIxnqc5RrZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996524;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UZZYjsd30hLUUFWkRsuFs6GkEVqsWst0nVP5avu+WVc=;
-	b=3C9BWFCis9SUWoP6cosTQCt9x0qe14wJfZDJzUmtDLAuCxmp7Jnx+eU2QswgBmJ59rFw
-	 Lrmc4KIix7DyS4ptjc5Tsw6Vp7q4td4rpXzc7R8X0KowvCw82H0ascciAtmKKHun9/JtT
-	 UNs63DxFqv56tazkLVLln58GIxqDilZ18cusmrbWo0TrRz0r/MxkxDZU0qLPJ1yot9kmJ
-	 P6/kUHDAYW4RIvgcc8rA9XHbCDEHZXvucKTUHMdOSXRqdLURqF+kLtDYRufY4+dRpMvdP
-	 J5GYeU+z+2SMCdKX4DKgS19gcEIzJ4+XpP9LHY+xkDYnefDbjN9B33R8XptGn0UV87w==
+	bh=u/Pgut+iR99koQn8Elts8wo4bfXkcy/DntG5xfV8x/g=;
+	b=PiGMahVH4bgfjus4eo/W3Fe/tzkln4BPU6xomgcdQ/vuvOHCQx/GHtuZ4dpl3jULuSGA
+	 iEVs/eAO7dU95ncIyqirLm7+Wgpjp5+nymLd5OaWQzgBmVCFGusIwAhrjKqUup3ylK3cr
+	 BiMvlfTZ+DXa3qT26OtiWDwOSD96Q/gXXo1ahE5TUDELHZHsGcwUvoSegYAGZVAHlnvZC
+	 EI1v1uDAMiCwpLBxBB3RnybmnGTNNfZ2N5BNbHGqbyBEFPrslVgbJkxRmKZGcNiK4iu6T
+	 uU9GQOVB0XcPVDe8ZCakj7pkL/SLlYAFauaO5qUSLu7j9VY00+EpY0ka1+zIFMoDjkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3bQsK0mf;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=SHKGU8nf;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B893606A31D;
-	Fri, 11 Dec 2026 13:41:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B893606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B87606A31A;
+	Fri, 11 Dec 2026 13:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B87606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3bQsK0mf
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=SHKGU8nf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=UZZYjsd30hLUUFWkRsuFs6GkEVqsWst0nVP5avu+WVc=; b=3bQsK0mfmIRKStKUyaKL2trBoK
-	b4P5dsG0VDFhx6poyaBF+QKr2gtAUGf+YN1urKG1nZ02l5Q4k0xLUSDRYSKx0nr3DNme+p3Jm8dFB
-	Mf/BS1734GIKLwEvLrY1RSmAsq8MilUExutzUKGtFegVzqynoHR3mR68SLeWWTufxaSZ1sc7j7Ku/
-	0GR1SfqY2Scx8OPKvc8Teqt6+UntPSZLksUNKnqdlOUqRQ8rZnJ6Pmpk3eavC5/c9/fnnnQn12cAJ
-	lAU/dLcssb6Yx+gz4owVybfqLkotk8NF9q2h28z3ohlDGwO6OcjS0qC7rAWMe9w3xMRMcMtJHv3vE
-	X7qDNRYAQxXGzn5/UKIyrgE8WgcsJJi902r+74OjAy/jD4WjDbqc6CkMljKBiIn6bPVQEPE0X6xnr
-	jwzEtI7LxzoUZv5hJ9yIyoJtrEpWpSXOXunciXaAeEG/u0PZXGeQTmp7j52zAsK2ZeeGek8xL4hYt
-	suNGXP6HN99qnOimpvRe/kBD;
+	bh=u/Pgut+iR99koQn8Elts8wo4bfXkcy/DntG5xfV8x/g=; b=SHKGU8nf8D2HQ9d5IzATNFhTqv
+	e+9SwYh5oOYyDODCrdO4fPsB516D5pVhgHpSOWEbUgc+Hnke5FJsfst37nT8j8uBnRoiteBWYG9l7
+	tmY7iZ8AFx4F2vQPOZsnnOWvddjUBLnXG601MW4tt++DSin7tgxAqZJevkPAmfQd8hhrhBM7bd+iE
+	/88c+x5jxfmumzY1VX9xZyAotzpMWTtfW+2d8XkBR22ad03F3OF3lCCbbM4FO1Ihi09Lg4F3CQi2n
+	jvqzoh8CvlulLLVC2dM4IvC2vtXTlmWKwf5lPTflSNAHlPflpssy3Ml4cQHgKPGi+pa7v74UuWj1j
+	a71oea+A72h4fHiDhSNeqUSGDrBYW4zEtBQHBCJ7iTQJtX/FqlmIQgDTPo95TuqI86hoXWr9sUq4M
+	VOw6ZrYyt3yfd5f0dHrslM3et5m8o2M4mQWqIzP2cDVbdR3pVLk6kedCDbx1DefzoRYD1hjWLETRv
+	fEW7sbnwQ3rD6V1/m1IPSua2;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xc0sc-00000002DbO-31Wd;
-	Fri, 11 Dec 2026 13:41:46 +0000
+	id 1xc0si-00000002Dcv-3Mf7;
+	Fri, 11 Dec 2026 13:41:53 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
+	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
@@ -60,9 +61,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 15/18] smb: client: use cifs_server_wait_for_exit_ms() for the replay back-off
-Date: Fri, 11 Dec 2026 14:39:51 +0100
-Message-ID: <b7aab062d81f29e6b96cddbe0ce738d4169cb1ee.1796995435.git.metze@samba.org>
+Subject: [PATCH v6 16/18] smb: client: don't release the transport under a sending request on exit
+Date: Fri, 11 Dec 2026 14:39:52 +0100
+Message-ID: <2684e5345512fd4a15d789f294dfb2c91c1c0952.1796995435.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796995434.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
@@ -77,24 +78,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The replay of a request after smb2_should_replay() backs off with
-msleep(cur_sleep), up to CIFS_MAX_SLEEP per retry. Use
-cifs_server_wait_for_exit_ms() instead, so the back-off ends once the
-server is exiting and the replay fails right away instead of
-sleeping first. The server waited on is the one the request uses,
-which cifs_pick_channel() returns with a reference since the previous
-patch, so it can't be freed during the back-off, also if its channel
-is removed meanwhile. A removed channel ends the back-off right away.
+clean_demultiplex_info() releases server->ssocket and destroys the
+SMB Direct connection without cifs_server_lock(), after just giving the
+requests 125 ms to exit. But the senders use the transport under that
+lock: __smb_send_rqst() and cond_sock_shutdown() use server->ssocket,
+smbd_send() relies on server->smbd_conn not being destroyed while the
+lock is held. A request that already passed the status checks can still
+be sending, e.g. blocked in sock_sendmsg() for up to the send timeout,
+when the server goes away, e.g. on umount or when a channel is removed:
 
-The back-off of a write retry pass is shared by its subrequests, it is
-only recorded in req->slept if it wasn't ended early, so the
-subrequests on other channels still back off. The reopen in
-cifs_reopen_file_retry() picks a channel of the session for each
-attempt, so its back-off waits on the primary server of the session,
-which exits together with the session, instead of the channel of the
-subrequest.
+CPU0                              cifsd
+compound_send_recv()
+  cifs_server_lock(server)
+  __smb_send_rqst()
+    smb_send_kvec()
+      sock_sendmsg(ssocket)
+                                  clean_demultiplex_info()
+                                    msleep(125)
+                                    sock_release(server->ssocket)
+                                    server->ssocket = NULL
+    tcp_sock_set_cork(ssocket->sk)  <-- use-after-free
 
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
+The same happens with smbd_send() and smbd_destroy().
+
+Release the transport under cifs_server_lock(), like
+cifs_abort_connection() does, which waits for a request that is still
+sending. But such a request may wait until the connection breaks: an
+SMB Direct send for send credits, which can take minutes, as cifsd no
+longer processes the received messages that would grant them, a TCP
+send for up to the send timeout, again after each partial progress.
+So disconnect the transport first with the new
+cifs_shutdown_transport(), which wakes up such a sender, before waiting
+for the lock.
+
+For SMB Direct it uses the new smbd_shutdown(), which holds the
+smbdirect socket via a reference. For TCP it calls
+kernel_sock_shutdown() on server->ssocket, which is safe, as only cifsd
+changes it once the server is visible (see below), under
+cifs_server_lock(), and the other callers hold that lock.
+
+The reconnect has the same problem: cifs_abort_connection() took
+cifs_server_lock() before the transport was shut down or destroyed, so
+it shuts it down first now as well, the extra shutdown in
+cifs_tcp_ses_needs_reconnect() right before isn't needed anymore.
+cond_sock_shutdown() only shut down a TCP socket, so a failed
+smbd_send() that left the connection up didn't trigger the reconnect,
+it uses cifs_shutdown_transport() now as well.
+
+A send that fails as the transport was shut down on purpose isn't
+logged as an error anymore, if the reconnect or the exit was started by
+the time the send failed.
+
+SMB1 reconnected from cifs_check_receive() after a failed signature
+check, mostly in the context of a request, which could replace or
+release server->ssocket while cifsd still used it without a lock, or
+create a new socket after clean_demultiplex_info() released the old one,
+which nobody would release. Let cifsd do the reconnect instead, like for
+all other errors, by marking the server for a reconnect and shutting the
+transport down with cond_sock_shutdown(), which doesn't shut down a new
+socket, if cifsd already reconnected meanwhile, so that only cifsd
+changes the transport.
+
+The 125 ms sleep, which only gave the requests time to stop using the
+transport, is not needed anymore. cifsd now waits for every holder of
+cifs_server_lock() before it releases the transport, also e.g. for a
+DNS upcall of the DFS target matching, which is bounded by its timeout.
+
+An iWARP connection is only disconnected gracefully, so a send that
+already waits for its send completions still waits until the
+connection breaks, e.g. the provider timeout if the peer is gone. An
+abortive disconnect needs support in smbdirect, that's left for a later
+change.
+
+With multichannel the channel server of a request can also go away
+while it's still sending, when the channel is removed. Together with
+"smb: client: let in-flight requests hold a TCP_Server_Info reference"
+and "smb: client: let cifs_pick_channel() return the channel server
+with a reference", which keep the struct of the server alive, the
+request no longer uses freed memory then.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 050b8c374019 ("smbd: Make upper layer decide when to destroy the transport")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-b2a5f33e-1077-4269-bc27-c519be418784
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -107,287 +173,313 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/cached_dir.c |  2 +-
- fs/smb/client/file.c       | 20 +++++++++++++++-----
- fs/smb/client/link.c       |  2 +-
- fs/smb/client/smb2inode.c  |  6 +++---
- fs/smb/client/smb2ops.c    |  8 ++++----
- fs/smb/client/smb2pdu.c    | 28 ++++++++++++++--------------
- 6 files changed, 38 insertions(+), 28 deletions(-)
+ fs/smb/client/cifsproto.h     |  2 ++
+ fs/smb/client/connect.c       | 61 ++++++++++++++++++-----------------
+ fs/smb/client/smb1transport.c | 12 ++++++-
+ fs/smb/client/smbdirect.c     | 15 +++++++++
+ fs/smb/client/smbdirect.h     |  2 ++
+ fs/smb/client/transport.c     | 34 +++++++++++++------
+ 6 files changed, 86 insertions(+), 40 deletions(-)
 
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 5e0e33d28815..43353cee215a 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -315,7 +315,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 91ed012b4972..16d0e4726eb0 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -188,7 +188,12 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
- 		}
- 		if (!cifs_io_should_replay(subreq))
- 			return rc;
--		msleep(subreq->cur_sleep);
-+		/*
-+		 * The reopen picks a channel of the session for each
-+		 * attempt, so wait on the primary server, which exits
-+		 * together with the session.
-+		 */
-+		cifs_server_wait_for_exit_ms(ses->server, subreq->cur_sleep);
- 	}
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 35276c1c2772..6e951e6e24ad 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -84,6 +84,8 @@ char *cifs_build_path_to_root(struct smb3_fs_context *ctx,
+ char *cifs_build_devname(char *nodename, const char *prepath);
+ void delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid);
+ void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
++void cifs_shutdown_transport(struct TCP_Server_Info *server);
++void cond_sock_shutdown(struct TCP_Server_Info *server);
+ void __release_mid(struct TCP_Server_Info *server,
+ 		   struct mid_q_entry *midEntry);
+ void cifs_wake_up_task(struct TCP_Server_Info *server,
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 2604402e6e23..75242f9ef3e3 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -304,6 +304,22 @@ cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
+ 	spin_unlock(&cifs_tcp_ses_lock);
  }
  
-@@ -473,10 +478,15 @@ static void cifs_issue_write(struct netfs_io_subrequest *subreq)
- 		container_of(subreq, struct cifs_io_subrequest, subreq);
- 	struct cifs_io_request *req = wdata->req;
- 
--	if (wdata->cur_sleep > req->slept) {
--		msleep(wdata->cur_sleep - req->slept);
++/*
++ * Disconnect the transport without releasing it, which wakes up a
++ * request that is still sending on it under cifs_server_lock().
++ */
++void cifs_shutdown_transport(struct TCP_Server_Info *server)
++{
++	smbd_shutdown(server);
++
 +	/*
-+	 * Only record the back-off for the other subrequests of this
-+	 * pass if it really happened, not if it ended early, because
-+	 * the server of this subrequest is exiting.
++	 * Once the server is visible, only cifsd changes server->ssocket,
++	 * under cifs_server_lock(), which the other callers hold.
 +	 */
-+	if (wdata->cur_sleep > req->slept &&
-+	    !cifs_server_wait_for_exit_ms(wdata->server,
-+					  wdata->cur_sleep - req->slept))
- 		req->slept = wdata->cur_sleep;
++	if (server->ssocket)
++		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
++}
++
+ static void
+ cifs_abort_connection(struct TCP_Server_Info *server)
+ {
+@@ -315,13 +331,10 @@ cifs_abort_connection(struct TCP_Server_Info *server)
+ 
+ 	/* do not want to be sending data on a socket we are freeing */
+ 	cifs_dbg(FYI, "%s: tearing down socket\n", __func__);
++	/* wake up a request that is still sending, see clean_demultiplex_info() */
++	cifs_shutdown_transport(server);
+ 	cifs_server_lock(server);
+ 	if (server->ssocket) {
+-		cifs_dbg(FYI, "State: 0x%x Flags: 0x%lx\n", server->ssocket->state,
+-			 server->ssocket->flags);
+-		kernel_sock_shutdown(server->ssocket, SHUT_WR);
+-		cifs_dbg(FYI, "Post shutdown state: 0x%x Flags: 0x%lx\n", server->ssocket->state,
+-			 server->ssocket->flags);
+ 		sock_release(server->ssocket);
+ 		server->ssocket = NULL;
+ 	} else if (cifs_rdma_enabled(server)) {
+@@ -359,8 +372,6 @@ cifs_abort_connection(struct TCP_Server_Info *server)
+ 
+ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num_targets)
+ {
+-	bool shutdown;
+-
+ 	spin_lock(&server->srv_lock);
+ 	server->nr_targets = num_targets;
+ 	if (server->tcpStatus == CifsExiting) {
+@@ -374,24 +385,11 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
+ 	trace_smb3_reconnect(server->current_mid, server->conn_id,
+ 			     server->hostname);
+ 
+-	/*
+-	 * Cover cases where sender tasks didn't manage to shutdown the socket
+-	 * for some reason.
+-	 */
+-	shutdown = server->tcpStatus != CifsNeedReconnect ||
+-		   server->need_sock_shutdown;
++	/* cifs_abort_connection() shuts the transport down right after */
+ 	server->need_sock_shutdown = false;
+ 	server->tcpStatus = CifsNeedReconnect;
+ 	spin_unlock(&server->srv_lock);
+ 
+-	if (shutdown) {
+-		cifs_server_lock(server);
+-		if (server->ssocket)
+-			/* Don't release it here/yet! */
+-			kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
+-		cifs_server_unlock(server);
 -	}
+-
+ 	return true;
+ }
  
- 	if (unlikely(wdata->deferred || cifs_writeback_dying(subreq))) {
- 		subreq->work.func = cifs_issue_write_worker;
-@@ -649,7 +659,7 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
- 		goto not_sent;
+@@ -400,9 +398,8 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
+  * server is exiting, cifs_put_tcp_session() wakes up response_q after
+  * setting CifsExiting.
+  *
+- * It's not interruptible on purpose, as cifs_reconnect() is also called
+- * from user processes and a pending signal would remove the delay
+- * between the attempts.
++ * It's not interruptible, only cifsd reconnects and its wait ends
++ * once the server is exiting, see above.
+  */
+ static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
+ {
+@@ -628,10 +625,6 @@ static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool local)
+ 	if (!local)
+ 		return;
  
- 	if (rdata->replay && rdata->cur_sleep) {
--		msleep(rdata->cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, rdata->cur_sleep);
- 		rc = -EIO;
- 		if (cifs_io_aborted(rdata))
- 			goto failed;
-diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
-index 133b9e1bebe8..de49cf130ef2 100644
---- a/fs/smb/client/link.c
-+++ b/fs/smb/client/link.c
-@@ -422,7 +422,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 
- 	if (retries) {
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < num_rqst; i++)
- 			smb2_set_replay(server, &rqst[i]);
+-	/*
+-	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
+-	 * in the context of a request.
+-	 */
+ 	atomic_inc(&server->reconnect_local_failures);
+ 	wake_up_all(&server->response_q);
+ }
+@@ -1414,14 +1407,22 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
+ 	 * out of SendReceive.
+ 	 */
+ 	wake_up_all(&server->request_q);
+-	/* give those requests time to exit */
+-	msleep(125);
++	/*
++	 * The senders use the transport under cifs_server_lock(), so
++	 * wait for a request that is still sending before releasing it,
++	 * like cifs_abort_connection() does. It may wait until the
++	 * connection breaks, e.g. an SMB Direct send for send credits,
++	 * so disconnect it first.
++	 */
++	cifs_shutdown_transport(server);
++	cifs_server_lock(server);
+ 	if (cifs_rdma_enabled(server))
+ 		smbd_destroy(server);
+ 	if (server->ssocket) {
+ 		sock_release(server->ssocket);
+ 		server->ssocket = NULL;
  	}
-diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
-index 6a4d9ace9ece..5b0ee2efc302 100644
---- a/fs/smb/client/smb2inode.c
-+++ b/fs/smb/client/smb2inode.c
-@@ -541,7 +541,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 1; i < num_rqst - 2; i++)
- 				smb2_set_replay(server, &rqst[i]);
++	cifs_server_unlock(server);
+ 
+ 	if (!list_empty(&server->pending_mid_q)) {
+ 		struct mid_q_entry *mid_entry;
+diff --git a/fs/smb/client/smb1transport.c b/fs/smb/client/smb1transport.c
+index 4ba3a3316288..ded475ab8fd7 100644
+--- a/fs/smb/client/smb1transport.c
++++ b/fs/smb/client/smb1transport.c
+@@ -179,7 +179,17 @@ cifs_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
+ 				 rc);
+ 
+ 			if (!(server->sec_mode & SECMODE_SIGN_REQUIRED)) {
+-				cifs_reconnect(server, true);
++				/*
++				 * Let cifsd reconnect, it's the only one that
++				 * changes the transport.
++				 * cond_sock_shutdown() only shuts it down, if
++				 * cifsd didn't start the reconnect meanwhile,
++				 * which may already use a new socket.
++				 */
++				cifs_signal_cifsd_for_reconnect(server, false);
++				cifs_server_lock(server);
++				cond_sock_shutdown(server);
++				cifs_server_unlock(server);
+ 				return rc;
+ 			}
  		}
-@@ -554,7 +554,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (retries) {
- 			/* Back-off before retry */
- 			if (cur_sleep)
--				msleep(cur_sleep);
-+				cifs_server_wait_for_exit_ms(server, cur_sleep);
- 			for (i = 0; i < num_rqst; i++)
- 				smb2_set_replay(server, &rqst[i]);
- 		}
-@@ -1176,7 +1176,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		for (int i = 0; i < ARRAY_SIZE(rqst);  i++)
- 			smb2_set_replay(server, &rqst[i]);
- 	}
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index f7a52b0d7996..671103ec38e1 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1362,7 +1362,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -1781,7 +1781,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 		smb2_set_replay(server, &rqst[2]);
-@@ -2674,7 +2674,7 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst[0]);
- 		smb2_set_replay(server, &rqst[1]);
- 	}
-@@ -3081,7 +3081,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		if (!cfid) {
- 			smb2_set_replay(server, &rqst[0]);
- 			smb2_set_replay(server, &rqst[2]);
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index eaafcc53ab68..1f6b9c69c08b 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3126,7 +3126,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index df49788d5d65..34f9db96ad78 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -411,6 +411,21 @@ static void smbd_put_socket(struct smbdirect_socket *sc)
+ }
  
-@@ -3427,7 +3427,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ /*
++ * Disconnect the connection without destroying it, this wakes up a
++ * sender that waits in smbd_send(), e.g. for send credits.
++ */
++void smbd_shutdown(struct TCP_Server_Info *server)
++{
++	struct smbdirect_socket *sc = smbd_get_socket(server);
++
++	if (!sc)
++		return;
++
++	smbdirect_socket_shutdown(sc);
++	smbd_put_socket(sc);
++}
++
++/*
+  * Copy the current smbdirect socket parameters into *sp, so each caller
+  * gets its own stable snapshot. server->smbd_conn and its socket can be
+  * destroyed at any time, so we can't return a pointer into the socket,
+diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
+index ba67bddf5907..ae8ac65fb32c 100644
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -40,6 +40,7 @@ int smbd_get_parameters(struct TCP_Server_Info *server,
+ int smbd_reconnect(struct TCP_Server_Info *server);
+ /* Destroy SMBDirect session */
+ void smbd_destroy(struct TCP_Server_Info *server);
++void smbd_shutdown(struct TCP_Server_Info *server);
  
- 	/* Back-off before retry */
- 	if (cur_sleep)
--		msleep(cur_sleep);
-+		cifs_server_wait_for_exit_ms(server, cur_sleep);
- 	if (oparms->replay)
- 		smb2_set_replay(server, &rqst);
+ /* Interface for carrying upper layer I/O through send/recv */
+ int smbd_recv(struct smbd_connection *info, struct msghdr *msg);
+@@ -65,6 +66,7 @@ static inline void smbd_set_connection(struct TCP_Server_Info *server,
+ 				       struct smbd_connection *info) {}
+ static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
+ static inline void smbd_destroy(struct TCP_Server_Info *server) {}
++static inline void smbd_shutdown(struct TCP_Server_Info *server) {}
+ static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
+ static inline int smbd_send(struct TCP_Server_Info *server, int num_rqst, struct smb_rqst *rqst) {return -1; }
+ #endif
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index 7f5826ad8bb0..b00ba8857585 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -232,9 +232,14 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
  
-@@ -3692,7 +3692,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
+ 		/*
+ 		 * If need to reconnect, blame it for any non-interrupt error
+-		 * and bail out early, even if -EAGAIN;  reconnect will never
+-		 * happen in parallel as cifs_reconnect() needs server mutex
+-		 * (which we're already holding), so it's pointless to retry.
++		 * and bail out early, even if -EAGAIN; the transport may have
++		 * been shut down for the reconnect on purpose, which doesn't
++		 * need the server mutex, while releasing and replacing it
++		 * does, which we're holding, so it's pointless to retry.
++		 * The exception is ip_rfc1001_connect(), which cifsd calls
++		 * during the reconnect on a new socket, which isn't shut
++		 * down, there an -EAGAIN isn't retried either, e.g. with
++		 * noblockcnt it fails while the connect is in progress.
+ 		 */
+ 		if (unlikely(rc <= 0 && !is_interrupt_error(rc) &&
+ 			     READ_ONCE(server->tcpStatus) == CifsNeedReconnect))
+@@ -308,6 +313,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
+ 	struct socket *ssocket = server->ssocket;
+ 	struct msghdr smb_msg = {};
+ 	__be32 rfc1002_marker;
++	enum statusEnum status;
+ 
+ 	cifs_in_send_inc(server);
+ 	if (cifs_rdma_enabled(server)) {
+@@ -315,6 +321,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
+ 		rc = -EAGAIN;
+ 		if (server->smbd_conn)
+ 			rc = smbd_send(server, num_rqst, rqst);
++		status = READ_ONCE(server->tcpStatus);
+ 		goto smbd_done;
  	}
  
-@@ -3887,7 +3887,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
+@@ -412,6 +419,9 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
+ 	/* uncork it */
+ 	tcp_sock_set_cork(ssocket->sk, false);
  
-@@ -4098,7 +4098,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
++	/* after the send, before the partial send below signals cifsd */
++	status = READ_ONCE(server->tcpStatus);
++
+ 	if ((total_len > 0) && (total_len != send_length)) {
+ 		cifs_dbg(FYI, "partial send (wanted=%u sent=%zu): terminating session\n",
+ 			 send_length, total_len);
+@@ -431,8 +441,14 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
+ 	 * to retry the connection and hope it goes away.
+ 	 */
+ 	if (rc < 0 && rc != -EINTR && rc != -EAGAIN) {
+-		cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
+-			 rc);
++		/*
++		 * If a reconnect or the exit was started by the time the
++		 * send failed, the transport was most likely shut down on
++		 * purpose, that's not worth an error message.
++		 */
++		if (status != CifsNeedReconnect && status != CifsExiting)
++			cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
++					rc);
+ 		rc = -ECONNABORTED;
+ 		cifs_signal_cifsd_for_reconnect(server, false);
+ 	} else if (rc > 0)
+@@ -729,7 +745,7 @@ int wait_for_response(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	return 0;
+ }
  
-@@ -4283,7 +4283,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
+-static void cond_sock_shutdown(struct TCP_Server_Info *server)
++void cond_sock_shutdown(struct TCP_Server_Info *server)
+ {
+ 	bool shutdown;
  
-@@ -4625,7 +4625,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
+@@ -740,13 +756,13 @@ static void cond_sock_shutdown(struct TCP_Server_Info *server)
+ 	 * No need to check status, ->need_sock_shutdown is only set when it's
+ 	 * CifsNeedReconnect.
+ 	 */
+-	shutdown = server->need_sock_shutdown && server->ssocket;
++	shutdown = server->need_sock_shutdown;
+ 	server->need_sock_shutdown = false;
+ 	spin_unlock(&server->srv_lock);
  
-@@ -5560,7 +5560,7 @@ __SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
++	/* Don't release it here/yet! */
+ 	if (shutdown)
+-		/* Don't release it here/yet! */
+-		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
++		cifs_shutdown_transport(server);
+ }
  
-@@ -5970,7 +5970,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6117,7 +6117,7 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6250,7 +6250,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6378,7 +6378,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6463,7 +6463,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
-@@ -6566,7 +6566,7 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
- 	if (retries) {
- 		/* Back-off before retry */
- 		if (cur_sleep)
--			msleep(cur_sleep);
-+			cifs_server_wait_for_exit_ms(server, cur_sleep);
- 		smb2_set_replay(server, &rqst);
- 	}
- 
+ static int
 -- 
 2.43.0
 
