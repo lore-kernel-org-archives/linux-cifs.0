@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021695;
-	b=fayuh2DSBGzyswvlUjS7sWW4Vo2uEGCXgA8p70QQY/DFwl2EZEDWRTYXOKrofOA570mo
-	 gGETJb86EjHpQLPKcegxdAZd/ELISxcd+RqlVYpmIxPgQVAWVQA55cyfMLU1dkmllK79v
-	 c9Bhn7u2SbNHHZAjMa4+1ORPfDUQb0bmERziXQM4E3iAACFubWksFhia4HyL+Dfup3+9m
-	 NS9zbg7uxbYyF4rFBWMBrY98lLgcsxwAWv+0U7Mx5Y1I2TO+mi+RWt7hL4Ru0furKL65b
-	 fohSKgSSJSRMMrLLb23SrslNAEQjKxWMhZCdD8rW7Eog9sVvEmbO+vOqJce8WRwHUjw==
+	t=1797021696;
+	b=ntlFfozt6l6/VWzt6qU+RFWvzFtbJ5QOc1DikvpeuVqir6Aw6lUkfkTPmbED7IloxTSW
+	 eUVe0TDKQwz+UYBNkhhcln0c4eS3z6X0msFN47VFHc/BmDmLOcpL/2NS0oS//zHJXwAKx
+	 M9TL3GRgN94bPLu16iqbFulqlKE/C8KS8Fz1f003a48JoqoN475mBwjxSxSJZMicfP5pl
+	 pKY22l3RWBBBJz/D2aHtgacW0a1j4DV4pNBjUWEgY0m7XcFgr8qkH6VkgPAmOr1qpBpa8
+	 LXytAmnIOuOmPzwRuqaR//rxC1jaR+UqCQSodNTsBnYlnl4K9BBuJKIcIqeMU02AF2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021696;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=PBbRFiQj2eybKcf99Op+nWdD4NDFiqcTpp9qhIFiNnQ=;
-	b=qby+4dWX4ax+TFH/xRhQ2RbSbFq0f2cwibYJ3TQ68j2A2VqpYDLVfzdEGi0X1qeaxK8L
-	 zo9O9ubk0jBrTdy5l8thwU6f2zIRT3Qekl5QR9Mt0aPOGer3Ve9JA3wcMByUof0lVbCgM
-	 5p8eIYmDJlmuugxtwW3/VyhEKXnQCE/6Y1EnG3NuvDTqheKPKc7WKycAWJZ2gtS9AYsbd
-	 h0T/juGr9ILPDEmbHeNqcVImMZcnQkmpjJvEEtAgQweBw1erlRjtf0mGCABJZlH9dYPDt
-	 Xgy6NHfQVD1DTPC+IELIqB21/fCqB/13u4B7QKHt/seoCzvpOxVArpUsLdspel73jYw==
+	bh=ayqAsIKKMukXK702aMGNUcGzDT9oYKDSMfSWA/kxEB8=;
+	b=BWiCxJjJHsYtUKsDm39nGr9Ffxo6q5gW+oyKuGGNC4bqQ0TjlvLWdEk51z/G9onc9nq3
+	 e+Sv8m/krOkbx93Z6VNS4Ktdsp4SORFD9wiWhbPjc4AoT2smWerB8QEr6ynhjVe6QqtSc
+	 EZyC+tWndtPIXyUxjdFBng2isceBdE+GK766+yi6+njjz+aa5lmdL0nauGK4TgDQkoIMW
+	 DJpzKRA+wUmyg45xWGGt8IpoIiMSqx42nK8b2oRrFP60FT8A4QdMaN//eWevThcAz737c
+	 rcBB3U6a7Y6c5mGyLzy1CvfXyw1F7o40GqGgYjHgG0A5xwa6pxBlQXVFtDvKHKnYBeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeqLS4Tp;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PI9Ky2Km;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECFE606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 20:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECFE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D719606A31D
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 20:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D719606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeqLS4Tp
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PI9Ky2Km
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=PB
-	bRFiQj2eybKcf99Op+nWdD4NDFiqcTpp9qhIFiNnQ=; b=eeqLS4TpVtvE8Iooz4
-	MooBK2AHJrZEh5mbArinyanN9vxr25WbX85kLdSQFP1LD6s5IGao0zalerSf4/U8
-	9B9yiDoEedmzoumf/17J57wmiBa8MEx/HPZomAB51GiU9lVKeKjjCCiKe6mMH7kM
-	V2K3CxTL30nuCqktM6J1QGE8k=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ay
+	qAsIKKMukXK702aMGNUcGzDT9oYKDSMfSWA/kxEB8=; b=PI9Ky2Kmin+spx8TLT
+	jE+apGONvQz/TfnHLXTeMxLi6whkVRHmGgk6l80BIFrJd05JfxINsgHEiPkRacMd
+	yZUj/nMjlACNdX/cxSR3QL/37lWl30MNceO76WCIr5FZA6DY6rSwvTfF6LUCV1y6
+	kzfuBiKSSydL+Ig/mu7k2cpyA=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCncjfVXxxrboKnLQ--.2695S2;
-	Sat, 12 Dec 2026 04:40:54 +0800 (CST)
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgBX9hDcXxxrg+h_Kg--.36993S2;
+	Sat, 12 Dec 2026 04:41:01 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: linkinjeon@kernel.org
 Cc: icb@fastmail.org,
@@ -50,12 +50,12 @@ Cc: icb@fastmail.org,
 	tom@talpey.com,
 	chenxiaosong@chenxiaosong.com,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH v3 1/2] ksmbd: check rights for requested security fields
-Date: Fri, 11 Dec 2026 20:40:53 +0000
-Message-Id: <20261211204053.1861811-1-shawnq1@163.com>
+Subject: [PATCH v3 2/2] ksmbd: honor DACL denials on explicit opens
+Date: Fri, 11 Dec 2026 20:40:55 +0000
+Message-Id: <20261211204055.1861830-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-264064@kernel.org>
-References: <20261210052933.439708-1-shawnq1@163.com> <20261210233251.3014277-1-icb@fastmail.org> <20261211164654.1822822-1-shawnq1@163.com> <sashiko-outbox-264064@kernel.org>
+In-Reply-To: <sashiko-outbox-264081@kernel.org>
+References: <20261210052926.439685-1-shawnq1@163.com> <20261210222405.2970385-1-icb@fastmail.org> <20261211164658.1822843-1-shawnq1@163.com> <sashiko-outbox-264081@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -66,765 +66,686 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCncjfVXxxrboKnLQ--.2695S2
-X-Coremail-Antispam: 1Uf129KBjvAXoWDWFWkKr1kWF1kJr48GFykXwb_yoWrWryDuo
-	WIqw45Ja18XryUZr9xGr1rKr9Igw4DKwsxAwsIvws5u3Wv9w18XasxJr15Xayayr1rGFyf
-	C3yxXFWfAFWfKrn7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU2EdyUUUUU
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Rbu-GscX9ZQoAAA37
+X-CM-TRANSID:PSgvCgBX9hDcXxxrg+h_Kg--.36993S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWfXF4rXw1DtF43Gw13JF4xZwb_yoW5XrWDuo
+	WSga15Kw48WryUAFZxGr1kKFyI9r40kwnrA39xuwsxua4j9w18XF17G3y5Xw45Ar18WrZa
+	yay8XanxAFW7Kwn3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU2WrWUUUUU
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzx3w-mscX910cgAA3v
 
-SMB2 SET_INFO SECURITY uses AdditionalInformation to select the fields being
-changed. Partial updates must preserve every unselected field in the stored
-NTACL: owner/group-only requests retain the DACL and unselected SID, while
-DACL-only requests retain both SIDs. The handle rights must match the selected
-fields. An ownership update can also change the POSIX ACL state covered by the
-hash in the stored NTACL xattr, leaving the retained descriptor unreadable.
+smb_check_perm_dacl() must return rights allowed by the file DACL and by
+applicable parent-directory rules. Its non-strict path currently adds
+READ_CONTROL, WRITE_DAC, DELETE, and FILE_READ_ATTRIBUTES after DACL
+evaluation, and its POSIX ACL fallback can replace a MAXIMUM_ALLOWED mask
+without retaining applicable group DACL denials. The owner's implicit rights
+are READ_CONTROL and WRITE_DAC; FILE_READ_ATTRIBUTES and DELETE must come
+from the DACL or parent rules.
 
-Apply only the selected owner, group, and DACL changes. Merge the selected
-fields with the existing NTACL descriptor and rewrite the NTACL after
-ownership changes to refresh its POSIX ACL hash. Set ATTR_MODE only when a
-DACL update changes mode, using the current mode while holding inode_lock().
+Keep group DACL denials in the POSIX ACL fallback and recompute the final
+MAXIMUM_ALLOWED mask after fallback and parent-derived rights. Promote
+FILE_EXECUTE only after the final read mask is known. Derive parent rights
+from the parent DACL and reuse that result for the checks made during one
+open. Match OWNER RIGHTS SIDs exactly and ignore inherit-only ACEs for the
+current object.
 
-Fixes: 44df157a1183a7f746caa970c169255da5ac61f8 ("ksmbd: add a WRITE_DAC/WRITE_OWNER check to SMB2 SET_INFO SECURITY")
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: 5d47ebb2795d ("ksmbd: honor owner rights ACEs in maximal access")
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
 Changes in v3:
-- This is patch 1/2; patch 2/2 applies on top and fixes explicit-open DACL
-  evaluation reviewed in the companion thread.
-- Merge only the fields selected by AdditionalInformation and retain all
-  unselected descriptor fields, including owner/group SIDs on DACL-only
-  updates and the DACL on owner/group-only updates.
-- Refresh the NTACL POSIX ACL hash after ownership changes.
-- Set ATTR_MODE only for a selected DACL mode update under inode_lock();
-  propagate POSIX ACL update failures.
-- Add a DACL-only KUnit regression for retaining existing owner/group SIDs;
-  retain the POSIX ACL guards and cleanup paths for all tests.
-Tested: make -j2 fs/smb/server/smbacl.o fs/smb/server/smb2pdu.o and compiled the ksmbd-smbacl KUnit object with KUnit enabled and with CONFIG_FS_POSIX_ACL and CONFIG_TMPFS_POSIX_ACL undefined.
+- This is patch 2/2 and applies after [PATCH v3 1/2] ksmbd: check rights for
+  requested security fields; the patches form one ordered series.
+- Preserve applicable group DACL denials when the POSIX ACL fallback computes
+  a MAXIMUM_ALLOWED mask; skip that fallback when OWNER RIGHTS controls the
+  owner's access.
+- Recompute FILE_EXECUTE promotion after the final access mask is assembled.
+- Cache parent-derived rights across the permission checks for one open, and
+  derive those rights only from the parent DACL.
+- Document the non-strict and owner implicit-right changes in the commit
+  message.
+- Guard POSIX ACL KUnit cases, use the wire-field endian constants directly,
+  and release files on all test exits.
+Tested: make -j2 fs/smb/server/smbacl.o fs/smb/server/smb2pdu.o with the complete v3 series applied in order; compiled the ksmbd-smbacl KUnit object with KUnit enabled and with CONFIG_FS_POSIX_ACL and CONFIG_TMPFS_POSIX_ACL undefined.
 Not run: KUnit suite under QEMU for this revision.
-Series base: Linux b3b75d4f18c4fe2f2be3cb718095483d46330808.
+Series base: Linux b3b75d4f18c4fe2f2be3cb718095483d46330808; apply after patch 1/2.
 
- fs/smb/server/smb2pdu.c            |   14 +
- fs/smb/server/smbacl.c             |  380 +++++++++++++++++++++++++++----
- fs/smb/server/smbacl.h             |    6 
- fs/smb/server/tests/smbacl_kunit.c |  438 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 780 insertions(+), 58 deletions(-)
+ fs/smb/server/smb2pdu.c            |  20 ++-
+ fs/smb/server/smbacl.c             | 160 ++++++++++++++++++----
+ fs/smb/server/smbacl.h             |  14 ++
+ fs/smb/server/tests/smbacl_kunit.c | 260 +++++++++++++++++++++++++++++++++++-
+ 4 files changed, 411 insertions(+), 43 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index a5601d1..bdfb772 100644
+index bdfb772..4d9d521 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -3811,7 +3811,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 		return -EINVAL;
- 	return set_info_sec(work->conn, work->tcon, path, &sd_buf->ntsd,
- 			    le32_to_cpu(sd_buf->ccontext.DataLength), true, false,
--			    true, true);
-+			    true, OWNER_SECINFO | GROUP_SECINFO | DACL_SECINFO);
- }
+@@ -4366,6 +4366,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	struct smb2_create_req *req;
+ 	struct smb2_create_rsp *rsp;
+ 	struct path path;
++	struct smb_parent_rights_cache parent_rights_cache = {};
+ 	struct ksmbd_share_config *share = tcon->share_conf;
+ 	struct ksmbd_file *fp = NULL;
+ 	struct file *filp = NULL;
+@@ -4851,19 +4852,22 @@ resolve_path:
+ 	daccess = smb_map_generic_desired_access(req->DesiredAccess);
  
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -9257,16 +9257,18 @@ static int smb2_set_info_sec(struct ksmbd_file *fp, int addition_info,
- 			     char *buffer, int buf_len)
- {
- 	struct smb_ntsd *pntsd = (struct smb_ntsd *)buffer;
-+	int rc;
+ 	if (file_present && !(req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+-		rc = smb_check_perm_dacl(conn, &path, &daccess,
+-					 req->DesiredAccess,
+-					 sess->user->uid,
+-					 ksmbd_user_authenticated(sess->user), false);
++		rc = smb_check_perm_dacl_cached(conn, &path, &daccess,
++						req->DesiredAccess,
++						sess->user->uid,
++						ksmbd_user_authenticated(sess->user),
++						false, &parent_rights_cache);
+ 		if (rc)
+ 			goto err_out;
  
- 	fp->saccess |= FILE_SHARE_DELETE_LE;
+ 		if (maximal_access_ctxt) {
+ 			maximal_access = FILE_MAXIMAL_ACCESS_LE;
+-			rc = smb_check_perm_dacl(conn, &path, &maximal_access,
+-						 0, sess->user->uid,
+-						 ksmbd_user_authenticated(sess->user),
+-						 false);
++			rc = smb_check_perm_dacl_cached(conn, &path,
++							&maximal_access, 0,
++							sess->user->uid,
++							ksmbd_user_authenticated(sess->user),
++							false,
++							&parent_rights_cache);
+ 			if (rc)
+ 				goto err_out;
  
--	if (!(fp->daccess & (FILE_WRITE_DAC_LE | FILE_WRITE_OWNER_LE)))
--		return -EACCES;
-+	rc = smb_check_set_sec_access(fp->daccess, addition_info);
-+	if (rc)
-+		return rc;
- 
- 	return set_info_sec(fp->conn, fp->tcon, &fp->filp->f_path, pntsd,
- 			buf_len, false, true,
- 			fp->conn->dialect == SMB311_PROT_ID && fp->is_posix_ctxt,
--			addition_info & DACL_SECINFO);
-+			addition_info);
- }
- 
- /**
-@@ -9341,6 +9343,8 @@ int smb2_set_info(struct ksmbd_work *work)
- 				       le32_to_cpu(req->AdditionalInformation),
- 				       (char *)req + le16_to_cpu(req->BufferOffset),
- 				       le32_to_cpu(req->BufferLength));
-+		if (rc == -EOPNOTSUPP)
-+			rsp->hdr.Status = STATUS_NOT_SUPPORTED;
- 		break;
- 	default:
- 		rc = -EOPNOTSUPP;
-@@ -9387,7 +9391,7 @@ err_out:
- 		rsp->hdr.Status = STATUS_INVALID_HANDLE;
- 	else if (rc == -EEXIST)
- 		rsp->hdr.Status = STATUS_OBJECT_NAME_COLLISION;
--	else if (rsp->hdr.Status == 0 || rc == -EOPNOTSUPP)
-+	else if (rsp->hdr.Status == 0)
- 		rsp->hdr.Status = STATUS_INVALID_INFO_CLASS;
- 	smb2_set_err_rsp(work);
- 	ksmbd_fd_put(work, fp);
 diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 6b5f22d..d5d33f1 100644
+index d5d33f1..d82fc4f 100644
 --- a/fs/smb/server/smbacl.c
 +++ b/fs/smb/server/smbacl.c
-@@ -483,6 +483,7 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		    !(compare_sids(&ppace[i]->sid, &sid_unix_NFS_mode))) {
- 			fattr->cf_mode =
- 				le32_to_cpu(ppace[i]->sid.sub_auth[2]);
-+			fattr->cf_mode_mask = 07777;
- 			fattr->cf_posix_mode = true;
- 			break;
- 		} else if (!compare_sids(&ppace[i]->sid, pownersid)) {
-@@ -556,6 +557,8 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 
- 	if (owner_found) {
- 		/* The owner must be set to at least read-only. */
-+		fattr->cf_mode = (fattr->cf_mode & ~0700) | (mode & 0700);
-+		fattr->cf_mode_mask |= 0700;
- 		acl_state.owner.allow = ((mode & 0700) >> 6) | 0004;
- 		acl_state.users->aces[acl_state.users->n].uid = fattr->cf_uid;
- 		acl_state.users->aces[acl_state.users->n++].perms.allow =
-@@ -568,6 +571,8 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 	}
- 
- 	if (group_found) {
-+		fattr->cf_mode = (fattr->cf_mode & ~0070) | (mode & 0070);
-+		fattr->cf_mode_mask |= 0070;
- 		acl_state.group.allow = (mode & 0070) >> 3;
- 		acl_state.groups->aces[acl_state.groups->n].gid =
- 			fattr->cf_gid;
-@@ -583,6 +588,7 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 	if (others_found) {
- 		fattr->cf_mode &= ~(0007);
- 		fattr->cf_mode |= mode & 0007;
-+		fattr->cf_mode_mask |= 0007;
- 
- 		acl_state.other.allow = mode & 0007;
- 		default_acl_state.other.allow = mode & 0007;
-@@ -1199,6 +1205,178 @@ static int smb_validate_ntsd_sid(struct smb_ntsd *pntsd, size_t pntsd_size,
- 	return 0;
- }
- 
-+static int smb_validate_ntsd_dacl(struct smb_ntsd *pntsd, size_t pntsd_size,
-+				  struct smb_acl **dacl, size_t *dacl_size)
-+{
-+	unsigned int dacl_offset;
-+	size_t dacl_end;
-+
-+	*dacl = NULL;
-+	*dacl_size = 0;
-+	if (!pntsd)
-+		return 0;
-+	if (pntsd_size < sizeof(*pntsd))
-+		return -EINVAL;
-+
-+	dacl_offset = le32_to_cpu(pntsd->dacloffset);
-+	if (!dacl_offset)
-+		return 0;
-+	if (dacl_offset < sizeof(*pntsd) ||
-+	    check_add_overflow((size_t)dacl_offset, sizeof(**dacl), &dacl_end) ||
-+	    dacl_end > pntsd_size)
-+		return -EINVAL;
-+
-+	*dacl = (struct smb_acl *)((char *)pntsd + dacl_offset);
-+	*dacl_size = le16_to_cpu((*dacl)->size);
-+	if (*dacl_size < sizeof(**dacl) ||
-+	    *dacl_size > pntsd_size - dacl_offset)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Build a compact security descriptor from only the requested fields.
-+ * Keeping SIDs from the previous descriptor matters for owner/group-only
-+ * updates: zeroing their offsets makes later NTACL consumers lose those SIDs.
-+ */
-+static int smb_merge_sec_desc(struct smb_ntsd **merged, u32 *merged_len,
-+			      struct smb_ntsd *request, size_t request_len,
-+			      struct smb_ntsd *old, size_t old_len,
-+			      u32 addition_info, kuid_t uid, kgid_t gid)
-+{
-+	const u16 dacl_flags = DACL_PRESENT | DACL_DEFAULTED |
-+		DACL_AUTO_INHERIT_REQ | DACL_AUTO_INHERITED |
-+		DACL_PROTECTED | DACL_TRUSTED;
-+	struct smb_ntsd *owner_desc, *group_desc, *dacl_desc, *pntsd;
-+	struct smb_sid *request_owner, *request_group, *old_owner, *old_group;
-+	struct smb_sid generated_owner, generated_group;
-+	struct smb_sid *owner_sid, *group_sid;
-+	struct smb_acl *request_dacl, *old_dacl, *dacl;
-+	size_t request_owner_len, request_group_len;
-+	size_t old_owner_len, old_group_len, dacl_size;
-+	size_t owner_sid_len, group_sid_len;
-+	size_t total = sizeof(*pntsd), offset;
-+	u16 owner_type = 0, group_type = 0, dacl_type = 0;
-+	unsigned int owner_id, group_id, sid_type;
-+	int rc;
-+
-+	*merged = NULL;
-+	*merged_len = 0;
-+	request_owner = NULL;
-+	request_group = NULL;
-+	old_owner = NULL;
-+	old_group = NULL;
-+	request_dacl = NULL;
-+	old_dacl = NULL;
-+	request_owner_len = 0;
-+	request_group_len = 0;
-+	old_owner_len = 0;
-+	old_group_len = 0;
-+	dacl_size = 0;
-+
-+	if (request) {
-+		rc = smb_validate_ntsd_sid(request, request_len,
-+					   le32_to_cpu(request->osidoffset),
-+					   &request_owner, &request_owner_len);
-+		if (rc)
-+			return rc;
-+		rc = smb_validate_ntsd_sid(request, request_len,
-+					   le32_to_cpu(request->gsidoffset),
-+					   &request_group, &request_group_len);
-+		if (rc)
-+			return rc;
-+		rc = smb_validate_ntsd_dacl(request, request_len,
-+					    &request_dacl, &dacl_size);
-+		if (rc)
-+			return rc;
-+	}
-+	if (old) {
-+		rc = smb_validate_ntsd_sid(old, old_len,
-+					   le32_to_cpu(old->osidoffset),
-+					   &old_owner, &old_owner_len);
-+		if (rc)
-+			return rc;
-+		rc = smb_validate_ntsd_sid(old, old_len,
-+					   le32_to_cpu(old->gsidoffset),
-+					   &old_group, &old_group_len);
-+		if (rc)
-+			return rc;
-+		rc = smb_validate_ntsd_dacl(old, old_len, &old_dacl, &dacl_size);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	owner_desc = (addition_info & OWNER_SECINFO) && request_owner ?
-+		request : old;
-+	group_desc = (addition_info & GROUP_SECINFO) && request_group ?
-+		request : old;
-+	owner_sid = (owner_desc == request) ? request_owner : old_owner;
-+	group_sid = (group_desc == request) ? request_group : old_group;
-+	owner_sid_len = (owner_desc == request) ? request_owner_len :
-+		old_owner_len;
-+	group_sid_len = (group_desc == request) ? request_group_len :
-+		old_group_len;
-+	if (owner_desc)
-+		owner_type = le16_to_cpu(owner_desc->type) & OWNER_DEFAULTED;
-+	if (group_desc)
-+		group_type = le16_to_cpu(group_desc->type) & GROUP_DEFAULTED;
-+
-+	if (!owner_sid) {
-+		owner_id = from_kuid(&init_user_ns, uid);
-+		sid_type = owner_id ? SIDOWNER : SIDUNIX_USER;
-+		id_to_sid(owner_id, sid_type, &generated_owner);
-+		owner_sid = &generated_owner;
-+		owner_sid_len = CIFS_SID_BASE_SIZE +
-+			generated_owner.num_subauth * sizeof(__le32);
-+	}
-+	if (!group_sid) {
-+		group_id = from_kgid(&init_user_ns, gid);
-+		id_to_sid(group_id, SIDUNIX_GROUP, &generated_group);
-+		group_sid = &generated_group;
-+		group_sid_len = CIFS_SID_BASE_SIZE +
-+			generated_group.num_subauth * sizeof(__le32);
-+	}
-+
-+	dacl_desc = (addition_info & (DACL_SECINFO | PROTECTED_DACL_SECINFO |
-+				      UNPROTECTED_DACL_SECINFO)) ? request : old;
-+	dacl = (dacl_desc == request) ? request_dacl : old_dacl;
-+	if (dacl_desc)
-+		dacl_type = le16_to_cpu(dacl_desc->type) & dacl_flags;
-+	if (dacl)
-+		dacl_size = le16_to_cpu(dacl->size);
-+
-+	if (check_add_overflow(total, owner_sid_len, &total) ||
-+	    check_add_overflow(total, group_sid_len, &total) ||
-+	    (dacl && check_add_overflow(total, dacl_size, &total)) ||
-+	    total > U32_MAX)
-+		return -EOVERFLOW;
-+
-+	pntsd = kvzalloc(total, KSMBD_DEFAULT_GFP);
-+	if (!pntsd)
-+		return -ENOMEM;
-+
-+	pntsd->revision = cpu_to_le16(1);
-+	pntsd->type = cpu_to_le16(SELF_RELATIVE | owner_type | group_type |
-+				  dacl_type);
-+	offset = sizeof(*pntsd);
-+	pntsd->osidoffset = cpu_to_le32(offset);
-+	memcpy((char *)pntsd + offset, owner_sid, owner_sid_len);
-+	offset += owner_sid_len;
-+	pntsd->gsidoffset = cpu_to_le32(offset);
-+	memcpy((char *)pntsd + offset, group_sid, group_sid_len);
-+	offset += group_sid_len;
-+	if (dacl) {
-+		pntsd->dacloffset = cpu_to_le32(offset);
-+		memcpy((char *)pntsd + offset, dacl, dacl_size);
-+		offset += dacl_size;
-+	}
-+
-+	*merged = pntsd;
-+	*merged_len = offset;
-+	return 0;
-+}
-+
- int smb_inherit_dacl(struct ksmbd_conn *conn,
- 		     const struct path *path,
- 		     unsigned int uid, unsigned int gid)
-@@ -1491,16 +1669,6 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
+@@ -1669,14 +1669,41 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
  	return a->num_subauth == b->num_subauth && !compare_sids(a, b);
  }
  
--/*
-- * compare_sids() compares only the sub-authorities both SIDs have, so it
-- * also matches a shorter or longer SID, such as S-1-3 or S-1-3-4-777
-- */
--static bool smb_sid_is_owner_rights(const struct smb_sid *sid)
--{
--	return sid->num_subauth == sid_owner_rights.num_subauth &&
--	       !compare_sids(sid, &sid_owner_rights);
--}
--
++/*
++ * compare_sids() compares only the sub-authorities both SIDs have, so it
++ * also matches a shorter or longer SID, such as S-1-3 or S-1-3-4-777
++ */
++static bool smb_sid_is_owner_rights(const struct smb_sid *sid)
++{
++	return sid->num_subauth == sid_owner_rights.num_subauth &&
++	       !compare_sids(sid, &sid_owner_rights);
++}
++
++struct smb_parent_rights_cache;
++
  static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
  					      const struct path *path, int uid,
  					      bool authenticated,
-@@ -1544,8 +1712,16 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 	ksmbd_debug(SMB, "check permission using windows acl\n");
- 	pntsd_size = ksmbd_vfs_get_sd_xattr(conn, idmap,
- 					    path->dentry, &pntsd);
--	if (pntsd_size <= 0 || !pntsd)
-+	if (pntsd_size == -ENODATA || pntsd_size == -EOPNOTSUPP)
-+		goto err_out;
-+	if (pntsd_size < 0) {
-+		rc = pntsd_size;
-+		goto err_out;
-+	}
-+	if (!pntsd_size || !pntsd) {
-+		rc = -EINVAL;
- 		goto err_out;
-+	}
+-					      unsigned int want);
++					      unsigned int want,
++					      struct smb_parent_rights_cache *cache);
  
- 	dacl_offset = le32_to_cpu(pntsd->dacloffset);
- 	if (!dacl_offset ||
-@@ -1632,7 +1808,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+-int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+-			__le32 *pdaccess, __le32 raw_daccess, int uid,
+-			bool authenticated, bool strict)
++static unsigned int smb_maximal_access_rights(const struct inode *inode,
++					      __le32 raw_daccess,
++					      unsigned int rights)
++{
++	if ((raw_daccess & FILE_GENERIC_EXECUTE_LE) && S_ISREG(inode->i_mode) &&
++	    (rights & GENERIC_READ_FLAGS) == GENERIC_READ_FLAGS)
++		rights |= FILE_EXECUTE;
++
++	return rights;
++}
++
++static int smb_check_perm_dacl_internal(struct ksmbd_conn *conn,
++					const struct path *path,
++					__le32 *pdaccess,
++					__le32 raw_daccess, int uid,
++					bool authenticated, bool strict,
++					struct smb_parent_rights_cache *parent_cache)
+ {
+ 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+ 	struct smb_ntsd *pntsd = NULL;
+@@ -1757,7 +1784,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		if (!strict)
+ 			allowed |= smb_parent_derived_rights(conn, path, uid,
+ 							     authenticated,
+-							     requested & ~allowed);
++							     requested & ~allowed,
++							     parent_cache);
+ 		if (maximal)
+ 			requested |= allowed;
+ 		if (!allowed || requested & ~allowed)
+@@ -1799,8 +1827,9 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		    !(ace->flags & INHERIT_ONLY_ACE))
+ 			obj_deny = true;
+ 
+-		if (!compare_sids(&sid_owner_rights, &ace->sid)) {
+-			owner_rights = true;
++		if (smb_sid_is_owner_rights(&ace->sid)) {
++			if (!(ace->flags & INHERIT_ONLY_ACE))
++				owner_rights = true;
+ 			if (!is_owner)
+ 				goto next_ace;
+ 		}
+@@ -1808,14 +1837,14 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
  		member = smb_sid_in_group(&ace->sid);
  		/* The grp_ masks count groups and OWNER RIGHTS only */
  		counted = member ||
--			  (is_owner && smb_sid_is_owner_rights(&ace->sid));
-+			  (is_owner && !compare_sids(&sid_owner_rights, &ace->sid));
+-			  (is_owner && !compare_sids(&sid_owner_rights, &ace->sid));
++			  (is_owner && smb_sid_is_owner_rights(&ace->sid));
  		if (ace->flags & INHERIT_ONLY_ACE ||
  		    (compare_sids(&sid, &ace->sid) &&
  		     compare_sids(&sid_unix_NFS_mode, &ace->sid) &&
-@@ -1647,7 +1823,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		     compare_sids(&sid_everyone, &ace->sid) &&
+ 		     (!authusers ||
+ 		      compare_sids(&sid_authusers, &ace->sid)) &&
+-		     compare_sids(&sid_owner_rights, &ace->sid) &&
++		     !smb_sid_is_owner_rights(&ace->sid) &&
+ 		     !member))
+ 			goto next_ace;
+ 		/* Other requests count only SIDs that match exactly */
+@@ -1823,7 +1852,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
  		    !smb_sid_equal(&sid, &ace->sid) &&
  		    !smb_sid_equal(&sid_everyone, &ace->sid) &&
  		    !(authusers && smb_sid_equal(&sid_authusers, &ace->sid)) &&
--		    !smb_sid_is_owner_rights(&ace->sid))
-+		    compare_sids(&sid_owner_rights, &ace->sid))
+-		    compare_sids(&sid_owner_rights, &ace->sid))
++		    !smb_sid_is_owner_rights(&ace->sid))
  			goto next_ace;
  
  		bits = le32_to_cpu(ace->access_req);
-@@ -1860,14 +2036,58 @@ err_out:
+@@ -1857,16 +1886,11 @@ next_ace:
+ 	grp_granted &= GENERIC_ALL_FLAGS & ~grp_denied;
+ 	if (maximal) {
+ 		if (is_owner && !owner_rights)
+-			access_bits |= READ_CONTROL | WRITE_DAC |
+-				FILE_READ_ATTRIBUTES | DELETE;
++			access_bits |= READ_CONTROL | WRITE_DAC;
+ 		access_bits &= ~denied;
+ 		/* An object deny ACE could deny the parent's rights */
+ 		if (!open_max && obj_deny)
+ 			access_bits = 0;
+-		if ((raw_daccess & FILE_GENERIC_EXECUTE_LE) &&
+-		    S_ISREG(d_inode(path->dentry)->i_mode) &&
+-		    (access_bits & GENERIC_READ_FLAGS) == GENERIC_READ_FLAGS)
+-			access_bits |= FILE_EXECUTE;
+ 		granted = requested | access_bits;
+ 	} else if (!obj_deny) {
+ 		/* An explicit request takes the ordered result */
+@@ -1902,7 +1926,7 @@ next_ace:
+ 			found = 1;
+ 			break;
+ 		}
+-		if (!compare_sids(&sid_owner_rights, &ace->sid) &&
++		if (smb_sid_is_owner_rights(&ace->sid) &&
+ 		    !(ace->flags & INHERIT_ONLY_ACE))
+ 			or_ace = true;
+ 		if (!compare_sids(&sid_everyone, &ace->sid) ||
+@@ -1925,7 +1949,8 @@ next_ace:
+ 		 * an object deny ACE, which ksmbd does not parse.
+ 		 */
+ 		if (!IS_ERR_OR_NULL(posix_acls) && !found && !others_ace &&
+-		    !au_ace && !(strict && maximal && grp_ace && !obj_deny)) {
++		    !au_ace && !(maximal && is_owner && owner_rights) &&
++		    !(strict && maximal && grp_ace && !obj_deny)) {
+ 			unsigned int id = -1;
+ 
+ 			pa_entry = posix_acls->a_entries;
+@@ -1955,7 +1980,8 @@ next_ace:
+ 					 * that they deny first in DACL order.
+ 					 */
+ 					access_bits &= ~(grp_denied &
+-							 requested);
++							 (maximal ? GENERIC_ALL_FLAGS :
++							  requested));
+ 					posix_acl_release(posix_acls);
+ 					goto check_access_bits;
+ 				}
+@@ -1986,12 +2012,24 @@ next_ace:
+ 			 */
+ 			if (!obj_deny)
+ 				allowed |= grp_granted;
+-			if (!strict)
+-				allowed |= smb_parent_derived_rights(conn, path, uid,
+-								     authenticated,
+-								     requested & ~allowed);
+-			if (maximal)
++			if (!strict) {
++				unsigned int parent_want = requested & ~allowed;
++
++				if (parent_want &&
++				    (parent_want & (DELETE | FILE_READ_ATTRIBUTES)) ==
++				    parent_want) {
++					allowed |= smb_parent_derived_rights(conn, path,
++									     uid,
++									     authenticated,
++									     parent_want,
++									     parent_cache);
++				}
++			}
++			if (maximal) {
++				allowed = smb_maximal_access_rights(d_inode(path->dentry),
++								    raw_daccess, allowed);
+ 				requested |= allowed;
++			}
+ 			if (!allowed || requested & ~allowed) {
+ 				ksmbd_debug(SMB, "Can't find corresponding sid\n");
+ 				rc = -EACCES;
+@@ -2018,8 +2056,28 @@ check_access_bits:
+ 	if (strict) {
+ 		access_bits &= granted;
+ 	} else {
+-		access_bits |= FILE_READ_ATTRIBUTES | READ_CONTROL |
+-			WRITE_DAC | DELETE;
++		unsigned int parent_want;
++
++		if (is_owner && !owner_rights)
++			access_bits |= READ_CONTROL | WRITE_DAC;
++
++		parent_want = maximal ?
++			(DELETE | FILE_READ_ATTRIBUTES) & ~access_bits :
++			granted & ~access_bits;
++
++		if (parent_want &&
++		    (parent_want & (DELETE | FILE_READ_ATTRIBUTES)) == parent_want) {
++			access_bits |= smb_parent_derived_rights(conn, path, uid,
++								 authenticated,
++								 parent_want,
++								 parent_cache);
++		}
++	}
++	if (maximal) {
++		access_bits = smb_maximal_access_rights(d_inode(path->dentry),
++							raw_daccess, access_bits);
++		/* A POSIX ACL fallback may replace the mask built above. */
++		granted = requested | access_bits;
+ 	}
+ 
+ 	if (granted & ~access_bits) {
+@@ -2034,6 +2092,25 @@ err_out:
+ 	kfree(pntsd);
+ 	return rc;
  }
++
++int smb_check_perm_dacl_cached(struct ksmbd_conn *conn,
++			       const struct path *path, __le32 *pdaccess,
++			       __le32 raw_daccess, int uid, bool authenticated,
++			       bool strict,
++			       struct smb_parent_rights_cache *parent_cache)
++{
++	return smb_check_perm_dacl_internal(conn, path, pdaccess, raw_daccess,
++					     uid, authenticated, strict,
++					     parent_cache);
++}
++
++int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
++			__le32 *pdaccess, __le32 raw_daccess, int uid,
++			bool authenticated, bool strict)
++{
++	return smb_check_perm_dacl_internal(conn, path, pdaccess, raw_daccess,
++					     uid, authenticated, strict, NULL);
++}
  EXPORT_SYMBOL_IF_KUNIT(smb_check_perm_dacl);
  
--/*
-- * Return the rights in @want that @path gets from its parent directory:
-- * DELETE if the parent's DACL grants FILE_DELETE_CHILD, and
-- * FILE_READ_ATTRIBUTES if it grants FILE_LIST_DIRECTORY
-- * (MS-FSA 2.1.5.1.2.1). A parent with no DACL, or with one that ksmbd
-- * cannot read, gives nothing. Callers pass only rights that the request
-- * names.
-- */
-+int smb_check_set_sec_access(__le32 daccess, u32 addition_info)
-+{
-+	const u32 dacl_info = DACL_SECINFO | PROTECTED_DACL_SECINFO |
-+		UNPROTECTED_DACL_SECINFO;
-+	const u32 owner_info = OWNER_SECINFO | GROUP_SECINFO;
-+	const u32 supported_info = owner_info | DACL_SECINFO |
-+		PROTECTED_DACL_SECINFO | UNPROTECTED_DACL_SECINFO;
-+	bool need_write_dac, need_write_owner;
-+
-+	if (addition_info & ~supported_info)
-+		return -EOPNOTSUPP;
-+
-+	/* Rights follow the fields requested, not every field in the descriptor. */
-+	need_write_dac = addition_info & dacl_info;
-+	need_write_owner = addition_info & owner_info;
-+
-+	if (!need_write_dac && !need_write_owner)
-+		return -EACCES;
-+
-+	if (need_write_dac && !(daccess & FILE_WRITE_DAC_LE))
-+		return -EACCES;
-+
-+	if (need_write_owner && !(daccess & FILE_WRITE_OWNER_LE))
-+		return -EACCES;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(smb_check_set_sec_access);
-+
-+void smb_filter_set_sec_info(struct smb_fattr *fattr, u32 addition_info,
-+			     umode_t inode_mode)
-+{
-+	const u32 dacl_info = DACL_SECINFO | PROTECTED_DACL_SECINFO |
-+		UNPROTECTED_DACL_SECINFO;
-+
-+	if (!(addition_info & OWNER_SECINFO))
-+		fattr->cf_uid = INVALID_UID;
-+	if (!(addition_info & GROUP_SECINFO))
-+		fattr->cf_gid = INVALID_GID;
-+	if (addition_info & dacl_info)
-+		return;
-+
-+	fattr->cf_posix_mode = false;
-+	fattr->cf_mode = inode_mode;
-+	fattr->cf_mode_mask = 0;
-+	posix_acl_release(fattr->cf_acls);
-+	fattr->cf_acls = NULL;
-+	posix_acl_release(fattr->cf_dacls);
-+	fattr->cf_dacls = NULL;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(smb_filter_set_sec_info);
-+
+ int smb_check_set_sec_access(__le32 daccess, u32 addition_info)
+@@ -2088,10 +2165,19 @@ void smb_filter_set_sec_info(struct smb_fattr *fattr, u32 addition_info,
+ }
+ EXPORT_SYMBOL_IF_KUNIT(smb_filter_set_sec_info);
+ 
++/*
++ * Return the rights in @want that @path gets from its parent directory:
++ * DELETE if the parent's DACL grants FILE_DELETE_CHILD, and
++ * FILE_READ_ATTRIBUTES if it grants FILE_LIST_DIRECTORY
++ * (MS-FSA 2.1.5.1.2.1). A parent with no DACL, or with one that ksmbd
++ * cannot read, gives nothing. Callers pass only rights that the request
++ * names.
++ */
  static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
  					      const struct path *path, int uid,
  					      bool authenticated,
-@@ -1902,30 +2122,72 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
- int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
- 		 bool type_check, bool get_write, bool posix_open,
--		 bool dacl_requested)
-+		 u32 addition_info)
+-					      unsigned int want)
++					      unsigned int want,
++					      struct smb_parent_rights_cache *cache)
  {
-+	const u32 dacl_info = DACL_SECINFO | PROTECTED_DACL_SECINFO |
-+		UNPROTECTED_DACL_SECINFO;
- 	int rc;
-+	bool dacl_requested = addition_info & dacl_info;
-+	bool all_fields_requested =
-+		(addition_info & (OWNER_SECINFO | GROUP_SECINFO)) ==
-+		(OWNER_SECINFO | GROUP_SECINFO) && dacl_requested;
-+	bool acl_xattr;
-+	struct smb_ntsd *old_pntsd = NULL;
-+	int old_pntsd_len = 0;
- 	struct smb_fattr fattr = {{0}};
- 	struct inode *inode = d_inode(path->dentry);
- 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
- 	struct iattr newattrs;
-+	struct smb_fattr old_fattr = {{0}};
-+	struct smb_ntsd *new_pntsd = NULL;
-+	kuid_t inode_uid;
-+	kgid_t inode_gid;
-+	u32 new_pntsd_len;
+ 	struct path parent = { .mnt = path->mnt };
+ 	__le32 granted = FILE_MAXIMAL_ACCESS_LE;
+@@ -2100,10 +2186,14 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
  
- 	fattr.cf_uid = INVALID_UID;
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
-+	acl_xattr = test_share_config_flag(tcon->share_conf,
-+					   KSMBD_SHARE_FLAG_ACL_XATTR);
+ 	if (!(want & (DELETE | FILE_READ_ATTRIBUTES)))
+ 		return 0;
++	if (cache && cache->valid && cache->dentry == path->dentry &&
++	    cache->mnt == path->mnt &&
++	    cache->uid == uid && cache->authenticated == authenticated)
++		return cache->rights & want;
+ 
+ 	/* The root of the mount, or a disconnected dentry, has no parent */
+ 	if (path->dentry == path->mnt->mnt_root || IS_ROOT(path->dentry))
+-		return 0;
++		goto cache_result;
+ 
+ 	parent.dentry = dget_parent(path->dentry);
+ 	/* Strict, so the parent's own parent is not consulted */
+@@ -2111,11 +2201,21 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
+ 				 authenticated, true);
+ 	dput(parent.dentry);
+ 	if (rc || granted == FILE_MAXIMAL_ACCESS_LE)
+-		return 0;
++		goto cache_result;
+ 	if (granted & FILE_DELETE_CHILD_LE)
+ 		rights |= DELETE;
+ 	if (granted & FILE_LIST_DIRECTORY_LE)
+ 		rights |= FILE_READ_ATTRIBUTES;
 +
-+	/* The create security descriptor context requires a DACL. */
-+	if (type_check && ntsd_len >= sizeof(*pntsd) &&
-+	    !(le16_to_cpu(pntsd->type) & DACL_PRESENT))
-+		return 0;
- 
- 	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr);
- 	if (rc)
- 		goto out;
--	if (fattr.cf_posix_mode && !dacl_requested) {
--		fattr.cf_posix_mode = false;
--		fattr.cf_mode = inode->i_mode;
--	}
-+	smb_filter_set_sec_info(&fattr, addition_info, inode->i_mode);
- 	if (fattr.cf_posix_mode && !posix_open) {
- 		rc = -EOPNOTSUPP;
- 		goto out;
- 	}
- 
-+	/* Preserve the fields omitted by partial security descriptor updates. */
-+	if (acl_xattr && !all_fields_requested) {
-+		old_pntsd_len = ksmbd_vfs_get_sd_xattr(conn, idmap,
-+						       path->dentry, &old_pntsd);
-+		if (old_pntsd_len == -ENODATA ||
-+		    old_pntsd_len == -EOPNOTSUPP)
-+			old_pntsd_len = 0;
-+		else if (old_pntsd_len < 0) {
-+			rc = old_pntsd_len;
-+			goto out;
-+		}
-+		if (old_pntsd_len > 0) {
-+			old_fattr.cf_uid = INVALID_UID;
-+			old_fattr.cf_gid = INVALID_GID;
-+			old_fattr.cf_mode = inode->i_mode;
-+			rc = parse_sec_desc(idmap, old_pntsd, old_pntsd_len,
-+					    &old_fattr);
-+			posix_acl_release(old_fattr.cf_acls);
-+			posix_acl_release(old_fattr.cf_dacls);
-+			if (rc)
-+				goto out;
-+		}
++cache_result:
++	if (cache) {
++		cache->dentry = path->dentry;
++		cache->mnt = path->mnt;
++		cache->uid = uid;
++		cache->authenticated = authenticated;
++		cache->rights = rights;
++		cache->valid = true;
 +	}
-+
- 	newattrs.ia_valid = ATTR_CTIME;
- 	if (!uid_eq(fattr.cf_uid, INVALID_UID)) {
- 		newattrs.ia_valid |= ATTR_UID;
-@@ -1935,51 +2197,65 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		newattrs.ia_valid |= ATTR_GID;
- 		newattrs.ia_gid = fattr.cf_gid;
- 	}
--	newattrs.ia_valid |= ATTR_MODE;
--	if (fattr.cf_posix_mode)
--		newattrs.ia_mode = (inode->i_mode & ~07777) |
--				   (fattr.cf_mode & 07777);
--	else
--		newattrs.ia_mode = (inode->i_mode & ~0777) |
--				   (fattr.cf_mode & 0777);
-+	if (dacl_requested && fattr.cf_mode_mask &&
-+	    (!IS_ENABLED(CONFIG_FS_POSIX_ACL) || !fattr.cf_acls))
-+		newattrs.ia_valid |= ATTR_MODE;
+ 	return rights & want;
+ }
  
--	ksmbd_vfs_remove_acl_xattrs(idmap, path);
-+	if (dacl_requested)
-+		ksmbd_vfs_remove_acl_xattrs(idmap, path);
- 	/* Update posix acls */
--	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && fattr.cf_dacls) {
-+	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && fattr.cf_acls) {
- 		rc = set_posix_acl(idmap, path->dentry,
- 				   ACL_TYPE_ACCESS, fattr.cf_acls);
- 		if (rc < 0)
- 			ksmbd_debug(SMB,
- 				    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
- 				    rc);
--		if (S_ISDIR(inode->i_mode) && fattr.cf_dacls) {
--			rc = set_posix_acl(idmap, path->dentry,
--					   ACL_TYPE_DEFAULT, fattr.cf_dacls);
--			if (rc)
--				ksmbd_debug(SMB,
--					    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
--					    rc);
--		}
-+		if (rc < 0)
-+			goto out;
-+	}
-+	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && S_ISDIR(inode->i_mode) &&
-+	    fattr.cf_dacls) {
-+		rc = set_posix_acl(idmap, path->dentry,
-+				   ACL_TYPE_DEFAULT, fattr.cf_dacls);
-+		if (rc)
-+			ksmbd_debug(SMB,
-+				    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
-+				    rc);
-+		if (rc)
-+			goto out;
- 	}
- 
- 	inode_lock(inode);
-+	if (newattrs.ia_valid & ATTR_MODE)
-+		newattrs.ia_mode = (inode->i_mode & ~fattr.cf_mode_mask) |
-+				   (fattr.cf_mode & fattr.cf_mode_mask);
- 	rc = notify_change(idmap, path->dentry, &newattrs, NULL);
- 	inode_unlock(inode);
- 	if (rc)
- 		goto out;
- 
--	/* Check it only calling from SD BUFFER context */
--	if (type_check && !(le16_to_cpu(pntsd->type) & DACL_PRESENT))
--		goto out;
--
--	if (test_share_config_flag(tcon->share_conf, KSMBD_SHARE_FLAG_ACL_XATTR)) {
--		/* Update WinACL in xattr */
--		ksmbd_vfs_remove_sd_xattrs(idmap, path);
--		ksmbd_vfs_set_sd_xattr(conn, idmap, path, pntsd, ntsd_len,
--				get_write);
-+	if (acl_xattr && (dacl_requested || old_pntsd_len > 0)) {
-+		/*
-+		 * Preserve unrequested SIDs and the old DACL, while selecting only
-+		 * the fields named by AdditionalInformation.  The merge compacts
-+		 * self-relative offsets before the NTACL is stored.
-+		 */
-+		inode_uid = vfsuid_into_kuid(i_uid_into_vfsuid(idmap, inode));
-+		inode_gid = vfsgid_into_kgid(i_gid_into_vfsgid(idmap, inode));
-+		rc = smb_merge_sec_desc(&new_pntsd, &new_pntsd_len,
-+					pntsd, ntsd_len, old_pntsd,
-+					old_pntsd_len, addition_info,
-+					inode_uid, inode_gid);
-+		if (!rc)
-+			rc = ksmbd_vfs_set_sd_xattr(conn, idmap, path,
-+						    new_pntsd, new_pntsd_len,
-+						    get_write);
- 	}
- 
- out:
-+	kvfree(new_pntsd);
-+	kfree(old_pntsd);
- 	posix_acl_release(fattr.cf_acls);
- 	posix_acl_release(fattr.cf_dacls);
- 	return rc;
+@@ -2167,7 +2267,7 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 	/* Preserve the fields omitted by partial security descriptor updates. */
+ 	if (acl_xattr && !all_fields_requested) {
+ 		old_pntsd_len = ksmbd_vfs_get_sd_xattr(conn, idmap,
+-						       path->dentry, &old_pntsd);
++						      path->dentry, &old_pntsd);
+ 		if (old_pntsd_len == -ENODATA ||
+ 		    old_pntsd_len == -EOPNOTSUPP)
+ 			old_pntsd_len = 0;
 diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
-index bbd3594..71e3f54 100644
+index 71e3f54..f72e741 100644
 --- a/fs/smb/server/smbacl.h
 +++ b/fs/smb/server/smbacl.h
-@@ -43,6 +43,7 @@ struct smb_fattr {
- 	kuid_t	cf_uid;
- 	kgid_t	cf_gid;
- 	umode_t	cf_mode;
-+	umode_t	cf_mode_mask;
- 	bool	cf_posix_mode;
- 	__le32 daccess;
- 	struct posix_acl *cf_acls;
-@@ -98,10 +99,13 @@ int smb_inherit_dacl(struct ksmbd_conn *conn, const struct path *path,
+@@ -50,6 +50,15 @@ struct smb_fattr {
+ 	struct posix_acl *cf_dacls;
+ };
+ 
++struct smb_parent_rights_cache {
++	struct dentry *dentry;
++	struct vfsmount *mnt;
++	unsigned int rights;
++	int uid;
++	bool authenticated;
++	bool valid;
++};
++
+ struct posix_ace_state {
+ 	u32 allow;
+ 	u32 deny;
+@@ -99,6 +108,11 @@ int smb_inherit_dacl(struct ksmbd_conn *conn, const struct path *path,
  int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
  			__le32 *pdaccess, __le32 raw_daccess, int uid,
  			bool authenticated, bool strict);
-+int smb_check_set_sec_access(__le32 daccess, u32 addition_info);
-+void smb_filter_set_sec_info(struct smb_fattr *fattr, u32 addition_info,
-+			     umode_t inode_mode);
- int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
- 		 bool type_check, bool get_write, bool posix_open,
--		 bool dacl_requested);
-+		 u32 addition_info);
- void id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid);
- void ksmbd_init_domain(u32 *sub_auth);
- size_t smb_acl_sec_desc_scratch_len(struct smb_fattr *fattr,
++int smb_check_perm_dacl_cached(struct ksmbd_conn *conn,
++			       const struct path *path, __le32 *pdaccess,
++			       __le32 raw_daccess, int uid, bool authenticated,
++			       bool strict,
++			       struct smb_parent_rights_cache *parent_cache);
+ int smb_check_set_sec_access(__le32 daccess, u32 addition_info);
+ void smb_filter_set_sec_info(struct smb_fattr *fattr, u32 addition_info,
+ 			     umode_t inode_mode);
 diff --git a/fs/smb/server/tests/smbacl_kunit.c b/fs/smb/server/tests/smbacl_kunit.c
-index bf28439..58ef0d9 100644
+index 58ef0d9..bb6d765 100644
 --- a/fs/smb/server/tests/smbacl_kunit.c
 +++ b/fs/smb/server/tests/smbacl_kunit.c
-@@ -28,6 +28,7 @@
- #include "../smbacl.h"
- #include "../smb_common.h"
- #include "../vfs.h"
-+#include "../mgmt/share_config.h"
- 
- struct ksmbd_acl_walk_result {
- 	bool found;
-@@ -50,6 +51,14 @@ static const struct smb_sid test_owner_sid = {
+@@ -51,6 +51,16 @@ static const struct smb_sid test_owner_sid = {
  	{ cpu_to_le32(1), cpu_to_le32(0) }
  };
  
-+static const struct smb_sid test_group_sid_0 = {
-+	1, 2, {0, 0, 0, 0, 0, 22}, { cpu_to_le32(2), cpu_to_le32(0) }
++/* S-1-3-4-777 shares the OWNER RIGHTS SID's sub-authority prefix. */
++static const struct smb_sid test_owner_rights_prefix_sid = {
++	1, 2, {0, 0, 0, 0, 0, 3},
++	{ cpu_to_le32(4), cpu_to_le32(777) }
 +};
 +
-+static const struct smb_sid test_group_sid_1 = {
-+	1, 2, {0, 0, 0, 0, 0, 22}, { cpu_to_le32(2), cpu_to_le32(1) }
++static const struct smb_sid test_owner_rights_sid = {
++	1, 1, {0, 0, 0, 0, 0, 3}, { cpu_to_le32(4) }
 +};
 +
- static int test_compare_sids(const struct smb_sid *a, const struct smb_sid *b)
- {
- 	int i;
-@@ -282,10 +291,439 @@ out:
- 	fput(file);
+ static const struct smb_sid test_group_sid_0 = {
+ 	1, 2, {0, 0, 0, 0, 0, 22}, { cpu_to_le32(2), cpu_to_le32(0) }
+ };
+@@ -382,6 +392,57 @@ static void ksmbd_smb_filter_set_sec_info_test(struct kunit *test)
  }
+ #endif
  
-+static void ksmbd_smb_check_set_sec_access_test(struct kunit *test)
-+{
-+	/* CIFS chmod sends owner/group SIDs with DACL-only security information. */
-+	KUNIT_EXPECT_EQ(test, 0,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE,
-+						 DACL_SECINFO));
-+	KUNIT_EXPECT_EQ(test, -EACCES,
-+			smb_check_set_sec_access(FILE_WRITE_OWNER_LE,
-+						 DACL_SECINFO));
-+	KUNIT_EXPECT_EQ(test, 0,
-+			smb_check_set_sec_access(FILE_WRITE_OWNER_LE,
-+						 OWNER_SECINFO | GROUP_SECINFO));
-+	KUNIT_EXPECT_EQ(test, -EACCES,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE,
-+						 OWNER_SECINFO | GROUP_SECINFO));
-+	KUNIT_EXPECT_EQ(test, 0,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE |
-+						 FILE_WRITE_OWNER_LE,
-+						 DACL_SECINFO | OWNER_SECINFO));
-+	KUNIT_EXPECT_EQ(test, 0,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE,
-+						 DACL_SECINFO | PROTECTED_DACL_SECINFO));
-+	KUNIT_EXPECT_EQ(test, -EACCES,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE, 0));
-+	KUNIT_EXPECT_EQ(test, -EOPNOTSUPP,
-+			smb_check_set_sec_access(FILE_WRITE_DAC_LE,
-+						 DACL_SECINFO | SACL_SECINFO));
-+	KUNIT_EXPECT_EQ(test, -EOPNOTSUPP,
-+			smb_check_set_sec_access(FILE_WRITE_OWNER_LE,
-+						 SACL_SECINFO));
-+}
-+
-+#if IS_ENABLED(CONFIG_FS_POSIX_ACL)
-+static void ksmbd_smb_filter_set_sec_info_test(struct kunit *test)
-+{
-+	struct smb_fattr fattr = {
-+		.cf_uid = GLOBAL_ROOT_UID,
-+		.cf_gid = GLOBAL_ROOT_GID,
-+		.cf_mode = 0600,
-+		.cf_posix_mode = true,
-+	};
-+
-+	fattr.cf_acls = posix_acl_alloc(0, GFP_KERNEL);
-+	if (!fattr.cf_acls) {
-+		KUNIT_FAIL(test, "first posix_acl_alloc failed");
-+		return;
-+	}
-+	fattr.cf_dacls = posix_acl_alloc(0, GFP_KERNEL);
-+	if (!fattr.cf_dacls) {
-+		posix_acl_release(fattr.cf_acls);
-+		KUNIT_FAIL(test, "second posix_acl_alloc failed");
-+		return;
-+	}
-+
-+	/* DACL-only requests may carry owner/group SIDs without setting them. */
-+	smb_filter_set_sec_info(&fattr, DACL_SECINFO, 0755);
-+	KUNIT_EXPECT_TRUE(test, uid_eq(fattr.cf_uid, INVALID_UID));
-+	KUNIT_EXPECT_TRUE(test, gid_eq(fattr.cf_gid, INVALID_GID));
-+	KUNIT_EXPECT_TRUE(test, fattr.cf_posix_mode);
-+	KUNIT_EXPECT_NOT_NULL(test, fattr.cf_acls);
-+	KUNIT_EXPECT_NOT_NULL(test, fattr.cf_dacls);
-+	posix_acl_release(fattr.cf_acls);
-+	posix_acl_release(fattr.cf_dacls);
-+
-+	fattr.cf_uid = GLOBAL_ROOT_UID;
-+	fattr.cf_gid = GLOBAL_ROOT_GID;
-+	fattr.cf_mode = 0600;
-+	fattr.cf_posix_mode = true;
-+	fattr.cf_acls = posix_acl_alloc(0, GFP_KERNEL);
-+	if (!fattr.cf_acls) {
-+		KUNIT_FAIL(test, "third posix_acl_alloc failed");
-+		return;
-+	}
-+	fattr.cf_dacls = posix_acl_alloc(0, GFP_KERNEL);
-+	if (!fattr.cf_dacls) {
-+		posix_acl_release(fattr.cf_acls);
-+		KUNIT_FAIL(test, "fourth posix_acl_alloc failed");
-+		return;
-+	}
-+
-+	/* Owner-only requests must not apply the descriptor's DACL. */
-+	smb_filter_set_sec_info(&fattr, OWNER_SECINFO, 0755);
-+	KUNIT_EXPECT_TRUE(test, uid_eq(fattr.cf_uid, GLOBAL_ROOT_UID));
-+	KUNIT_EXPECT_TRUE(test, gid_eq(fattr.cf_gid, INVALID_GID));
-+	KUNIT_EXPECT_FALSE(test, fattr.cf_posix_mode);
-+	KUNIT_EXPECT_EQ(test, (umode_t)0755, fattr.cf_mode);
-+	KUNIT_EXPECT_NULL(test, fattr.cf_acls);
-+	KUNIT_EXPECT_NULL(test, fattr.cf_dacls);
-+}
-+#endif
-+
-+static void ksmbd_smb_check_perm_dacl_stale_hash_fails_closed_test(struct kunit *test)
++static void ksmbd_smb_check_perm_dacl_owner_rights_prefix_test(struct kunit *test)
 +{
 +	struct smb_ntsd *pntsd;
 +	struct smb_acl *pdacl;
 +	struct smb_ace *ace;
 +	struct file *file;
-+	__le32 daccess = cpu_to_le32(FILE_READ_DATA);
++	__le32 daccess = cpu_to_le32(WRITE_DAC);
++	vfsuid_t owner_vfsuid;
++	u16 ace_size = test_ace_size(&test_owner_rights_prefix_sid);
++	int ntsd_size = sizeof(*pntsd) + sizeof(*pdacl) + ace_size;
++	int owner_uid, rc;
++
++	pntsd = kunit_kzalloc(test, ntsd_size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, pntsd);
++	pntsd->revision = cpu_to_le16(SD_REVISION);
++	pntsd->type = cpu_to_le16(DACL_PRESENT);
++	pntsd->dacloffset = cpu_to_le32(sizeof(*pntsd));
++
++	pdacl = (struct smb_acl *)((char *)pntsd + sizeof(*pntsd));
++	pdacl->revision = cpu_to_le16(2);
++	pdacl->num_aces = cpu_to_le16(1);
++	pdacl->size = cpu_to_le16(sizeof(*pdacl) + ace_size);
++	ace = (struct smb_ace *)((char *)pdacl + sizeof(*pdacl));
++	fill_test_ace(ace, &test_owner_rights_prefix_sid, WRITE_DAC);
++	ace->type = ACCESS_DENIED_ACE_TYPE;
++
++	file = shmem_file_setup("ksmbd-kunit-owner-rights-prefix", 0,
++				mk_vma_flags(VMA_NORESERVE_BIT));
++	if (IS_ERR(file)) {
++		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
++		return;
++	}
++	owner_vfsuid = i_uid_into_vfsuid(mnt_idmap(file->f_path.mnt),
++					 file_inode(file));
++	owner_uid = from_kuid(&init_user_ns,
++			      vfsuid_into_kuid(owner_vfsuid));
++
++	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
++				    &file->f_path, pntsd, ntsd_size, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (rc)
++		goto out;
++
++	/* A longer SID must not replace the owner's implicit WRITE_DAC. */
++	rc = smb_check_perm_dacl(NULL, &file->f_path, &daccess,
++				 cpu_to_le32(WRITE_DAC), owner_uid, true, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++out:
++	fput(file);
++}
++
+ static void ksmbd_smb_check_perm_dacl_stale_hash_fails_closed_test(struct kunit *test)
+ {
+ 	struct smb_ntsd *pntsd;
+@@ -429,8 +490,8 @@ out:
+ }
+ 
+ #if IS_ENABLED(CONFIG_FS_POSIX_ACL)
+-static int ksmbd_test_set_info_posix_acl(struct file *file,
+-					 unsigned int uid)
++static int ksmbd_test_set_posix_acl_group_matches_uid(struct file *file,
++						      unsigned int uid)
+ {
+ 	struct posix_acl *acl;
+ 	int rc;
+@@ -525,7 +586,7 @@ static void ksmbd_set_info_sec_group_preserves_acl_test(struct kunit *test)
+ 	i_uid_write(file_inode(file), 0);
+ 	i_gid_write(file_inode(file), 0);
+ 
+-	rc = ksmbd_test_set_info_posix_acl(file, 0);
++	rc = ksmbd_test_set_posix_acl_group_matches_uid(file, 0);
+ 	KUNIT_EXPECT_EQ(test, 0, rc);
+ 	if (rc)
+ 		goto out;
+@@ -545,8 +606,9 @@ static void ksmbd_set_info_sec_group_preserves_acl_test(struct kunit *test)
+ 			i_gid_read(file_inode(file)));
+ 
+ 	stored_sd_len = ksmbd_vfs_get_sd_xattr(NULL,
+-					       mnt_idmap(file->f_path.mnt),
+-						 file->f_path.dentry, &stored_sd);
++						       mnt_idmap(file->f_path.mnt),
++						       file->f_path.dentry,
++						       &stored_sd);
+ 	KUNIT_EXPECT_GT(test, stored_sd_len, 0);
+ 	if (stored_sd_len <= 0)
+ 		goto out;
+@@ -711,18 +773,206 @@ out:
+ 	fput(file);
+ }
+ 
++static void ksmbd_smb_check_perm_dacl_posix_acl_maximal_test(struct kunit *test)
++{
++	struct smb_sid group_sid = {
++		1, 2, {0, 0, 0, 0, 0, 22}, { cpu_to_le32(2), 0 }
++	};
++	struct smb_ntsd *pntsd;
++	struct smb_acl *pdacl;
++	struct smb_ace *ace;
++	struct file *file;
++	__le32 daccess = FILE_MAXIMAL_ACCESS_LE;
++	kgid_t caller_gid = current_fsgid();
++	unsigned int owner_uid = from_kgid(&init_user_ns, caller_gid);
++	u16 ace_size = test_ace_size(&test_nonmatching_sid) +
++		test_ace_size(&group_sid);
++	int ntsd_size = sizeof(*pntsd) + sizeof(*pdacl) + ace_size;
++	int rc;
++
++	if (!IS_ENABLED(CONFIG_TMPFS_POSIX_ACL)) {
++		kunit_skip(test, "tmpfs POSIX ACL support is disabled");
++		return;
++	}
++	group_sid.sub_auth[1] = cpu_to_le32(owner_uid);
++	ace_size = test_ace_size(&test_nonmatching_sid) +
++		test_ace_size(&group_sid);
++	ntsd_size = sizeof(*pntsd) + sizeof(*pdacl) + ace_size;
++	pntsd = kunit_kzalloc(test, ntsd_size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, pntsd);
++	pntsd->revision = cpu_to_le16(SD_REVISION);
++	pntsd->type = cpu_to_le16(DACL_PRESENT);
++	pntsd->dacloffset = cpu_to_le32(sizeof(*pntsd));
++
++	pdacl = (struct smb_acl *)((char *)pntsd + sizeof(*pntsd));
++	pdacl->revision = cpu_to_le16(2);
++	pdacl->num_aces = cpu_to_le16(2);
++	pdacl->size = cpu_to_le16(sizeof(*pdacl) + ace_size);
++	ace = (struct smb_ace *)((char *)pdacl + sizeof(*pdacl));
++	fill_test_ace(ace, &test_nonmatching_sid, FILE_READ_DATA);
++	ace = (struct smb_ace *)((char *)ace + test_ace_size(&test_nonmatching_sid));
++	fill_test_ace(ace, &group_sid, FILE_READ_DATA);
++	ace->type = ACCESS_DENIED_ACE_TYPE;
++
++	file = shmem_file_setup("ksmbd-kunit-posix-acl-maximal", 0,
++				mk_vma_flags(VMA_NORESERVE_BIT));
++	if (IS_ERR(file)) {
++		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
++		return;
++	}
++	i_uid_write(file_inode(file), owner_uid);
++
++	rc = ksmbd_test_set_posix_acl_group_matches_uid(file, owner_uid);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (rc)
++		goto out;
++	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
++				    &file->f_path, pntsd, ntsd_size, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (rc)
++		goto out;
++
++	rc = smb_check_perm_dacl(NULL, &file->f_path, &daccess,
++				 FILE_MAXIMAL_ACCESS_LE, owner_uid, true, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (!rc) {
++		KUNIT_EXPECT_FALSE(test, le32_to_cpu(daccess) & FILE_READ_DATA);
++		KUNIT_EXPECT_TRUE(test, le32_to_cpu(daccess) & READ_CONTROL);
++		KUNIT_EXPECT_TRUE(test, le32_to_cpu(daccess) & WRITE_DAC);
++	}
++out:
++	fput(file);
++}
++
++static void ksmbd_smb_check_perm_dacl_owner_rights_maximal_test(struct kunit *test)
++{
++	struct smb_ntsd *pntsd;
++	struct smb_acl *pdacl;
++	struct smb_ace *ace;
++	struct file *file;
++	__le32 daccess = FILE_MAXIMAL_ACCESS_LE;
++	unsigned int owner_uid = from_kgid(&init_user_ns, current_fsgid());
++	u16 ace_size = test_ace_size(&test_nonmatching_sid) +
++		test_ace_size(&test_owner_rights_sid);
++	int ntsd_size = sizeof(*pntsd) + sizeof(*pdacl) + ace_size;
++	int rc;
++
++	if (!IS_ENABLED(CONFIG_TMPFS_POSIX_ACL)) {
++		kunit_skip(test, "tmpfs POSIX ACL support is disabled");
++		return;
++	}
++	pntsd = kunit_kzalloc(test, ntsd_size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, pntsd);
++	pntsd->revision = cpu_to_le16(SD_REVISION);
++	pntsd->type = cpu_to_le16(DACL_PRESENT);
++	pntsd->dacloffset = cpu_to_le32(sizeof(*pntsd));
++
++	pdacl = (struct smb_acl *)((char *)pntsd + sizeof(*pntsd));
++	pdacl->revision = cpu_to_le16(2);
++	pdacl->num_aces = cpu_to_le16(2);
++	pdacl->size = cpu_to_le16(sizeof(*pdacl) + ace_size);
++	ace = (struct smb_ace *)((char *)pdacl + sizeof(*pdacl));
++	fill_test_ace(ace, &test_nonmatching_sid, FILE_READ_DATA);
++	ace = (struct smb_ace *)((char *)ace + test_ace_size(&test_nonmatching_sid));
++	fill_test_ace(ace, &test_owner_rights_sid, READ_CONTROL);
++
++	file = shmem_file_setup("ksmbd-kunit-owner-rights-maximal", 0,
++				mk_vma_flags(VMA_NORESERVE_BIT));
++	if (IS_ERR(file)) {
++		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
++		return;
++	}
++	i_uid_write(file_inode(file), owner_uid);
++	rc = ksmbd_test_set_posix_acl_group_matches_uid(file, owner_uid);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (rc)
++		goto out;
++	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
++				    &file->f_path, pntsd, ntsd_size, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (rc)
++		goto out;
++
++	rc = smb_check_perm_dacl(NULL, &file->f_path, &daccess,
++				 FILE_MAXIMAL_ACCESS_LE, owner_uid, true, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (!rc) {
++		KUNIT_EXPECT_TRUE(test, le32_to_cpu(daccess) & READ_CONTROL);
++		KUNIT_EXPECT_FALSE(test, le32_to_cpu(daccess) & FILE_READ_DATA);
++		KUNIT_EXPECT_FALSE(test, le32_to_cpu(daccess) & WRITE_DAC);
++	}
++out:
++	fput(file);
++}
+ #endif
+ 
++static void ksmbd_smb_check_perm_dacl_owner_maximal_test(struct kunit *test)
++{
++	struct smb_ntsd *pntsd;
++	struct smb_acl *pdacl;
++	struct smb_ace *ace;
++	struct file *file;
++	__le32 daccess = FILE_MAXIMAL_ACCESS_LE;
 +	unsigned int owner_uid = from_kuid(&init_user_ns, current_fsuid());
 +	u16 ace_size = test_ace_size(&test_nonmatching_sid);
 +	int ntsd_size = sizeof(*pntsd) + sizeof(*pdacl) + ace_size;
@@ -835,6 +756,7 @@ index bf28439..58ef0d9 100644
 +	pntsd->revision = cpu_to_le16(SD_REVISION);
 +	pntsd->type = cpu_to_le16(DACL_PRESENT);
 +	pntsd->dacloffset = cpu_to_le32(sizeof(*pntsd));
++
 +	pdacl = (struct smb_acl *)((char *)pntsd + sizeof(*pntsd));
 +	pdacl->revision = cpu_to_le16(2);
 +	pdacl->num_aces = cpu_to_le16(1);
@@ -842,325 +764,49 @@ index bf28439..58ef0d9 100644
 +	ace = (struct smb_ace *)((char *)pdacl + sizeof(*pdacl));
 +	fill_test_ace(ace, &test_nonmatching_sid, FILE_READ_DATA);
 +
-+	file = shmem_file_setup("ksmbd-kunit-stale-ntacl-hash", 0,
++	file = shmem_file_setup("ksmbd-kunit-owner-maximal", 0,
 +				mk_vma_flags(VMA_NORESERVE_BIT));
 +	if (IS_ERR(file)) {
 +		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
 +		return;
 +	}
 +	i_uid_write(file_inode(file), owner_uid);
++
 +	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
 +				    &file->f_path, pntsd, ntsd_size, false);
 +	KUNIT_EXPECT_EQ(test, 0, rc);
 +	if (rc)
 +		goto out;
 +
-+	/* A stale POSIX ACL hash must not silently disable the stored DACL. */
-+	i_uid_write(file_inode(file), owner_uid + 1);
 +	rc = smb_check_perm_dacl(NULL, &file->f_path, &daccess,
-+				 FILE_READ_DATA, owner_uid, true, false);
-+	KUNIT_EXPECT_EQ(test, -EINVAL, rc);
++				 FILE_MAXIMAL_ACCESS_LE, owner_uid, true, false);
++	KUNIT_EXPECT_EQ(test, 0, rc);
++	if (!rc) {
++		KUNIT_EXPECT_TRUE(test, le32_to_cpu(daccess) & READ_CONTROL);
++		KUNIT_EXPECT_TRUE(test, le32_to_cpu(daccess) & WRITE_DAC);
++		KUNIT_EXPECT_FALSE(test,
++				   le32_to_cpu(daccess) & FILE_READ_ATTRIBUTES);
++		KUNIT_EXPECT_FALSE(test, le32_to_cpu(daccess) & DELETE);
++	}
 +out:
 +	fput(file);
 +}
-+
-+#if IS_ENABLED(CONFIG_FS_POSIX_ACL)
-+static int ksmbd_test_set_info_posix_acl(struct file *file,
-+					 unsigned int uid)
-+{
-+	struct posix_acl *acl;
-+	int rc;
-+
-+	acl = posix_acl_alloc(5, GFP_KERNEL);
-+	if (!acl)
-+		return -ENOMEM;
-+	acl->a_entries[0].e_tag = ACL_USER_OBJ;
-+	acl->a_entries[0].e_perm = ACL_READ | ACL_WRITE | ACL_EXECUTE;
-+	acl->a_entries[1].e_tag = ACL_GROUP_OBJ;
-+	acl->a_entries[1].e_perm = 0;
-+	acl->a_entries[2].e_tag = ACL_GROUP;
-+	acl->a_entries[2].e_perm = ACL_READ;
-+	acl->a_entries[2].e_gid = make_kgid(&init_user_ns, uid);
-+	acl->a_entries[3].e_tag = ACL_MASK;
-+	acl->a_entries[3].e_perm = ACL_READ;
-+	acl->a_entries[4].e_tag = ACL_OTHER;
-+	acl->a_entries[4].e_perm = 0;
-+	rc = set_posix_acl(mnt_idmap(file->f_path.mnt), file->f_path.dentry,
-+			   ACL_TYPE_ACCESS, acl);
-+	posix_acl_release(acl);
-+	return rc;
-+}
-+
-+static void ksmbd_set_info_sec_group_preserves_acl_test(struct kunit *test)
-+{
-+	struct ksmbd_share_config share = {
-+		.flags = KSMBD_SHARE_FLAG_ACL_XATTR,
-+	};
-+	struct ksmbd_tree_connect tcon = {
-+		.share_conf = &share,
-+	};
-+	struct smb_ntsd *old_sd, *request_sd, *stored_sd = NULL;
-+	struct smb_acl *old_dacl;
-+	struct smb_sid *sid;
-+	struct posix_acl *acl = NULL;
-+	struct file *file;
-+	size_t sid_len = CIFS_SID_BASE_SIZE +
-+		test_owner_sid.num_subauth * sizeof(__le32);
-+	int old_sd_len = sizeof(*old_sd) + 2 * sid_len + sizeof(*old_dacl);
-+	int request_sd_len = sizeof(*request_sd) + CIFS_SID_BASE_SIZE +
-+		test_group_sid_1.num_subauth * sizeof(__le32);
-+	int stored_sd_len, rc;
-+	u32 owner_offset, group_offset, dacl_offset;
-+
-+	if (!IS_ENABLED(CONFIG_TMPFS_POSIX_ACL)) {
-+		kunit_skip(test, "tmpfs POSIX ACL support is disabled");
-+		return;
-+	}
-+	old_sd = kunit_kzalloc(test, old_sd_len, GFP_KERNEL);
-+	if (!old_sd) {
-+		KUNIT_FAIL(test, "old security descriptor allocation failed");
-+		return;
-+	}
-+	request_sd = kunit_kzalloc(test, request_sd_len, GFP_KERNEL);
-+	if (!request_sd) {
-+		KUNIT_FAIL(test, "request security descriptor allocation failed");
-+		return;
-+	}
-+
-+	old_sd->revision = cpu_to_le16(SD_REVISION);
-+	old_sd->type = cpu_to_le16(SELF_RELATIVE | DACL_PRESENT);
-+	owner_offset = sizeof(*old_sd);
-+	old_sd->osidoffset = cpu_to_le32(owner_offset);
-+	sid = (struct smb_sid *)((char *)old_sd + owner_offset);
-+	memcpy(sid, &test_owner_sid, sid_len);
-+	group_offset = owner_offset + sid_len;
-+	old_sd->gsidoffset = cpu_to_le32(group_offset);
-+	sid = (struct smb_sid *)((char *)old_sd + group_offset);
-+	memcpy(sid, &test_group_sid_0,
-+	       CIFS_SID_BASE_SIZE + test_group_sid_0.num_subauth * sizeof(__le32));
-+	dacl_offset = group_offset + sid_len;
-+	old_sd->dacloffset = cpu_to_le32(dacl_offset);
-+	old_dacl = (struct smb_acl *)((char *)old_sd + dacl_offset);
-+	old_dacl->revision = cpu_to_le16(2);
-+	old_dacl->size = cpu_to_le16(sizeof(*old_dacl));
-+
-+	request_sd->revision = cpu_to_le16(SD_REVISION);
-+	request_sd->type = cpu_to_le16(SELF_RELATIVE | DACL_PRESENT);
-+	request_sd->gsidoffset = cpu_to_le32(sizeof(*request_sd));
-+	sid = (struct smb_sid *)((char *)request_sd +
-+				le32_to_cpu(request_sd->gsidoffset));
-+	memcpy(sid, &test_group_sid_1,
-+	       CIFS_SID_BASE_SIZE + test_group_sid_1.num_subauth * sizeof(__le32));
-+
-+	file = shmem_file_setup("ksmbd-kunit-set-info-group", 0,
-+				mk_vma_flags(VMA_NORESERVE_BIT));
-+	if (IS_ERR(file)) {
-+		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
-+		return;
-+	}
-+	i_uid_write(file_inode(file), 0);
-+	i_gid_write(file_inode(file), 0);
-+
-+	rc = ksmbd_test_set_info_posix_acl(file, 0);
-+	KUNIT_EXPECT_EQ(test, 0, rc);
-+	if (rc)
-+		goto out;
-+	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
-+				    &file->f_path, old_sd, old_sd_len, false);
-+	KUNIT_EXPECT_EQ(test, 0, rc);
-+	if (rc)
-+		goto out;
-+
-+	/* The request selects GROUP only; its empty DACL must be ignored. */
-+	rc = set_info_sec(NULL, &tcon, &file->f_path, request_sd,
-+			  request_sd_len, false, false, true, GROUP_SECINFO);
-+	KUNIT_EXPECT_EQ(test, 0, rc);
-+	if (rc)
-+		goto out;
-+	KUNIT_EXPECT_EQ(test, (gid_t)1,
-+			i_gid_read(file_inode(file)));
-+
-+	stored_sd_len = ksmbd_vfs_get_sd_xattr(NULL,
-+					       mnt_idmap(file->f_path.mnt),
-+						 file->f_path.dentry, &stored_sd);
-+	KUNIT_EXPECT_GT(test, stored_sd_len, 0);
-+	if (stored_sd_len <= 0)
-+		goto out;
-+	owner_offset = le32_to_cpu(stored_sd->osidoffset);
-+	group_offset = le32_to_cpu(stored_sd->gsidoffset);
-+	dacl_offset = le32_to_cpu(stored_sd->dacloffset);
-+	KUNIT_EXPECT_GT(test, owner_offset, (u32)0);
-+	KUNIT_EXPECT_GT(test, group_offset, owner_offset);
-+	KUNIT_EXPECT_GT(test, dacl_offset, group_offset);
-+	if ((size_t)dacl_offset + sizeof(*old_dacl) <= (size_t)stored_sd_len) {
-+		sid = (struct smb_sid *)((char *)stored_sd + owner_offset);
-+		KUNIT_EXPECT_EQ(test, 0,
-+				test_compare_sids(sid, &test_owner_sid));
-+		sid = (struct smb_sid *)((char *)stored_sd + group_offset);
-+		KUNIT_EXPECT_EQ(test, 0,
-+				test_compare_sids(sid, &test_group_sid_1));
-+		old_dacl = (struct smb_acl *)((char *)stored_sd + dacl_offset);
-+		KUNIT_EXPECT_EQ(test, (u16)0,
-+				le16_to_cpu(old_dacl->num_aces));
-+	} else {
-+		KUNIT_FAIL(test, "stored DACL offset exceeds descriptor size");
-+	}
-+
-+	/* Owner/group-only updates must leave the POSIX ACL in place. */
-+	acl = get_inode_acl(file_inode(file), ACL_TYPE_ACCESS);
-+	KUNIT_EXPECT_NOT_NULL(test, acl);
-+	if (!IS_ERR_OR_NULL(acl)) {
-+		KUNIT_EXPECT_EQ(test, 5, acl->a_count);
-+		KUNIT_EXPECT_EQ(test, (gid_t)0,
-+				from_kgid(&init_user_ns, acl->a_entries[2].e_gid));
-+	}
-+out:
-+	if (!IS_ERR_OR_NULL(acl))
-+		posix_acl_release(acl);
-+	kfree(stored_sd);
-+	fput(file);
-+}
-+
-+static void ksmbd_set_info_sec_dacl_preserves_sids_test(struct kunit *test)
-+{
-+	const struct smb_sid old_owner_sid = {
-+		1, 5, {0, 0, 0, 0, 0, 5},
-+		{ cpu_to_le32(21), cpu_to_le32(1), cpu_to_le32(2),
-+		  cpu_to_le32(3), cpu_to_le32(9999) }
-+	};
-+	struct ksmbd_share_config share = {
-+		.flags = KSMBD_SHARE_FLAG_ACL_XATTR,
-+	};
-+	struct ksmbd_tree_connect tcon = {
-+		.share_conf = &share,
-+	};
-+	struct smb_ntsd *old_sd, *request_sd, *stored_sd = NULL;
-+	struct smb_acl *old_dacl, *request_dacl;
-+	struct smb_sid *sid;
-+	struct file *file;
-+	size_t old_owner_len = CIFS_SID_BASE_SIZE +
-+		old_owner_sid.num_subauth * sizeof(__le32);
-+	size_t group_len = CIFS_SID_BASE_SIZE +
-+		test_group_sid_0.num_subauth * sizeof(__le32);
-+	size_t request_owner_len = CIFS_SID_BASE_SIZE +
-+		test_owner_sid.num_subauth * sizeof(__le32);
-+	size_t request_group_len = CIFS_SID_BASE_SIZE +
-+		test_group_sid_1.num_subauth * sizeof(__le32);
-+	size_t old_sd_len = sizeof(*old_sd) + old_owner_len + group_len +
-+		sizeof(*old_dacl);
-+	size_t request_sd_len = sizeof(*request_sd) + request_owner_len +
-+		request_group_len + sizeof(*request_dacl);
-+	size_t owner_offset, group_offset, dacl_offset;
-+	int stored_sd_len, rc;
-+
-+	if (!IS_ENABLED(CONFIG_TMPFS_POSIX_ACL)) {
-+		kunit_skip(test, "tmpfs POSIX ACL support is disabled");
-+		return;
-+	}
-+	old_sd = kunit_kzalloc(test, old_sd_len, GFP_KERNEL);
-+	request_sd = kunit_kzalloc(test, request_sd_len, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, old_sd);
-+	KUNIT_ASSERT_NOT_NULL(test, request_sd);
-+
-+	old_sd->revision = cpu_to_le16(SD_REVISION);
-+	old_sd->type = cpu_to_le16(SELF_RELATIVE | DACL_PRESENT);
-+	owner_offset = sizeof(*old_sd);
-+	old_sd->osidoffset = cpu_to_le32(owner_offset);
-+	sid = (struct smb_sid *)((char *)old_sd + owner_offset);
-+	memcpy(sid, &old_owner_sid, old_owner_len);
-+	group_offset = owner_offset + old_owner_len;
-+	old_sd->gsidoffset = cpu_to_le32(group_offset);
-+	sid = (struct smb_sid *)((char *)old_sd + group_offset);
-+	memcpy(sid, &test_group_sid_0, group_len);
-+	dacl_offset = group_offset + group_len;
-+	old_sd->dacloffset = cpu_to_le32(dacl_offset);
-+	old_dacl = (struct smb_acl *)((char *)old_sd + dacl_offset);
-+	old_dacl->revision = cpu_to_le16(2);
-+	old_dacl->size = cpu_to_le16(sizeof(*old_dacl));
-+
-+	request_sd->revision = cpu_to_le16(SD_REVISION);
-+	request_sd->type = cpu_to_le16(SELF_RELATIVE | DACL_PRESENT |
-+					       DACL_PROTECTED);
-+	owner_offset = sizeof(*request_sd);
-+	request_sd->osidoffset = cpu_to_le32(owner_offset);
-+	sid = (struct smb_sid *)((char *)request_sd + owner_offset);
-+	memcpy(sid, &test_owner_sid, request_owner_len);
-+	group_offset = owner_offset + request_owner_len;
-+	request_sd->gsidoffset = cpu_to_le32(group_offset);
-+	sid = (struct smb_sid *)((char *)request_sd + group_offset);
-+	memcpy(sid, &test_group_sid_1, request_group_len);
-+	dacl_offset = group_offset + request_group_len;
-+	request_sd->dacloffset = cpu_to_le32(dacl_offset);
-+	request_dacl = (struct smb_acl *)((char *)request_sd + dacl_offset);
-+	request_dacl->revision = cpu_to_le16(2);
-+	request_dacl->size = cpu_to_le16(sizeof(*request_dacl));
-+
-+	file = shmem_file_setup("ksmbd-kunit-set-info-dacl", 0,
-+				mk_vma_flags(VMA_NORESERVE_BIT));
-+	if (IS_ERR(file)) {
-+		KUNIT_FAIL(test, "shmem_file_setup failed: %ld", PTR_ERR(file));
-+		return;
-+	}
-+	i_uid_write(file_inode(file), 0);
-+	i_gid_write(file_inode(file), 0);
-+
-+	rc = ksmbd_vfs_set_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
-+				    &file->f_path, old_sd, old_sd_len, false);
-+	KUNIT_EXPECT_EQ(test, 0, rc);
-+	if (rc)
-+		goto out;
-+
-+	/* DACL-only updates must ignore the request's owner and group SIDs. */
-+	rc = set_info_sec(NULL, &tcon, &file->f_path, request_sd,
-+			  request_sd_len, false, false, true, DACL_SECINFO);
-+	KUNIT_EXPECT_EQ(test, 0, rc);
-+	if (rc)
-+		goto out;
-+
-+	stored_sd_len = ksmbd_vfs_get_sd_xattr(NULL, mnt_idmap(file->f_path.mnt),
-+					       file->f_path.dentry,
-+					       &stored_sd);
-+	KUNIT_EXPECT_GT(test, stored_sd_len, 0);
-+	if (stored_sd_len <= 0)
-+		goto out;
-+	owner_offset = le32_to_cpu(stored_sd->osidoffset);
-+	group_offset = le32_to_cpu(stored_sd->gsidoffset);
-+	dacl_offset = le32_to_cpu(stored_sd->dacloffset);
-+	if (!owner_offset || group_offset <= owner_offset ||
-+	    dacl_offset <= group_offset ||
-+	    dacl_offset > (size_t)stored_sd_len ||
-+	    sizeof(*request_dacl) > (size_t)stored_sd_len - dacl_offset) {
-+		KUNIT_FAIL(test, "stored security descriptor offsets are invalid");
-+		goto out;
-+	}
-+
-+	sid = (struct smb_sid *)((char *)stored_sd + owner_offset);
-+	KUNIT_EXPECT_EQ(test, 0,
-+			test_compare_sids(sid, &old_owner_sid));
-+	sid = (struct smb_sid *)((char *)stored_sd + group_offset);
-+	KUNIT_EXPECT_EQ(test, 0, test_compare_sids(sid, &test_group_sid_0));
-+	old_dacl = (struct smb_acl *)((char *)stored_sd + dacl_offset);
-+	KUNIT_EXPECT_TRUE(test, le16_to_cpu(stored_sd->type) & DACL_PROTECTED);
-+	KUNIT_EXPECT_EQ(test, (u16)0, le16_to_cpu(old_dacl->num_aces));
-+out:
-+	kfree(stored_sd);
-+	fput(file);
-+}
-+
-+#endif
 +
  static struct kunit_case ksmbd_smbacl_test_cases[] = {
  	KUNIT_CASE(ksmbd_dacl_walk_must_stop_at_declared_size),
  	KUNIT_CASE(ksmbd_smb_check_perm_dacl_boundary_test),
  	KUNIT_CASE(ksmbd_smb_check_perm_dacl_maximal_boundary_test),
-+	KUNIT_CASE(ksmbd_smb_check_perm_dacl_stale_hash_fails_closed_test),
-+#if IS_ENABLED(CONFIG_FS_POSIX_ACL)
-+	KUNIT_CASE(ksmbd_set_info_sec_group_preserves_acl_test),
-+	KUNIT_CASE(ksmbd_set_info_sec_dacl_preserves_sids_test),
-+	KUNIT_CASE(ksmbd_smb_filter_set_sec_info_test),
-+#endif
-+	KUNIT_CASE(ksmbd_smb_check_set_sec_access_test),
++	KUNIT_CASE(ksmbd_smb_check_perm_dacl_owner_rights_prefix_test),
+ 	KUNIT_CASE(ksmbd_smb_check_perm_dacl_stale_hash_fails_closed_test),
+ #if IS_ENABLED(CONFIG_FS_POSIX_ACL)
+ 	KUNIT_CASE(ksmbd_set_info_sec_group_preserves_acl_test),
+ 	KUNIT_CASE(ksmbd_set_info_sec_dacl_preserves_sids_test),
++	KUNIT_CASE(ksmbd_smb_check_perm_dacl_posix_acl_maximal_test),
++	KUNIT_CASE(ksmbd_smb_check_perm_dacl_owner_rights_maximal_test),
+ 	KUNIT_CASE(ksmbd_smb_filter_set_sec_info_test),
+ #endif
++	KUNIT_CASE(ksmbd_smb_check_perm_dacl_owner_maximal_test),
+ 	KUNIT_CASE(ksmbd_smb_check_set_sec_access_test),
  	{}
  };
- 
 
