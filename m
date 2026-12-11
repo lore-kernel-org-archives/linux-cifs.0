@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797006048;
-	b=gmNPVtwMggKIomzlJHSxxX425Cs4VwISC2p/AlnpH0840unZBQsM+1PIgc64nmDIY325
-	 o8cRTt7aV2KZ5KwVPxWVuXAsa3Wxe3VpIYHvxKSdME9cARexEKxI5ZwWByXxF2DeYYspE
-	 G07qoR0iU+jsRrP717ZZhmGQnIdQDCWqLEWefMgM7qauHOZu5Cp83Kg2n1FJR8x8Pwp70
-	 TmuEAHryy+MFT8ouN9Sfgh8b8AONVlPVD81HMfvdg9r+gff2lfyHDyeiZfJ2jtvnzkKKN
-	 nCnQqJDnlUOMVR1mL/sVVKigUwk8VcKGM6R+EK6vKP8srlTJ0qbkoGfNCJ7Ch/1KoOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006048;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=RPqbOZ4EivwlhkUFwww+h/tnoMEydUskfeB1jA+7TVo=;
-	b=Nkxik4hHqxcuh1DV3g39PmCV2jWJo01ukBGd4HCtpnVPcPlgfG411jg/hXZAfjRyXzhh
-	 mLM4MEQ9Ehz2omPSBWMw1QyJ30PMU0ZGg8zfmShA6NwCjpkby2/VREdvR0ia3eg0z6URi
-	 x4YzKsT9s7KWwfAiIDAf0yHfdWUgR/9Ds3CdDTHVg4o1okgLbq3XExEENIGuVlqnaWZwQ
-	 yHVx/Czw/+H+bI2Q2F7kwA2tLBM8kMac05DO93WOvaUjfFIZ26F7iIm5c0LJij3CkwHuF
-	 bk8WIwrMSa7tpgeuXBQtRDm19g0Z2hqsse+J3YFbk0I54JOJTlz1sRIw5X91A+ttulg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKBzHp6P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797006469;
+	b=5MfUcmjcS6ZTLrIRUMLE4JEjhPuvKznFNt5O/Uj3857DQAKJcK3B3LqbZIOfqU7QPyLT
+	 cKKcpD08Nx5vFp2TrVBe3BkjWL7pqNfRnrTN/hySRcDvFk/DstZatqNR2gu0VYmlWtm6G
+	 CbeW4YSynxU1VI873lYgLtDW/N46zYHuWIxoF0wcu9nSkMSUa5DcRPMbSZN8tWDLoeL+r
+	 f8J8+V+2T3t6BeVoRD+8vU0RJ5MdMXWuO4h9K15TDny7/NEvgKFhV2yY6iDt6VrGO4pT/
+	 y06PCeWNg5gtWpcBmeK565tAm1vqspcfVFmCSCRIS/P0B4BT3r2LUk0MV4sn96ovI7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006469;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s1m3LpUf3VeSh6KpWtzUtwCAD80NK2E2Bz5jP7hQx18=;
+	b=X/aCWJbwGpb6CdPQgIwztdPP/m8ESMv5xn8v1oX39jklIZ78URPD94Kh9GUkL95Df1wa
+	 2lUQYyGJWey8xBP3joQiTa9p2v06x4f7WCaOK2DOgDVp+HRZH4XQxh/OOPJJV5h0HpmAS
+	 cAR+32mWfRjzgtR4kbUF+Wc2pdyKzVAbS1SgQexJfBZfOqEIWHFPPAbprKPgBqLz45SRy
+	 Vzf7eW6IK28I72i16AfPBL/UPc/Ry5ELyp2oFUgXDOkedem+Kf0DrG9PHm79LdspmxeLM
+	 rE/8YBcPKW2n3j/pkLbpBNwtGvTZd6VdKYeEkDq5+ol+xTZb9G2S/QBUN4cMLRxwheg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=JoXsNljN;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA69A606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 16:20:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA69A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAA2606A32E;
+	Fri, 11 Dec 2026 16:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAA2606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKBzHp6P
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-483d290f398so447493fac.2
-        for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 08:20:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797006046; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BaUBX1jeKjgm8e04OnbR6occq4E4sNm+ENo/7aNmS6yNBj/OBTj+31ieNy8n1VqShp
-         HuWRZUWKi57nxKCDDfb48yRS9kbWva3RuIXJ5uR//JxIVUWav9+cbgamLYaoSWKyE5ji
-         cMHvspneb05gnyFZKVcABSsPAqo7zEZ/qRRDN/ZvxnKL0SrLbqNQusapWcUIRxs6c+pB
-         XELldF/FYBAbEGtj7fZsCWFe12DrrqP8MFmE7P0UQOh8xl6MfStVyHFgaR4D6YgkHG5K
-         Rml3/gMMfxdYHhqHIfQ21Oq8RelnkaHLNg/r9Jy85ypkI4QoSwQO/vC6AYx+wHEa5h7x
-         Phhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RPqbOZ4EivwlhkUFwww+h/tnoMEydUskfeB1jA+7TVo=;
-        fh=qrKS3uIBB5kVtiGY/P3d2+pR1f+/gbEgAkO+VeMG8bo=;
-        b=mdB/++hBJaqbHhmceWuuVGS7T0JKGsjEe7KBjAK94diLmaL0EDpIMceRFn/J0k895C
-         UnQexClsiJ97RCCELUBPIqt+SMdoMDK5z3VPRAdnyF2I9uxe9FEoFbHo9xvcTqI2h/pz
-         unzOgcasnW/d6b34k00wQzm+2pNtPamq5xs3ysBWnLG7pZUQpjqFpUk3IFMkHOTegBB5
-         CN43vvL6i1CWUqTf9BJMQ0LvQlDHfFyl8QvQPowE+IvW/Y6etkCb4Dw8R+rlXR6tEIhh
-         OfFWy4tXR9Sg4wA/pGxM9afiJG3mvXX79rBZjH7Y0c1s3qPXonbRNDRpNjY6QXFXKdRd
-         NPVQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006046; x=1797610846; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RPqbOZ4EivwlhkUFwww+h/tnoMEydUskfeB1jA+7TVo=;
-        b=fKBzHp6PzkzYSqIePdNGYiRKVlIKPzDH083PRUyrV0PbPsOMNYXQItPIlsV6FGFvLP
-         /4di0JgUTZjOJ14HHoI6HBljrT73k87bV06mLT+I9XYssSX+8YhmNcUZc/yIpRPHYOHn
-         XQEt54xxOdq+yj/Tsow/4M43poYK1e/RHqUeh3mHoOb5nLDcNTMJBlG6vByUgnKTUEub
-         8/ejKJJO2Td0QajjoqyyIrwiPaVWGDhuC5zMphm3fHLyeCMKxCQiO2tAZpi+YC/9NtMN
-         ruvY4U6T82zpOcBpr7s72vQWTKFW0BoV4/eX+VzqI3hhog4j1upFSOaGN1OyywtfzGKF
-         vDDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006046; x=1797610846;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RPqbOZ4EivwlhkUFwww+h/tnoMEydUskfeB1jA+7TVo=;
-        b=T0RhwsKuLY71nuhtCU7SXGwmf1uSHUNrsCnj0tEJRH88bEYhPtZ9oJjnJABXhDmkXb
-         B7OUYj1Gm4Yy7qaTI2poxPw/9W+I3FZCL+9NHtwtBAcYo+Zg4kgNQz8FSawpHTr2UTIv
-         CZ5G/+XvIbomHrNb76IoeRWW5Xgt39tLRNE681YkNqg7mU+jEoFG4qhqkvovcywAwXBg
-         ENWqDvuUbOIvxcV6KBHDfJ0yHwdnlKxR8AXPtyrKfJKwNs8sIfTU9tP6S/TUGPdcr2nV
-         lKanrOQ/zSj23is0VD0BvCY7/OLJTD4hpMQ0E8ZJmzOy84Dn7NL+xyxvLkhAMaVywKvx
-         bAYA==
-X-Forwarded-Encrypted: i=1; AL+hErE6HQdUdT1Peqa0lRC2jQ9wDZvHye7mpzbH0WPRtk4O2dwVkg2a+2nEa2ij3gsZcsjcRWQRQJglmafC@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9SzNnX3CSwibFKkxnzw7ZHAZmGf8xUeM0sCtLxV6d3dwJh+gZ
-	sLsPIOiB8fF9vTOJoWXLrl5UdMh7ZSP2AGE+Ok4heUKrz15j7Ex2Iok92RB6FzNxr6upMD5eDH/
-	r4IvZK8P+3ivugFt7ooS5yPcP3rnHai0=
-X-Gm-Gg: AZFdTZcaz/ExRvtYS6YEV3f71MnLeEa06bqrSJhRHaq4mm8rTas8SQ/HJ4P8V/ECMzW
-	Dwwz4S6K+dpGHXH3WeNdelvjcjczcn/F+7nfz+gJ2vIAA16NMA3rwc2ZdAiJblmSIbyY67hxZ++
-	9bHZT/sWh9Amhc/WLsSjbu/Xtn93WkSuRvw6GbzpYQtvGrYDhoSfVgQxFDN3lpvG04Nj5v26+9e
-	EWps4sM/cX7mWor6GPlw90mdwyJ1q8dx36YUcBOsHXtge8st8FboxyBv2Jmv6GkUfpZLj9vruVj
-	sut6+d0fzH1FRIMuVFRwH6OGR8Zm1QHNHrFnspYLE5RtHiigiiAbe6p6uyPawNgcQDxvdQFWpjx
-	NGcPyQ3VWdG+UUH37MM46ExOa4c4BMNscnio=
-X-Received: by 2002:a05:6870:e0cc:b0:4a7:4ac3:882a with SMTP id
- 586e51a60fabf-4fabd47f226mr2803919fac.6.1797006046406; Fri, 11 Dec 2026
- 08:20:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=JoXsNljN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
+	Content-ID:Content-Description;
+	bh=s1m3LpUf3VeSh6KpWtzUtwCAD80NK2E2Bz5jP7hQx18=; b=JoXsNljNBlC4qW2XQYod5Z5vGi
+	yNvY1DKF1LeN1XM/GM9Z4fsHYCXcZb2WuBti/pjSiF1heeB5NkNm3gBs8GbiFW8gD0Q8x/F7Bqeww
+	y7ODcrNCGW6M8Dgw/u++hry0EXxQHXCCOd7VrodzuPYp7bmgXcICdjwoImw75kNos/x7fIbX/t5AG
+	12wTSC8Ws1wdaXnVOvh1FG6cW5yfQGTn2v8vvwOk33C3c1a6nqrJVb9ifM/r4is4cKXoGPzOY8A2p
+	gbDp962Y0lhInqshStAOxnfD/0F9iSAiIsMSb9547BA+9t7PvelMvQyDxlGSZbcScfoSv5Hi0HtCI
+	pKDfeURg==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xc3TE-00000000GKd-1pnt;
+	Fri, 11 Dec 2026 13:27:44 -0300
+From: Paulo Alcantara <pc@manguebit.org>
+To: linux-cifs@vger.kernel.org,
+	netfs@lists.linux.dev
+Cc: David Howells <dhowells@redhat.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Rob Swindell <rob@synchro.net>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 02/10] netfs: Fix the range flushed and invalidated by unbuffered O_APPEND writes
+Date: Fri, 11 Dec 2026 13:27:35 -0300
+Message-ID: <20261211162743.1077989-3-pc@manguebit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211162743.1077989-1-pc@manguebit.org>
+References: <20261211162743.1077989-1-pc@manguebit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,33 +72,35 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211120745.1171-1-fleyah33x@gmail.com> <20261211151447.3401697-1-icb@fastmail.org>
-In-Reply-To: <20261211151447.3401697-1-icb@fastmail.org>
-From: Hasan <fleyah33x@gmail.com>
-Date: Fri, 11 Dec 2026 19:20:34 +0300
-X-Gm-Features: Aa3M54oSgJx6LpAaUkr39a8gTAMugMxPNb5_QKU5BLgbaGAgLVQN4If6Xh0SBbE
-Message-ID: <CAMaoWPchdgYKyBvYhVYvs9A8omo01=cmmCBiGSpcgmii-vrL+Q@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED
-To: icb@fastmail.org
-Cc: linkinjeon@kernel.org, senozhatsky@chromium.org, tom@talpey.com, 
-	chenxiaosong@chenxiaosong.com, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 09:14:47AM -0600, Ian Bridges wrote:
-> Could you test a MAXIMUM_ALLOWED open and an explicit FILE_EXECUTE
-> open on a regular file where the DACL grants the caller only
-> FILE_GENERIC_READ and FILE_EXECUTE, and the caller may read the file
-> but has no execute permission in the file's mode or POSIX ACL?
-> smb2_create_open_flags() does not request MAY_EXEC on the file, so I
-> would expect both handles to have FILE_EXECUTE.
+netfs_unbuffered_write_iter() samples the write position before
+generic_write_checks() moves it to the end of the file for O_APPEND, so
+it flushes and invalidates the pagecache at the caller's stale position
+rather than where the data lands.
 
-Thanks, you were right. On a 0774 file with Everyone read and a group
-GENERIC_ALL ACE, a guest's MAXIMUM_ALLOWED handle had no FILE_EXECUTE
-with v3, as the VFS gives no execute bit, while an explicit
-FILE_READ_DATA | FILE_EXECUTE open kept it. v4 keeps FILE_EXECUTE on a
-file the caller may read, and the MAXIMUM_ALLOWED handle now has it:
+Sample the position again after the checks.
 
-https://lore.kernel.org/all/20261211161535.1372-1-fleyah33x@gmail.com/
+Fixes: 74e797d79cf1 ("mm: Provide a means of invalidation without using launder_folio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+---
+ fs/netfs/direct_write.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Hasan
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index 67e6a4ebc2fc..c980a473948c 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -359,6 +359,8 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	ret = generic_write_checks(iocb, from);
+ 	if (ret <= 0)
+ 		goto out;
++	pos = iocb->ki_pos;
++	end = pos + iov_iter_count(from) - 1;
+ 	ret = file_remove_privs(file);
+ 	if (ret < 0)
+ 		goto out;
+-- 
+2.56.1
+
