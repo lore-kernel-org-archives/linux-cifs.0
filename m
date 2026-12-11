@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975514;
-	b=3a9hzf9C2RKxhE1/jVX+vhoRZpGkxUJAjX5BjKY961GJaFRNzYTbMiD05D5TXvvzZYga
-	 CvgVChfnv5X8LfOqX/icCyHLjiscYuNvW5VMaBhciYt/0JX3aWfKk95tC0Due4HZehx7Z
-	 xsHP7KzIoegd356GL9lHr6bzOWo/B2XT2mJKdFeRp9j/St4a7ou7jbPlXeAhq85XCtczZ
-	 qsrtcJXxkbjhoABSrTgei7IPIuCJz5STWZs2NUwkoMHSV9x9RbfW1eMoCfM91nA7KjXb1
-	 QVrD0Lq0E+H3431w/3G2OjDIZblco7+ToMt+rYNN5Jc6RzKGxqbjjwOK/hPGj2zu1Mg==
+	t=1796975516;
+	b=XXK9o8GGIJ6WXCmJdORXxbzyZto5+J+pBhlhb33uUcVkjOSQkibMPXv89uoJ0zKPPn3F
+	 nlpxz/6BlHKDlm7a5JNgKbZji0OrWeoenfEK9kWHkUZx5PoZqQZbzdR1ekiBMnnuWrKcT
+	 6KfBt55EF3zek4cRMUpJ2H4U3RGGVDzqFQgw2EORDilYSfMUpZ8NWx6yxG8mXqpENEFIL
+	 L/iQdxTegd7kJqLJySh5/Z6a3L94G4Z35iUXdocKnp3aqB/gJVy3o1gKRTwSfWUZcSIAv
+	 y43kqsnrUwVc1002KvwiQCwxTQZMCmkP7d4IdMg4MS29QuzvokTWv1bqCOHvUiC4H6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Eq9zZkl67CVztnGFirDHizxa7eeySIjdsDJjjCBj070=;
-	b=O8Ouj92In3AGSgTaJM7coem/uw9+y39RNXrFk9o5k5PIjSVQShkQ1p9tesY6+aqtXspx
-	 HTXSXl6Z0/3oz+rtNnUel4Il9p8x4jaKyQfQhc1UEIp6uBsMcOBQRXc9rMKDM/a0+/Fkx
-	 /tmDMHOyvoXMKdoj5cQ+bz/aj6ETrJWBYZvXLr9Vw2+hsafpoo5KA+QefUfCOI4fuRNy9
-	 TDrtj4rzruvqqkB7OasAb2O/Fd0wK38bWbjpPshjtzDAIMC9rAR19sZZJ7h23tm2DxOq0
-	 Sry8jWWTpKmHpfjM/t4pbReq1R8S1E+hrmVTMAjmK/yAPh/vd+XuR9HcWYzt3ku3EeQ==
+	bh=/5ZO75zRgULX+WiaruZfK9r3zFId5nCwsIr8Fix7LKU=;
+	b=hGGMkOGyhEhnNZ4sl8wDkTnl+XenmZd8A985ITftVuFOB+t8n/y3MZDwE9TekUaaOqgu
+	 Cww1I2NCW8yhxqWmrGBiBdsR/gekzXLEMg4hbiokU9l4BqO/U18JZx3ApqNQHLAlJFgbX
+	 L8mFti6pbpzc7cJ1helsG1RYtt3x7ijfRWv0tw0P/7cG2x9RHCgjc+kNbTUH3d7UHKCVg
+	 Omhy0g9aryHC5jiuj7ibtEhsObJKwtqyMEAZD5SJHRKUDBcgNvPSh49qrLRhj46MKmze8
+	 S9hKFt/QjXGpCZbN+LSYjFelDW4IbNirwuy29SCr0DMOfDZDnnUSBZ2gR2oOZS4RydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rootsys.at;
 	spf=pass smtp.mailfrom=rootsys.at;
-	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=cDLXFTvp;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=EHtsniLp;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38925606A31D
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 07:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38925606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6742606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 07:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6742606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=cDLXFTvp
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso6419365e9.0
-        for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 23:51:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=EHtsniLp
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so5094915e9.1
+        for <linux-cifs@vger.kernel.org>; Thu, 10 Dec 2026 23:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rootsys.at; s=google; t=1796975512; x=1797580312; darn=vger.kernel.org;
+        d=rootsys.at; s=google; t=1796975514; x=1797580314; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Eq9zZkl67CVztnGFirDHizxa7eeySIjdsDJjjCBj070=;
-        b=cDLXFTvpQV1K53gPdxFOuLvCjLSOXpfRgIh11a18MNo9rw5iE4htX1gF8VZiyWnzFk
-         wxc8fbpfMTfh+qV5gPSsPUJ0PhZjsJlYMAcDW8uaGbKIy7tUuES5O/L7bdk9CTgoyPxv
-         i8M0WAY+Cn1P8F0Msac1iHx0YwrwK3Q4rJVhDQb6uTs2DiBsHv2Sr7UIuwhskQvOaD2O
-         MbBlcF0+k5LGeU/mzCAt23JlxzJy92hXym77eHGSRxLosVVFAqk9N15pZnUqjoabjKtl
-         x0WyVqZOI+3XEa+gN5n1vnAzfaT5sQlio/LIZQepT2UfnGOZrAH94B1ZghXYminPOlJQ
-         aKTw==
+        bh=/5ZO75zRgULX+WiaruZfK9r3zFId5nCwsIr8Fix7LKU=;
+        b=EHtsniLpo//yDQqcxLB0U0k0eFb4v1ePz8YS+C/uOti2UvNkR6phZFF0GzODpwD2bD
+         0sZLwJug0vIzvJa0RbZVSqrZ9QKWa1e6nfqZvnH01M0Lpr1vtCvVfGNHwC/rSBmf/qDg
+         lzTdrvnfziB3sv0bB9d4WQJwsgAwVkBjOJV3qHfaHBhpagPauH15FMxqWmN1xw3cZtuk
+         GaqKqwsBjo9XUrQL9Jo+9fqK1RPWtkA14f69dxxi5Ud61AJLBKdy3aKMiX1GLm/Zz5QY
+         8WxbR+UHqNiDI1Qmiwq+QzL8DhRSf2UdrwoEXocbO0yzrsZUvdfdT66yPxquPuwPP2BN
+         CpVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975512; x=1797580312;
+        d=1e100.net; s=20260707; t=1796975514; x=1797580314;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Eq9zZkl67CVztnGFirDHizxa7eeySIjdsDJjjCBj070=;
-        b=ilw6QC61C2muyPu4FJdXNSHF7hC+S8BcDBjVGyZuLYVvAn62OfOE5n02eH5PfK603s
-         s+CiAiEaLhPTKEFRkCCgQtiLobe34fAyFkJard2JqF1Rr8Bu+rFb1iF/5WEfpCtvaAAm
-         JWNVo/5IEMAscrES9dRebi/mcRblF0btEqn7aNninRXUmHXdYQbRKvbBCIuKrzMFo6b4
-         HxcuNU3MhlbagtEBVLwMNv7VfAkkBRI4BEbhL03+ErCpY8KbElj0ATnhMZPR/Xu969+e
-         pfHUSSDLXJHMR3V2IBnJED7CtoRf/ypGcA/GCOcSIf5JooB2DoCcNeoy/pDdGMy2XMuE
-         X/Wg==
-X-Forwarded-Encrypted: i=1; AL+hErETAxsTpl2S8gCM02LCaXN1/9ftYfjXmjKVqwPreDF6mDC5irrvfESBUJGSELXw32D7yGdspdkq9Dhv@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BS80WgUr58JBhM5Le0qsXxFWHPfXr91sSjdyeHD/wGYMLRQ1o
-	OaFfZJ8w+6XDAfX67w0YZb5dWmRBGNThUd5GfXIsKF1qHeV01A6EhDj0T3mB+zEe1H9C
-X-Gm-Gg: AZFdTZdYboYg4dHAmDUeWKmPgHuYFMsSQOOaidSIj9jHwaQEN15V3y6MHsek4TkETHs
-	sTw7dgmYtdwoVdh9DK7stlfU2l6g3RSM4s1zxYUGEOhOcXU4OL0+xS9gjK+YglQC7DqqC49005a
-	aIVqXCSeEmP6lSCb8AR5wI8UmNTk7SMOKwexaikKmmg4tGTii7qo1MZkPzND+1VRWH/+NKm8lwl
-	1uU1OdVKldqGB+YhEFa2OtYZLdQTe1uMlSR2qBLEibl6VVN0H2FhIl4l8D5g0WbYnN5YvA71JYO
-	eUDvc+0iMvZ1R9An+70XxQMPmw0KVguzcxjyL4ZexXxTABS3B4kc66bQWO/mK180fETUdCihNr7
-	PwIWuKR7xfLl3ymF6IBG8B1Z1/h+XjkERnXsZKCBEZHafo7o9dq73ev4oIPhGLdD94Viebxhcja
-	5v8ObTem8hata+WS5LihjSpUTAX0BjFEOp1jGODqHPwS6xRNOwwFFTVgxrZDdjnVZglD1ZgvXN6
-	vXMS8UEcYjciAprDZDy18q5gTBW6eT5wcNSR0CTrClqydKDZAo62j4KTX72X0Ko4Tk9D1Q6DNl7
-	Knx2H12GrE30/urDv3Qc/VeFIUXwKjm6Gr42VKQ7B+xV2329QZxEXNjyvRiiKFGyXg18keayglp
-	qohl695piSQyqUg==
-X-Received: by 2002:a05:600c:870e:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bc28255814mr27818845e9.8.1796975512714;
-        Thu, 10 Dec 2026 23:51:52 -0800 (PST)
+        bh=/5ZO75zRgULX+WiaruZfK9r3zFId5nCwsIr8Fix7LKU=;
+        b=pHxEcBXIWvFKSJEDGvbqk8lksq8emeas1Xj30SPZeYN2+3iYyybtjZTw7r6bWj4p5v
+         TxuUa5Fc389qaoMpVOEPnd/5T6QPGuNoKIyxZPEZ7yZuonRxHwq1k5r6ixtPwTvV6sV5
+         bw+WPiIIScXClLo4KlvKZJhXhD4jRbElJsAtamGG17TMRLrivdGaJQXOZzaJKCV+pgMA
+         LBD1UXZSqTjCBDkJxYeqQ4hzQPi36rlK4V6AiEO2w2tTN7kr7p77vMPi2G1SWWGt6F6k
+         Ftsi159k5po6DX0PjXporYSMpVPmWzyOf5EgHqDhpsOo1QWTVpQq8+jaDfc+HV0q1uT0
+         jLoQ==
+X-Forwarded-Encrypted: i=1; AL+hErER2r54WAc/TVlHSxQ3HD6S8iVkaZm0XPliMRu+jSEh1R8pMvVeWC5Ild6lp3f6j2qWOp94+osKj4ju@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MHfayKD2hxIbyVZgjz9XvkM+DjhO0EfJGyWR0ZTOTx1p7FBMD
+	kAe23ZDtmgK6rmfEcUJtQERSzsIgSKczkTbwmW1VylqpxvJjUAmAryLpep2Ik8ZFHrGd
+X-Gm-Gg: AZFdTZcpatKq20/91r+YUOp2x9J9GEQaKemJpsKPrSF2Ha3YZ1fRCxS6zMKbbFnNIBR
+	TpGY1iH+mkDeEg7dZlWWPLpy2nQWSiHX5wQc6Q/IDrYoTVrnBOXzLANePw9Rk5icdCz1RrskZFy
+	1hKofzc7tvgH8rStqpM52CguA1ZqRNgaZBiRNsIhw0Agq9Yk1NIDlbF0tST//Jook0ZvuQk2VRB
+	jowxPgmhk6cPV6IgG9UjjGTcEx9m57A2cpjURmN+c6V2TOcFZwNcala0MEljOEUUIjYM8lUQMEe
+	OkrsPjRJOVhMM7DPz/n3hP759hFXgURNg92X4bKFZNqvojfta4J7oDyvDmq84cPlmhVLnJhoVWn
+	ZkyxOnn780J7gLh/8iR+0GJVVwSmuTuelVUZabbDkLYG6gOdyJQ3KIqGdCQ9+RErVzCZZwrGjFd
+	HCdew1OExdYl/GT9yFotNtKTPrTnu6+IagZwucF5uUvwnbo8/iDqKmXI1r+DuSX9L6yfMBH3ne3
+	3JLJYpp+2neXxmTawUjgO66DuEwvunKzKa8QYbSjJQ+hzPm2mxZo2lJfAbAefZeBoXX7+CG4gs4
+	I3U3+bPOXR1PaOdjuqtuAjEUBZox3Rcjr0lp0znVwEqqQme45JUKZNIDkEUHDSmA9gs7Fana518
+	z1frvHxWQDl7lBls=
+X-Received: by 2002:a05:600d:1b:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc279f8277mr26877765e9.5.1796975514299;
+        Thu, 10 Dec 2026 23:51:54 -0800 (PST)
 Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70df31sm42446975e9.2.2026.12.10.23.51.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab670sm29097555e9.12.2026.12.10.23.51.53
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 23:51:52 -0800 (PST)
+        Thu, 10 Dec 2026 23:51:54 -0800 (PST)
 From: RootSys GmbH Research <team@rootsys.at>
 To: sashiko-bot@kernel.org
 Cc: RootSys GmbH Research <research@rootsys.at>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
 	linux-cifs@vger.kernel.org
-Subject: Re: [PATCH v7 6/7] ksmbd: refuse session setup without encryption when it is mandatory
-Date: Fri, 11 Dec 2026 08:51:50 +0100
-Message-ID: <20261211075151.60167-1-team@rootsys.at>
+Subject: Re: [PATCH v7 3/7] ksmbd: treat a request as encrypted only for the session that encrypted it
+Date: Fri, 11 Dec 2026 08:51:52 +0100
+Message-ID: <20261211075153.60291-1-team@rootsys.at>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <sashiko-outbox-262798@kernel.org>
-References: <a20956efc98f9b9a3e76f06a774b88efb36352a9.1796893705.git.research@rootsys.at> <sashiko-outbox-262798@kernel.org>
+In-Reply-To: <sashiko-outbox-262802@kernel.org>
+References: <742acc8ba7f97c2372b003fdb8e0a5321095fa18.1796893705.git.research@rootsys.at> <sashiko-outbox-262802@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -104,21 +104,9 @@ Content-Transfer-Encoding: 8bit
 
 From: RootSys GmbH Research <research@rootsys.at>
 
-> Can a stale conn->cipher_type from a failed negotiate bypass
-> smb3_encryption_negotiated() and the mandatory-encryption check in
-> smb2_sess_setup()?
+Agreed, smb2_sess_encrypted_req() and its SessionId comparison came
+with 4e23a40e3e69. The next version adds
 
-Yes. With "smb3 encryption = mandatory", a 3.1.1 NEGOTIATE with only an
-AES-128-GCM context fails with STATUS_INVALID_PARAMETER and leaves the
-cipher in conn->cipher_type. An SMB 3.0 NEGOTIATE without
-SMB2_GLOBAL_CAP_ENCRYPTION after it, or a 3.1.1 NEGOTIATE with only a
-preauth integrity context, then gets a session with
-SMB2_SESSION_FLAG_ENCRYPT_DATA instead of STATUS_ACCESS_DENIED. Patch 7
-still refuses the plaintext TREE_CONNECT on that session with
-STATUS_ACCESS_DENIED, but the session should not be set up at all.
+  Fixes: 4e23a40e3e69 ("ksmbd: use the channel signing key for session setup on a bound channel")
 
-The next version clears conn->cipher_type at the start of
-smb2_handle_negotiate(), as deassemble_neg_contexts() already does for
-conn->signing_negotiated. That covers every dialect, so the cipher_type
-test in smb3_encryption_negotiated() needs no dialect check. With it,
-both sequences get STATUS_ACCESS_DENIED at SESSION_SETUP.
+and keeps it as the stable prerequisite for 7.2.x.
