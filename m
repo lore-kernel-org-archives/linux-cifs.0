@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974295;
-	b=xX6ixvqF2lk3O/ErgSJCpMaVihgbc0ic6idpMffnJEur0O3GR+CX9VeDL/Z9rTz+Gph9
-	 yzAljJeKkTa3sWlF8cfbhQ5zRdvtvkmYNorQXYO/5NV0UYxOpgvKlyZib7Mo3Reeo1XqI
-	 ouaGl51yGyDY1xNZUGwY9neeIYsCaQ//x3oikfFUgWkD6rWC9W3V2xobNt46f1xSqAWvi
-	 45v76yCEadGmdaceloCAOHamjumnnoJg+Q1wBqzCTxtkP9kAPyW0uyXPBI/5yUxQmAcjU
-	 HORIb89li9DoGtfNvrtLBF2UFztb+4OHATrxUSiuxbN9FBU6tp6UgsuKbr7qbxJ1UWA==
+	t=1796974534;
+	b=0q9X6Ga+2n+wMnIsGCfxny0Tt7BbZfg6Tk0ZvCNs91RXnNVeJwTtqueqqzzyWpNarvy0
+	 I+2y4nrt0OIeSibdjiE0xNq0oUmSgm1WORue8xRmekiho5bycx7WG4QkQK2gDsyP/BqRx
+	 BHfkTalkwGYj5E51MEbUFV4T2l/wDKxCUexel5DVlYjLE1Q9G+N+/bLGsCFU96u6UGD9B
+	 6Z/Ca+US+v1IorRF8K3bkq453IFtMzEnzksYmis8MkLHOKQjnrg5H0kyy+s0bEPyH8gYI
+	 b+BMosIkvQa2mxknjSR77quW5j7bN6wCNW4bHZWcTVPKeQOgF/2WarlMJFsx5MZLB4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974534;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=djgE7Cbr5ipJMYsWrh0A1LFcugoVbKenzdpc1LUjcgs=;
-	b=hAKEuuUJA10i+ZbrqAcIvSbGeGRS9CBbgb6lSR+a/BC0eSP2dRjW32j86n/OdOJArRMb
-	 ZCl/NsjXzz0161VbvbogIfAxAfak7j6lK+GkqOECAZ9PPOMMwsrWHgyQLORLZS7hYK1q1
-	 r+l0fRGGdz3KeFEHM8RcJ95rZLydfbvH2Ts0klyy3KOP/aNJ4hfuzXJL+m4S2XgBpP011
-	 2arAu3vdim5zNPWShU8msGVzOpWq/jmyQFJKrBW0C65emDNYb9wTd4v1C9z87i+OIVZFZ
-	 LNYSIPEgeY6VwX8d8VHnHEfoR+bJd6NBdwHpJN/aZIX8IpROtQ5p6WKTwywsPbUN7jQ==
+	bh=drpsBIoxuECS35k5eXJ5blLwsV3h/wWzjP1/TIKF2nk=;
+	b=KU06wilGN7Ed2YCax0Bun+xqN3psZ6zncB6dxfyxidEt9kQOVvDxHLxldOhMse7aYQK2
+	 AoOR5RmFC7tguqDryNnrwV9rnsZGwevZcahDUu7fnNlibxKQPJGWfm+5l3LY6ZMmUVo0e
+	 Ml8O7FXRgtxYx18iZuDABPzYSKJdSC8dx9UsMaaTbDrPEtCLlVphSO+9pZIRmAI8FR0jZ
+	 X2avd6amZBKQaeGaNIEtyDouUA3nBHgUzJqPjTzcSkimPuLzffeITVckFXP6v/3LE3l7M
+	 3LlZ7+0h+fu8J/ufy4CymdK0h0hoQuUYXcyK0Ahvn0iY2O9Bg+I+9qbyeZnHAmq2Ucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrrSjijF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XpB2Hv/1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328F7606A690
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 07:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECD1606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 07:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrrSjijF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95BE91F00A10;
-	Fri, 11 Dec 2026 07:31:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpB2Hv/1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7AD51F0092B;
+	Fri, 11 Dec 2026 07:35:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796974294;
-	bh=djgE7Cbr5ipJMYsWrh0A1LFcugoVbKenzdpc1LUjcgs=;
+	s=k20260515; t=1796974533;
+	bh=drpsBIoxuECS35k5eXJ5blLwsV3h/wWzjP1/TIKF2nk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HrrSjijFm4sTO/QWG/Rhy1zYwC5i3b7znHG0W76RlWVBMldImHUoRediC6OLPSWm3
-	 hXRBOZM/YpVe7BAmolfE6ie7RZA52PbCR2kZP6CldPO0MsDLTFp1yMzT0hKmao2iWO
-	 trRhPYlKCRirEQahc5xPZ3b5HZLAwn48z8dFCfENWON6ihmPKJffYNXikg7NhFlxD9
-	 gEiAHC3QXY+3az5b71r+JJtf1fauQe1KEo3bw+ryakTl9fSabDB+yjmn+eWhVYWGrZ
-	 ztfLEwE9EyMIPZdwcc0sX2yAC+lO75hSOWtFDpt+UsJh4VjcdBUo95inME7eDMeEi8
-	 FnDXCLYRpzSsg==
-Message-ID: <sashiko-outbox-262786@kernel.org>
+	b=XpB2Hv/1okD38icV0qVYKkFUfCSRfcYLpeBhLmFhdi8ar+XVZaU16ZOVfYFc9beZR
+	 ijWaRu9ww3TBJp+wV4sXdh+NPsZR47YxLOUNOLYu9rCukRZ5Zqg3JFwAYo+fLpA7/3
+	 UgYZP+4ZKN5PuF2ye6s0MVnS5zDHi6+VPa/VLVb5mi9Jbb35BtcN77XN6Jfw51QwGt
+	 gdWm/FfSPw8tGMqdwj7pVx18H9lpVvXwvuSJpUkEEqTY2QCftH8vLeWKtsJ17rAhoR
+	 hv8I1X6gYm919XBivwoX5LI4DjiVU0/E6nP1Z4zEDh0ywGXx21CuIHbbVXnc+Vr1OE
+	 n3NW8JGY+8Ckg==
+Message-ID: <sashiko-outbox-262798@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/7] ksmbd: keep negotiated capabilities per
- connection
+Subject: Re: [PATCH v7 6/7] ksmbd: refuse session setup without encryption
+ when it is mandatory
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "RootSys GmbH Research" <team@rootsys.at>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <9fc75f27e177ec12f1b40f353de2b9ce7eb14f0b.1796893705.git.research@rootsys.at>
+In-Reply-To: <a20956efc98f9b9a3e76f06a774b88efb36352a9.1796893705.git.research@rootsys.at>
 References: <cover.1796893705.git.research@rootsys.at>
- <9fc75f27e177ec12f1b40f353de2b9ce7eb14f0b.1796893705.git.research@rootsys.at>
+ <a20956efc98f9b9a3e76f06a774b88efb36352a9.1796893705.git.research@rootsys.at>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,69 +61,137 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:31:34 +0000
+Date: Fri, 11 Dec 2026 07:35:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ksmbd: Signed-off-by uses corporate team alias violating Linux
-  DCO
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ksmbd: stale conn->cipher_type bypasses
+  smb3_encryption_negotiated() check
+- [High] ksmbd: Signed-off-by names corporate group instead of
+  individual author
 --
 
-commit 8e48ace2f8613376bdec2a5d4b13529a79c5b07b
+commit 874eead8e0b41591ec1eddc3b125b3c1ec355ad8
 Author: RootSys GmbH Research <research@rootsys.at>
 
-> ksmbd: keep negotiated capabilities per connection
+> ksmbd: refuse session setup without encryption when it is mandatory
 >
-> init_smb2_1_server(), init_smb3_0_server(), init_smb3_02_server() and
-> init_smb3_11_server() point conn->vals at the static
-> smb21/smb30/smb302/smb311_server_values tables and then OR capability
-> bits into conn->vals->req_capabilities. Those bits therefore land in
-> the table shared by every connection of that dialect and are never
-> cleared, not even by restarting the server or changing its
-> configuration; later NEGOTIATE responses advertise them.
+> ksmbd.conf(5) documents "smb3 encryption =3D mandatory" as "clients that
+> do not support encryption will be denied access to all shares". The
+> kernel does not do that: KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION only makes
+> the server advertise the capability and set
+> SMB2_SESSION_FLAG_ENCRYPT_DATA on sessions that negotiated encryption.
+> A client that cannot encrypt (SMB 2.1, or SMB 3.1.1 without an
+> encryption context) gets an ordinary plaintext session and can use
+> every share. That includes an attacker relaying a victim's NTLM
+> authentication, who chooses the dialect and NEGOTIATE contexts itself.
 >
-> For SMB 3.0 and 3.0.2 this changes security decisions:
-> smb3_encryption_negotiated() tests req_capabilities, so once a single
-> client has offered SMB2_GLOBAL_CAP_ENCRYPTION, every later session of
-> that dialect is treated as having negotiated encryption, including
-> sessions of clients that never offered it. An attacker can trigger this
-> with one NEGOTIATE.
+> MS-SMB2 3.3.5.5 stops such a client at SESSION_SETUP, before it
+> authenticates:
 >
-> In the default "smb3 encryption =3D auto" mode, such a later SMB 3.0
-> client that offered no encryption gets sess->enc set and sess->sign
-> cleared in SESSION_SETUP, but is not told to encrypt. With mandatory
-> signing, its unsigned plaintext requests then pass __process_request(),
-> which only checks sess->sign. That is the gap "ksmbd: require signing
-> on sessions that negotiated encryption" closes for clients that do
-> offer a cipher; here it opens for a client that never did.
+>   If the server implements the SMB 3.x dialect family,
+>   Connection.Dialect does not belong to the SMB 3.x dialect family,
+>   EncryptData is TRUE, and RejectUnencryptedAccess is TRUE, the server
+>   MUST fail the request with STATUS_ACCESS_DENIED.
 >
-> Give each connection its own copy of its dialect's table and set the
-> capability bits there.
+>   If Connection.Dialect belongs to the SMB 3.x dialect family,
+>   EncryptData is TRUE, RejectUnencryptedAccess is TRUE, and
+>   Connection.ClientCapabilities does not include the
+>   SMB2_GLOBAL_CAP_ENCRYPTION bit, the server MUST fail the request with
+>   STATUS_ACCESS_DENIED.
+>
+> Do the same: when encryption is mandatory, fail every SESSION_SETUP
+> with STATUS_ACCESS_DENIED on SMB 2.x, on SMB 3.0 and 3.0.2 when the
+> client's NEGOTIATE did not offer SMB2_GLOBAL_CAP_ENCRYPTION, and on SMB
+> 3.1.1 when no common cipher was negotiated. smb3_encryption_negotiated()
+> does not tell this yet: init_smb3_0_server() and init_smb3_02_server()
+> set SMB2_GLOBAL_CAP_ENCRYPTION in the server's capabilities
+> unconditionally when encryption is mandatory, so it holds on SMB 3.0
+> and 3.0.2 whatever the client offered. Make it require the bit in the
+> client's capabilities as well. That changes its result only where the
+> server set the bit and the client did not, which is when encryption is
+> mandatory, and such a client now gets no session, so its other callers
+> (the NTLM SEAL flag, the session key setup and the share encryption
+> check) are not affected.
+>
+> Clients that worked before are refused now where they cannot encrypt:
+> for example, a cifs mount with vers=3D2.1 succeeds under "smb3 encryption
+> =3D mandatory" today and fails with EACCES with this change.
+>
+> A guest session cannot be encrypted either: no session key comes out
+> of a guest login, and 3.3.5.5.3 derives encryption keys only for a
+> session that is neither anonymous nor guest. ksmbd still derived them,
+> from an all-zero session key, and replaced SMB2_SESSION_FLAG_IS_GUEST
+> with SMB2_SESSION_FLAG_ENCRYPT_DATA in the response. Fail a guest login
+> with STATUS_ACCESS_DENIED when encryption is mandatory, as Samba does.
 >
 > Found with AI-assisted code review and testing.
 >
 > Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 > Cc: stable@vger.kernel.org
-> Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 > Signed-off-by: RootSys GmbH Research <research@rootsys.at>
 
 [Severity: High]
-As reported by mixalhs on v1 [1], does the Signed-off-by trailer satisfy the
-Developer's Certificate of Origin?  The sole sign-off names a corporate
-entity and team alias rather than an individual human developer, so the
-patch cannot be merged into mainline as submitted.
+Should the Author and Signed-off-by lines name an individual developer
+rather than a corporate group and role mailbox?
 
-Documentation/process/submitting-patches.rst and
-Documentation/process/5.Posting.rst require Signed-off-by to identify an
-individual author.  An organization may be listed as an affiliation beside
-a person's name, such as Patch Author (Company) <author@example.com>.
+Under Documentation/process/submitting-patches.rst, the Developer's
+Certificate of Origin requires certification by a single identifiable
+human author, and Documentation/process/coding-assistants.rst notes that
+only a human submitter can legally certify it for AI-assisted work.
+Company affiliation can be added in parentheses alongside an individual
+name instead, e.g. Individual Name (RootSys GmbH) <email>.
 
-Since this commit notes AI-assisted work,
-Documentation/process/coding-assistants.rst also requires the responsible
-human submitter to add their own individual Signed-off-by tag.
+> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+> index c1423783f48d3..b31df6eba03f1 100644
+> --- a/fs/smb/server/smb2pdu.c
+> +++ b/fs/smb/server/smb2pdu.c
+> @@ -1730,11 +1730,13 @@ bool smb3_encryption_negotiated(struct ksmbd_conn=
+ *conn)
+>  		return false;
+> =20
+>  	/*
+> -	 * SMB 3.0 and 3.0.2 dialects use the SMB2_GLOBAL_CAP_ENCRYPTION flag.
+> -	 * SMB 3.1.1 uses the cipher_type field.
+> +	 * SMB 3.0 and 3.0.2 dialects use the SMB2_GLOBAL_CAP_ENCRYPTION flag,
+> +	 * which the server also sets when encryption is mandatory, so the
+> +	 * client must have offered it too. SMB 3.1.1 uses the cipher_type
+> +	 * field.
+>  	 */
+> -	return (conn->vals->req_capabilities & SMB2_GLOBAL_CAP_ENCRYPTION) ||
+> -	    conn->cipher_type;
+> +	return (conn->vals->req_capabilities & conn->cli_cap &
+> +		SMB2_GLOBAL_CAP_ENCRYPTION) || conn->cipher_type;
+>  }
 
-[1] https://lore.kernel.org/r/D3CC3C6A-0F15-4533-9687-F776DD1BED94@gmail.com
+[Severity: High]
+Can a stale conn->cipher_type from a failed negotiate bypass
+smb3_encryption_negotiated() and the mandatory-encryption check in
+smb2_sess_setup()?
+
+A client can send an SMB 3.1.1 negotiate with an
+SMB2_ENCRYPTION_CAPABILITIES context that fails in
+deassemble_neg_contexts(), such as by omitting
+SMB2_PREAUTH_INTEGRITY_CAPABILITIES.
+
+decode_encrypt_ctxt() has already set conn->cipher_type, and
+smb2_handle_negotiate() returns an error while leaving conn->status at
+KSMBD_SESS_NEW.  ksmbd_smb_negotiate_common() then allows a second
+negotiate on the same connection.
+
+Neither smb2_handle_negotiate() nor deassemble_neg_contexts() resets
+conn->cipher_type, so a second negotiate selecting SMB 3.0/3.0.2 without
+SMB2_GLOBAL_CAP_ENCRYPTION (or SMB 3.1.1 without an encryption context)
+inherits the stale cipher.
+
+Because smb3_encryption_negotiated() returns true for any non-zero
+conn->cipher_type, an unauthenticated client bypasses the refusal in
+smb2_sess_setup() and proceeds into authentication and session setup.
+
+Resetting conn->cipher_type =3D 0 in smb2_handle_negotiate() and gating
+the conn->cipher_type check on conn->dialect =3D=3D SMB311_PROT_ID would
+close both paths.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796893705.gi=
-t.research@rootsys.at?part=3D1
+t.research@rootsys.at?part=3D6
