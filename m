@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978547;
-	b=YKxhuloJDDiVV0zfWnr5lSKeLXR/yyjTUOoxgGUYZ/ExjwkeQly9ldtFBUSKapQoj+/G
-	 0/8G7d9vGMuVRKaBfaDSxsdmSuFc5+zByCsMcjJTez7sy0Ix8VI8YcmO4ef7NX+C/cqrW
-	 c5B2VWScmzcylL+xIgyy60QbfUyRT0a1MuN+je8L9mU2l8RD9q7znnzX/OB9H0wmM38ac
-	 lrVmfusnA6qkwunAU39N/7+m8w1DUqJIKRDvisgekx9/mT5Mt4YPPwKI6Z88oZGWqIHD7
-	 grYtxOrU9DrCCvDP0UmqUC7C0CMMTp3xH9/kxt3/nbSnfqrsQZbVHuV2uWmmVwFUgOQ==
+	t=1796978573;
+	b=jIsh0bCDjZyeOPGCSm0BFP3cnAgPcxOT30sFVw8/KIJ9PtsGikwLfyPicFn5WaZSBydd
+	 fnv7QPMhPiS4lbgXK4xUb1ay2M7PaOb3BgbrLYqR2NAYPpRR523rRPsYq5BZKh36ZT/mZ
+	 75FFn4vzuN836yZn/L2A9fQC36V4Pmy91HtGeqEMBM3JrRxAjwbtd2NqKY2f1+PAZFSgq
+	 5Nwqm5SHENnfqTj9l53QsXKBbd1PVcgUIeuFPZsH5iP8/AP4/Sc+pJo9j6kezzC93dDFj
+	 7IRoKxB+tGAEGfH3QEH6VaBS3GOVuMIt+LZt6YsipdCtHIOQD6Np0ICetk9z29xlpgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978573;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+uMgVYvdxxGzBmgUH72Zq5qY2VmQr925wHEkAPIUJJQ=;
-	b=Qwqv70zMvrX3qKTJTZJ29lXKR1Ns1FX1G5yCCUpnpJTEkRRVoeqIkuG74GIJdRT/rSmq
-	 szwyIBeYH/RiK2BrA+uoSKDjA8natotyKc08fC923c1KI0AOV8mSHGMn6l5cRcOdLLSg2
-	 YSgk6K09J0lGzBHeniXIDDEznLqlKRuM99KrC01drocyZ8iEOwx1w8ypnUymVlxvexwg9
-	 AfJoewRmq1GUBWnWIFxj1+shV5LUjgYbZVZQxZkcHtR1ijGytWtKvIuXqQBhtGkFPT0Dp
-	 f52edvgSpBkttASIdFNrZFlnw3ro0ghP+DrU5EvS+iwmykPGQ43Pe9KANxYRNz9u7AQ==
+	bh=njHHXydpn8CKQ0bI5cLM/1rFVkbMQ9Zd+LfdVLCjJWA=;
+	b=WG4vRCelISZbkdEWuPFVNLgLIIXlEhEd3TxkVYr6TWhXeVg5wRrXiBzrYBiB3mlbm7Qw
+	 vUl7mcSDiAb9N/zy9LAWPWkApfn8D64EbeyeCg5vb8wsRd8LcLE/RIhdYdmEE4HjG4Fne
+	 m2fwm8TOaK8vRUfotWKTPngD9bsHEqjJXtItq+65RdfUnzzt08cVETRXxFTm5F258KJgI
+	 uxDwfyFid4MUWXHcAGwuvH+0M5AtA8AzFM7pfKHpwTSYJQ2KW2pCSpWe8il4V1r+x7OVA
+	 Gm2khIbRakFGf+zq+XR9YSCZvMvHJal1QtcTPPy+jqw+CSKMWEBCoAUs1nYT15dWLXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9A4DOHD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAJvAjpC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86310606A68E
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 08:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDC6606A68C
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 08:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9A4DOHD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E77D1F0093B;
-	Fri, 11 Dec 2026 08:42:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAJvAjpC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87201F0092B;
+	Fri, 11 Dec 2026 08:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978547;
-	bh=+uMgVYvdxxGzBmgUH72Zq5qY2VmQr925wHEkAPIUJJQ=;
+	s=k20260515; t=1796978572;
+	bh=njHHXydpn8CKQ0bI5cLM/1rFVkbMQ9Zd+LfdVLCjJWA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E9A4DOHDWj4lb5rFEJG/yG0OYwUX6crKcwD+dVJ+KuUAtZelrFji9GKbGpqYib8bE
-	 3LVw4+qzeYgbCy7r4DuIEijQW3o20qM4disRt49ZCVXk1/DyLobcGBeL0zzCWGwifF
-	 dscnIaYnMjcp9cbWJMW2JXVFKqcF0f4md1cHvzpul/sSTZKQJqQ7hqvX7nDskbtKNx
-	 7ExcomRwt6GTg3Cz5o9e4wkQDyHeeY8O/9UbXCWmDdwNEwHgYPKVDdS0Jgcj+jCfoV
-	 HmONRJotYSIosjNFtTBwhszAJ0sftGW9WrALBZgeiUJyEu9JUlaHqmH5CCfAzDFHqS
-	 TaZ3xW6N8UDoA==
-Message-ID: <sashiko-outbox-262894@kernel.org>
+	b=EAJvAjpCxRQvKecXYViUjzwPh9cvnAZ5AanoO1YRboLMtF1LEnrgFO/vVj1xnr/01
+	 c9d2kKBkeIf11brAlQLX4Ujd3N1c9s+0UEBsubm43nTJanKZxZ+aqrW0NNWEdV9fxs
+	 Q+7pnPwEX/o4nUJ6bqpgMYHbmFa/w4PKUs7yfpoK9qe9jZLJTZ35JNjPNHEViVdDx/
+	 IUDPTf3h0jfCsiDJYwWcvX78RtGWJWr5jj6mi1KU/Fm0IRmdqH8dp7ktcU37ABbOiL
+	 GnjdJoAWAAmENUhKoBO13TUuMQs1E/HvxIKXM7JvD6V3dGQFbatJo+zedp4Pdh+M2J
+	 BW1BvhLCwZcHA==
+Message-ID: <sashiko-outbox-262895@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/7] ksmbd: refuse session setup without encryption
- when it is mandatory
+Subject: Re: [PATCH v8 5/7] ksmbd: refuse a binding request without a
+ SessionId
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "RootSys GmbH Research" <team@rootsys.at>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <702a1d488e303bf06c834e1eaeef5bc8e84d423a.1796976892.git.research@rootsys.at>
+In-Reply-To: <7be5583552afbf2c6ce4b43af17602fcf06eecd8.1796976892.git.research@rootsys.at>
 References: <cover.1796976892.git.research@rootsys.at>
- <702a1d488e303bf06c834e1eaeef5bc8e84d423a.1796976892.git.research@rootsys.at>
+ <7be5583552afbf2c6ce4b43af17602fcf06eecd8.1796976892.git.research@rootsys.at>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,99 +61,57 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:42:26 +0000
+Date: Fri, 11 Dec 2026 08:42:52 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] ksmbd: Signed-off-by names corporate group instead of
-  individual author
+- [High] ksmbd: Signed-off-by uses corporate group instead of an
+  individual developer
 --
 
-commit 394c42414af8e66d91a5844b615587b6b1c7c48c
+commit 2f788fab35213e7d48fef68c82ef309dd65d2cb6
 Author: RootSys GmbH Research <research@rootsys.at>
 
-> ksmbd: refuse session setup without encryption when it is mandatory
+> ksmbd: refuse a binding request without a SessionId
 >
-> ksmbd.conf(5) documents "smb3 encryption =3D mandatory" as "clients that
-> do not support encryption will be denied access to all shares". The
-> kernel does not do that: KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION only makes
-> the server advertise the capability and set
-> SMB2_SESSION_FLAG_ENCRYPT_DATA on sessions that negotiated encryption.
-> A client that cannot encrypt (SMB 2.1, or SMB 3.1.1 without an
-> encryption context) gets an ordinary plaintext session and can use
-> every share. That includes an attacker relaying a victim's NTLM
-> authentication, who chooses the dialect and NEGOTIATE contexts itself.
+> smb2_sess_setup() handles a SESSION_SETUP with SessionId 0 as the start
+> of a new session and clears conn->binding, whatever its Flags say. The
+> authentication paths, though, decide whether to derive encryption keys
+> from the request's SMB2_SESSION_REQ_FLAG_BINDING bit. A request with
+> SessionId 0 and that bit set therefore sets up a new session without
+> encryption keys: sess->enc stays false, and with "smb3 encryption =3D
+> mandatory" the response does not carry SMB2_SESSION_FLAG_ENCRYPT_DATA.
+> A client, or an attacker relaying a client's NTLM authentication, gets
+> a plaintext session from a server that requires encryption.
 >
-> MS-SMB2 3.3.5.5 stops such a client at SESSION_SETUP, before it
-> authenticates:
->
->   If the server implements the SMB 3.x dialect family,
->   Connection.Dialect does not belong to the SMB 3.x dialect family,
->   EncryptData is TRUE, and RejectUnencryptedAccess is TRUE, the server
->   MUST fail the request with STATUS_ACCESS_DENIED.
->
->   If Connection.Dialect belongs to the SMB 3.x dialect family,
->   EncryptData is TRUE, RejectUnencryptedAccess is TRUE, and
->   Connection.ClientCapabilities does not include the
->   SMB2_GLOBAL_CAP_ENCRYPTION bit, the server MUST fail the request with
->   STATUS_ACCESS_DENIED.
->
-> Do the same: when encryption is mandatory, fail every SESSION_SETUP
-> with STATUS_ACCESS_DENIED on SMB 2.x, on SMB 3.0 and 3.0.2 when the
-> client's NEGOTIATE did not offer SMB2_GLOBAL_CAP_ENCRYPTION, and on SMB
-> 3.1.1 when no common cipher was negotiated. smb3_encryption_negotiated()
-> does not tell this yet: init_smb3_0_server() and init_smb3_02_server()
-> set SMB2_GLOBAL_CAP_ENCRYPTION in the server's capabilities
-> unconditionally when encryption is mandatory, so it holds on SMB 3.0
-> and 3.0.2 whatever the client offered. Make it require the bit in the
-> client's capabilities as well. That changes its result only where the
-> server set the bit and the client did not, which is when encryption is
-> mandatory, and such a client now gets no session, so its other callers
-> (the NTLM SEAL flag, the session key setup and the share encryption
-> check) are not affected.
->
-> smb3_encryption_negotiated() also holds whenever conn->cipher_type is
-> set, on any dialect, and only decode_encrypt_ctxt() sets it. A 3.1.1
-> NEGOTIATE that fails after its encryption context was decoded, for
-> example because it has no preauth integrity context, leaves the cipher
-> there, and the connection accepts another NEGOTIATE. That one inherited
-> the cipher and passed the check without offering encryption, on SMB 3.0
-> as well as on 3.1.1. Clear conn->cipher_type at the start of
-> smb2_handle_negotiate(), as deassemble_neg_contexts() already does for
-> conn->signing_negotiated.
->
-> Clients that worked before are refused now where they cannot encrypt:
-> for example, a cifs mount with vers=3D2.1 succeeds under "smb3 encryption
-> =3D mandatory" today and fails with EACCES with this change.
->
-> A guest session cannot be encrypted either: no session key comes out
-> of a guest login, and 3.3.5.5.3 derives encryption keys only for a
-> session that is neither anonymous nor guest. ksmbd still derived them,
-> from an all-zero session key, and replaced SMB2_SESSION_FLAG_IS_GUEST
-> with SMB2_SESSION_FLAG_ENCRYPT_DATA in the response. Fail a guest login
-> with STATUS_ACCESS_DENIED when encryption is mandatory, as Samba does.
+> A binding request always names the session it binds to (MS-SMB2
+> 3.2.4.2.3, 3.3.5.5). Fail one without a SessionId with
+> STATUS_INVALID_PARAMETER, as Samba does, and use conn->binding in
+> ntlm_authenticate() and krb5_authenticate(), which is what the rest of
+> both functions already looks at. A request with a SessionId and the
+> bit set either binds, with conn->binding set, or is refused before it
+> reaches them, with multichannel off too, by the binding checks in
+> smb2_sess_setup(); for those the switch changes nothing.
 >
 > Found with AI-assisted code review and testing.
 >
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Fixes: f5a544e3bab7 ("ksmbd: add support for SMB3 multichannel")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: RootSys GmbH Research <research@rootsys.at>
 
 [Severity: High]
-Should Author and Signed-off-by name an individual developer rather than a
-corporate group and role mailbox?
+Should the Signed-off-by tag identify an individual human developer rather
+than a corporate research group and role mailbox?
 
-Under Documentation/process/submitting-patches.rst, the Developer's
-Certificate of Origin requires certification by a single identifiable human
-author, with any organizational affiliation placed in parentheses alongside
-the individual name rather than in place of it.
+Documentation/process/submitting-patches.rst requires Signed-off-by to name
+a known individual contributor certifying the Developer's Certificate of
+Origin, with company affiliation appended to the person's name rather than
+replacing it.
 
-Documentation/process/coding-assistants.rst similarly requires an identifia=
-ble
-human submitter to sign off on AI-assisted work, and code without a proper
-sign-off cannot be merged into mainline (Documentation/process/5.Posting.rs=
-t).
+Documentation/process/coding-assistants.rst likewise requires the
+responsible human submitter to add their own Signed-off-by tag.  Without a
+valid individual sign-off, the patch cannot be merged into mainline.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796976892.gi=
-t.research@rootsys.at?part=3D6
+t.research@rootsys.at?part=3D5
