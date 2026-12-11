@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979842;
-	b=t7fHC0uR/PspOqEw3OlZ+OXMbd0IRX+vECrqxklgVALtdpJM8zcGJNmJtsyw+r4OpM5l
-	 OML3HFRQaH20gBuc4yIgNlDNlrU3zMRujGzrFTQYc9aOUvoAx3Dk+XMi6pqnsFikq9URd
-	 2N9XZCZuA5a0OTu6138YuG530g5+VvNsOyv02d8OS8lb++YBy8J4sbIMXqS3aTJCMa06P
-	 RBLhZQCcSmrAJPowtjC+R0bS8AN18tHGvvLNOS3jcL5hVZKcpcEKdZIb60HLhsttpyWwi
-	 +ojBmvkTiMtpctR20WHaPiqwoqEbPvhke4u+xRDHj+T0s9Ox+/aa/SCaE3UN5SkkO1Q==
+	t=1796979844;
+	b=ZCf5loaAZuF2ei2jUmjrCao3sca4PTee0HnOP7RzrkNkSfZDyjjGBabXbrMAyaFxammZ
+	 ZG3asrxzM9CnXgbkDGJZBJz2XXjLUoE8C38WjqL+Xf0Yn9Df0gjcWhxocaRjnNfnT+vXs
+	 aMkxIh4e8cpqeIF6SvntMVWxc+uX/WxJpLVTdy/spAS863tjWtvAHL/O8BSN6IUcwCf0k
+	 4Hi5Cro/loLg1L6W5Dq4pu3/dvwITuw55Oq+whw0txq65xrvoWeRYkgrJym7T2rYv29pw
+	 Fc065aiN/9RD9F0zeG/4hyhOIHFGd49VDOQt/uujO6JOT7tq5dy9VFbhlQqNe0zTLdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k19pRiai9wSHmTitITd+oPYHzHQCfrk7EcX6ZJ6Ldtw=;
-	b=WEyfxdzM+2UeHRGiNYPpWPa5lb9d2iedI3fUQ7Eh1Uoyz7C9iyeKCAr6CIrGUi/qEEiB
-	 r7ei8ypJAKvCIQqa+Wf0R1N210g9UMUqADRlF9oyebrxblI1Jd3o/skev1ZX15V/gtWJ7
-	 jmJaL4MI2mIsPkGSgSS2Jkdmbq98qgfSR7etnp5250JRkIDEtdhGWC/wzfOgii3+zaxkZ
-	 eiXnoXmf6C8b0asGYgNRO+OzE/xHVUHZoOaR6tB1SyqfsnM0G0Kg+fB2/Xlg+b7FiOozS
-	 pstWguJio+Z6yqVeEonWe0VzR0bJcil+MaoOExdsUwxYLj0cxFv0sMvKyROYPHsoFtQ==
+	bh=cFs5M76ODiBg3BMJeJHjw2QqyHfnpsj8TIfc+fsdlw4=;
+	b=Br2157XODP+DQMrs0zL/ERxnLSRy3tyCQ+igy79ToP8v3Y3JZY+UYo9UWNlSu3N5h+H/
+	 6kAFrZD1rpL9j0db8PcZm0UJQFRbfnH9PfeZGQIws9uAMIpgXgXjFt7tkELn7fCh3540H
+	 MdmQCP90eh+7ZNIeQb1ghfWTPe/+ij+ISM96PWNFDqPKo2H4HI6tKc2HNbbZ/feE1+Hdf
+	 LQkd+hQVUozYLehRS4qMjN4yHPgLfYFicoBWTVWehDQK7e7SVhPKLsp3yXpGvHDNChB+9
+	 vcKdltleyqhzlesf7KR0HasyhjSclTApB97/yd7cq7wVFtXRMfvLg4B48Pp267dpYCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rootsys.at;
 	spf=pass smtp.mailfrom=rootsys.at;
-	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=mxj6Hp+r;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=jBmIKROK;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC75606A689
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 09:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FC75606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B0606A330
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 09:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5B0606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=mxj6Hp+r
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso3894355e9.1
-        for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 01:04:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=jBmIKROK
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc28257948so5619675e9.3
+        for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 01:04:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rootsys.at; s=google; t=1796979840; x=1797584640; darn=vger.kernel.org;
+        d=rootsys.at; s=google; t=1796979843; x=1797584643; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k19pRiai9wSHmTitITd+oPYHzHQCfrk7EcX6ZJ6Ldtw=;
-        b=mxj6Hp+r9rsHnmctEz+G5250JmRchnSO4HCpDhpO3T4qouNyt505VicWYGi27hvmlo
-         5OfdY1X9zejQw7vuczzirO8SIt8wASh3yxJXs9JoOvvKwchDGZYcl9eA72aFv1mvDA8o
-         0USbEqScfAe7O9KP0ALhLHrqR6fZ3rbyNEr8Ve7QrmwuK054Oz8p39s5blji/sV9NzHA
-         3hQrShNWH3A2otkEo4VTcWQ4lviFVjeHkauRbNBFKISI8V7nQ9pXG3112MCqw0sGuU7u
-         XbnP8Pah9GmGpZMAddtvn/ChC5Rn5GEcP4prBrlYO2WXdikP0MogkJApt7sDoY4ZJFBG
-         fgiA==
+        bh=cFs5M76ODiBg3BMJeJHjw2QqyHfnpsj8TIfc+fsdlw4=;
+        b=jBmIKROK/3++6C40N/hHAP2DDlJcWTZdCks9IoJupcSRXUwg5ezoJ518qxAoxPkExE
+         OyTOMU66dkUaxhlAMuLp/gPVONIVRdL5F5TK5gJoIrG5eoUfpdMRF26lC7JKkErNgqJO
+         doaNcsU7G0Lk4t75u0G8zlBRGeGs0UdGHbAwhSiPb9892Wv1y83azrIaDTEKjkNg+1g5
+         7l2yLRNNRtmlRZCZ70LLqMH8MqUSa961qvlhxJeFehmJb0N7JG38WfQEO586SuEYpBVK
+         qarNehEsIlE/bUrwWf/6pIxw1ggCR++1/ERnFTR79l2rqNTODXQADgJgu5AbdJD0X9Sy
+         XHgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979840; x=1797584640;
+        d=1e100.net; s=20260707; t=1796979843; x=1797584643;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k19pRiai9wSHmTitITd+oPYHzHQCfrk7EcX6ZJ6Ldtw=;
-        b=lpevGZ70NuIZN6bS5fhqSI033ACYFgXBbOU8dVnIdw7nmiajyNnDYGGfCLdtcopJwV
-         /EUwfV6j3czVWrZoQd8V/TSxSnMtoID49fSrH8AgdUdTcMMaWhOtPBZMQ5M+OhXL8wR6
-         lteq/L52ijNrJjToCtk75ppTTxotO2IToaVHtoj0OcLDk231mBjAtUICXN9B5wsOBxKm
-         IwQiGTKkROWoyhFf94vN2RHgCniCLt6xEUqp1+O5UZ31c/zXKOslyP2mPzeSghxT4p6k
-         gMCx/QDKw4q0ltTXQH1WvwnsJwBGaXPwmIG+8dtT8E6guiwTTn+TAQipWExMu56vdJIU
-         iaUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHitzqsutamriMIbTPrVb3vsqXbaPC8ZOTvvbRX5rnyrd44jA1CTjOEZRDHsa+EXNAkhY1taWKRHXeP@vger.kernel.org
-X-Gm-Message-State: APuU4Z8QjO35BQWddrS9D8TyXD/ojgiCBGKsebXxnSiIqFI+rvidl4x1
-	RBZMWrUGUvnnv+GHYLVBGLaWJq8m+RqrOzJGgZtC8dbgbDRwJz7iMQzxnK8wVCAFJnyV7sU2pCF
-	yt6cFWvNJ
-X-Gm-Gg: AZFdTZcEbP0nNLU2Y7FyrbwqUrYvwkbW84r6H5VfPmSwyPnEovGjSNcpAGAYAkpDzmz
-	5B7m7dx57TqfLexep/WzEQnJ/pBpwd5nJhz504zVFs5yAaw8rn13ddUPbTz5vKNlaTtSw6Ih3cq
-	HhC5vo0PCibiKY+GBYFL3tsb6RZNZX6X1SeqLK7PewhGpweElWCV7BK5V3HIwxDUpFWWIjkjGuo
-	p45zKK8SuID8eGtobRFDbC+8geBa8ASwc5r/5zjrPvS8L9SaWiNJnFGn/WwDX/O82RjrSDS3ShG
-	UUyOKtUiqGxRJq5zemkXtGuzTXLAM9wuZwhT1AZQBM+QhEOZbBR8R+Fe8VnE87Q1CK3st5yJqoL
-	nbOw02v3I5MrgwKuclq/H2fsTDIlRstEBwYrj2TeaTIfU7rnx8vU8sY4UgUtzcOphHryBRZeSQQ
-	RJ7LlRby4DmQLXb8WFYgZp8/cGQzR1ZEltxe5YS7/1nrAb33+qmnl89gFv/0Cj5vQhs+xNUn7bN
-	SM7nNi6r6ZO+SkX4y2wYInOIEzvHNGdoznc7n4b1hgzTD2zTKbwnOUM8azdDojNW3kW90jA1QlQ
-	emeVphasPyvY3qzLmUBFPvQUv2ESlfKq9OrN1vfT2rBulgrR8FK+ZTI6CCxb7DMCdZqrEe6mSiS
-	2el9wBoFfVHIyxw==
-X-Received: by 2002:a05:600c:a086:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bc279abd5amr33356375e9.3.1796979840097;
-        Fri, 11 Dec 2026 01:04:00 -0800 (PST)
+        bh=cFs5M76ODiBg3BMJeJHjw2QqyHfnpsj8TIfc+fsdlw4=;
+        b=vQUgZf3yLdddUU48hPaq2TKM5b5zt2KeEDyIk0a3sFkJnjz16dInEjzFH7ueqGCdEZ
+         EgYCZzyewB5G4WnQq3VWZIiBKFkaB0Tps82l1/MIRGAC4GAQofAsszCG08d4cgu+Y6qh
+         fhv/r3wDNatL9NK2+ETeolG2WrnCEDZcdZr04FfQoiN1mZm+lHPDOsWOGziGd1JfyMvg
+         r6hUWhtazTLkgd9THgh1VCtDzRgvgzgYT/JwXj0xWOjtp3mqNB7/5mEaVgGY9zTwzhF/
+         lAI7n3xOYWxnZlvrzzXQN5z4MkHxTOXbzOZBI8XygYR+9Dh9m628VIqYhJZXU7/AZmCo
+         BdLg==
+X-Forwarded-Encrypted: i=1; AL+hErEDkXH1lzFpMtTo9hDo4Q2qq3y9GIm3BP1yQ/nEkuaFWxEyCdAzEUkClS6NRLui0eBu1Mc0fMuSHINW@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Rhjk6AZr88mxPU2mwBW5Gq8Zme3wkSGShPJy2gsGZXnS+738F
+	KmLQ/xsonfNqDNzC3usVpVMibhpABOpfIImMtBaszvjuDsqD1q84agg+Jo8HuIZ+J5oS
+X-Gm-Gg: AZFdTZewt9Lm7Jm3Ecn7I7zgTQ8YXQOGnZ5TXhCBzzbVNm1caLBq9UWgKv7J3qjx49q
+	xuGwoCZv7rLEpp9y66rcppP0Tqc0oVfjIgAC/PxQ4F6w9PwFdU8o1koUK58LirHSS7iljlVGrqU
+	Bz/YXN9oZPieKFwGOieTUISC0JyTZXt+YCns1GP2vqynIm5RpCyLwxdYEK7sLIy0ap0n0FJk873
+	pNqfR7bVzSpBoESSf8ITdhq1TlJi57AYUyzWupUyisgBoy6oN+thezFkAVgO2va/0Ly9AzRhtj9
+	bXF6m5SBovNFHMaxaVha9U4dX5BjL6MJ3ebvwXU2QU6B7KC7cjwfRIKcUdmYH0rh3HieWtuKG6m
+	ktxLUbZaoT2GlVT/FTZAUburqJhptXbRUaGU1vkgJu6Djxh+2hKuVuWPPkjkymkAS47N1ue22s9
+	j+toEkhFHkT/xtq36YYZAkMc4Ow0g6r77JOnydwm+L/xZemqceEU2rCZ+EEOKyVk6VL5JSRIac/
+	AVa1f/3pkGuE/6na9BnoQZel5mtybk0bcd+SmpCLgaa6DKLhxen1z0hgJEbzW4+VZtq2X1A5Bs0
+	hAH0GuVI0O8A5DGUvxW33pqu02UWiCQy3K76Ecj18EI83k0TfgAnrl4IgZmN3yog4oYVAJQQp7F
+	67wh/WDf9fHC+6A==
+X-Received: by 2002:a05:600c:e54d:10b0:4bc:4de:39bf with SMTP id 5b1f17b1804b1-4bc27a04168mr21594035e9.14.1796979842884;
+        Fri, 11 Dec 2026 01:04:02 -0800 (PST)
 Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4a9815sm30476085e9.11.2026.12.11.01.03.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27c0cb9dsm44142875e9.2.2026.12.11.01.04.02
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:03:59 -0800 (PST)
+        Fri, 11 Dec 2026 01:04:02 -0800 (PST)
 From: RootSys GmbH Research <team@rootsys.at>
 To: sashiko-bot@kernel.org
 Cc: RootSys GmbH Research <research@rootsys.at>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
 	linux-cifs@vger.kernel.org
-Subject: Re: [PATCH v8 3/7] ksmbd: treat a request as encrypted only for the session that encrypted it
-Date: Fri, 11 Dec 2026 10:03:57 +0100
-Message-ID: <20261211090357.94291-1-team@rootsys.at>
+Subject: Re: [PATCH v8 4/7] ksmbd: require signing on sessions that negotiated encryption
+Date: Fri, 11 Dec 2026 10:04:00 +0100
+Message-ID: <20261211090400.94758-1-team@rootsys.at>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <sashiko-outbox-262909@kernel.org>
-References: <272125caa30a17a4e28bc9802bb33d377fdda908.1796976892.git.research@rootsys.at> <sashiko-outbox-262909@kernel.org>
+In-Reply-To: <sashiko-outbox-262905@kernel.org>
+References: <73ed3d7267132df24b53a57ee9cda8ec18c94c38.1796976892.git.research@rootsys.at> <sashiko-outbox-262905@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -105,22 +104,15 @@ Content-Transfer-Encoding: 8bit
 
 From: RootSys GmbH Research <research@rootsys.at>
 
-> Should smb2_send_interim_resp() also check !smb2_sess_encrypted_req(work,
-> work->sess) instead of !work->encrypted when deciding whether to sign a
-> final async response?
+> Can work->compound_sid be stale here when a related SMB2_ECHO follows a
+> related SMB2_SESSION_SETUP?
 
-No. The final async response of an encrypted request is encrypted with
-work->tr_sess in smb2_send_interim_work(), the key the client encrypted
-the request with, and a client does not check the signature of a
-response it decrypted. Signing it with work->sess as well would add
-nothing.
+Yes. Under mandatory signing, in [ECHO SessionId 0, related signed
+SESSION_SETUP naming S1, related ECHO], v8 answers the ECHO when it is
+unsigned, and leaves the response unsigned when it is signed. Without
+the series the unsigned one is refused with STATUS_ACCESS_DENIED and
+the signed one gets a signed response.
 
-> Should fill_transform_hdr() also set tr_hdr->SessionId from
-> work->tr_sess->id instead of copying hdr->SessionId?
-
-Yes. With "smb3 encryption = mandatory", a blocking LOCK related to a
-CREATE in an encrypted compound gets its STATUS_PENDING response with
-transform SessionId 0xffffffffffffffff, with v8 and without the series,
-so no client can find the key for it. The next version sets the
-transform SessionId from work->tr_sess, and the interim response then
-names the session that encrypted the compound.
+The next version lets init_chained_smb2_rsp() update work->compound_sid
+after a related SESSION_SETUP too, since the commands related to it run
+in the session it set up; both cases then behave as without the series.
