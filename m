@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996492;
-	b=ckF5NB1jYDjR+igbTCIIw55YA4oIZBm7YOngNdU5c78ayVhSQeDGxWarI8oGTQs2b3bt
-	 Igm7BZhL5Lh6SzeKMUPBfhjzLLpDRypsAUweE33s+BgknovcZzRcntssDdWisWqWn3MMx
-	 f2I4qzaPtgaMcYLKMngGau1+sR/GROTSYNggJ0303X1mJiStHUwG9/wS3f+KUzE3C/9V2
-	 a4I56tFHT1FB50D1bv73Qh3CM3b6N7ssYgzk4R+jLEkuWmDFbrdoz561+sHsoGuBJKOyo
-	 f+NYDsLayFSZOFQFYgKG7E7BbtT4DnayiNyTrvqU9JpC78bkb2r2dw+Qd9WRqTCN5IQ==
+	t=1796996502;
+	b=PPwcK3b4DqmgxDP1zwXbPVHA5DeNkFQ1ix/yiUmSUxKVglFu7vum2/qZUmE9GWnUlx8D
+	 sRfwHC/20yJSQY0W4g3U++ANy0/PUHYQ+QDG+b9GbIOg9kkC4BGlpdwTY+JnVU51SCokN
+	 Okk0pXmGoeWfwyOkEKiepwg3IETAVYxcVsmBAw8PVKy2LlWdTGr6gt8sHffSqyvbT5A5h
+	 UlCHDOR2Qz4AsBb2I/Ekyn1D6D1eqU697ZyfSFt0S6JhBfXzJZ/0pwBWBpJhr8/p+N+8P
+	 MEMLr6XVw34mmwiKH+Uvs2XShZcpaOw4rNJair9RhnKLn4Ilpo/DPgUTATzZmx076ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996502;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=;
-	b=JOXA1X94Se+0e1S5Ym5+QEc57cymDblR9kevUS1nNg8aegLhJoU2TFDQZT3TNiG5Xitw
-	 6+VpnCZZCi0hszlh5Zlruy/PvOCV3hLYPHHdRTJbHGdy7JtwJoke4FI2RLRevF8vju1ne
-	 pSxNNMECkGxN/dHZv+WPtWT5hFeUv7PMvukhVu04jtT55j8zcQizimTtVfMdaB7kUFroQ
-	 /SR2Gsq3w87qpmgJ1CAPMeQb8CzvL379zQ6TPqYifNOIRhnscIPTe3u1DXzoRJwlrqcXe
-	 AcIK5NUM0j7gIvEf8kh6ogXIX0hboT+vRreWdnTWPyyS3G4gKD0V7qB9pbn45TG3zTA==
+	bh=Q2wyfMqIa53C1nyfTZK3ic2S2TCpoIj45YtrQ0Ne5CY=;
+	b=G5XPZR5ptTrZZHGyo1MXgGagaxigm80+yqu9kAE8rEJZ2jJmRc/ZhofqFQqOXh9EiaIX
+	 1ZAOUvmM/c3eQdzIRiWtss2JCW9U6hLyrhy9BqO4IMVhpOvuss0caANdTZZu2yQqPHt4/
+	 oLayi4sC7YffLHVSp34iQHIXUTt93Mzz+eo/ba/+GNNy4UhhoOTDJ8DO3OjTowbIZhwdv
+	 pKJi74SDrDl2tdmINe8vhtVNKl/ivMYQHjYxTiOA5ikrBrVy36RV48ekyxTrxOD+2cHrN
+	 aZuz7ttk3zkol079Zf/x8W6ei0YWGyIaJp7+aBUlgGxpO52hnbPsYq6rue22KtreZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="wF/GyLA6";
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=JqQapgFd;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C757606A682;
-	Fri, 11 Dec 2026 13:41:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C757606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76173606A684;
+	Fri, 11 Dec 2026 13:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76173606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=wF/GyLA6
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=JqQapgFd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=pfe7gqVlHzrQhbNcVlWO+e+l+1jylX58sIR9VBKSuww=; b=wF/GyLA6zBRtHmjHeif8YXqmqE
-	RdlokuDrBNrwk/qiSjooVchuYnouHI0Fe1IzeolfO69RLpX/4NpQJTH4MIPdy7Cwcfmcxc8iyBX97
-	f6R1oEN8QZ3SPmgGhx2tCyq7XVDJ+dfXY8OTJHs0nBm9FIw3QAWoSWwrqik3jguBcNjI7QmUvZFXB
-	OPBtsglh0sVD90wcR+0HbxASd2KiYC6iabjgpMjGGNrV6sKMlvGhsw0LQiFnQkEKNX8/+HRpHnmEx
-	L2oX+m2YV9+g5yq0fM9SISX1xhXnvq+a43OP0sJs6TrNpPaACv9AMvt2DsnZlQdjlDr/J5Y/zgJBP
-	wE0Iq4dk48dLMyc08bqoycFihxOsdxRI1PhVllLz16KJJcZa+UGDKte7qnX5babdEnpLIUkQiidE9
-	XVJpmd4UE05dafNMNBxwnB0rXIbkqmKsgqBXnnbL/JTIgfFCnxfZVtFkUEiLwBqawOCnVAYV/O/a9
-	ozwBD+5VKXDZlrwtqcSTtMbX;
+	bh=Q2wyfMqIa53C1nyfTZK3ic2S2TCpoIj45YtrQ0Ne5CY=; b=JqQapgFdLqjmlbUdfzz334DCJr
+	QC+RsdU8c6kzofDvjFHoDDwf2WkNR+4DzfCZ1VrxhqGnavzUtgeF6TrhdqsD+l65LXhHUt1nyAiew
+	SPH72a3bQ6OvXWTdz9lijQ6gHUCgrUHxfVyB2m7jq0zQoGCCicWt0l9ijTaqoAUiJ9s0BQpd6tU8s
+	oMCDaHNch3LC7Ki9BkDglcohZ7r5Td/AhBjtM5bIuPjRIN3WlBwJxz7vphe8neiyb7OTQhW9aIfgH
+	7MbrAtx9USbDJyYo7bbHApdbwslHKC5JG8AFgJHx2nykND+XS+20lU25LvxMHfr+x2M5UR+oMAQaj
+	3DLIzHsfkW1g5w8nbi9LiclGnLS44D6YaJXw/UJSCUKICwVgvhmVo1Me5uhkokilEEg31wgxk4xiY
+	qvr2XeItbwKqKJX+zcbqdIQZhxNSrwsXzykLRpodi5UZr7kyDmykJb4ktVpgGamZVPE/deDTWTkKa
+	6mWqQ8ShPjwh/tW69pWox4vf;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xc0sJ-00000002DWT-03Yh;
-	Fri, 11 Dec 2026 13:41:27 +0000
+	id 1xc0sP-00000002DXt-3BvU;
+	Fri, 11 Dec 2026 13:41:34 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -60,9 +60,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 12/18] smb: client: let SMB Direct connections use the srcaddr= mount option
-Date: Fri, 11 Dec 2026 14:39:48 +0100
-Message-ID: <f55d679011e263fbe463a712da0dcb75247d6130.1796995435.git.metze@samba.org>
+Subject: [PATCH v6 13/18] smb: client: soft mounts only wait until a reconnect attempt failed locally
+Date: Fri, 11 Dec 2026 14:39:49 +0100
+Message-ID: <34b055e73b009190a47eead562675f3ce0365586.1796995435.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796995434.git.metze@samba.org>
 References: <cover.1796995434.git.metze@samba.org>
@@ -77,30 +77,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TCP connect binds the socket to the local address given with the
-srcaddr= mount option in bind_socket(), but SMB Direct ignored it, so
-rdma_resolve_addr() picked the source address and with it the RDMA
-device from the routing table.
+On soft mounts cifs_wait_for_server_reconnect() waited up to 10
+seconds (per target) for the reconnect, even if the reconnect attempts
+failed right away, e.g. because the local address used for the
+connection was removed. This delays e.g. the statfs() umount(8) does
+before calling umount(2) by 10 seconds.
 
-Bind the smbdirect socket to srcaddr before connecting, so that
-rdma_resolve_addr() uses it. rdma_bind_addr() fails if it isn't a
-local address (anymore), like the bind() of the TCP connect, or if
-there is no RDMA device for it, and smbdirect_connect() fails with
--EAFNOSUPPORT if it has another family than the server address, since
-the previous patch. As the bound cm_id is attached to an RDMA device
-before the connect, it needs "smb: smbdirect: don't let the initial
-rdma_cm handler free the cm_id" as well.
+Count the reconnect attempts that failed with an error indicating a
+local problem, -ENODEV if the network device used for the connection
+is gone, -ENETDOWN if the local network is down, -EAFNOSUPPORT if the
+address family isn't available, e.g. IPv6 is disabled and the server's
+name resolves to an IPv6 address after a DNS change, and -EPERM if a
+cgroup BPF program for connect or bind denied it (ICMP errors never
+map to -EPERM), in server->reconnect_local_failures and wake up
+server->response_q after each of them, so that requests on soft mounts
+give up once the next such reconnect attempt failed. It's an atomic_t,
+as SMB1 also reconnects in the context of a request, not only in
+cifsd.
 
-Note that this changes the behavior of existing mounts with rdma and
-a srcaddr= that has no RDMA device, e.g. an address of another NIC:
-they connected before, as srcaddr= was ignored, now they fail with
--ENODEV. As such a srcaddr= never had an effect, this should be rare.
+For SMB Direct the route check is only an approximation, as it uses
+the inputs of the TCP connect, while iWARP connects to port 5445, and
+an RDMA device removal is reported as -ENETDOWN. An RDMA device reset
+also counts as local, as its -ENODEV can't be told apart from the one
+of a removed device. The source address is the same since the previous
+patch.
 
-This also lets the following patch, which checks whether there is a
-usable route to the server with the source address after a reconnect
-attempt failed, look at the address actually used for SMB Direct.
+-EADDRNOTAVAIL, -ENETUNREACH, -EHOSTUNREACH and -EACCES are only
+counted if there is no usable route to the server, e.g. the local
+address and its route were removed, or there is an unreachable or
+prohibit route for the server. They also come from ICMP errors of a
+router on the way, which abort the connect, as -EHOSTUNREACH if the
+server doesn't answer ARP or neighbour discovery, e.g. while it
+restarts, or as -EADDRNOTAVAIL if no local port is free, and then a
+route lookup to the server still succeeds. The lookup uses the same
+inputs as the TCP connect: the protocol and port for policy routing,
+IPv4 routing for an IPv4-mapped address and the scope id only for a
+link-local address, with a snapshot of the addresses taken under
+srv_lock. As the IPv6 lookup doesn't check whether the source address
+is still a local one, like the IPv4 lookup does, a removed IPv6
+srcaddr is checked explicitly, unless net.ipv6.ip_nonlocal_bind lets
+the bind() succeed anyway, a link-local one on the device of its
+scope id, which is also the output interface, like after the bind(),
+and is used strictly by the lookup, as for a socket bound to a device.
+A srcaddr of the other address family than the server address counts
+as missing route, as the bind() always fails, as well as a native IPv6
+srcaddr or net.ipv6.bindv6only with an IPv4-mapped server address, as
+the socket is IPv6 only then. A local
+firewall that rejects the connection with an ICMP error looks the same
+and keeps waiting, which only costs the waiting time as before.
 
-Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
+Note that a short local outage, e.g. while the address or route is
+removed or the interface is set down for a few seconds, now also
+makes requests on soft mounts fail after about 3 seconds instead of
+10. That's what soft mounts are for, hard mounts hide it as before.
+Just losing the carrier, e.g. a cable replug, keeps the address and
+route, so the requests keep waiting as before.
+
+For a DFS mount the reconnect tries all targets in one attempt, so it
+only counts as failed locally if every target failed locally, as the
+error of the last target alone says nothing about the others, e.g. one
+target may be restarting while another one is unreachable from here.
+
+IPC tcons, e.g. the one of a session used for DFS referrals, have no
+retry setting of their own, so they keep waiting as before, also on
+soft mounts.
+
+For other errors the requests wait up to 10 seconds as before, e.g.
+while the server restarts the first attempt may fail with
+-ECONNREFUSED and the next one succeeds, so the 10 second wait still
+hides such a short outage from the applications. Hard mounts still
+keep waiting.
+
+For stable: before v7.1 CONFIG_IPV6 can be a module, so a backport has
+to use IS_REACHABLE(CONFIG_IPV6) for the IPv6 route lookup or
+ipv6_stub, and the route lookup helpers changed their arguments over
+time.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: aa24d1e96924 ("CIFS: Process reconnects for SMB2 shares")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -113,43 +167,429 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/smbdirect.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/smb/client/cifsglob.h |   5 +
+ fs/smb/client/connect.c  | 258 ++++++++++++++++++++++++++++++++++++++-
+ fs/smb/client/misc.c     |  31 +++--
+ 3 files changed, 283 insertions(+), 11 deletions(-)
 
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index 5ffbac935d88..df49788d5d65 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -343,6 +343,21 @@ static struct smbd_connection *_smbd_get_connection(
- 
- 	*sport = htons(port);
- 
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 9a6834f633cd..eb7c42335e53 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -749,6 +749,11 @@ struct TCP_Server_Info {
+ 	char workstation_RFC1001_name[RFC1001_NAME_LEN_WITH_NULL];
+ 	__u32 sequence_number; /* for signing, protected by srv_mutex */
+ 	__u32 reconnect_instance; /* incremented on each reconnect */
 +	/*
-+	 * Use the local address given with the srcaddr= mount option,
-+	 * like the TCP connect in bind_socket(). rdma_bind_addr() fails
-+	 * if it's not a local address (anymore).
++	 * incremented on each reconnect attempt that failed because
++	 * of a local problem
 +	 */
-+	if (server->srcaddr.ss_family != AF_UNSPEC) {
-+		ret = smbdirect_socket_bind(sc,
-+					    (struct sockaddr *)&server->srcaddr);
-+		if (ret) {
-+			log_rdma_event(ERR, "bind to %pISpsfc failed: %1pe\n",
-+				       &server->srcaddr, ERR_PTR(ret));
-+			goto bind_failed;
++	atomic_t reconnect_local_failures;
+ 	__le32 session_key_id; /* retrieved from negotiate response and send in session setup request */
+ 	struct session_key session_key;
+ 	unsigned long lstrp; /* when we got last response from this server */
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index efbd67fbb59a..2604402e6e23 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -30,6 +30,8 @@
+ #include <linux/module.h>
+ #include <keys/user-type.h>
+ #include <net/ipv6.h>
++#include <net/ip6_route.h>
++#include <net/route.h>
+ #include <linux/parser.h>
+ #include <linux/bvec.h>
+ #include "cifsglob.h"
+@@ -409,6 +411,231 @@ static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
+ 			   3 * HZ);
+ }
+ 
++static bool cifs_route4_missing(struct net *net, __be32 daddr, __be32 saddr,
++				__be16 dport)
++{
++	struct flowi4 fl4;
++	struct rtable *rt;
++
++	rt = ip_route_output_ports(net, &fl4, NULL, daddr, saddr, dport, 0,
++				   IPPROTO_TCP, 0, 0);
++	if (IS_ERR(rt))
++		return true;
++	ip_rt_put(rt);
++	return false;
++}
++
++/*
++ * Returns true if there is no usable route to the server, e.g. as the
++ * local address and its route were removed, or there is an unreachable
++ * or prohibit route for the server. The lookup uses the same inputs as
++ * the TCP connect: protocol and port for policy routing, IPv4 routing
++ * for an IPv4-mapped address and the scope id only for a link-local
++ * address.
++ */
++static bool cifs_server_route_missing(struct TCP_Server_Info *server)
++{
++	struct net *net = cifs_net_ns(server);
++	struct sockaddr_storage dst, src;
++	struct sockaddr_in *dst4 = (struct sockaddr_in *)&dst;
++	struct sockaddr_in *src4 = (struct sockaddr_in *)&src;
++
++	/* the interface query of a channel can change them */
++	spin_lock(&server->srv_lock);
++	memcpy(&dst, &server->dstaddr, sizeof(dst));
++	memcpy(&src, &server->srcaddr, sizeof(src));
++	spin_unlock(&server->srv_lock);
++
++	/*
++	 * The socket has the family of the server address, the bind()
++	 * to a srcaddr of the other family always fails.
++	 */
++	if (src.ss_family != AF_UNSPEC && src.ss_family != dst.ss_family)
++		return true;
++
++	switch (dst.ss_family) {
++	case AF_INET:
++		return cifs_route4_missing(net, dst4->sin_addr.s_addr,
++					   src.ss_family == AF_INET ?
++					   src4->sin_addr.s_addr : 0,
++					   dst4->sin_port);
++#if IS_ENABLED(CONFIG_IPV6)
++	case AF_INET6: {
++		struct sockaddr_in6 *dst6 = (struct sockaddr_in6 *)&dst;
++		struct sockaddr_in6 *src6 = (struct sockaddr_in6 *)&src;
++		struct flowi6 fl6 = {
++			.flowi6_proto = IPPROTO_TCP,
++			.daddr = dst6->sin6_addr,
++			.fl6_dport = dst6->sin6_port,
++		};
++		struct dst_entry *dst_entry;
++		bool bound_dev = false;
++
++		if (ipv6_addr_v4mapped(&dst6->sin6_addr)) {
++			__be32 saddr = 0;
++
++			/*
++			 * With net.ipv6.bindv6only the socket is created
++			 * with ipv6only, and the bind() to a native IPv6
++			 * srcaddr sets it, so the connect to an
++			 * IPv4-mapped address always fails.
++			 */
++			if (READ_ONCE(net->ipv6.sysctl.bindv6only))
++				return true;
++			if (src.ss_family == AF_INET6 &&
++			    !ipv6_addr_any(&src6->sin6_addr) &&
++			    !ipv6_addr_v4mapped(&src6->sin6_addr))
++				return true;
++
++			if (src.ss_family == AF_INET6)
++				saddr = src6->sin6_addr.s6_addr32[3];
++			return cifs_route4_missing(net,
++						   dst6->sin6_addr.s6_addr32[3],
++						   saddr, dst6->sin6_port);
 +		}
++
++		/* connect failed with -EAFNOSUPPORT anyway */
++		if (!ipv6_mod_enabled())
++			return false;
++
++		if (src.ss_family == AF_INET6) {
++			struct net_device *dev = NULL;
++			bool missing;
++
++			/*
++			 * The bind() to a link-local srcaddr binds the
++			 * socket to the device of its scope id, which the
++			 * connect then uses as output interface.
++			 */
++			if (ipv6_addr_type(&src6->sin6_addr) & IPV6_ADDR_LINKLOCAL) {
++				fl6.flowi6_oif = src6->sin6_scope_id;
++				bound_dev = true;
++			}
++
++			/*
++			 * Unlike the IPv4 lookup, the IPv6 one doesn't
++			 * check whether the source address is still a
++			 * local one, the bind() fails if it's gone, for
++			 * a link-local one on the device of its scope id,
++			 * unless net.ipv6.ip_nonlocal_bind allows it.
++			 */
++			if (!ipv6_addr_any(&src6->sin6_addr)) {
++				bool nonlocal =
++					READ_ONCE(net->ipv6.sysctl.ip_nonlocal_bind);
++
++				rcu_read_lock();
++				if (fl6.flowi6_oif)
++					dev = dev_get_by_index_rcu(net,
++								   fl6.flowi6_oif);
++				missing = (fl6.flowi6_oif && !dev) ||
++					  (!nonlocal &&
++					   !ipv6_chk_addr(net, &src6->sin6_addr,
++							  dev, 0));
++				rcu_read_unlock();
++				if (missing)
++					return true;
++			}
++			fl6.saddr = src6->sin6_addr;
++		}
++		/* a scope id of the destination overrides the bound device */
++		if ((ipv6_addr_type(&dst6->sin6_addr) & IPV6_ADDR_LINKLOCAL) &&
++		    dst6->sin6_scope_id)
++			fl6.flowi6_oif = dst6->sin6_scope_id;
++
++		/*
++		 * Without a socket, only a socket bound to a device makes
++		 * the lookup use its output interface strictly, so ask for
++		 * that explicitly.
++		 */
++		if (bound_dev) {
++			bool missing;
++
++			dst_entry = ip6_route_output_flags(net, NULL, &fl6,
++							   RT6_LOOKUP_F_IFACE);
++			missing = dst_entry->error != 0;
++			dst_release(dst_entry);
++			return missing;
++		}
++
++		dst_entry = ip6_dst_lookup_flow(net, NULL, &fl6, NULL);
++		if (IS_ERR(dst_entry))
++			return true;
++		dst_release(dst_entry);
++		return false;
++	}
++#endif
 +	}
 +
- 	ret = smbdirect_connect_sync(sc, dstaddr);
- 	if (ret) {
- 		log_rdma_event(ERR, "connect to %pISpsfc failed: %1pe\n",
-@@ -354,6 +369,7 @@ static struct smbd_connection *_smbd_get_connection(
- 	return info;
++	return false;
++}
++
++/*
++ * Errors that indicate a local problem, which is not expected to go
++ * away within a few seconds, e.g. the local address or the network
++ * device used for the connection is gone. Other errors, e.g.
++ * -ECONNREFUSED while the server restarts, may be transient.
++ *
++ * The route check uses the inputs of the TCP connect, iWARP connects
++ * to port 5445 instead, and an RDMA device removal, e.g. during a
++ * device reset, is reported as -ENETDOWN, so for SMB Direct this is
++ * only an approximation. -ENODEV of an RDMA device that is reset
++ * counts as local, as it can't be told apart from a removed one.
++ */
++static bool cifs_reconnect_error_is_local(struct TCP_Server_Info *server,
++					  int rc)
++{
++	switch (rc) {
++	case -ENETDOWN:
++	case -ENODEV:
++		return true;
++	case -EAFNOSUPPORT:
++		/*
++		 * E.g. IPv6 is disabled and the server's name resolves to
++		 * an IPv6 address after a DNS change.
++		 */
++		return true;
++	case -EPERM:
++		/*
++		 * A cgroup BPF program for connect or bind denied it, ICMP
++		 * errors never map to -EPERM.
++		 */
++		return true;
++	case -EADDRNOTAVAIL:
++	case -ENETUNREACH:
++	case -EHOSTUNREACH:
++	case -EACCES:
++		/*
++		 * These also come from ICMP errors of a router on the
++		 * way, or -EHOSTUNREACH if the server doesn't answer
++		 * ARP or neighbour discovery, e.g. while it restarts,
++		 * and -EADDRNOTAVAIL if no local port is free. They are
++		 * only local if there is no usable route to the server
++		 * here, e.g. as the source address is gone.
++		 */
++		return cifs_server_route_missing(server);
++	}
++
++	return false;
++}
++
++/*
++ * Let the requests waiting in cifs_wait_for_server_reconnect()
++ * on soft mounts know that a reconnect attempt failed because
++ * of a local problem.
++ */
++static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool local)
++{
++	if (!local)
++		return;
++
++	/*
++	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
++	 * in the context of a request.
++	 */
++	atomic_inc(&server->reconnect_local_failures);
++	wake_up_all(&server->response_q);
++}
++
+ /*
+  * cifs tcp session reconnection
+  *
+@@ -459,6 +686,8 @@ static int __cifs_reconnect(struct TCP_Server_Info *server,
+ 		if (rc) {
+ 			cifs_server_unlock(server);
+ 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
++			cifs_reconnect_failed(server,
++					      cifs_reconnect_error_is_local(server, rc));
+ 			/* If was asked to reconnect only once, do not try it more times */
+ 			if (once)
+ 				break;
+@@ -520,35 +749,52 @@ static int __reconnect_target_locked(struct TCP_Server_Info *server,
+ 	return rc;
+ }
  
- connect_failed:
-+bind_failed:
- set_settings_failed:
- set_params_failed:
- 	smbdirect_socket_release(sc);
++/*
++ * *all_local tells whether every target failed because of a local
++ * problem, see cifs_reconnect_error_is_local(), it has to be checked
++ * after each target, as server->dstaddr changes with the target.
++ */
+ static int reconnect_target_locked(struct TCP_Server_Info *server,
+ 				   struct dfs_cache_tgt_list *tl,
+-				   struct dfs_cache_tgt_iterator **target_hint)
++				   struct dfs_cache_tgt_iterator **target_hint,
++				   bool *all_local)
+ {
+ 	struct dfs_cache_tgt_iterator *tit;
+ 	int rc;
+ 
+ 	*target_hint = NULL;
++	*all_local = false;
+ 
+ 	/* If dfs target list is empty, then reconnect to last server */
+ 	tit = dfs_cache_get_tgt_iterator(tl);
+-	if (!tit)
+-		return __reconnect_target_locked(server, server->hostname);
++	if (!tit) {
++		rc = __reconnect_target_locked(server, server->hostname);
++		if (rc)
++			*all_local = cifs_reconnect_error_is_local(server, rc);
++		return rc;
++	}
+ 
+ 	/* Otherwise, try every dfs target in @tl */
++	*all_local = true;
+ 	do {
+ 		const char *target = dfs_cache_get_tgt_name(tit);
+ 
+ 		spin_lock(&server->srv_lock);
+ 		if (server->tcpStatus != CifsNeedReconnect) {
+ 			spin_unlock(&server->srv_lock);
++			*all_local = false;
+ 			return -ECONNRESET;
+ 		}
+ 		spin_unlock(&server->srv_lock);
+ 		rc = __reconnect_target_locked(server, target);
+ 		if (!rc) {
+ 			*target_hint = tit;
++			*all_local = false;
+ 			break;
+ 		}
++		/* the route check isn't needed after a remote failure */
++		if (*all_local && !cifs_reconnect_error_is_local(server, rc))
++			*all_local = false;
+ 	} while ((tit = dfs_cache_get_next_tgt(tl, tit)));
+ 	return rc;
+ }
+@@ -559,6 +805,7 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
+ 	const char *ref_path = server->leaf_fullpath + 1;
+ 	DFS_CACHE_TGT_LIST(tl);
+ 	int num_targets = 0;
++	bool all_local;
+ 	int rc = 0;
+ 
+ 	/*
+@@ -590,11 +837,14 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
+ 		try_to_freeze();
+ 		cifs_server_lock(server);
+ 
+-		rc = reconnect_target_locked(server, &tl, &target_hint);
++		rc = reconnect_target_locked(server, &tl, &target_hint,
++					     &all_local);
+ 		if (rc) {
+ 			/* Failed to reconnect socket */
+ 			cifs_server_unlock(server);
+ 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
++			/* only if all targets failed locally */
++			cifs_reconnect_failed(server, all_local);
+ 			cifs_reconnect_wait_before_retry(server);
+ 			continue;
+ 		}
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 197f39c23119..5ee6414e2aae 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -1096,17 +1096,29 @@ bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
+ }
+ 
+ static bool reco_wait_done(struct TCP_Server_Info *server,
+-			   struct cifs_tcon *tcon, int aborts)
++			   struct cifs_tcon *tcon, int aborts,
++			   int failures)
+ {
+-	return server->tcpStatus != CifsNeedReconnect ||
+-		atomic_read(&tcon->umount_aborts) != aborts ||
+-		cifs_tcon_dying(tcon);
++	if (server->tcpStatus != CifsNeedReconnect ||
++	    atomic_read(&tcon->umount_aborts) != aborts ||
++	    cifs_tcon_dying(tcon))
++		return true;
++
++	/*
++	 * soft mounts only wait until the next reconnect attempt failed
++	 * because of a local problem, not IPC tcons, e.g. the one of a
++	 * session used for DFS referrals, they have no retry setting of
++	 * their own and wait as before
++	 */
++	return !tcon->retry && !tcon->ipc &&
++	       atomic_read(&server->reconnect_local_failures) != failures;
+ }
+ 
+ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 				   struct cifs_tcon *tcon, int aborts,
+ 				   bool nowait)
+ {
++	int failures;
+ 	int timeout = 10;
+ 	int rc;
+ 
+@@ -1120,6 +1132,7 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 		return -EAGAIN;
+ 	}
+ 	timeout *= server->nr_targets;
++	failures = atomic_read(&server->reconnect_local_failures);
+ 	spin_unlock(&server->srv_lock);
+ 
+ 	/*
+@@ -1127,14 +1140,18 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 	 * reconnect -- should be greater than cifs socket timeout which is 7
+ 	 * seconds.
+ 	 *
+-	 * On "soft" mounts we wait once. Hard mounts keep retrying until
+-	 * process is killed or server comes back on-line.
++	 * On "soft" mounts we wait once, but only until the next reconnect
++	 * attempt failed because of a local problem, e.g. it can't succeed
++	 * if the local address is gone.
++	 * Hard mounts keep retrying until process is killed or server comes
++	 * back on-line.
+ 	 */
+ 	do {
+ 		rc = wait_event_interruptible_timeout(server->response_q,
+ 						      reco_wait_done(server,
+ 								     tcon,
+-								     aborts),
++								     aborts,
++								     failures),
+ 						      timeout * HZ);
+ 		if (rc < 0) {
+ 			cifs_dbg(FYI, "%s: aborting reconnect due to received signal\n",
 -- 
 2.43.0
 
