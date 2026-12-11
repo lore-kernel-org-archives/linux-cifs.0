@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006836;
-	b=497+MgoYZbbEIgHcmcnsKN9AfbhXGbN1egXCujg/+gzlHtT8imItMGr24qlKm7xeo4XF
-	 Yrr8g91kvcOGhqDoFZ7I6MKvbmbzHV+ZxpfOu8OoQ5ehiwgh8Pdb1Xh0u96MCSteUpo8m
-	 3untVkx5Ngf6rVWgV4FaKNY+a7bIK5jGkLOECcrNGCuaPSiEncW/Q+7dGczHCZRFioXc+
-	 8OzIqnRKypYoBAMWkElL82DBjMtR3Kjl2KkYweFWyK8TxruAqAkpuQu+JecFXlA593uU6
-	 AIb7qz9DKi2T2vJ7BljqK7dg8lPNklJWT9OPhACRX+CALQycQ9r522GH+9H8oh7gm8w==
+	t=1797007050;
+	b=iadgch7DjrmOoELhtN0Iy/sl9OrCko6NBoXto6fszsgdMrvMMMnO0ZqT6jamTRKuL7pC
+	 b+g5VQT3/4LyfTf6JMm6668VRwbOqIoyRtRKsCSnL5hXI7W1nDDuxTMoy0cahHGq6Le9R
+	 vAImXQxdxLvidHeKKuZj7P4N90hWwWlFwYYyKUKQ9MSwh7RYOQ5Y1X7MBq1JS19YNsJX1
+	 9yzbhGBVG2AWk8il4j1Ke49jnDFUv2cChVINuLxNsr0/X7M0rvx9ocCm1w/qVPaxDbtoM
+	 sNEv+z17mKKp2GL+ztpZZRS4BKh0RE+n4qFhw9j8L4oeUjTFplS8A88/fZ26u4qi+/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007050;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/JzUGrgHmX6CoRD9kq66XM2LXq/Zo+lzjmRkCjetXf8=;
-	b=Ctt4e4vKh5Anq/0W6vpq/8Zql5CKZUnjww86dxfYVty20PTZIFVbhzknuKp3puiVsVqu
-	 UZEchDCNeOdxmEuDjZEWD83/0TRs5A3jqUDOsLec+w/GOKyio3vDEhhKm2kZ5jJYhoLcJ
-	 Bh2+9Br3QTKuElhh7J70LnNJlyshBn74LTMtDeE7TbkrloLjUWk8IXarvoMyb45QpnEwU
-	 yugc/pqO7WdJS9eV6EW47FDK6qTrniYSu8RNt8Gp42xBREVTXdeiuv2WjUK2YXvEvDlrG
-	 tfauAzfIghzMMph/Gk3+t9Q19z0oL3CEtLNoxgd1s1+loJsSA0RvL9tAAIbK6+DJQBA==
+	bh=um37IcuMZUCDgzspg0soucqy9/glYXzcDMAPNjSAf+A=;
+	b=jRqZqGJ5ojZiqdgFXA4DACWc5J0u5K7KhnmqX7zYJdRQkrAXPIB3wex9X0nmaueiQmr3
+	 pH8w+mQ6U9gAXOfy6VP7+yEtnwlVawyugQAPwVHnol3gglSgID8O7bneCaiJMGKqqWH1d
+	 m3gjXLyz8/59/cYljq53/QR3boKK58WWeAsXZ4RnVU9lspuXvzAHg1YrSjN7/6fwvd3Do
+	 FlkNNMBTEazDxBNS71U7kLERVCLbT5i4uVB+jXsAhOLxC5zRSr5p8pEUFd0PuGqWm2yLO
+	 nIFaIBQYR2jLMTbgMDnCQhxDDpfkL2qajuwkQ2MuJi+dqWEfQhjco3WEsFYjJZi8iuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BHS/4dk+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8j1eA6b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25862606A325
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 16:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF437606A329
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 16:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHS/4dk+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B111F01562;
-	Fri, 11 Dec 2026 16:33:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8j1eA6b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98B6F1F01569;
+	Fri, 11 Dec 2026 16:37:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006835;
-	bh=/JzUGrgHmX6CoRD9kq66XM2LXq/Zo+lzjmRkCjetXf8=;
+	s=k20260515; t=1797007050;
+	bh=um37IcuMZUCDgzspg0soucqy9/glYXzcDMAPNjSAf+A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BHS/4dk+unWz+MZ0F/SU/DlJNj0pJ35SC77Pru73T4CgtnA+5b/EMTGl9smumrWRC
-	 EjxQ4glzMJZ7xnePyGG1l4RynyyFS08xrIHz9G7s5J33/aKc8wS4YSEcgLBfMAYhGs
-	 i57cTPb0iUFoD3Ywuux8aMotSxpaEYG6z6kHjkBa9gZN21+Va79r0r/LKdsEMsZika
-	 McKnZkl8pUwye0TwFDZBiYtVKhVklWv00AUNIHW+1LGnXEMf4QaXd/kCEx6LlaXo5j
-	 VmUaCcKKqudOgmhHFM7DACGOaEJu8BIxwsPHsROr2ihwbNnptaOIaxvjovC7USucFR
-	 3ZBAPdjKfUegA==
-Message-ID: <sashiko-outbox-263971@kernel.org>
+	b=Q8j1eA6b39ZLaym5M7pmaX9n6WXwnkvzqzdqLw+jDBr/xGGQAN4DQWXH3ErWvJybv
+	 2L4AwI+gIFP5GiRyXpXNiQDfobxaI88ZjonvYz/C+yPrDEILQrKbsP4+gA9XW2FRRB
+	 DKrWRG+pT8iUYDR3iANs3LNzXxzFKK5UG3GVRHZNXDIPsz+JVXgosqsfPYUEploJeW
+	 op3v2HfZfQC+Kpy3eBUs3ksEbpLN+mY2ijCb1JGsoENR3Oe/SBmoftwKvzrL6Ip1K5
+	 k2H9B3hiXtn6hC/dlU0ZQLvTFIZjsQ7BW48f0/zW5sMOc45ejZlDjmLrFJybpUg08a
+	 jZCwkBQGWnWEQ==
+Message-ID: <sashiko-outbox-263982@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] ksmbd: do not match Authenticated Users for
- guests asking for MAXIMUM_ALLOWED
+Subject: Re: [PATCH v4 1/2] ksmbd: count group ACEs in DACL order for
+ MAXIMUM_ALLOWED
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hasan Flayyih Abdullah" <fleyah33x@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261211161535.1372-2-fleyah33x@gmail.com>
+In-Reply-To: <20261211161535.1372-1-fleyah33x@gmail.com>
 References: <20261211161535.1372-1-fleyah33x@gmail.com>
- <20261211161535.1372-2-fleyah33x@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,75 +60,150 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:33:55 +0000
+Date: Fri, 11 Dec 2026 16:37:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: POSIX ACL fallback in smb_check_perm_dacl() leaves
-  granted at zero
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ksmbd: smb_check_perm_dacl() ignores denied FILE_EXECUTE on
+  access_bits
+- [Medium] ksmbd: dropping strict in smb_check_perm_dacl() breaks
+  explicit MxAc opens
+- [Low] ksmbd: smb_check_perm_dacl() asymmetrically skips group allows
+  on obj_deny
 --
 
-commit bbec9d95a2bc417a884add57222cb53f51a2a2cf
+commit 8788a52151758f97f727e35c6b84ede230ee41d6
 Author: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
 
-ksmbd: do not match Authenticated Users for guests asking for MAXIMUM_ALLOW=
-ED
+ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED
 
-This patch drops the authusers local variable in smb_check_perm_dacl()
-and checks authenticated directly so that Authenticated Users ACEs match
-only authenticated sessions, including on MAXIMUM_ALLOWED requests.
+This commit updates smb_check_perm_dacl() to evaluate Unix group allow
+and deny ACEs in DACL order for MAXIMUM_ALLOWED requests, and trims
+excess VFS-disallowed rights in smb2_open() so those opens are not
+rejected by inode_permission().
 
 > diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 0b6471fda7b89..1a5b283e67a9f 100644
+> index 25a7e3c5e664e..0b6471fda7b89 100644
 > --- a/fs/smb/server/smbacl.c
 > +++ b/fs/smb/server/smbacl.c
 
 [ ... ]
 
-> @@ -1300,7 +1299,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, co=
-nst struct path *path,
->  		    !(ace->flags & INHERIT_ONLY_ACE))
->  			or_ace =3D true;
->  		if (!compare_sids(&sid_everyone, ace->sid) ||
-> -		    (authusers &&
-> +		    (authenticated &&
->  		     !compare_sids(&sid_authusers, ace->sid)))
->  			others_ace =3D ace;
->  		if (!compare_sids(&sid_authusers, ace->sid))
+> @@ -1229,26 +1232,26 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, =
+const struct path *path,
+>  			continue;
+> =20
+>  		bits =3D ace->mask;
+> +		/*
+> +		 * An object deny ACE, which ksmbd does not parse, could deny
+> +		 * what a group grants, so MAXIMUM_ALLOWED requests that are not
+> +		 * strict do not count group grants then.
+> +		 */
+> +		skip =3D open_max && member && obj_deny;
+>  		switch (ace->type) {
+>  		case ACCESS_ALLOWED_ACE_TYPE:
+>  			grp_ace |=3D counted;
+> -			if (counted)
+> -				grp_allowed |=3D bits;
+> -			/* An open's MAXIMUM_ALLOWED takes no group grants */
+> -			if (open_max && member)
+> -				break;
+>  			if (counted)
+>  				grp_granted |=3D bits;
+> -			access_bits |=3D bits;
+> +			if (!skip)
+> +				access_bits |=3D bits;
+>  			break;
+>  		case ACCESS_DENIED_ACE_TYPE:
+>  		case ACCESS_DENIED_CALLBACK_ACE_TYPE:
+>  			grp_ace |=3D counted;
+>  			if (counted)
+> -				grp_denied |=3D ~grp_allowed & bits;
+> -			/* nor group denials */
+> -			if (!(open_max && member))
+> -				denied |=3D ~access_bits & bits;
+> +				grp_denied |=3D ~grp_granted & bits;
+> +			denied |=3D ~access_bits & bits;
+>  			break;
+>  		}
+>  	}
+
+[Severity: Low]
+Should denied |=3D ~access_bits & bits also be guarded by !skip?
+
+When obj_deny is set anywhere in the DACL, skip prevents an earlier
+group allow ACE from setting access_bits, while a following group deny
+ACE still adds those bits to denied because access_bits is 0.
+
+With a DACL containing a group allow for FILE_READ_DATA, a shadowed
+group deny for FILE_READ_DATA, an Everyone allow for FILE_READ_DATA,
+and a later object deny ACE, access_bits &=3D ~denied strips the Everyone
+grant and smb2_open() fails the MAXIMUM_ALLOWED open with -EACCES.
+
+> @@ -1264,9 +1267,14 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, c=
+onst struct path *path,
+>  		if (!open_max && obj_deny)
+>  			access_bits =3D 0;
+>  		if ((raw_daccess & FILE_GENERIC_EXECUTE_LE) &&
+> -		    S_ISREG(d_inode(path->dentry)->i_mode) &&
+> -		    (access_bits & GENERIC_READ_FLAGS) =3D=3D GENERIC_READ_FLAGS)
+> -			access_bits |=3D FILE_EXECUTE;
+> +		    S_ISREG(d_inode(path->dentry)->i_mode)) {
+> +			if ((access_bits & GENERIC_READ_FLAGS) =3D=3D
+> +			    GENERIC_READ_FLAGS)
+> +				access_bits |=3D FILE_EXECUTE;
+> +			if ((grp_granted & GENERIC_READ_FLAGS) =3D=3D
+> +			    GENERIC_READ_FLAGS && !(grp_denied & FILE_EXECUTE))
+> +				grp_granted |=3D FILE_EXECUTE;
+> +		}
+>  		granted =3D requested | access_bits;
+>  	} else if (!obj_deny) {
 
 [Severity: Medium]
-Does the POSIX ACL fallback just below leave granted at zero on a pure
-FILE_MAXIMAL_ACCESS_LE request?
+Should the access_bits branch also check !(denied & FILE_EXECUTE), as
+the grp_granted branch right below it does?
 
-When no DACL ACE matches and a CONFIG_FS_POSIX_ACL entry authorizes the
-caller, requested and granted are still 0, yet the fallback populates
-access_bits and jumps directly to check_access_bits:
+Because GENERIC_READ_FLAGS does not include FILE_EXECUTE, an explicit
+deny ACE for FILE_EXECUTE is cleared by access_bits &=3D ~denied and then
+re-added here.
 
-fs/smb/server/smbacl.c:smb_check_perm_dacl() {
-    ...
-					mode_to_access_flags(pa_entry->e_perm,
-							     0777,
-							     &access_bits);
-					if (!access_bits)
-						access_bits =3D
-							SET_MINIMUM_RIGHTS;
-					access_bits &=3D ~(grp_denied &
-							 requested);
-					posix_acl_release(posix_acls);
-					goto check_access_bits;
-    ...
-}
+On a readable regular file with a group deny for FILE_EXECUTE, a group
+allow for GENERIC_READ_FLAGS, and an Everyone FILE_READ_ATTRIBUTES ACE,
+a MAXIMUM_ALLOWED | FILE_GENERIC_EXECUTE open now grants FILE_EXECUTE
+despite the deny ACE, whereas it previously failed with -EACCES.
 
-check_access_bits then writes 0 to *pdaccess and returns 0.
+> @@ -1303,13 +1311,13 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, =
+const struct path *path,
+>  		posix_acls =3D get_inode_acl(d_inode(path->dentry), ACL_TYPE_ACCESS);
+>  		/*
+>  		 * An Authenticated Users ACE keeps the POSIX ACL from deciding,
+> -		 * also for sessions that it does not match. For a strict
+> +		 * also for sessions that it does not match. For a
+>  		 * MAXIMUM_ALLOWED request, ACEs for the caller's groups or
+>  		 * OWNER RIGHTS decide before the POSIX ACL, unless the DACL has
+>  		 * an object deny ACE, which ksmbd does not parse.
+>  		 */
+>  		if (!IS_ERR_OR_NULL(posix_acls) && !found && !others_ace &&
+> -		    !au_ace && !(strict && maximal && grp_ace && !obj_deny)) {
+> +		    !au_ace && !(maximal && grp_ace && !obj_deny)) {
+>  			unsigned int id =3D -1;
+> =20
+>  			pa_entry =3D posix_acls->a_entries;
 
-After commit "ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED"
-added if (!daccess) and maximal_set =3D true in smb2_open(), those opens
-regress to -EACCES, and MxAc create contexts report zero instead of
-falling back to ksmbd_vfs_query_maximal_access().
+[Severity: Medium]
+Can dropping strict here break explicit opens that include an MxAc
+create context?
 
-Updating granted |=3D access_bits when maximal is true before jumping to
-check_access_bits would preserve the POSIX ACL rights.
+This path is reachable over SMB because set_info_sec() writes the POSIX
+ACL via set_posix_acl() before ksmbd_vfs_set_sd_xattr() hashes it.  An
+SD granting Alice GENERIC_ALL and denying bob's group FILE_WRITE_DATA
+(with bob's uid =3D=3D gid) stores ACL_GROUP r-x with a matching SD hash.
+
+When bob opens that file with FILE_READ_DATA and an MxAc context, the
+explicit check in smb2_open() succeeds via the POSIX ACL fallback, but
+the maximal_access_ctxt query skips it since grp_ace is set, sees
+grp_granted =3D=3D 0, and returns -EACCES, failing the entire open.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211161535.1372=
--1-fleyah33x@gmail.com?part=3D2
+-1-fleyah33x@gmail.com?part=3D1
