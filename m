@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976600;
-	b=LOLxie0Q4ruirfgHWeyVxuNkRZTfDJAXQAcegrRPHHXOtUYdfhCLZTG0Mm0Qiwyao+L5
-	 Pd1N8kTC93v+WSNu8t3Hg45O2ZFMmMCYA0dtfsEZuEvuJrSnH2Z9Ket6eRGFsdk+CaiHK
-	 6KeEe+KHa3SveilPhsElVfO6FlrsXOlWfzj6cmxLVmJPOyfjkNqshEE5i5lldwH4i/PeC
-	 lanCwfXkh2BZEDVWsP03NvL+LbDarQnGxztuZhUSkDKfVYGYqnRJp84wTKAEFYdY06HpN
-	 Ou6kFsGYolEDq2mO6A+KFjoPcqvjTofrx7U9FK8aArGNlLpZkLW4Vi6Xx27E3tCiBZw==
+	t=1796976841;
+	b=uyLdyCuFwTpGbTiAyGXkSt3zlTBDDNo/wmzhzKBoox05Vun//cchyHlRUADZ5QMkO9LP
+	 9Rwe1qx2lRzO6LHymFMSWHcfuc4iK5MIFC1ghaSLgRkQpxheIbc5QBchVWMtHiSnBYNzU
+	 7YSDpZh4Vo0s5Hn/cYuRIQ1So8GpoUZmHQ8u8A4DCcgmYnl2KaIXVbo4nNOaqjErQLdxN
+	 0zh46tZpRMgmk6z2MawIa4niJnLp5+I1TU3jneRKmGpK/faPVYMvWL7VyuJtAz+3yd9qj
+	 qrAoP263bf/2n+iD176U+6hMCWtY3y9XUS5U0uIQVaccCsSCNA54NJu4ghTA7owi9ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976600;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DYquP6pDaRtCcYZB7sfait4XGHSFQMThBFYcQ61PRNk=;
-	b=AQ8S4A6aTnWI/idzELK4Ja+0h1kUecvAMD51XfjQiTAqD1Vy0C4DW4oGHNtysBdH22G1
-	 1HvPKmx2emViUlAbJIxchY+QldKC/lKMXluqIzchkKQhYT9hOuEBdyZuICalGGdyhVuT4
-	 VCbG3J+P6yIiU6SaDG99DXRjGSEKZ8JVfNWCOOI4mHuxyzFLy+ebrYtiUwPQdFNw1Fss+
-	 ZrgIFZUipP3KfUQb0L/nOly1yNW0ZK65x7L7KSF3S5ZOHLrtDK1+A66wlSg0l6wyy1XCd
-	 2cHqc2njgwsWFntNsBTozb2W4Fe/38cvP3Qh5HI/0MipBgbVIQfp1KYqDy1+NP5aCKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/xdTwJJoUOtC8lVEa/fkNUR5ZIAQQDpr6XCcd6OkNlg=;
+	b=TZKyuAcMHy+skQrIniRdK3F/Kxvxx0KmQpDXY+Z20RBfw/jOsFYDDTPd6aIflM6WhuTz
+	 Zz4DgERiBkSUdXl9fndY/Ng7ZJB9NJSoeLvtoREsTvRM842SRx1v4q7xXG9ZBZwsK4UFc
+	 AhjU+8GnkAjA+E7KZObylqUTdHKLbImD+kjGvUnVsLPSUkKXLROG5hEysG+P+HJrjNwz/
+	 XLRCJxixv7abHF+kVRY+UT+j6p6+n1kmaNC9OzH7avXUo3ZPr5oKh3hYOPKBrgmH6oOzF
+	 6UB6jjch+SvA64FCVf7NWBlpj/2Iyqs0ChwoBBEdF6Bkx3cXXCTmEXOqKRYZKzlKB7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpMVOr1X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=hvPWSoyr;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1631F606A325
-	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 08:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52EA606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 08:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpMVOr1X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3A11F00A04;
-	Fri, 11 Dec 2026 08:09:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976599;
-	bh=DYquP6pDaRtCcYZB7sfait4XGHSFQMThBFYcQ61PRNk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IpMVOr1Xd+9FK/6z+C+o9ekD7pPzk8p3PuzlnTk7rlBdNNc9VGu4s+ESEcbPxmA67
-	 nrcprycXEhRpzXVdcwpbCxlX+iQIR2y70sUcd6vTR7rPtkpy6hHdU4oYF3W7N5qgne
-	 ltYbJsb47HgVTYz7gVsf+53LQIWGgDsl7jBJ29OXHj9fqKWBM3UfcZVWZotVW87GNN
-	 6VmyYBKho6CW2voSmSqi1BEeErdPCYISFfux3LQ2fa9Kx8T7iTsLoBxrh/wiCU9twO
-	 LN+p8akuntglyBpX92pmI8yrtQEP7+VocQFD/hxDdNac1p8IR5xtPjo1J8HkGknGzH
-	 x5Td6sJC7NFtQ==
-Message-ID: <sashiko-outbox-262851@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] ksmbd: count group ACEs in DACL order for
- MAXIMUM_ALLOWED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hasan Flayyih Abdullah" <fleyah33x@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261211075125.151-1-fleyah33x@gmail.com>
-References: <20261211075125.151-1-fleyah33x@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=hvPWSoyr
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so5736075e9.3
+        for <linux-cifs@vger.kernel.org>; Fri, 11 Dec 2026 00:14:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rootsys.at; s=google; t=1796976839; x=1797581639; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/xdTwJJoUOtC8lVEa/fkNUR5ZIAQQDpr6XCcd6OkNlg=;
+        b=hvPWSoyrSXR8jL4FizYV1m1RxKS2mKOm6ib7yriPEIDRwYFPg7xF8oIiQk3CXO3o/2
+         7A7buRm5raNHJn6F4wYMrcugOwlKDd9hv7tParINGbXAfHsWdE9IBLzO/y6EIBtduwwS
+         J/d4fo221v8/77xodNfULMRSr3BysCkwyRVaIh3oy8KHhEq69jte9EJfe6Uw8WPZZz05
+         dD9yOgl4bmUHzHghqJWiVHG6t4FvoOeQkHGk2yWn6yGuiKq3EUk/gqDe1lQ5xEoYVY50
+         FO71CUbXntXMyFWchGandRHC7M4NB4HXDlW/z/KuePcr//svn3wo3Bk93YtJWq+zPVer
+         3SEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796976839; x=1797581639;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/xdTwJJoUOtC8lVEa/fkNUR5ZIAQQDpr6XCcd6OkNlg=;
+        b=tH7zFMuncAyQcCUezGfPKMn1tlMK23TjoyuNbyuztc8WFtI4uuWeDd39x7NTGsrp/b
+         R1pTQ/LNDlz9441Gjzc8so93ds4wp0HRlDLs4TMEbyCApoo/E5jT+v2cFd44NXa973nZ
+         hZywhfepEJ9xp9LMFHn/mj7TKvzBF6BaQjFORe/1AUXLt2wqFowyKnPropHv5N2gZN5B
+         eUdJ7gykBi5xjkaRFJ45dka8Q7IbQ2okX5eUtz2TdbvkUwqfFj3eJIT77m4kHO4iRyMx
+         zxOxgAk7JhWfEK7Cd55d8DKq2DN/L4vMVPk6z8mPpaIVaspgh2Hnugc2CM60qS8IXRcV
+         PMuA==
+X-Forwarded-Encrypted: i=1; AL+hErFGIuupPLbUhtBnyzPCutoqEd4F7jPjHujDSA/5ufi/5zzPTwfyMvRM+Ps+0jI4G88uSF/6Jw/CxCtb@vger.kernel.org
+X-Gm-Message-State: APuU4Z8u8AkVWRJM91TSAGZK5o12FWuaN28UQhAdCOgcxsVNKtYND0V/
+	uGEaJ8wR9Uw0Xuy8xK8Y+BLZlelfnQxoftUwC0RKJ7hvf0r3iocKa/xKgKrFTK4RSGod
+X-Gm-Gg: AZFdTZdPQldomtDW4P8Lzb9RuaK/a483OUDKTvhhZ5tcKGryJdqnKSX45JPdGmSd/Ng
+	v3QMAK29zcBws+H1yfyuVa+jiDokY/STOT3T8VthOK52y4MXeLVdaOdsZKTh+aM8evRaKCmUlWO
+	7MSzrDBh5evDnULVdYwkK7U4AI/meZeAa44R4NaOPULF/F6dDeoK4FCyi2ofZGo+PNxS1Xd//U+
+	0cW1uG5LvPm5C5Zb8Zhfe9ZQKdfVBmxB0IpWYts8r37aPHh5vj5vRqm3QOQ8HlHu8VsbWxSE+gH
+	G0juZBzmMj9nbicCKbbRfiazFHUUEmDzIrxIkq0DC0vnrHKeSmEWwFYf6gya948AL2+Tm2t3fLt
+	c3pHSQ8ISNoI7OaPvg97qBm6Avnnf88yB/4P2mLLi/PfzwBUdm7RK2DwRah/cjedt/24ASwC+B3
+	aita/SUSVRXcr5dG5rqvH+S+9JrV/oL/tK3HOU7xndcOw4EZMdvHxZY2AI1ZI8/qCjvHNIoL/0y
+	nrUtjVlFbGHjzM0Hzr304WRcDuddW8j+XU0JxRjMXkKL7FIHbNF3dLe3Lrc2eWGoANWvUgdj6Pt
+	cenivzSDabnI/Ch1qM6riV21jlCsWJ9jVR5xpD76wcGIzYXsb2LWQ/RdTFrib5QiUFvVSSv4A9Y
+	TUm4Ae9d9K2b9tw==
+X-Received: by 2002:a05:600c:468a:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bc27a0dea4mr33098465e9.14.1796976839194;
+        Fri, 11 Dec 2026 00:13:59 -0800 (PST)
+Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774f7dsm30354295e9.3.2026.12.11.00.13.58
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 00:13:58 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
+To: sashiko-bot@kernel.org
+Cc: RootSys GmbH Research <research@rootsys.at>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	linux-cifs@vger.kernel.org
+Subject: Re: [PATCH v7 4/7] ksmbd: require signing on sessions that negotiated encryption
+Date: Fri, 11 Dec 2026 09:13:57 +0100
+Message-ID: <20261211081357.89629-1-team@rootsys.at>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <sashiko-outbox-262805@kernel.org>
+References: <5b85b2cef2b30926fd5cb2f89c64cbad3c13dd19.1796893705.git.research@rootsys.at> <sashiko-outbox-262805@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,158 +100,37 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:09:59 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ksmbd: smb2_open() skips VFS access clamp for directories on
-  MAXIMUM_ALLOWED
-- [High] ksmbd: smb2_open() can trim MAXIMUM_ALLOWED daccess to zero and
-  skip VFS check
-- [High] ksmbd: stale strict guard on POSIX ACL fallback in
-  smb_check_perm_dacl()
-- [Medium] ksmbd: incomplete MAXIMUM_ALLOWED masking in smb2_open()
-  fails opens
---
+From: RootSys GmbH Research <research@rootsys.at>
 
-commit 9300d49345dd60281d4b84800480c8259cd00086
-Author: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+> Does clearing work->sess to NULL here skip response encryption for an
+> entire encrypted compound?
 
-ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED
+Yes. With "smb3 encryption = mandatory", the encrypted compound
+[CREATE(S1, T1), related READ, related SESSION_SETUP naming an unknown
+session] gets an encrypted response without the series and a plaintext
+one with v7, which carries the file data the READ returned.
 
-This patch updates smb_check_perm_dacl() to count Unix group allow and deny
-ACEs in DACL order for MAXIMUM_ALLOWED requests, and trims VFS-denied read,
-write, and delete rights from the resulting daccess in smb2_open().
+It is not new with the clearing alone: without the series, a related
+SESSION_SETUP with SessionId 0 in the same compound installs the new
+session in work->sess, which has no keys yet, and the response, READ
+data included, goes out in plaintext as well. The response is also
+encrypted with work->sess's key and nonce counter while the transform
+header names the first session: after a related SESSION_SETUP that
+completes a second session's authentication, the response is encrypted
+with that session's key under the first session's SessionId.
 
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 876b15ac990a9..516d19349a151 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -5261,6 +5261,26 @@ int smb2_open(struct ksmbd_work *work)
->  		if (rc)
->  			goto err_out;
-> =20
-> +		/*
-> +		 * The DACL can give MAXIMUM_ALLOWED read, write or delete
-> +		 * rights that the VFS does not, for example through a group
-> +		 * ACE. Drop the ones not requested explicitly, so that the
-> +		 * inode_permission() checks below do not fail the open on them.
-> +		 */
-> +		if (req->DesiredAccess & FILE_MAXIMAL_ACCESS_LE &&
-> +		    !(daccess & FILE_MAXIMAL_ACCESS_LE) &&
-> +		    !S_ISDIR(d_inode(path.dentry)->i_mode)) {
+The next version encrypts the response, and interim responses, with
+work->tr_sess, the session whose key decrypted the request, in patch 3.
+All three compounds then get a response encrypted with the first
+session's key.
 
-[Severity: High]
-Does the !S_ISDIR() guard regress MAXIMUM_ALLOWED opens on directories?
+> Can ksmbd_echo_without_sess() mistakenly treat a related SessionId-0 ECHO
+> as belonging to work->sess after an intervening unrelated SessionId-0
+> ECHO?
 
-Now that smb_check_perm_dacl() counts group ACEs for MAXIMUM_ALLOWED, a gro=
-up
-ACE granting GENERIC_ALL or DELETE on a directory sets FILE_DELETE_LE in
-daccess.  smb2_create_open_flags() only strips write access on a local copy,
-leaving FILE_DELETE_LE set for the parent inode_permission() check below.
-
-Opening a readable directory under a non-writable parent (such as a 0755
-root-owned parent) with MAXIMUM_ALLOWED then fails with -EACCES.
-ksmbd_vfs_query_maximal_access() already handles directories, so dropping
-!S_ISDIR() should avoid this regression.
-
-> +			__le32 vfs_access, asked;
-> +
-> +			asked =3D smb_map_generic_desired_access(req->DesiredAccess);
-> +			ksmbd_vfs_query_maximal_access(idmap, path.dentry,
-> +						       &vfs_access);
-> +			daccess &=3D vfs_access | asked |
-> +				   ~(FILE_READ_DESIRED_ACCESS_LE |
-> +				     FILE_WRITE_DESIRE_ACCESS_LE |
-> +				     FILE_DELETE_LE);
-> +		}
-
-[Severity: High]
-Can this mask reduce daccess to 0 and bypass inode_permission()?
-
-If a regular file's DACL grants only a right inside this mask that the VFS
-denies (for example, FILE_READ_DATA on a mode 0600 file owned by another
-user), trimming daccess clears every bit without returning -EACCES.
-
-smb2_create_open_flags() then maps daccess =3D=3D 0 to O_RDONLY, smb2_open()
-skips inode_permission() since daccess & ~(FILE_READ_ATTRIBUTES_LE |
-FILE_READ_CONTROL_LE) is zero, and dentry_open() opens the file.  The client
-gets STATUS_SUCCESS with a live handle, leaking metadata and holding locks.
-
-[Severity: Medium]
-Can unmasked rights left in daccess cause MAXIMUM_ALLOWED opens to fail on
-files that previously opened?
-
-On a mode 0600 file owned by another user whose DACL grants Everyone
-FILE_READ_ATTRIBUTES and the caller's group GENERIC_READ_FLAGS,
-smb_check_perm_dacl() previously skipped the group ACE and returned only
-FILE_READ_ATTRIBUTES_LE, so smb2_open() skipped inode_permission().
-
-Now the group ACE adds FILE_SYNCHRONIZE_LE (always set by
-ksmbd_vfs_query_maximal_access()) and other bits outside this mask.  With
-already_permitted still false, smb2_create_open_flags() selects O_RDONLY
-with MAY_OPEN | MAY_READ instead of O_PATH, and inode_permission() fails.
-
-> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 25a7e3c5e664e..53e99233b1174 100644
-> --- a/fs/smb/server/smbacl.c
-> +++ b/fs/smb/server/smbacl.c
-
-[ ... ]
-
-> @@ -1232,13 +1231,10 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, =
-const struct path *path,
->  		switch (ace->type) {
->  		case ACCESS_ALLOWED_ACE_TYPE:
->  			grp_ace |=3D counted;
-> -			if (counted)
-> +			if (counted) {
->  				grp_allowed |=3D bits;
-> -			/* An open's MAXIMUM_ALLOWED takes no group grants */
-> -			if (open_max && member)
-> -				break;
-> -			if (counted)
->  				grp_granted |=3D bits;
-> +			}
->  			access_bits |=3D bits;
->  			break;
->  		case ACCESS_DENIED_ACE_TYPE:
-> @@ -1246,9 +1242,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, co=
-nst struct path *path,
->  			grp_ace |=3D counted;
->  			if (counted)
->  				grp_denied |=3D ~grp_allowed & bits;
-> -			/* nor group denials */
-> -			if (!(open_max && member))
-> -				denied |=3D ~access_bits & bits;
-> +			denied |=3D ~access_bits & bits;
->  			break;
->  		}
->  	}
-
-[Severity: High]
-Does the POSIX ACL fallback guard below still need to be updated now that
-non-strict MAXIMUM_ALLOWED requests accumulate group ACEs into access_bits
-and granted?
-
-The fallback check still requires strict (!(strict && maximal && grp_ace &&
-!obj_deny)).  When a DACL grants access only via a group GENERIC_ALL_FLAGS
-ACE and the inode has a matching POSIX ACL entry (such as ACL_GROUP with
-gid =3D=3D uid), a non-strict MAXIMUM_ALLOWED open still enters the fallbac=
-k.
-
-There, mode_to_access_flags() overwrites access_bits without setting
-FILE_DELETE_CHILD, so granted & ~access_bits fails the open with -EACCES
-even when both ACLs permit access.
-
-Conversely, if the DACL has only a group deny ACE (granted =3D=3D 0) with a
-matching POSIX ACL entry, granted & ~access_bits is zero and
-smb_check_perm_dacl() returns 0 with *pdaccess =3D 0 instead of -EACCES.
-
-Also, when obj_deny is true on a non-strict MAXIMUM_ALLOWED call,
-access_bits is not cleared, so dropping strict while keeping !obj_deny would
-still enter the fallback with granted populated from group ACEs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211075125.151-=
-1-fleyah33x@gmail.com?part=3D1
+Yes, the related ECHO is refused with STATUS_ACCESS_DENIED, whether it
+carries SessionId 0 or 0xffffffffffffffff. The next version takes the
+SessionId of a related ECHO from work->compound_sid, so it is answered,
+unsigned, like the unrelated one before it.
