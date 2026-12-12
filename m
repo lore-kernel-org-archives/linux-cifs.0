@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086545;
-	b=Z4HGrz8+euHlFaLRwQsqF41CfvUzzwkLhxVymk758Bw420/gLgWjjzAf0q3Dj9RF9vdL
-	 W44T05nkzWIU8NR/BgcmI1e0YCkoR3ZJ+4zpGGAPF4NLp1Tmt+eEJJ8VPkJ5fIdI0v4Xg
-	 zVTGnDT45K8STXl5tVxUFgSSjmvAq6cNUTEjEZewfUhiFxTBUVXikzGGreCmjc0LQUVJq
-	 ZcDv96JY8AVgfbC6zkU/ad6qyVn9qd5T0oMV3JwTL8WzrUynFb2I4i2EqACHN/m4LRWLa
-	 chqoHDi7PVkcGWGClGtlpxGm8kgqJMfW0UnOuDi8V8LUGrL+4W0e/0n8418N899/ZmA==
+	t=1797086549;
+	b=J0SWPqNNNTtbyiT3M6fYdD+vGEK7VRAvG9ojXsn2lXmniqJUdCwFI/qSPtQDFv3fR2j+
+	 S7qDhIO8wxJjN0D2k4whEHXV9tgIIW0ro7eMJEeAlkTSJU8mDg/EZMR20oxkBR0tIg/4x
+	 7FywBmXLRChccSL16h7TLZt6Ca4qeXq9OK4hlWJZFYkIfWN2fUYKlUyiTGVSsxGownV9K
+	 qPctgbJyK8vV14dMOte7k/NJVl0bLsQ2LLWVB5VN6NMv9Fk51sbp8yl2Ex9xQKYyhGihU
+	 pb9dvuPfGGzjwBCs+NAM+H96EuuvlSEZ35QRHCdBgE09O78gp93VNoFetHC2KbTCyxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086549;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bkEb2Mn+BBEDdXbkTNYoWo23RmivHTlRc58NPAbgCvA=;
-	b=3znh83OIitdO4JLxRkA0yPCDQ7LTuNPV9UBYo6PD6YqqmzFK6fWQxqCs4piLNbYNTlfg
-	 O2cwElCI35R+FiKUmNBUmPK4xoHfmaZvV3RHNTGvLStYz/p8tjKiEvbpzSRkY9FkD84fT
-	 3Hzl0tqIbuytOlVMf3mEWuGSXIjtwp8gl9d7Y/kj/tpvaDWDuoiVJr9HDMyTYeJXOJycE
-	 vPIQnqwgFmMG6jAgDwSjwN276FHaOuTC7ODnPIH9s9zo2cIVLn+Tr7tYV/t4AwFSTGuVE
-	 OnIEMTu8bhk5z/IOQdRHljDcwekljKzTDmFwPlCnyaT7GBAYez8jwI/NCCBlhdc9V2A==
+	bh=+TPCl3yJXE2Wg+xEUwcajVTxFpNBg4IacXUh5Rr4mCc=;
+	b=iq3+ok2uKu8sOVWNQPd6stvmTqvWLiz31tU43b1tvDuQiEevDxTdMTKfqBzzUxyq+bek
+	 zEBX/kzafHYgRquVnVHGO7hrz5at/xri3Cfa/Zqe8nYdgP9WyUnSi5PEQUSFfbOLRhGwl
+	 oXSzKvu1tlWdpe+mNJBmJ2t8uHpMK8WO0UocfBZw/j/irfmvAPY4/npYAXNuuw88Eo29b
+	 FBUuOBYwL/KFpwqomKEeRhQrwARYxalmlaAGxte9LvYVSE2XNdlF0pR667w7miJl5tH3X
+	 6OyCQni0r6DJC9tt2gUwBhSGRxJ5fR1j5hZOVVbl02anzMRC7FIkwoPA2jiKTkof1UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/MQ7KLJ";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bmSGkC/q";
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79212606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 14:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79212606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B00606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 14:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B00606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/MQ7KLJ
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso8356135ad.0
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 06:42:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmSGkC/q
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f04824c47bso5794885ad.1
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 06:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797086545; x=1797691345; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797086548; x=1797691348; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bkEb2Mn+BBEDdXbkTNYoWo23RmivHTlRc58NPAbgCvA=;
-        b=O/MQ7KLJTSTits/0TaepWABxILvY5n/m5J4T4mr4S5+u0tI7Ck4UIEHOr5JmV36gjL
-         5w0cpnSN5zIjYg8i/Ld/OcsE4CQHjvBCOuyRvN39Z+I9whq2qCYEcrDNTmUWqiJ33qdo
-         ONQCs/GXD8GR5kTU4LRRYwrCugsU45Nrt9fS6D2IfYhFp3/FrXZhHWesGcDBX+L7M4XO
-         1UGicdhgvRABVe3bC6BI+kVaRP/8iMzrJ7PFd2AufvdCCuLGhFQnVv5LMZmoq0D6ffz1
-         vhXqbQ81Lnr3v6LeW4H5k7k893TiKU3lqGrO/5ZUgtx31fNKO00+Euwn6t4I04h6mpmy
-         by5Q==
+        bh=+TPCl3yJXE2Wg+xEUwcajVTxFpNBg4IacXUh5Rr4mCc=;
+        b=bmSGkC/qgtx92ovh8XGk2x2ciInLrVMYwt1FSety3xN8/fWfMqNKE2Ko8uyFoafoTQ
+         O6wEl/j8DHwj3+ITv/TtRU0l/Vgyx5b+rFvR2XcyS57Xmj6P52UUBmFAkW4sabATK+BT
+         CvsyCQngV0rGNCQ6oNzIEm3tKCW4uHEx9Qb8u1yfTAskGs4pmEOSJu7yYH3bhxpAfzUK
+         u7T7tT+KIZ9SSUxuTG5IZHQ3sWhTnw+IjJ9wcEk5BoneE6RRKIoTCe6x0I6840ipjqyG
+         76MElwbxaWDDGgcYHZdP61NancJ1EifagKVvp99X19R1pjUu2Urg21w2my2wpD/mH7c+
+         7vew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797086545; x=1797691345;
+        d=1e100.net; s=20260707; t=1797086548; x=1797691348;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bkEb2Mn+BBEDdXbkTNYoWo23RmivHTlRc58NPAbgCvA=;
-        b=n+2LlqFk90avuKysA6XyHyyZlqNSxcIBO9IxgdtU2v9REveENTXl+fdmgYteTdF1Ps
-         urO/AFJ5vWHdnl4DbwkX0b6Z3MyMun0/axZGNBzqsoqn1KhkoZk0W368UGrP7W6Me0I2
-         hOLoTH2vk86XttjyKDbrDwkRrQ3qMT86WBqPVaWXRC+MSYzKQQtOloUCNVVsCfmg2Ssc
-         XOhNsAWJT2gVSTigqqxgipF8CuQI0DDNzOTlo/q0nnyqIaYAw+DFqdrbBBx+7p/r7gbZ
-         2JPH4wfU7NGcwDecubzUTkDtI9DtjggVsAKNQtueVy6l3iH9m/5chlu5Kr5Zh6jHFKCN
-         b0Pg==
-X-Forwarded-Encrypted: i=1; AL+hErGwKJcTRKVe4WxRNmhVkfKUE2zp1Wgq5bnbiXSJS2Pq7cFxO7rJnD8HkGpvmyf+m97gKUOCxFWbL2UA@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4CypPn+OnDxsM9BgwjuyRqVKXrZtKrMS6FVhOSwHe3yFVVQIJ
-	B34rG2UpFkaUBgpp3Y/JW+5wWGISy8gnlx1QV9OKKt/cIFP1EzgGk5e5
-X-Gm-Gg: AZFdTZdp348vsWGFpEZj8NW3DntTMlQP0JoW+Btb7Uw31M9UTyLBDayFZkfrpVu5PQ9
-	rYEEsnTOhof6vS+SflyBxcJ4m78vy0R6PEFEOXDbFdoCQkoSHkZp3XZPUlpEiIxs3ghQtY1SpRO
-	6feXHxfw19kKTQbWTC95bzHzFHdr+aBigGrMB51L/dGBZS4GLbeSgytExq+YIayNaTpuv8h46mp
-	U4F63S2ku5YgDynL3w55lqViyEYQwg+7V6cs3Yd2JQp8PSrJ9J0dJRYhGG7TazDt507Z4rPSN0I
-	P3Lm2gCSguyPTq9fdpI1Qb8+fXHaLzXdJhZN1oSICuPtLFqXKxAde6oojYGcfOfJiY/Q1Ui9oB9
-	sN0oPx4pdnZCCX6z2xQi4v1VZ3y2RHAz6P1LsZ/dZPkNBnQ714c/iG4b9215YrPiGtjWEFVsDxZ
-	mBsGkZ95Fq2b3Z0M6f0pCb+LCYCq0pR7TKIGY7z4dICVRl89NWeEaBkO2yihPBg6tdsgAeDR7E/
-	TjaFXTyrS3Qbe4S1WnlQsrwVJdNaZ8hMbVnzngBMAeECFVl4CUifCQaOt0j60smLBZxaFO8BIjU
-	IEFLqNIHWsRRK62bWqdb4sVJs1wuCpZzynGNt+CC1UqFSbfxfCXexXDEVNR7
-X-Received: by 2002:a17:902:f543:b0:2ed:2176:244f with SMTP id d9443c01a7336-2f49f5d7259mr15565845ad.51.1797086544710;
-        Sat, 12 Dec 2026 06:42:24 -0800 (PST)
+        bh=+TPCl3yJXE2Wg+xEUwcajVTxFpNBg4IacXUh5Rr4mCc=;
+        b=mT8FXMQYEoqRBU8HalZ0y6s0QM8RAJzYWqV0dFzfGmxLHX80rvHP8421RKF8GixqhD
+         osGpZGFfB37QO4ZDfRCt+IH4snJbOzJWU6ddgpKUhHV+Ii91J+Avbnl9ea8OAM8uzAYJ
+         1lbwNML+ZZDJGg4RvIsl7DVycfLSKFDYEdiEX3cdCUBUiUk3N3MQMi3pp9ySCnHdZdtw
+         FOqrf+PuefM+bjY2swxY2ihHoKyJkj5pISPtdrd9EDp+Ep2nBJCOtMnjvLsI5FpWW0Fo
+         sObc9uMNBjyjRtaKBnq8tVDMslng75yYon96k3cV1nEwqdTrr24f1+UktMCl9Aw9XVhT
+         dhFQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6VsofIEGdz0QhnDbcRigT7wTLbt62uewXSaBRcQi2EXaiZromuh9dF6vs9bmiFSH8pLrSQy6KP/mD@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfHKNOMFz/npoaHHE2qaTXeLF5Wv9IhfT31Tr9SfiD7MOA9/A8
+	INE5j6ysxMjzf4SEaySJhhyjl0sKdFjXuJo7erVlXcOdC6SVhVzmjHaL
+X-Gm-Gg: AZFdTZc6p7GLSDLn43PcvpdtbbBUd/ie1I77oyjdStVIJKStYXBt0tn+H/DVvfrmfzi
+	fsLOL8xpUa4GxvMBYG8qy/zjRS9aYFV6l2MOcXNuph9hxPpyRBvO08p05zFO8ABPdqSSaHyLaG7
+	W9YiwVl6Car/IeUcn6ykgEW5+3EXR+J6HqTZpzz4JreXLF7gMVSfyN01Xd+aaoe2aN7pJcx7yR1
+	6oK9HnmCzO8kKhW3wae/uwIrw+jhSHvfMXLmctLmSUSchDfjMQWvcEfTYwbJLbbQ/SZ7RioLecW
+	Nok2e8+m/x/DW80yAYZA9K5vK8wrIFCC5TbxTCu1+JNUFvVPbnkiyVQl4nPAeS4yauHTZkYvKtQ
+	DYjT/GyTvru84TfQlESnNRsFlCbwvIQktweir1Yd6SDZ4Lo9tuzUabxR0h9OMCaNTxZ1BKQ64yV
+	kXFkvKZ89p//faFYp3m5fwqRSJoR560dSRfDJ7LBmLL0OHmedU1NKSW/lX9n0kYQBpwXtifp+Oa
+	VIIryqlXIFKDOJiVNS2TM77I/gQnp2tJ3Rkr7wYKBr8TAvFyU37pU4U4kAts5yigf6zSTcqdthN
+	8qtNt+cQ0J+gpS6+sLA4You6l6v73klhaLTWOudL
+X-Received: by 2002:a17:902:f791:b0:2ef:ed4d:d694 with SMTP id d9443c01a7336-2f4a920e1f9mr8424075ad.4.1797086548278;
+        Sat, 12 Dec 2026 06:42:28 -0800 (PST)
 Received: from localhost.localdomain ([111.55.8.72])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307896esm4075555ad.17.2026.12.12.06.42.20
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307896esm4075555ad.17.2026.12.12.06.42.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:42:24 -0800 (PST)
+        Sat, 12 Dec 2026 06:42:27 -0800 (PST)
 From: Hang Nan <nanx95726@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Steve French <stfrench@microsoft.com>,
@@ -87,9 +87,9 @@ Cc: Steve French <stfrench@microsoft.com>,
 	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH v2 3/4] ksmbd: do not derive encryption keys for guest sessions
-Date: Sat, 12 Dec 2026 22:41:18 +0800
-Message-ID: <20261212144119.40247-4-nanx95726@gmail.com>
+Subject: [PATCH v2 4/4] ksmbd: use the full session key for AES-256 encryption keys
+Date: Sat, 12 Dec 2026 22:41:19 +0800
+Message-ID: <20261212144119.40247-5-nanx95726@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212144119.40247-1-nanx95726@gmail.com>
 References: <20261212144119.40247-1-nanx95726@gmail.com>
@@ -104,178 +104,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A guest session has no session key: ntlm_authenticate() skips the
-credential exchange for user_guest(), leaving sess->sess_key zeroed.
-The session setup path nevertheless derived SMB3 encryption and
-decryption keys from that all-zero key and advertised
-SMB2_SESSION_FLAG_ENCRYPT_DATA when the global flag was set.
+MS-SMB2 3.3.5.5.3 derives the SMB 3.1.1 encryption and decryption keys
+from Session.FullSessionKey when an AES-256 cipher was negotiated; the
+signing key still uses Session.SessionKey, i.e. the first 16 bytes.
 
-The derived key is computable by anyone who observed the negotiate
-messages (the preauth hash) and the session id in the transform header,
-so "encrypted" guest traffic was not confidential.  It also does not
-match the key a real client derives, which breaks interoperable
-use of encryption with guest access.
+generate_key() always initialized HMAC-SHA256 with the first 16 bytes of
+sess->sess_key, even though it selected the 256-bit L field for AES-256.
+A Kerberos session whose GSS session key is 32 bytes (AES-256 enctypes)
+therefore produced a different encryption key than the client, which
+does use the full key (fs/smb/client/smb2transport.c).  Such sessions
+cannot decrypt each other's traffic.
 
-Only derive encryption keys for non-guest sessions, as MS-SMB2
-3.3.5.5.3 requires.  Do not set the signing requirement for guest
-sessions either, since they cannot sign, and refuse guest sessions
-outright when encryption is mandatory instead of silently downgrading
-them.  A share with encrypt-data now requires a session that actually
-has encryption keys.
+Remember the length of the key returned by the authentication backend,
+pass it explicitly to generate_key(), and use it for the AES-256
+encryption KDF only.  NTLM keys stay at 16 bytes, as does the signing
+KDF for every dialect.  Compare conn->cipher_type directly with the
+SMB2_ENCRYPTION_* constants, which are already __le16, and set the NTLM
+key length only when establishing the session key rather than on a
+channel binding.
 
-A related operation can install a guest session into work after an
-outer transform belonging to another session was decrypted.  The RDMA
-transform paths must therefore verify work->sess->enc before using the
-session keys.
+The authentication backend writes sess_key and sess_key_len and then
+derives keys from them.  Serialize that sequence with a per-session
+mutex so concurrent channel reauthentications cannot mix a 16-byte key
+length with a 32-byte key or vice versa.
 
-Fixes: ac090d9c90b0 ("ksmbd: fix guest connection failure with nautilus")
+Fixes: 5a0ca7700591 ("cifsd: add support for AES256 encryption")
 Signed-off-by: Hang Nan <nanx95726@gmail.com>
 ---
- fs/smb/server/smb2pdu.c | 59 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 49 insertions(+), 10 deletions(-)
+ fs/smb/server/auth.c              | 33 +++++++++++++++++++++++++------
+ fs/smb/server/mgmt/user_session.c |  2 ++
+ fs/smb/server/mgmt/user_session.h |  3 +++
+ fs/smb/server/smb2pdu.c           | 12 +++++++++++
+ 4 files changed, 44 insertions(+), 6 deletions(-)
 
+diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
+index 9c143ac43..6f75415a6 100644
+--- a/fs/smb/server/auth.c
++++ b/fs/smb/server/auth.c
+@@ -477,6 +477,8 @@ int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
+ 	}
+ 
+ 	memcpy(sess_key, resp->payload, resp->session_key_len);
++	if (sess_key == sess->sess_key)
++		sess->sess_key_len = resp->session_key_len;
+ 	memcpy(out_blob, resp->payload + resp->session_key_len,
+ 	       resp->spnego_blob_len);
+ 	*out_len = resp->spnego_blob_len;
+@@ -561,6 +563,7 @@ struct derivation {
+ };
+ 
+ static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
++			 unsigned int sess_key_len,
+ 			 struct kvec label, struct kvec context, __u8 *key,
+ 			 unsigned int key_size)
+ {
+@@ -571,8 +574,7 @@ static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
+ 	unsigned char prfhash[SMB2_HMACSHA256_SIZE];
+ 	struct hmac_sha256_ctx ctx;
+ 
+-	hmac_sha256_init_usingrawkey(&ctx, sess_key,
+-				     SMB2_NTLMV2_SESSKEY_SIZE);
++	hmac_sha256_init_usingrawkey(&ctx, sess_key, sess_key_len);
+ 	hmac_sha256_update(&ctx, i, 4);
+ 	hmac_sha256_update(&ctx, label.iov_base, label.iov_len);
+ 	hmac_sha256_update(&ctx, &zero, 1);
+@@ -609,8 +611,8 @@ static int generate_smb3signingkey(struct ksmbd_session *sess,
+ 		sess_key = sess->sess_key;
+ 	}
+ 
+-	generate_key(conn, sess_key, signing->label, signing->context, key,
+-		     SMB3_SIGN_KEY_SIZE);
++	generate_key(conn, sess_key, SMB2_NTLMV2_SESSKEY_SIZE,
++		     signing->label, signing->context, key, SMB3_SIGN_KEY_SIZE);
+ 
+ 	if (!(conn->dialect >= SMB30_PROT_ID && signing->binding))
+ 		memcpy(chann->smb3signingkey, key, SMB3_SIGN_KEY_SIZE);
+@@ -662,15 +664,34 @@ struct derivation_twin {
+ 	struct derivation decryption;
+ };
+ 
++/*
++ * SMB 3.1.1 derives encryption/decryption keys from the full GSS session
++ * key when an AES-256 cipher was negotiated (MS-SMB2 3.3.5.5.3).  The
++ * signing key always uses the first 16 bytes.
++ */
++static unsigned int ksmbd_enc_key_len(struct ksmbd_conn *conn,
++				      struct ksmbd_session *sess)
++{
++	if ((conn->cipher_type == SMB2_ENCRYPTION_AES256_CCM ||
++	     conn->cipher_type == SMB2_ENCRYPTION_AES256_GCM) &&
++	    sess->sess_key_len)
++		return sess->sess_key_len;
++	return SMB2_NTLMV2_SESSKEY_SIZE;
++}
++
+ static void generate_smb3encryptionkey(struct ksmbd_conn *conn,
+ 				       struct ksmbd_session *sess,
+ 				       const struct derivation_twin *ptwin)
+ {
+-	generate_key(conn, sess->sess_key, ptwin->encryption.label,
++	unsigned int sess_key_len = ksmbd_enc_key_len(conn, sess);
++
++	generate_key(conn, sess->sess_key, sess_key_len,
++		     ptwin->encryption.label,
+ 		     ptwin->encryption.context, sess->smb3encryptionkey,
+ 		     SMB3_ENC_DEC_KEY_SIZE);
+ 
+-	generate_key(conn, sess->sess_key, ptwin->decryption.label,
++	generate_key(conn, sess->sess_key, sess_key_len,
++		     ptwin->decryption.label,
+ 		     ptwin->decryption.context,
+ 		     sess->smb3decryptionkey, SMB3_ENC_DEC_KEY_SIZE);
+ 
+diff --git a/fs/smb/server/mgmt/user_session.c b/fs/smb/server/mgmt/user_session.c
+index 4146d00e8..150c65d34 100644
+--- a/fs/smb/server/mgmt/user_session.c
++++ b/fs/smb/server/mgmt/user_session.c
+@@ -484,6 +484,7 @@ void ksmbd_session_destroy(struct ksmbd_session *sess)
+ 	if (sess->id)
+ 		ksmbd_release_id(&session_ida, sess->id);
+ 	ida_destroy(&sess->tree_conn_ida);
++	mutex_destroy(&sess->sess_key_lock);
+ 	kfree_sensitive(sess);
+ 	if (setup_conn) {
+ 		ksmbd_session_release_slot(setup_conn);
+@@ -1057,6 +1058,7 @@ static struct ksmbd_session *__session_create(struct ksmbd_conn *conn, int proto
+ 	init_rwsem(&sess->tree_conns_lock);
+ 	init_rwsem(&sess->rpc_lock);
+ 	init_rwsem(&sess->chann_lock);
++	mutex_init(&sess->sess_key_lock);
+ 
+ 	if (ksmbd_init_file_table(&sess->file_table))
+ 		goto error;
+diff --git a/fs/smb/server/mgmt/user_session.h b/fs/smb/server/mgmt/user_session.h
+index c32dbc60c..6e2679e4e 100644
+--- a/fs/smb/server/mgmt/user_session.h
++++ b/fs/smb/server/mgmt/user_session.h
+@@ -69,10 +69,13 @@ struct ksmbd_session {
+ 	__u8				*Preauth_HashValue;
+ 
+ 	char				sess_key[CIFS_KEY_SIZE];
++	unsigned int			sess_key_len;
+ 	u64				kerberos_expiry;
+ 
+ 	struct hlist_node		hlist;
+ 	struct list_head		dispose_entry;
++	/* Serializes session key material and its KDF. */
++	struct mutex			sess_key_lock;
+ 	struct rw_semaphore		chann_lock;
+ 	struct xarray			ksmbd_chann_list;
+ 	struct xarray			tree_conns;
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 5932b63a0..04bbad1fb 100644
+index 04bbad1fb..629c97392 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -2364,6 +2364,7 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	char channel_key[CIFS_KEY_SIZE] = {};
- 	char *auth_key = conn->binding ? channel_key : sess->sess_key;
- 	bool binding = conn->binding;
-+	bool guest;
- 	int sz, rc;
+@@ -2473,6 +2473,14 @@ static int ntlm_authenticate(struct ksmbd_work *work,
  
- 	ksmbd_debug(SMB, "authenticate phase\n");
-@@ -2438,6 +2439,18 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 		}
- 	}
- 
-+	/*
-+	 * Guest and anonymous sessions have no session key, so they can
-+	 * neither sign nor encrypt.  Refuse them when encryption is
-+	 * mandatory instead of silently downgrading the session.
-+	 */
-+	guest = (rsp->SessionFlags == SMB2_SESSION_FLAG_IS_GUEST_LE) ||
-+		ksmbd_anonymous_user(sess->user);
-+	if (guest && (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)) {
-+		rc = -EKEYREJECTED;
-+		goto out;
-+	}
-+
- 	*previous_session_id = le64_to_cpu(req->PreviousSessionId);
- 
- 	/*
-@@ -2451,14 +2464,14 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 		return 0;
- 	}
- 
--	if ((rsp->SessionFlags != SMB2_SESSION_FLAG_IS_GUEST_LE &&
--	     (conn->sign || server_conf.enforced_signing)) ||
--	    (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED)) {
-+	if (!guest &&
-+	    (conn->sign || server_conf.enforced_signing ||
-+	     (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED))) {
- 		sess->sign = true;
- 		sess->sign_required = true;
- 	}
- 
--	if (smb3_encryption_negotiated(conn) &&
-+	if (!guest && smb3_encryption_negotiated(conn) &&
+ 	if (!guest && smb3_encryption_negotiated(conn) &&
  			!(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
++		/*
++		 * NTLM establishes a 16-byte session key.  Do this only
++		 * when this connection's key really is sess->sess_key:
++		 * a channel binding uses a local key and must not change
++		 * the key length of the existing session.
++		 */
++		if (!conn->binding)
++			sess->sess_key_len = SMB2_NTLMV2_SESSKEY_SIZE;
  		conn->ops->generate_encryptionkey(conn, sess);
  		sess->enc = true;
-@@ -2515,6 +2528,7 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 	char *auth_key = conn->binding ? channel_key :
- 		(work->session_setup_reauth ? reauth_key : sess->sess_key);
- 	bool binding = conn->binding;
-+	bool guest;
- 	int in_len, out_len;
- 	int retval;
+ 		if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION) {
+@@ -2992,7 +3000,9 @@ int smb2_sess_setup(struct ksmbd_work *work)
  
-@@ -2539,6 +2553,17 @@ static int krb5_authenticate(struct ksmbd_work *work,
+ 		if (conn->preferred_auth_mech &
+ 				(KSMBD_AUTH_KRB5 | KSMBD_AUTH_MSKRB5)) {
++			mutex_lock(&sess->sess_key_lock);
+ 			rc = krb5_authenticate(work, req, rsp, &previous_session_id);
++			mutex_unlock(&sess->sess_key_lock);
+ 			if (rc)
+ 				goto out_err;
  
- 	rsp->SecurityBufferLength = cpu_to_le16(out_len);
+@@ -3005,8 +3015,10 @@ int smb2_sess_setup(struct ksmbd_work *work)
+ 				rsp->hdr.Status =
+ 					STATUS_MORE_PROCESSING_REQUIRED;
+ 			} else if (negblob->MessageType == NtLmAuthenticate) {
++				mutex_lock(&sess->sess_key_lock);
+ 				rc = ntlm_authenticate(work, req, rsp,
+ 						       &previous_session_id);
++				mutex_unlock(&sess->sess_key_lock);
+ 				if (rc)
+ 					goto out_err;
  
-+	/*
-+	 * Guest and anonymous sessions have no session key, so they can
-+	 * neither sign nor encrypt.  Refuse them when encryption is
-+	 * mandatory instead of silently downgrading the session.
-+	 */
-+	guest = user_guest(sess->user) || ksmbd_anonymous_user(sess->user);
-+	if (guest && (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)) {
-+		retval = -EKEYREJECTED;
-+		goto out;
-+	}
-+
- 	/*
- 	 * If session state is SMB2_SESSION_VALID, We can assume
- 	 * that it is reauthentication. And the user/password
-@@ -2559,14 +2584,14 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 		goto out;
- 	}
- 
--	if ((rsp->SessionFlags != SMB2_SESSION_FLAG_IS_GUEST_LE &&
--	    (conn->sign || server_conf.enforced_signing)) ||
--	    (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED)) {
-+	if (!guest &&
-+	    (conn->sign || server_conf.enforced_signing ||
-+	     (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED))) {
- 		sess->sign = true;
- 		sess->sign_required = true;
- 	}
- 
--	if (smb3_encryption_negotiated(conn) &&
-+	if (!guest && smb3_encryption_negotiated(conn) &&
- 	    !(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
- 		conn->ops->generate_encryptionkey(conn, sess);
- 		sess->enc = true;
-@@ -3203,9 +3228,9 @@ int smb2_tree_connect(struct ksmbd_work *work)
- 		rsp->hdr.Id.SyncId.TreeId = cpu_to_le32(status.tree_conn->id);
- 		share = status.tree_conn->share_conf;
- 
--		/* A share that requires encryption needs a negotiated SMB3 cipher. */
-+		/* A share that requires encryption needs a session that can encrypt. */
- 		if (test_share_config_flag(share, KSMBD_SHARE_FLAG_ENCRYPT_DATA) &&
--		    !smb3_encryption_negotiated(conn)) {
-+		    (!smb3_encryption_negotiated(conn) || !sess->enc)) {
- 			ksmbd_tree_conn_disconnect(sess, status.tree_conn);
- 			status.tree_conn = NULL;
- 			share = NULL;
-@@ -9959,6 +9984,14 @@ static int smb2_prep_rdma_read(struct ksmbd_work *work,
- 	    !(conn->rdma_transform_ids & BIT(SMB2_RDMA_TRANSFORM_ENCRYPTION)))
- 		return 0;
- 
-+	/*
-+	 * The transform was decrypted with the session in the transform
-+	 * header, but a related operation can have replaced work->sess.
-+	 * Never use the result with a session that has no encryption keys.
-+	 */
-+	if (!work->sess || !work->sess->enc)
-+		return -EACCES;
-+
- 	transform_type = SMB2_RDMA_TRANSFORM_TYPE_ENCRYPTION;
- 	nonce_len = (conn->cipher_type == SMB2_ENCRYPTION_AES128_GCM ||
- 		     conn->cipher_type == SMB2_ENCRYPTION_AES256_GCM) ?
-@@ -10107,6 +10140,8 @@ static int smb2_parse_rdma_write_transform(struct ksmbd_work *work,
- 		if (!(work->conn->rdma_transform_ids &
- 		      BIT(SMB2_RDMA_TRANSFORM_ENCRYPTION)) || !work->encrypted)
- 			return -EINVAL;
-+		if (!work->sess || !work->sess->enc)
-+			return -EACCES;
- 		expected_nonce_len =
- 			(work->conn->cipher_type == SMB2_ENCRYPTION_AES128_GCM ||
- 			 work->conn->cipher_type == SMB2_ENCRYPTION_AES256_GCM) ?
-@@ -10600,6 +10635,10 @@ static ssize_t smb2_write_rdma(struct ksmbd_work *work,
- 	}
- 	if (transform &&
- 	    transform->type == SMB2_RDMA_TRANSFORM_TYPE_ENCRYPTION) {
-+		if (!work->sess || !work->sess->enc) {
-+			kvfree(data_buf);
-+			return -EACCES;
-+		}
- 		ret = ksmbd_crypt_rdma(work->conn,
- 				       work->sess->smb3decryptionkey,
- 				       data_buf, length, transform->nonce,
 -- 
 2.56.1
 
