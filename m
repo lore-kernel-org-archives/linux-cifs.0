@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099726;
-	b=dHMl2brFPxuMDdKopxgK/y7Jb/Zf+3dgItnsAhwPr/P1WlF5lEGZZMocHahuXhMpyz1B
-	 W8LrSO7ENCcVBXX0Xyr1/I1vvqBWkfKPGQQGswHU1QmV9EG4mDGZXL8Sib+VBhr/FkZ4N
-	 XhlLa5NFRjMQgm01O/JAtyduRAwfk324LmofzW8BPLGuHrHBKAgEaofMskumG7lYKYzwr
-	 ofXcO68VgbXvEHD8pURxcSPKjN7Sl/QWRY/+QFctdQOqb4B32Tkbdto02UAGaIZRvg5Db
-	 coHgZS55V5G2P9PEnfnvWtFIkr+gFFaWKChuOZSyqmYTCT/oR2IrudfQ6lxMm20UvWw==
+	t=1797099786;
+	b=AiueBGgYkzhqcJ1BlMvxVUuvQJ2LJrbHhQL2NfCm5KEB9KELwCqeygAsO+kb95OgsalW
+	 6Ry52FrEPyOoQDzv7Z7/nJPiIbL7NGghz0Q+RFMk7txyoeeGEQGCIAb5+jEVRnrMEqixf
+	 uS6vaqRIEFQ779T51lVc/FMMjDeIvKAawtY/U7gdF1uI1eq6HxykIHQGe0FG12RVt99Mr
+	 b12gsxvOegUGhUx0f4PxQNO9qUdgzYVtVLdBsZ9KmgPh9q+Jf8HdjQqBPOO4+aOQtCGXs
+	 CYAOi4XINbqRQsl/eqEMbzxZHyDnnVlCer3C76yz9ML9XAhX/qzVKqrNSD0UpIFO/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099786;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Oq41zst85HQYyNd2Swbgn9GcVe5FXA9XEcVjHgr+nKQ=;
-	b=gG5bSy3o3be4UKCqf1pQKacf2BNGc0TPMgdeFWEZfV1rrTn1lwKfbeErX0ZFptg6T9+N
-	 nUfpMYBvIXLYF5SojNPyfmsJwz8eHXFaPh38tKeNaVPvFvxTyISZTzlmUXyTYQzLUHc2d
-	 a5A3QU95dslMf2tWC+NNJTQ96GLCg8qZ+C6T/CZO3jYYfDd3E2IvR0UYfxEnnaqKOw11G
-	 YGNTiXfmlUFgj/YeHpD04xeSySM0hLI//YBkIDpg/O4WXbLCm9t2rwJ+9VldgfFz41Hag
-	 SCl8syBN7jefxnwRviqDRUABbvukY0isRCRR+P54mFx3dJXZgy6+tBZQA4pIyOnA2vQ==
+	bh=TPvMnwBhQywcGTZ/IbbH5S4YIf3I2Rmy5q/hr4frAgA=;
+	b=X+rt66tU/Lz2+jfdtMW2ACrIhPNazXpxR8DIeqy0DfEeySrNTPDevzV62T8AOYyFXism
+	 JLJzdARISBbR6HYqPt9rk5b6I6bz2Jo7Mh7NcE8wJeKQ8iXYupSkT0awvez7NGamWAnBP
+	 d+XiGDunPo3rxuFi82diS/W713bBcxfr3FqQtio8xWm1jij49pr6eoS2Q0FGZF71cNUCy
+	 3UFJgLSnYRdu9u1iPzKteuyFMIw/kGKrkdMIHLd4uakHrqdEwlIY3RT5xJwzK7yPOaw8s
+	 eZy94Pq4skfVMzuLcHRcxDBld3yF9P+zk5649YYwHkci6hDNyqbhyxy+iMnk0u9Asmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8qst4GT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itWbVFVr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBE3606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12967606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:23:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8qst4GT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0811F00936;
-	Sat, 12 Dec 2026 18:22:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itWbVFVr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E921F00936;
+	Sat, 12 Dec 2026 18:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099726;
-	bh=Oq41zst85HQYyNd2Swbgn9GcVe5FXA9XEcVjHgr+nKQ=;
+	s=k20260515; t=1797099785;
+	bh=TPvMnwBhQywcGTZ/IbbH5S4YIf3I2Rmy5q/hr4frAgA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f8qst4GTUz8kUsbgWmy7sYq8A5Kda2FXEtDja8jIi0JnocP/epb35XYA+D5vg/8Sd
-	 X6mIwCnVq4r7/0RgB7HL2HqlwxXRdUgs7tpG9Nny5GmokaUeCeELzrE982HUypTCTP
-	 Yb4Yl0xY8jtv+7Jnpkz+9jryFIcGjWuh5xBgBNyCo2/xamJDf8K1ERvpsV/Gdkf+HO
-	 P126DlPF6BVEJM0PbXMrcDqmwwa9Tkl4TV0H6UoVD9szSPHNSgm5rpcj4Sg1pTGNUw
-	 iXf94vgAEtpzOmAQ0iLq6H7s9qdQ+zdqsMeouns5/Q2WytnHo+mnsGilnDrxWHSQoK
-	 SrCXf1MFXcT1g==
-Message-ID: <sashiko-outbox-265866@kernel.org>
+	b=itWbVFVrJAo7cAQmHI+LAgrzJvVAO72cXhX7uUW83+md48Y73gCZyDuP1IrtxwdZm
+	 qgaja94GfOHzYKJwR329v++7qR6yVviBM/SYYwmEltFMVhplXwaN6+B9HJ/yK7Bhif
+	 +qYWsc6hsQKWRUCm6nC7q5wWexr96fVOL4uTEliMD6BMuT7p5S9bq/sv0ZEk5geCVH
+	 88LkPSaw04S6sXfmYg5kLbsVskpSPq1pC31ZlSDoTfUtWjctpIRFmI3xJamRdU60pt
+	 Abhw74qKKtQn+dhx4ogoYPOFF/x5cZcmTh0xuI/WNqCkVX84ZZdXQbQrGqrQlg3Sut
+	 TVRBWJtStHB7g==
+Message-ID: <sashiko-outbox-265869@kernel.org>
 From: sashiko-bot@kernel.org
 Subject: Re: [PATCH 6.18.y] ksmbd: fix share_conf UAF in tree_conn
  disconnect
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Seong Hyeon" <ihopenre@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261212181202.47467-1-ihopenre@gmail.com>
-References: <20261212181202.47467-1-ihopenre@gmail.com>
+In-Reply-To: <20261212181809.59240-1-ihopenre@gmail.com>
+References: <20261212181809.59240-1-ihopenre@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,7 +60,7 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:22:05 +0000
+Date: Sat, 12 Dec 2026 18:23:05 +0000
 
 > From: Nicholas Carlini <nicholas@carlini.com>
 >=20
@@ -91,5 +91,5 @@ Date: Sat, 12 Dec 2026 18:22:05 +0000
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181202.4746=
-7-1-ihopenre@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181809.5924=
+0-1-ihopenre@gmail.com?part=3D1
