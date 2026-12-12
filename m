@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797087978;
-	b=JeCgxIi+JbhE1YYFvY7TqJC3hTWEJYK3V/G2LAzeflwIFFGw9lAkT/wHi8IdbV5M7wty
-	 0sqEnRyqw8/yEq2L4AovvI3UDjnZ5EkJORmZ821L+cGd1/fkhWu4Z8yDws6AAiufwrUhU
-	 /HhBxTw3a2N9sZIgWdZG8ITVGFgoDVRtUNw31xfky07SJYNVlYWixN7HjDkGB/W8+vg7W
-	 tsP67gO86fby0E5UzeRtaAKX5TTo2NohijXFtm0wdqkKIL5DT3RMb5OjWTgI+qn5WPc3W
-	 QsDAaDMRN1gBvsfHpYd8H1sL+Ar/pvKHJWs6IUoY1SGV+Wl374p/2mb7lNJrgGMWIfw==
+	b=LBeXaj3zuEGuSOJHFWf6Ec7ornCLE53gaxR9M9AsEC1iFfOdMxJ6/us57rJOGH1quypT
+	 2/h5TGsa3tE//mekpuOYLJJp8QUGFv4wQAUhI1fX2+pziZXDY6fH6KFn23995f5Xj9xfn
+	 L6dGNtLVghT2ydZRgcuWoHJv2VQaYNvPXVepQAr1xcpPzXOiqYpgKmCFZPUjIJzp+c0PJ
+	 SVVVwcOujcmPHyDW+oJiado140fgZu0UFdzyDX+BTPRYhDZAqRYgHghDKXbCp/zkiek2c
+	 gA4CXJubVI/ZffniBdQF+9wmdkj4rF+vNqz5GELwkmr/R80L5oTE3Y5dEzhsiZYei0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797087978;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KInn96dgFvd5I9caqWYI2y/xBzKlYe8QZkPPLEMbfM8=;
-	b=zeP3z35m/S22nXSP9bK6e1fTBAUFTwPnFhLfJOS/fM5NDuVGu+hE3FBaHCdDbNCedTrN
-	 mm0TN9As+aG+UCPUHana7qpBWPnK8cWXsqWonORKqSc0RHG4dydumqXzNlX7z72KmjvBI
-	 iTriGwpqDzJu5krMAedngts7VGngjkA0P3OjhZfFaV84x9Dps5r3tqkcidmzmAhC7pkdZ
-	 vxDa4HaVfNqQ4RnIgoJ0n1OQKz64C08cplkjA1G40/iywkKo/BIU/wkA+9JK1j2eqgAHF
-	 xuvaqKFy3nMNHbpPX+PcTker9aRgK0gJj1nlP1dB7zQRUZ7O7dVlbb1lopad7in2jkQ==
+	bh=ogHgoIgb8OrbHb8JmCn4dni2rHVHLEsSS1cgcD5sR5A=;
+	b=XUXXWWbkviz6kvpzEZ4xg1PV9ZIa+AbLAXVrwf8Lx06yYy2T/dMgGe8EMR8hnAERBoZY
+	 d0hq8KBiWm5899DifQgf5ZgtiN+if/jqvhDJmLEy0zgngVrhBJ4Dhk4PKnt2WH2TgKtVc
+	 oChnv5YQeOr3ytn63lSVtNrQBAgU4bZIIXgZSEIYoTXbNMQOoDQYkdTMvLskfTADrxnOc
+	 HWg7eq38uh30up2LEff8wPua/CM342wdQgzARdokl01ROs6UD8Hy439rFyZr4APgLxmyJ
+	 c2xqYLVj4UiSeb5TVSuRp9obEVFuJo3//sBk+Zu8uMutOq92cP4g6QcmVfjw+x+1vYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=o4xDSXYn;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=gJ2Kn3Ds;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF54606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1011E606A32F;
 	Sat, 12 Dec 2026 15:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF54606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1011E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=o4xDSXYn
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=gJ2Kn3Ds
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
 	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
 	Content-ID:Content-Description;
-	bh=KInn96dgFvd5I9caqWYI2y/xBzKlYe8QZkPPLEMbfM8=; b=o4xDSXYnsGQUU4D7T0AeKjz12U
-	urCDEBr6ltX7k3pHG4nTVzth2d8pfHKajv/QfPgXvNpa57z1QAZMXG04jQjYCR+7NXQQDbJwfGc4K
-	ly0bauPeylpk0uTJsBhH/qt4Xqbeki6wqQwPYoJ83XOtEgXUkdYbNoaaBGvbvzH9lapgeIebinpFV
-	JwmTHxkAUTbDmwzaY+oJ9UtnqTE/oCxWvtHWB3+zylZK3NtylvWskAElNRfOU9+qMYqEYLN1U4DZv
-	pNZL9yhFUfawrJCsmsek1gIas0ALmf/BCREsG8ltajL1pbwWUDM2crr87xJsX1Jut2haKlUpn4kZn
-	jvRRs9aQ==;
+	bh=ogHgoIgb8OrbHb8JmCn4dni2rHVHLEsSS1cgcD5sR5A=; b=gJ2Kn3DsAdV/kVdf1FUCXtlNZz
+	mNobHAwU6T/ciqt8GF2vDfVGEP3rWy09Otj45iHys3wcnsT+3xAG63+Mka7+PW6w1g/nAj2bILdPP
+	vo8/E4wrjEHcBmTIcOn5fyDkGf2fm35f8rjz68Ql7CysnjTkpnitMzRTIMpYI6gzjIzKBR3R1YQjP
+	asgqcLhTwpBKWHrq2AlO5PAHhSuBEBEjy3HQ1usbbIyrTJJ8YDf/GgSkScootOhTIjtJzxIFGi++x
+	TWACwmK7U4KsPgSXPDYNZTB1QLfbYG61QMWBifomkElO/EvAgfCdAMH07gMyV8tGYGt+E/Z08Zohq
+	aamQIafA==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xcOfr-00000000KwS-2215;
-	Sat, 12 Dec 2026 12:06:11 -0300
+	id 1xcOft-00000000Kx1-2Tg3;
+	Sat, 12 Dec 2026 12:06:13 -0300
 From: Paulo Alcantara <pc@manguebit.org>
 To: linux-cifs@vger.kernel.org,
 	netfs@lists.linux.dev
@@ -56,10 +56,11 @@ Cc: David Howells <dhowells@redhat.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	Rob Swindell <rob@synchro.net>,
+	Zorro Lang <zlang@redhat.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 02/12] netfs: Fix the range flushed and invalidated by unbuffered O_APPEND writes
-Date: Sat, 12 Dec 2026 12:06:00 -0300
-Message-ID: <20261212150610.1422288-3-pc@manguebit.org>
+Subject: [PATCH v4 08/12] smb: client: match byte-range unlocks by lock owner
+Date: Sat, 12 Dec 2026 12:06:06 -0300
+Message-ID: <20261212150610.1422288-9-pc@manguebit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212150610.1422288-1-pc@manguebit.org>
 References: <20261212150610.1422288-1-pc@manguebit.org>
@@ -74,42 +75,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-netfs_unbuffered_write_iter() samples the write position before
-generic_write_checks() moves it to the end of the file for O_APPEND, so
-it flushes and invalidates the pagecache at the caller's stale position
-rather than where the data lands.
+cifs_unlock_range() and smb2_unlock_range() only drop the client's lock
+entries taken by current->tgid, and commit 0667059d0b4a ("cifs: allow
+unlock flock and OFD lock across fork") only exempted explicit flock/OFD
+unlocks.  When the last close comes from another task, e.g. a child
+closing an inherited fd under an OFD lock or a CLONE_FILES sibling
+closing an fd under a POSIX lock, the VFS releases the lock but cifs
+keeps the entry.  Later lockers conflict with it and an F_SETLKW waiter
+sleeps forever in cifs_lock_add_if(), as seen with generic/478.
 
-Sample the position again after the checks.
+Record the VFS lock owner and match unlocks against it.
 
-Fixes: 74e797d79cf1 ("mm: Provide a means of invalidation without using launder_folio")
+Reported-by: Zorro Lang <zlang@redhat.com>
+Closes: https://lore.kernel.org/linux-cifs/20250817141309.bqoti4r2s57d3zkc@dell-per750-06-vm-08.rhts.eng.pek2.redhat.com/
+Fixes: f7ba7fe685bc ("CIFS: Add brlock support for SMB2")
+Fixes: 03776f4516bc ("CIFS: Simplify byte range locking code")
 Cc: stable@vger.kernel.org
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 ---
- fs/netfs/direct_write.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/smb/client/cifsglob.h | 1 +
+ fs/smb/client/file.c     | 8 +++++---
+ fs/smb/client/smb2file.c | 9 ++-------
+ 3 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
-index 67e6a4ebc2fc..6e696b55d12c 100644
---- a/fs/netfs/direct_write.c
-+++ b/fs/netfs/direct_write.c
-@@ -343,7 +343,7 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	struct netfs_inode *ictx = netfs_inode(inode);
- 	ssize_t ret;
- 	uoff_t pos = iocb->ki_pos;
--	uoff_t end = pos + iov_iter_count(from) - 1;
-+	uoff_t end;
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 3510350319f1..97474e4b01ae 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1385,6 +1385,7 @@ struct cifsLockInfo {
+ 	wait_queue_head_t block_q;
+ 	__u64 offset;
+ 	__u64 length;
++	fl_owner_t owner;
+ 	__u32 pid;
+ 	__u16 type;
+ 	__u16 flags;
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index c8b2949b4bfa..b4f3fd9a3d02 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -2187,7 +2187,8 @@ int cifs_closedir(struct inode *inode, struct file *file)
+ }
  
- 	_enter("%llx,%zx,%llx", pos, iov_iter_count(from), i_size_read(inode));
+ static struct cifsLockInfo *
+-cifs_lock_init(__u64 offset, __u64 length, __u8 type, __u16 flags)
++cifs_lock_init(__u64 offset, __u64 length, __u8 type, __u16 flags,
++	       fl_owner_t owner)
+ {
+ 	struct cifsLockInfo *lock =
+ 		kmalloc_obj(struct cifsLockInfo);
+@@ -2197,6 +2198,7 @@ cifs_lock_init(__u64 offset, __u64 length, __u8 type, __u16 flags)
+ 	lock->length = length;
+ 	lock->type = type;
+ 	lock->pid = current->tgid;
++	lock->owner = owner;
+ 	lock->flags = flags;
+ 	INIT_LIST_HEAD(&lock->blist);
+ 	init_waitqueue_head(&lock->block_q);
+@@ -2859,7 +2861,7 @@ cifs_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
+ 			    (flock->fl_start + length) <
+ 			    (li->offset + li->length))
+ 				continue;
+-			if (current->tgid != li->pid)
++			if (li->owner != flock->c.flc_owner)
+ 				continue;
+ 			if (types[i] != li->type)
+ 				continue;
+@@ -2965,7 +2967,7 @@ cifs_setlk(struct file *file, struct file_lock *flock, __u32 type,
+ 		struct cifsLockInfo *lock;
  
-@@ -359,6 +359,8 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0)
- 		goto out;
-+	pos = iocb->ki_pos;
-+	end = pos + iov_iter_count(from) - 1;
- 	ret = file_remove_privs(file);
- 	if (ret < 0)
- 		goto out;
+ 		lock = cifs_lock_init(flock->fl_start, length, type,
+-				      flock->c.flc_flags);
++				      flock->c.flc_flags, flock->c.flc_owner);
+ 		if (!lock)
+ 			return -ENOMEM;
+ 
+diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
+index 764cfd894ad0..31a327d72d33 100644
+--- a/fs/smb/client/smb2file.c
++++ b/fs/smb/client/smb2file.c
+@@ -329,13 +329,8 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
+ 		    (flock->fl_start + length) <
+ 		    (li->offset + li->length))
+ 			continue;
+-		if (current->tgid != li->pid)
+-			/*
+-			 * flock and OFD lock are associated with an open
+-			 * file description, not the process.
+-			 */
+-			if (!(flock->c.flc_flags & (FL_FLOCK | FL_OFDLCK)))
+-				continue;
++		if (li->owner != flock->c.flc_owner)
++			continue;
+ 		if (cinode->can_cache_brlcks) {
+ 			/*
+ 			 * We can cache brlock requests - simply remove a lock
 -- 
 2.56.1
 
