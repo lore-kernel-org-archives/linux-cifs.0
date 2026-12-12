@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099786;
-	b=AiueBGgYkzhqcJ1BlMvxVUuvQJ2LJrbHhQL2NfCm5KEB9KELwCqeygAsO+kb95OgsalW
-	 6Ry52FrEPyOoQDzv7Z7/nJPiIbL7NGghz0Q+RFMk7txyoeeGEQGCIAb5+jEVRnrMEqixf
-	 uS6vaqRIEFQ779T51lVc/FMMjDeIvKAawtY/U7gdF1uI1eq6HxykIHQGe0FG12RVt99Mr
-	 b12gsxvOegUGhUx0f4PxQNO9qUdgzYVtVLdBsZ9KmgPh9q+Jf8HdjQqBPOO4+aOQtCGXs
-	 CYAOi4XINbqRQsl/eqEMbzxZHyDnnVlCer3C76yz9ML9XAhX/qzVKqrNSD0UpIFO/gg==
+	t=1797099810;
+	b=ssOgB2KafAFSLCjxSyo+7Od3Nj1oLR2xYLC5tFw+AowI6+XIa2kdZGopLIiNhniaAq8+
+	 HV7dIrg6ngWiOvGxbwyupD2S/yssSO7NSXsEr1e+J17Wr0JRe/M5xuWZHOlu05jHt0bLI
+	 DtGR5teH354vTr3Qh11Wcy+792dRfX9/G5jsUCCGs03PK6TbQ5b5xCFW7wX7XQ8t+l7X1
+	 RPv/Yg+IgLIL+/W+cE44qJ/tIJoT40g0Gjvxc7FcFAU/588ipBnIJJ/U7g0bxlBy84mer
+	 xjsnXvcDtP0Xjiorn4btAG+iS27ci2pTSxIQb0UIBWz4KjyCqb7De7Qs8rLcOQwXRlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099810;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TPvMnwBhQywcGTZ/IbbH5S4YIf3I2Rmy5q/hr4frAgA=;
-	b=X+rt66tU/Lz2+jfdtMW2ACrIhPNazXpxR8DIeqy0DfEeySrNTPDevzV62T8AOYyFXism
-	 JLJzdARISBbR6HYqPt9rk5b6I6bz2Jo7Mh7NcE8wJeKQ8iXYupSkT0awvez7NGamWAnBP
-	 d+XiGDunPo3rxuFi82diS/W713bBcxfr3FqQtio8xWm1jij49pr6eoS2Q0FGZF71cNUCy
-	 3UFJgLSnYRdu9u1iPzKteuyFMIw/kGKrkdMIHLd4uakHrqdEwlIY3RT5xJwzK7yPOaw8s
-	 eZy94Pq4skfVMzuLcHRcxDBld3yF9P+zk5649YYwHkci6hDNyqbhyxy+iMnk0u9Asmg==
+	bh=dWVtAZ9xIYaLfYU5dQePSwjkjXOr1U8j/Csa+0afPyI=;
+	b=PrDWGyLI0D07mvpm87znrdC7wzHyhrxqieoDsIals0neEWhQ1KEbRl7H2zrUSibUXj/c
+	 P1Ba3iCr/LwueXAdoJM/IkEf4K9aMT5HwnE6cirnbgrW3Wl1UK9RmoCOvOO4papFsd49N
+	 rFuStednjLiQdPCj3boC9BfKZc6NJz7gtTT3VAqv5PB7tiFkG8HOTC2Zni1cyNWmYbsDt
+	 VQ2B5ujKD2AX+GwMEr9T/EJfjMq8yv46+7b8iO/b027uJAQWeqZm0b/ByytA1m3eW7imt
+	 Onid/a1lX0iMOxULvVXIEd00QQ6TbJg9iISDJevtVO/Mnkc+oXV1I9WzG9aWXpR8tNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itWbVFVr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3sEE+UE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12967606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:23:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E7C606A31D
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itWbVFVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E921F00936;
-	Sat, 12 Dec 2026 18:23:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3sEE+UE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432D41F01562;
+	Sat, 12 Dec 2026 18:23:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099785;
-	bh=TPvMnwBhQywcGTZ/IbbH5S4YIf3I2Rmy5q/hr4frAgA=;
+	s=k20260515; t=1797099810;
+	bh=dWVtAZ9xIYaLfYU5dQePSwjkjXOr1U8j/Csa+0afPyI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=itWbVFVrJAo7cAQmHI+LAgrzJvVAO72cXhX7uUW83+md48Y73gCZyDuP1IrtxwdZm
-	 qgaja94GfOHzYKJwR329v++7qR6yVviBM/SYYwmEltFMVhplXwaN6+B9HJ/yK7Bhif
-	 +qYWsc6hsQKWRUCm6nC7q5wWexr96fVOL4uTEliMD6BMuT7p5S9bq/sv0ZEk5geCVH
-	 88LkPSaw04S6sXfmYg5kLbsVskpSPq1pC31ZlSDoTfUtWjctpIRFmI3xJamRdU60pt
-	 Abhw74qKKtQn+dhx4ogoYPOFF/x5cZcmTh0xuI/WNqCkVX84ZZdXQbQrGqrQlg3Sut
-	 TVRBWJtStHB7g==
-Message-ID: <sashiko-outbox-265869@kernel.org>
+	b=N3sEE+UEMxX7H3upGKXw4ls335A7tGVe4snblAcO2rTG7GWOyq5Y4v1+gYvRHapxU
+	 aRmBZ4/67S38jEFGNPnkurFZDjVjszThxuhvh++X8VoGkc04xpq3vIJVzk7KBCDOcT
+	 x9jM/mnVdjkMMRJcLiUYiNH6vVwvo0DLkSCwCPBVch1Fkb2iAI8AUPsOPIL1FgM/YL
+	 /FW0/BW0yNuC2aoegOaCqks4CqzDlZoxBy4+R8chON5lqou/jxz6wN8iwFOiOvpHuz
+	 +XqlnaQ5wcE2AsP8BcYpfzC/yvI+8/4MlHQmx/NlKM87CrU7vme9umDePLIbLhmeqi
+	 5goaLPADDJSvw==
+Message-ID: <sashiko-outbox-265871@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y] ksmbd: fix share_conf UAF in tree_conn
- disconnect
+Subject: Re: [PATCH 6.12.y] smb: client: fix UAF and buffer leak in
+ cifs_check_trans2() for malformed secondary T2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Seong Hyeon" <ihopenre@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261212181809.59240-1-ihopenre@gmail.com>
-References: <20261212181809.59240-1-ihopenre@gmail.com>
+In-Reply-To: <20261212181712.59062-1-ihopenre@gmail.com>
+References: <20261212181712.59062-1-ihopenre@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,36 +60,40 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:23:05 +0000
+Date: Sat, 12 Dec 2026 18:23:29 +0000
 
-> From: Nicholas Carlini <nicholas@carlini.com>
+> From: Frank Sorenson <sorenson@redhat.com>
 >=20
-> commit 5258572aa5fd5a7ed01b123b28241e0281b6fb9b upstream.
+> commit 730d0bb19507b9e19c2fe5343109ac618e2fbce5 upstream.
 >=20
-> __ksmbd_tree_conn_disconnect() drops the share_conf reference before
-> checking tree_conn->refcount. When someone uses SMB3 multichannel and
-> binds two connections to one session, a SESSION_LOGOFF on connection A
-> calls ksmbd_conn_wait_idle(conn) which only drains connection A's
-> request counter, not connection B's. This means there's a race condition:
-> requests already dispatched on connection B hold tree_conn references via
-> work->tcon. The disconnect path frees share_conf while those requests
-> are still walking work->tcon->share_conf, causing a use-after-free.
+> When a valid primary TRANSACT2 response has been received (mid->resp_buf
+> set, mid->multiRsp true) and a subsequent secondary response causes
+> cifs_check_trans2() to return false -- either because the SMB header is
+> invalid (malformed !=3D 0) or because check2ndT2() rejects the PDU --
+> handle_mid() overwrites mid->resp_buf with the new buffer (leaking the
+> primary buffer) and, because mid->multiRsp is set, skips the
+> server->smallbuf/bigbuf NULL-out.  When the user thread frees
+> mid->resp_buf, server->smallbuf or server->bigbuf is left dangling; the
+> demux thread reuses it for the next packet, resulting in a use-after-free.
 >=20
-> This fix combines the share_conf put with the tree_conn free so it
-> only happens when the last reference is dropped.
+> Combine both early-exit conditions and, when mid->multiRsp is already
+> set, abort the pending transaction inline: set multiEnd, call
+> dequeue_mid() with malformed=3Dtrue, and return true so handle_mid() exits
+> without touching mid->resp_buf or the server buffer pointers.
 >=20
-> Fixes: b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put=
- under concurrency")
-> Signed-off-by: Nicholas Carlini <nicholas@carlini.com>
-> Acked-by: Namjae Jeon <linkinjeon@kernel.org>
-> Signed-off-by: Steve French <stfrench@microsoft.com>
-> [ Backport: drop the ksmbd_counter_dec() context that does not exist in 6=
-.18.y. ]
+> Fixes: 316cf94a910f ("CIFS: Move trans2 processing to ops struct")
+> Cc: stable@vger.kernel.org # cifs_check_trans2() is in smb1ops.c on kerne=
+ls < 7.0
+> Signed-off-by: Frank Sorenson <sorenson@redhat.com>
+> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+> Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+> [ Backport: cifs_check_trans2() lives in smb1ops.c before the SMB1 split,=
+ and dequeue_mid() takes (mid, malformed). ]
 > Assisted-by: Claude:claude-opus-5-5
 > Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181809.5924=
-0-1-ihopenre@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181712.5906=
+2-1-ihopenre@gmail.com?part=3D1
