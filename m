@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098702;
-	b=VfaJKdiU1kLOyXGKQujTzwvDLjYVBLN6d1vLYsX8GefCC7eYtJgf5PJcV3jgoSX/dZtK
-	 Y0d0+OOQgqDWhem4x42t2ofEU7+FJ3GgKUeSudlWxq5TfBOQ/BHT/8E/Cm8DnXr0DaWQ/
-	 BMuqDTrs+LqEdQBZmNIcXqHy5Rw8VhOeIRYe/AoqPUoXSbiIhb0w4LdYdUB2DqP5A4a/p
-	 +VZn8KPQRpxzO2eBxTfQ7/ZcWdPWc1a3qshhVvh45PCb1vC8ieDvKnPALmC0upFdBpEYE
-	 3+7OTBlsCqqgVOdzOZG9odh61N/88vOAHby3VyzgftmvnVdfcCatxfnUbR1P6EUzMgg==
+	t=1797098784;
+	b=2YyT7P+3p+cV63M8O4sv4FOFXBxoQ/3HZ5GSxjOmLGQWlsDZ0H2f04RZwsxDxIBGeEVS
+	 PGNyWyOunhh+NcxBz9eX7Ovll5OgMfCi8YHeyGA3jkWmJe/tQYjYJxC0VlGKduJfJX/eh
+	 UHPfoPCa5lPO9VLx5w8NArvSGhsM4/yeC8OTNms6hndKjp9sZ/Ly51WuvgpjqZesbZRGq
+	 UW0oWDiGKcKq/meJVKbEKWSF1oLm3RRlJEuvkBXaNj4bii0bSdgpb2LGvsFMvnrCDtEke
+	 XYqqbpltO1RZdXcBJn8gWxu8Df3RR0EtFPVPiOW/ylCV5rzLl01IB5e7Pulx0QqCI0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
-	b=rMHy4BoVwqOlN2DC9L+A0JhQHoOGPRcsNEVwntgFf7aOuW5Gr6LfVaLR5xl638GM+BS5
-	 rAgK2D1xbOHKgik4e4w/+ycd5uPKv3nsmr4/6vyC2ArZGJxbOvPYL1oj0BckJbHlxldCS
-	 LgN+kDKdL5tOdsPJhcejr1vAw3Flyr1ftTvTd3pPjbIiCdmAfzmOorpgvU5PV6HZRc07p
-	 RnjYgC4eLl0t3VE9WLKO6g+pMfAEBDyrGjjcPueUk3PU8E3Puq55AIGJN0q/O4BzhMvn8
-	 pEVXvDzjbV0RvXK0yB5+BFwbu8UM84ZhMRAK4y4JuU1S7YPPSRd4/1V4JzaZmWkLFMA==
+	bh=FUPvAEZLk0xhAel1vb40jNVKLxFQBoMAI8kJbD9gng0=;
+	b=ZDU7/s6HxC4LUsLu1MLdzkXUpPFSNbUsv19vsgf6BpwRB+l0huLELxCpJH85QLr1LDGa
+	 G+XyX07F54Y9MW2fWBxlwLgXVJPegZz5Hfbr0p2SRSrcs4Eh63tQnCjKOQ5jgzp48quxV
+	 dsd9pnqe7ojfRi4mRGgbhOx8E71nDmg/vrYg64mVMUUZEbcasix0GAeOTh5jmUHlRcd3a
+	 PQ2/wThkDlIWWe1KAXlmUx8leI4EPv5dLZjFiOnSlP72iW087SOdgqPT+VoY2djVtmqun
+	 BujSoZwfjC7nqlepB5spyFGwzPK6YANVVpmVH9q+ZtCoIm4IXfQUQWTSaLyYcXirTlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5g3WNsu;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lDkty/sG";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995E2606A31D
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 995E2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40F4606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E40F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5g3WNsu
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so998823b3a.0
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 10:05:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDkty/sG
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc751eddf25so1364675a12.3
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 10:06:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797098701; x=1797703501; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
-        b=w5g3WNsuVfHHqjDouCvZTLY+bxksfiD30AU2EbZP5fgV6gNOT+0PvREtfP//6/kkxy
-         wN1EpQZJ+utKeyEHXeDpX++5fKXxbXEs1hdjWTYVKsh47DXo1Qtqy2an9TrRoS+dbTsw
-         LD1BFAX8EqarqBI1WJb4na9kUJrh6HTa3rMjlX3OlBe/Bju3+X5T/hazu/1pYpBnSIOS
-         3TwgQ+5fbC85OlZM2ain5p84gDT2E8wMIL6gnPsn5IZBffWThC02sNFHrql76Qal4hwv
-         z49x7j+OiBnKx7ng0DCjnejgBrASXMj9f9MyVdTw9H1NkRUyC8aCZpQeGHcLWdJqvsTt
-         q2Rg==
+        d=gmail.com; s=20260707; t=1797098783; x=1797703583; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FUPvAEZLk0xhAel1vb40jNVKLxFQBoMAI8kJbD9gng0=;
+        b=lDkty/sGw4TSAHYrQo66NoLM6sy78Y+wY82M7zoecDSCb0dDmnuCHXm83v5UP6eOX2
+         b9JHfJiRx7D1T9nVSff6E8QBgZzzkRksCrcfqjSZ6AdSHQyiAqKFM+y93716hw8WQoG+
+         NWchRlcIZG9I/f4HGRYEFzAdM0MT30R10utUjZanfBUaMQermSHObSYxyxI26mA+Ys7o
+         hREFpFw4J9wYi3mCjwdb+Kq+IavMK8dhErcb+rIDOCoYErVBif0UhfpIvxQxYjkxVIHW
+         JaDiFIKhLJg1PlR4IFWmS1f5zFCgszO9SjgObENbXi4KKfAp7sK0IJyqH8vIEmHVPhip
+         qQjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098701; x=1797703501;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
-        b=CfZb/XyxJiT/4KT37nBveAbYFY3E+EffTsTycFgN/R4hxLK86K9LdJgmLU9BF+Y+Zo
-         NQrVL8EkcD9R84z+NIAUT5MlWW7HjpCtB7eTcOGx2yyB2P0Srfhy1uKXKYYwkUy39GFE
-         jkKBO8NLT635p2moR8xPx0sqM5xO0t1Qh5QWCWcr5Zoq3bM9fbWUAb494XAWn21BJl+m
-         K5Y4ZtAJliTK+jv3fnrYX9s7qM/t2Vd+of+6irLjz8pnntQnGtrLVOLTKgrvL7I0j9Xq
-         TMzDa1gtMSqTwa98/1KZmpOhRPczc+tQq3pwgaguaWIiqesxIsMJWdbzQ4A/tm5k66Gk
-         QUxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGleDXJxb35BR4hVRc9c/PrV0sJSGRM+LmzqUXEyWtRejWMbUU6Iy7MPsd2YmMYZN3Wiev+XPD6fy4F@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB/QklBc2clx7+ZMtSW9HrGsBZwlArl0hBmIMr9U5zivt/i5Nn
-	E9Kzzf5CwGAPxU4i/gwFl8owLjj6Ui00tz3vuJN3DEumID4FZb0ezYAy
-X-Gm-Gg: AZFdTZfL8tXMiJxxtvNGh1oE1E/7vo46HhnQEWjU7fXZWbz1wErw0gF1KV2STUnEd7/
-	BccYftL9Taa9YtfShk7/QSvYVH3fSMGn1J8Ds5olMbB75IotFhc6LEn/cTJmVHGSfejMu7weHea
-	kosZx/CqxKMZGcMTSaDOYdzMARM/CLKZlzbwhczLaHtnQVJgg+2yQpxWWcPTSk1JrWR1cctd8n+
-	te+WGn+1/ewZLkTlhlcg7heT04plzG8v78YB5R/hbH5TgcxrD0pSugJDKIN8QCxp/1wmL9JiI2H
-	ZCzYzQkx14tx/iiBvnG1BTXdazsaeduScohynPySRkRZ7+KO2W70jUoRLHE5lkaM7kp5viAus7g
-	zVCgRS5MxmI3DBeE42sIKiCv1dUsonDcCWP564+O8iWlNrAn/aRkD5EOrpzCoZrighZb3VIckiv
-	Lr4i8t2Kr1nlkEEUTF82HO6ir3V87HYcPTnMeWXK7DsagMaHTu87n4S6w0o0Sl6Wwlk66cmapjX
-	lSfnqyfBibWsWR1tLeNfYKTh7qU5CkyvTjbGrdDNacXhHfmFtv0c1eFnzG4IR+eb6o8yaqQwivx
-	G5KjFDWpSVrDkZusoIF72YFM8KyNscC8ca8ZnwfTVS4uhGalJgm2RzAXjerIX4+ZZbtS2cIGDtv
-	2yobR8D29kI/63cnKrKcv2H4AdyRfKOavB8bkkXYcPp8XtwFmBIdfke6j
-X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr991734a91.14.1797098700495;
-        Sat, 12 Dec 2026 10:05:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797098783; x=1797703583;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FUPvAEZLk0xhAel1vb40jNVKLxFQBoMAI8kJbD9gng0=;
+        b=SnBYc65x9qTpAVrvdVuMOGaYvjkCFz8U9B+QdFpb4XJsWd9DJc3jsbQouL7cM2ySUL
+         suVZwUqGBbM8UtXmoupjsPjRKUoK4277bufUn65+BVjf9x/4Ip7EXa7pymajMg8iC6H1
+         MI3WOlNoEwILuADTpZQ8W37QWVykQ/5x8ZTxC/w31knUtPb//TK1fqsbQo5s2H3qU8Y6
+         MpK2x/x/yzwPgA1OLfGSs0elvNKWFaqKc7RK45f96b8Q0wVh8nmbaGsdgX4Mx6NBNGY/
+         nVWOap9InIvYgSv3e8fYbwdUXFEq5mn3GDmuYtis75Qg/Fjn7qjwJMa1j+3W7fTqYRai
+         ofpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnD3kd5NbT1Dn2lOLPIrenQWnUYnSzUOBQ01rebzji/nAJPORS2YCg5lsU6pOvCS2n3T8pMLODSRcP@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nWG6Jl0rKv8HTFHkJVBXI2NdSKPFK6dg0TUFPOarnJrlacPej
+	IJQxTFH3zlxDdfrP+vzIwROaGeTE5tBgJRaKhpoaYICkbAE1xcW+OVWQXv8uHX/6
+X-Gm-Gg: AZFdTZfetR7TqUtspOZd3L9GQqCKa4UGu7FY+x2LiyZBftVZEwNoQ8MQT4COBTOLyZm
+	KMkZnPJ7f1Azxdb8UraiHbeRWk9tMEYkx2WqZjMhekfdzfxPA+hygoZRJ3KnnVepSXGUQCprf9y
+	7ddj1ADwb5TUZ0gWqHpOyQ+wX4PC5sdyeqHvawnBtYbJWvBqbQUbDGiDIi7nsodSZyulYcUrQRu
+	tvKNRvEy5vI3LnFgG34BgJIbiq9GfkHBv8dIXKfLUhmyaVcBVOxFkFNstdVywVlz2BPkwA0g80P
+	P9DFMueIFsymRiFFdOFegkRFRpqrCEtyN058yetURSeuYPbP3ucP48j6bleKncZL8LpA+dADlAO
+	RsfHiTgkThlM1iCBi7iKABUrbj2CjfpRtqLM/PJLyvQ9GTVo96cAsLGj248Ht2zJRnBGx18923/
+	l5i4FR296hh/zzO29IKRjhJZ3ISVXl1rn6ILrCZBuIYfbeX3HEN2FB10INr0HJMmBW7GsQlYt5U
+	CZmgw6TM4suGo8e4X6ESdCNeae11IBif3mLFw2ELL0mLuJcwtC2fXU6K9nLd4bZqqLmrzIpJnQD
+	Y5I8W7dfYkeEEfphF84BtQOkTPTpyESS+pd2TAcC93/M+piRn2KARJW+ajlUzc2JqAmivxRTPUW
+	IqAmyIF6AlsdrQh2aHZ8GkoX4eIl/wXFuPJjFkBWXtRN6wiRSnLlLfbg=
+X-Received: by 2002:a05:6a20:244c:b0:3e8:b7fd:6288 with SMTP id adf61e73a8af0-422f4145be5mr1978306637.41.1797098783269;
+        Sat, 12 Dec 2026 10:06:23 -0800 (PST)
 Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8c6ce177esm8202661a91.13.2026.12.12.10.04.57
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce196b00706sm3680136a12.30.2026.12.12.10.06.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:05:00 -0800 (PST)
+        Sat, 12 Dec 2026 10:06:22 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: stable@vger.kernel.org
 Cc: pc@manguebit.org,
 	sfrench@samba.org,
 	linux-cifs@vger.kernel.org,
-	Jeremy.Jean@oss.cyber.gouv.fr,
+	sorenson@redhat.com,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.18.y] smb: client: validate absolute native symlink targets before NT fixups
-Date: Sun, 13 Dec 2026 00:59:22 +0700
-Message-ID: <20261212175922.34092-1-ihopenre@gmail.com>
+Subject: [PATCH 6.12.y] smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2
+Date: Sun, 13 Dec 2026 01:05:01 +0700
+Message-ID: <20261212180501.42439-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
@@ -100,94 +99,69 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Frank Sorenson <sorenson@redhat.com>
 
-commit 23c240d9509e15f72e4112fc95f0160ab32ec430 upstream.
+commit 730d0bb19507b9e19c2fe5343109ac618e2fbce5 upstream.
 
-With symlinkroot unset, an absolute target is copied without conversion
-to an NT drive path. Later code still assumes an NT prefix is present
-when modifying the target and calculating the print name length.
+When a valid primary TRANSACT2 response has been received (mid->resp_buf
+set, mid->multiRsp true) and a subsequent secondary response causes
+cifs_check_trans2() to return false -- either because the SMB header is
+invalid (malformed != 0) or because check2ndT2() rejects the PDU --
+handle_mid() overwrites mid->resp_buf with the new buffer (leaking the
+primary buffer) and, because mid->multiRsp is set, skips the
+server->smallbuf/bigbuf NULL-out.  When the user thread frees
+mid->resp_buf, server->smallbuf or server->bigbuf is left dangling; the
+demux thread reuses it for the next packet, resulting in a use-after-free.
 
-For "/ab", this causes two failures: sym[5] and path[5] are written
-past their allocations, and plen -= 2 * poff subtracts an assumed
-8-byte prefix from a 6-byte UTF-16 target, wrapping u16 plen to 65534.
-That underflow causes another overflow: memcpy() copies 65534 bytes
-into a 24-byte buffer. A user with write access to a mounted share
-can trigger these bugs with default settings.
+Combine both early-exit conditions and, when mid->multiRsp is already
+set, abort the pending transaction inline: set multiEnd, call
+dequeue_mid() with malformed=true, and return true so handle_mid() exits
+without touching mid->resp_buf or the server buffer pointers.
 
-Validate the NT drive prefix, including an ASCII drive letter, before
-accessing fixed offsets or subtracting the prefix length.
-
-Fixes: 3363da82e02f ("smb: client: fix native SMB symlink traversal")
-Assisted-by: Codex:gpt-5
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Fixes: 316cf94a910f ("CIFS: Move trans2 processing to ops struct")
+Cc: stable@vger.kernel.org # cifs_check_trans2() is in smb1ops.c on kernels < 7.0
+Signed-off-by: Frank Sorenson <sorenson@redhat.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ Backport: sbflags local does not exist in 6.18, use cifs_sb_flags(cifs_sb). ]
+[ Backport: cifs_check_trans2() lives in smb1ops.c before the SMB1 split, and dequeue_mid() takes (mid, malformed). ]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
 
 Notes:
-    Tested on 6.18.67 (x86_64, KASAN, CIFS=y) in QEMU, mounted with default symlink settings
-    against a local test SMB2 server advertising FILE_SUPPORTS_REPARSE_POINTS:
-    symlink("/ab", "/mnt/x")
-     - without this patch: BUG: KASAN: slab-out-of-bounds in create_native_symlink,
-       1-byte write past a 4-byte kmalloc-8 region, followed by a page fault in
-       __kmalloc_noprof and a panic
-     - with this patch: symlink() fails with -EINVAL, no KASAN report
-    Runtime-tested only on 6.18.y.
+    Build-tested only: make W=1 of the touched object (x86_64 defconfig + CIFS=m), no warnings. Not runtime tested; no reproducer was run on this branch.
 
- fs/smb/client/reparse.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ fs/smb/client/smb1ops.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/reparse.c b/fs/smb/client/reparse.c
-index 47c8413d9ed..05b9e84b472 100644
---- a/fs/smb/client/reparse.c
-+++ b/fs/smb/client/reparse.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2024 Paulo Alcantara <pc@manguebit.com>
-  */
- 
-+#include <linux/ctype.h>
- #include <linux/fs.h>
- #include <linux/stat.h>
- #include <linux/slab.h>
-@@ -157,15 +158,24 @@ static int create_native_symlink(const unsigned int xid, struct inode *inode,
- 		convert_delimiter(sym, sep);
- 
- 	/*
--	 * For absolute NT symlinks it is required to pass also leading
--	 * backslash and to not mangle NT object prefix "\\??\\" and not to
--	 * mangle colon in drive letter. But cifs_convert_path_to_utf16()
--	 * removes leading backslash and replaces '?' and ':'. So temporary
--	 * mask these characters in NT object prefix by '_' and then change
--	 * them back.
-+	 * Absolute NT symlinks must retain the leading backslash, "\\??\\"
-+	 * prefix and drive-letter colon. cifs_convert_path_to_utf16() strips
-+	 * the leading backslash and maps '?' and ':', so temporarily mask
-+	 * these characters with '_' and restore them after conversion.
-+	 *
-+	 * When symlinkroot is unset, sym comes directly from the caller.
-+	 * Validate the complete "\\??\\X:" prefix before using fixed offsets
-+	 * or subtracting the NT prefix length below. Require an ASCII drive
-+	 * letter so the prefix occupies six characters in UTF-16 too.
- 	 */
--	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/')
-+	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/') {
-+		if (!strstarts(sym, "\\??\\") || !isascii(sym[4]) ||
-+		    !isalpha(sym[4]) || sym[5] != ':') {
-+			rc = -EINVAL;
-+			goto out;
+diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
+index 5556601abfe..721e2de06ad 100644
+--- a/fs/smb/client/smb1ops.c
++++ b/fs/smb/client/smb1ops.c
+@@ -405,10 +405,18 @@ static bool
+ cifs_check_trans2(struct mid_q_entry *mid, struct TCP_Server_Info *server,
+ 		  char *buf, int malformed)
+ {
+-	if (malformed)
+-		return false;
+-	if (check2ndT2(buf) <= 0)
++	if (malformed || check2ndT2(buf) <= 0) {
++		/* mid->multiRsp blocks the server buf detach in handle_mid();
++		 * returning false here would leak resp_buf and leave a dangling
++		 * server->smallbuf/bigbuf after the user thread frees resp_buf.
++		 */
++		if (mid->multiRsp) {
++			mid->multiEnd = true;
++			dequeue_mid(mid, true);
++			return true;
 +		}
- 		sym[0] = sym[1] = sym[2] = sym[5] = '_';
+ 		return false;
 +	}
- 
- 	path = cifs_convert_path_to_utf16(sym, cifs_sb);
- 	if (!path) {
+ 	mid->multiRsp = true;
+ 	if (mid->resp_buf) {
+ 		/* merge response - fix up 1st*/
 -- 
 2.53.0
 
