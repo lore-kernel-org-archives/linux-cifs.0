@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087633;
-	b=TsttxuYnsBd8E4PyjV+gBYNFG0Xti8R+O4XcQSAWef9ZyPxSbCK+38WVg0KerRD2gLlB
-	 7MVgUTYt/nzZrRPQEzx2mXSe4d/oYga6gV4bDs/elkCNuJAcVlND81+MJLkb2OYg75AIs
-	 LnZk3U5GrUSzS1NZbG8af2fXCJIiWqbtC8dxJrN2peZC/90n+JfOeGyqB+giCJCLQ14Nf
-	 dkEBN08pHVJ9zr+X5TgrLFrqxPwtEWk5iDlzhJpwlkgaOZzW3Sr1bRkTZtut8LJdw91ck
-	 5kRR2fj39SZci0NEsA1BWltydT+i2SjWYA1r/KGWZnYsY+tWAKkQ4JWq4Keqxlgs/3Q==
+	t=1797087860;
+	b=L/5d6/NY5EsNPOiIFQ+wXHR7lRAaHqOTpaa/gj7h9df3awynu5tpHxCEgmmWWyBsKiSZ
+	 C59QEHVtG5HYoCaNaVSGwK/yTZ7gBG7BltERRUJ+DoJaKuMMJfYP+9gBtx/38L7lHbiHX
+	 NhiAnZa21231OmvDcQjkG6gttIfl+QYb0wMn1RTA3N7WMbZfYq25qWTUvWHdmEqWb9f3s
+	 te3yxyomN23HF1WaukmkdjpFfI9LKoqirZxJxxem0ky5iGvLBykNYrJnyf5t0D+dTOnDC
+	 ErBvCNm4Vdlc8el0BVk1myqBkJrFpahkd214gtCU9AAKeZFV/6sflYLoClbW8Nhn4UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087860;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BbA7JOFtyvcmFUnVu7xq4XobrntUXZq6tbyVbYBL+t8=;
-	b=RYJ3fwvn7Y2Owiumt1MmxgERgiEmxKN0sHrELFLvths8FnegtDDJ1xPRKuy5UjBsFEcE
-	 dz6Rs/rC5E/MKer2Gg2bEm3ggf0k8cZe6H8aiW/KRZwHI19a/JbWEBAHJxSJUl0Ad+fca
-	 hLD1BEvDr4UFIiLD87YPyzOH7TdoaveLF4TV5xertkJds1P9adyc7RRM32dRXVARgO7U7
-	 SW14gy0OefSbyEgV1TDlQNBVw0RIuL5m/2TWTj7HFAj0UfIt8DvvdL2l6XRsNvHMRgImW
-	 V4ugYJPGRvxBTxhlEInoScRvQdxTHQc4p0OV2rjom+ITbMi0AGzG6V3CGxNVOCqbY2g==
+	bh=nD0ze3FZrzuojWyFRfEHGZM8c24+WN2jNUVgTCwGM+k=;
+	b=J0MJuTCI+W41QzEs/JPLb6TdTD4W48F8q7+AaCVXlWqgWi3IcFUCeGbpaivzP1YLJCcW
+	 kj+zeZp1p4LP1HThx8u1gj2+cc5q5LDsM+5F9O3km3fcQQbt2OELOOFP5w+UZfeuzIoT7
+	 1afaXwdxgC48f1nUXB5SlsJ0BZmliGmJjwXQqOZoXGZs7r/pLzbortBh/GhOf1UO8bCSM
+	 oWUlfHtntKrzomEgLHnO9ekEQDGyZD6aGPRE/Euup8snXzskxkBe/MDwu9AUa1iUfSSZd
+	 IwiXf7w+LZ3V5TVwez9SVlpfMV1vDCR5bvqRK8Hn8+9QDO9d51QgTz7X+CTQ27O7z6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJfusvg0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVVFeJzv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77EF0606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D04A606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJfusvg0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD651F00936;
-	Sat, 12 Dec 2026 15:00:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVVFeJzv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526981F00936;
+	Sat, 12 Dec 2026 15:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087633;
-	bh=BbA7JOFtyvcmFUnVu7xq4XobrntUXZq6tbyVbYBL+t8=;
+	s=k20260515; t=1797087860;
+	bh=nD0ze3FZrzuojWyFRfEHGZM8c24+WN2jNUVgTCwGM+k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FJfusvg0acxM9P5dWx6KHYxbYd9mmhMXH3Fg0KAQ7guG9YTJPEbY+N4oSWoUKrsWV
-	 YTQiulyNLdJ29RZ+8KuzPZ7AqRC7cu8h/wBcVzfeexI2feBUEKhLuSNrjMr/NkzLnW
-	 LpX8V2vrTzwbGtIlHwXKytuAMnwToEk5I5h/DqJrXu64/VfcRIJ7fGbSopjhZuDWvV
-	 rtLIz1vYYH999QI9M/M6Vf89m7hirWsBsPuYyVKTTmD5lbxCu/Gwf3fIfPogrG3bNP
-	 AjcQsWljSLlIXA843I9aQaT9IRtg9wF5mAY4zr+PWzZ5ez2VwyR59PhlUGLY2PacdG
-	 SaxhmGn2ni2/A==
-Message-ID: <sashiko-outbox-265690@kernel.org>
+	b=RVVFeJzvLj0VXbZa2dBc5nfDpqcVLdsUtTgoANEHs1kfICUcJ6n0L1n3ToLMYHOxf
+	 20UNGznwFHFrnVQzxAD7laf07p2I+4BzLP9+2LlOQsVePMedNpdw6sMkdAc3dBe5A+
+	 x+/CcHT+v2iPfpoaxvxWdilYL9UmgICEOcfdKdoR5vvwV9+DfNUmw0/nk+9KRExNNM
+	 3YUsTPVVtm+MIzantj/vsT3xuT0mRZO4xORUN+pU6A4/WqLElu4UN7hiOsl8o2BcTm
+	 NEgopDwyAokFnx4zdUAnQybZQ+kXOygNAqnKmbbFLEYUc/bq70JK/ntTVjfC1EP8oV
+	 aLmM2YGOFWkaw==
+Message-ID: <sashiko-outbox-265695@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] ksmbd: deny sessions without negotiated
- encryption when mandatory
+Subject: Re: [PATCH v2 1/4] ksmbd: enforce mandatory encryption and keep
+ required signing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hang Nan" <nanx95726@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261212144119.40247-3-nanx95726@gmail.com>
+In-Reply-To: <20261212144119.40247-2-nanx95726@gmail.com>
 References: <20261212144119.40247-1-nanx95726@gmail.com>
- <20261212144119.40247-3-nanx95726@gmail.com>
+ <20261212144119.40247-2-nanx95726@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,108 +61,192 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:00:32 +0000
+Date: Sat, 12 Dec 2026 15:04:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ksmbd: SMB 3.0/3.0.2 clients without encryption bypass
-  smb2_sess_setup() check
-- [Low] ksmbd: commit message falsely claims check replaces a dialect
-  test
-- [Low] ksmbd: bug-fix commit omits Fixes trailer
-- [Low] ksmbd: missing Fixes trailer on mandatory encryption bug-fix
-  commit
+- [Medium] ksmbd: plaintext SMB2_CANCEL and SMB2_ECHO rejected on
+  encrypted sessions
+- [Medium] ksmbd: smb2_sess_setup() blocks two-round reauth of expired
+  encrypted sessions
+- [Medium] ksmbd: smb2_check_user_session() skips smp_load_acquire on
+  expired Kerberos
 --
 
-commit 24d1b8b7749100da9078db6d19f3bcdd809cd322
+commit 716bf841d24b0ea41833eb35faceb7492bf798b1
 Author: Hang Nan <nanx95726@gmail.com>
 
-> ksmbd: deny sessions without negotiated encryption when mandatory
->
-> "smb3 encryption =3D mandatory" promises that clients which cannot
-> encrypt are denied access.  SMB2.0/2.1 have no transform header, and an
-> SMB 3.1.1 client can omit SMB2_ENCRYPTION_CAPABILITIES, leaving
-> conn->cipher_type zero.  In both cases smb3_encryption_negotiated() is
-> false and the session setup path let the client authenticate and use
-> non-encrypted shares in cleartext.
->
-> Reject such sessions at setup when the global encryption requirement is
-> set.  The check replaces the dialect test and also covers SMB 3.1.1
-> clients that did not negotiate a cipher instead of relying on the
-> per-request enc_required check, which is only armed when a cipher was
-> negotiated.
+ksmbd: enforce mandatory encryption and keep required signing
 
-[Severity: Low]
-Does this commit actually replace a dialect test?  The diff only adds
-the check in smb2_sess_setup() and does not remove any existing dialect
-test.
+This commit tracks mandatory session encryption in sess->enc_required,
+rejects plaintext requests for encryption-required sessions, and preserves
+sess->sign when encryption is negotiated but not mandatory.
 
-> Signed-off-by: Hang Nan <nanx95726@gmail.com>
-
-[Severity: Low]
-This fixes a mandatory-encryption bypass present since smb2_sess_setup()
-and KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION were introduced.  Should it carry:
-
-  Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-
-[Severity: Low]
-Because commit 37ba7b005a7a ("ksmbd: set SMB2_SESSION_FLAG_ENCRYPT_DATA
-when enforcing data encryption for this share") made
-KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION the mandatory encryption flag without
-rejecting sessions that lack negotiated encryption, should this also
-carry:
-
-  Fixes: 37ba7b005a7a ("ksmbd: set SMB2_SESSION_FLAG_ENCRYPT_DATA when enfo=
-rcing data encryption for this share")
-
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index cebec41fc4a08..6920ac106f5a9 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -2813,6 +2813,17 @@ int smb2_sess_setup(struct ksmbd_work *work)
->  	rsp->SecurityBufferLength =3D 0;
+> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+> index a376e2bed59b7..ea099dd0ac879 100644
+> --- a/fs/smb/server/server.c
+> +++ b/fs/smb/server/server.c
+> @@ -203,10 +203,21 @@ static int __process_request(struct ksmbd_work *wor=
+k, struct ksmbd_conn *conn,
+>  	}
 > =20
->  	ksmbd_conn_lock(conn);
-> +	/*
-> +	 * A client that did not negotiate a usable cipher cannot satisfy
-> +	 * mandatory encryption.  This covers SMB2.0/2.1 (no transform
-> +	 * header) and SMB 3.1.1 clients that omitted the encryption
-> +	 * capabilities context, leaving cipher_type zero.
-> +	 */
-> +	if ((server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION) &&
-> +	    !smb3_encryption_negotiated(conn)) {
-> +		rc =3D -EKEYREJECTED;
-> +		goto out_err;
-> +	}
+>  	signed_req =3D conn->ops->is_sign_req && conn->ops->is_sign_req(work, c=
+ommand);
+> -	if (work->sess && work->sess->sign && !work->encrypted &&
+> -	    !signed_req) {
+> -		conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
+> -		return SERVER_HANDLER_ABORT;
+> +	if (work->sess && !work->encrypted) {
+> +		/*
+> +		 * A session established with mandatory encryption must not
+> +		 * accept plaintext requests.  SESSION_SETUP is exempt here:
+> +		 * a binding request is signed but not encrypted, and a
+> +		 * reauthentication request is checked in smb2_sess_setup().
+> +		 */
+> +		if (work->sess->enc_required && command !=3D SMB2_SESSION_SETUP_HE) {
+> +			conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
+> +			return SERVER_HANDLER_ABORT;
+> +		}
+> +		if (work->sess->sign && !signed_req) {
+> +			conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
+> +			return SERVER_HANDLER_ABORT;
+> +		}
+>  	}
 
 [Severity: Medium]
-Does this check reject SMB 3.0 and SMB 3.0.2 clients that omit
-SMB2_GLOBAL_CAP_ENCRYPTION during negotiation?
+Can this reject plaintext SMB2_CANCEL and SMB2_ECHO requests that carry a
+valid SessionId?
 
-smb3_encryption_negotiated() tests conn->vals->req_capabilities against
-SMB2_GLOBAL_CAP_ENCRYPTION without checking conn->cli_cap.  When
-KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION is set, init_smb3_0_server() and
-init_smb3_02_server() set that bit unconditionally:
+For SMB2_CANCEL, aborting here skips smb2_cancel(), which leaves
+work->send_no_response at 0.  __handle_ksmbd_work() then transmits an
+unsolicited STATUS_ACCESS_DENIED reply, violating MS-SMB2 3.3.5.16; the same
+happens for unsigned SMB2_CANCEL now that sess->sign is kept on
+optional-encryption sessions.
 
-fs/smb/server/smb2ops.c:init_smb3_0_server() {
-    ...
-	if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION ||
-	    (!(server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION_OFF) &&
-	     conn->cli_cap & SMB2_GLOBAL_CAP_ENCRYPTION))
-		conn->vals->req_capabilities |=3D SMB2_GLOBAL_CAP_ENCRYPTION;
-    ...
-}
+For SMB2_ECHO, smb2_check_user_session() attaches work->sess only to handle
+optional signing, so rejecting it here makes a valid SessionId fail with
+STATUS_ACCESS_DENIED while SessionId 0 or a stale SessionId still succeeds.
 
-As a result, smb3_encryption_negotiated() always returns true for SMB
-3.0 and 3.0.2 when mandatory encryption is enabled.  A client without
-encryption support bypasses this gate, completes authentication, and
-establishes an SMB2_SESSION_VALID session instead of being denied here.
+[ ... ]
 
-Later plaintext share requests are still blocked by sess->enc_required,
-but session-setup enforcement is bypassed.  Checking conn->cli_cap &
-SMB2_GLOBAL_CAP_ENCRYPTION in smb3_encryption_negotiated() would cover
-SMB 3.0 and 3.0.2 as well.
+> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+> index 876b15ac990a9..cebec41fc4a08 100644
+> --- a/fs/smb/server/smb2pdu.c
+> +++ b/fs/smb/server/smb2pdu.c
+
+[ ... ]
+
+> @@ -1222,7 +1232,7 @@ int smb2_check_user_session(struct ksmbd_work *work)
+>  			work->sess =3D ksmbd_session_lookup_all_states(conn, sess_id);
+>  		if (work->sess) {
+>  			if (!smb2_session_kerberos_expired(work->sess) &&
+> -			    work->sess->state !=3D SMB2_SESSION_VALID) {
+> +			    smb2_session_state(work->sess) !=3D SMB2_SESSION_VALID) {
+>  				ksmbd_user_session_put(work->sess);
+>  				work->sess =3D NULL;
+>  			}
+
+[ ... ]
+
+> @@ -1267,13 +1277,13 @@ int smb2_check_user_session(struct ksmbd_work *wo=
+rk)
+>  			return smb2_session_expired_cmd_allowed(cmd) ?
+>  				1 : -EKEYEXPIRED;
+>  		}
+> -		if (work->sess->state !=3D SMB2_SESSION_VALID) {
+> +		if (smb2_session_state(work->sess) !=3D SMB2_SESSION_VALID) {
+>  			/*
+>  			 * Keep the reference for an encrypted request so the caller can
+>  			 * return STATUS_USER_SESSION_DELETED encrypted with the old key.
+>  			 */
+>  			if (work->encrypted &&
+> -			    work->sess->state =3D=3D SMB2_SESSION_EXPIRED &&
+> +			    smb2_session_state(work->sess) =3D=3D SMB2_SESSION_EXPIRED &&
+>  			    work->sess->enc)
+>  				return -ENOENT;
+>  			ksmbd_user_session_put(work->sess);
+
+[Severity: Medium]
+Does calling smb2_session_kerberos_expired() before smb2_session_state()
+bypass the smp_load_acquire() barrier on the expired-Kerberos paths?
+
+In both the SMB2_ECHO_HE check and the main lookup path, a true return from
+smb2_session_kerberos_expired() skips smb2_session_state().  Inside
+smb2_session_kerberos_expired(), cmpxchg(&sess->state, SMB2_SESSION_VALID,
+SMB2_SESSION_EXPIRED) fails when sess->state is already SMB2_SESSION_EXPIRED
+(or still SMB2_SESSION_IN_PROGRESS), which provides no acquire ordering, yet
+the helper still returns true:
+
+CPU0                              CPU1
+smb2_sess_setup()
+  sess->enc_required =3D true;
+  smp_store_release(&sess->state,
+                    SMB2_SESSION_VALID);
+                                  /* another worker expires sess->state */
+                                  smb2_check_user_session()
+                                    smb2_session_kerberos_expired()
+                                      cmpxchg() fails (no acquire)
+                                      return true;
+                                  __process_request()
+                                    if (work->sess->enc_required)
+                                      <-- may read stale false
+
+On weakly ordered architectures, __process_request() can then observe stale
+work->sess->enc_required or uninitialized keys, allowing a plaintext request
+on a mandatory-encryption session or signing/encrypting the expired reply
+with uninitialized keys.
+
+[ ... ]
+
+> @@ -3000,6 +3014,23 @@ int smb2_sess_setup(struct ksmbd_work *work)
+>  			goto out_err;
+>  		}
+> =20
+> +		/*
+> +		 * A reauthentication must not travel in plaintext once the
+> +		 * session requires encryption.  Check before changing the
+> +		 * session state or installing it into the work: rejecting a
+> +		 * request after that would make out_err() unregister a live
+> +		 * session.  smb2_sess_encrypted_req() also verifies that the
+> +		 * transform belongs to this session, so a related compound
+> +		 * cannot borrow another session's encryption.
+> +		 */
+> +		if (sess->enc_required &&
+> +		    !smb2_sess_encrypted_req(work, sess)) {
+> +			rc =3D -EKEYREJECTED;
+> +			ksmbd_user_session_put(sess);
+> +			sess =3D NULL;
+> +			goto out_err;
+> +		}
+> +
+>  		if (work->session_setup_reauth)
+>  			WRITE_ONCE(sess->state, SMB2_SESSION_IN_PROGRESS);
+
+[Severity: Medium]
+Will two-round NTLM reauthentication of an expired session fail when
+sess->enc_required is set?
+
+Round 1 (NtLmNegotiate) arrives encrypted while sess->state is
+SMB2_SESSION_EXPIRED, passes this check, and transitions sess->state to
+SMB2_SESSION_IN_PROGRESS.  For round 2 (NtLmAuthenticate), a plaintext
+request is now rejected here with -EKEYREJECTED, while an encrypted request
+is rejected during decryption because ksmbd_get_encryption_key() only
+accepts SMB2_SESSION_VALID or SMB2_SESSION_EXPIRED sessions:
+
+fs/smb/server/auth.c:ksmbd_get_encryption_key() {
+	...
+	sess =3D ksmbd_session_lookup_all_states(work->conn, ses_id);
+	if (sess && (!sess->enc ||
+		     (sess->state !=3D SMB2_SESSION_VALID &&
+		      sess->state !=3D SMB2_SESSION_EXPIRED))) {
+		ksmbd_user_session_put(sess);
+		sess =3D NULL;
+	}
+
+When that lookup returns NULL, smb3_decrypt_req() fails and
+__handle_ksmbd_work() aborts the connection, leaving no way for round 2 to
+complete.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144119.4024=
-7-1-nanx95726@gmail.com?part=3D2
+7-1-nanx95726@gmail.com?part=3D1
