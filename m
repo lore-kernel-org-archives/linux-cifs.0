@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099810;
-	b=ssOgB2KafAFSLCjxSyo+7Od3Nj1oLR2xYLC5tFw+AowI6+XIa2kdZGopLIiNhniaAq8+
-	 HV7dIrg6ngWiOvGxbwyupD2S/yssSO7NSXsEr1e+J17Wr0JRe/M5xuWZHOlu05jHt0bLI
-	 DtGR5teH354vTr3Qh11Wcy+792dRfX9/G5jsUCCGs03PK6TbQ5b5xCFW7wX7XQ8t+l7X1
-	 RPv/Yg+IgLIL+/W+cE44qJ/tIJoT40g0Gjvxc7FcFAU/588ipBnIJJ/U7g0bxlBy84mer
-	 xjsnXvcDtP0Xjiorn4btAG+iS27ci2pTSxIQb0UIBWz4KjyCqb7De7Qs8rLcOQwXRlw==
+	t=1797099836;
+	b=GdfZFLef59kEv1/OODwDR2VpDEaL7ZfMtVAEH3lkxJ4gMddiME54ibXFiv55dkZdEnWT
+	 r6ap2kQKWhmxq6z7kmoTXZjDsT6vJMgt8Nb89SWJ/eoyxQI0+MUY+BrYi6Hb1/kea1FR1
+	 H3hKDpb1vY75+ii1oSC7bH7Sj9v/Y25E5zpREF/h+LbvZJ8kyJ6+ORXbd9Xh0Ob6GrSlf
+	 WwIubjnZXtZU7BQrJThlE5EL5mglFMhiR0N2BC7gi2DtmL9Hb/budoh3qtb/6akZrysuS
+	 h0zWaQjDVaLdCvgGdvBbqJ/Gz4tGGgdcUcrvrz/jMBMknM2ZfdOs9YrfsxTNWEFwNKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099836;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dWVtAZ9xIYaLfYU5dQePSwjkjXOr1U8j/Csa+0afPyI=;
-	b=PrDWGyLI0D07mvpm87znrdC7wzHyhrxqieoDsIals0neEWhQ1KEbRl7H2zrUSibUXj/c
-	 P1Ba3iCr/LwueXAdoJM/IkEf4K9aMT5HwnE6cirnbgrW3Wl1UK9RmoCOvOO4papFsd49N
-	 rFuStednjLiQdPCj3boC9BfKZc6NJz7gtTT3VAqv5PB7tiFkG8HOTC2Zni1cyNWmYbsDt
-	 VQ2B5ujKD2AX+GwMEr9T/EJfjMq8yv46+7b8iO/b027uJAQWeqZm0b/ByytA1m3eW7imt
-	 Onid/a1lX0iMOxULvVXIEd00QQ6TbJg9iISDJevtVO/Mnkc+oXV1I9WzG9aWXpR8tNg==
+	bh=aLi7MyVwfxk33G99ZtO+qmdwowvppRlkBZFS5SS4Jd0=;
+	b=LgeWCgZqV7vEl2eM6/vAinYHcNRD9W4REIJ/5R+LJOeieu1BhDB1CBQpdxZj/YHYgevM
+	 TRQZWWz8WETM9iU9+2IQBjla8scKofXQk5zQgDAaxW8bYVPBwW3Vsr/0kFE9972ovP3m/
+	 KzCqCbWjqzJ57kAaZjqVpjNbMgfCrdxcwPZ+kZuOx+VMr3Qir199jnsyx7FgoCnoptAQu
+	 v7SmEds4yMWAYRBLhqS0WcsnZLou8ZpBGo18tkHQcuWeZW349g4XpgImXnZjUerpMmNFf
+	 SXjH/NUf2ipw4/ID2KcjKr+jTC0EIR+04KrD51DnmYA3OZ7OVqX2vEOKrgvo/se+T5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3sEE+UE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egqGPQgp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E7C606A31D
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB11606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3sEE+UE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432D41F01562;
-	Sat, 12 Dec 2026 18:23:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egqGPQgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92871F01562;
+	Sat, 12 Dec 2026 18:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099810;
-	bh=dWVtAZ9xIYaLfYU5dQePSwjkjXOr1U8j/Csa+0afPyI=;
+	s=k20260515; t=1797099836;
+	bh=aLi7MyVwfxk33G99ZtO+qmdwowvppRlkBZFS5SS4Jd0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N3sEE+UEMxX7H3upGKXw4ls335A7tGVe4snblAcO2rTG7GWOyq5Y4v1+gYvRHapxU
-	 aRmBZ4/67S38jEFGNPnkurFZDjVjszThxuhvh++X8VoGkc04xpq3vIJVzk7KBCDOcT
-	 x9jM/mnVdjkMMRJcLiUYiNH6vVwvo0DLkSCwCPBVch1Fkb2iAI8AUPsOPIL1FgM/YL
-	 /FW0/BW0yNuC2aoegOaCqks4CqzDlZoxBy4+R8chON5lqou/jxz6wN8iwFOiOvpHuz
-	 +XqlnaQ5wcE2AsP8BcYpfzC/yvI+8/4MlHQmx/NlKM87CrU7vme9umDePLIbLhmeqi
-	 5goaLPADDJSvw==
-Message-ID: <sashiko-outbox-265871@kernel.org>
+	b=egqGPQgpXcTFcl0ectZok+acbapGyyyVL0Ys45xZ8XTHBqc1F/CDnKNM3W7b3Eck+
+	 Uf5IUrkTqKFZ6nkFkg0KtgiT6knHZdSpayn38y/YXih/oHPAu6KPG+Ags6at8zWp9D
+	 U2ZuoW4MWkanR/1m/8gnDX8TIVF3moUYGR0OJwX1KXqcYO6yA3oz3b2jkrUYwfc3ak
+	 O7oiWhR54bO9FZdAtuFX9a5Evx55j1eo0DfA47uDWsldsKlbpimx/ThSa5vjSpr9Y5
+	 u1eATUiIw8OeMWUrrT5v9Idhz6IaTK39pIESP2Vkx1iWyXr07V/SI+P+M9MnR3MPEg
+	 xH9zAjOmUa83w==
+Message-ID: <sashiko-outbox-265872@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.12.y] smb: client: fix UAF and buffer leak in
+Subject: Re: [PATCH 6.6.y] smb: client: fix UAF and buffer leak in
  cifs_check_trans2() for malformed secondary T2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Seong Hyeon" <ihopenre@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261212181712.59062-1-ihopenre@gmail.com>
-References: <20261212181712.59062-1-ihopenre@gmail.com>
+In-Reply-To: <20261212181723.59132-1-ihopenre@gmail.com>
+References: <20261212181723.59132-1-ihopenre@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,7 +60,7 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:23:29 +0000
+Date: Sat, 12 Dec 2026 18:23:55 +0000
 
 > From: Frank Sorenson <sorenson@redhat.com>
 >=20
@@ -95,5 +95,5 @@ ls < 7.0
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181712.5906=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212181723.5913=
 2-1-ihopenre@gmail.com?part=3D1
