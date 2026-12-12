@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083205;
-	b=ffXhoD2eqUpLG3tTWjaADbMJSFIvSEZUq6IMOWD49W48kCCHtNFHyqqDNw6txCXOXeMX
-	 rQuzz+aGMMiGJnVGEk3XR7Yaiy89khXQ38WC3NI70HX7xxgqt9APirrPZQTQK0VdgUU2v
-	 PGH0T4eG7ow3pkA/R7sTzXsrMUg3TYq3OjMlMbGjisspeFiq9rQYCJ45h+wOe0nVn4aD1
-	 /74wlI8N3kvgG7HyL1i2oTqGn+m0Q59fmexFZZO6z1R5e7k25JzQ1LPtBmVLoJvTSN1gk
-	 Poen+qsnGLYJQxa9XTSVH91fH+jM8C/qThMpmjGtM7FnH+d64YOVCyBYIDWehCPWARQ==
+	t=1797086534;
+	b=Nii95xoA/gWMiTauZtYMwVlZ7LtCnx8cnZZz8mnZb8ROH27q1ZUSswTX8XIvNAnEdOjF
+	 ECNv99+tt52scrN64nx6TMNLnrr9bYsEqA1JLLmYCB3Ky1WseJA2vvyt5okLF36IBIyfl
+	 mv0rvRSWGHjGGa+2Av2e/EIumxFNeYw/My7na88ZGbUaA9VpIlixqZ8LL+N57rJSRPc9D
+	 TnW9LcQOp7heUa7YBMTtuqmoFCB8k61ZXvs5UVrPbtmzvhQWD2QzSr2X66j8n6VRnmKgL
+	 yRT+1IXfqYKbFfHjDlxgkZaTHZ76qGCRmFtyyxWSVYnqja2iy6mHxKt2w9+5a7YvrlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083205;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mmtVLVWt+MuCO4yBro4NUDTujC5eZMYiF8HTJtH5rDQ=;
-	b=zOVS8iwfrNuE3aQMbtFHmMwGN4jT5naO5eShGFrdwr9ipnT9P41NHqoKv7NUknm/K1EQ
-	 4f2YR1SpU23Gy+zMIJq3D+5pLJ62JUWSFwRNXYLd4nFiN7K/4MqneSwIfQZKIDCkKVhai
-	 GOkXbjTUV+2ITj5RQUHHsB947otw1IBWbwENWm86Kk1mRKf7Whhqy0wzF+TDFJrEV6Aqi
-	 4tgaeQspIycvw4nDOCd78T+Y57SFUpgMK3pIxxJaKlOhn9Wv10f7UMDII0OCLkGuG1OEM
-	 FQAHj3Q2PEdXMfALRsJuexbbFOQ2NidcQ13esTpn8FoJUtzjtDXZFFuOyUfAAFf+Npg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eDv3r3bAMqe7xXWTdjCeedwGDnOtzgyttRPtPgnLiac=;
+	b=T1/0Bl8V4MwBKJjHccu6Nv7+OYhgZ3F5+jbCCYBXIGUOOyw6gE//+AQGNZqAm7rstckb
+	 hAhRo1tgYxeuaSPWn9U3RnBx5TxK5ic+mNsPwOO3wszTKWbiiX2tp5vmargUU9oW3m1Pj
+	 on8MErXzrxtWJmmESa5zLPBvImpPUgbKOC9wMn/6Tlo9jqSEhVUs6DmyjXp7R+KIBbGEQ
+	 Ceym5VP+vKzsyakIDjeIetljULgoSEUvnFJRFSj2goz2bW2tfOti7wBmZJbgF5GteOQX4
+	 nTyj1LIq0PSrbZ9GKEHvnDCdSfyg8n4Zg1NgWnKjdtrIuqF2HeZjhHDjdxqpgVyndHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7WAODyX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="doKm9/Qy";
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BBC606A31D
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 13:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEFF606A31D
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 14:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BEFF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7WAODyX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02661F00936;
-	Sat, 12 Dec 2026 13:46:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083205;
-	bh=mmtVLVWt+MuCO4yBro4NUDTujC5eZMYiF8HTJtH5rDQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=h7WAODyXIcSuYLT5FDoteFcnnHZMTweZiqw5ORC8Ogd96tcqH4QdDMz4JimmDgj2c
-	 Nj5XedpCj4+pgu5fA4/wjvImjawp0QoCBd49Pb+Dx7qKrem0x8FijNdbhf/VHtjkvS
-	 x8F5SSVZ972+QRgP4Pv5iIXZxAqIAL50aM8+Rxcc9IalvogOQdQvYOReFSlsywFu5o
-	 Foo26B4dNQIiGw358DQbqAjL0jXNtgwinzcGotbtQnqH/Ooz0pLb8Ze33dUm1X2JgA
-	 2d1/M7m4+LTNx44ZRGQipsOOlwguMzqc2AfeKWI5t9YOEAWPTa7sFWywio3itJHZgy
-	 8kp91ixn5XWag==
-Message-ID: <sashiko-outbox-265606@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ksmbd: support SMB2 quotas through mountd
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namjae Jeon" <linkinjeon@kernel.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261212132811.6004-1-linkinjeon@kernel.org>
-References: <20261212132811.6004-1-linkinjeon@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doKm9/Qy
+Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f1900fdf04so8960265ad.0
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 06:42:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797086534; x=1797691334; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eDv3r3bAMqe7xXWTdjCeedwGDnOtzgyttRPtPgnLiac=;
+        b=doKm9/QyhgAk3lwHWLCn2F7PkVqFZcr5+7rOlJZZCcpvQmUBe+rlRWJqBbl1IrtYHy
+         bzc5rTYng4cFGr4d1cpdhvqIHGAPd5ALGOwMbyt75Q1QFvtaqF9lotyE4n4tnIzkpVDj
+         5uuwjKMCuMpx6gFEACxZ08ySScLO/wMuz8zxKl5+m9b6crKpErtIDrWp/vgAAP1druiL
+         J1QF79ZUdJwqt1a4fIRTwuCabaZnUGgBmW877GSLDmRzfkkU+nqGOPypRBhhb/IATF05
+         MW1EDHpkQV2x+64j+PHbC2vYB45dkQUwjOplyIpJ/aqafRwV82MDH5Z0hqwzXS81Tb4o
+         2uHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797086534; x=1797691334;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eDv3r3bAMqe7xXWTdjCeedwGDnOtzgyttRPtPgnLiac=;
+        b=OlPvJUzTii0+oAtzEZ2TjPSjJrmGzaJmouWCAscXuO33KS5h+DaDdquRcZyzpXiSGi
+         R2WFsDoVvKX0ze5Wt2PM9DK+7OQYmYc0smNBafQV+PuOjGYlqhlcUIbtoAPuxF6cslSH
+         ucmgtRMctdpF0LNucl7EMzIuyq9zesWxadSyn+2QYquxTayl6T5GLCbAghkyGkF8esl3
+         DYD+2vrTMJPwgx5AfAwTo84ruD0MnsoW6Kvt1TUlgTKw1WK2CYentCDuj4V2SgU0wFtJ
+         YOw1alqB+UDw4hLesTzm/8qjubD8lsLjv1qM5tPLriRZfk76NIGH3iLOo4XULgJnyS4e
+         x1+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFaHCUGSR/PZFa8+QbJ/DLvAvUe8lXGxKOs6016GxWKc3tm5Q34wNS+OwOxrC8LwJdmkvU6zgt1kzLL@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm16xxH0OJp473/Ahe4XHaWQUGiyfmAkEkpfOUaB/nqru8sXNS
+	gf+Gl4ZEdtivF/zGe9ivVmX7n+op1r5I/3ylQ8K6AbVa5kBlVKapf0J2
+X-Gm-Gg: AZFdTZc3+w0OSbzeTxjfcKNY6xRBShOnpZMW5iIB5ExgVYisUo0+XSQ35uyqGvVCp6w
+	3T9fktX8R3X/qA0x1lsTKywwIDG1WE1z94TMrsplGPBvuC4+kH50lqqH4Xnf/dHtbDMEOwBNmLe
+	d2FGRy0HsnzDzBaWuIEexSwNpuAmdztgufNuN7iU/VX5miuQ8nrl6HXe++AeunbAEbbNjN5v7lo
+	dSoHJJCSULeSJVzqB+JuttsAOZWzeTSLq9ZwLIXoaZ+89nzueZh64lr/9XGGd9v73xfQa9L1gZg
+	hDVi4kK1rSXeokWBhOoKHXwqCrsQeJWcB97y0MXUPJo/O+uAsNyfT7SkoYpVlqqO504MWdIPdFz
+	Y/I3DHpXwxT+ORd8RzpSPrDR9PY0zJOX3EwN4lgvqIvwt2BXHgjit4RBjVpm+t4z5BXOK80MOPT
+	ZgTb9Yn/jIEc59mlokb0CD2OpsFtUoxNDfG2c6Pjhqfc2w1sYuSLg+33OdMm8NOlwBtUnn57jaP
+	oHxEZwH84kk6Sgv5K/a5Vj+axBBLjIxTAEQoOoxMl1sgCyE1r2ae+vXrjh1Y1EehJ1fsHx//8TJ
+	Te3MOBtTF7gpXxaAYIR+Z9v+Gv3JGA1YuT/jYb41
+X-Received: by 2002:a17:903:2b0f:b0:2f0:8c3f:b5a2 with SMTP id d9443c01a7336-2f4a93e28f0mr9002815ad.51.1797086533706;
+        Sat, 12 Dec 2026 06:42:13 -0800 (PST)
+Received: from localhost.localdomain ([111.55.8.72])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307896esm4075555ad.17.2026.12.12.06.42.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:42:13 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Steve French <stfrench@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH v2 0/4] ksmbd: enforce SMB3 session protection policy
+Date: Sat, 12 Dec 2026 22:41:15 +0800
+Message-ID: <20261212144119.40247-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -58,249 +99,95 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:46:44 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ksmbd: unmapped generic access bits in smb2_open_quota()
-- [Medium] ksmbd: vfs_fileattr_get() uses file handle in
-  smb2_get_info_filesystem()
-- [Medium] ksmbd: set_end_of_file_info() clobbers -EDQUOT to -EBADF
-- [Medium] ksmbd: uncached quota IPC probe on every
-  FS_ATTRIBUTE_INFORMATION query
-- [Medium] ksmbd: unbatched per-entry quota IPC loops in
-  smb2_get/set_info_quota()
-- [Low] ksmbd: missing init_net check on KSMBD_EVENT_QUOTA_RESPONSE
---
+This series fixes how ksmbd decides whether an SMB3 session must be
+signed or encrypted.  Today the server treats "a cipher was negotiated"
+as "this session is encrypted": it clears sess->sign, never records a
+mandatory-encryption state, and never checks on receive that a request
+which should be encrypted actually is.  A client that asked for
+signing, or an administrator using "server signing = mandatory", can
+therefore end up on a session that accepts plaintext and unauthenticated
+requests.
 
-commit 89ddcf81e5282b4f08076f661b7e2863b2b0c5bd
-Author: Namjae Jeon <linkinjeon@kernel.org>
+Patch 1 records the mandatory state, keeps the negotiated signing
+requirement when encryption is not required, and rejects plaintext
+requests.  The reauthentication check runs before the session state is
+changed, so a rejected plaintext request cannot unregister a live
+session, and it verifies that the transform belongs to that session.
+The receive path also avoids signing responses that are about to be
+encrypted.  Patch 2 denies sessions that did not negotiate a cipher when
+encryption is mandatory, covering SMB2.0/2.1 and SMB 3.1.1 clients that
+omit the encryption capabilities context.  Patch 3 stops deriving
+encryption keys from the all-zero key of guest sessions and makes the
+RDMA transform paths require a session that actually has encryption
+keys.  Patch 4 uses the full GSS session key for AES-256, matching what
+the client already does, compares conn->cipher_type without changing its
+endianness, and serializes session key material and its KDF with a
+per-session mutex.
 
-ksmbd: support SMB2 quotas through mountd
+The relevant rules are in MS-SMB2 3.3.5.5.3 (session setup, steps 10 and
+11) and 3.3.5.2.9 (request admission).  The series applies to
+ksmbd-for-next tip 1779a66b47d8 and was built with the patched tree's
+`bzImage`.
 
-This patch adds SMB2 user quota query, enumeration, and limit update
-support through ksmbd.mountd, along with quota-aware credential handling
-and EDQUOT status mapping.
+Runtime tests used the earlier v7.4-rc4 pair and two
+ksmbd-for-next-1779a66 kernels (unpatched and tip + this series),
+ksmbd-tools 3.5.7 and an SMB 3.1.1 client:
 
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 876b15ac990a9..c3c95459ae38d 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
+  - stripping SMB2_FLAGS_SIGNED from a WRITE and rewriting its data:
+    base accepted the request and stored the modified data; patched
+    returned STATUS_ACCESS_DENIED.
+  - plaintext TREE_CONNECT/WRITE on a session that negotiated
+    encryption: base accepted them; patched returned
+    STATUS_ACCESS_DENIED.
+  - a guest session forced to AES-128-CCM with the all-zero key: base
+    accepted the write and the captured transform frame could be
+    decrypted offline from the zero-key derivation; patched closed the
+    connection at the first encrypted request.
+  - a plaintext reauthentication of an encryption-required session:
+    patched returned STATUS_ACCESS_DENIED and the original session
+    remained usable for a subsequent encrypted read, so a rejected
+    reauthentication cannot tear down a live session.
+  - a cipherless SMB 3.1.1 client with encryption=mandatory: base
+    authenticated and read the share in cleartext; patched returned
+    STATUS_ACCESS_DENIED.
+  - krb5 + AES-256-GCM: base authenticated but closed the connection on
+    the first encrypted PDU because the KDF used 16 bytes of the
+    32-byte GSS key; patched completed write and read.  A KUnit vector
+    test confirms the derived key switches from the 16-byte to the full
+    32-byte SP800-108 output.
 
-[ ... ]
+Regression checks on the same rigs: SMB 2.1 with encryption=auto still
+authenticates, writes and reads; guest plaintext access still works; a
+normal SMB 3.1.1 session with signing=mandatory is unaffected; only
+SMB 2.1 with encryption=mandatory is rejected (STATUS_ACCESS_DENIED).
 
-> @@ -4686,6 +4688,151 @@ static int smb2_handle_app_instance_id(struct ksm=
-bd_work *work,
->  	return ksmbd_close_fd_app_instance_id(work, old_fp, closed);
->  }
-> =20
-> +static int smb2_open_quota(struct ksmbd_work *work)
-> +{
+The RDMA checks added by patch 3 and the per-session key serialization
+added by patch 4 are static only: the test rig has no RDMA transport and
+no multichannel client, so they are not claimed as dynamically
+reproduced.
 
-[ ... ]
+The series does not change the default signing policy; it only honors
+the signing/encryption requirements that were negotiated or configured.
 
-> +	fp->daccess =3D smb_map_generic_desired_access(req->DesiredAccess);
-> +	if (fp->daccess & FILE_MAXIMAL_ACCESS_LE) {
-> +		fp->daccess &=3D ~FILE_MAXIMAL_ACCESS_LE;
-> +		fp->daccess |=3D FILE_GENERIC_READ_LE;
-> +		if (!user_uid(work->sess->user) &&
-> +		    uid_eq(filp->f_cred->fsuid, GLOBAL_ROOT_UID) &&
-> +		    test_tree_conn_flag(work->tcon, KSMBD_TREE_CONN_FLAG_WRITABLE))
-> +			fp->daccess |=3D FILE_GENERIC_WRITE_LE;
-> +	}
+Changes in v2:
+- fix cipherless SMB 3.1.1 handling, plaintext reauth teardown,
+  redundant signing of encrypted responses, RDMA session checks,
+  AES-256 endianness, and session key serialization.
 
-[Severity: High]
-Should FILE_GENERIC_READ_LE and FILE_GENERIC_WRITE_LE be mapped to specific
-access bits here?
+Hang Nan (4):
+  ksmbd: enforce mandatory encryption and keep required signing
+  ksmbd: deny sessions without negotiated encryption when mandatory
+  ksmbd: do not derive encryption keys for guest sessions
+  ksmbd: use the full session key for AES-256 encryption keys
 
-smb_map_generic_desired_access() already ran before this branch, so ORing
-the unmapped generic bits leaves FILE_READ_DATA_LE and FILE_WRITE_DATA_LE
-unset.  When a client opens the quota file with FILE_MAXIMAL_ACCESS_LE,
-smb2_check_quota_access() rejects every subsequent quota query or update
-with -EACCES (STATUS_ACCESS_DENIED).  Running
-smb_map_generic_desired_access() after expanding FILE_MAXIMAL_ACCESS_LE (or
-ORing GENERIC_READ_FLAGS and GENERIC_WRITE_FLAGS directly) would avoid this.
+ fs/smb/server/auth.c              |  33 +++++--
+ fs/smb/server/mgmt/user_session.c |   2 +
+ fs/smb/server/mgmt/user_session.h |   4 +
+ fs/smb/server/server.c            |  21 +++--
+ fs/smb/server/smb2pdu.c           | 139 +++++++++++++++++++++++++-----
+ 5 files changed, 165 insertions(+), 34 deletions(-)
 
-[ ... ]
-
-> @@ -8423,16 +8579,18 @@ static int smb2_get_info_filesystem(struct ksmbd_=
-work *work,
->  	struct ksmbd_conn *conn =3D work->conn;
->  	struct ksmbd_share_config *share =3D work->tcon->share_conf;
->  	struct ksmbd_file *fp;
-> -	int fsinfoclass =3D 0;
-> +	int fsinfoclass =3D req->FileInfoClass;
-> +	bool posix =3D fsinfoclass =3D=3D FS_POSIX_INFORMATION;
->  	struct kstatfs stfs;
->  	struct path path;
->  	int rc =3D 0, len;
->  	unsigned int fixed_len =3D 0;
->  	u64 id, pid;
-> =20
-> -	if (req->FileInfoClass =3D=3D FS_POSIX_INFORMATION) {
-> -		if (conn->dialect !=3D SMB311_PROT_ID ||
-> -		    !work->tcon->posix_extensions) {
-> +	if (posix || fsinfoclass =3D=3D FS_ATTRIBUTE_INFORMATION ||
-> +	    fsinfoclass =3D=3D FS_CONTROL_INFORMATION) {
-> +		if (posix && (conn->dialect !=3D SMB311_PROT_ID ||
-> +			      !work->tcon->posix_extensions)) {
->  			rsp->hdr.Status =3D STATUS_INVALID_INFO_CLASS;
->  			return -EOPNOTSUPP;
->  		}
-
-[Severity: Medium]
-Can switching FS_ATTRIBUTE_INFORMATION to use fp->filp->f_path regress
-case-sensitivity reporting on casefolded shares?
-
-vfs_fileattr_get(path.dentry, &fa) now queries the client-supplied handle
-instead of the share root directory.  On filesystems where FS_XFLAG_CASEFOLD
-is directory-only (such as ext4, where EXT4_REG_FLMASK excludes
-EXT4_CASEFOLD_FL from regular files), querying FS_ATTRIBUTE_INFORMATION on a
-regular-file handle omits FS_XFLAG_CASEFOLD and causes ksmbd to spuriously
-advertise FILE_CASE_SENSITIVE_SEARCH, regressing commit 0164df1d1de7
-("ksmbd: Report filesystem case sensitivity via FS_ATTRIBUTE_INFORMATION").
-
-[ ... ]
-
-> @@ -8523,6 +8681,14 @@ static int smb2_get_info_filesystem(struct ksmbd_w=
-ork *work,
->  		if (!(fa.fsx_xflags & FS_XFLAG_CASENONPRESERVING))
->  			attrs |=3D FILE_CASE_PRESERVED_NAMES;
-> =20
-> +		quota_req =3D ksmbd_ipc_quota_alloc(work, &path);
-> +		if (!IS_ERR(quota_req)) {
-> +			quota_req->command =3D KSMBD_QUOTA_PROBE;
-> +			if (!ksmbd_ipc_quota_request(work, quota_req, &quota_resp,
-> +						     jiffies + KSMBD_QUOTA_PROBE_TIMEOUT))
-> +				attrs |=3D FILE_VOLUME_QUOTAS;
-> +			kfree(quota_req);
-> +		}
->  		info->Attributes =3D cpu_to_le32(attrs);
->  		info->Attributes |=3D cpu_to_le32(server_conf.share_fake_fscaps);
-
-[Severity: Medium]
-Does probing ksmbd.mountd unconditionally on every FS_ATTRIBUTE_INFORMATION
-query add unnecessary latency and lock contention to routine volume queries?
-
-Whenever ksmbd.mountd advertises KSMBD_IPC_FEATURE_QUOTA, every
-FS_ATTRIBUTE_INFORMATION request (including on shares without quotas and
-guest sessions) now performs a duplicate vfs_statfs(), a vfs_getattr(), a
-4 KiB d_path() allocation, and an uncached synchronous Netlink round-trip
-with up to a 2-second timeout.  Because ksmbd_genl_family does not set
-parallel_ops and handle_response() now takes down_write(&ipc_msg_table_lock=
-),
-each reply also serializes on genl_lock(), ipc_daemon_lock, and
-ipc_msg_table_lock.  Caching the probe result per share or filesystem (or
-gating it on a per-share flag) would keep FS_ATTRIBUTE_INFORMATION in-kernel
-for the common case.
-
-[ ... ]
-
-> +	while (true) {
-> +		if (explicit_list) {
-
-[ ... ]
-
-> +			if (!rc) {
-> +				ipc_req->command =3D KSMBD_QUOTA_GET;
-> +				ipc_req->uid =3D uid;
-> +				rc =3D ksmbd_ipc_quota_request(work, ipc_req, &dq, deadline);
-
-[ ... ]
-
-> +		} else {
-
-[ ... ]
-
-> +			ipc_req->command =3D KSMBD_QUOTA_GET_NEXT;
-> +			ipc_req->uid =3D next_id;
-> +			rc =3D ksmbd_ipc_quota_request(work, ipc_req, &dq, deadline);
-
-[Severity: Medium]
-Can a single SMB2_QUERY_INFO or SMB2_SET_INFO quota request amplify into
-tens of thousands of synchronous Netlink IPC round-trips?
-
-Under SMB3, max_trans_size allows up to 4-8 MiB responses, and
-smb2_quota_check_list() neither caps the entry count nor deduplicates SIDs.
-Each loop iteration in smb2_get_info_quota() (and similarly in
-smb2_set_info_quota()) invokes ksmbd_ipc_quota_request() for a single UID,
-re-allocating an IDA handle and IPC message, copying the full path, and
-contending on genl_lock(), ipc_daemon_lock, and exclusive
-down_write(&ipc_msg_table_lock) while holding fp->quota_lock in scan mode.
-Pipelining concurrent quota queries across credits can saturate ksmbd-io
-workers, ksmbd.mountd, and system-wide Generic Netlink locks for up to the
-30-second deadline.  Batching multiple UIDs per IPC message (or capping
-entries per request) would bound this amplification.
-
-[ ... ]
-
-> @@ -9817,10 +10422,14 @@ int smb2_set_info(struct ksmbd_work *work)
->  		rsp->hdr.Status =3D STATUS_INFO_LENGTH_MISMATCH;
->  	else if (rc =3D=3D -ENOSPC || rc =3D=3D -EFBIG || rc =3D=3D -E2BIG)
->  		rsp->hdr.Status =3D STATUS_DISK_FULL;
-> +	else if (rc =3D=3D -EDQUOT)
-> +		rsp->hdr.Status =3D STATUS_QUOTA_EXCEEDED;
->  	else if (rc =3D=3D -ENOMEM)
->  		rsp->hdr.Status =3D STATUS_INSUFFICIENT_RESOURCES;
-
-[Severity: Medium]
-Does set_end_of_file_info() mask -EDQUOT before it can reach this mapping?
-
-For FILE_END_OF_FILE_INFORMATION on a non-stream file, set_end_of_file_info=
-()
-rewrites any error other than -EAGAIN from ksmbd_vfs_truncate() to -EBADF:
-
-fs/smb/server/smb2pdu.c:set_end_of_file_info() {
-    ...
-		rc =3D ksmbd_vfs_truncate(work, fp, newsize);
-		if (rc) {
-			ksmbd_debug(SMB, "truncate failed!, err %d\n", rc);
-			if (rc !=3D -EAGAIN)
-				rc =3D -EBADF;
-			return rc;
-		}
-    ...
-}
-
-When vfs_truncate() fails with -EDQUOT, smb2_set_info() therefore returns
-STATUS_INVALID_HANDLE instead of STATUS_QUOTA_EXCEEDED.
-
-[ ... ]
-
-> diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-> index f2335145edafb..28587caa03f93 100644
-> --- a/fs/smb/server/transport_ipc.c
-> +++ b/fs/smb/server/transport_ipc.c
-
-[ ... ]
-
-> @@ -479,6 +537,15 @@ static int handle_generic_event(struct sk_buff *skb,=
- struct genl_info *info)
-> =20
->  	payload =3D nla_data(info->attrs[info->genlhdr->cmd]);
->  	sz =3D nla_len(info->attrs[info->genlhdr->cmd]);
-> +	if (type =3D=3D KSMBD_EVENT_QUOTA_RESPONSE) {
-> +		mutex_lock(&ipc_daemon_lock);
-> +		if (info->snd_portid !=3D ksmbd_tools_pid)
-> +			ret =3D -EPERM;
-> +		else
-> +			ret =3D handle_response(type, payload, sz);
-> +		mutex_unlock(&ipc_daemon_lock);
-> +		return ret;
-> +	}
->  	return handle_response(type, payload, sz);
->  }
-
-[Severity: Low]
-Should this check also verify net_eq(genl_info_net(info), &init_net)?
-
-ksmbd_genl_family sets .netnsok =3D true, while ipc_msg_send() always talks
-to ksmbd_tools_pid in &init_net.  Because Netlink portids are scoped per
-network namespace, checking info->snd_portid alone allows a socket in a
-non-init network namespace bound to the same numeric portid to pass the
-sender check (which is reachable by an unprivileged user in a user+net
-namespace when CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN is disabled).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212132811.6004=
--1-linkinjeon@kernel.org?part=3D1
+-- 
+2.56.1
