@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087867;
-	b=FA+9HsPnD0fn9SBCsukK4q9X8JHriwQiP8OTzg5E+Y4b+iM4bw1fOikGVxLPsPODJbfY
-	 hd8jpWTh1wWVkFxFzep0vyIi/BJYVqcothSwNaDiISlXn+fRuG35mjEl+io28dGPeuT3K
-	 pz9edg2sYdW/FV4ireTvQipAAhGhUJ1JSsM++ONyz5zRAAPDpn72VxBHVEOZzOOMOUYd5
-	 XmF6dBw2ycj1b6fQVBJPOv2KNnoEuJrUirDH0RK65M3CTHMGeu5ksKaK/ewdIU/N4q6Ql
-	 09RPbX/7Mm9m0mt5vjcFVjeeaIH0xRqXlj9Eg1bym1GPAcS2lYj/oQSfJ2BE3Y5eFng==
+	t=1797087977;
+	b=wbELi6c9qbS9Z/fSFZ/IGJY9XLBrONQdYFQtesFyBsoxBn4sCmkqYvJJ95qlMMaRQesa
+	 5Ij+sdD4986nNFm3vfJ58lBcSEA81sKnKlFDeEx95ViFjwjFIzCKF53+Npb1iG5Eq2uE6
+	 CV75LA4BWTfk7kM4wiqbpUcYgZaNq/gtgnnaR3+R8dbelhDvzNdVRwk4cTUH/rg0OYno8
+	 nzP8TkrerligR/lbYufCY0AiXk2otBcjYrjTutFX33LRmo3CydQwYnDwTfFGNv1ohk7yf
+	 69aT8y/TBHkgxscpC/OiD3ZfnuVd2LlOzuUgKilB/CzB7o4A2AZ0VnytVwjzdJWYS9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087867;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wWpBF9D4gr/1fAtDvUhJuN8iI8ISNj8n/vPbvVDuc7M=;
-	b=coCmFwGpqlepWCtphPQWHjjP4Fd8g1tJECbS0lTScJUhbFzIvQW3FOl3J8sXosVObDa1
-	 oup+DCfrHTlJ7yUIoR0qXb7JbCtbEqyq2fee3SypfgnoLtBL4qDo74HmQqK1DIO1eQ7VG
-	 M4eJ9Rdcul/W8zSpXV3gKtCRaQlo6eZJhyAbeHoMByrdy3sjtJa7mC17a3yJaXebMLYnN
-	 24VGp+B/qPb+j3AtDTY/N7AXe1N8yHaD2pTKtADXYIsEbpKRijX3SoCrcVqz/tzOGYqOS
-	 /Z4+9MIH/3xoFLSHzIdHer1T3/2kiwYBhtJ6bMHL3kVY0xqDytqxVcWtj0n9Wy8MtdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087977;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9N1qXTFeUQYtQXA1ayA69WZ0pOn0dBQV/KqeabUwlP0=;
+	b=Hbywk+wQty2td7s7yIbxjOLPPIOWaR0XoGNF+jgPvHRg/ZQPvP0pzleJaQhLc9vtGB2s
+	 w5ut+nAh8pYBtfVpAfSLz9nqP3vyCCXVzukRVueZ5Pt8ewAr4JWT/9oXmcDg2do0fHTax
+	 XYhW9p3/lNwvT3WsLBe1NCg5whfDg9wdRgIp1lJQASILEIdC0UVLyluceQbQI+vJ3MUMm
+	 lxrvV1zQYNSYCNM43advzVzzLM8ZDfihGtLXGr+yd1HXtOkJQnsTlUQwMy/mGmkWNyNpw
+	 MCiiqRV7A+r3Ix5JzMbwCTbTrlgP6/1UYmvdKbyuY5IYE4kMhJQM1rXNalIT/SS2PIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru4Hhk2C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=uQlKTzUD;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE67606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100DF606A32D;
+	Sat, 12 Dec 2026 15:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100DF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru4Hhk2C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83BF21F00936;
-	Sat, 12 Dec 2026 15:04:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087866;
-	bh=wWpBF9D4gr/1fAtDvUhJuN8iI8ISNj8n/vPbvVDuc7M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ru4Hhk2CUqV9OTRC0mCx4UmmV8gjV11K/beQv4roDYzR+38YQbxSHUG9zkkMTEOQr
-	 U4ZU02mA9mwUqvnDX6Us7KoUyV1btoHs76/GqG1GArqUrihvvbAGyUgZRwNF/tKZgy
-	 aie1WijCSX3WFHkWJqgQQhP8OWur8m8JFyKqiW7maaAnzrMG6lveyjauQiwYBzZ5CA
-	 xrYIxGL0EsBpmJcDshK/IWGPDOsJZDndtN9/TxRGFlqm8gtiOTcfNitHxz+xaUv7Lf
-	 y7lm6Yq03OzOnuTvmw/L6PFtlwidSM+M4Gyi2zUBX0fNwHAxkxJ2j4Tegh0qyt32FA
-	 aPMbZ3A9toKpw==
-Message-ID: <sashiko-outbox-265696@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/4] ksmbd: enforce SMB3 session protection policy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hang Nan" <nanx95726@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261212144119.40247-1-nanx95726@gmail.com>
-References: <20261212144119.40247-1-nanx95726@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=uQlKTzUD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
+	Content-ID:Content-Description;
+	bh=9N1qXTFeUQYtQXA1ayA69WZ0pOn0dBQV/KqeabUwlP0=; b=uQlKTzUDYltXSXmkRmeupRKjAH
+	7JSPc4aHNVF9wRxXDFPC1z45Fi3nIdvGUlal6Ah/fycsSRBrzPOelBsJrgVb2oTYUUWi245BeQrWN
+	uM6HWuZ0G+OmZxXTPD0tyJeDsL+nUZg/ddFdbMLe0YM0uveAdmdfiCyEJ8H0mRf4ZzLmqZIJ3rdad
+	x6NRgoVliRXN6yJd3hLvXD/0YYhMtrLGwwE0EGg8G6reQWwvqRDTXHzDa/KIwWH6MbRBOdS8T3syc
+	yCEuLpw9vDgUeziNrBTvTO9xVedIHeDMis0Kekr0l6esEX4zvz9VAtC1T8nXi8oTf+ZdYruxJ0oN6
+	vdSFnwDw==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xcOfs-00000000Kwh-277b;
+	Sat, 12 Dec 2026 12:06:12 -0300
+From: Paulo Alcantara <pc@manguebit.org>
+To: linux-cifs@vger.kernel.org,
+	netfs@lists.linux.dev
+Cc: David Howells <dhowells@redhat.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Rob Swindell <rob@synchro.net>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 05/12] netfs: Invalidate the pagecache after unbuffered writes too
+Date: Sat, 12 Dec 2026 12:06:03 -0300
+Message-ID: <20261212150610.1422288-6-pc@manguebit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212150610.1422288-1-pc@manguebit.org>
+References: <20261212150610.1422288-1-pc@manguebit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,21 +72,37 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:04:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 4-patch series:
+Only O_DIRECT writes discard the folios that mmap may have brought in
+over the range while the write was in flight.  An unbuffered write
+without O_DIRECT leaves them in place, and they keep showing the old
+data.
 
-- Patch 3: no issues found.
-- Patch 1 ("ksmbd: enforce mandatory encryption and keep require..."): 3
-  potential issues (3 Medium)
-- Patch 2 ("ksmbd: deny sessions without negotiated encryption w..."): 4
-  potential issues (1 Medium, 3 Low)
-- Patch 4 ("ksmbd: use the full session key for AES-256 encrypti..."): 1
-  potential issue (1 Medium)
+Do it for every unbuffered write, and only when something was written,
+as the range is otherwise bogus.
 
-Detailed reviews have been sent as separate replies to patches 1, 2, and
-4.
+Fixes: 153a9961b551 ("netfs: Implement unbuffered/DIO write support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+---
+ fs/netfs/direct_write.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212144119.4024=
-7-1-nanx95726@gmail.com
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index 61bbd0df78ec..d289fdc34fe5 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -24,8 +24,7 @@ static void netfs_unbuffered_write_done(struct netfs_io_request *wreq)
+ 	if (wreq->transferred)
+ 		netfs_update_i_size(ictx, &ictx->inode, wreq->start, wreq->transferred);
+ 
+-	if (wreq->origin == NETFS_DIO_WRITE &&
+-	    wreq->mapping->nrpages) {
++	if (wreq->transferred && wreq->mapping->nrpages) {
+ 		/* mmap may have got underfoot and we may now have folios
+ 		 * locally covering the region we just wrote.  Attempt to
+ 		 * discard the folios, but leave in place any modified locally.
+-- 
+2.56.1
+
