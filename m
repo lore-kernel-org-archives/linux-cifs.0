@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797089982;
-	b=1DOMN584H8HIA3nhtRt8JMzG2hjQmYNPeIJZ1LdcgIry9at5ejSQCIfKAZULM51j4b4B
-	 kqnqUSKJG0tULObYRgLpoaRPi3H9ORT2fJtxbbbQXj8nvY+J+YIGr/tUscYSJhvAHYCSx
-	 0HtSSo7cAGs4+r46B+gHaSHRUMb6PznSkn4klxaBVwFO5AkqRuHxMhyawvzc3kGA57PYD
-	 V+TmxsTJzAzoIySO4jefkDVkZjjsh9CbNgA27zwX/j9UHYhdKn6eP5Ng8a3mV4LVElKgj
-	 sBJymmNrE8WLcGotTje+Kyh6HsO9iEf9KmzusovBdEB0+I4BUWB5AHInsmp2s0pxF7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089982;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
-	b=2zldJHChJMrc69Yk49lSwOYkv+ygGzLQZLe51mEcDUZoq6C9CIYj/vvLaqgyZf0+UGj6
-	 M+C7qSb4Cvo0mOareOO/UZ6ZBYL9ZU85W1qfxDXzAwk6cm9V79vsqhjUsHJNfBeXI/NXx
-	 AP6BNfR/QJagSTsCfl9Oua9zJid/iEh9k314haHuJpNroCqFPEp+K4H1JkZIdJu6H0EOm
-	 RJ9CXyJQNZmjAJ67XiIEfzddwefcjFi1O9DLOSi7SEnmIa+aqDWZncVy1l19KFETJKmSr
-	 pH+dEw/HomaIvxyrOS2n6voi18fldO5jyS6CCha1JG1Jhpplg21xwuW0ljQMdoVhd/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797090066;
+	b=0G3XkTaTfir4EnBNCBuKoS07F2CUWleWyoh3BoEphq3WQfJ8pZX/pswUTV5te0AdJhL2
+	 Gs/wVO6Cu7I+hxUJRr9fEk4049U7b8SNtNnfll36+21Tgy42iShtg6HojxyoD39oX8E0X
+	 EpUzvgLXwmBLXaw/lqJ4208TCJZzPkL2fc8gY2mtawj/raY51WkewwGpF/gV7DHw7aS2k
+	 oZ03lYbTyfCEzvbj9aSFUcsh5pmDkXJOyyXeSLCsN9egGTVzzzkEcBJYsvNLfpiF7adO6
+	 f7+faQDWnYgM54KQha9uLNuUF7VmNK88v3lGz/5wRz8JBYJ3EP075S2H7eFIYXhOGJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090066;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xoi4GTwWtGT+5Ik+qsn528Dq5QcVKdhTWObrrFRG7f8=;
+	b=j99YjXzboRBOlPPoIF0HQI5K7/HJKFV68z3sJEE8KBZOYPG9V/JAQLMWlsPZ4jMMRb5f
+	 wX36/xE4Nb/y3NoJroJ7Vybl95Vdou8oFZyWlxrwaR6lHgDThB0KopzvajalxWC6YFXH5
+	 JRrQ6IF1UHP2AxxOcXz9ln6waEs8+2MxlPiNTdFER+8aODDptUCTADsUHbXIvkqM8Cbux
+	 Tm6UmK7uQ80U7tg/6fWuj2afnB0iPULmPQO5ByP/g7LB41kY/syqrrKUf9aIhLX7KL5eu
+	 mTnEnQPLaMLNqfTBqm9KQqOoEmtn9pTnuFVzNqktf+TvjJ1VJXSvqCUEAQSDBtkMXRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMdLKIdL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51B4606A32E
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A51B4606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A0C606A31D
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2112539a12.0
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 07:39:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797089980; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ByS0TpoDk4WJuRiG3r6DF2+pvhgjGPscTMC7PiqeqEVUL1NNUdAfNSVsCURTgCviSv
-         o2eqP32rJ3T0ZH6IwwYIxY9B+xwaRIXjiFXVnoIcfUbSjXcjy1mjR+QA+Q9Kf288QwgZ
-         ZcDbEyIRc8ZjGtDpazx0GUBvB0pvsA3VMWQnWgUyIyeWNMj0v8S0RoAc0et/bUv4Ldkj
-         4i6/SgLxcl/YwGQjgLZ1DYSTXp4X2YSRY7hldjIdC0JfWqB0AYNQFcveebqwAZfKLHZd
-         lalvYaoiWieBGafh0v7s3iN4M9esRwRNFARKa3L3DsQ7on7mpPoGNco+BfMyHDZ/Qk0o
-         viTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
-        fh=ILYLOMLY0n8ZdnV/7c4pZPM4EuK6ovWNCN4WE+5Spu8=;
-        b=hWSsckbfKAO5Gpd3Da7ZDV4ASuSy0kfKY3LYSxcHCvLlFZ0J4RE41M+7K9ZOOPczCx
-         wR2mLC925OCeS4GQii1B7/MBSYRKrPrdG8ZviPzNx7/9j5mmzDc3ZoDEyd0wBeyeyfZb
-         qRC6qhFlW9Qr9K8FE6RF6WoSGroIL+Kia4OQH7px9m255ysWthkYOM5wepXJamZs/+mx
-         ewRUYArueaPln8KLvVrTDo7gHXd+/Hm+TUZQx+L4p/NCSPdR670exxTWvCXsrk1ZpdZV
-         F97xbb6aWtu49s9wyo8o8d2ZVUozIFrOicN1TztcOg5F/QtiK/sK7AeJm7ZitAKZjCGL
-         DLYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089980; x=1797694780; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
-        b=osxtUmCacBF7j5C1iX395DDrsb1tAMDlfBf1o6Q9AYTzTURfVo34j7CJHtvReAZvTI
-         jDuTAEqbMt7cvD00R/Jx2gewGrHi6ZRJj2aU/wkuZApjasfBJWzLR4mC5kXfeNYNCX9P
-         4pxkduzOqn4vIeV4UaRuxti3pXibp0c6serTaxGtrRc4hdOszaPgXYgxLLCQIKRclAiW
-         aJvrByI/y3sX8LPhje4/mikOM1cl5DNmq7IxI+RCOfEDs96VApSjrs9a+IAbaAMU0QGU
-         g9Nh7w/fPrxZsXOC0p/+R+nULYq2yhgmWvqRZCG6T6zL4fB+MgxGUG4MZrFCBH5rSv2u
-         4fFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089980; x=1797694780;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
-        b=YAFKCm9mXX0GcCEvIJzA2Fuinb5znuh9OU4qub+gtO3GP26g3Be92iX6EMp3RtaLgl
-         umQ/Y1Lg8Ru71SqUnl13yg0XMBl3mQjjhuhKRlUiTzaezhXqrUmHErHDyglBlueQGjye
-         /nSqWHdaiH4QiU05lu0UNCSn8u54ANdWtKMkXNmGRozgukAg6nT1JqJcCkDXUnNys5ac
-         wCrIENnnAV7TLF0tWhkM1KR/6v7+qmGU3pFMfK0cdrpH+yq6UbAvqRSMPSofHTUcBS3X
-         j1XM08EzyKd/0Sk8e4fuAQu95jkhp550jYjF9WjOqLn18KVhdTJ4KF30jvWAdYJO05VB
-         aj0A==
-X-Forwarded-Encrypted: i=1; AL+hErFuHlf6PY3nKjnbZeuya2ywxpe5cTnya++Cbmw3gA9adojj/uWGPjTofUDQbSTdiGyLwykCskLcl/LQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5DIwNtkW/qYJHSdYJmOy3a1LamOdlZm758EtKeXsgGsYmVwoz
-	rXJGCBGfsJeSQnmfW5t07bE3spq6Jzq7O4YYxv/SbbfI3MUrWdi1lVYQ+o3soO8sznFYdVN5kig
-	jGModIYZZceMXb13kAOcZL4mvVZsxWZA=
-X-Gm-Gg: AZFdTZd0QRgIOE6GxdLO1/U0gzziLTah5yxCgIsY4Lnxo3ii8k5p5/f1rtWNx7A2kDw
-	F7DhNWcD4epLcflS69EWTKhCewtlK4NvsL+2J6twlWXarW1R5EYZzgQjcyoHMf7aOYn0NgQuFav
-	MxsN56vuCvdY751s7GxcuYSVyWViqCcME0VMJR0wNBd6/e7OBFrVKDcLlL7qsApkO/PPbx1z4Uy
-	g9Ji5BwfGRICJpRYoLC7rpLIwtQYlG27btWb/hCqvVIWQwatxVsD9XQmx7ARcWEsUxttzhmw4ac
-	HQ0qckH5ieEHQuUlxgFmdQ/+xrJAINFHfB2tC7PKshFD12BBziTCrgCf3X/jlXv56AIHKqB8Wr4
-	Jo1B5D3GR/CPnp+mTTLnvYp+zG7ExlkofXp03EnmPZp2CxU3fo51dfXaWVwDOQbrGFdvXag==
-X-Received: by 2002:a05:6402:2403:b0:6c2:ff6c:9377 with SMTP id
- 4fb4d7f45d1cf-6c36c194ffcmr868248a12.17.1797089979914; Sat, 12 Dec 2026
- 07:39:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMdLKIdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819A91F00936;
+	Sat, 12 Dec 2026 15:41:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797090065;
+	bh=xoi4GTwWtGT+5Ik+qsn528Dq5QcVKdhTWObrrFRG7f8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=VMdLKIdL9MyWU79xr8Pa0/5gFsA8Z8UKCUtsUBt2Txm59JhAoH44Lu/pil2XzqCsJ
+	 sB6bh2ONppLOexuluQLD/yaU/t9tL+AtwLV0RI6mUcIR2wfYgVi86lh72RbQuNivZk
+	 DHfc9dbShPnj2NKBiWvu4Z9L1u3k3/uE+lzpA+HYd5BOlTmbQEJoMZqDij7cQwwvfr
+	 t7Nu6uYhQtnDvGLOrbJyqRfp3iTWnwNGqnARpMbswLVBBqCesnV5Yg26dtbbvYLvD6
+	 nWsoaw/x07ZdNAjbNq2BMsl7jTR3m+/IOikbrusMHfs+U6FD5tGA0eHqzLC1bjAXuy
+	 XLDerbjCiT6cQ==
+Message-ID: <sashiko-outbox-265748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 11/12] smb: client: drop the byte-range lock if the
+ VFS rejects it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261212150610.1422288-12-pc@manguebit.org>
+References: <20261212150610.1422288-1-pc@manguebit.org>
+ <20261212150610.1422288-12-pc@manguebit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -104,125 +60,309 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143951.211723-1-koray.fra@gmail.com> <20261209143951.211723-10-koray.fra@gmail.com>
-In-Reply-To: <20261209143951.211723-10-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 16:39:28 +0100
-X-Gm-Features: Aa3M54qjrbY4kMtXsgksW5Ri0swhuUFuHNuO9fE_0_OODls1EsENC--EpKCVesM
-Message-ID: <CAOQ4uxg6H4b9AHLbQ9vRGOxS=E5hR9ciFrp1f7KJRYP4dQ82Ag@mail.gmail.com>
-Subject: Re: [PATCH v8 09/12] fs: advertise COMPR/ENCRYPT xflags in file_getattr()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 15:41:05 +0000
 
-On Wed, Dec 9, 2026 at 3:40=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
-> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
-> advertise them too, in preparation for upgrading ntfs to the masks
-> API ([1] and newer versions).
->
-> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
-> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
-> following the FS_XFLAG_CASEFOLD example.
->
-> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
-> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
-> FSX_COMMON, following the FS_XFLAG_VERITY example.
->
-> Since during FS_IOC_FSSETXATTR and file_setattr() (with or without masks)
-> the VFS strips FS_XFLAG_ENCRYPT and FS_ENCRYPT_FL (because they're in
-> FSX_RDONLY_MASK and FS_COMMON_FL), ntfs sees this as a change on already
-> encrypted files and rejects the operation. Fix this by checking for
-> fa->flags_valid. (This doesn't happen with COMPR because it's preserved
-> by not being in COMMON).
->
-> Also add FS_XFLAG_COMPR in cifs' cifs_fileattr_get() so it is reported.
->
-> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
-/ [1]
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
-> v7 changes:
-> - add FS_XFLAG_COMPR to cifs_fileattr_get();
-> - correct commit message for fa->flags ntfs fix.
-> - (drop RVB because of these changes)
->
-> v6 changes:
-> - remove ",ntfs" from title.
->
->  fs/file_attr.c           | 8 ++++++++
->  fs/ntfs/file.c           | 3 ++-
->  fs/smb/client/cifsfs.c   | 4 +++-
->  include/linux/fileattr.h | 9 +++++----
->  include/uapi/linux/fs.h  | 2 ++
->  5 files changed, 20 insertions(+), 6 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index a56363299b57..42abed47e1ec 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
-flags)
->                 fa->flags |=3D FS_VERITY_FL;
->         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
->                 fa->flags |=3D FS_CASEFOLD_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
-> +               fa->flags |=3D FS_COMPR_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
-> +               fa->flags |=3D FS_ENCRYPT_FL;
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] smb: client: cifs_lock_remove() drops lock tracking on any
+  -EIO error
+- [Medium] smb: client: expired rejected locks never pruned and keep
+  oplocks disabled
+- [Medium] smb: client: cifs_lock_find_rejected() ignores
+  cfile->invalidHandle
+- [Medium] smb: client: race between lock push epoch stamping and
+  cifs_reopen_file()
+- [Medium] smb: client: cifs_lock_send() holds exclusive fh_mutex across
+  lock RPCs
+--
+
+commit e77ff20392af70fc529b2f9bf2e17b7cc904efa6
+Author: Paulo Alcantara <pc@manguebit.org>
+
+smb: client: drop the byte-range lock if the VFS rejects it
+
+This commit removes the local lock entry and unlocks the range on the server
+when locks_lock_file_wait() fails in cifs_setlk(), tracking open generations
+so that unlocks only target the open holding the lock.
+
+> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+> index 9122ade0c707a..1e26c19b59618 100644
+> --- a/fs/smb/client/file.c
+> +++ b/fs/smb/client/file.c
+
+[ ... ]
+
+> @@ -2383,6 +2395,23 @@ static void cifs_lock_settle(struct cifsFileInfo *=
+cfile,
+>  		kfree(lock);
 >  }
->  EXPORT_SYMBOL(fileattr_fill_xflags);
->
-> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags)
->                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
->         if (fa->flags & FS_CASEFOLD_FL)
->                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
-> +       if (fa->flags & FS_COMPR_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
-> +       if (fa->flags & FS_ENCRYPT_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+> =20
+> +static struct cifsLockInfo *cifs_lock_find_rejected(struct cifsFileInfo =
+*cfile,
+> +						    struct cifsLockInfo *lock)
+> +{
+> +	struct cifsLockInfo *li;
+> +
+> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
+> +		if (li->rejected && li->owner =3D=3D lock->owner &&
+> +		    !((li->flags ^ lock->flags) &
+> +		      (FL_POSIX | FL_FLOCK | FL_OFDLCK)) &&
+> +		    li->offset =3D=3D lock->offset &&
+> +		    li->length =3D=3D lock->length && li->type =3D=3D lock->type &&
+> +		    cifs_lock_held(cfile, li))
+> +			return li;
+> +	}
+> +	return NULL;
+> +}
+
+[ ... ]
+
+> @@ -2402,6 +2431,17 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struc=
+t cifsLockInfo *lock,
+>  	exist =3D false;
+>  	cifs_down_write(&cinode->lock_sem);
+> =20
+> +	old =3D cifs_lock_find_rejected(cfile, lock);
+> +	if (old) {
+> +		lock->pid =3D old->pid;
+> +		lock->epoch =3D old->epoch;
+> +		list_replace(&old->llist, &lock->llist);
+> +		cifs_del_lock_waiters(old);
+> +		up_write(&cinode->lock_sem);
+> +		kfree(old);
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Can cifs_lock_find_rejected() match a rejected lock after the handle has be=
+en
+invalidated?
+
+If cifs_lock_release() fails while cfile->invalidHandle is true (for example
+when CIFS_REOPEN_NOWAIT fails during reconnect), cifs_lock_remove() keeps t=
+he
+entry as rejected with li->epoch still equal to cfile->lock_epoch.  If the
+same owner then retries the lock before cfile is reopened, cifs_lock_add_if=
+()
+returns 0 and cifs_setlk() grants the lock locally without contacting the
+server, even though the server may have already closed the handle and dropp=
+ed
+the lock.
+
+On non-persistent mounts where idle invalidated handles are not automatical=
+ly
+reopened, cfile->lock_epoch also stays unchanged, so overlapping locks from
+other owners or handles fail with -EACCES or poll msleep_interruptible()
+indefinitely until I/O reopens cfile or it is closed.
+
+[ ... ]
+
+> @@ -2439,15 +2484,27 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, stru=
+ct cifsLockInfo *lock,
+>  	return rc;
 >  }
->  EXPORT_SYMBOL(fileattr_fill_flags);
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 50be49f4c913..7882e256133e 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -227,7 +227,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
-struct dentry *dentry,
->                 readonly |=3D FS_COMPR_FL;
->         if (NInoEncrypted(ni))
->                 readonly |=3D FS_ENCRYPT_FL;
-> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
-> +       if (fa->flags_valid &&
-> +           ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
->                 return -EOPNOTSUPP;
->         allowed |=3D readonly;
->
+> =20
+> +static int cifs_lock_send(struct cifsFileInfo *cfile,
+> +			  struct cifsLockInfo *lock, unsigned int xid,
+> +			  unsigned int *epoch)
+> +{
+> +	struct TCP_Server_Info *server;
+> +
+> +	server =3D tlink_tcon(cfile->tlink)->ses->server;
+> +	guard(mutex)(&cfile->fh_mutex);
+> +	*epoch =3D cfile->lock_epoch;
+> +	return server->ops->mand_lock(xid, cfile, lock->offset, lock->length,
+> +				      lock->type, 1, 0, false);
+> +}
 
-I included this patch in my prep series [1].
-After some simplifications of the api, it becomes very simple and boring
-as it should be, without any of these hacks.
+[Severity: Medium]
+Does holding cfile->fh_mutex exclusively across mand_lock() serialize
+concurrent lock RPCs and stall handle reopens?
 
-Thanks,
-Amir.
+The VFS calls cifs_lock() without per-file serialization, so concurrent
+non-overlapping lock requests on a shared struct file when brlocks are not
+cached now block behind each other for full network round-trips, reconnect
+waits, and replay backoffs inside smb2_lockv().  At the same time,
+cifs_reopen_writeback() and cifs_reopen_persistent_handles() use
+mutex_trylock() on fh_mutex and defer with -EAGAIN whenever a lock RPC is in
+flight.
 
-[1] https://github.com/amir73il/linux/commits/fileattr-fixes
+Since cifs_lock_send() only reads cfile->lock_epoch and cfile->fid, using an
+rw_semaphore for fh_mutex and taking a read lock here would still exclude
+reopens without serializing concurrent lock RPCs.
+
+[ ... ]
+
+> +static void cifs_lock_remove(struct cifsFileInfo *cfile, u64 id)
+> +{
+> +	struct cifsInodeInfo *cinode =3D CIFS_I(d_inode(cfile->dentry));
+> +	struct cifsLockInfo *li;
+> +	unsigned int xid;
+> +	int rc =3D 0;
+> +
+> +	xid =3D get_xid();
+> +	cifs_down_write(&cinode->lock_sem);
+> +	li =3D cifs_lock_find(cfile, id);
+> +	if (li && cifs_lock_held(cfile, li)) {
+> +		if (lock_range_stacked(cfile, li)) {
+> +			rc =3D -EBUSY;
+> +		} else {
+> +			li->pending =3D true;
+> +			up_write(&cinode->lock_sem);
+> +			rc =3D cifs_lock_release(cfile, li, xid);
+> +			cifs_down_write(&cinode->lock_sem);
+> +			if (rc =3D=3D -EIO || rc =3D=3D -ENOLCK)
+> +				rc =3D 0;
+> +		}
+> +	}
+
+[Severity: Medium]
+Should cifs_lock_remove() treat every -EIO from cifs_lock_release() as
+range-not-locked?
+
+While SMB2 maps STATUS_RANGE_NOT_LOCKED to -EIO, map_smb2_to_linux_error()
+also returns -EIO as the default fallback for unmapped server statuses and
+client-side transport errors.  On SMB1, ERRnotlocked maps exclusively to
+-ENOLCK, so -EIO is always a transport or server error.
+
+Converting an unrelated -EIO to 0 deletes the local entry while the server
+still holds the lock, leaving an untracked mandatory lock that local confli=
+ct
+checks miss and that the owner can no longer unlock or reclaim until the
+handle closes or freshly reopens.
+
+> +	if (li && rc) {
+> +		li->pending =3D false;
+> +		li->rejected =3D true;
+> +		cifs_del_lock_waiters(li);
+> +	} else if (li) {
+> +		list_del(&li->llist);
+> +		cifs_del_lock_waiters(li);
+> +		kfree(li);
+> +	}
+> +	up_write(&cinode->lock_sem);
+> +	free_xid(xid);
+> +}
+
+[Severity: Medium]
+Can expired rejected locks linger on cfile->llist->locks and keep read
+oplocks disabled?
+
+After a fresh reopen bumps cfile->lock_epoch, rejected entries from an older
+epoch are skipped by conflict checks, lock pushes, and
+cifs_lock_find_rejected(), and are never pruned until file close (since the
+failed lock request gives userspace no reason to unlock the range).  This
+also happens immediately here if a concurrent fresh reopen advances
+cfile->lock_epoch while cinode->lock_sem is dropped, because the check after
+reacquiring lock_sem does not re-verify cifs_lock_held(cfile, li).
+
+Because cifs_has_mand_locks() only checks !list_empty(&cur->locks), any
+expired rejected entry forces cifs_new_fileinfo(), cifs_reopen_file(), and
+cifs_oplock_break() to strip read oplocks to None for the remaining lifetime
+of cfile, and expired entries accumulate on the list.
+
+[ ... ]
+
+> diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
+> index 12027931c0c8a..0684055ef3968 100644
+> --- a/fs/smb/client/smb2file.c
+> +++ b/fs/smb/client/smb2file.c
+
+[ ... ]
+
+> @@ -390,20 +391,34 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struc=
+t file_lock *flock,
+>  	return rc;
+>  }
+> =20
+> +static void smb2_locks_pushed(struct cifsFileInfo *cfile,
+> +			      struct cifsLockInfo *li, unsigned int num)
+> +{
+> +	unsigned int epoch =3D READ_ONCE(cfile->lock_epoch);
+> +
+> +	for (; num; li =3D list_prev_entry(li, llist)) {
+> +		if (li->pending || li->rejected)
+> +			continue;
+> +		WRITE_ONCE(li->epoch, epoch);
+> +		num--;
+> +	}
+> +}
+> +
+>  static int
+>  smb2_push_mand_fdlocks(struct cifs_fid_locks *fdlocks, const unsigned in=
+t xid,
+>  		       struct smb2_lock_element *buf, unsigned int max_num)
+>  {
+>  	int rc =3D 0, stored_rc;
+>  	struct cifsFileInfo *cfile =3D fdlocks->cfile;
+> -	struct cifsLockInfo *li;
+> +	struct cifsLockInfo *li, *last;
+>  	unsigned int num =3D 0;
+>  	struct smb2_lock_element *cur =3D buf;
+>  	struct cifs_tcon *tcon =3D tlink_tcon(cfile->tlink);
+> =20
+>  	list_for_each_entry(li, &fdlocks->locks, llist) {
+> -		if (li->pending)
+> +		if (li->pending || li->rejected)
+>  			continue;
+> +		last =3D li;
+>  		cur->Length =3D cpu_to_le64(li->length);
+>  		cur->Offset =3D cpu_to_le64(li->offset);
+>  		cur->Flags =3D cpu_to_le32(li->type |
+> @@ -415,6 +430,8 @@ smb2_push_mand_fdlocks(struct cifs_fid_locks *fdlocks=
+, const unsigned int xid,
+>  					       current->tgid, num, buf);
+>  			if (stored_rc)
+>  				rc =3D stored_rc;
+> +			else
+> +				smb2_locks_pushed(cfile, last, num);
+>  			cur =3D buf;
+>  			num =3D 0;
+>  		} else
+> @@ -427,6 +444,8 @@ smb2_push_mand_fdlocks(struct cifs_fid_locks *fdlocks=
+, const unsigned int xid,
+>  				       current->tgid, num, buf);
+>  		if (stored_rc)
+>  			rc =3D stored_rc;
+> +		else
+> +			smb2_locks_pushed(cfile, last, num);
+>  	}
+> =20
+>  	return rc;
+
+[Severity: Medium]
+Can smb2_locks_pushed() stamp locks pushed on an old handle with a newer
+open's lock_epoch?
+
+Unlike cifs_lock_send(), smb2_push_mand_fdlocks() calls smb2_lockv() without
+holding cfile->fh_mutex and reads cfile->lock_epoch only after the RPC
+returns.  cifs_reopen_file() updates cfile->fid and bumps cfile->lock_epoch
+under fh_mutex without holding cinode->lock_sem:
+
+CPU0                              CPU1
+smb2_push_mand_fdlocks()
+  smb2_lockv(...)  /* epoch E */
+                                  cifs_reopen_file()
+                                    lock(&cfile->fh_mutex)
+                                    ... fresh open ...
+                                    cfile->lock_epoch =3D E + 1
+                                    unlock(&cfile->fh_mutex)
+  smb2_locks_pushed()
+    epoch =3D cfile->lock_epoch     <-- reads E + 1
+    li->epoch =3D epoch             <-- stamps old lock with E + 1
+
+If the new handle does not hold those locks (for instance because
+cifs_relock_file() failed or skipped pushing when can_cache_brlcks was set),
+cifs_lock_held() falsely returns true for epoch E + 1.  A later
+cifs_lock_remove() can then send a spurious unlock on the new handle or keep
+a non-existent lock as rejected, blocking future overlapping locks and I/O
+until another fresh reopen.  cifs_push_mandatory_locks() and
+cifs_locks_pushed() in fs/smb/client/file.c have the same race.
+
+Holding cfile->fh_mutex across the batch lock RPC and epoch snapshot
+(respecting the cinode->lock_sem -> cfile->fh_mutex order) would keep the
+handle and epoch consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212150610.1422=
+288-1-pc@manguebit.org?part=3D11
