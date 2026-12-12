@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098859;
-	b=m6GbrTzXmRqDSavD6MKbnySEyWcUO/pM5WFDjoIt1OpmKezmPBcZSUe0/ampd/5NhgHY
-	 9wd4KSR2TzSY1uQnVdkCnguGF4zX1Z6ra55ebRXWD33Vso4NLpsRZpMiYkN03+2wVE+Kj
-	 yj6jRYzuMVDbVe6EECA/Wx/uumw272I0UKqUbLXQTCh999JFzG4D3LS4rzDNpKwYTiosY
-	 drCnPq0gd1FNjZ9xxILGTkog/fNNbzio8qfCHEf4e5kMBv6NlpW/XlqvK0FRgiKi9CfKX
-	 6CMnnkF7bHMb5UNKBIkwGFWIGw2wDFzsE69vFbZ4JkCg9r1FpkNc2hUxEhuUIdMnI5w==
+	t=1797099124;
+	b=BmVcfpfLcjdTGpEZ53NlkWo0WxZsu5MhzpbksZX+sIDF7uFkt5mP2lW9FWZDmLKo4Sfn
+	 S9Vryu4Hh40v1TeZN0wbgv0TtUZxk7oWea2/kVBnkcgrc1Q29NgLCINupuMUBw+l7597q
+	 kowX/jX/neVwoIQQcYeLhSe1vVi4WxUIvzICStJ0+Vp54XK4lq+yxhBE6wUm0F3C38Gsr
+	 +jt5YxYnfziv0ioXDPS0nhoU2ZbJUCo3xzMHUYdIDWFNW9ySwV4ull2Cnzh6kGS7O+hZh
+	 ZHMkXerJ8F01+nuG3IYZ69mewAejBAlhunpWqmzU6kyZocas2ibifRqi+1LZrcARqGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099124;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f9IG6pU1d3/Rk4O6W9ZQUbebgkxd6U0B9xDQTQRadgI=;
-	b=QixLHTSfdIpYZClHpuIf8ZMYsDsacsPSiqkFg0eqRDOorzX2som3GQp2yaDhnUuvKZA5
-	 mAIj6NqMfFhwHzlUmU0Jgpid1fZMt8X8B4cToi08KGJ3d97Pw0Fw7ncb6ja/YO24SPLXR
-	 bv2JRxU1c6ZElx4YwQzEYu4Ft/swtqzKTCK4dE1tshAMkx5v+AK8UdhXc3wDOIp72+kjz
-	 gXZlvZo+5CgtBTK4f3R3RgOBtS8z5yq5srEwskTkgYwmTwN/gq4IOOCtXjuahLCtXrlEZ
-	 1G2I5stGF613q0hcdgbbjFz4VEHf+S5xIDQNMVjz6GVRhGZ2aerAVWSvHxiaaCFq+8w==
+	bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
+	b=Z12eV07DcsL/Mb61oyZSK5Xjr7dCtyhk547cfLRs13c7ZwOb7fsEinc3kELNJmg0Ck+X
+	 APbYCoJajZ9E6jaZJgD5z0TqkegWKTNvAQmuKFN0ZLGKWoszfzlc5Ksa9yNy45ZNh5m0/
+	 gc4z0K+KVzsEGLzBCg1diw9XlIqO6UZuWTN0xa3pDEc2jwqFeoBqfk19watacCjD9g0ZV
+	 Hl+Vn5gVnwDK2DGFZAgPTTbLx7NlpLUsxOD9FyueIGrOh29Bb351ch5/L579FHxTc1eph
+	 Nu7JY+FFAoCmEt0CwBErACdw7agwVxgEu0YcNDEXQW56uuU3S8udh5IRie5SXDDWYBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcrmEFlA;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxCSd2yR;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E70606A325
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E70606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C973606A31D
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:12:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C973606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcrmEFlA
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso970314a91.2
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 10:07:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxCSd2yR
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f49818eabfso9936875ad.0
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 10:12:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797098858; x=1797703658; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797099122; x=1797703922; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f9IG6pU1d3/Rk4O6W9ZQUbebgkxd6U0B9xDQTQRadgI=;
-        b=dcrmEFlA02qhGNyEIaLFZd51cRM8haWRXkfXt12IBHVL37cmaWYDbydh8fZUmcwioa
-         Fe94RrAzsXa4p+n0uXpKsCn5ZFQu5cHlowIogiy49Rh4HP8sRJCyimZR9ob6noo8pXDp
-         5azPJxKoMTBiZPs1tNutj8SIGMGLLAqdDiwj0nApmtY+BDgqILluk2G2EC6wEA07tm9X
-         /7KJWXFXv0sLd9bU93yke+3kOkOGVa/dORHchZiYjc3lPp6pN9ENxVqUAQvl3qZ6TrZ+
-         7C8qwGTXNIrReTh8ONL+dG3gXdEFdlQaT5UpF/0zdDUVh5OvGanuRwRzfdpk0e4BTiD6
-         DMEA==
+        bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
+        b=xxCSd2yRgrnQWrNoS6ANOHN+eTmWKd7Cxeu7qkwFy1TpUo7ojz/TsjLaq4UXnqBuBU
+         QlpDzMtWIlQSe73EnyAu6GbGEmfXQM+y/5FY/HK/iBf9IypeMCoevZyC54+q3bTYFnFV
+         S2i9c/seMsoEdIy2RXQB8O7uwPu44rghdZq7SXZVNKu7UFWuiAEsUtajFl0Fd8uVZURK
+         nB2X98bGo+KpTIA93pnUiXnI+O9JC6Rk75rLeL7QVBSSc3mT9rYuhUl5wj5+JCTJOrsR
+         hnXWEJ7pKtrmgFiZXW5yO8hjaZKBBMz43/hQ2ZSvjLdmk5TRAjdfgMnFna/iP52F1KiS
+         /xOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098858; x=1797703658;
+        d=1e100.net; s=20260707; t=1797099122; x=1797703922;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f9IG6pU1d3/Rk4O6W9ZQUbebgkxd6U0B9xDQTQRadgI=;
-        b=sclLX3y2FUoMEE9tb0gUecGY4uo5RkW5Vor6TQ3XaQ4/f+gRL8+phFs5GvuIDXWAgx
-         /MB+lzFhYDeXRLKY2GhCa1ZRJcPFYFdaQm4O8IzPMf8HxLvXlnagEPhmNVLq3wZGE0Fe
-         Qx2bcgF7aK1e67UgLWlvVOiKW9YvCKPenSC/JLJ3OZK2kV+JIvkWxEr67MBphXev7vml
-         n88w6IWqDYRhcm5mD3vHmEFBO8Z3OSO4OoxMxIxdbVtLkbq1bwR+Q7crkkO+XrlNZOFN
-         2ips2tXIyKFOkp7L/8ToRmRzIMV5aRZi10i6vuN3lFo6iOlobPk+5rxetCb2Rv0aT4Z/
-         6Eqw==
-X-Forwarded-Encrypted: i=1; AL+hErEyVvPhcW/JFJPckXPfO0FWS/Jsy278MG9/XFTjgWiZku1OCB9b5rXl+h2arWO0QS3Nva+UhwWjhF87@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2bICEp3B7J2G76OnpnIKKYpUVU6zF7F4/G4ol34QHnvnjzeLH
-	NsmgyjnvLm3IgfOdtNotowJ6RIKFYYPpu5k1lHnfQoFrCXtPjk1Ud9r4
-X-Gm-Gg: AZFdTZcusT0W7wLdqsmYYO2S0fJ3d2b6ujOrnImXXRTZqvEK75gYi10oNh2OrMKLvL/
-	sineyU9XL6eupaCRI2C1eKqftGXENAAQadN3JJlA9Sx6bMdHYba8gpTTUsLvz+Y7JnNqVTK+pCS
-	QKI+xrX5bM1gXCMOcVx4PE2Rb0aLl46XQsTMoZksZv8H3eqHlt50l2puLhnnZounyMTLoAAzPji
-	zSwZWBUxKsdzApwd7bOZmAYecozsJILyvpSwOMyfbSysmpA2Xp+cplvwAomSAPL0zMOIZ2xT5Go
-	mpnBl24o4sYPqoTWvQm3OXSulYmtAEHFq+BuKTRPrNSb4ao2UL+9hIpJ16qJjwuugOrvF1fxAK+
-	ZcDT4/fRCarppFjGFSOLHMfasi6txOOg8IwMCTXIlKFk428sOKz2wQq2ptfyU+vh6SMgjX3htZr
-	g7EQdzvyTKGHtBp5ql2ociOJIaaGkXSTWpBmXZEFsDtJMUxXBhBXmuQhRD6O4J6YV5nwKHp8uPE
-	5GYkcbfI9+vDxg5IM23XSrYVRJ4gbFoKRbZ+zof4B6DRT2wVRmuHlYWojYgTCrV+UXferTKTHI7
-	U69SfulFUSU12naE2mdbjeXMDHTZ5I94iMCeaG2Rxc5CpJEIbOUEfZiV15kSGs65o0POHNSGV3k
-	nK3hkSGaFsLLLC0xDqyJlt8fhBs6FxWhPif/PzWmOHcaG8KIZMIA1jtk=
-X-Received: by 2002:a17:90b:3ece:b0:3b4:1997:3495 with SMTP id 98e67ed59e1d1-3b8e0723b06mr1858403a91.57.1797098858230;
-        Sat, 12 Dec 2026 10:07:38 -0800 (PST)
+        bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
+        b=FiAif4rF0O7hHol/nnoK5ZsUuKjK5/2kxJYuTVwo3vGaSNsSP6HxwcBT5ebf27nLr0
+         KFVZfh2ioBigLfGJGtPyUkipSQ/WEUndpFXDVFrS0LzNyhnTmMR/PIlsXo0jhwrl/WqZ
+         MKigjVXZfXOM1ujTi5CKChJFTjq5LFWuHDWYiq9KfUvE9DWRVAqmQtdSmd6SGhQ1yrLz
+         Ru1yk4jmyPuj+xRYsyIjJ5hdNPd1WIQ5LyzETWqAOVMql8rrQfZdNH3nQ+Q+a+AivDZU
+         B4V6INIQqFaGKKXou20i3WdRmWHPCVFQQCANSD1ffnvOcDssRzTMD5CwSmITUxkBokMn
+         dIQw==
+X-Forwarded-Encrypted: i=1; AL+hErHbPAT1p9yPsPTiKlR+ulN9qKkqVKVfatUtPeTANfg0nz2wF/05Aby3/DSyG/2BaJI2ZvA1La+w2E8s@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOo0RTmhBkOZWwJ4cH+U9tl2oufr2H+74T09zxt+LhltqZEInh
+	zoW9JhHc7WwemwZIHLGiravFU0mxDHFZkOZ5MQ+UQ7oDE2b4Cgj/NQcw
+X-Gm-Gg: AZFdTZcS9wlkKuQ6htvobwofN0sYlbyfuidCRw/kl/YKshf16rsdE7agkngeg3PjBUY
+	EoVsFM+1FyGPl7swIGCzhqneUzplv0+DP3awOiEjUxXSsqJZy8wMbu4iXI+Ti+iHjSNGZaman26
+	nseU8x9gPbkbsyiRUBK+N/J6dSwhOx4hw2Gmv6/zbNN/oGHFFnAoDQOyteM5vDvHuVniyl5YL8O
+	TMQexJ9HhZoZbbj84lx5ffm5+voRJsE82wNYmEaLRHHQSEyol9RVtNZpR4V1RLRLo5NKcibUDx7
+	YlGoWenp/Y2xTxFzRQZ64bMmSgSAQOmQFp4Gjc6YgV4HMKYhO5dVBrW0k16Nexw7sWBzylpqczj
+	YiSxA5qIVk43z9N01dueC29rPlRNbnObu7/Td3hop9rH1WVRvr+19S8aR2GfzpLDaChbfp1Jn3e
+	Gs1jDDPo0rV3rIr/6/pgSZmv+Uzcvk9uNg4sooMtHYBf7kdSQhgm1NC3Fg91CtRkMgHpaenNGdf
+	KTofU4A+CM1F09VTS/bQ6QqBqnz53TNSRV9YToI3hbqbmTH29uzjTVyRHKmyRDFry5ec5VxH4Cq
+	hw50GTyn9Napp6E6AWL41MO8dspbP7FpVLjGyXwV7HntIBpx2KGW6W7nb0D6P62BNKIjmZZ+tkm
+	j89jHCwTwpgVCi7sSBNtHLNsf07xu8DUdpIw6U53ZKzTu03FQIDCPPZs=
+X-Received: by 2002:a17:90b:558b:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b8e9fdd1c6mr1158490a91.12.1797099122280;
+        Sat, 12 Dec 2026 10:12:02 -0800 (PST)
 Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm9084028a91.12.2026.12.12.10.07.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf507f8esm9175834a91.14.2026.12.12.10.11.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:07:37 -0800 (PST)
+        Sat, 12 Dec 2026 10:12:00 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: stable@vger.kernel.org
-Cc: pc@manguebit.org,
-	sfrench@samba.org,
+Cc: nicholas@carlini.com,
+	linkinjeon@kernel.org,
+	smfrench@gmail.com,
 	linux-cifs@vger.kernel.org,
-	sorenson@redhat.com,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
 	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.6.y] smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2
-Date: Sun, 13 Dec 2026 01:06:23 +0700
-Message-ID: <20261212180623.44264-1-ihopenre@gmail.com>
+Subject: [PATCH 6.6.y] ksmbd: fix share_conf UAF in tree_conn disconnect
+Date: Sun, 13 Dec 2026 01:07:41 +0700
+Message-ID: <20261212180747.46456-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
@@ -101,67 +101,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Frank Sorenson <sorenson@redhat.com>
+From: Nicholas Carlini <nicholas@carlini.com>
 
-commit 730d0bb19507b9e19c2fe5343109ac618e2fbce5 upstream.
+commit 5258572aa5fd5a7ed01b123b28241e0281b6fb9b upstream.
 
-When a valid primary TRANSACT2 response has been received (mid->resp_buf
-set, mid->multiRsp true) and a subsequent secondary response causes
-cifs_check_trans2() to return false -- either because the SMB header is
-invalid (malformed != 0) or because check2ndT2() rejects the PDU --
-handle_mid() overwrites mid->resp_buf with the new buffer (leaking the
-primary buffer) and, because mid->multiRsp is set, skips the
-server->smallbuf/bigbuf NULL-out.  When the user thread frees
-mid->resp_buf, server->smallbuf or server->bigbuf is left dangling; the
-demux thread reuses it for the next packet, resulting in a use-after-free.
+__ksmbd_tree_conn_disconnect() drops the share_conf reference before
+checking tree_conn->refcount. When someone uses SMB3 multichannel and
+binds two connections to one session, a SESSION_LOGOFF on connection A
+calls ksmbd_conn_wait_idle(conn) which only drains connection A's
+request counter, not connection B's. This means there's a race condition:
+requests already dispatched on connection B hold tree_conn references via
+work->tcon. The disconnect path frees share_conf while those requests
+are still walking work->tcon->share_conf, causing a use-after-free.
 
-Combine both early-exit conditions and, when mid->multiRsp is already
-set, abort the pending transaction inline: set multiEnd, call
-dequeue_mid() with malformed=true, and return true so handle_mid() exits
-without touching mid->resp_buf or the server buffer pointers.
+This fix combines the share_conf put with the tree_conn free so it
+only happens when the last reference is dropped.
 
-Fixes: 316cf94a910f ("CIFS: Move trans2 processing to ops struct")
-Cc: stable@vger.kernel.org # cifs_check_trans2() is in smb1ops.c on kernels < 7.0
-Signed-off-by: Frank Sorenson <sorenson@redhat.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ Backport: cifs_check_trans2() lives in smb1ops.c before the SMB1 split, and dequeue_mid() takes (mid, malformed). ]
+Fixes: b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency")
+Signed-off-by: Nicholas Carlini <nicholas@carlini.com>
+Acked-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+[ Backport: drop the ksmbd_counter_dec() context that does not exist in 6.6.y. In 6.6 the disconnect body is open-coded in ksmbd_tree_conn_disconnect(). ]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
 
 Notes:
-    Build-tested only: make W=1 of the touched object (x86_64 defconfig + CIFS=m), no warnings. Not runtime tested; no reproducer was run on this branch.
+    The bug was introduced into 6.6.y by the stable backport of b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency"); the mainline follow-up fix was never picked up. 6.12.y already has the same ordering.
+    Build-tested only: make W=1 fs/smb/server/mgmt/tree_connect.o (x86_64 defconfig + SMB_SERVER=m), no warnings. Not runtime tested; no reproducer was run.
 
- fs/smb/client/smb1ops.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ fs/smb/server/mgmt/tree_connect.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
-index c43b75128e0..720dce6a532 100644
---- a/fs/smb/client/smb1ops.c
-+++ b/fs/smb/client/smb1ops.c
-@@ -405,10 +405,18 @@ static bool
- cifs_check_trans2(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		  char *buf, int malformed)
+diff --git a/fs/smb/server/mgmt/tree_connect.c b/fs/smb/server/mgmt/tree_connect.c
+index 8f963602935..e1d53a56325 100644
+--- a/fs/smb/server/mgmt/tree_connect.c
++++ b/fs/smb/server/mgmt/tree_connect.c
+@@ -98,8 +98,10 @@ ksmbd_tree_conn_connect(struct ksmbd_work *work, const char *share_name)
+ 
+ void ksmbd_tree_connect_put(struct ksmbd_tree_connect *tcon)
  {
--	if (malformed)
--		return false;
--	if (check2ndT2(buf) <= 0)
-+	if (malformed || check2ndT2(buf) <= 0) {
-+		/* mid->multiRsp blocks the server buf detach in handle_mid();
-+		 * returning false here would leak resp_buf and leave a dangling
-+		 * server->smallbuf/bigbuf after the user thread frees resp_buf.
-+		 */
-+		if (mid->multiRsp) {
-+			mid->multiEnd = true;
-+			dequeue_mid(mid, true);
-+			return true;
-+		}
- 		return false;
+-	if (atomic_dec_and_test(&tcon->refcount))
++	if (atomic_dec_and_test(&tcon->refcount)) {
++		ksmbd_share_config_put(tcon->share_conf);
+ 		kfree(tcon);
 +	}
- 	mid->multiRsp = true;
- 	if (mid->resp_buf) {
- 		/* merge response - fix up 1st*/
+ }
+ 
+ int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+@@ -119,9 +121,10 @@ int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+ 
+ 	ret = ksmbd_ipc_tree_disconnect_request(sess->id, tree_conn->id);
+ 	ksmbd_release_tree_conn_id(sess, tree_conn->id);
+-	ksmbd_share_config_put(tree_conn->share_conf);
+-	if (atomic_dec_and_test(&tree_conn->refcount))
++	if (atomic_dec_and_test(&tree_conn->refcount)) {
++		ksmbd_share_config_put(tree_conn->share_conf);
+ 		kfree(tree_conn);
++	}
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
