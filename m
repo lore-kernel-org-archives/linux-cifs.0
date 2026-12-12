@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034103;
-	b=hnlEFFg0rBxQ3p0n44Po1jwSgR8O2I2h146IiA+fEv7td/karCbKnh7aBa1/07JSrbKr
-	 gpWZwldtqAG1J6pFYhq3UEbTC3gZTljyc+HA1AiHD8aZY6jiwS7Md3PFywGz57URiHPhx
-	 tEIT+ObsvUXGz3Jl0ud89q1IXwUxQsT2eYZn3nJostwUqe9U4Vzs0lf6Uiy6WZGJ54IlQ
-	 zYkVmF/IT6hteJBS57Y7wG66xHSWsoK9wTuTl4KtPTjeAMofKP8JC/yDzityiSDBOd/ld
-	 1TCx5eoFD4eoCuFpLGskafFd+WTuVRw/vLIKbcQi9IQ9A+fwpZcJFFzet5I8mFg149Q==
+	t=1797034142;
+	b=svJyYL12TVj8sEKUOxrgSvqb6d6ncfg39bFySXIBOrGeEc+hFh8jtQg1iOxl8oU1I8zU
+	 7xlg87cAaQoQp8g+eFFtyBNrbYUVj+wOVIkaQeLjVqc63C8FLCTaF466YFTpqmV6yC1h1
+	 zmPcwb0xqkIwRp7L+getZq4Q3PgigGJwmsafudsuREYj4nlPD+oAdPYfOw1RzbqFNJhZS
+	 +f3EuTcc+loF3hS++chP8YXuwphSf+SzKmo6UliI6Z1fxcCtAv+Ay1joWXqNXY658HFMV
+	 59HMN7jhF6+xxGCC1LwBLUjAPUmz2GyN7hfZ7xfKqt6/0CyzAAT5UJxLR+T9Y6oKokQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034142;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:Date:MIME-Version:Content-Type;
-	bh=GyUMzh2HJf4bh07vEea0kwKON0rTMpTFOYNR/xOSCOg=;
-	b=BRtYoxfseqm5mpCwXjxDo/2zuGFs1sf1suti1l88UwW4l5NphnyMomI7Bg0OKIKcT2wt
-	 Hnfk5RRbi0pvRlB65qF3PmyhGd4UGc5DvXlIWVO9OKRxxU5r9vkxvAdvgWnsrLEOXVhYu
-	 N1saKuI3UwQQjWAGRjEK+mUC4L7iRQRVSyvDgq40fSGX2GQ7jxETNVEBe8Pmn1GJMpS9F
-	 GyprUmBMDZa5IHI9+ocrgQW+by0dovYyINvdLYzxsF3ualIaV4wCjwJa9lt2zsDfiYLE9
-	 j+7UYW8dEmsweS8Rontalm6L/q43A4piHY6TG6ncNOOXpA5n6Awhc5hNmkQQlcYHcrA==
+	bh=YbyrOTjWsIpoeptc0QW3s+u+Ve5hEKXN75NdnYPxCZk=;
+	b=ZfoA7an2f0UaCEo3b83up1ffQmQhFJM44H0zDPlZKl7nqLAVL4ydHS5XsbuV211GyydJ
+	 ExNQzGagYDU5AOb6QMBN+amS+MOt1lq/Rg2Tu+Axk38s9T3qE4n+yOfoi+lgiihZJ3587
+	 aKxBN4FYQ2x5KEaibb4PaG6gPPw6n9b6aD06//BsuOWr7ckkr6FVslDaJh3934JdGBTCX
+	 v+jyfMQa+hN027AChsZ8omOoqPiUhRjBZBgRamQSjZTsEN/ww7T++/u6jwjWz3eToHUKG
+	 QIIGB6wP/7vO1opeBGeyjC7cXByRA6JBz2G8ZCaJ/e3yJhGsS+Yk4H5m7/C1gAeYd0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b="Rt/Lh8RJ";
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=c6LMoDFv;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530EA606A325;
-	Sat, 12 Dec 2026 00:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530EA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32589606A31A;
+	Sat, 12 Dec 2026 00:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32589606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Rt/Lh8RJ
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=c6LMoDFv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
 	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=GyUMzh2HJf4bh07vEea0kwKON0rTMpTFOYNR/xOSCOg=; b=Rt/Lh8RJQLsOUsOVEwtIz2SKpl
-	ljsMWa9K/FSOM70+kE2RgC2gVx+lNJHcT/ZzXqj3YnDTEnN6IkfHK89KNenkCsMmBiZiIwU8haP1s
-	Yw8XeTk8aRlyK1VCrcUTqNFOt1ewYUut0Dw9jxHHjK4t80MFqo4sV06IqGCqM/lV6NIojb/yocEP6
-	9U+tVUrTe4dSUtKB/ySY91D2mUzuOKau+vtoAibWU/A1igk/6cCFHX/lENoAzYEMK6g/ymfKWaVLr
-	OZavYCJMnMicxgPhI0e73E4wZJqzSaew6LclX92+dVsFcKCj0HltvIND14t5sPh+Htma9fca/XptF
-	Qj2CzbiA==;
+	bh=YbyrOTjWsIpoeptc0QW3s+u+Ve5hEKXN75NdnYPxCZk=; b=c6LMoDFvrmtp3RqDCOxddNLqUv
+	RpOUaXh2alf0Ps04fwv0mgEDM1SkXZ8uJCC9bHy6DLdi34OAvE1TXaa1/9pUcN9gENHKgIrBlYro1
+	H1ubr1tNnj/t4v+5HKsJlIHOCKO4SZRdCimomwQPgdHGLpJzYfnjvjY+wUGmO3fWuRzNbBXdLgFGB
+	2m9jDAhAamAP3K31ma+0iQB9dNG4ENPW4WZlpPByJBYPRqtg0V0/RDW0Ggp1REKzVpFpU2yK7UkUa
+	jISWG6nMGWs6esMLr3vRHzY5DqkBi3vdjnG6tXga6zVsSwX67eT34EeQLnPfWvEJ6WHOptNPaAkhF
+	CQQuIYnw==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xcAez-00000000IVm-3TPA;
-	Fri, 11 Dec 2026 21:08:21 -0300
-Message-ID: <fa5d3ffd9b256b09973a747d539aba81@manguebit.org>
+	id 1xcAfc-00000000IWK-2UXI;
+	Fri, 11 Dec 2026 21:09:00 -0300
+Message-ID: <e00ffeaeb17a4a623524c7338cb31b8c@manguebit.org>
 From: Paulo Alcantara <pc@manguebit.org>
-To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
- <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
- <bharathsm@microsoft.com>, Allen Pais <apais@microsoft.com>, Rachel Menge
- <rachelmenge@linux.microsoft.com>, Hardik Garg
- <hargar@linux.microsoft.com>, Siddharth Chintamaneni
- <sidchintamaneni@gmail.com>, Gillian Laming <glaming@microsoft.com>,
- linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] smb: client: fix dentry leak and data race in
- open_cached_dir()
-In-Reply-To: <20261130183550.150287-1-sidchintamaneni@gmail.com>
-References: <20261130183550.150287-1-sidchintamaneni@gmail.com>
-Date: Fri, 11 Dec 2026 21:08:21 -0300
+To: Jaegyun Lee <dreams200260@gmail.com>, Namjae Jeon
+ <linkinjeon@kernel.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam
+ Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>
+Cc: Jaegyun Lee <dreams200260@gmail.com>, linux-cifs@vger.kernel.org,
+ samba-technical@lists.samba.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] smb: client: fix use-after-free read of nativeFileSystem
+In-Reply-To: <20261205035632.1328739-1-dreams200260@gmail.com>
+References: <20261205035632.1328739-1-dreams200260@gmail.com>
+Date: Fri, 11 Dec 2026 21:09:00 -0300
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -71,52 +69,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Siddharth Chintamaneni <sidchintamaneni@gmail.com> writes:
+Jaegyun Lee <dreams200260@gmail.com> writes:
 
-> find_or_create_cached_dir() adds a newly allocated cached_fid entry onto
-> cfids->entries under cfids->cfid_list_lock with cfid->dentry == NULL and
-> cfid->on_list == true, after which open_cached_dir() drops
-> cfid_list_lock to resolve the dentry via path_to_dentry() and assigns
-> cfid->dentry = dentry without re-acquiring cfid_list_lock.
+> CIFSTCon() replaces the share's nativeFileSystem string on every tree
+> connect, including the ones a reconnect does, and frees the old string
+> before the new one is stored:
 >
-> This unlocked assignment creates two concurrency issues:
+> 	kfree(tcon->nativeFileSystem);
+> 	tcon->nativeFileSystem = cifs_strndup_from_utf16(bcc_ptr,
+> 						      bytes_left, is_unicode,
+> 						      ses->local_nls);
 >
-> 1. If invalidate_all_cached_dirs() runs while open_cached_dir() is in
->    path_to_dentry(), it moves cfid from cfids->entries to cfids->dying,
->    clears cfid->on_list, and schedules cfids_laundromat_worker(). When
->    cfids_laundromat_worker() pops cfid from cfids->dying and executes
->    dput(cfid->dentry) followed by cfid->dentry = NULL concurrently with
->    open_cached_dir() assigning cfid->dentry = dentry, the worker can
->    call dput(NULL) and then overwrite the newly assigned cfid->dentry
->    with NULL:
+> cifs_debug_tcon() prints that string with %s from
+> /proc/fs/cifs/DebugData under cifs_tcp_ses_lock, a lock CIFSTCon() does
+> not take. A reader of DebugData that runs while a reconnect is between
+> the kfree() and the new assignment prints freed memory:
 >
->   Thread 1 (open_cached_dir)          Thread 2 (invalidate / laundromat)
->   --------------------------          ----------------------------------
->   find_or_create_cached_dir()
->     list_add(&cfid->entry, &entries)
->     cfid->on_list = true
->   spin_unlock(&cfid_list_lock)
->   dentry = path_to_dentry(...)        invalidate_all_cached_dirs()
->                                         list_move(&cfid->entry, &dying)
->                                         cfid->on_list = false
->                                       cfids_laundromat_worker()
->                                         dput(cfid->dentry) [sees NULL]
->   cfid->dentry = dentry
->                                         cfid->dentry = NULL [overwrites]
->   close_cached_dir(cfid)
->     smb2_close_cached_fid()
->       [sees cfid->dentry == NULL]
->       -> dentry leaked, triggering BUG: Dentry still in use on unmount!
+> Trigger: an SMB1 mount whose server answers every read with
+> STATUS_NETWORK_NAME_DELETED, so each read reconnects the share, while
+> another process reads /proc/fs/cifs/DebugData.
+> [   43.408061][ T9575] BUG: KASAN: slab-use-after-free in string+0x4a9/0x4f0
+> [   43.408077][ T9575] Read of size 1 at addr ffff88801dff5800 by task smb1cli/9575
+> [   43.408086][ T9575]
+> [   43.408091][ T9575] CPU: 0 UID: 0 PID: 9575 Comm: smb1cli Not tainted 7.4.0-rc5-1492227-gc3500c5ef648 #1 PREEMPT(full)
+> [   43.408105][ T9575] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+> [   43.408111][ T9575] Call Trace:
+> [   43.408115][ T9575]  <TASK>
+> [   43.408119][ T9575]  dump_stack_lvl+0x116/0x1b0
+> [   43.408137][ T9575]  print_report+0xf1/0x5c0
+> [   43.408149][ T9575]  ? __virt_addr_valid+0x238/0x430
+> [   43.408163][ T9575]  ? string+0x4a9/0x4f0
+> [   43.408174][ T9575]  kasan_report+0xca/0x100
+> [   43.408185][ T9575]  ? string+0x4a9/0x4f0
+> [   43.408197][ T9575]  string+0x4a9/0x4f0
+> [   43.408209][ T9575]  ? __pfx_string+0x10/0x10
+> [   43.408220][ T9575]  ? __pfx_convert_num_spec+0x10/0x10
+> [   43.408233][ T9575]  vsnprintf+0x654/0x1250
+> [   43.408247][ T9575]  ? __pfx_vsnprintf+0x10/0x10
+> [   43.408261][ T9575]  seq_printf+0x19b/0x250
+> [   43.408273][ T9575]  ? __pfx_seq_printf+0x10/0x10
+> [   43.408284][ T9575]  ? __pfx_seq_printf+0x10/0x10
+> [   43.408296][ T9575]  ? seq_printf+0x1e1/0x250
+> [   43.408307][ T9575]  cifs_debug_tcon+0xd4/0x830
+> [   43.408326][ T9575]  ? seq_putc+0x62/0xf0
+> [   43.408336][ T9575]  cifs_debug_data_proc_show+0xef4/0x2690
+> [   43.408349][ T9575]  ? __kvmalloc_node_noprof+0x3a7/0x980
+> [   43.408366][ T9575]  seq_read_iter+0x516/0x12e0
+> [   43.408380][ T9575]  proc_reg_read_iter+0x20e/0x2e0
+> [   43.408392][ T9575]  vfs_read+0x865/0xc70
+> [   43.408404][ T9575]  ? __pfx_vfs_read+0x10/0x10
+> [   43.408418][ T9575]  ksys_read+0x121/0x240
+> [   43.408429][ T9575]  ? __pfx_ksys_read+0x10/0x10
+> [   43.408441][ T9575]  do_syscall_64+0x132/0x7c0
+> [   43.408455][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [   43.408467][ T9575] RIP: 0033:0x44decc
+> [   43.408475][ T9575] Code: ec 28 48 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 b9 b1 02 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 34 44 89 c7 48 89 44 24 08 e8 ff b1 02 00 48
+> [   43.408486][ T9575] RSP: 002b:00007f9f2cbfa190 EFLAGS: 00000246 ORIG_RAX: 0000000000000000
+> [   43.408497][ T9575] RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 000000000044decc
+> [   43.408504][ T9575] RDX: 0000000000020000 RSI: 0000000000526320 RDI: 0000000000000004
+> [   43.408511][ T9575] RBP: 0000000000526320 R08: 0000000000000000 R09: 00007ffecd26103f
+> [   43.408518][ T9575] R10: 0000000000000000 R11: 0000000000000246 R12: 00000000004b302e
+> [   43.408524][ T9575] R13: 000000000000000b R14: 0000000000416d70 R15: 00007f9f2c3fa000
+> [   43.408534][ T9575]  </TASK>
+> [   43.408537][ T9575]
+> [   43.408539][ T9575] Allocated by task 9572:
+> [   43.408544][ T9575]  kasan_save_stack+0x24/0x50
+> [   43.408553][ T9575]  kasan_save_track+0x14/0x40
+> [   43.408562][ T9575]  __kasan_kmalloc+0xaa/0xb0
+> [   43.408570][ T9575]  __kmalloc_noprof+0x357/0x810
+> [   43.408582][ T9575]  cifs_strndup_from_utf16+0xe2/0x170
+> [   43.408594][ T9575]  CIFSTCon+0x935/0x1590
+> [   43.408608][ T9575]  cifs_tree_connect+0x41b/0x1690
+> [   43.408619][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
+> [   43.408632][ T9575]  small_smb_init+0x30/0x130
+> [   43.408644][ T9575]  cifs_async_readv+0x25b/0x1230
+> [   43.408652][ T9575]  cifs_issue_read+0x3e7/0x930
+> [   43.408663][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
+> [   43.408678][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
+> [   43.408692][ T9575]  cifs_strict_readv+0x1c8/0x940
+> [   43.408706][ T9575]  vfs_read+0x865/0xc70
+> [   43.408715][ T9575]  ksys_read+0x121/0x240
+> [   43.408724][ T9575]  do_syscall_64+0x132/0x7c0
+> [   43.408736][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [   43.408745][ T9575]
+> [   43.408747][ T9575] Freed by task 9572:
+> [   43.408752][ T9575]  kasan_save_stack+0x24/0x50
+> [   43.408761][ T9575]  kasan_save_track+0x14/0x40
+> [   43.408769][ T9575]  kasan_save_free_info+0x3b/0x60
+> [   43.408781][ T9575]  __kasan_slab_free+0x75/0x90
+> [   43.408790][ T9575]  kfree+0x2cc/0x6e0
+> [   43.408800][ T9575]  CIFSTCon+0x8fb/0x1590
+> [   43.408812][ T9575]  cifs_tree_connect+0x41b/0x1690
+> [   43.408823][ T9575]  cifs_reconnect_tcon.part.0+0x889/0xd30
+> [   43.408836][ T9575]  small_smb_init+0x30/0x130
+> [   43.408848][ T9575]  cifs_async_readv+0x25b/0x1230
+> [   43.408856][ T9575]  cifs_issue_read+0x3e7/0x930
+> [   43.408866][ T9575]  netfs_unbuffered_read_iter_locked+0x5dc/0x1230
+> [   43.408880][ T9575]  netfs_unbuffered_read_iter+0xca/0x100
+> [   43.408894][ T9575]  cifs_strict_readv+0x1c8/0x940
+> [   43.408906][ T9575]  vfs_read+0x865/0xc70
+> [   43.408915][ T9575]  ksys_read+0x121/0x240
+> [   43.408924][ T9575]  do_syscall_64+0x132/0x7c0
+> [   43.408936][ T9575]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [   43.408945][ T9575]
+> [   43.408947][ T9575] The buggy address belongs to the object at ffff88801dff5800
+> [   43.408947][ T9575]  which belongs to the cache kmalloc-1k of size 1024
+> [   43.408955][ T9575] The buggy address is located 0 bytes inside of
+> [   43.408955][ T9575]  freed 1024-byte region [ffff88801dff5800, ffff88801dff5c00)
+> [   43.408966][ T9575]
+> [   43.408968][ T9575] The buggy address belongs to the physical page:
+> [   43.408972][ T9575] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1dff0
+> [   43.408981][ T9575] head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+> [   43.408989][ T9575] flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
+> [   43.408999][ T9575] page_type: f5(slab)
+> [   43.409008][ T9575] raw: 00fff00000000040 ffff88801d041dc0 dead000000000100 dead000000000122
+> [   43.409018][ T9575] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+> [   43.409030][ T9575] head: 00fff00000000040 ffff88801d041dc0 dead000000000100 dead000000000122
+> [   43.409040][ T9575] head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+> [   43.409051][ T9575] head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+> [   43.409060][ T9575] head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+> [   43.409066][ T9575] page dumped because: kasan: bad access detected
+> [   43.409072][ T9575] page_owner tracks the page as allocated
+> [   43.409076][ T9575] page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 1, tgid 1 (swapper/0), ts 1009045606
+> [   43.409093][ T9575]  post_alloc_hook+0xff/0x130
+> [   43.409104][ T9575]  get_page_from_freelist+0xdf0/0x2a10
+> [   43.409116][ T9575]  __alloc_frozen_pages_noprof+0x28b/0x2dd0
+> [   43.409127][ T9575]  new_slab+0xb9/0x6b0
+> [   43.409138][ T9575]  refill_objects+0x10e/0x3d0
+> [   43.409149][ T9575]  __pcs_replace_empty_main+0x35a/0x680
+> [   43.409160][ T9575]  __kvmalloc_node_noprof+0x75a/0x980
+> [   43.409174][ T9575]  bucket_table_alloc+0x98/0x4e0
+> [   43.409187][ T9575]  __rhashtable_init_noprof+0x468/0x9d0
+> [   43.409199][ T9575]  netlink_proto_init+0xf3/0x360
+> [   43.409210][ T9575]  do_one_initcall+0x107/0x6d0
+> [   43.409222][ T9575]  kernel_init_freeable+0x5b4/0x8e0
+> [   43.409235][ T9575]  kernel_init+0x23/0x2d0
+> [   43.409244][ T9575]  ret_from_fork+0xb0c/0xdb0
+> [   43.409257][ T9575]  ret_from_fork_asm+0x1a/0x30
+> [   43.409268][ T9575] page_owner free stack trace missing
+> [   43.409271][ T9575]
+> [   43.409273][ T9575] Memory state around the buggy address:
+> [   43.409278][ T9575]  ffff88801dff5700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+> [   43.409285][ T9575]  ffff88801dff5780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+> [   43.409292][ T9575] >ffff88801dff5800: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+> [   43.409297][ T9575]                    ^
+> [   43.409302][ T9575]  ffff88801dff5880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+> [   43.409309][ T9575]  ffff88801dff5900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+> [   43.409314][ T9575] ==================================================================
 >
-> 2. Reader paths walking cfids->entries or cfids->dying under
->    cfids->cfid_list_lock (such as close_all_cached_dirs() and
->    open_cached_dir_by_dentry()) read and dereference cfid->dentry
->    concurrently with the unlocked write in open_cached_dir().
->
-> Fix this by holding cfids->cfid_list_lock when checking parent_cfid and
-> initializing cfid->dentry and cfid->tcon in open_cached_dir(), and
-> aborting with dput(dentry) if !cfid->on_list indicates the entry was
-> already invalidated while cfid_list_lock was dropped.
+> Replace the pointer under cifs_tcp_ses_lock and free the old string
+> afterwards.
 > ...
 
 Applied.
