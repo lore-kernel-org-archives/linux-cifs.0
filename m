@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089964;
-	b=sriZS/96JIE3HuSqMye2KHGUl3KRt1F++WNPEZOcg6hcB77czoAzXmD0FLzOIyJMnJCo
-	 JwGPRl8+XgLMNfWx5GMKmVkzb7+7pjnuaTMjz5U3e5yVPK5DYEAKLM4edKpf4zl0xdBGk
-	 qdotSia653GozKKpX3OD7wpvw2ZN2clWWaPT6ueWJDWfp5C1PLa7FSZIYOzU8vGkCNB85
-	 HfvRer1MfwMz/nJyDke9L9MMRSwX7doxTGO7rWGUjgBGXNv8A+I1RzB2POhS7EnSOtAfu
-	 ZFIzq4OIiddDCK47GM/2Wx0wcGKC29rKl64A1D5r16w7S56pNchkR5eAg80qWd2psmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089964;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lxh725i4RlKIr37v2olaGLVnP7zQBhLfDGoNqFSWURs=;
-	b=qv1p/QtuPx/lcCytIf9di/PjXsGbTkz2Dqn/UrbH4MDEh8ZktcDVO9g4+/br3HljVGhJ
-	 Ua/IhV0AjUZDF7zkSgk8JxExMUVrESnbD1Y1CPgKotDrzQPGv0qBSOlJtLLfGVL9wXSI7
-	 /a7EKAwjE1aK5zQ1guJvv24rlFeCPdhi7L/Vt50/zsuExkTRFAava4MMkfDwkXGN/GZdY
-	 1n3AXxVc1Zt00jXY4/jfEfsAHdhoKMhKIHhIAwzx1D5CTDTjkNFZjfVljmNwzfY5zRXIq
-	 /lz6luwxuadjmotZ2Pdv9w4uoGb28U4gIZpw1qqxTdco3dfzZCzz3KFV0ahQIeY9z/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnxB1JV9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797089982;
+	b=1DOMN584H8HIA3nhtRt8JMzG2hjQmYNPeIJZ1LdcgIry9at5ejSQCIfKAZULM51j4b4B
+	 kqnqUSKJG0tULObYRgLpoaRPi3H9ORT2fJtxbbbQXj8nvY+J+YIGr/tUscYSJhvAHYCSx
+	 0HtSSo7cAGs4+r46B+gHaSHRUMb6PznSkn4klxaBVwFO5AkqRuHxMhyawvzc3kGA57PYD
+	 V+TmxsTJzAzoIySO4jefkDVkZjjsh9CbNgA27zwX/j9UHYhdKn6eP5Ng8a3mV4LVElKgj
+	 sBJymmNrE8WLcGotTje+Kyh6HsO9iEf9KmzusovBdEB0+I4BUWB5AHInsmp2s0pxF7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+	b=2zldJHChJMrc69Yk49lSwOYkv+ygGzLQZLe51mEcDUZoq6C9CIYj/vvLaqgyZf0+UGj6
+	 M+C7qSb4Cvo0mOareOO/UZ6ZBYL9ZU85W1qfxDXzAwk6cm9V79vsqhjUsHJNfBeXI/NXx
+	 AP6BNfR/QJagSTsCfl9Oua9zJid/iEh9k314haHuJpNroCqFPEp+K4H1JkZIdJu6H0EOm
+	 RJ9CXyJQNZmjAJ67XiIEfzddwefcjFi1O9DLOSi7SEnmIa+aqDWZncVy1l19KFETJKmSr
+	 pH+dEw/HomaIvxyrOS2n6voi18fldO5jyS6CCha1JG1Jhpplg21xwuW0ljQMdoVhd/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71848606A31D
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51B4606A32E
+	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 15:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A51B4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnxB1JV9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292791F00936;
-	Sat, 12 Dec 2026 15:39:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089964;
-	bh=lxh725i4RlKIr37v2olaGLVnP7zQBhLfDGoNqFSWURs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EnxB1JV9iYHu0Qcbe4Ey7ZEJ7/cgDD+AgaCR6pVx3juesL1ZQMODn8mlteQm8u1h6
-	 HRVvy6R1Vthyc0YP5qgF5gaYtym2ld86qn7Sd0K4bJQlxZuiRMXTE1PbnQGUiGqDpF
-	 L9hpsmYdUHkiT2MZi1PJ4qx4R75Shig/8WZDrZ2miugFIrCRy01g8G/7T2a6fE+C8M
-	 9SIYTPs2TzuT9Ly+N27i+gcMtCuhUJXWe3SlK/X4HBY50VBa7b8yMihZG7l/boWS6Z
-	 n+R3fbSIdcWllbZ84gf7Aui7DZOgAa1HoivA+K1AyRumGXnvOTy78pA6WRJ86tAws2
-	 HzDZWkTySCvVg==
-Message-ID: <sashiko-outbox-265745@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/12] smb: client: don't drop own exclusive lock
- when testing for conflicts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261212150610.1422288-13-pc@manguebit.org>
-References: <20261212150610.1422288-1-pc@manguebit.org>
- <20261212150610.1422288-13-pc@manguebit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2112539a12.0
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 07:39:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797089980; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ByS0TpoDk4WJuRiG3r6DF2+pvhgjGPscTMC7PiqeqEVUL1NNUdAfNSVsCURTgCviSv
+         o2eqP32rJ3T0ZH6IwwYIxY9B+xwaRIXjiFXVnoIcfUbSjXcjy1mjR+QA+Q9Kf288QwgZ
+         ZcDbEyIRc8ZjGtDpazx0GUBvB0pvsA3VMWQnWgUyIyeWNMj0v8S0RoAc0et/bUv4Ldkj
+         4i6/SgLxcl/YwGQjgLZ1DYSTXp4X2YSRY7hldjIdC0JfWqB0AYNQFcveebqwAZfKLHZd
+         lalvYaoiWieBGafh0v7s3iN4M9esRwRNFARKa3L3DsQ7on7mpPoGNco+BfMyHDZ/Qk0o
+         viTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        fh=ILYLOMLY0n8ZdnV/7c4pZPM4EuK6ovWNCN4WE+5Spu8=;
+        b=hWSsckbfKAO5Gpd3Da7ZDV4ASuSy0kfKY3LYSxcHCvLlFZ0J4RE41M+7K9ZOOPczCx
+         wR2mLC925OCeS4GQii1B7/MBSYRKrPrdG8ZviPzNx7/9j5mmzDc3ZoDEyd0wBeyeyfZb
+         qRC6qhFlW9Qr9K8FE6RF6WoSGroIL+Kia4OQH7px9m255ysWthkYOM5wepXJamZs/+mx
+         ewRUYArueaPln8KLvVrTDo7gHXd+/Hm+TUZQx+L4p/NCSPdR670exxTWvCXsrk1ZpdZV
+         F97xbb6aWtu49s9wyo8o8d2ZVUozIFrOicN1TztcOg5F/QtiK/sK7AeJm7ZitAKZjCGL
+         DLYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797089980; x=1797694780; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        b=osxtUmCacBF7j5C1iX395DDrsb1tAMDlfBf1o6Q9AYTzTURfVo34j7CJHtvReAZvTI
+         jDuTAEqbMt7cvD00R/Jx2gewGrHi6ZRJj2aU/wkuZApjasfBJWzLR4mC5kXfeNYNCX9P
+         4pxkduzOqn4vIeV4UaRuxti3pXibp0c6serTaxGtrRc4hdOszaPgXYgxLLCQIKRclAiW
+         aJvrByI/y3sX8LPhje4/mikOM1cl5DNmq7IxI+RCOfEDs96VApSjrs9a+IAbaAMU0QGU
+         g9Nh7w/fPrxZsXOC0p/+R+nULYq2yhgmWvqRZCG6T6zL4fB+MgxGUG4MZrFCBH5rSv2u
+         4fFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797089980; x=1797694780;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        b=YAFKCm9mXX0GcCEvIJzA2Fuinb5znuh9OU4qub+gtO3GP26g3Be92iX6EMp3RtaLgl
+         umQ/Y1Lg8Ru71SqUnl13yg0XMBl3mQjjhuhKRlUiTzaezhXqrUmHErHDyglBlueQGjye
+         /nSqWHdaiH4QiU05lu0UNCSn8u54ANdWtKMkXNmGRozgukAg6nT1JqJcCkDXUnNys5ac
+         wCrIENnnAV7TLF0tWhkM1KR/6v7+qmGU3pFMfK0cdrpH+yq6UbAvqRSMPSofHTUcBS3X
+         j1XM08EzyKd/0Sk8e4fuAQu95jkhp550jYjF9WjOqLn18KVhdTJ4KF30jvWAdYJO05VB
+         aj0A==
+X-Forwarded-Encrypted: i=1; AL+hErFuHlf6PY3nKjnbZeuya2ywxpe5cTnya++Cbmw3gA9adojj/uWGPjTofUDQbSTdiGyLwykCskLcl/LQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5DIwNtkW/qYJHSdYJmOy3a1LamOdlZm758EtKeXsgGsYmVwoz
+	rXJGCBGfsJeSQnmfW5t07bE3spq6Jzq7O4YYxv/SbbfI3MUrWdi1lVYQ+o3soO8sznFYdVN5kig
+	jGModIYZZceMXb13kAOcZL4mvVZsxWZA=
+X-Gm-Gg: AZFdTZd0QRgIOE6GxdLO1/U0gzziLTah5yxCgIsY4Lnxo3ii8k5p5/f1rtWNx7A2kDw
+	F7DhNWcD4epLcflS69EWTKhCewtlK4NvsL+2J6twlWXarW1R5EYZzgQjcyoHMf7aOYn0NgQuFav
+	MxsN56vuCvdY751s7GxcuYSVyWViqCcME0VMJR0wNBd6/e7OBFrVKDcLlL7qsApkO/PPbx1z4Uy
+	g9Ji5BwfGRICJpRYoLC7rpLIwtQYlG27btWb/hCqvVIWQwatxVsD9XQmx7ARcWEsUxttzhmw4ac
+	HQ0qckH5ieEHQuUlxgFmdQ/+xrJAINFHfB2tC7PKshFD12BBziTCrgCf3X/jlXv56AIHKqB8Wr4
+	Jo1B5D3GR/CPnp+mTTLnvYp+zG7ExlkofXp03EnmPZp2CxU3fo51dfXaWVwDOQbrGFdvXag==
+X-Received: by 2002:a05:6402:2403:b0:6c2:ff6c:9377 with SMTP id
+ 4fb4d7f45d1cf-6c36c194ffcmr868248a12.17.1797089979914; Sat, 12 Dec 2026
+ 07:39:39 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,174 +104,125 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:39:22 +0000
+References: <20261209143951.211723-1-koray.fra@gmail.com> <20261209143951.211723-10-koray.fra@gmail.com>
+In-Reply-To: <20261209143951.211723-10-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 12 Dec 2026 16:39:28 +0100
+X-Gm-Features: Aa3M54qjrbY4kMtXsgksW5Ri0swhuUFuHNuO9fE_0_OODls1EsENC--EpKCVesM
+Message-ID: <CAOQ4uxg6H4b9AHLbQ9vRGOxS=E5hR9ciFrp1f7KJRYP4dQ82Ag@mail.gmail.com>
+Subject: Re: [PATCH v8 09/12] fs: advertise COMPR/ENCRYPT xflags in file_getattr()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] smb: client: TOCTOU race between cifs_lock_test() and
-  cifs_getlk() probe
-- [Medium] smb: client: excl_lock_same_range() races with
-  cifs_relock_file() on reconnect
-- [Medium] smb: client: racy lock_epoch read in smb2_locks_pushed()
-- [Medium] smb: excl_lock_same_range() trusts cifs_lock_held() on
-  invalidated handles
---
-
-commit 0961bc6deebb2f8f098f0bf4303fd22f46d6c0b2
-Author: Paulo Alcantara <pc@manguebit.org>
-
-smb: client: don't drop own exclusive lock when testing for conflicts
-
-This commit adds excl_lock_same_range() so cifs_lock_test() reports
-F_UNLCK without probing the server when the current handle already holds
-an exclusive mandatory byte-range lock on the exact tested range.
-
-> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-> index 1e26c19b59618..6ec2f5e52eb63 100644
-> --- a/fs/smb/client/file.c
-> +++ b/fs/smb/client/file.c
-> @@ -2310,6 +2310,20 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile=
-, __u64 offset, __u64 length,
->  	return rc;
+On Wed, Dec 9, 2026 at 3:40=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
+> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
+> advertise them too, in preparation for upgrading ntfs to the masks
+> API ([1] and newer versions).
+>
+> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
+> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
+> following the FS_XFLAG_CASEFOLD example.
+>
+> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
+> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
+> FSX_COMMON, following the FS_XFLAG_VERITY example.
+>
+> Since during FS_IOC_FSSETXATTR and file_setattr() (with or without masks)
+> the VFS strips FS_XFLAG_ENCRYPT and FS_ENCRYPT_FL (because they're in
+> FSX_RDONLY_MASK and FS_COMMON_FL), ntfs sees this as a change on already
+> encrypted files and rejects the operation. Fix this by checking for
+> fa->flags_valid. (This doesn't happen with COMPR because it's preserved
+> by not being in COMMON).
+>
+> Also add FS_XFLAG_COMPR in cifs' cifs_fileattr_get() so it is reported.
+>
+> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
+/ [1]
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+> v7 changes:
+> - add FS_XFLAG_COMPR to cifs_fileattr_get();
+> - correct commit message for fa->flags ntfs fix.
+> - (drop RVB because of these changes)
+>
+> v6 changes:
+> - remove ",ntfs" from title.
+>
+>  fs/file_attr.c           | 8 ++++++++
+>  fs/ntfs/file.c           | 3 ++-
+>  fs/smb/client/cifsfs.c   | 4 +++-
+>  include/linux/fileattr.h | 9 +++++----
+>  include/uapi/linux/fs.h  | 2 ++
+>  5 files changed, 20 insertions(+), 6 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index a56363299b57..42abed47e1ec 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
+flags)
+>                 fa->flags |=3D FS_VERITY_FL;
+>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>                 fa->flags |=3D FS_CASEFOLD_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+> +               fa->flags |=3D FS_COMPR_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+> +               fa->flags |=3D FS_ENCRYPT_FL;
 >  }
-> =20
-> +static bool excl_lock_same_range(struct cifsFileInfo *cfile, __u64 offse=
-t,
-> +				 __u64 length, __u32 shared_type)
-> +{
-> +	struct cifsLockInfo *li;
-> +
-> +	list_for_each_entry(li, &cfile->llist->locks, llist) {
-> +		if (li->offset =3D=3D offset && li->length =3D=3D length &&
-> +		    !(li->type & shared_type) && !li->pending &&
-> +		    cifs_lock_held(cfile, li))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
->  /*
->   * Check if there is another lock that prevents us to set the lock (mand=
-atory
->   * style). If such a lock exists, update the flock structure with its
+>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>
+> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
+ags)
+>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>         if (fa->flags & FS_CASEFOLD_FL)
+>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+> +       if (fa->flags & FS_COMPR_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+> +       if (fa->flags & FS_ENCRYPT_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_flags);
+>
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 50be49f4c913..7882e256133e 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -227,7 +227,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
+struct dentry *dentry,
+>                 readonly |=3D FS_COMPR_FL;
+>         if (NInoEncrypted(ni))
+>                 readonly |=3D FS_ENCRYPT_FL;
+> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
+> +       if (fa->flags_valid &&
+> +           ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
+>                 return -EOPNOTSUPP;
+>         allowed |=3D readonly;
+>
 
-[Severity: Medium]
-Can excl_lock_same_range() falsely return true after a disconnect
-invalidates cfile?
+I included this patch in my prep series [1].
+After some simplifications of the api, it becomes very simple and boring
+as it should be, without any of these hacks.
 
-On reconnect, cifs_mark_open_files_invalid() sets cfile->invalidHandle
-without incrementing cfile->lock_epoch, which only bumps in
-cifs_reopen_file().  If the server dropped a non-durable handle and another
-client locked the range, cifs_lock_held() still returns true until reopen.
+Thanks,
+Amir.
 
-Calling F_GETLK or F_OFD_GETLK on that exact range then short-circuits to
-F_UNLCK instead of reporting the conflict.  Reopening an invalidated handle
-in cifs_getlk() before testing, as cifs_lock_release() does, would update
-lock_epoch for fresh handles while preserving durable ones.
-
-[Severity: Medium]
-Does excl_lock_same_range() race with cifs_relock_file() after a
-reconnect?
-
-cifs_reopen_file() increments cfile->lock_epoch and releases fh_mutex
-before calling cifs_relock_file(), which only takes a read lock on
-cinode->lock_sem and therefore runs concurrently with cifs_lock_test():
-
-CPU0                                  CPU1
-cifs_reopen_file()
-  cfile->lock_epoch++
-  mutex_unlock(&cfile->fh_mutex)
-  cifs_relock_file()
-    down_read_nested(&lock_sem, ...)
-                                      cifs_lock_test()
-                                        down_read(&lock_sem)
-                                        excl_lock_same_range()
-                                          cifs_lock_held() =3D=3D false
-                                        up_read(&lock_sem)
-                                        return 1
-    smb2_lockv()  /* relocks */
-                                      cifs_getlk()
-                                        mand_lock() lock+unlock
-                                          <-- drops relocked excl lock
-    smb2_locks_pushed()
-      li->epoch =3D cfile->lock_epoch
-
-Because li->epoch is updated only after smb2_lockv() (or cifs_lockv())
-returns, cifs_getlk() can probe right after the exclusive lock is
-reacquired.  The unlock drops that exclusive lock while smb2_locks_pushed()
-marks it held in the new epoch, and leaks the shared probe lock.
-
-[Severity: Medium]
-Can a concurrent reopen cause smb2_locks_pushed() or cifs_locks_pushed() to
-stamp a lock from an old handle with the new lock_epoch?
-
-Unlike cifs_lock_send(), smb2_push_mand_fdlocks() and
-cifs_push_mandatory_locks() send lockv without cfile->fh_mutex and read
-cfile->lock_epoch afterwards:
-
-CPU0                                  CPU1
-cifs_push_locks()
-  smb2_lockv() on FID1 (epoch 1)
-                                      /* disconnect */
-                                      cifs_reopen_file()
-                                        mutex_lock(&cfile->fh_mutex)
-                                        open FID2
-                                        cfile->lock_epoch =3D 2
-                                        mutex_unlock(&cfile->fh_mutex)
-  smb2_locks_pushed()
-    li->epoch =3D 2  <-- wrong epoch
-                                      cifs_relock_file()
-                                        smb2_lockv() -> -EACCES
-
-If another client took a conflicting lock during the disconnect,
-cifs_relock_file() fails to reacquire li on FID2, yet li->epoch already
-matches cfile->lock_epoch.  excl_lock_same_range() then skips the server
-probe and reports F_UNLCK, hiding the remote conflict.
-
-Snapshotting cfile->lock_epoch under cfile->fh_mutex before sending lockv,
-as cifs_lock_send() does, would prevent stamping locks with a newer epoch.
-
-> @@ -2340,7 +2354,9 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 of=
-fset, __u64 length,
->  			flock->c.flc_type =3D F_RDLCK;
->  		else
->  			flock->c.flc_type =3D F_WRLCK;
-> -	} else if (!cinode->can_cache_brlcks)
-> +	} else if (!cinode->can_cache_brlcks &&
-> +		   !excl_lock_same_range(cfile, offset, length,
-> +					 server->vals->shared_lock_type))
->  		rc =3D 1;
->  	else
->  		flock->c.flc_type =3D F_UNLCK;
-
-[Severity: Medium]
-Is there a race between cifs_lock_test() dropping cinode->lock_sem and
-cifs_getlk() probing the server?
-
-cifs_lock_test() releases cinode->lock_sem before returning 1, and
-cifs_getlk() then runs server->ops->mand_lock() without holding
-cinode->lock_sem or cfile->fh_mutex:
-
-CPU0                                  CPU1
-cifs_lock_test()
-  down_read(&cinode->lock_sem)
-  excl_lock_same_range() =3D=3D false
-  up_read(&cinode->lock_sem)
-  return 1
-                                      cifs_setlk() /* F_WRLCK */
-                                        cifs_lock_send()
-                                          mand_lock() excl lock
-                                        cifs_lock_settle()
-cifs_getlk()
-  mand_lock() shared probe
-  mand_lock() unlock
-    <-- drops CPU1's excl lock
-
-Because the shared probe stacks on CPU1's exclusive lock on the same
-handle, the subsequent unlock drops CPU1's exclusive lock on the server
-while the client still treats it as held, and leaves the untracked shared
-probe lock behind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212150610.1422=
-288-1-pc@manguebit.org?part=3D12
+[1] https://github.com/amir73il/linux/commits/fileattr-fixes
