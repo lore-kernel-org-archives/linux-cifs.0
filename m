@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116444;
-	b=u1wRN4j7GBEfJfaeZ4KiLdC8gQtUqtv/KrQpXrmAZE5GD+AS2oDXJGirvyu5amgGJElh
-	 zhuYqxF+r0asAUE5b2PBfOtBr9hTWAXNcDPPj0Ez3ZGDfz3wAdIZEXlQvh24t8Dm1/jTn
-	 l051193NB0HWCGICMC4IiaD37wP1BehYm5iVGNa3agV/40DSCmTsoIPOcJZBAYs4C7tNX
-	 lvxPTODDGnc0gWAdFPlf0Xo9H38is4BIpJKfyHILuRqZ1OFedUKEqgoE4TqmDxn83vYHD
-	 ns6QeOJl/lY3+L2dz9VR38hEEyXUMoeDMGQbl+3Uzis7umhdXtPriXZfYjxy9NyLOzA==
+	t=1797116448;
+	b=L83s4oU49u1uF/QvBNV7YkHATmjt494xv5O3JbZpMexiPC9Dn0BciAnX8UHkICFXVW6g
+	 wY7V/RxCM8A6RypGpxc9QDGV0mNXrCBc8HEvCRZaUtVyo1D6Mks31I7u++L0M3byDCp1L
+	 Hx2evG+bm8Qq3tOw3rChdrsMKWL2Bv+8i5OZoXa8XYC2tkgHb3F2Vg0zJjCHPpoqUt2R2
+	 +4nu7PRAMCE9K003mb5RsfNB5tDvf7vHeccj64HwDa/jv4GdvXdvdOhMnDzJOLN+krIzo
+	 yvnBc8Wo9P4x464ffEx3mSRYknqCx0jHXT5WXmNqAECULkhOdfaxxHCvKsYD1HvzdSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NagZpbEVt5229I8jMisA1hTxfqIx2HvWYPwLcNB/cg8=;
-	b=eG3tHnYMBFznX7BMHz5OPyHzi4Qmbb6gn/JIQVPvvccVdu+/uLnDFd2klDe+ojYUl2TO
-	 IBZSENSLuCM50oixtAY7u1Xk67y880y4a8EO5h6GDGi36XW0d8MXcMYalz/zX9U2xR0Kv
-	 zvgs5tb2Pe1lEgQvnHXwETk4LzB3nA9wTWiFm4Xw6MCatn3ApA/HuImVo0wqxZ9k+ui5K
-	 BXj1jaRoCwdyxMC+eHsjwKsLd9gQgKGW8VeiAAl9SsQyzBrkdNgl9rII2i1mnM2hlJWe8
-	 bCyfLR49/HDHPj+Gthev4sh6ikHkGP9QI84Ql9a70rX44uqjfE049JtxR8CxwpnX9GQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lk64juXN0HoCLqIHjiFlMfzZjUqdrfZXIED0yZqdsss=;
+	b=xJL10qTyE2u3PixmGGIXr0YHnreHmodtg1LtvJGdcgSyMKBghWoaZdY+lB9eJf6cNrv9
+	 jYWvhG/yrCrClUHuNAf5woftdhzxGFavDDz2Jx0YDfVNUjyW1gFxA59yssHtp/70CcmUG
+	 q33Gz3sHP1jrN7o+1OtxSEpxrYOhcAArbBnXQcdH4ZbD6bHXNamEnxwcUbIz3ZoaB83fZ
+	 PHPoLx7pLBLvTmeP+6M4nrymquAEBv/lFGB9aTazTyT9v0Nz1cll+9y4rjylLkF2K6N/X
+	 svpl5i5Q2fgqjBohG8cyXjHPykMSSB737L84WpmIyh+l+Vmadfn8QqUFQb+FtiaMmWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PglS30pB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEPmHSAz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B48CE606A338;
-	Sat, 12 Dec 2026 23:00:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37C68606A31A;
+	Sat, 12 Dec 2026 23:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PglS30pB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 447741F00936;
-	Sat, 12 Dec 2026 23:00:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEPmHSAz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 25D1E1F01565;
+	Sat, 12 Dec 2026 23:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116444;
-	bh=NagZpbEVt5229I8jMisA1hTxfqIx2HvWYPwLcNB/cg8=;
+	s=k20260515; t=1797116447;
+	bh=lk64juXN0HoCLqIHjiFlMfzZjUqdrfZXIED0yZqdsss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PglS30pBdUrvFRN/a8RBtO7RkFPSpxSE0CrSw5/XgbGOWs985BN+Iz/ePZZlUS5bC
-	 qAx8EIUqRRTZW0jXwHaBbJjfQjufHEDITYu1SDb81U4aMSbbE6b7lo71Msj5nTY5Tq
-	 J47ZM2O7Q0heqtZp8QO74QJruBHIsnOP4faCFXUC6a+qkvY//IqcUQ5+P9Blz6Ce37
-	 UXGXEZpgB1bdjX0ev86t/pfKFWc5fkjs8eMpOntyjtsb28lRTiFvJUDBl5C2Sud6HE
-	 umJj9BD1L2AHx07y+QzUeun0j5M4huQMxbJ9wYcvKKnUGpXr/KlWljx3C99EePqZf6
-	 94FqrVw6lj66g==
+	b=IEPmHSAzJkTVzJdH76tITjZdiRNwwZUEh0YkqaWjH7InAiELwWR2DlzjniHCf41uV
+	 IlfZEdDWRAXNiKljyr52XQlK+2VdLCRMyOA38mMdToI5LqlJScq2QUWrNyu14cMlIT
+	 dq4GtkkLadONRBGW3tu9cow8kks810oKo4KPZj9pKvbrgGA9lxCdD0rHFY1Ebj8rV8
+	 iDtJ8mTXSUn76g0ZHbKPJL3YCbiGROkhJ64KrfAELOXFPPAxo+Ux68pzODYeOpdSOV
+	 TkZLqYbXFyuXVsN2HCe4TGRM2/KHLF8dHaAGYJJolTZK/ow8dZjYrkh+Wkhsnudr5m
+	 HkF9o7S/LYHRg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -88,9 +87,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v8 11/14] platform/cznic: turris-signing-key: Flush key GC on key release
-Date: Sun, 13 Dec 2026 00:56:49 +0200
-Message-ID: <20261212225653.4053928-12-jarkko@kernel.org>
+Subject: [PATCH v8 12/14] KEYS: trusted: Unregister key type on module exit in TEE backend
+Date: Sun, 13 Dec 2026 00:56:50 +0200
+Message-ID: <20261212225653.4053928-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
@@ -103,72 +102,74 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turris_signing_key_release() unlinks and puts the device's signing key
-when the parent device unbinds.
+trusted_key_remove() is a TEE client bus .remove() callback that runs
+when the underlying TEE device unbinds, whereas key_type_trusted is
+owned by trusted.ko.
 
-Once keys pin the kernel module of their key type, flush key garbage
-collection in turris_signing_key_release() so the module reference is
-released synchronously before module unload. Also allocate the keyring
-before registering the key type during module initialization.
+Once keys pin trusted.ko and unregister_key_type() no longer reaps
+extant keys via key_type_dead, unregistering key_type_trusted from
+trusted_key_remove() can run while trusted keys still exist.
 
-Acked-by: Marek Behún <kabel@kernel.org>
+Keep key_type_trusted registered until trusted_tee_exit(), matching the
+other trusted-key backends, while trusted_key_remove() tears down the
+TEE session so subsequent TEE operations return -ENODEV.
+
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/platform/cznic/turris-signing-key.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ security/keys/trusted-keys/trusted_tee.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/platform/cznic/turris-signing-key.c b/drivers/platform/cznic/turris-signing-key.c
-index 3827178565e2..fc06a44f96f3 100644
---- a/drivers/platform/cznic/turris-signing-key.c
-+++ b/drivers/platform/cznic/turris-signing-key.c
-@@ -129,6 +129,7 @@ static void turris_signing_key_release(void *key)
- {
- 	key_unlink(turris_signing_keyring, key);
- 	key_put(key);
-+	key_gc_flush(&turris_signing_key_type);
- }
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index 87ea549f7f0b..4b67f504a54b 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -57,6 +57,7 @@ struct trusted_key_tee_private {
+ };
  
- int
-@@ -158,10 +159,6 @@ static int turris_signing_key_init(void)
- {
- 	int err;
+ static struct trusted_key_tee_private pvt_data;
++static bool trusted_key_registered;
+ /* Do not hold this mutex across key type registration or unregistration. */
+ static DEFINE_MUTEX(trusted_key_tee_mutex);
  
--	err = register_key_type(&turris_signing_key_type);
--	if (err)
--		return err;
--
- 	turris_signing_keyring = keyring_alloc(".turris-signing-keys",
- 					       GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, current_cred(),
- 					       (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW |
-@@ -171,18 +168,22 @@ static int turris_signing_key_init(void)
- 					       NULL, NULL);
- 	if (IS_ERR(turris_signing_keyring)) {
- 		pr_err("Cannot allocate Turris keyring\n");
--
--		unregister_key_type(&turris_signing_key_type);
--
- 		return PTR_ERR(turris_signing_keyring);
- 	}
+@@ -266,10 +267,15 @@ static int trusted_key_probe(struct tee_client_device *rng_device)
+ 	pvt_data.dev = dev;
+ 	mutex_unlock(&trusted_key_tee_mutex);
  
-+	err = register_key_type(&turris_signing_key_type);
-+	if (err) {
-+		key_put(turris_signing_keyring);
-+		return err;
+-	ret = register_key_type(&key_type_trusted);
+-	if (!ret)
+-		return 0;
++	if (!trusted_key_registered) {
++		ret = register_key_type(&key_type_trusted);
++		if (ret)
++			goto err_close_session;
++		trusted_key_registered = true;
 +	}
-+
- 	return 0;
- }
- module_init(turris_signing_key_init);
++	return 0;
  
- static void turris_signing_key_exit(void)
++err_close_session:
+ 	mutex_lock(&trusted_key_tee_mutex);
+ 	tee_client_close_session(ctx, pvt_data.session_id);
+ out_ctx:
+@@ -284,8 +290,6 @@ static int trusted_key_probe(struct tee_client_device *rng_device)
+ 
+ static void trusted_key_remove(struct tee_client_device *dev)
  {
-+	key_revoke(turris_signing_keyring);
- 	key_put(turris_signing_keyring);
- 	unregister_key_type(&turris_signing_key_type);
+-	unregister_key_type(&key_type_trusted);
+-
+ 	mutex_lock(&trusted_key_tee_mutex);
+ 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
+ 	tee_client_close_context(pvt_data.ctx);
+@@ -320,6 +324,8 @@ static int trusted_tee_init(void)
+ static void trusted_tee_exit(void)
+ {
+ 	tee_client_driver_unregister(&trusted_key_driver);
++	if (trusted_key_registered)
++		unregister_key_type(&key_type_trusted);
  }
+ 
+ struct trusted_key_ops trusted_key_tee_ops = {
 -- 
 2.47.3
 
