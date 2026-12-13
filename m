@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179264;
-	b=WBCIafybrlUm/lq+896FUp7J/llwJaaGa8i2o+7dvb6VYvYbwMqySbHgtz0HRD3R00mP
-	 SGJLEQsf8ZY1B8Fo4DTpuCIkUPZPcMjbV+UvQRjrxiUxSvFT+JT9NPuwAZAHkj9vQlxiH
-	 yQbb5U0I2ZQEzMiS8faipc8DFD3DsjrS/O6f0sfB3gucRNauQweMK5pfUm14p2igfZCHY
-	 4MfIb7wMfr2SIIZ55m4y5krYhbRVPGpu6ldu/hnWje5fln2fhYw7EG1ttPq14r7z9xPSD
-	 mlaYuzsZk+zfFJ9TcmnOPGdywPij110myyU0OsWgO9mB9/uJtoCmeNVzVIJBJad7g4A==
+	t=1797179345;
+	b=FxFtwJsvyL9fRErZMlS12yykUgum5LOUldseFNxuyQYRCytzoMQ8HDmM2067H61Wns1p
+	 sUG52zSThVjS7bR4Qoc4DAY+7ufjoqLPi5FV+BqFRw5omqGKEw/Sq6k1pfk1VB61pDou5
+	 zzBb/sAm6Uv5ZFbsy4orHtoSkgX2cCZO7xhhijIpIPU3MPNjSQwtik6DbP47CisI2UIew
+	 4CPWUB4N6FuyaWh5p5UQ0Zamtcy+JbfcX8tKn7rejOk+V9oMDX1h9P8uYJQcLQ4xl9DG4
+	 FaxliqWs8pgPVZ+59Jv90Bb2USO70fHulSnO/hCA8Xy8sKF1G7zT/YnKWMQ1luvtWmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179345;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vSnDltaAwAk83NCye4Euy8W5HQuBXmECeMHCWiAFsx8=;
-	b=aawqg5Fy0xl4xIQIfZPy1lHfIurCeUKGOAiKNhjNvQ6Iw5f6oRi2q27K5hujwDowlvvu
-	 qPwumRraNviGfqcsCeeVR3mvcyexGxm8uUDbkAuT31OEdr6DXep5G290qSTSTFnz4FVAs
-	 vRtDdahAfqP7tFut2xBPEnpvJJ9L5RJ19usX/6zDCh2wuRxqcVa5A8Lsdqw2MV9qre8jX
-	 76O7D+iSkIrbdP2ZH819E83L/YbteARg0d2rgeI3tlfbDjJpwPquUfY3UUGfZN7wfAQdY
-	 V70/D1BfPcXT4O5tCODvR3Gp2cXPBTAGXcJgI4LTJheB+46sm6ZBOIIm0ptLbFJQ/4g==
+	bh=VB91cnpMpi1+eOcpc8+6VxHgTjFspCGzTFpay3sReX4=;
+	b=1r4mE0QyDd6eJLl5IirxlQlfwRLy9B/5Ns2dv/dwpFUN1nKA9YML5m+HIwLv1rmhtILV
+	 1WH0x8fF9gAG2zr75/jzdrC2ioL+HZpAHqTsZxThbTiQnUGXb91BsBjpFVdMCKeZoU1VY
+	 tizVzbWxfYII8hEG41rgS2nzRWMGrvQNf8+i+a2opZKFfjaQT2Et6DTpvCQ97bLOYSuTv
+	 14bKR2/w1Q0mCZ6iNxR+dCiFEEQUxITsjd0Dc4hBB1miJIp9jO4/U+Okue5JZpB+1STFJ
+	 DbbHdgVaXlA1eDstvNgEcThdERSCLGsqPTQMI2blyRHrYThwiov3iFlt3u3hpglNICA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGhv5b3B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbUkznKC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90CD606A32D
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E02606A327
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 16:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGhv5b3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B021F01566;
-	Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbUkznKC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8161F00936;
+	Sun, 13 Dec 2026 16:29:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179263;
-	bh=vSnDltaAwAk83NCye4Euy8W5HQuBXmECeMHCWiAFsx8=;
+	s=k20260515; t=1797179345;
+	bh=VB91cnpMpi1+eOcpc8+6VxHgTjFspCGzTFpay3sReX4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mGhv5b3Bc5zaPvrq4PBEF+PWWzQi1EYvz4lqeVdt4WrAYo9vJiM/u2Wf3UaPbj+g+
-	 kNn5+eTG7+qvru1spFmNXcO5wZ7LPwQbKv/YFiK3iQ0Lj/PWA0kSTPzBaRjCuBhrSu
-	 t1KaZmHga42WrV0i1HHmzQSQWRH5NaU9nbxYxgA/hj/nGealAYsEEaYESwBGYikmEQ
-	 ycGmkKh/mLK0rvLJ9+sOIJ0gX/3QCnP6t2xFwoP+a6SmK0C2XbFLOTLlDS5quFEM9B
-	 Q/5hM/U/p0YySqIMh4PVlWEsTB46ZBf0sPZVMCx8ZwGpRilB9HSSU/IbB27OblD5ay
-	 nSkDfdPoTjekQ==
-Message-ID: <sashiko-outbox-266959@kernel.org>
+	b=SbUkznKCMyFT3QWBFpulyv0DK0n5y7uGJN4w3BKZkGYdWmGxrwC9v+nRLO0wNbfh/
+	 GkXX7Y+/Z0TGRGBmYfUb9OfRHC7R0ryH0NG+UXbgUrv+xoU3kke6NGeSyAL8Xn8sSW
+	 ov9jvqmeYu2WUlw1heVBDW4xx8zV50vtYFjf42UyXgaKrHJFByvO5j8UpMBBTGhrey
+	 x611K3bVbGaN5fTHCxrlnwTg2/l4/O8ij8K02JKOMwsu5BUiIYXwyIx57aOluiOXBR
+	 EO4Vua5YzSTGclV/jg9CxilQa12sQGhlhOOMyE0MSkd0u67+RZt38JFT5qQh4FdUZs
+	 jSVOkC43OeURg==
+Message-ID: <sashiko-outbox-266960@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 03/12] netfs: Serialise unbuffered O_APPEND writes
+Subject: Re: [PATCH v5 08/12] smb: client: match byte-range unlocks by lock
+ owner
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261213161520.1603884-4-pc@manguebit.org>
+In-Reply-To: <20261213161520.1603884-9-pc@manguebit.org>
 References: <20261213161520.1603884-1-pc@manguebit.org>
- <20261213161520.1603884-4-pc@manguebit.org>
+ <20261213161520.1603884-9-pc@manguebit.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,78 +60,83 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:27:42 +0000
+Date: Sun, 13 Dec 2026 16:29:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] netfs: IOCB_NOWAIT unbuffered O_APPEND writes block io_uring
-  synchronously
+- [Medium] smb: client: owner-only unlock matching conflates FL_FLOCK
+  and FL_OFDLCK
 --
 
-commit 5f6c4f2635ce658ef51465dc2201ae3dd5d16ed3
+commit 2a6bdbf28554784431eae9da60f594646e6b65e1
 Author: Paulo Alcantara <pc@manguebit.org>
 
-netfs: Serialise unbuffered O_APPEND writes
+smb: client: match byte-range unlocks by lock owner
 
-This commit takes inode->i_rwsem exclusively for unbuffered O_APPEND writes
-in netfs_unbuffered_write_iter() and forces them to complete synchronously =
-in
-netfs_unbuffered_write_iter_locked().
+This commit records the VFS flc_owner in struct cifsLockInfo and matches
+unlocks in cifs_unlock_range() and smb2_unlock_range() against li->owner
+instead of current->tgid.
 
-> diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
-> index 6e696b55d12c2..7f808f76496be 100644
-> --- a/fs/netfs/direct_write.c
-> +++ b/fs/netfs/direct_write.c
-> @@ -229,7 +229,7 @@ ssize_t netfs_unbuffered_write_iter_locked(struct kio=
-cb *iocb, struct iov_iter *
->  	uoff_t start =3D iocb->ki_pos;
->  	uoff_t end =3D start + iov_iter_count(iter);
->  	size_t len =3D iov_iter_count(iter);
-> -	bool async =3D !is_sync_kiocb(iocb);
-> +	bool async =3D !is_sync_kiocb(iocb) && !(iocb->ki_flags & IOCB_APPEND);
-> =20
->  	_enter("");
-> =20
-> @@ -344,6 +344,7 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *ioc=
-b, struct iov_iter *from)
->  	ssize_t ret;
->  	uoff_t pos =3D iocb->ki_pos;
->  	uoff_t end;
-> +	bool append =3D iocb->ki_flags & IOCB_APPEND;
-> =20
->  	_enter("%llx,%zx,%llx", pos, iov_iter_count(from), i_size_read(inode));
-> =20
-> @@ -353,7 +354,10 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *io=
-cb, struct iov_iter *from)
->  	trace_netfs_write_iter(iocb, from);
->  	netfs_stat(&netfs_n_wh_dio_write);
-> =20
-> -	ret =3D netfs_start_io_direct(inode);
-> +	if (append)
-> +		ret =3D netfs_start_io_direct_append(inode);
-> +	else
-> +		ret =3D netfs_start_io_direct(inode);
->  	if (ret < 0)
->  		return ret;
->  	ret =3D generic_write_checks(iocb, from);
+> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+> index 12e337b3da7a9..072f593de3ed8 100644
+> --- a/fs/smb/client/file.c
+> +++ b/fs/smb/client/file.c
+
+[ ... ]
+
+> @@ -2857,7 +2859,7 @@ cifs_unlock_range(struct cifsFileInfo *cfile, struc=
+t file_lock *flock,
+>  			    (flock->fl_start + length) <
+>  			    (li->offset + li->length))
+>  				continue;
+> -			if (current->tgid !=3D li->pid)
+> +			if (li->owner !=3D flock->c.flc_owner)
+>  				continue;
+>  			if (types[i] !=3D li->type)
+>  				continue;
+
+[ ... ]
+
+> diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
+> index 764cfd894ad09..31a327d72d336 100644
+> --- a/fs/smb/client/smb2file.c
+> +++ b/fs/smb/client/smb2file.c
+> @@ -329,13 +329,8 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struct=
+ file_lock *flock,
+>  		    (flock->fl_start + length) <
+>  		    (li->offset + li->length))
+>  			continue;
+> -		if (current->tgid !=3D li->pid)
+> -			/*
+> -			 * flock and OFD lock are associated with an open
+> -			 * file description, not the process.
+> -			 */
+> -			if (!(flock->c.flc_flags & (FL_FLOCK | FL_OFDLCK)))
+> -				continue;
+> +		if (li->owner !=3D flock->c.flc_owner)
+> +			continue;
+>  		if (cinode->can_cache_brlcks) {
+>  			/*
+>  			 * We can cache brlock requests - simply remove a lock
 
 [Severity: Medium]
-Can an IOCB_NOWAIT unbuffered O_APPEND write now block synchronously in
-io_uring submission context?
+Can matching only li->owner conflate FL_FLOCK and FL_OFDLCK locks on the
+same struct file?
 
-For a file opened with O_NONBLOCK | O_DIRECT | O_APPEND, io_file_get_flags()
-sets REQ_F_SUPPORT_NOWAIT.  io_write() then sets IOCB_NOWAIT and calls
-netfs_unbuffered_write_iter() inline, expecting -EAGAIN if the write must
-block.
+In fs/locks.c, both flock_make_lock() and fcntl_setlk() for OFD locks set
+flc_owner to the struct file pointer, while locks_lock_inode_wait() keeps
+FL_FLOCK and FL_POSIX (including FL_OFDLCK) locks on separate lists.
 
-With this change, netfs_start_io_direct_append() sleeps on inode->i_rwsem,
-and clearing async makes netfs_unbuffered_write() wait synchronously for
-network I/O.  This stalls the io_uring submission thread or SQPOLL kthread
-instead of punting the write to io-wq.
+Because cifs stores both families together in cfile->llist->locks, calling
+flock(fd, LOCK_UN) on an fd holding an OFD lock removes the OFD lock from
+cfile->llist->locks and unlocks it on the SMB server.  The VFS still
+considers the OFD lock held, exposing the range to conflicting remote ops.
 
-Returning -EAGAIN when append && (iocb->ki_flags & IOCB_NOWAIT) before
-locking, as ext4_dio_write_checks() does, would let io_uring punt the write.
+Also comparing (li->flags & (FL_POSIX | FL_FLOCK)) against
+(flock->c.flc_flags & (FL_POSIX | FL_FLOCK)) in both cifs_unlock_range()
+and smb2_unlock_range() would keep the two lock families isolated while
+still allowing locks_remove_file() to release both on final close.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213161520.1603=
-884-1-pc@manguebit.org?part=3D3
+884-1-pc@manguebit.org?part=3D8
