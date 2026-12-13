@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196302;
-	b=qblP9L37jCm4bHtNP00MWLtPTarbCF0JbdiiaURHswGVveFFYVKtIRaXP6lcrnrEe/2L
-	 fIgI8mmanUvf3fzr6SXgpvm2/PoQeAn+EiJJwRznc3/iJf0PPpCnqe35m/CXmerLY7Sqr
-	 XByDZj29Zo44uLfq6WKy6PDgRTt1C1PZ3RO5kInhLO9RQV18JNQeDa9kZPy0dxmMrrwf1
-	 1UnLmMpEOHKikvyB+aQp0jhuYe6qVhL9/cv76NRbnRFk22b3eoRu+gvBzd7cg9M5W/9nP
-	 g6f3i5BCIiNdrb6eHUVa0Y9jB7C+x0hJOtg0hMfjyignmvW8etvmdNmoykVBefeoTcw==
+	t=1797196303;
+	b=gLe6x0PdJytNX1ev/6DBL1BC9eotFnzMOC498x3P76R5DHyqY76WUlO7biogmk5DEBPk
+	 hA8RD6K0RQSnv4PSrE18pIc3nPMjvYoj1iqznUUDNgvQae8odRWmonA8XdvyaPjbgGfW3
+	 HGFnLLB4eHBckEcXIzODik+nuH3+FwYzENNCtzTMuAjKY3irpr4/CC3xC/JJr/T8qSBs2
+	 7+T5kgIUAyRJMq+PE9ep67GM6Fimj8aMdNtevoFEisLxhKOUG4NhTDQMlpA2YhBWKn/d2
+	 zRKX0oYPs2vwaLmXROpprfG59tZyFdJeZnT9QVtYvq1RODELIEFzGy54/kGFa2LzhCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196303;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hXdyUDOcu+IzLBu1NwuKSC0JU+7ij3KFVutRE9olPXM=;
-	b=QzS8RatShRtHhRrpUjD+Hez356YyzcCBGpXffpraFeWECODgwe+SlGfSllRyoSB76uzI
-	 zWVgEI0ALuI52g0nwsJhWLqUIVL4/aBP1UlBcgbGn2PpB0XZhmPngC0kiFBXyHxQ4EXMJ
-	 ISAEH9koRhBe4DI8hN6VQxxUxC3Bw10NgSmKWhUXz933gzgybSP5c4OFGI97L8PkWXDqz
-	 NMVjsJFgByQBQPFEVkYlH8d4hdcDGlM+9jvmQvX88idJryvfIVJVQQTwceypDXZfZN8TX
-	 5I5B6SLLYFQ3GcWDbxsOeM+zYKwvzuijMr58J1M8VtOBogQ16l6E0s2kSGjjbKZtCVA==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xn60fILwOAIYsqxEST0alZZGot57VPSfEBRFu8DdfQY=;
+	b=3hyoJ49VnqE7hVlq6+UAZeamQKc49jmok6kL4LNHQrlhs/VYeo7jciiqjWw7yY8uqyP8
+	 o3NnOr9XsThubTFM7plR5u2Ftb0AMhunwpduXrLHpnlKoPWlD3AOVSodK7dNaygAABmMJ
+	 Ljv1w6zxZJiQ5z5FLoYAoptKOdENL3pchps+FCpVpwq32VqtoEErCJRHhoxfbTAwJBWHP
+	 BuP3Wt+dTh4F6K/PjPok8E3ARS8uYMN+v2AAHJTnIQQSrwQfHfJkcte8K0l6iyCmTWiS0
+	 PCFTn2qmrZFsd1hFwfKRRt4hd39veKtn5Dy2XIcnXrhvMwEy8VLrW0eETYCeVQGz36Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcMnywwX;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+FSIkzj;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB17606A69F
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 21:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB17606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EC360A2613
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 21:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82EC360A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcMnywwX
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9497a167a6aso267273085a.1
-        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 13:11:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+FSIkzj
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55eafee7931so13860531cf.3
+        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 13:11:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797196301; x=1797801101; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hXdyUDOcu+IzLBu1NwuKSC0JU+7ij3KFVutRE9olPXM=;
-        b=FcMnywwX5vLLqvkxHoHUx1/5ixEfiXZ+71FmegeQvzMKzQ4ut0Dewpp5X8YSQ5GojR
-         xASBI85QjJH59Gm1MZd3Ucms5feGQLrJ9g6rdJzjEdpzHkcjQDebMTdXOQmDE2eyMVrJ
-         QEfMscJPtijY/hHWRMDlkubm5Tj7Nt8PLGV2Lb19bqGV1WQDy3Xxh/H86+8F8I2jLtbP
-         YDxZQvuzmbM/Obstja+ZcyCGxhHGAXftqhH6LsoCBaUmziyjptMiMEWWrKZ97oL1or7L
-         qY2TDFUeY59JtIOxkkujafOn+PCt4cwVzuDqOiVjP/ofg8sL3KmhB9tD6bORsUHDFM/q
-         s7MQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196301; x=1797801101;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797196302; x=1797801102; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=hXdyUDOcu+IzLBu1NwuKSC0JU+7ij3KFVutRE9olPXM=;
-        b=HLTLqOGq+aiR20kbk/VN5p+vh1D38pbzstGGnBVgQHMiupgs1SlXAktKyyhas6FciS
-         ficq2tQa8ayJC93leV/E1qZ1rmcGEMZOz2jZ9h+q1e7hz3yLE0UXXn+oBUG7PzLU/4Th
-         IR7zXHOGke3+fw9RNAF0N6qY7C2OlSuP6Bk9fqczH+oL5xRfqI9htpYrtIbLNEIrOqKG
-         Xve+irEGGELhx9tNZPQ8IeVIbToYUM+lsTXoQreh1VDq0L7mue4Y8g7G3rncr7UjBC6Z
-         KOfBPouBlVLqLaptQ3V2yyYNhs7TGwsOq4XLRizpT5Xd9kzszOA9lQRINT1jEPlHwN7F
-         i7fA==
-X-Forwarded-Encrypted: i=1; AL+hErFfW7WNO1ilMyqWGOChnOaB+6MCi9N2OUHd78UvILMpF20CJBhmIcTPfeV4XurmGkJXeEhd/cL2G3gP@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NfHFNCLWuc10C6LiqzkNcq8sicC+2E+CF4XTwc5Nb4lyfIyoe
-	lwVLyzT7MEt8g/5sG/ADDupsYj53YhcD/8gIOIpMVyuz8nSVUVogny+4
-X-Gm-Gg: AZFdTZeXAy9RfPt+5j8haC96Y/VLQk9eo3DMOrNkvSnf6KWqvMcP5ndfEYB20WcyBm+
-	lhVB+z8z+Si/rLQYipO0EaBiZV3x3LQo2krUCdPh+xqH6VD/aLHoBv2vV+j8zZaQE25I9oSkR+8
-	CjTHdC5QJ0atIZVoVEyLA3Mk7iQB1miGUOQXhYZDuoolFtxHE4iV0xW47sMx3u3hs6Iy3a9eN+Q
-	s051fojusRP52bUeu8Jk5GN/xOvNmAveuqR2cgRkQgGXBtiRAxs6paDzF2XVOFFkfbVOAn8HBr5
-	agDWXe5dlz7PsRQ0VJEam0wSb33lbHBBk7alziK3OZlrbB/Kcd3dZ7mLfatvX8U+VwZ5IHVc+yq
-	wUQuX/9f4MdxpTKPwEvpjirE0DzHHvj0LFKJoMda6J2ktX4SKUEF28ilNZ6M0BYnA8uaiIowXsH
-	lhgOUrhfeVHGdRMLqfkRlK//2D/Gwxu1WGzNp4CnrU3by/pgd0bk4ZzlLGnlWAExAoK5Cjh0dVB
-	Oll7Zg4P95ZBhQ6or8I2RxnQ0wcByvN+PicI2/ujQk+wj0WuLKtfBZhvd9A4fya7/aFMMqXxEOP
-	fD+9OdCrC/Aa13yMGNPd+ONWmkZMDA1PkL0=
-X-Received: by 2002:a05:620a:46a1:b0:949:6c43:5381 with SMTP id af79cd13be357-94af86ad442mr1040330385a.1.1797196300710;
-        Sun, 13 Dec 2026 13:11:40 -0800 (PST)
+        bh=xn60fILwOAIYsqxEST0alZZGot57VPSfEBRFu8DdfQY=;
+        b=n+FSIkzje56MBrvgbBd+1Y5cPgeZxd/CXkxN+mfju0oJo1hlU2/Lq4hPopK32bmNwh
+         M765llbEzpuvfrhH9deUPirqWk5F/nJ4W/tLnrXTg74DVCTeSECqzMIs2pjKdqxdqBh+
+         RJWQWfUt7Vh73k2y2y9r/WNb+L214MRhXI0pXIeSKvuM1tgXSwmEE0eZLoys3Z3qglKY
+         /iSzNbmODBM44Q9olZ1t7M0tSarOxP1uBWPKxLJ7OQyxSzIhSQi9v59py0tDe0wxA03L
+         ZF2fYrgbO3PhcI6j65THofc1TMcGVop1cMtmG9GGQNy4eDQ+GGf/Y/Q2dUic0KW4coYG
+         GQYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797196302; x=1797801102;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xn60fILwOAIYsqxEST0alZZGot57VPSfEBRFu8DdfQY=;
+        b=WPoUcAnSPz498/zCUl5sqnVuXumxZMsTiHwLNZnFylYUzo0jQPHnifm/rZ0vMrj+Cw
+         DIGh91JFd1+dY3ecDEjUDO475pVGHnEcMasRV9AgV3d1G88EzS8NgXx0MIOcTnqKPnUS
+         xoxMc0xV+ObImmowag6flHgHQB2aIuK6fXtCK7HCB5w5QVr5ZsIxo1nqeWctfIg5STwN
+         oxvdE2HxWsWKDbMkSFA6v8weMddNvm2wWCbwzJ3nMPfqx7locMkdeoZssAS4OeE7/aHf
+         VMk7ZTxvGEWbJZME+ifijqqLihBQCVfjz7lJJmuhQMGE4QpEoLlBn5mAd6xjstnRVAa9
+         npZg==
+X-Forwarded-Encrypted: i=1; AL+hErGmhyRArqX7qShZqgZF9d1HV4Rivcu8gg/H7cEM3FcJb9dTxKjXy+2M3Hm4I8oSuFD/PGFYBJq3i0/R@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CVubUgt+z1+E0NM0/VwusnJEywVAIlxPVmYoD5A5wOsVN+Bnn
+	bGUcjxPd7jplBLwQ2CnqtGD7zZh2KCWObzCjEH9KSfZwHcWAxhqLSJGo
+X-Gm-Gg: AZFdTZe2B2srruWsW0qR+Dyh6EEKh+IhmSg+g9VNxaxZtzs9vgg6i1BP+8PWL2adQEN
+	1bRgYVZxpwASLrxihx3iCWIuro2TQgGehNzGa+QZlL1zACppgJE+TJF/7jar9mxdxq4o1kIHHkW
+	ABaXJ2MmsMuutmWqqeBbKGAAU1O83LvLzARNILQADYfZIl2TTGjaisVEOIAHmxXT712hwPF/xIn
+	xgREUzO4BJI3Ln2O2FP4rO80UH3czVa4XX/AI4jtoz9spe9onjOSiUEdBv2+NzT8eVY/PifWI66
+	OgTfv0I3Ool6sNzoyaNEkP7yB6FAdj+y6bixBOCdlzpHYsx20Rj6jUq/RKqF4zgyuIYfkZNPXCV
+	hnbtfVEk5lqdcFPnACMU3G6014if45eGb+f2QptWBtn8BlZTQI4UVtzJq5LHIRXmJtlYlOMo8BR
+	wiy/4h+wU+GZ8CYvZrJb/ceAlMYWxJP5LI+AoTRhsb874tTaYe+thx3+6tZaNBk+2Hp7DR7VbZh
+	XdjGxAfV+xlH2L+b2vr3meqQOAUrx7xo/jOcZr2+QRAZzAsoV+K27goytVXZEvWdviWY8nmIRCH
+	tdtV5jG/x4bt3DrLSBoAhxNndJ/Nf7zIjvE=
+X-Received: by 2002:a05:622a:3c7:b0:535:942:4e0 with SMTP id d75a77b69052e-55eab5836ccmr91625501cf.12.1797196302199;
+        Sun, 13 Dec 2026 13:11:42 -0800 (PST)
 Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id af79cd13be357-94c2e4c0922sm232158785a.29.2026.12.13.13.11.39
+        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55f2fd875fesm24151561cf.26.2026.12.13.13.11.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 13:11:40 -0800 (PST)
+        Sun, 13 Dec 2026 13:11:41 -0800 (PST)
 From: "Peter Graham" <petegeeg@gmail.com>
 To: "Paulo Alcantara" <pc@manguebit.org>,
  "Namjae Jeon" <linkinjeon@kernel.org>
@@ -85,9 +86,11 @@ Cc: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>,
  "Shyam Prasad N" <sprasad@microsoft.com>, "Tom Talpey" <tom@talpey.com>,
  "Bharath SM" <bharathsm@microsoft.com>, <linux-cifs@vger.kernel.org>,
  <stable@vger.kernel.org>
-Subject: [PATCH v2 0/3] smb: client: fix lost mmap writes on close and stale splice reads
+Subject: [PATCH v2 1/3] smb: client: flush dirty pages on writable handle release
 Date: Sun, 13 Dec 2026 16:08:26 -0500
-Message-ID: <20261213210826.8512c0d642c0a504@gmail.com>
+Message-ID: <20261213210826.0845c072c1ea52d5@gmail.com>
+In-Reply-To: <20261213210826.8512c0d642c0a504@gmail.com>
+References: <20261213210826.8512c0d642c0a504@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -100,42 +103,57 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dirty MAP_SHARED pages on a cifs mount can be lost when the writable
-file is closed before they are written back: later writeback finds no
-writable handle and fails with -EBADF. On strict-cache mounts, splice(2)
-without a read lease or oplock returns stale data or stops at a stale
-size, and under forcemandatorylock it ignores other owners' byte-range
-locks; on SMB2.1+ forcemandatorylock also drops a granted batch oplock
-to no caching. Patch 1 flushes on close, patch 2 fixes the oplock
-check, and patch 3 adds a strict splice_read.
-
-This replaces v1 [1], which should not be applied. Three known problems
-remain unfixed: the page cache can still go stale when another client
-changes a file and this client then opens it, reconnects or loses its
-lease; the pending invalidation is not ordered by a memory barrier
-against publishing a new oplock level; and byte-range locks are not
-handled correctly across a disconnect. 51 cases in our tests still fail
-from these.
-
-Tested on arm64 against ksmbd, with and without leases, with lockdep
-enabled. A minimal reproducer is available privately to maintainers on
-request.
+When a writable file is closed while MAP_SHARED pages are still dirty,
+later writeback finds no writable handle and fails with -EBADF, so the
+data is lost on munmap, process exit or unmount. Flush and wait for
+writeback in cifs_close() before the writable handle is released or
+deferred. The wait is killable and skipped when a fatal signal is
+pending, as in cifs_flush(), so a task killed on a hard mount to an
+unreachable server does not hang in D state. From a kernel thread such
+as delayed_fput_work, only start writeback with filemap_flush(), so a
+hung hard mount cannot stall the global delayed fput work. That flush
+is best effort and can miss pages if writeback is already in flight.
 
 Found, written, and tested with AI assistance.
 
-[1] https://lore.kernel.org/linux-cifs/20261213022640.22ab5b4477977644@gmail.com/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
+---
+ fs/smb/client/file.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Peter Graham (3):
-  smb: client: flush dirty pages on writable handle release
-  smb: client: do not treat batch oplock or NOCHANGE as read-only
-  smb: client: check read caching and mandatory locks in strict
-    splice_read
-
- fs/smb/client/cifsfs.c  |  4 ++--
- fs/smb/client/cifsfs.h  |  3 +++
- fs/smb/client/file.c    | 50 +++++++++++++++++++++++++++++++++++++++++
- fs/smb/client/smb2ops.c |  5 +++++
- 4 files changed, 60 insertions(+), 2 deletions(-)
-
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 0e96ed8801..ecec1a7a3b 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -44,6 +44,8 @@
+ 
+ static int cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush,
+ 			    unsigned int flags);
++static int cifs_wait_writeback_killable(struct address_space *mapping,
++					loff_t start, loff_t end);
+ 
+ bool cifs_io_stopped(struct cifs_io_subrequest *subreq)
+ {
+@@ -2032,6 +2034,18 @@ int cifs_close(struct inode *inode, struct file *file)
+ 	struct cifs_deferred_close *dclose;
+ 	struct cifs_tcon *tcon;
+ 
++	if (file->private_data && (file->f_mode & FMODE_WRITE) &&
++	    !fatal_signal_pending(current) &&
++	    filemap_range_needs_writeback(inode->i_mapping, 0, LLONG_MAX)) {
++		if (current->flags & PF_KTHREAD) {
++			filemap_flush(inode->i_mapping);
++		} else {
++			filemap_fdatawrite(inode->i_mapping);
++			cifs_wait_writeback_killable(inode->i_mapping, 0,
++						     LLONG_MAX);
++		}
++	}
++
+ 	cifs_fscache_unuse_inode_cookie(inode, file->f_mode & FMODE_WRITE);
+ 
+ 	if (file->private_data != NULL) {
 -- 
 2.53.0
