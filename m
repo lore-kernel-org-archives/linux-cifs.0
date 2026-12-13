@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120337;
-	b=ZyNzHpAh+MGPsFcofwwnhSy+RM/gnBhoCzkw2A0nb/sv6gk8U7dtGuKq3+3pzWFMHjG8
-	 bDkrSJvCDahbYP5Io0KbUyVfanCX1QtW4fi65uWP/PBQrfYQrELCLBrOy9V6/Z7fga4U2
-	 ZVMmWWZj5b93PbdUOkWAoGfGCAUr1q7dHikeXiJDacYm3ZKJUxZm8l6NwQgC8ltqHQ7Jr
-	 zTzbin5n5vPFsH8qNX68jZ8pCz8VsJu7xeVMeZRTIvzbkmmx44V/H80r2ohnCakExc9W1
-	 6kZ+QlI66wmU00jhwgcwdLwLGoPV/EJKLsJJ8I7p7eiFLDyvtWjwsZiylbJ+RNrr5Vw==
+	t=1797120341;
+	b=Dn9XKEPWaToes2hPHfNqmWwWF3n+fFFOqXQQkVVa63EiRSJlD0hNQOn6twPfyxZ/UbAD
+	 r/Od1R2wrb/RbOoneqy1LinK9DiC+BD3rykKQfucXvRzb1wzE0VF1Hom3UxR4GCGXQmJt
+	 caQTa+4lQFJiYsDfAWeRDo3EtlO1NJFv5AxmVYzfGA5w/oEkwK1+Af0ZWi0F7I6eouLGR
+	 Kn92cucD6/aJUEP9OyRmjNbAVHlcXQD3gmUWRhr9Qt8Y0AvfFnVS85XlDyxL7r3QcFJsR
+	 OWdhfeP53RmhX9dKziwNvEyoLrtfvklCBSE6Ji/9iRQUSCquEIAJOCsdSKR3kruvSOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120341;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ltOoey1CucmAE3Gx8lLTUnSOV8OkMsENtySES6yl5cA=;
-	b=n/3x9XL4POG3KQrFxDXf6Vhea8Vzk9TCoLsc4aCZazRU42ANLXiZ0EfcDwc7zDFS2Gru
-	 tqq+nOiH5rkw/yXorh7a5VauACOpcXs0xgoBCO6158XROko5Mgm6mb4bYMhPexwYoZtoV
-	 o3mFnwgUK3i+r6YoR+w6eBrc1lsHmnRCTRxEthvc6ednkL3bqz+k5eeBySs0w5pJbhCCK
-	 4xTdnNsvuyR9c/aq0Q63n8PxhcJFvAMHyNqN6jEVuEVb51v+ZBS+PuWV3xnqyftrUp1jj
-	 AMxehXuHZHfZneUowPhVdkaO4zRLAYzfdaF6pTdZMCqfCF5dC0rdvkv5OguociYEu5w==
+	bh=yIzE74yrY0aUyebLrHMcgMERLMj0KU0K1dDAKejf50o=;
+	b=MQD/TUwnyApJ/cTHpJee9mZlYufG5ac5SmCh70Gg+O6yUna3lRrq/sh/QjpJq1iRMi3s
+	 Mgk56YVIhI3og17PmVKYezUY2KCgV2jU7n52XI08Rf0BjK3dC96V1l1gddANKomVuVW2r
+	 Lb2pjPo5oWiHILZK/FcWkxwFleD8xx6RujRzYv6w24Xq6zmh47Pibfh989nbUlmAnwDU4
+	 C3z+pPC784t/i/eNzZtJPFzRu0K63K0yjXlgCeVxcxL0Pjck2Ml8CbtqGMltUdlbS4p9B
+	 8pLMUoAr5CY9F+k4KrtcfAd1feKkmXhSnjtUXaittai96OTEBDo42rSL/VtgSWORlHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzMeEGI+;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3Zk6Y3b;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC76606A335
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 00:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC76606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEEF606A327
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 00:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EEEF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzMeEGI+
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9496317b730so274297085a.1
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 16:05:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3Zk6Y3b
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c3441515fso5259685a.0
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 16:05:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120335; x=1797725135; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797120338; x=1797725138; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ltOoey1CucmAE3Gx8lLTUnSOV8OkMsENtySES6yl5cA=;
-        b=KzMeEGI+u0YL4u4KfFO2U6RL1Xc6NN5wfWhrZtYy3JOhI6S30hf4CVMTQNb6p0LIfp
-         oOJY6FoPVuQfT0iw5c3GXz8rp7MhXEOgFLFUFDKvfh+wXz9O0rgcRSnnFG9OHWt4cDuH
-         xPuz9MQrW8ApcXpBWjGfYmyFp+iQsaN8g1bI1gh6CRP4qGK7ZS8h58zxszd1tcWIAVPZ
-         uyHN6/nYvPl2vL2Icx91waek64EVr1pw0WTl7NMGk1oFnzC8cqaaffclt1z80lGBUwht
-         7fDMzHls1noba0eREulnWCIZF5nnIN19X4iEzonNlHJ3OCf+yKJIjTC2QNHvgSOCmH9X
-         56Ng==
+        bh=yIzE74yrY0aUyebLrHMcgMERLMj0KU0K1dDAKejf50o=;
+        b=B3Zk6Y3bQAzbqR5+Rd8sCFg/kSbFFgp6soouC2ymXbIppQ/2jqRhfLMzMvti0IojwT
+         8lHxzJbPR+DcW0tdpgjEd92JMiYPnNXH/eNpbYa17S/Mm9OCKOw1uBxiFVbIisoo9NLW
+         lZYYrTzvhTH9iXZZoE2c96x+cyUWQRtSfND4dw3oJLfT0NZYKlAY2RuYvgpKboIyR4P0
+         FaOjED6JI4dcbxUSNVkFJdqBV4zNAv/TpF2ktnR4hxpWKRaB7ZGr9s4bOBWO8Ws4AjRb
+         1QINJo1FT/7zl/2ht0XEXjo3gw+xZhdAkL6baZHfapVK6JHOAH+0y37rHvrGLPXnj7uP
+         CMug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120335; x=1797725135;
+        d=1e100.net; s=20260707; t=1797120338; x=1797725138;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ltOoey1CucmAE3Gx8lLTUnSOV8OkMsENtySES6yl5cA=;
-        b=cQ0XNp5TRoIe3p89WNRx2wjngXRBBBSOJCTqwLOaAUwtt4puF25XL9AESnbHWYojjb
-         9s5Fi2Y8QMluJO5rRUnqvd9rBNq1IN2EBIyig7u6hnjm8SqoFL+8NRm8Uzb1eMVEzSoJ
-         DtxP0ftIu7fR7gTkw/4+j3262QDiRPA79mAOXdWfA3h3PKW471y4aPwXUXWv4kDIVAIp
-         voOBdaYT9RKQis5C1WbudrMR3DJ8lmpnEcs8BbVYd3h4sYQlUhFOI8hx0agxhPOVG2Yk
-         oxk1BaGfqs4t45Hx0ZuHVyDGnop5QLDXp2b60elDkbcpTMCNtX35O1L5fHtDJYuznmEj
-         caBw==
-X-Forwarded-Encrypted: i=1; AL+hErH0kk3hQa2wPmQ9ck1Ox0T8eHH+ROPL5/r/BeMt5MrFKWrRgBgBYw2dioo1j3Autwi6SFiKL24baV5C@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q+clbv06jMuVL+MsMYPs19NtRPyHuqaP0MumNKjIXaZTy0QT6
-	v5x8g526hc8jfBuJeywdcp/yV4AIkRGtgY1duu7D2i9NwsFNhNk7IrC9
-X-Gm-Gg: AZFdTZe/p557aMkFRIU/hNWWzIM7E7MaYxgqwhtumTxAkRypb0MgPPNwQpKrrjKoufE
-	NTPxmR94MHODBE6jSA3EZ4tzpFRL3ZX5mi+2yCtWHKPMy4hc56ghCILmh/Ntev5GYCKNw/zHCdQ
-	o36hgXnT8nIEsdWv1pduybbHrF0GqFPzA35Qb2iB7drZ3JOt88l9YxhSlh/uAfvvjb/GBcTtAp2
-	a/L0/dTA36LSbnqafSfG2hZw1EpB2n73jldCN3kc+Eq0JZkq3zK+MLem71njUQoZBwfOKQpgHPb
-	pe28KeJjw7bCKjZkM82Zzfnn5iQW37/8A/fHMLCzL6q1b1ksyo3wSEizBaQRl6eURLs3hzZojGY
-	tHHBcbwfhUMeFWCZh3VGpHtAXv7FFzM3+zR6SF4xx4iBAqjTRUlHqMA9DBiyKz5TypyHmKmd0Ac
-	038/dUspb5IcFpyPMilC10L/zmp7DkrgP2w1XISN9pg8cgx568nEQcmKtza0a8OBJ2NhXcNWA9s
-	zmoFxONR8cK98yvlxMyibyfyxXNu/tF0TOaEcvV24dQ9Y3H9XG9/cuZusr179QMgemb4AA6KLRg
-	thTSS+7WmdfTgnE80Y6WpYW340fsFzRtFiiEKCB6zM9ROvtdcpszYuNahtc7IBDJFkV0VAHM0Q2
-	UXbdM4skM0QyqXtSlrpSCF2XKlSaoDAsm/x3Y6W7koj75xINqzLgoxK+RUktS5YqgQ8pfjgk=
-X-Received: by 2002:a05:620a:40c1:b0:949:6982:3f07 with SMTP id af79cd13be357-94b0032fe6cmr407266285a.32.1797120334883;
-        Sat, 12 Dec 2026 16:05:34 -0800 (PST)
+        bh=yIzE74yrY0aUyebLrHMcgMERLMj0KU0K1dDAKejf50o=;
+        b=lr1CGUjwkgZhJkqma22FCVrkBJk6x2VBhtrzTCBJptObrbvVE0KNEnDQia6vd4hVuy
+         CoymDK53GPsPQ6J9V+CIsl+HfSaTIQKRl0XYbnVLsCD0ypU3iK58rn1SE2xeCtWSpfIq
+         xXna/1RY1qsvqpW3KjlhX4Uxtxw4fDdvPopEBl/ee4AM5lfWpYyd6icPeMeCkXHNP26Z
+         USSmWnIH3YgiWNnAKYrRiDcsDYKDrGRf5JmwfQH5ZvJN6JgvdtkXPvN11uXFLi1AlxbS
+         UfmFNicHJRFb510wPBs0XZG32F/IyinvSh66pTP5r97yh8TVShcFEmSjlYcm3347YLGl
+         8RJQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9s91q19ZZCCIo+L4toO6rNjCr1/jN2TjyRVFXwG24dYBcE8bdGeAZsMPJ6bmaX/acclP8XO5qPnvL@vger.kernel.org
+X-Gm-Message-State: APuU4Z/epI0LSVww+nbYdEsX8Hg7pKvX7f3ZkviSohg/wjkLeUqsVyiA
+	Or/x4dot2axjCZLerABh8f0CwI7GTMAyu6fxjwMhJGrUM7b4X29fJxgt
+X-Gm-Gg: AZFdTZe1Dpwdaaix8qanAAmb03j12yXFhXEQ8ooG3vKt3LgJwr/V/Gi6xT6ciKQf+6W
+	WrB/2wSY9AMP+C2q2x+z91frNGj44lhlNtMAT32hM4ylRKovVRblhk6CdX+/pN8O4Way18GhqNg
+	UwfIcyvtVHf+Hfg1DM2cO8GWVXfsjjYCaFUQw+BwBoyiM85vzclUVPrL0GancGt+KiUGgWYapAn
+	NS7jpBnH46b31glVa8GJ8Icioc4tDPRTaulovtg1wD66G9tRcbd8hvKaWDs5tUP82PBqHMcTcJB
+	Ky85d4atLZtVxzFmNaZ4jYP7vUgKwLLpiEsJRdgQwrnrHKVr/s2EwHwVqGnTtB8pwzmnUJQscvk
+	Zm+bb9mkuDCaUH78LQdqSKp7rIN95fKVUbiZoEAZVrX4m4++QdI4wwgF5Iov1PCmgHYki8HwV8G
+	A+h5+1RVtuaPhmr+4hEezelqQqNrzQbf9PLpxd0VJbsjvxkRUaBaCGeN9x/gy6KU6Fqae0OrcoQ
+	EsCb3SLuYTfr3qegTG559Utpdyr2OOWcH3mJPu8D7gPx8HOto8BzD3kf2lHsKxDQcc2B4B8Qw7p
+	+EPzZeLvKdEhBoRcWXkezvIsx86zYhHjBI5lX9ibQYLkpQA5VUo+X5KIMOTs2rSmOenWq+3ZqjX
+	NwnC3Qx5aGveEX5z/x8MQIoFD/rdHPTAyBcpFfK9YU5QAgpKChrIFwvTZDuayJxbTTuFPUiKw1C
+	EmTz7QRm15Ibi6mFw4ug==
+X-Received: by 2002:a05:620a:4451:b0:93f:2571:bb6d with SMTP id af79cd13be357-94af88099c4mr608927185a.39.1797120337770;
+        Sat, 12 Dec 2026 16:05:37 -0800 (PST)
 Received: from wsfd-netdev58.anl.eng.rdu2.dc.redhat.com ([66.187.232.140])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm19211685a.23.2026.12.12.16.05.32
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm19211685a.23.2026.12.12.16.05.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 16:05:33 -0800 (PST)
+        Sat, 12 Dec 2026 16:05:36 -0800 (PST)
 From: Xin Long <lucien.xin@gmail.com>
 To: network dev <netdev@vger.kernel.org>,
 	quic@lists.linux.dev
@@ -127,9 +128,9 @@ Cc: davem@davemloft.net,
 	paul@jakma.org,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Hangbin Liu <hangbin.liu@linux.dev>
-Subject: [PATCH net-next 01/15] quic: add frame encoder and decoder base
-Date: Sat, 12 Dec 2026 19:03:46 -0500
-Message-ID: <ef047a55f90e2ba56bed55a698747278db4a6587.1797120240.git.lucien.xin@gmail.com>
+Subject: [PATCH net-next 02/15] quic: implement outqueue transmission and flow control
+Date: Sat, 12 Dec 2026 19:03:47 -0500
+Message-ID: <94ca1d64b2e7684116f132ec9172060c62d0e004.1797120240.git.lucien.xin@gmail.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797120240.git.lucien.xin@gmail.com>
 References: <cover.1797120240.git.lucien.xin@gmail.com>
@@ -145,877 +146,1111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch introduces 'quic_frame' to represent QUIC frames and
-'quic_frame_ops' to define the associated operations for encoding,
-processing, and acknowledgment.
+This patch introduces struct quic_outqueue, which centralizes the
+transmission logic for QUIC frames. It organizes pending frames across
+multiple queues based on frame type and transmission stage covering
+control, stream, and datagram frames, as well as tracking sent and
+retransmittable frames for loss detection and recovery.
 
-This abstraction sets the foundation for flexible and modular frame
-handling. While core operations are defined, actual implementation
-will follow in subsequent patches once packet handling and
-inqueue/outqueue infrastructure are in place.
+- control_list: for control frames (e.g., ACK, PING, CLOSE)
 
-The patch introduces hooks for invoking frame-specific logic:
+- stream_list: for stream data frames
 
-- quic_frame_create(): Invoke the .create operation of the frame.
+- datagram_list: for DATAGRAM frames
 
-- quic_frame_process(): Invoke the .process operation of the frame.
+Frames are created through socket APIs (e.g., sendmsg()) and enqueued
+via the corresponding frame helpers. These frames are later packed into
+QUIC packets and sent through UDP. As packets are transmitted, metadata
+is tracked to support loss detection and retransmission, which will
+be done in next patch.
 
-- quic_frame_ack(): Invoke the .ack operation of the frame.
+The outqueue works in conjunction with the congestion control logic by
+ensuring that frames are only transmitted when allowed by the congestion
+window, and by updating transmission state based on acknowledgments and
+loss recovery feedback. It interacts with the congestion control
+algorithms to regulate pacing and packet scheduling, helping maintain
+efficient and fair use of network capacity.
 
-To manage frame lifecycles, reference counting is used, supported by
+Data path: socket -> [outqueue] -> frame -> packet -> UDP tunnel
 
-- quic_frame_get(): Increment the reference count of a frame.
+Key helpers enable the enqueuing of stream and datagram frames into the
+appropriate transmission queues, managing their organization and
+coalescing when possible.
 
-- quic_frame_put(): Decrement the reference count of a frame.
+- quic_outq_stream_append(): Append a stream message to the last
+  frame in stream_list.
 
-- quic_frame_alloc(): Allocate a frame and set its data.
+- quic_outq_stream_tail(): Add a stream frame to stream_list.
 
-Frames are allocated through quic_frame_alloc(), and a dedicated
-kmem_cache (quic_frame_cachep) is added to optimize memory usage.
+- quic_outq_dgram_tail(): Add a datagram frame to datagram_list.
 
-For STREAM frames, additional data can be appended using
+- quic_outq_ctrl_tail(): Add a control frame to control_list.
 
-- quic_frame_stream_append(): Append more data to a STREAM frame.
+- quic_outq_transmit(): Transmit frames from the above lists.
+
+Additional helpers support transmission of key connection management
+frames such as NEW_CONNECTION_ID, RETIRE_CONNECTION_ID, PING, and CLOSE,
+as well as frames for path validation and PLPMTUD.
+
+- quic_outq_transmit_retire_conn_id(): Create and add one or more
+  retire_conn_id frames to the control_list to transmit.
+
+- quic_outq_transmit_new_conn_id(): Create and add one or more
+  new_conn_id frames to the control_list to transmit.
+
+- quic_outq_transmit_frame(): Create a specific type of frame and add it
+  to the control_list list or transmit it.
+
+- quic_outq_transmit_app_close(): Create and transmit an APP CLOSE frame.
+
+- quic_outq_transmit_probe(): Create and transmit a PING frame for
+  PLPMTUD probing.
+
+- quic_outq_transmit_close(): Create and transmit a CLOSE frame.
+
+- quic_outq_probe_path_alt(): Create and transmit a PATH CHALLENGE frame
+  for connection migration probing.
+
+Flow control is enforced by the socket layer using helpers in this
+patch. These helpers determine whether stream or connection-level limits
+allow further transmission, and emit STREAM_DATA_BLOCKED frames if the
+sender is flow-controlled.
+
+- quic_outq_wspace(): Check for available connection-level or
+  stream-level space for packet transmission. Used in sendmsg() before
+  sending a stream message.
+
+- quic_outq_flow_control(): Send a STREAM_DATA_BLOCKED frame if no
+  blocked frame is in flight and there is no available space. Used in
+  sendmsg() before sending a stream message.
+
+These additions form the foundation for reliable QUIC frame transmission
+and flow control. Frame acknowledgment and retransmission support will
+follow in a subsequent patch.
+
+While adding a comment for quic_outqueue.bytes, also update the comment
+for quic_stream.bytes to keep them consistent.
 
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Tyler Fanelli <tfanelli@redhat.com>
+Signed-off-by: Pengtao He <hepengtao@xiaomi.com>
+Signed-off-by: Moritz Buhl <mbuhl@openbsd.org>
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
-Signed-off-by: Shardul Bankar <shardul.b@mpiricsoftware.com>
 Signed-off-by: Geliang Tang <geliang@kernel.org>
 ---
 Sashiko:
-  - Ignore the concern about socket memory exhaustion from
-    quic_frame_size() returning 0 for control frames without user bytes.
-    These control frames are managed entirely by the kernel, and userspace
-    cannot directly queue them. Therefore, an endpoint cannot use control
-    frames to create an unbounded amount of unaccounted queued memory.
+  - Ignore the concern about frames remaining stranded in packet.frame_list
+    in the socket destruction. Frames in packet.frame_list are always moved
+    back to the appropriate output queues if transmission fails, as handled
+    in a later patch. Therefore, frames cannot remain stranded there and
+    leak along with their associated memory charges when the socket is
+    destroyed.
 
-  - Ignore the concern about out-of-bounds reads when parsing non-linear
-    skbs. quic_packet_rcv() always linearizes the skb data before packet
-    processing, so frame->data points to a contiguous linear region and
-    the loop does not access non-linear fragments directly.
+  - Ignore the concern about seqno being unused or the wrong sequence
+    number being passed to quic_outq_transmit_frame(). For
+    QUIC_FRAME_NEW_CONNECTION_ID, quic_outq_transmit_frame() calls
+    quic_frame_new_conn_id_create(), which obtains the sequence number as
+    quic_conn_id_last_number(id_set) + 1 in a later patch. Therefore, the
+    loop variable seqno is only used to control how many frames are
+    generated, while the actual sequence number is assigned by the frame
+    creation function, so passing &prior here is intentional.
 
-  - Ignore the concern about frame->errcode remaining
-    QUIC_TRANSPORT_ERROR_NO_ERROR when frame_process() returns a generic
-    error in quic_frame_process() . The error code will be set in a later
-    patch if a CONNECTION_CLOSE frame needs to be sent to the peer.
+  - Ignore the concern about paths->alt_probes not being reset when
+    starting a new probe. alt_probes is already reset by quic_path_unbind()
+    in quic_timer_path_handler() when the previous path probe fails.
+    Therefore, when a new alternate path enters QUIC_PATH_ALT_PROBING,
+    alt_probes has already been reset and cannot cause the new probe to
+    be aborted immediately.
 
-  - Ignore the concern about frame->len underflow in quic_frame_process().
-    Each frame parser returns the number of bytes it processed, which
-    cannot exceed the remaining frame->len. Therefore, the subtraction
-    cannot underflow.
+  - Ignore the concern about GFP_KERNEL in quic_outq_transmit_close().
+    This function is always called in process context, including when
+    triggered by packet RX processing, since the packet is first deferred
+    to the socket backlog and processed from a workqueue in a later patch.
+    Therefore, GFP_KERNEL is safe here.
 
-  - Ignore the concern about corrupting outgoing packet state. Although
-    quic_packet(sk) returns the packet structure, packet->ack_eliciting is
-    only used by the RX path to determine ACK behavior; it does not affect
-    outgoing packet construction or cause ACK frames to be treated as
-    ack-eliciting.
+  - Ignore the concern about memory accounting drift in
+    quic_outq_stream_append(). The frame size is already charged when the
+    frame is enqueued in quic_outq_stream_tail(), before
+    quic_outq_stream_append() updates the payload accounting. Therefore,
+    the later uncharge of the full frame size is balanced by the
+    corresponding earlier charge.
 
-  - Ignore the concern about missing QUIC_A_P attributes on PING and
-    RETIRE_CONNECTION_ID frames. The attribute assignments follow RFC 9000
-    Table 3: PADDING, PATH_CHALLENGE, PATH_RESPONSE, and NEW_CONNECTION_ID
-    are probing frames, while PING and RETIRE_CONNECTION_ID are not. The
-    confusion comes from mixing PMTU probing (e.g., PING + PADDING) with
-    connection migration probing, which QUIC_A_P tracks.
+  - Ignore the concern about packet_sent_list and transmitted_list not
+    being initialized in quic_outq_init(). They are not used in this patch
+    and will be properly initialized in the next patch when they are used.
 
-  - Ignore the concern about union-field type confusion in
-    quic_frame_free(). No TX PADDING frame object is ever created: padding
-    is added directly to the packet buffer, and flist is only used by
-    STREAM frames. RX frames are always assigned an skb immediately after
-    allocation, so there is no reachable path where an RX frame with a NULL
-    skb falls through to the TX cleanup path.
+  - Ignore the concern about these loops being unbounded in
+    quic_outq_transmit_new_conn_id()/quic_outq_transmit_retire_conn_id()
+    Their callers ensure that prior is not greater than the last
+    connection ID number in the corresponding list in later patches, so the
+    number of iterations is bounded by the number of connection IDs that
+    are actually tracked. A peer cannot use an arbitrarily large prior
+    value to force excessive loop iterations.
+
+  - Ignore the concern about coalesced packets being misrouted when the
+    path changes in quic_packet_config(). Coalesced packets can only occur
+    for long-header packets, and frame->path cannot be 1 when long-header
+    packets are involved because connection migration cannot occur during
+    the handshake. Therefore, a path change cannot conflict with packets
+    already coalesced in packet->head.
+
+  - Ignore the concern about quic_packet_config() resetting packet->len
+    while packet->frame_list is non-empty. When packet->frame_list already
+    contains frames, quic_packet_config() returns 0 without modifying the
+    packet state. Therefore, it cannot reset packet->len and cause a
+    subsequent buffer overflow.
+
+  - Ignore the concern about the CONNECTION_CLOSE frame being dropped if
+    transmission is deferred. In a later patch, cb->sync is set to 1 when
+    the packet contains a CONNECTION_CLOSE frame, ensuring that packet
+    encryption is performed synchronously. Therefore, the close packet
+    cannot be deferred to sk_write_queue and purged after the socket enters
+    QUIC_SS_CLOSED.
+
+  - Ignore the concern about packet->len overflowing in quic_packet_tail().
+    When the packet is empty, packet->len + frame->len + frame->padding is
+    checked against the MSS before the frame is added, and the frame size
+    is guaranteed to fit within the packet length limits when the frame is
+    created. Therefore, adding the first frame cannot overflow packet->len.
+    For subsequent frames, the same check detects an MSS exceedance and
+    returns 0 when the packet already contains frames, causing the current
+    packet to be transmitted before adding the new frame.
+
+  - Ignore the concern about packet->frames being reset by
+    quic_packet_create_and_xmit(). packet->frames is not reset after
+    quic_packet_create_and_xmit() in the late patch, so it remains nonzero
+    when this check is evaluated. Therefore, outq->count is correctly
+    incremented when the transmitted packet contains ACK-eliciting frames.
+
+  - Ignore the concern about an infinite loop when a frame exceeds the path
+    MTU. quic_packet_tail() only rejects the frame when packet->frame_list
+    already contains frames. Once those frames are transmitted, the packet
+    becomes empty and the oversized frame is accepted with packet->ipfragok
+    set, allowing IP fragmentation. Therefore, the same frame is not
+    repeatedly rejected and retransmitted in an empty packet.
+
+  - Ignore the concern about the flow-control counters not being
+    decremented when stream frames are purged. A stream reset reports the
+    amount of data already accounted for through the Final Size field in
+    the RESET_STREAM frame so the peer can correctly account for those
+    bytes even though the frames are discarded locally. Therefore, purging
+    the frames does not permanently leak the flow-control window.
+
+  - Ignore the concern about queued frames being stranded when
+    quic_outq_transmit_new_conn_id() or quic_outq_transmit_retire_conn_id()
+    returns an error. The function returns the error so the caller can
+    retry and complete transmission of the remaining connection IDs,
+    including any frames already queued from previous iterations.
+    Therefore, skipping the final flush on the error path is intentional.
+
+  - Ignore the concern about space->next_pn being recorded for the wrong
+    packet. quic_outq_transmit_probe() cannot be called in the middle of
+    quic_outq_transmit(), so the current packet cannot already contain
+    frames when the probe is transmitted. Therefore, the PING probe is
+    always associated with the packet using the recorded space->next_pn.
+
+  - Ignore the concern about sock_hold() potentially incrementing a zero
+    socket refcount in quic_packet_encrypt_done(). skb_set_owner_sk_safe()
+    is always called in quic_packet_xmit() before packet encryption, so the
+    skb holds a socket reference while the asynchronous crypto request is
+    in flight. Therefore, the socket cannot be freed before
+    quic_packet_encrypt_done() runs, and sock_hold(sk) is safe here.
+
+  - Ignore the concern about an infinite loop caused by packet->padding
+    remaining set in quic_outq_transmit_ctrl(). packet->padding is cleared
+    by quic_packet_config() when packet->frame_list is empty after
+    quic_packet_create_and_xmit(). Therefore, the subsequent
+    quic_packet_tail() call can proceed normally and cannot repeatedly
+    retry the same frame.
+
+  - Ignore the concerns about the nodelay comments in
+    quic_outq_delay_check() and quic_outq_stream_append(). frame->nodelay
+    is set when the frame is not the last part of a sendmsg in a later
+    patch. Therefore, nodelay == true means more data from the same sendmsg
+    follows: quic_outq_delay_check() intentionally returns false to avoid
+    delaying it for coalescing, while quic_outq_stream_append() correctly
+    rejects appending to it.
+
+  - Ignore the concern about retiring the first connection ID breaking the
+    connection. quic_conn_id_select_alt() returns true whenever
+    quic_conn_id_first_number(id_set) is the active connection ID, so this
+    code path cannot be reached with the first CID being active. When it
+    returns false, the active CID is not the first CID, and retiring the
+    first CID is therefore safe; the active CID remains available for
+    transmission while a new CID is requested.
+
+  - Ignore the concern about silently dropping fully encrypted packets.
+    packet->frame_list is always flushed whenever quic_outq_transmit() is
+    called, so it cannot remain non-empty when quic_packet_flush_txq()
+    runs. Furthermore, quic_packet_config() does not return -EBUSY simply
+    because the packet's level or path differs while the frame list is
+    non-empty, so the proposed failure scenario does not apply.
+
+  - Ignore the concern about a circular dependency on sk_wmem_alloc. The
+    review conflates the protocol's .destroy callback with .destruct.
+    quic_destroy_sock() is invoked through the protocol's .destroy
+    callback, not directly by __sk_destruct(), so the proposed dependency
+    on sk_wmem_alloc reaching zero before quic_outq_free() can run does not
+    hold.
+
+  - Ignore the concern about a hardirq-context deadlock in
+    quic_packet_encrypt_done(). In practice, software crypto is typically
+    synchronous, while in-tree hardware crypto drivers defer asynchronous
+    completions to softirq or process context. The local_bh_disable() and
+    bh_lock_sock() pattern is standard for networking callbacks in these
+    contexts and is consistent with other kernel networking and crypto
+    code. Although the crypto API does not formally guarantee the callback
+    context, this is not a practical issue with known in-tree drivers.
+
+  - Ignore the concern about retiring the active connection ID in
+    quic_conn_id_select_alt(). It only fails when the active CID is the
+    last one in the set but not the first, meaning at least two CIDs exist.
+    The first CID is therefore an older, already-used CID, and retiring it
+    leaves the active CID valid for the current path. Migration probing
+    starts only after a new CID arrives, so the active CID is never reused
+    for probing, satisfying RFC 9000 Section 9.5.
+
+  - Ignore the concern about stale alt_probes. quic_path_unbind() resets
+    the counter to zero when a migration ends, whether it succeeds or
+    fails. Therefore, the next migration starts with a clean counter, and
+    no additional reset is needed here.
 ---
  net/quic/Makefile   |   2 +-
- net/quic/frame.c    | 758 ++++++++++++++++++++++++++++++++++++++++++++
- net/quic/frame.h    | 208 ++++++++++++
- net/quic/packet.c   |   2 -
- net/quic/protocol.c |  10 +
- net/quic/protocol.h |   1 +
- net/quic/socket.h   |   1 +
- 7 files changed, 979 insertions(+), 3 deletions(-)
- create mode 100644 net/quic/frame.c
- create mode 100644 net/quic/frame.h
+ net/quic/outqueue.c | 802 ++++++++++++++++++++++++++++++++++++++++++++
+ net/quic/outqueue.h | 108 ++++++
+ net/quic/packet.c   |  93 ++++-
+ net/quic/packet.h   |   3 +-
+ net/quic/socket.c   |   6 +
+ net/quic/socket.h   |  12 +-
+ net/quic/stream.h   |   2 +-
+ net/quic/timer.c    |  41 +++
+ 9 files changed, 1060 insertions(+), 9 deletions(-)
+ create mode 100644 net/quic/outqueue.c
+ create mode 100644 net/quic/outqueue.h
 
 diff --git a/net/quic/Makefile b/net/quic/Makefile
-index 0f903f4a7ff1..23d8b96d202a 100644
+index 23d8b96d202a..b399ddaa84e4 100644
 --- a/net/quic/Makefile
 +++ b/net/quic/Makefile
 @@ -6,4 +6,4 @@
  obj-$(CONFIG_IP_QUIC) += quic.o
  
  quic-y := common.o family.o protocol.o socket.o stream.o connid.o path.o \
--	  cong.o pnspace.o crypto.o timer.o packet.o
-+	  cong.o pnspace.o crypto.o timer.o packet.o frame.o
-diff --git a/net/quic/frame.c b/net/quic/frame.c
+-	  cong.o pnspace.o crypto.o timer.o packet.o frame.o
++	  cong.o pnspace.o crypto.o timer.o packet.o frame.o outqueue.o
+diff --git a/net/quic/outqueue.c b/net/quic/outqueue.c
 new file mode 100644
-index 000000000000..b49b8f815361
+index 000000000000..5a6b48acbb22
 --- /dev/null
-+++ b/net/quic/frame.c
-@@ -0,0 +1,758 @@
++++ b/net/quic/outqueue.c
+@@ -0,0 +1,802 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/* QUIC kernel implementation
 + * (C) Copyright Red Hat Corp. 2023
 + *
 + * This file is part of the QUIC kernel implementation
 + *
-+ * Frame creation, processing and acknowledging.
++ * Outgoing frame queue management.
 + *
 + * Written or modified by:
 + *    Xin Long <lucien.xin@gmail.com>
 + */
 +
-+#include <net/proto_memory.h>
-+
 +#include "socket.h"
 +
-+/* ACK Frame {
-+ *  Type (i) = 0x02..0x03,
-+ *  Largest Acknowledged (i),
-+ *  ACK Delay (i),
-+ *  ACK Range Count (i),
-+ *  First ACK Range (i),
-+ *  ACK Range (..) ...,
-+ *  [ECN Counts (..)],
-+ * }
++/* Return true a frame can not be transmitted based on congestion control and
++ * Anti-Amplification.
 + */
-+
-+static struct quic_frame *
-+quic_frame_ack_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
++static bool quic_outq_limit_check(struct sock *sk, struct quic_frame *frame)
 +{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_ping_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_padding_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_new_token_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+/* STREAM Frame {
-+ *  Type (i) = 0x08..0x0f,
-+ *  Stream ID (i),
-+ *  [Offset (i)],
-+ *  [Length (i)],
-+ *  Stream Data (..),
-+ * }
-+ */
-+
-+static struct quic_frame *
-+quic_frame_stream_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_handshake_done_create(struct sock *sk, void *data, u8 type,
-+				 gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_crypto_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_retire_conn_id_create(struct sock *sk, void *data, u8 type,
-+				 gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_new_conn_id_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_path_response_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_path_challenge_create(struct sock *sk, void *data, u8 type,
-+				 gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_reset_stream_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_stop_sending_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_max_data_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_max_stream_data_create(struct sock *sk, void *data, u8 type,
-+				  gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_max_streams_uni_create(struct sock *sk, void *data, u8 type,
-+				  gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_max_streams_bidi_create(struct sock *sk, void *data, u8 type,
-+				   gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_connection_close_create(struct sock *sk, void *data, u8 type,
-+				   gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_data_blocked_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_stream_data_blocked_create(struct sock *sk, void *data, u8 type,
-+				      gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_streams_blocked_uni_create(struct sock *sk, void *data, u8 type,
-+				      gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_streams_blocked_bidi_create(struct sock *sk, void *data, u8 type,
-+				       gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static int quic_frame_crypto_process(struct sock *sk, struct quic_frame *frame,
-+				     u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_stream_process(struct sock *sk, struct quic_frame *frame,
-+				     u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_ack_process(struct sock *sk, struct quic_frame *frame,
-+				  u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_new_conn_id_process(struct sock *sk,
-+					  struct quic_frame *frame, u8 type,
-+					  gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_retire_conn_id_process(struct sock *sk,
-+					     struct quic_frame *frame, u8 type,
-+					     gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_new_token_process(struct sock *sk,
-+					struct quic_frame *frame, u8 type,
-+					gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_handshake_done_process(struct sock *sk,
-+					     struct quic_frame *frame, u8 type,
-+					     gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_padding_process(struct sock *sk, struct quic_frame *frame,
-+				      u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_ping_process(struct sock *sk, struct quic_frame *frame,
-+				   u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_path_challenge_process(struct sock *sk,
-+					     struct quic_frame *frame, u8 type,
-+					     gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_reset_stream_process(struct sock *sk,
-+					   struct quic_frame *frame, u8 type,
-+					   gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_stop_sending_process(struct sock *sk,
-+					   struct quic_frame *frame, u8 type,
-+					   gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_max_data_process(struct sock *sk,
-+				       struct quic_frame *frame, u8 type,
-+				       gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_max_stream_data_process(struct sock *sk,
-+					      struct quic_frame *frame, u8 type,
-+					      gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_max_streams_uni_process(struct sock *sk,
-+					      struct quic_frame *frame,
-+					      u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_max_streams_bidi_process(struct sock *sk,
-+					       struct quic_frame *frame,
-+					       u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_connection_close_process(struct sock *sk,
-+					       struct quic_frame *frame,
-+					       u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_data_blocked_process(struct sock *sk,
-+					   struct quic_frame *frame, u8 type,
-+					   gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_stream_data_blocked_process(struct sock *sk,
-+						  struct quic_frame *frame,
-+						  u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_streams_blocked_uni_process(struct sock *sk,
-+						  struct quic_frame *frame,
-+						  u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_streams_blocked_bidi_process(struct sock *sk,
-+						   struct quic_frame *frame,
-+						   u8 type, gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_path_response_process(struct sock *sk,
-+					    struct quic_frame *frame, u8 type,
-+					    gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static struct quic_frame *
-+quic_frame_invalid_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static struct quic_frame *
-+quic_frame_datagram_create(struct sock *sk, void *data, u8 type, gfp_t gfp)
-+{
-+	return NULL;
-+}
-+
-+static int quic_frame_invalid_process(struct sock *sk,
-+				      struct quic_frame *frame, u8 type,
-+				      gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int quic_frame_datagram_process(struct sock *sk,
-+				       struct quic_frame *frame, u8 type,
-+				       gfp_t gfp)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static void quic_frame_padding_ack(struct sock *sk, struct quic_frame *frame,
-+				   gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_ping_ack(struct sock *sk, struct quic_frame *frame,
-+				gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_ack_ack(struct sock *sk, struct quic_frame *frame,
-+			       gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_reset_stream_ack(struct sock *sk,
-+					struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_stop_sending_ack(struct sock *sk,
-+					struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_crypto_ack(struct sock *sk, struct quic_frame *frame,
-+				  gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_new_token_ack(struct sock *sk, struct quic_frame *frame,
-+				     gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_stream_ack(struct sock *sk, struct quic_frame *frame,
-+				  gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_max_data_ack(struct sock *sk, struct quic_frame *frame,
-+				    gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_max_stream_data_ack(struct sock *sk,
-+					   struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_max_streams_bidi_ack(struct sock *sk,
-+					    struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_max_streams_uni_ack(struct sock *sk,
-+					   struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_data_blocked_ack(struct sock *sk,
-+					struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_stream_data_blocked_ack(struct sock *sk,
-+					       struct quic_frame *frame,
-+					       gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_streams_blocked_bidi_ack(struct sock *sk,
-+						struct quic_frame *frame,
-+						gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_streams_blocked_uni_ack(struct sock *sk,
-+					       struct quic_frame *frame,
-+					       gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_new_conn_id_ack(struct sock *sk,
-+				       struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_retire_conn_id_ack(struct sock *sk,
-+					  struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_path_challenge_ack(struct sock *sk,
-+					  struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_path_response_ack(struct sock *sk,
-+					 struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_connection_close_ack(struct sock *sk,
-+					    struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_handshake_done_ack(struct sock *sk,
-+					  struct quic_frame *frame, gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_invalid_ack(struct sock *sk, struct quic_frame *frame,
-+				   gfp_t gfp)
-+{
-+}
-+
-+static void quic_frame_datagram_ack(struct sock *sk, struct quic_frame *frame,
-+				    gfp_t gfp)
-+{
-+}
-+
-+#define quic_frame_create_and_process_and_ack(type, attr) \
-+	{ \
-+		.frame_create	= quic_frame_##type##_create, \
-+		.frame_process	= quic_frame_##type##_process, \
-+		.frame_ack	= quic_frame_##type##_ack, \
-+		.frame_attr	= attr, \
-+	}
-+
-+enum quic_frame_attr {
-+	QUIC_A_1	= BIT(QUIC_CRYPTO_APP),       /* Valid at App */
-+	QUIC_A_I	= BIT(QUIC_CRYPTO_INITIAL),   /* Valid at Initial */
-+	QUIC_A_H	= BIT(QUIC_CRYPTO_HANDSHAKE), /* Valid at Handshake */
-+	QUIC_A_0	= BIT(QUIC_CRYPTO_EARLY),     /* Valid at Early */
-+	QUIC_A_R	= BIT(QUIC_CRYPTO_MAX),       /* Retransmittable */
-+	QUIC_A_P	= BIT(QUIC_CRYPTO_MAX + 1),   /* Probing */
-+	QUIC_A_N	= BIT(QUIC_CRYPTO_MAX + 2),   /* Non-ack-eliciting */
-+};
-+
-+/* 12.4. Frames and Frame Types. */
-+#define QUIC_A_NP_IH01 (QUIC_A_N | QUIC_A_P | QUIC_A_0 | QUIC_A_H | QUIC_A_I | \
-+			QUIC_A_1)
-+#define QUIC_A_N__IH01 (QUIC_A_N | QUIC_A_0 | QUIC_A_H | QUIC_A_I | QUIC_A_1)
-+#define QUIC_A_N____01 (QUIC_A_N | QUIC_A_0 | QUIC_A_1)
-+#define QUIC_A_N__IH_1 (QUIC_A_N | QUIC_A_H | QUIC_A_I | QUIC_A_1)
-+#define QUIC_A__PR__01 (QUIC_A_P | QUIC_A_R | QUIC_A_0 | QUIC_A_1)
-+#define QUIC_A__P___01 (QUIC_A_P | QUIC_A_0 | QUIC_A_1)
-+#define QUIC_A__P____1 (QUIC_A_P | QUIC_A_1)
-+#define QUIC_A___RIH_1 (QUIC_A_R | QUIC_A_I | QUIC_A_H | QUIC_A_1)
-+#define QUIC_A___R__01 (QUIC_A_R | QUIC_A_0 | QUIC_A_1)
-+#define QUIC_A___R___1 (QUIC_A_R | QUIC_A_1)
-+#define QUIC_A____IH01 (QUIC_A_0 | QUIC_A_H | QUIC_A_I | QUIC_A_1)
-+#define QUIC_A______01 (QUIC_A_0 | QUIC_A_1)
-+
-+static const struct quic_frame_ops quic_frame_ops[QUIC_FRAME_MAX + 1] = {
-+	/* 0x00 */
-+	quic_frame_create_and_process_and_ack(padding, QUIC_A_NP_IH01),
-+	quic_frame_create_and_process_and_ack(ping, QUIC_A____IH01),
-+	quic_frame_create_and_process_and_ack(ack, QUIC_A_N__IH_1),
-+	quic_frame_create_and_process_and_ack(ack, QUIC_A_N__IH_1),
-+	quic_frame_create_and_process_and_ack(reset_stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stop_sending, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(crypto, QUIC_A___RIH_1),
-+	quic_frame_create_and_process_and_ack(new_token, QUIC_A___R___1),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream, QUIC_A___R__01),
-+	/* 0x10 */
-+	quic_frame_create_and_process_and_ack(max_data, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(max_stream_data, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(max_streams_bidi, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(max_streams_uni, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(data_blocked, QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(stream_data_blocked,
-+					      QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(streams_blocked_bidi,
-+					      QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(streams_blocked_uni,
-+					      QUIC_A___R__01),
-+	quic_frame_create_and_process_and_ack(new_conn_id, QUIC_A__PR__01),
-+	quic_frame_create_and_process_and_ack(retire_conn_id, QUIC_A___R___1),
-+	quic_frame_create_and_process_and_ack(path_challenge, QUIC_A__P___01),
-+	quic_frame_create_and_process_and_ack(path_response, QUIC_A__P____1),
-+	quic_frame_create_and_process_and_ack(connection_close, QUIC_A_N__IH01),
-+	quic_frame_create_and_process_and_ack(connection_close, QUIC_A_N____01),
-+	quic_frame_create_and_process_and_ack(handshake_done, QUIC_A___R___1),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	/* 0x20 */
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	quic_frame_create_and_process_and_ack(invalid, 0),
-+	/* 0x30 */
-+	quic_frame_create_and_process_and_ack(datagram, QUIC_A______01),
-+	quic_frame_create_and_process_and_ack(datagram, QUIC_A______01),
-+};
-+
-+static bool quic_frame_level_valid(u8 level, u8 type)
-+{
-+	return !!(quic_frame_ops[type].frame_attr & BIT(level));
-+}
-+
-+static bool quic_frame_non_probe(u8 type)
-+{
-+	return !(quic_frame_ops[type].frame_attr & QUIC_A_P);
-+}
-+
-+bool quic_frame_retransmittable(u8 type)
-+{
-+	return !!(quic_frame_ops[type].frame_attr & QUIC_A_R);
-+}
-+
-+bool quic_frame_ack_eliciting(u8 type)
-+{
-+	return !(quic_frame_ops[type].frame_attr & QUIC_A_N);
-+}
-+
-+void quic_frame_ack(struct sock *sk, struct quic_frame *frame, gfp_t gfp)
-+{
-+	quic_frame_ops[frame->type].frame_ack(sk, frame, gfp);
-+	quic_frame_put(frame);
-+}
-+
-+int quic_frame_process(struct sock *sk, struct quic_frame *frame, gfp_t gfp)
-+{
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(frame->skb);
++	struct quic_path_group *paths = quic_paths(sk);
 +	struct quic_packet *packet = quic_packet(sk);
-+	u8 type, level = frame->level;
-+	u64 value;
-+	int ret;
++	struct quic_outqueue *outq = quic_outq(sk);
++	u32 len;
 +
-+	if (!frame->len) {
-+		/* rfc9000#section-12.4:
-+		 *
-+		 * An endpoint MUST treat receipt of a packet containing no
-+		 * frames as a connection error of type PROTOCOL_VIOLATION.
-+		 */
-+		cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
++	/* If in single-packet mode, allow only one packet to transmit. */
++	if (outq->single && outq->count)
++		return true;
++
++	len = packet->len + frame->len + frame->padding;
++	/* Such packets are padded to 1200 bytes later. */
++	if ((frame->level == QUIC_CRYPTO_INITIAL &&
++	     quic_frame_ack_eliciting(frame->type)) ||
++	    quic_frame_path_validating(frame->type))
++		len = max_t(u32, len, QUIC_MIN_UDP_PAYLOAD);
++
++	/* Enforce congestion control for ack-eliciting frames except PING. */
++	if (!outq->single && quic_frame_ack_eliciting(frame->type) &&
++	    !quic_frame_ping(frame->type)) {
++		if (outq->inflight + len > outq->window)
++			return true;
++	}
++
++	/* rfc9000#section-21.1.1.1: Anti-amplification limit for server before
++	 * path validation.
++	 */
++	if (quic_is_serv(sk) && !paths->validated) {
++		if (paths->ampl_sndlen + len > paths->ampl_rcvlen * 3) {
++			paths->blocked = 1;
++			return true;
++		}
++	}
++
++	return false;
++}
++
++/* Flush any appended frames or coalesced/bundled packets. */
++static int quic_outq_transmit_flush(struct sock *sk, gfp_t gfp)
++{
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	int count = outq->count;
++
++	outq->count = 0;
++	if (!quic_packet_empty(packet) &&
++	    !quic_packet_create_and_xmit(sk, gfp) && packet->frames)
++		count++;
++	quic_packet_flush(sk);
++
++	return count;
++}
++
++/* Transmits control frames at a given encryption level (Initial, Handshake,
++ * 1-RTT)).
++ */
++static void quic_outq_transmit_ctrl(struct sock *sk, u8 level, gfp_t gfp)
++{
++	struct quic_pnspace *space = quic_pnspace(sk, level);
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_frame *frame, *next;
++	struct list_head *head;
++
++	if (!quic_crypto(sk, level)->send_ready)
++		return;
++
++	if (space->need_sack) {
++		/* Transmit SACK (ACK for crypto space) first if needed. */
++		if (!quic_outq_transmit_frame(sk, QUIC_FRAME_ACK, &level,
++					      space->sack_path, true, gfp))
++			space->need_sack = 0;
++	}
++
++	head = &outq->control_list;
++	list_for_each_entry_safe(frame, next, head, list) {
++		if (!frame->level && level) /* Initial/Handshake before 1-RTT */
++			break;
++		if (frame->level != level)
++			continue;
++		quic_packet_config(sk, frame->level, frame->path);
++		if (quic_outq_limit_check(sk, frame))
++			break;
++		if (quic_packet_tail(sk, frame))
++			continue; /* Frame appended. */
++		/* Flush already appended frames before processing this one. */
++		if (quic_packet_create_and_xmit(sk, gfp))
++			break;
++		if (packet->frames)
++			outq->count++;
++		next = frame; /* Re-append this frame. */
++	}
++}
++
++/* Applies pacing and Nagle’s algorithm. Returns true if sending should be
++ * delayed, false if immediate send.
++ */
++static bool quic_outq_delay_check(struct sock *sk, u8 level, bool nodelay)
++{
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	u64 pacing_time;
++
++	if (level || outq->close_pending)
++		return false; /* No delay for early data/closing conn */
++
++	pacing_time = quic_cong(sk)->pacing_time;
++	if (pacing_time > ktime_get_ns()) { /* Delay data TX in PACE timer. */
++		quic_timer_start(sk, QUIC_TIMER_PACE, pacing_time);
++		return true;
++	}
++
++	if (nodelay) /* If the frame is not the last part of a msg. */
++		return false;
++	/* If there’s already data queued in the packet, send immediately. */
++	if (!quic_packet_empty(packet))
++		return false;
++	/* If Nagle is disabled via config or no data is in flight, and
++	 * MSG_MORE isn't set, allow immediate send.
++	 */
++	if ((outq->stream_data_nodelay || !outq->inflight) &&
++	    !outq->force_delay)
++		return false;
++	/* If enough stream data is available to build a full-sized packet,
++	 * send immediately.
++	 */
++	if (outq->stream_list_len >= quic_packet_max_payload(packet))
++		return false;
++	return true; /* Otherwise, delay sending to coalesce more data. */
++}
++
++/* Transmit application datagrams (QUIC DATAGRAM frames). */
++static void quic_outq_transmit_dgram(struct sock *sk, gfp_t gfp)
++{
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_frame *frame, *next;
++	struct list_head *head;
++
++	if (!quic_crypto(sk, outq->data_level)->send_ready)
++		return;
++
++	head = &outq->datagram_list;
++	list_for_each_entry_safe(frame, next, head, list) {
++		quic_packet_config(sk, outq->data_level, frame->path);
++		if (quic_outq_limit_check(sk, frame))
++			break;
++		if (quic_outq_delay_check(sk, outq->data_level, true))
++			break;
++		if (quic_packet_tail(sk, frame))
++			continue;
++		if (quic_packet_create_and_xmit(sk, gfp))
++			break;
++		if (packet->frames)
++			outq->count++;
++		next = frame;
++	}
++}
++
++/* Applies stream and connection-level flow control. Returns 1 if blocked, 0
++ * otherwise.  Send a STREAM_DATA_BLOCKED or DATA_BLOCKED frame if blocked and
++ * sndblock is true.
++ */
++int quic_outq_flow_control(struct sock *sk, struct quic_stream *stream,
++			   u32 bytes, bool sndblock, gfp_t gfp)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	u8 frame, blocked = 0, transmit = 0;
++
++	/* Check connection-level flow control. */
++	if (outq->bytes + bytes <= outq->max_bytes)
++		goto stream_out;
++
++	/* Send a DATA_BLOCKED frame only after the previous one is ACKed, and
++	 * max_bytes has been updated via a received MAX_DATA frame.
++	 */
++	if (!outq->max_bytes || outq->last_max_bytes < outq->max_bytes) {
++		frame = QUIC_FRAME_DATA_BLOCKED;
++		if (sndblock && !outq->data_blocked &&
++		    !quic_outq_transmit_frame(sk, frame, outq, 0, true, gfp)) {
++			outq->last_max_bytes = outq->max_bytes;
++			outq->data_blocked = 1;
++			transmit = 1;
++		}
++	}
++	blocked = 1;
++
++stream_out:
++	/* Check stream-level flow control. */
++	if (stream->send.bytes + bytes <= stream->send.max_bytes)
++		goto out;
++
++	/* Send a STREAM_DATA_BLOCKED frame only after the previous one is
++	 * ACKed, and stream->send.max_bytes has been updated via a received
++	 * MAX_STREAM_DATA frame.
++	 */
++	if (!stream->send.max_bytes ||
++	    stream->send.last_max_bytes < stream->send.max_bytes) {
++		frame = QUIC_FRAME_STREAM_DATA_BLOCKED;
++		if (sndblock && !stream->send.data_blocked &&
++		    !quic_outq_transmit_frame(sk, frame, stream, 0, true,
++					      gfp)) {
++			stream->send.last_max_bytes = stream->send.max_bytes;
++			stream->send.data_blocked = 1;
++			transmit = 1;
++		}
++	}
++	blocked = 1;
++
++out:
++	if (transmit)
++		quic_outq_transmit(sk, gfp);
++
++	return blocked;
++}
++
++/* Returns available writable space considering stream limits if stream is set,
++ * otherwise connection limits.
++ */
++u64 quic_outq_wspace(struct sock *sk, struct quic_stream *stream)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	int wspace = sk_stream_wspace(sk);
++	u64 len;
++
++	if (wspace <= 0 || outq->max_bytes <= outq->bytes)
++		return 0;
++	len = min_t(u64, wspace, outq->max_bytes - outq->bytes);
++
++	if (!stream)
++		return len;
++
++	if (stream->send.max_bytes <= stream->send.bytes)
++		return 0;
++
++	return min_t(u64, len, stream->send.max_bytes - stream->send.bytes);
++}
++
++/* Sends stream data frames. */
++static void quic_outq_transmit_stream(struct sock *sk, gfp_t gfp)
++{
++	struct quic_pnspace *space = quic_pnspace(sk, QUIC_CRYPTO_APP);
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_frame *frame, *next;
++	struct list_head *head;
++	bool sent = false;
++
++	/* Although frame->level is always App, stream data may need to be sent
++	 * at App or Early level depending on key availability. Use
++	 * outq->data_level to select the level.
++	 */
++	if (!quic_crypto(sk, outq->data_level)->send_ready)
++		return;
++
++	head = &outq->stream_list;
++	list_for_each_entry_safe(frame, next, head, list) {
++		quic_packet_config(sk, outq->data_level, frame->path);
++		if (quic_outq_limit_check(sk, frame))
++			break;
++		if (quic_outq_delay_check(sk, outq->data_level, frame->nodelay))
++			break;
++		if (quic_packet_tail(sk, frame)) {
++			sent = true;
++			outq->stream_list_len -= frame->len;
++			continue;
++		}
++		if (quic_packet_create_and_xmit(sk, gfp))
++			break;
++		if (packet->frames)
++			outq->count++;
++		next = frame;
++	}
++
++	/* Bundle an ACK frame if there is a pending delayed ACK. */
++	if (sent && space->sack_pending) {
++		space->need_sack = 1;
++		space->sack_path = 0;
++		space->sack_pending = 0;
++		quic_outq_transmit_ctrl(sk, QUIC_CRYPTO_APP, gfp);
++	}
++}
++
++/* Sends all pending frames from outqueue. Returns the number of ACK-eliciting
++ * packets sent.
++ */
++int quic_outq_transmit(struct sock *sk, gfp_t gfp)
++{
++	quic_outq_transmit_ctrl(sk, QUIC_CRYPTO_INITIAL, gfp);
++	quic_outq_transmit_ctrl(sk, QUIC_CRYPTO_HANDSHAKE, gfp);
++	quic_outq_transmit_ctrl(sk, QUIC_CRYPTO_APP, gfp);
++
++	quic_outq_transmit_dgram(sk, gfp);
++	quic_outq_transmit_stream(sk, gfp);
++
++	return quic_outq_transmit_flush(sk, gfp);
++}
++
++/* Frees socket send memory resources. */
++static void quic_outq_data_wfree(int len, struct sock *sk)
++{
++	if (!len)
++		return;
++
++	WARN_ON_ONCE(refcount_sub_and_test(len, &sk->sk_wmem_alloc));
++	sk_wmem_queued_add(sk, -len);
++	sk_mem_uncharge(sk, len);
++
++	if (sk_stream_wspace(sk) > 0)
++		sk->sk_write_space(sk);
++}
++
++/* Charges memory to socket for new frame. */
++static void quic_outq_data_wcharge(int len, struct sock *sk)
++{
++	if (!len)
++		return;
++
++	refcount_add(len, &sk->sk_wmem_alloc);
++	sk_wmem_queued_add(sk, len);
++	sk_mem_charge(sk, len);
++}
++
++static void quic_outq_wcharge(struct quic_frame *frame, struct sock *sk)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++
++	outq->unsent_bytes += frame->bytes;
++	outq->unacked_bytes += frame->bytes;
++	quic_outq_data_wcharge(quic_frame_size(frame), sk);
++}
++
++/* Appends data to an existing stream frame at the tail of the stream_list if
++ * possible.
++ */
++int quic_outq_stream_append(struct sock *sk, struct quic_msginfo *info,
++			    bool pack)
++{
++	struct quic_stream_table *streams = quic_streams(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_stream *stream = info->stream;
++	struct quic_frame *frame;
++	struct list_head *head;
++	int len, bytes;
++
++	head = &outq->stream_list;
++	if (list_empty(head))
++		return -ENOENT;
++	/* Append only if it's the same stream, the frame is last part of a msg
++	 * (i.e., !nodelay) and it hasn't been transmitted yet (number < 0).
++	 */
++	frame = list_last_entry(head, struct quic_frame, list);
++	if (frame->stream != stream || frame->nodelay || frame->number >= 0)
 +		return -EINVAL;
++
++	len = frame->len;
++	bytes = quic_frame_stream_append(sk, frame, info, pack);
++	/* If append failed or this was a size probe, return immediately. */
++	if (bytes < 0 || !pack)
++		return bytes;
++
++	/* If FIN bit is now set and the stream was in SEND state, mark it SENT
++	 * and clear active_stream_id if it matches.
++	 */
++	if (frame->type & QUIC_STREAM_BIT_FIN &&
++	    stream->send.state == QUIC_STREAM_SEND_STATE_SEND) {
++		if (streams->active_stream_id == stream->id)
++			streams->active_stream_id = -1;
++		stream->send.state = QUIC_STREAM_SEND_STATE_SENT;
 +	}
 +
-+	while (frame->len > 0) {
-+		ret = frame->len;
-+		if (!quic_get_var(&frame->data, &ret, &value)) {
-+			cb->errcode = QUIC_TRANSPORT_ERROR_FRAME_ENCODING;
-+			return -EINVAL;
-+		}
-+		frame->len = ret;
++	/* Update accounting. */
++	stream->send.bytes += bytes;
 +
-+		if (value > QUIC_FRAME_MAX ||
-+		    !quic_frame_ops[value].frame_attr) {
-+			pr_debug("%s: unknown frame, type: %llx, level: %d\n",
-+				 __func__, value, level);
-+			/* rfc9000#section-12.4:
-+			 *
-+			 * An endpoint MUST treat the receipt of a frame of
-+			 * unknown type as a connection error of type
-+			 * FRAME_ENCODING_ERROR.
-+			 */
-+			cb->errcode = QUIC_TRANSPORT_ERROR_FRAME_ENCODING;
-+			return -EPROTONOSUPPORT;
-+		}
-+		type = (u8)value;
-+		if (!quic_frame_level_valid(level, type)) {
-+			pr_debug("%s: invalid frame, type: %x, level: %d\n",
-+				 __func__, type, level);
-+			/* An endpoint MUST treat receipt of a frame in a
-+			 * packet type that is not permitted as a connection
-+			 * error of type PROTOCOL_VIOLATION.
-+			 */
-+			cb->errframe = type;
-+			cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
-+			return -EINVAL;
-+		}
-+		ret = quic_frame_ops[type].frame_process(sk, frame, type, gfp);
-+		if (ret < 0) {
-+			pr_debug("%s: failed, type: %x, level: %d, err: %d\n",
-+				 __func__, type, level, ret);
-+			cb->errframe = type;
-+			cb->errcode = frame->errcode;
-+			return ret;
-+		}
-+		pr_debug("%s: done, type: %x, level: %d\n", __func__, type,
-+			 level);
-+		if (quic_frame_ack_eliciting(type)) {
-+			packet->ack_eliciting = 1;
-+			/* Require immediate ACKs for non-crypto, non-stream or
-+			 * stream-FIN frames.
-+			 */
-+			if (!quic_frame_crypto(type) &&
-+			    (!quic_frame_stream(type) ||
-+			     (type & QUIC_STREAM_BIT_FIN)))
-+				packet->ack_immediate = 1;
-+		}
-+		if (quic_frame_non_probe(type))
-+			packet->non_probing = 1;
-+		if (quic_frame_sack(type))
-+			packet->has_sack = 1;
++	outq->bytes += bytes;
++	outq->stream_list_len += (frame->len - len);
++	outq->unsent_bytes += bytes;
++	outq->unacked_bytes += bytes;
++	quic_outq_data_wcharge(bytes, sk);
 +
-+		frame->data += ret;
-+		frame->len -= ret;
++	return bytes;
++}
++
++/* Queues a stream frame at the tail of the stream list and optionally triggers
++ * transmission.
++ */
++void quic_outq_stream_tail(struct sock *sk, struct quic_frame *frame, bool cork)
++{
++	struct quic_stream_table *streams = quic_streams(sk);
++	struct quic_stream *stream = frame->stream;
++	struct quic_outqueue *outq = quic_outq(sk);
++
++	/* rfc9000#section-3.1:
++	 *
++	 * Sending the first STREAM or STREAM_DATA_BLOCKED frame causes a
++	 * sending part of a stream to enter the "Send" state.
++	 *
++	 * After the application indicates that all stream data has been sent
++	 * and a STREAM frame containing the FIN bit is sent, the sending part
++	 * of the stream enters the "Data Sent" state.
++	 */
++	if (stream->send.state == QUIC_STREAM_SEND_STATE_READY)
++		stream->send.state = QUIC_STREAM_SEND_STATE_SEND;
++
++	if (frame->type & QUIC_STREAM_BIT_FIN &&
++	    stream->send.state == QUIC_STREAM_SEND_STATE_SEND) {
++		/* Clear active_stream_id if it matches the finished stream. */
++		if (streams->active_stream_id == stream->id)
++			streams->active_stream_id = -1;
++		stream->send.state = QUIC_STREAM_SEND_STATE_SENT;
 +	}
++
++	/* Update accounting. */
++	stream->send.frags++;
++	stream->send.bytes += frame->bytes;
++
++	outq->bytes += frame->bytes;
++	outq->stream_list_len += frame->len;
++	quic_outq_wcharge(frame, sk);
++
++	list_add_tail(&frame->list, &outq->stream_list);
++	if (!cork) /* If not corked, trigger transmission immediately. */
++		quic_outq_transmit(sk, GFP_KERNEL);
++}
++
++/* Queues a datagram frame at the tail of the datagram list and optionally
++ * transmits.
++ */
++void quic_outq_dgram_tail(struct sock *sk, struct quic_frame *frame, bool cork)
++{
++	quic_outq_wcharge(frame, sk);
++	list_add_tail(&frame->list, &quic_outq(sk)->datagram_list);
++	if (!cork)
++		quic_outq_transmit(sk, GFP_KERNEL);
++}
++
++/* Map level 0 (QUIC_CRYPTO_APP) to lowest priority. */
++static u8 quic_level_prio(u8 level)
++{
++	return level ?: QUIC_CRYPTO_MAX;
++}
++
++static u8 quic_frame_prio(u8 type)
++{
++	return !quic_frame_ping(type) * (1 + quic_frame_ack_eliciting(type));
++}
++
++/* Queues a control frame in control_list in correct order and optionally
++ * transmits.
++ */
++void quic_outq_ctrl_tail(struct sock *sk, struct quic_frame *frame, bool cork,
++			 gfp_t gfp)
++{
++	struct list_head *head = &quic_outq(sk)->control_list;
++	u8 f_prio, p_prio, frame_prio;
++	struct quic_frame *pos;
++
++	/* Insert frame in priority order:
++	 *
++	 *   Initial (level == 1) > Handshake (level == 2) > Application
++	 *   (level == 0); At same level: Ping > Non-ack-eliciting >
++	 *   Ack-eliciting.
++	 */
++	f_prio = quic_level_prio(frame->level);
++	frame_prio = quic_frame_prio(frame->type);
++	list_for_each_entry(pos, head, list) {
++		p_prio = quic_level_prio(pos->level);
++
++		if (f_prio > p_prio)
++			continue;
++		if (f_prio < p_prio) {
++			head = &pos->list;
++			break;
++		}
++		if (frame_prio < quic_frame_prio(pos->type)) {
++			head = &pos->list;
++			break;
++		}
++	}
++
++	quic_outq_wcharge(frame, sk);
++	list_add_tail(&frame->list, head);
++	if (!cork)
++		quic_outq_transmit(sk, gfp);
++}
++
++/* Transmit a probe packet (PING frame with padding) to assist with PLPMTUD. */
++void quic_outq_transmit_probe(struct sock *sk, gfp_t gfp)
++{
++	struct quic_pnspace *space = quic_pnspace(sk, QUIC_CRYPTO_APP);
++	u32 taglen = quic_packet_taglen(quic_packet(sk));
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_probeinfo info = {};
++	u32 pathmtu;
++
++	if (!quic_is_established(sk))
++		return;
++
++	/* Save the packet number used for confirming the probe via ACK. */
++	pathmtu = quic_path_pl_send(paths, space->next_pn);
++	if (pathmtu) /* Pathmtu may drop if probe failures exceeds. */
++		quic_packet_mss_update(sk, pathmtu + taglen);
++	/* Set probe packet size and encryption level. */
++	info.size = paths->pl.probe_size;
++	info.level = QUIC_CRYPTO_APP;
++	if (quic_outq_transmit_frame(sk, QUIC_FRAME_PING, &info, 0, false, gfp))
++		paths->pl.number = 0;
++
++	/* Restart the PLPMTUD timer for future probes if this one fails. */
++	quic_timer_reset(sk, QUIC_TIMER_PMTU, paths->plpmtud_interval);
++}
++
++/* Queue and send a CONNECTION_CLOSE frame to terminate the connection. */
++void quic_outq_transmit_close(struct sock *sk, u8 type, u32 errcode, u8 level)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	gfp_t gfp = GFP_KERNEL;
++
++	outq->close_errcode = errcode;
++	outq->close_frame = type;
++
++	quic_outq_transmit_frame(sk, QUIC_FRAME_CONNECTION_CLOSE, &level, 0,
++				 false, gfp);
++	quic_set_state(sk, QUIC_SS_CLOSED);
++}
++
++/* Send an application-level CONNECTION_CLOSE frame, typically called by
++ * close() or shutdown().
++ */
++void quic_outq_transmit_app_close(struct sock *sk)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	gfp_t gfp = GFP_KERNEL;
++	u8 type, level;
++
++	if (quic_is_closed(sk) || quic_is_listen(sk))
++		return;
++
++	if (quic_is_establishing(sk)) {
++		/* Handshake in progress: send in INITIAL/HANDSHAKE packets. */
++		level = quic_paths(sk)->validated ? QUIC_CRYPTO_HANDSHAKE :
++						    QUIC_CRYPTO_INITIAL;
++		type = QUIC_FRAME_CONNECTION_CLOSE;
++		/* Keep a TLS alert (rfc9001#section-4.8). */
++		if (outq->close_errcode < QUIC_TRANSPORT_ERROR_CRYPTO ||
++		    outq->close_errcode > QUIC_TRANSPORT_ERROR_CRYPTO + 0xff)
++			outq->close_errcode = QUIC_TRANSPORT_ERROR_APPLICATION;
++		goto out;
++	}
++
++	level = QUIC_CRYPTO_APP;
++	type = QUIC_FRAME_CONNECTION_CLOSE_APP;
++	outq->close_pending = 1;
++	quic_outq_transmit(sk, gfp); /* Flush before sending close frame. */
++
++out:
++	quic_outq_transmit_frame(sk, type, &level, 0, false, gfp);
++}
++
++/* Initiate probing of an alternative QUIC path to support path migration. */
++int quic_outq_probe_path_alt(struct sock *sk, bool cork, gfp_t gfp)
++{
++	struct quic_conn_id_set *id_set = quic_dest(sk);
++	struct quic_path_group *paths = quic_paths(sk);
++	u64 number, timeout;
++	int err;
++
++	/* Try to select an alternate connection ID for the new path. */
++	if (!quic_conn_id_select_alt(id_set, false)) {
++		/* If a probe is already pending, we cannot proceed. */
++		if (quic_path_alt_state(paths, QUIC_PATH_ALT_PENDING))
++			return -EINVAL;
++
++		/* No alternate ID available; retire the old connection ID and
++		 * request a new connection ID to prepare for migration.
++		 */
++		number = quic_conn_id_first_number(id_set);
++		err = quic_outq_transmit_frame(sk,
++					       QUIC_FRAME_RETIRE_CONNECTION_ID,
++					       &number, 0, cork, gfp);
++		if (err)
++			return err;
++
++		/* Mark path migration as pending. */
++		quic_path_set_alt_state(paths, QUIC_PATH_ALT_PENDING);
++		return 0;
++	}
++
++	/* Alternate connection ID selected; start active probing. */
++	quic_path_set_alt_state(paths, QUIC_PATH_ALT_PROBING);
++	paths->ecn_probes = 0;
++	INET_ECN_dontxmit(sk);
++	/* Send PATH_CHALLENGE frame on the new path and reset path timer. */
++	quic_outq_transmit_frame(sk, QUIC_FRAME_PATH_CHALLENGE, NULL, 1, cork,
++				 gfp);
++
++	timeout = max_t(u32, quic_cong(sk)->pto * 2, QUIC_MIN_PATH_TIMEOUT);
++	quic_timer_reset(sk, QUIC_TIMER_PATH, timeout);
 +	return 0;
 +}
 +
-+struct quic_frame *quic_frame_create(struct sock *sk, u8 type, void *data,
-+				     gfp_t gfp)
++/* Create and queue a QUIC control frame for transmission.
++ *
++ * This function creates a new quic_frame with the given type and data, sets
++ * the path for the frame, and appends it to the control frame queue.
++ */
++int quic_outq_transmit_frame(struct sock *sk, u8 type, void *data, u8 path,
++			     bool cork, gfp_t gfp)
 +{
 +	struct quic_frame *frame;
 +
-+	if (type > QUIC_FRAME_MAX)
-+		return ERR_PTR(-EINVAL);
-+	frame = quic_frame_ops[type].frame_create(sk, data, type, gfp);
-+	if (!frame) {
-+		pr_debug("%s: failed, type: %x\n", __func__, type);
-+		return ERR_PTR(-ENOMEM);
-+	}
-+	INIT_LIST_HEAD(&frame->list);
-+	if (!frame->type)
-+		frame->type = type;
-+	pr_debug("%s: done, type: %x, len: %u\n", __func__, type, frame->len);
-+	return frame;
++	frame = quic_frame_create(sk, type, data, gfp);
++	if (IS_ERR(frame))
++		return PTR_ERR(frame);
++
++	frame->path = path;
++	quic_outq_ctrl_tail(sk, frame, cork, gfp);
++	return 0;
 +}
 +
-+struct quic_frame *quic_frame_alloc(u16 size, u8 *data, gfp_t gfp)
++/* Send NEW_CONNECTION_ID frames.
++ *
++ * This function sends multiple NEW_CONNECTION_ID frames for any connection IDs
++ * with sequence numbers between (last known + 1) and (max_count + prior - 1).
++ */
++int quic_outq_transmit_new_conn_id(struct sock *sk, u64 prior, u8 path,
++				   bool cork, gfp_t gfp)
 +{
-+	struct quic_frame *frame;
++	struct quic_conn_id_set *id_set = quic_source(sk);
++	u64 max, seqno;
++	int err;
 +
-+	frame = kmem_cache_zalloc(quic_frame_cachep, gfp);
-+	if (!frame)
-+		return NULL;
-+	if (data) {
-+		frame->data = data;
-+		goto out;
++	/* Compute the maximum sequence number to send. */
++	max = id_set->max_count + prior;
++	for (seqno = quic_conn_id_last_number(id_set) + 1; seqno < max;
++	     seqno++) {
++		err = quic_outq_transmit_frame(sk, QUIC_FRAME_NEW_CONNECTION_ID,
++					       &prior, path, true, gfp);
++		if (err)
++			return err;
 +	}
-+	frame->data = kmalloc(size, gfp);
-+	if (!frame->data) {
-+		kmem_cache_free(quic_frame_cachep, frame);
-+		return NULL;
-+	}
-+out:
-+	refcount_set(&frame->refcnt, 1);
-+	frame->offset = -1;
-+	frame->len = size;
-+	frame->dlen = frame->len;
-+	return frame;
++	if (!cork)
++		quic_outq_transmit(sk, gfp);
++	return 0;
 +}
 +
-+static void quic_frame_free(struct quic_frame *frame)
++/* Send RETIRE_CONNECTION_ID frames.
++ *
++ * This function queues RETIRE_CONNECTION_ID frames for all sequence numbers
++ * from the first known ID up to the specified prior sequence number.
++ */
++int quic_outq_transmit_retire_conn_id(struct sock *sk, u64 prior, u8 path,
++				      bool cork, gfp_t gfp)
 +{
-+	struct quic_frame_frag *frag, *next;
++	struct quic_conn_id_set *id_set = quic_dest(sk);
++	u64 seqno;
++	int err;
 +
-+	/* Handle RX stream/crypto/dgram frames. Use !frame->type to detect RX,
-+	 * since frame->skb shares a union with frame->flist, used only on TX.
++	for (seqno = quic_conn_id_first_number(id_set); seqno < prior;
++	     seqno++) {
++		err = quic_outq_transmit_frame(sk,
++					       QUIC_FRAME_RETIRE_CONNECTION_ID,
++					       &seqno, path, true, gfp);
++		if (err)
++			return err;
++	}
++	if (!cork)
++		quic_outq_transmit(sk, gfp);
++	return 0;
++}
++
++/* Configure outqueue from transport parameters. */
++void quic_outq_set_param(struct sock *sk, struct quic_transport_param *p)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_cong *cong = quic_cong(sk);
++
++	if (!p->remote)
++		return;
++
++	outq->disable_compatible_version = !!p->disable_compatible_version;
++	outq->disable_1rtt_encryption = !!p->disable_1rtt_encryption;
++	outq->max_datagram_frame_size = p->max_datagram_frame_size;
++	outq->max_udp_payload_size = p->max_udp_payload_size;
++	outq->ack_delay_exponent = p->ack_delay_exponent;
++	outq->max_idle_timeout = p->max_idle_timeout;
++	outq->grease_quic_bit = !!p->grease_quic_bit;
++	outq->stateless_reset = !!p->stateless_reset;
++	outq->max_ack_delay = p->max_ack_delay;
++	outq->max_data = p->max_data;
++
++	outq->max_bytes = outq->max_data;
++	cong->max_ack_delay = outq->max_ack_delay;
++
++	/* max_datagram_frame_size or max_udp_payload_size changed; reset
++	 * socket route so quic_packet_route() recalculates MSS.
 +	 */
-+	if (!frame->type && frame->skb) {
-+		consume_skb(frame->skb);
-+		goto out;
++	__sk_dst_reset(sk);
++	quic_packet_route(sk);
++}
++
++/* Populate transport parameters from outqueue. */
++void quic_outq_get_param(struct sock *sk, struct quic_transport_param *p)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++
++	if (!p->remote)
++		return;
++
++	p->disable_compatible_version = outq->disable_compatible_version;
++	p->disable_1rtt_encryption = outq->disable_1rtt_encryption;
++	p->max_datagram_frame_size = outq->max_datagram_frame_size;
++	p->max_udp_payload_size = outq->max_udp_payload_size;
++	p->ack_delay_exponent = outq->ack_delay_exponent;
++	p->max_idle_timeout = outq->max_idle_timeout;
++	p->grease_quic_bit = outq->grease_quic_bit;
++	p->stateless_reset = outq->stateless_reset;
++	p->max_ack_delay = outq->max_ack_delay;
++	p->max_data = outq->max_data;
++}
++
++void quic_outq_init(struct sock *sk)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++
++	outq->ack_delay_exponent = QUIC_DEF_ACK_DELAY_EXPONENT;
++
++	INIT_LIST_HEAD(&outq->stream_list);
++	INIT_LIST_HEAD(&outq->control_list);
++	INIT_LIST_HEAD(&outq->datagram_list);
++}
++
++/* Purge frames from an outq list: only those for a given stream, or all if
++ * stream is NULL.
++ */
++void quic_outq_list_purge(struct sock *sk, struct list_head *head,
++			  struct quic_stream *stream)
++{
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_frame *frame, *next;
++	int len = 0, bytes = 0;
++
++	list_for_each_entry_safe(frame, next, head, list) {
++		if (stream) {
++			if (frame->stream != stream)
++				continue;
++			/* Purge the frames only after the corresponding stream
++			 * side closes.
++			 */
++			if (quic_frame_recv_ctrl(frame->type)) {
++				if (stream->recv.state <
++				    QUIC_STREAM_RECV_STATE_RECVD)
++					continue;
++			} else {
++				if (stream->send.state <
++				    QUIC_STREAM_SEND_STATE_RECVD)
++					continue;
++			}
++		}
++
++		if (head == &outq->stream_list)
++			outq->stream_list_len -= frame->len;
++		if (frame->number < 0)
++			outq->unsent_bytes -= frame->bytes;
++
++		len += quic_frame_size(frame);
++		bytes += frame->bytes;
++		list_del_init(&frame->list);
++		quic_frame_put(frame);
 +	}
-+
-+	for (frag = frame->flist; frag; frag = next) {
-+		next = frag->next;
-+		kfree(frag);
-+	}
-+	kfree(frame->data);
-+out:
-+	kmem_cache_free(quic_frame_cachep, frame);
++	outq->unacked_bytes -= bytes;
++	quic_outq_data_wfree(len, sk);
 +}
 +
-+struct quic_frame *quic_frame_get(struct quic_frame *frame)
++void quic_outq_free(struct sock *sk)
 +{
-+	refcount_inc(&frame->refcnt);
-+	return frame;
-+}
++	struct quic_outqueue *outq = quic_outq(sk);
 +
-+void quic_frame_put(struct quic_frame *frame)
-+{
-+	if (refcount_dec_and_test(&frame->refcnt))
-+		quic_frame_free(frame);
++	quic_outq_list_purge(sk, &outq->datagram_list, NULL);
++	quic_outq_list_purge(sk, &outq->control_list, NULL);
++	quic_outq_list_purge(sk, &outq->stream_list, NULL);
++	kfree(outq->close_phrase);
++	outq->close_phrase = NULL;
 +}
-+
-+int quic_frame_stream_append(struct sock *sk, struct quic_frame *frame,
-+			     struct quic_msginfo *info, bool pack)
-+{
-+	return -1;
-+}
-diff --git a/net/quic/frame.h b/net/quic/frame.h
+diff --git a/net/quic/outqueue.h b/net/quic/outqueue.h
 new file mode 100644
-index 000000000000..ed1ebe7ce77f
+index 000000000000..deb394508551
 --- /dev/null
-+++ b/net/quic/frame.h
-@@ -0,0 +1,208 @@
++++ b/net/quic/outqueue.h
+@@ -0,0 +1,108 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +/* QUIC kernel implementation
 + * (C) Copyright Red Hat Corp. 2023
@@ -1026,283 +1261,419 @@ index 000000000000..ed1ebe7ce77f
 + *    Xin Long <lucien.xin@gmail.com>
 + */
 +
-+#define QUIC_TOKEN_MAX_LEN		254
++#define QUIC_MAX_ACK_DELAY_EXPONENT	20
++#define QUIC_DEF_ACK_DELAY_EXPONENT	3
 +
-+#define QUIC_TICKET_MIN_LEN		64
-+#define QUIC_TICKET_MAX_LEN		4096
++struct quic_outqueue {
++	/* Sent packets, for ACK + loss detection */
++	struct list_head packet_sent_list;
++	/* Frames needing retransmission if lost */
++	struct list_head transmitted_list;
++	struct list_head datagram_list; /* DATAGRAM frames queued for sending */
++	struct list_head control_list;  /* ACK, PING, CONNECTION_CLOSE, etc. */
++	struct list_head stream_list;   /* STREAM frames queued for sending */
 +
-+#define QUIC_FRAME_BUF_SMALL		20
-+#define QUIC_FRAME_BUF_LARGE		100
++	/* Flow Control */
++	u64 last_max_bytes; /* Maximum send bytes peer allowed at last update */
++	u64 max_bytes;      /* Current maximum bytes we can send */
++	u64 bytes;          /* Bytes queued (flow-control offset) */
 +
-+enum {
-+	QUIC_FRAME_PADDING = 0x00,
-+	QUIC_FRAME_PING = 0x01,
-+	QUIC_FRAME_ACK = 0x02,
-+	QUIC_FRAME_ACK_ECN = 0x03,
-+	QUIC_FRAME_RESET_STREAM = 0x04,
-+	QUIC_FRAME_STOP_SENDING = 0x05,
-+	QUIC_FRAME_CRYPTO = 0x06,
-+	QUIC_FRAME_NEW_TOKEN = 0x07,
-+	QUIC_FRAME_STREAM = 0x08,
-+	QUIC_FRAME_MAX_DATA = 0x10,
-+	QUIC_FRAME_MAX_STREAM_DATA = 0x11,
-+	QUIC_FRAME_MAX_STREAMS_BIDI = 0x12,
-+	QUIC_FRAME_MAX_STREAMS_UNI = 0x13,
-+	QUIC_FRAME_DATA_BLOCKED = 0x14,
-+	QUIC_FRAME_STREAM_DATA_BLOCKED = 0x15,
-+	QUIC_FRAME_STREAMS_BLOCKED_BIDI = 0x16,
-+	QUIC_FRAME_STREAMS_BLOCKED_UNI = 0x17,
-+	QUIC_FRAME_NEW_CONNECTION_ID = 0x18,
-+	QUIC_FRAME_RETIRE_CONNECTION_ID = 0x19,
-+	QUIC_FRAME_PATH_CHALLENGE = 0x1a,
-+	QUIC_FRAME_PATH_RESPONSE = 0x1b,
-+	QUIC_FRAME_CONNECTION_CLOSE = 0x1c,
-+	QUIC_FRAME_CONNECTION_CLOSE_APP = 0x1d,
-+	QUIC_FRAME_HANDSHAKE_DONE = 0x1e,
-+	QUIC_FRAME_DATAGRAM = 0x30, /* RFC 9221 */
-+	QUIC_FRAME_DATAGRAM_LEN = 0x31,
-+	QUIC_FRAME_MAX = QUIC_FRAME_DATAGRAM_LEN,
++	/* Use for 0-RTT/1-RTT DATA (re)transmit, as QUIC_SKB_CB(skb)->level is
++	 * always QUIC_CRYPTO_APP. Set this level to QUIC_CRYPTO_EARLY or
++	 * QUIC_CRYPTO_APP when the corresponding crypto is ready for send.
++	 */
++	u8 data_level;
++	u8 pto_count; /* PTO (Probe Timeout) count since the last new ACK */
++
++	u8 token_pending:1; /* NEW_TOKEN sent, awaiting ACK */
++	u8 data_blocked:1;  /* Blocked by flow control (needs MAX_DATA) */
++	u8 force_delay:1;   /* Delay send due to MSG_MORE / Nagle logic */
++	u8 single:1;        /* Transmit only one packet this round */
++
++	/* Transport Parameters (from peer) */
++	u8 disable_compatible_version:1; /* rfc9368#section-3 */
++	/* draft-banks-quic-disable-encryption#section-2.1 */
++	u8 disable_1rtt_encryption:1;
++	u8 grease_quic_bit:1;        /* rfc9287#section-3 */
++	u8 stateless_reset:1;        /* rfc9000#section-18.2 */
++	u8 ack_delay_exponent;       /* rfc9000#section-18.2 */
++	u16 max_datagram_frame_size; /* rfc9221#section-3 */
++	u16 max_udp_payload_size;    /* rfc9000#section-18.2 */
++	u32 max_idle_timeout;        /* rfc9000#section-18.2 */
++	u32 max_ack_delay;           /* rfc9000#section-18.2 */
++	u64 max_data;                /* rfc9000#section-18.2 */
++
++	u32 stream_list_len; /* Combined payload length in stream_list */
++	u32 unacked_bytes;   /* Payload bytes queued or sent but not acked */
++	u32 unsent_bytes;    /* Payload bytes queued but never transmitted */
++	u32 inflight;        /* Bytes from ack-eliciting frames in flight */
++	u32 window;          /* Congestion-controlled send window size */
++	u16 count;           /* ACK-eliciting packets sent in current round */
++
++	/* Kernel consumers: nofity userspace handshake */
++	u8 receive_session_ticket; /* Expect session ticket from userspace */
++	u8 certificate_request;    /* Request certificate from userspace */
++	u32 payload_cipher_type;   /* Preferred cipher type for userspace */
++
++	u32 version; /* Preferred QUIC version */
++	/* Server: perform address validation (Retry) */
++	u8 validate_peer_address:1;
++	/* Disable Nagle-like coalescing for STREAM data */
++	u8 stream_data_nodelay:1;
++	u8 close_pending:1; /* CONNECTION_CLOSE frame pending transmission */
++
++	/* Close Information */
++	u32 close_frame;   /* Frame type in CONNECTION_CLOSE */
++	u32 close_errcode; /* Application or transport close error code */
++	u8  *close_phrase; /* Optional phrase in CONNECTION_CLOSE frame */
 +};
 +
-+enum {
-+	QUIC_TRANSPORT_PARAM_ORIGINAL_DESTINATION_CONNECTION_ID = 0x0000,
-+	QUIC_TRANSPORT_PARAM_MAX_IDLE_TIMEOUT = 0x0001,
-+	QUIC_TRANSPORT_PARAM_STATELESS_RESET_TOKEN = 0x0002,
-+	QUIC_TRANSPORT_PARAM_MAX_UDP_PAYLOAD_SIZE = 0x0003,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_DATA = 0x0004,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_STREAM_DATA_BIDI_LOCAL = 0x0005,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_STREAM_DATA_BIDI_REMOTE = 0x0006,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_STREAM_DATA_UNI = 0x0007,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_STREAMS_BIDI = 0x0008,
-+	QUIC_TRANSPORT_PARAM_INITIAL_MAX_STREAMS_UNI = 0x0009,
-+	QUIC_TRANSPORT_PARAM_ACK_DELAY_EXPONENT = 0x000a,
-+	QUIC_TRANSPORT_PARAM_MAX_ACK_DELAY = 0x000b,
-+	QUIC_TRANSPORT_PARAM_DISABLE_ACTIVE_MIGRATION = 0x000c,
-+	QUIC_TRANSPORT_PARAM_PREFERRED_ADDRESS = 0x000d,
-+	QUIC_TRANSPORT_PARAM_ACTIVE_CONNECTION_ID_LIMIT = 0x000e,
-+	QUIC_TRANSPORT_PARAM_INITIAL_SOURCE_CONNECTION_ID = 0x000f,
-+	QUIC_TRANSPORT_PARAM_RETRY_SOURCE_CONNECTION_ID = 0x0010,
-+	QUIC_TRANSPORT_PARAM_VERSION_INFORMATION = 0x0011,
-+	QUIC_TRANSPORT_PARAM_MAX = QUIC_TRANSPORT_PARAM_VERSION_INFORMATION,
-+	QUIC_TRANSPORT_PARAM_MAX_DATAGRAM_FRAME_SIZE = 0x0020,
-+	QUIC_TRANSPORT_PARAM_GREASE_QUIC_BIT = 0x2ab2,
-+	QUIC_TRANSPORT_PARAM_DISABLE_1RTT_ENCRYPTION = 0xbaad,
-+};
++void quic_outq_stream_tail(struct sock *sk, struct quic_frame *frame,
++			   bool cork);
++void quic_outq_dgram_tail(struct sock *sk, struct quic_frame *frame, bool cork);
++void quic_outq_ctrl_tail(struct sock *sk, struct quic_frame *frame, bool cork,
++			 gfp_t gfp);
 +
-+/* Arguments passed to create a STREAM frame */
-+struct quic_msginfo {
-+	struct quic_stream *stream; /* The stream associated with this frame */
-+	struct iov_iter *msg;       /* Iterator over message data to send */
-+	u32 flags; /* Flags controlling stream frame creation */
-+	u8 level;  /* Encryption level for this frame */
-+};
++int quic_outq_transmit_frame(struct sock *sk, u8 type, void *data, u8 path,
++			     bool cork, gfp_t gfp);
++int quic_outq_transmit_retire_conn_id(struct sock *sk, u64 prior, u8 path,
++				      bool cork, gfp_t gfp);
++int quic_outq_transmit_new_conn_id(struct sock *sk, u64 prior, u8 path,
++				   bool cork, gfp_t gfp);
++int quic_outq_stream_append(struct sock *sk, struct quic_msginfo *info,
++			    bool pack);
++int quic_outq_probe_path_alt(struct sock *sk, bool cork, gfp_t gfp);
++int quic_outq_transmit(struct sock *sk, gfp_t gfp);
 +
-+/* Arguments passed to create a PING frame */
-+struct quic_probeinfo {
-+	u16 size; /* Size of the PING packet */
-+	u8 level; /* Encryption level for this frame */
-+};
++void quic_outq_list_purge(struct sock *sk, struct list_head *head,
++			  struct quic_stream *stream);
++void quic_outq_transmit_close(struct sock *sk, u8 frame, u32 errcode, u8 level);
++void quic_outq_transmit_probe(struct sock *sk, gfp_t gfp);
++void quic_outq_transmit_app_close(struct sock *sk);
 +
-+/* Operations for creating, processing, and acknowledging QUIC frames */
-+struct quic_frame_ops {
-+	struct quic_frame *(*frame_create)(struct sock *sk, void *data,
-+					   u8 type, gfp_t gfp);
-+	int (*frame_process)(struct sock *sk, struct quic_frame *frame,
-+			     u8 type, gfp_t gfp);
-+	void (*frame_ack)(struct sock *sk, struct quic_frame *frame,
-+			  gfp_t gfp);
-+	u8 frame_attr;
-+};
++void quic_outq_get_param(struct sock *sk, struct quic_transport_param *p);
++void quic_outq_set_param(struct sock *sk, struct quic_transport_param *p);
++void quic_outq_init(struct sock *sk);
++void quic_outq_free(struct sock *sk);
 +
-+/* Fragment of data appended to a STREAM frame */
-+struct quic_frame_frag {
-+	struct quic_frame_frag *next; /* Next fragment in the linked list */
-+	u16 dlen;  /* Length of the data fragment */
-+	u8 data[]; /* Flexible array member holding fragment data */
-+};
-+
-+struct quic_frame {
-+	union {
-+		struct quic_frame_frag *flist; /* TX: list of data fragments */
-+		struct sk_buff *skb;           /* RX: skb with raw frame data */
-+	};
-+	struct quic_stream *stream; /* Stream related to this frame */
-+	struct list_head list;      /* List node for queuing frames */
-+	union {
-+		s64 stream_id; /* READ: cached stream ID; stream freed on FIN */
-+		s64 offset;    /* RX: stream/crypto receive offset */
-+		s64 number;    /* TX: first packet number used */
-+	};
-+	u8  *data; /* Pointer to the actual frame data buffer */
-+
-+	refcount_t refcnt;
-+	union {
-+		u16 read_offset; /* READ: offset already read in frame data */
-+		u16 errcode;     /* RX: error code set in frame processing */
-+		u16 padding;     /* TX: padding bytes to append after frame */
-+	};
-+	u8  level;   /* Packet number space: Initial, Handshake, or App */
-+	u8  type;    /* Frame type identifier */
-+	u16 bytes;   /* Number of user data bytes */
-+	u16 dlen;    /* Length of the data buffer */
-+	u16 len;     /* Total frame length including appended fragments */
-+
-+	u8  ack_eliciting:1; /* Frame requires acknowledgment */
-+	u8  transmitted:1;   /* Frame is in the transmitted queue */
-+	u8  stream_fin:1;    /* Frame includes FIN flag for stream */
-+	u8  nodelay:1;       /* Frame bypasses Nagle's algorithm for sending */
-+	u8  dgram:1;         /* Frame represents a datagram message (RX only) */
-+	u8  event:1;         /* Frame represents an event (RX only) */
-+	u8  path:1;          /* Path index used to send this frame */
-+	u8  last:1;          /* No frame can be appended after this one */
-+};
-+
-+static inline bool quic_frame_dgram(u8 type)
-+{
-+	return type == QUIC_FRAME_DATAGRAM || type == QUIC_FRAME_DATAGRAM_LEN;
-+}
-+
-+static inline bool quic_frame_stream(u8 type)
-+{
-+	return type >= QUIC_FRAME_STREAM && type < QUIC_FRAME_MAX_DATA;
-+}
-+
-+static inline bool quic_frame_sack(u8 type)
-+{
-+	return type == QUIC_FRAME_ACK || type == QUIC_FRAME_ACK_ECN;
-+}
-+
-+static inline bool quic_frame_ping(u8 type)
-+{
-+	return type == QUIC_FRAME_PING;
-+}
-+
-+static inline bool quic_frame_crypto(u8 type)
-+{
-+	return type == QUIC_FRAME_CRYPTO;
-+}
-+
-+static inline bool quic_frame_close(u8 type)
-+{
-+	return type == QUIC_FRAME_CONNECTION_CLOSE ||
-+	       type == QUIC_FRAME_CONNECTION_CLOSE_APP;
-+}
-+
-+static inline bool quic_frame_path_validating(u8 type)
-+{
-+	return type == QUIC_FRAME_PATH_CHALLENGE ||
-+	       type == QUIC_FRAME_PATH_RESPONSE;
-+}
-+
-+static inline bool quic_frame_recv_ctrl(u8 type)
-+{
-+	return type == QUIC_FRAME_STOP_SENDING ||
-+	       type == QUIC_FRAME_MAX_STREAM_DATA;
-+}
-+
-+/* Return total memory used for socket accounting by a QUIC frame, including
-+ * frame metadata and user bytes. STREAM_FIN frames may carry no user bytes.
-+ */
-+static inline int quic_frame_size(struct quic_frame *frame)
-+{
-+	if (!frame->bytes && !frame->stream_fin)
-+		return 0;
-+	return frame->bytes + sizeof(*frame);
-+}
-+
-+int quic_frame_stream_append(struct sock *sk, struct quic_frame *frame,
-+			     struct quic_msginfo *info, bool pack);
-+
-+struct quic_frame *quic_frame_alloc(u16 size, u8 *data, gfp_t gfp);
-+struct quic_frame *quic_frame_get(struct quic_frame *frame);
-+void quic_frame_put(struct quic_frame *frame);
-+
-+struct quic_frame *quic_frame_create(struct sock *sk, u8 type, void *data,
-+				     gfp_t gfp);
-+int quic_frame_process(struct sock *sk, struct quic_frame *frame, gfp_t gfp);
-+void quic_frame_ack(struct sock *sk, struct quic_frame *frame, gfp_t gfp);
-+
-+bool quic_frame_retransmittable(u8 type);
-+bool quic_frame_ack_eliciting(u8 type);
++int quic_outq_flow_control(struct sock *sk, struct quic_stream *stream,
++			   u32 bytes, bool sndblock, gfp_t gfp);
++u64 quic_outq_wspace(struct sock *sk, struct quic_stream *stream);
 diff --git a/net/quic/packet.c b/net/quic/packet.c
-index 919745d95440..c8663e3042a8 100644
+index c8663e3042a8..f7b1495da5c5 100644
 --- a/net/quic/packet.c
 +++ b/net/quic/packet.c
-@@ -259,8 +259,6 @@ static int quic_packet_deferred_schedule(struct sk_buff *skb)
- #define TLS_CH_VERSION_LEN	2
- #define TLS_MAX_EXTENSIONS	128
+@@ -699,7 +699,7 @@ static int quic_packet_listen_process(struct sock *sk, struct sk_buff *skb,
+ 	/* Save original DCID for future token validation or Retry logic. */
+ 	quic_conn_id_update(&odcid, packet->dcid.data, packet->dcid.len);
+ 	/* If configured to validate client addresses, handle token logic. */
+-	if (packet->validate_peer_address) {
++	if (quic_outq(sk)->validate_peer_address) {
+ 		if (quic_packet_deferred_schedule(skb))
+ 			return 0;
+ 		if (!token.len) {
+@@ -935,12 +935,51 @@ int quic_packet_config(struct sock *sk, u8 level, u8 path)
+ 	return quic_packet_route(sk);
+ }
  
--#define QUIC_FRAME_CRYPTO	0x06
--
- /* Decrypt Initial packet and extract ALPN from TLS ClientHello for ALPN-based
-  * socket demultiplexing. Marks packet as decrypted (cb->resume = 1) to avoid
-  * redundant decryption later.
-diff --git a/net/quic/protocol.c b/net/quic/protocol.c
-index 0d600e688f6c..3b4c30b43e36 100644
---- a/net/quic/protocol.c
-+++ b/net/quic/protocol.c
-@@ -20,6 +20,7 @@
- 
- static unsigned int quic_net_id __read_mostly;
- 
-+struct kmem_cache *quic_frame_cachep __read_mostly;
- struct percpu_counter quic_sockets_allocated;
- struct workqueue_struct *quic_wq;
- 
-@@ -338,6 +339,12 @@ static __init int quic_init(void)
- 	sysctl_quic_wmem[1] = 16 * 1024;
- 	sysctl_quic_wmem[2] = max(64 * 1024, max_share);
- 
-+	quic_frame_cachep =
-+		kmem_cache_create("quic_frame", sizeof(struct quic_frame),
-+				  0, SLAB_HWCACHE_ALIGN | SLAB_ACCOUNT, NULL);
-+	if (!quic_frame_cachep)
-+		goto err;
++static int quic_packet_xmit(struct sock *sk, struct sk_buff *skb, gfp_t gfp);
 +
- 	err = percpu_counter_init(&quic_sockets_allocated, 0, GFP_KERNEL);
- 	if (err)
- 		goto err_percpu_counter;
-@@ -378,6 +385,8 @@ static __init int quic_init(void)
- err_hash:
- 	percpu_counter_destroy(&quic_sockets_allocated);
- err_percpu_counter:
-+	kmem_cache_destroy(quic_frame_cachep);
-+err:
- 	return err;
++void quic_packet_flush_txq(struct sock *sk)
++{
++	struct sk_buff_head *head;
++	struct quic_skb_cb *cb;
++	struct sk_buff *skb;
++
++	head = &sk->sk_write_queue;
++	if (quic_is_closed(sk)) { /* Socket closed: drop all pending skbs. */
++		__skb_queue_purge(head);
++		return;
++	}
++
++	while ((skb = __skb_dequeue(head)) != NULL) {
++		cb = QUIC_SKB_CB(skb);
++		if (quic_packet_config(sk, cb->level, cb->path)) {
++			kfree_skb(skb);
++			continue;
++		}
++		cb->resume = 1; /* Mark this skb as encrypted before sending. */
++		quic_packet_xmit(sk, skb, GFP_ATOMIC);
++	}
++	quic_packet_flush(sk);
++}
++
+ static void quic_packet_encrypt_done(struct sk_buff *skb)
+ {
+-	/* Free it for now, future patches will implement the actual deferred
+-	 * transmission logic.
+-	 */
+-	kfree_skb(skb);
++	struct sock *sk = skb->sk;
++
++	sock_hold(sk);
++	local_bh_disable();
++	bh_lock_sock(sk);
++	__skb_queue_tail(&sk->sk_write_queue, skb);
++	if (sock_owned_by_user(sk)) {
++		if (!test_and_set_bit(QUIC_TXQ_DEFERRED, &sk->sk_tsq_flags))
++			sock_hold(sk);
++		goto out;
++	}
++
++	quic_packet_flush_txq(sk);
++out:
++	bh_unlock_sock(sk);
++	local_bh_enable();
++	sock_put(sk);
  }
  
-@@ -392,6 +401,7 @@ static __exit void quic_exit(void)
- 	quic_hash_tables_destroy();
- 	percpu_counter_destroy(&quic_sockets_allocated);
- 	rcu_barrier();
-+	kmem_cache_destroy(quic_frame_cachep);
- 	pr_info("quic: exit\n");
+ /* Coalescing Packets. */
+@@ -1067,6 +1106,50 @@ void quic_packet_flush(struct sock *sk)
+ 	}
  }
  
-diff --git a/net/quic/protocol.h b/net/quic/protocol.h
-index fbd0fe39eccc..f9c1553fc047 100644
---- a/net/quic/protocol.h
-+++ b/net/quic/protocol.h
-@@ -8,6 +8,7 @@
-  *    Xin Long <lucien.xin@gmail.com>
-  */
++/* Append a frame to the tail of the current QUIC packet. */
++int quic_packet_tail(struct sock *sk, struct quic_frame *frame)
++{
++	struct quic_packet *packet = quic_packet(sk);
++
++	/* Reject frame if it doesn't match the packet's encryption level or
++	 * path, or if padding is already in place (no further frames should be
++	 * added).
++	 */
++	if (frame->level != (packet->level % QUIC_CRYPTO_EARLY) ||
++	    frame->path != packet->path || packet->padding || packet->last)
++		return 0;
++
++	/* Check if frame would exceed the current MSS. Both packet->len and
++	 * packet->mss already include the AEAD tag.
++	 */
++	if (packet->len + frame->len + frame->padding > packet->mss) {
++		/* If some data has already been added to packet, bail out. */
++		if (!quic_packet_empty(packet))
++			return 0;
++		/* Otherwise, allow IP fragmentation for this packet unless
++		 * it’s a PING probe.
++		 */
++		if (!quic_frame_ping(frame->type))
++			packet->ipfragok = 1;
++	}
++	if (frame->padding) {
++		packet->padding = frame->padding;
++		packet->len += frame->padding;
++	}
++
++	if (quic_frame_ack_eliciting(frame->type)) {
++		if (quic_frame_path_validating(frame->type))
++			packet->path_validating = 1;
++		packet->frames++;
++	}
++
++	list_move_tail(&frame->list, &packet->frame_list);
++	packet->len += frame->len;
++	if (frame->last)
++		packet->last = 1;
++	return frame->len;
++}
++
+ void quic_packet_init(struct sock *sk)
+ {
+ 	struct quic_packet *packet = quic_packet(sk);
+diff --git a/net/quic/packet.h b/net/quic/packet.h
+index ab323c019ee2..4177917fee50 100644
+--- a/net/quic/packet.h
++++ b/net/quic/packet.h
+@@ -26,7 +26,6 @@ struct quic_packet {
+ 	u16 len;       /* QUIC packet length including taglen for sending */
+ 	u16 mss;       /* MSS including taglen */
  
-+extern struct kmem_cache *quic_frame_cachep __read_mostly;
- extern struct percpu_counter quic_sockets_allocated;
+-	u8 validate_peer_address:1; /* Temporary; will move to quic_outqueue */
+ 	u8 path_validating:1; /* Packet contains path_validating frames */
+ 	u8 ack_eliciting:1;   /* Packet contains ack-eliciting frames */
+ 	u8 ack_immediate:1;   /* Send ACK immediately (skip ack_delay timer) */
+@@ -93,10 +92,12 @@ static inline void quic_packet_reset(struct quic_packet *packet)
+ }
  
- DECLARE_STATIC_KEY_FALSE(quic_alpn_demux_key);
+ int quic_packet_process(struct sock *sk, struct sk_buff *skb, gfp_t gfp);
++int quic_packet_tail(struct sock *sk, struct quic_frame *frame);
+ u16 quic_packet_overhead(struct sock *sk, u8 level, u8 path);
+ int quic_packet_config(struct sock *sk, u8 level, u8 path);
+ 
+ int quic_packet_create_and_xmit(struct sock *sk, gfp_t gfp);
++void quic_packet_flush_txq(struct sock *sk);
+ int quic_packet_route(struct sock *sk);
+ 
+ void quic_packet_mss_update(struct sock *sk, u32 mss);
+diff --git a/net/quic/socket.c b/net/quic/socket.c
+index cb3d00a8ee9a..7174d83dbc96 100644
+--- a/net/quic/socket.c
++++ b/net/quic/socket.c
+@@ -406,6 +406,7 @@ static int quic_init_sock(struct sock *sk)
+ 	quic_path_init(quic_paths(sk));
+ 	quic_cong_init(quic_cong(sk));
+ 
++	quic_outq_init(sk);
+ 	quic_timer_init(sk);
+ 	quic_packet_init(sk);
+ 
+@@ -441,6 +442,7 @@ static void quic_destroy_sock(struct sock *sk)
+ 	struct quic_pnspace *space;
+ 	u8 i;
+ 
++	quic_outq_free(sk);
+ 	quic_timer_free(sk);
+ 	quic_packet_free(sk);
+ 
+@@ -612,6 +614,10 @@ static void quic_release_cb(struct sock *sk)
+ 		quic_timer_pace_handler(sk);
+ 		__sock_put(sk);
+ 	}
++	if (flags & QUIC_F_TXQ_DEFERRED) {
++		quic_packet_flush_txq(sk);
++		__sock_put(sk);
++	}
+ }
+ 
+ static int quic_disconnect(struct sock *sk, int flags)
 diff --git a/net/quic/socket.h b/net/quic/socket.h
-index 1b95eb62b074..143d427818f5 100644
+index 143d427818f5..8adaffa7df08 100644
 --- a/net/quic/socket.h
 +++ b/net/quic/socket.h
-@@ -20,6 +20,7 @@
- #include "path.h"
- #include "cong.h"
- 
-+#include "frame.h"
+@@ -24,6 +24,7 @@
  #include "packet.h"
  
  #include "protocol.h"
++#include "outqueue.h"
+ #include "timer.h"
+ 
+ extern struct proto quic_prot;
+@@ -43,6 +44,7 @@ enum quic_tsq_enum {
+ 	QUIC_PATH_DEFERRED,
+ 	QUIC_PMTU_DEFERRED,
+ 	QUIC_PACE_DEFERRED,
++	QUIC_TXQ_DEFERRED,
+ };
+ 
+ enum quic_tsq_flags {
+@@ -52,6 +54,7 @@ enum quic_tsq_flags {
+ 	QUIC_F_PATH_DEFERRED		= BIT(QUIC_PATH_DEFERRED),
+ 	QUIC_F_PMTU_DEFERRED		= BIT(QUIC_PMTU_DEFERRED),
+ 	QUIC_F_PACE_DEFERRED		= BIT(QUIC_PACE_DEFERRED),
++	QUIC_F_TXQ_DEFERRED		= BIT(QUIC_TXQ_DEFERRED),
+ };
+ 
+ #define QUIC_DEFERRED_ALL (QUIC_F_MTU_REDUCED_DEFERRED |	\
+@@ -59,7 +62,8 @@ enum quic_tsq_flags {
+ 			   QUIC_F_SACK_DEFERRED |		\
+ 			   QUIC_F_PATH_DEFERRED |		\
+ 			   QUIC_F_PMTU_DEFERRED |		\
+-			   QUIC_F_PACE_DEFERRED)
++			   QUIC_F_PACE_DEFERRED |		\
++			   QUIC_F_TXQ_DEFERRED)
+ 
+ struct quic_request_sock {
+ 	struct list_head	list;
+@@ -94,6 +98,7 @@ struct quic_sock {
+ 	struct quic_pnspace		*space[QUIC_PNSPACE_MAX];
+ 	struct quic_crypto		*crypto[QUIC_CRYPTO_MAX];
+ 
++	struct quic_outqueue		outq;
+ 	struct quic_packet		packet;
+ 	struct quic_timer		timers[QUIC_TIMER_MAX];
+ };
+@@ -173,6 +178,11 @@ static inline struct quic_crypto *quic_crypto(const struct sock *sk, u8 level)
+ 	return quic_sk(sk)->crypto[level];
+ }
+ 
++static inline struct quic_outqueue *quic_outq(const struct sock *sk)
++{
++	return &quic_sk(sk)->outq;
++}
++
+ static inline struct quic_packet *quic_packet(const struct sock *sk)
+ {
+ 	return &quic_sk(sk)->packet;
+diff --git a/net/quic/stream.h b/net/quic/stream.h
+index 6e17b354e193..791da0cf2223 100644
+--- a/net/quic/stream.h
++++ b/net/quic/stream.h
+@@ -38,7 +38,7 @@ struct quic_stream {
+ 		/* Sending-side stream level flow control */
+ 		u64 last_max_bytes; /* Max send offset advertised by peer */
+ 		u64 max_bytes;      /* Max offset allowed to send */
+-		u64 bytes;          /* Bytes already sent to peer */
++		u64 bytes;          /* Bytes queued (flow-control offset) */
+ 
+ 		u32 errcode; /* App error code for RESET_STREAM */
+ 		u32 frags;   /* STREAM frames sent but not yet acked */
+diff --git a/net/quic/timer.c b/net/quic/timer.c
+index e40157e790ee..3ac04c5aca2f 100644
+--- a/net/quic/timer.c
++++ b/net/quic/timer.c
+@@ -51,8 +51,41 @@ static void quic_timer_loss_timeout(struct timer_list *t)
+ 			   QUIC_LOSS_DEFERRED, quic_timer_loss_handler);
+ }
+ 
++#define QUIC_MAX_ALT_PROBES	3
++
+ void quic_timer_path_handler(struct sock *sk)
+ {
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_probeinfo info = {};
++	gfp_t gfp = GFP_ATOMIC;
++	u64 timeout;
++
++	if (quic_is_closed(sk))
++		return;
++
++	if (quic_path_alt_state(paths, QUIC_PATH_ALT_PROBING)) {
++		/* Increment probe attempts; give up if exceeded max allowed. */
++		if (paths->alt_probes++ < QUIC_MAX_ALT_PROBES) {
++			quic_outq_transmit_frame(sk, QUIC_FRAME_PATH_CHALLENGE,
++						 NULL, 1, false, gfp);
++			timeout = max_t(u32, quic_cong(sk)->pto * 2,
++					QUIC_MIN_PATH_TIMEOUT);
++			goto out;
++		}
++		/* Probing failed; drop the alternate path. */
++		quic_path_unbind(sk, paths, 1);
++	}
++
++	/* Send PING to keep the path alive and help detect NAT rebinding. */
++	if (quic_is_established(sk))
++		info.level = QUIC_CRYPTO_APP;
++	else
++		info.level = paths->validated ? QUIC_CRYPTO_HANDSHAKE :
++						QUIC_CRYPTO_INITIAL;
++	quic_outq_transmit_frame(sk, QUIC_FRAME_PING, &info, 0, false, gfp);
++	timeout = paths->keepalive_interval;
++out:
++	quic_timer_reset(sk, QUIC_TIMER_PATH, timeout);
+ }
+ 
+ static void quic_timer_path_timeout(struct timer_list *t)
+@@ -63,6 +96,10 @@ static void quic_timer_path_timeout(struct timer_list *t)
+ 
+ void quic_timer_pmtu_handler(struct sock *sk)
+ {
++	if (quic_is_closed(sk))
++		return;
++
++	quic_outq_transmit_probe(sk, GFP_ATOMIC);
+ }
+ 
+ static void quic_timer_pmtu_timeout(struct timer_list *t)
+@@ -73,6 +110,10 @@ static void quic_timer_pmtu_timeout(struct timer_list *t)
+ 
+ void quic_timer_pace_handler(struct sock *sk)
+ {
++	if (quic_is_closed(sk))
++		return;
++
++	quic_outq_transmit(sk, GFP_ATOMIC);
+ }
+ 
+ static enum hrtimer_restart quic_timer_pace_timeout(struct hrtimer *hr)
 -- 
 2.47.1
 
