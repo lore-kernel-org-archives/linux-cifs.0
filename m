@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797178534;
-	b=r3GYQ5xR3sd1NVd5GImwNr3SaRMp5z7XsANRo18t2fBVopgtoMZBkRb606lu9nN4a4GB
-	 DqLH8tgv5yYbXvFqjbCpc0qIdlHp13slltxaVMBkns9MFwTGePLVhpP5oS2uU+oup4uYq
-	 tXbnfRWrpl9qU1kdYhTugwJiYwmHcqNN5+04yNyWT693BKedxhiqsoNkloNQ7OOxfzHan
-	 GLwZB6I2frQ4ed+h9euT50rS7wfLXlB7v5B++nvZqSLS6pY7eGn7iFMTSRY/zq3nsJFrV
-	 9opKkYikOZQAa7LbkqaafidHGeDdERd2idZCOAQZKaaEW7xI2t9VIVpl/BBiA9PPBDA==
+	b=DQI8J2CmK7U66fntr3OT6LBV9Q84qPATf8AGpHCD7tl2hDxLH5xQlDylBRnCrUlVq+2A
+	 iidkSU6tkErRfGxcOx0ZduSZlrG0Pj2yxmAug9Xty5flk30m9OtLAlySMRYgAOwNRgFHb
+	 YiHICbKPGzL1xDCtrUmD3g3n0XcFifWkqIP/LvUAC9CgTDZMtw/v4u4b1KbekYz2vcL89
+	 UY4TrSMfDKpG3CeOw+1GnnxsaSdoW7vNnJ6y5GhVq8uMziYNSbnWrkJEMFAJAltMOLuQY
+	 //RfOpLTEy5MItE+rqFFREz2k8epjMV12uYY9jtF3SXkoBHK9Qt1WVOBhHqNqnqv/tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797178534;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6iBlj/Fk9nbXK4XfYMJaAcjtNqxurn732AqC825bR8U=;
-	b=RYE3mGo4Pj1aIz7+zMXjuckvE5+TNgdPgODsBNnJueD7FlZHkaU0uR92Ss0EtXhZsoFL
-	 JIzZUbMo5Mw/Vx/P9SJ7Dl+B9biQTLjI/DGUPQAltboSVo35whvIGdPkAaSTVAufgxs9S
-	 Ws5VwNJVpYn7VH64SAh0INqywmgi+IFPaZXhss/m2Mcrsh1NJpj9CixSBe61kFM9TirJz
-	 DYQMXggoIkS2BeLsrdbUavAX8o3QWP9cQXeLI/eL9qo7O5UUn0A6vOzcjLKPn8j2XXkt0
-	 jgHsO56rxhqzISOdaQImBK+zpRb07FOvIs/w/aW/KML/Yn6r9DXZDpYABlbTAzuTrBg==
+	bh=ykPGTClF/lZgbJN1iFFZ9QTb8cEsxVARHw2V2ih79KE=;
+	b=RCXpU6qLFwvWCDtbC++EcyJ+hxjsyu4srP0035wNiEXM7WQOiFu5w0tBKP2R9A5cbm50
+	 ub28bL49RpqrBBaIRmHGnB+ikbOfGcAu08jFqfPTYDc+5kCwJ9dI/+BYAGVdQJ52Kogm0
+	 oSYy8GMrf3+gWZ7Tm+bwsijmGyvGTR2xjlN4+JJLZC1dpoBvfPQRAmojta/pmGscjHo4A
+	 C5KVB5VyC8L4Yv4DPKXY9H2+zd4LJ1QQvY+AbKJbUEEyTIyoxwxZpq4Cwba/9p6dPZ2mr
+	 A06KSWxzye4ewjinAZm8XEG8k7yJYDKZ4lcSMVUrmQOpeNhKplrrxWdbtvCaxcmLnwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=xDOki2y4;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=khjDBGT1;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D47606A331;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D68606A68A;
 	Sun, 13 Dec 2026 16:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D47606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D68606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=xDOki2y4
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=khjDBGT1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
 	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
 	Content-ID:Content-Description;
-	bh=6iBlj/Fk9nbXK4XfYMJaAcjtNqxurn732AqC825bR8U=; b=xDOki2y4ZD9cfeYK+xz28sZ+pK
-	lLedzMUDxBBqjYDnka/NWYai/isMlHLDvAHsyCwr1znHPLLG2x31EaBBoiasUEbkIbVQXPzxP/1YD
-	MkZ5ORKrTTcXyoTfmX6UogapeBsapsP5aBaaMxYXkLJYbqRfUjzF5Tp6P6XNVyX7z4/I/EI1umu53
-	P5kHpTTxW1GF5F+iU9IXMx3BskXeai2B1dKfJSxe+iC8wQZFJ5Ghm74WmbeezvF2ixh7z3vTxHv7l
-	UHh7iI4+FmhZWvX2EAzSxD+/mMatT5PMwzmFVZIsf+XSnwpYE2ZhMogNEFkGbGrgoWgoGwGJVztEQ
-	cxEpTBIA==;
+	bh=ykPGTClF/lZgbJN1iFFZ9QTb8cEsxVARHw2V2ih79KE=; b=khjDBGT1lupYi4DDSPVIjicJzL
+	TIOkg4WO7Fpk7MOeHUhxSUtu1uWiDAy1z4xKOAakMRB1zE5zQTYHlLY5LESglY3e5H45aAuBMbqeX
+	cNkDiVi1fTYalmQGarlct3fgXInLSBRhpwzJLimJUOP6gqyunJ6j6y64+eqIW3rfxdO5FKm9cNnIj
+	G945NZKTmAoD+Q76vrYBk4SHDK03rZ3A737aJvo1VpkOt8FtrwjOB8mRuBle1bGYGSP96pxmXjzzP
+	jQw9LNsKxI0hMNSLhy7H/bb9ZrbVgU8ZBrwYWFXt3YBivpEVoq7RTUj8r8/0FgpeFnngcshnC42ZK
+	OLnVdsXQ==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xcmEN-00000000PQU-1T5s;
-	Sun, 13 Dec 2026 13:15:23 -0300
+	id 1xcmEL-00000000PQA-45He;
+	Sun, 13 Dec 2026 13:15:21 -0300
 From: Paulo Alcantara <pc@manguebit.org>
 To: linux-cifs@vger.kernel.org,
 	netfs@lists.linux.dev
@@ -57,9 +57,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	Rob Swindell <rob@synchro.net>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 07/12] smb: client: send non-cached strict writes directly to the server
-Date: Sun, 13 Dec 2026 13:15:15 -0300
-Message-ID: <20261213161520.1603884-8-pc@manguebit.org>
+Subject: [PATCH v5 03/12] netfs: Serialise unbuffered O_APPEND writes
+Date: Sun, 13 Dec 2026 13:15:11 -0300
+Message-ID: <20261213161520.1603884-4-pc@manguebit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213161520.1603884-1-pc@manguebit.org>
 References: <20261213161520.1603884-1-pc@manguebit.org>
@@ -74,96 +74,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since the switch to netfslib, cifs_strict_writev() writes through the
-page cache when the inode has no write oplock or lease, although the
-comment above it still says the data must go to the server exactly as
-written.  Writes to different parts of a folio then get merged or force
-a flush of other dirty data, and writeback sends that data through any
-open handle.  With mandatory byte-range locks held through other
-handles, the server rejects those writes, so pwrite() and fsync() fail
-with EIO or EACCES, and the dirty data is lost.
+netfs_unbuffered_write_iter() resolves the append position in
+generic_write_checks() with i_rwsem held shared, so concurrent O_APPEND
+writers may pick the same file size and overwrite each other's data.
 
-Use netfs_unbuffered_write_iter(), as before the switch, and keep
-syncing O_SYNC and O_DSYNC writes.  When the write must be synced or the
-cache invalidated, issue it on a synchronous copy of the kiocb, so that
-aio and io_uring writes complete first.  Don't zap the cache while a
-queued write is still in flight, if a lease came in meanwhile; netfs
-invalidates the pagecache once the write completes.  Wait for unbuffered
-writes in flight before changing the file size, so that a truncate can't
-be overtaken by one.
+Take i_rwsem exclusively for O_APPEND writes and wait for them to
+complete, as the file size is only updated when the write is done.
 
-Other asynchronous writes are still handed to a workqueue by netfslib,
-as they are with cache=none, rather than being made synchronous, which
-would serialise aio and io_uring writers.
-
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Reported-by: Rob Swindell <rob@synchro.net>
-Closes: https://lore.kernel.org/linux-cifs/7a4fe014-a4c8-469c-83bf-17f3b8669920@synchro.net/
+Fixes: 153a9961b551 ("netfs: Implement unbuffered/DIO write support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 ---
- fs/smb/client/file.c  | 16 +++++++++++++---
- fs/smb/client/inode.c |  6 ++++++
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ fs/netfs/direct_write.c | 13 ++++++++++---
+ fs/netfs/internal.h     |  6 ++++++
+ fs/netfs/locking.c      | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 52 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 90e700c24dbb..12e337b3da7a 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3654,6 +3654,7 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	struct cifsFileInfo *cfile = (struct cifsFileInfo *)
- 						iocb->ki_filp->private_data;
- 	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-+	struct kiocb sync_iocb;
- 	ssize_t written;
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index 6e696b55d12c..7f808f76496b 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -229,7 +229,7 @@ ssize_t netfs_unbuffered_write_iter_locked(struct kiocb *iocb, struct iov_iter *
+ 	uoff_t start = iocb->ki_pos;
+ 	uoff_t end = start + iov_iter_count(iter);
+ 	size_t len = iov_iter_count(iter);
+-	bool async = !is_sync_kiocb(iocb);
++	bool async = !is_sync_kiocb(iocb) && !(iocb->ki_flags & IOCB_APPEND);
  
- 	written = cifs_get_writer(cinode);
-@@ -3677,9 +3678,18 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	 * affected pages because it may cause a error with mandatory locks on
- 	 * these pages but not on the region from pos to ppos+len-1.
- 	 */
--	written = netfs_file_write_iter(iocb, from);
--	cifs_update_i_blocks_after_write(iocb, written);
--	if (CIFS_CACHE_READ(cinode)) {
-+	if (iocb_is_dsync(iocb) || CIFS_CACHE_READ(cinode)) {
-+		kiocb_clone(&sync_iocb, iocb, iocb->ki_filp);
-+		written = netfs_unbuffered_write_iter(&sync_iocb, from);
-+		iocb->ki_pos = sync_iocb.ki_pos;
-+	} else {
-+		written = netfs_unbuffered_write_iter(iocb, from);
-+	}
-+	if (written > 0) {
-+		cifs_update_i_blocks_after_write(iocb, written);
-+		written = generic_write_sync(iocb, written);
-+	}
-+	if (written != -EIOCBQUEUED && CIFS_CACHE_READ(cinode)) {
- 		/*
- 		 * We have read level caching and we have just sent a write
- 		 * request to the server thus making data in the cache stale.
-diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-index 70f3a86014a5..6df2b6aa2db1 100644
---- a/fs/smb/client/inode.c
-+++ b/fs/smb/client/inode.c
-@@ -3211,6 +3211,9 @@ cifs_setattr_unix(struct dentry *direntry, struct iattr *attrs)
- 		goto out;
- 	}
+ 	_enter("");
  
-+	if (attrs->ia_valid & ATTR_SIZE)
-+		inode_dio_wait(inode);
+@@ -344,6 +344,7 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	ssize_t ret;
+ 	uoff_t pos = iocb->ki_pos;
+ 	uoff_t end;
++	bool append = iocb->ki_flags & IOCB_APPEND;
+ 
+ 	_enter("%llx,%zx,%llx", pos, iov_iter_count(from), i_size_read(inode));
+ 
+@@ -353,7 +354,10 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	trace_netfs_write_iter(iocb, from);
+ 	netfs_stat(&netfs_n_wh_dio_write);
+ 
+-	ret = netfs_start_io_direct(inode);
++	if (append)
++		ret = netfs_start_io_direct_append(inode);
++	else
++		ret = netfs_start_io_direct(inode);
+ 	if (ret < 0)
+ 		return ret;
+ 	ret = generic_write_checks(iocb, from);
+@@ -407,7 +411,10 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 			   FSCACHE_INVAL_DIO_WRITE);
+ 	ret = netfs_unbuffered_write_iter_locked(iocb, from, NULL);
+ out:
+-	netfs_end_io_direct(inode);
++	if (append)
++		netfs_end_io_direct_append(inode);
++	else
++		netfs_end_io_direct(inode);
+ 	return ret;
+ }
+ EXPORT_SYMBOL(netfs_unbuffered_write_iter);
+diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
+index 6b583152132f..b9d3e560be91 100644
+--- a/fs/netfs/internal.h
++++ b/fs/netfs/internal.h
+@@ -37,6 +37,12 @@ int netfs_prefetch_for_write(struct file *file, struct folio *folio,
+ void netfs_update_i_size(struct netfs_inode *ctx, struct inode *inode,
+ 			 uoff_t pos, size_t copied);
+ 
++/*
++ * locking.c
++ */
++int netfs_start_io_direct_append(struct inode *inode);
++void netfs_end_io_direct_append(struct inode *inode);
 +
- 	/*
- 	 * Attempt to flush data before changing attributes. We need to do
- 	 * this for ATTR_SIZE and ATTR_MTIME for sure, and if we change the
-@@ -3391,6 +3394,9 @@ cifs_setattr_nounix(struct dentry *direntry, struct iattr *attrs)
- 		goto cifs_setattr_exit;
- 	}
+ /*
+  * main.c
+  */
+diff --git a/fs/netfs/locking.c b/fs/netfs/locking.c
+index 4e3be2b81504..8edd8c1ea23c 100644
+--- a/fs/netfs/locking.c
++++ b/fs/netfs/locking.c
+@@ -209,6 +209,42 @@ void netfs_end_io_direct(struct inode *inode)
+ }
+ EXPORT_SYMBOL(netfs_end_io_direct);
  
-+	if (attrs->ia_valid & ATTR_SIZE)
-+		inode_dio_wait(inode);
++/**
++ * netfs_start_io_direct_append - declare the file is used for a direct append
++ * @inode: file inode
++ *
++ * Declare that an unbuffered O_APPEND write is about to start, and ensure
++ * that we block all buffered I/O.
++ * On exit, the function ensures that the NETFS_ICTX_ODIRECT flag is set,
++ * and holds an exclusive lock on inode->i_rwsem, so that no other write
++ * can start until this one is done.
++ */
++int netfs_start_io_direct_append(struct inode *inode)
++	__acquires(inode->i_rwsem)
++{
++	int ret;
 +
- 	/*
- 	 * Attempt to flush data before changing attributes. We need to do
- 	 * this for ATTR_SIZE and ATTR_MTIME.  If the flush of the data
++	if (down_write_killable(&inode->i_rwsem) < 0)
++		return -ERESTARTSYS;
++	ret = netfs_block_buffered(inode);
++	if (ret < 0)
++		up_write(&inode->i_rwsem);
++	return ret;
++}
++
++/**
++ * netfs_end_io_direct_append - declare that the direct append is done
++ * @inode: file inode
++ *
++ * Declare that an unbuffered O_APPEND write is done, and release the
++ * exclusive lock on inode->i_rwsem.
++ */
++void netfs_end_io_direct_append(struct inode *inode)
++	__releases(inode->i_rwsem)
++{
++	up_write(&inode->i_rwsem);
++}
++
+ /*
+  * Wait to have exclusive access to writeback.
+  */
 -- 
 2.56.1
 
