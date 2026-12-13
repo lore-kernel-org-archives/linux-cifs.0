@@ -1,125 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797119238;
-	b=pbJ7DKN9yv8UVYpmRNnOwjm6gp6N11uvb4SzyqYTg+xPdop0silCsdtpqMtNnNUyiStM
-	 6ualJdN5ysWaIwfEKRmcEoHKZ+jTVptFxe0tMchCYh6W2qy94zcFzDCdqBMuBjDby1oIX
-	 A8MHJE7QXPoCvBe5NhKjpBfxSQ9APZ45PBLAYIQDEvKucs6g6K+mVcxH3FcAfuuujrq6V
-	 fYvvjJjbiOU/elFtwCoyudde0SirPE7N7MYMQb5gOi+Wp8z9R9p0KWmLXSj8CMLgiL0ef
-	 S+yyTMzbAhT9IyfbcSwXRyIV9bUihrDQqZh+WmYl/IUIuPlzP0oH2l41ibj6xu3TeKQ==
+	t=1797120334;
+	b=svD0qBfdPBEYJCWf5XX6ihuRRHomrHEOByUSZtvZ3iV61dYLgSW66U5INPoBsR8E/0rt
+	 361aW70rox1kR0GlGPG8KUNd9E/w/02FRKdOIixbEMPZfHPrHEwMY9mDeIQT1KJNP1fFG
+	 PjkGslcPct1yNTD8dcBrOgHLlK4NXjeOM3VCcIbq3tAsWaTb6Rhbgk7gfeLTWmSUrs2jl
+	 tCqYgaSOWHUaMRBDmkYE2we5b4TUN9dv1UTwyOI0tZMbBdVsgzS6Ax8US57twfJ5lY3my
+	 QhKIYwTU6iySsn8ie4fTzw3p4/6pXiviSDjp7vyQwvHVuWuayNYvCp8Pmtk1feYQEFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797119238;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=qKhjlk/Y5UE7yM58NjU6jwpio6CpwsrujQNoLbhKmAQ=;
-	b=1N6XHBcFxRMq5xwviFiosp+CfZJylxwY+hBe7X88QkeESQMp1ii/R7R8fDRw1B+61wXB
-	 70bIJiNYg/LZSQsa4yG3mXeenvM2RYOHoxpiDBVk9KyJm0ZCUynxagz7WBnW9Sob1bS9X
-	 jOO2cwiExmsY6xu1SYY98HuO/4qvNmkNQWnEnAheGN8n/ZkiN16rnuMnJqrUubL+SCc1F
-	 md40UlkdK/FnQsNwn91Xyu82cxiiH6DMYNSCW0BlkGGQT85tXDkF0inptGVx44FUX3Yo8
-	 1tqwqBeP14TwU5Mtau8zxrRlqEn4AxySLlRAXCJ/qqBhSBmpf7ybIu/H/NracoqWybg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GFKt1kxVALXFpBIxTcmT57ZdmEkMh7g7SI96USyRe5E=;
+	b=dN0Ou3StrdIPIyDzbh4Rpb5qe5tyspc+vLipNnVjsUDVVog57nYo5KMlxcpzVmiwWSU4
+	 yCfs0/FKB/mLbEUouELRRp5pn2iUfeUHOupAXG3HBABlKO4PVOaYUwYJVFitl2tU44NOu
+	 Pxkvp5wcX9tLnqtEDVBkeulugKiDr3c1zosgsuHmFmVWlDJkJfXKf5kWWrJsebfVKaRnQ
+	 gPToNd/eExXfZt/RBgGyYkW3X0UtfoNjNKK54yQPTF8fZLJBaztvyjGunjOoNnxn1rfta
+	 e21FanzGfSiNjlKFVw0cNCG58gKG37tA8G33ukYvS2iLCBj5eN4V6T+JLJ8Dy74HeRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=e4OleM7T;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=USacZ4EK;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oZ/aebhq";
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80A5606A334
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 23:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80A5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECECE606A327
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 00:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECECE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=e4OleM7T;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=USacZ4EK
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id 0C9D71D00194
-	for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 18:47:17 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Sat, 12 Dec 2026 18:47:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797119236; x=
-	1797205636; bh=qKhjlk/Y5UE7yM58NjU6jwpio6CpwsrujQNoLbhKmAQ=; b=e
-	4OleM7TAJKEPqJR2gI5UjJeVMot0+W5iCRXBl4yhT/YuMnYvRu0Qz6BlnxavrkoF
-	/nocQr111Zf5gyyk38tN0kfgs1eW63jSg0f50wx2/kZBWULGeHala9M3DUxKEOWN
-	xQwtIWz1KVqLBtnRAWpKkQZP8EzRXohfJ0PxaG+lNKx+UDwgPorGiHYnZJi5p2pn
-	CSBev8Hmt2AOmSzH3vFMKncomOvBpiVlZelEnsIdfJx4cyXStkSvhTKerK4nmx4/
-	p+T32A+MS6ugtrh0yR5N0M4rVS1wLfPqaaU8cipr9vlj7HBATd4q+Inv4LGBYZzH
-	1fG5IpsuEx9hpC4occT1Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797119236; x=1797205636; bh=q
-	Khjlk/Y5UE7yM58NjU6jwpio6CpwsrujQNoLbhKmAQ=; b=USacZ4EKwv3wlFXhc
-	N5EnE8cyVPS/YZoSFHvPhWgVqHIbsQWmXHwifC5af5Ta7ofSdeG7KPBDzKMFd0gX
-	Gy2YQtIeDxmqVDazpg18iGwGgYucRHKwOAnezXAq95sY0jQTLy04+Er1bnNDM1f7
-	tBc1rTrv+cFgMjHnLbUDEOiWNE/NpUc2vDtD9o7hS5T1ABq1wxX1I+2lsryaygs7
-	v21t5gvZ6wLYL4gaS3BMDo4WxOiYoMWvhuH23PlOWPdhcMNv67wGDT/IRci9zD/g
-	5BmAVTrkJjoatsg/gs8xRwEgKsx98gd4ytcf2IXWvhn6FPKfCl2cjqZ9J+YtKDBB
-	VUS6A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797119236; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:ijwGfaNTR4qZHFY/EXZYZoObVPQ2VpnOFBsZQlyhuxNVOVq
-	Cwon/UrEMOOGuSdVfHH49U+ZbV8T2FYddlXjuKDrxiNIw18RO1WESGQtjtxPzQRR
-	X4Hg007rffjtFf75v7rPojfvGYqxU24WdPrpmdwD5IWkmQz2aeAXZ7eeh3xaOyOf
-	p5g4gQQY6fwv8voZRB5UD4Cj2Lka7dCoRoTPSPjvPHImswLr4dVHB14o1cEd/pYZ
-	m+2zmPySdwk3kTwNLaSJmQMH2eRnC5eHB5aclwxmi2tOH0Rh/jZsSwd8HyxVsGbO
-	HULKidIXmPtFoaDzVQ6YThMieM/MTCdwfyoOclw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:hzfDs7HuVb58V/Dj7zZJS+8EmbNcihkL3QMugbIvh28=:qKhjlk/Y5UE7yM58NjU6jwpio6CpwsrujQNoLbhKmAQ=;
-X-ME-Sender: <xms:A90da36pC3p-gOUJvTXN0hlONYekZ_iX8naZCqkVruFTIv0TAS5Zzw>
-    <xme:A90da_JiNPSx1-GnqeyK4OrQdmENCQLg73NDybcvxbNhCV_6q0sL0TPVzyvI9KGSF
-    7Vjo-PcOPztj6MHsdiq5pzt7VpeGf70nMDVOecQMyUIUizWK9vKeSZ2>
-X-ME-Received: <xmr:A90dawtpjwkuNrgFvOQvNrZ95sP3Xl_jgnpIMube3FZSwre0pD6ZbXmcEcbkUGLZ>
-X-ME-Proxy-Cause: dmFkZTEAqw/92LHvTlEQtBeJYpN+PUuXXgFxRWURBPyYVddePyJzGysg7uEPPloEV47usA
-    D3qdM3qA+U5DsBO7nQT+b3ji95oa8CHbvkjVRvhSQbMbAUOqI05FKeaSsiwSneCXy1qgUk
-    UgdzHqpScY1ckt2FJm7QfZ3cCGZPhqCNIgcuJzPBN9eQ4BxoaDpF8UGLjBKkzuFslx2BA3
-    wJXFKXdCn2rpgyENDRQ2dAHqKZBx29eWJCF4o5K3YDIUC2+YAeCvNIbYrmUp2FfL0QyvMs
-    Gy1bbDr2os0vrK+YIi1vd1M5Xjao+8BGPA6S7afsH/4wgnMvg8aJi+/YbwSObRNubuFehF
-    +uyURZknZeMSmU59FTVOPw/r66xze4LE+70MRK4ZPVWAnqFmjYp+j7LczktBG2iemHYczy
-    oOqQZnLNkdP+fEtjl7HZcA+FhSLzP8lzWf6347Qdkmut4c9K04yWCX459UiC5pHLaKn5Lt
-    3QwMbg0QJW5mxVA17mZY+64yqQvkbpxyCcfdOAPI1s5mqDyANRU1Vv81hD493nAR7S/8yN
-    QqVSUPKWlz+0ESmqyBvEAm8w3rEn6gZGuDsCLRySQyrmNZzSkBogySw4qwXMhedG2sY7Ze
-    IRH4RWl4tmrWHUYHsjfTppggTfERtL6K2h9WTwxX718CDktoB+uHi1Q9yhIA
-X-ME-Proxy: <xmx:A90da-IJQ9mDLLOB60jdj3swyWtY8nJCyOY22nCV3ooeahO9Zgutsg>
-    <xmx:A90da58VeRyWB3moaELk8Fi-CiC-AZxOz5u79_itLC8-k7j9BlVwTA>
-    <xmx:A90da3xu3AvlEo8fIcPvR9GZ84NX3p7azvIDyc6B9_rhBPrE0sWQOA>
-    <xmx:A90da27OSO6ikHwLrDKTR6Qf2Mz_Q5nzgCtzOXCwsZZofmFhkErfWA>
-    <xmx:BN0da9z4kr4FNPx5YITSzuruE379I6ZGkqV_in0zJujxSeoPH6KMKcPp>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 18:47:14 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: taigo nakajima <noppe18@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZ/aebhq
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9496317b730so274295385a.1
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 16:05:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797120333; x=1797725133; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GFKt1kxVALXFpBIxTcmT57ZdmEkMh7g7SI96USyRe5E=;
+        b=oZ/aebhqQ4hLOrQj13n5612zTqpV2EWV4fJJLojb+JbeYz8ykXWKaJF32ehYTHsjnf
+         /n/oxAx+yUQikWLPznG+0ESpzprq5XTY4T6RLnr5ADE5NNioKw4mCn2fEU9AcbNj8AXh
+         ZFoogadruQY+6cpggnb+gqXku7bADImzbSZQ2UR1WSQR7JGt2HVhTJyfGvxh4mupXjHK
+         Y+/Lqe5SaHIyGbjf0VOhrxL09x9ZbPF3nfn1tjD6cWhhP149ARatoQSGnTEDaApygx3I
+         IOSFdDI+QV3MKAAsuEJ0BEO1CwxDyGJx3NObOqhO7bO0z7YOQvpppmuPHnYXpkW6O2bK
+         RyHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797120333; x=1797725133;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GFKt1kxVALXFpBIxTcmT57ZdmEkMh7g7SI96USyRe5E=;
+        b=YpGIXdtsQif+jJTw/EQraCDHD/PnXZYtdbidiY0sM1CMdqkHkd80P3pIEgDw9C7H+x
+         5enzUI+bkjFjz7FpgCMAMur3qQGXwlatfYA273VVmxbl7MDk1xMP7CFEq58Qzv8QtNCJ
+         GekZFIXCgz0c+/+H5im1aCsYQ7SKRsUgMrsMH1BigzkPg94nfXC3dVgKDzMOkznIspOJ
+         3bPvi1meLeUc9MlB3qHShWLbA1r0xe0UbP4xGFYV5kaNbsor+F6RIY/H8nDSwyt7fvT6
+         Wc0ldD4KNl9rtkR0qzOArHJtC1VYx9VYb9nnRhYgx9jVEvJM9+nUvPcZN8N9wPLVbhY0
+         C0WA==
+X-Forwarded-Encrypted: i=1; AL+hErGzvcqoozQNBMYyIhxJ4fgIvFRBlXLLRqENTs+JhS7ST4fiCcPiQzRF9xspOJSwVlzAEkXUAO12fZ/G@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OqLFtB7pe1UlQgNlUK6iJxA8D5NqFJsWmUqlE9bjn/1LF4kZo
+	wHADdHXttDrRP+02+1O1GSJXvpbAtgZmYj9sQnAfslu2We6Kuhr8nvbm
+X-Gm-Gg: AZFdTZffOo9Ll3TceHkIS1IgNmH5w3ICyONx/1G9k/IKlBhY3dAcQvw+lbABoKav4tg
+	dkoAq6jpRl27eqXVKZP068+kLXAiwHadQzL1QIOot3lXRfZMZqbr2X0wyEk/svRx/ShWjtuzWbx
+	p1AHmhV4y64wdFRW4ngF91l5trpbeFhRhreaDjE526O6lPnUZxntZxJ4zQyOJqf9B8bZn+FIvIH
+	FiwCDXkPtFYVt0MC2zaC8ZrpYDUrw/wpSXj7IG/P0A0zbBKFmxzV7zJW9TztO8XOLxGQTR9KsgJ
+	WNLArpx3vFtRhKEjaEKHpZWS0bwdRm7QiCv79dC9ip5YKeNK16G3nPc4LLrcCY37t+Y+JOALhPp
+	CJcFKbeEV2mhE8of24uQCfaExkoJzKg1sdWhyauh5ECI/g6j7HL2Yj6CNyltbpbuz5LtwRcmR70
+	/mTKT+lffWNERRwK+0lHS9G0+UN6FnAwpLfGq4cG4SUio8GeraYJ7AkWgKp232VFYeIuDxKBzYn
+	/IfHRw4do5nA9FQ30F7G0h8cv0QfmPjqn7SC4LFhyqZslZc20XvbM7bFmwmkq6NUweHpCT700TM
+	CwEABptP/HHLrsRU22zBD6EiC7yriNzH/RKmy1kRG7ipk3+ZSkcwQQk/rs7L1dW4HLugZLHd4el
+	RfcexZMxbkPkhyTobduBs93eKwyH6hauSVDbsPsibojB0kCbw9QfUD4Y+LAcycjsTwHa4iZg=
+X-Received: by 2002:a05:620a:44d4:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94b0037edc8mr414627885a.54.1797120332491;
+        Sat, 12 Dec 2026 16:05:32 -0800 (PST)
+Received: from wsfd-netdev58.anl.eng.rdu2.dc.redhat.com ([66.187.232.140])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm19211685a.23.2026.12.12.16.05.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 16:05:31 -0800 (PST)
+From: Xin Long <lucien.xin@gmail.com>
+To: network dev <netdev@vger.kernel.org>,
+	quic@lists.linux.dev
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	Moritz Buhl <mbuhl@openbsd.org>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Pengtao He <hepengtao@xiaomi.com>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Jamie Bainbridge <jamie.bainbridge@gmail.com>,
+	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	Yaroslav Syrytsia <me@ys.lc>,
+	Shardul Bankar <shardul.b@mpiricsoftware.com>,
+	Hiroshi Ioka <hirochachacha@gmail.com>,
+	Cristian Calin <cristian.calin@simplekube.ro>,
+	Marc Blanchet <marc.blanchet@viagenie.ca>,
+	Geliang Tang <geliang@kernel.org>,
 	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [RFC] ksmbd: validate negotiate info on SMB 2.1 connections too
-Date: Sat, 12 Dec 2026 17:47:07 -0600
-Message-ID: <20261212234707.7473-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CA+wkgVBwKfDNz1fC=wsX12f5aXqwsLO0h0OUuGEzFHhZeEwMmg@mail.gmail.com>
-References: <CA+wkgVBwKfDNz1fC=wsX12f5aXqwsLO0h0OUuGEzFHhZeEwMmg@mail.gmail.com>
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Tom Talpey <tom@talpey.com>,
+	Henrique Carvalho <henrique.carvalho@suse.com>,
+	kernel-tls-handshake@lists.linux.dev,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Steve Dickson <steved@redhat.com>,
+	Hannes Reinecke <hare@suse.de>,
+	Alexander Aring <aahringo@redhat.com>,
+	David Howells <dhowells@redhat.com>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	John Ericson <mail@johnericson.me>,
+	Cong Wang <xiyou.wangcong@gmail.com>,
+	"D . Wythe" <alibuda@linux.alibaba.com>,
+	Jason Baron <jbaron@akamai.com>,
+	illiliti <illiliti@protonmail.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Daniel Stenberg <daniel@haxx.se>,
+	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
+	mef@scarletmail.rutgers.edu,
+	paul@jakma.org,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Hangbin Liu <hangbin.liu@linux.dev>
+Subject: [PATCH net-next 00/15] net: implement QUIC data path, socket APIs, and documentation
+Date: Sat, 12 Dec 2026 19:03:45 -0500
+Message-ID: <cover.1797120240.git.lucien.xin@gmail.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -129,25 +139,127 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 01:29:07AM +0900, taigo nakajima wrote:
-> I do not have a reproducer and have
-> not tested a patch.
+For a detailed introduction, architecture, interface, use cases, and test
+coverage information, please refer to the cover letter of patchset [1].
 
-I checked the current behaviour on ksmbd-for-next (cd6a6303c644) with
-a signed FSCTL_VALIDATE_NEGOTIATE_INFO request. The results below
-match your description, and every response is signed.
+Patches
+=======
 
-On a connection that negotiated SMB 2.1, a request that lists 2.1,
-3.0, 3.0.2, and 3.1.1 gets STATUS_NOT_SUPPORTED. On a connection that
-negotiated 3.0 from a client that offered only 2.1 and 3.0, the same
-list gets STATUS_INVALID_PARAMETER. A wrong Guid, SecurityMode, or
-Capabilities gets STATUS_INVALID_PARAMETER as well. On a 3.1.1
-connection the request succeeds. In every case a signed ECHO on the
-same connection still succeeds afterwards.
+Note: This implementation is organized into five parts and submitted across
+two patchsets for review. This patchset includes Parts 3–5, while Parts 1–2
+were submitted in the patchset [1].
 
-Your proposal (b) makes a mismatch end the connection. MS-SMB2
-3.3.5.15.12 asks for the same when MaxOutputResponse is too small to
-hold the response. ksmbd answers that with STATUS_INVALID_PARAMETER
-and keeps the connection. It could be handled in the same change.
+Due to the large size of patchset, selftests in Part 5 will be submitted
+separately in a dedicated patchset.
+
+1. Infrastructure (2):
+
+  net: define IPPROTO_QUIC and SOL_QUIC constants
+  net: build socket infrastructure for QUIC protocol
+
+2. Subcomponents (13):
+
+  quic: provide common utilities and data structures
+  quic: provide family ops for address and protocol
+  quic: provide quic.h header files for kernel and userspace
+  quic: add stream management
+  quic: add connection id management
+  quic: add path management
+  quic: add congestion control
+  quic: add packet number space
+  quic: add crypto key derivation and installation
+  quic: add crypto packet encryption and decryption
+  quic: add timer management
+  quic: add packet builder base
+  quic: add packet parser base
+
+3. Data Processing (8):
+
+  quic: add frame encoder and decoder base
+  quic: implement outqueue transmission and flow control
+  quic: implement outqueue sack and retransmission
+  quic: implement inqueue receiving and flow control
+  quic: implement frame creation functions
+  quic: implement frame processing functions
+  quic: implement packet creation functions
+  quic: implement packet processing functions
+
+4. Socket APIs (6):
+
+  quic: support bind/listen/connect/accept/close()
+  quic: support sendmsg() and recvmsg()
+  quic: support socket options related to interaction after handshake
+  quic: support socket options related to settings prior to handshake
+  quic: support socket options related to setup during handshake
+  quic: support socket ioctls and socket dump via procfs
+
+5. Documentation and Selftests (3):
+
+  Documentation: describe QUIC protocol interface in quic.rst
+  quic: create sample test using handshake APIs for kernel consumers
+  selftests: net: add tests for QUIC protocol
+
+References
+==========
+
+[1] https://lore.kernel.org/netdev/cover.1795393690.git.lucien.xin@gmail.com/
+
+Xin Long (15):
+  quic: add frame encoder and decoder base
+  quic: implement outqueue transmission and flow control
+  quic: implement outqueue sack and retransmission
+  quic: implement inqueue receiving and flow control
+  quic: implement frame creation functions
+  quic: implement frame processing functions
+  quic: implement packet creation functions
+  quic: implement packet processing functions
+  quic: support bind/listen/connect/accept/close()
+  quic: support sendmsg() and recvmsg()
+  quic: support socket options related to interaction after handshake
+  quic: support socket options related to settings prior to handshake
+  quic: support socket options related to setup during handshake
+  quic: support socket ioctls and socket dump via procfs
+  Documentation: describe QUIC protocol interface in quic.rst
+
+ Documentation/networking/index.rst |    1 +
+ Documentation/networking/quic.rst  |  194 ++
+ MAINTAINERS                        |    1 +
+ net/quic/Makefile                  |    3 +-
+ net/quic/connid.c                  |   64 +-
+ net/quic/crypto.c                  |   18 +-
+ net/quic/crypto.h                  |   13 +-
+ net/quic/family.c                  |  316 ++-
+ net/quic/family.h                  |   10 +
+ net/quic/frame.c                   | 3578 ++++++++++++++++++++++++++++
+ net/quic/frame.h                   |  231 ++
+ net/quic/inqueue.c                 |  744 ++++++
+ net/quic/inqueue.h                 |   66 +
+ net/quic/outqueue.c                | 1640 +++++++++++++
+ net/quic/outqueue.h                |  129 +
+ net/quic/packet.c                  | 2149 ++++++++++++++++-
+ net/quic/packet.h                  |   21 +-
+ net/quic/path.c                    |   13 +
+ net/quic/path.h                    |    4 +
+ net/quic/pnspace.h                 |    6 +
+ net/quic/protocol.c                |  377 ++-
+ net/quic/protocol.h                |    2 +
+ net/quic/socket.c                  | 2641 +++++++++++++++++++-
+ net/quic/socket.h                  |   30 +-
+ net/quic/stream.c                  |   46 +-
+ net/quic/stream.h                  |    7 +-
+ net/quic/timer.c                   |   74 +
+ 27 files changed, 12143 insertions(+), 235 deletions(-)
+ create mode 100644 Documentation/networking/quic.rst
+ create mode 100644 net/quic/frame.c
+ create mode 100644 net/quic/frame.h
+ create mode 100644 net/quic/inqueue.c
+ create mode 100644 net/quic/inqueue.h
+ create mode 100644 net/quic/outqueue.c
+ create mode 100644 net/quic/outqueue.h
+
+-- 
+2.47.1
+
