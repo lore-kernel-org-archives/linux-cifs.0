@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180495;
-	b=KdLZ7C0ecXpO0mbzvo8vLw7yK/Zy0R1ARZ0UZKG6rwJqAp/MhNPLSuuO4uJJChVg2hzB
-	 XfM/8CHY21FUSzuSHPlOsvjyZtziCpP48mQgyLvADcNh2CxvQu7JF/Yc8O1LHlICLUN4C
-	 s6d9bJqESgtERYn2ntWzHSUPj9mvd1EykdOWZsXfeDXqyTatsHw3hXkveGaGj0xKZahkj
-	 6ukbHqwzrBB59B2Y9NP3dKhOHmus0MN8ZuZHNvPLawfenzGN3zfA0bdzEnLKwEf8l2eoQ
-	 UPPrik2HriDfb0uCNwkthKTTYLRU+9ICALsYt53HUOgVWk1ylFpuGXQBFv0LAUX6PjQ==
+	t=1797181520;
+	b=f51HlMhJ56mj/d1JlzkBwJamPPQy7Whq/BarBjcISsZ6fEqk9gP9cai0GJjktN6Htsx6
+	 DfOcSARfIGxXzP0rz5b0mzoejlbJF+1LFMgt4G2IIArrFKB+q0CSt0O4PWmFvoWHwzLYA
+	 Q80TagAfOuZWiycHEV9S2F+wB0toCvO+fWq1MkpnkdB5dMOTIuR+kC9UR8/JKIuZvzs0K
+	 IwyNK4YdyqW95ylGmWeFzPF7GUc5AuxyFWYmxP6kNpLtqfIANABqftw2br15qKpn9L0fX
+	 FGMUeMZt4f1XeVZ5yTGHiRYVm/mVHgfac+XrZNwc9ozewDpMH8BkpKVc1gVWHPxuNWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180495;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OodMtG5NUFY4yBVgkm0wRHuvu2LXAvGaQsP52T1znAY=;
-	b=MBhiuTdH5SMrFyOxUH6GI5Qc7EE8sIpPdtt65wKxGFjxBZlctKeFpHEMnQkWkeChltu9
-	 cRAecJjgR0qVpce2Ois4gdZRTxE8YDY3OoB0HDA407UKfeJqsDAMVqJnr9ysrChGP235h
-	 A6Cugt0d0864bU3bLGDCYWsP2jlnzru6CRFtV7K/c513bRGnM7h2M8iAK3y0i59TFgbxX
-	 M3tnO6IiM+0PG4h/JMXcdf0BNF+qp5IG41fLkzoN4nS3i6zU2N+OwEZjDX0oou0pT4sM1
-	 nc9NcONzaeGd+CjtILb7GL2+KFr/8knZ0jmoJ4XIRPZuHFnA4xPnJkWCsGxw+n/K9Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181520;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=q+XLMCeZlr4XCB0mVb6tA4wUk5yZuRiwz6qr9f6V5BE=;
+	b=KmDhD8ioXy+QprCR1aLG7nKqT2+IPr1GCM95RiSObKDg4Ctc8YG6hyqPb6WlAUaPVHex
+	 1XJhr2HKlsiu4HbSOdQvucK5VlU5q5sokJ9PAcicuaGUkoCyPL40dhPRsFqsyH46hGoa1
+	 KOtsH9kEK8bIKxQpeSymygViOa6uKbQSIXPmKFLqd/YAVXJ6ffCqZxeIUIf7WtWE6X4KL
+	 fTFgemDu28njblDXI1ZMkGW1JuaHnW9M3F8hxXjKsYggsz2GAXCK65PQP0q/iR16YVkKX
+	 JZXJpwBCwf3c5pCrDEniPPEwbfA46T21gN8IhQdkIE7S+vW9pawGrt1E0a9AS7AloSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvMcWMSh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cmPRwiq6;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD67606A329
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 16:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CA2606A31D
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 17:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CA2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvMcWMSh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4104B1F01563;
-	Sun, 13 Dec 2026 16:48:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180495;
-	bh=OodMtG5NUFY4yBVgkm0wRHuvu2LXAvGaQsP52T1znAY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=JvMcWMShzBtGnZHKq/XYu1quwRJ9XxfdGGBd4HwOfV5PUqx8VRdDMYD1HHSOuMfcF
-	 6Zv91W0tTyDYLEDqQG/kGMgoQ5VO1kc4WOdsraefxf8Q5/3S6HGiQLHPqpj/1YXEWk
-	 cH3QU2mlJeI2TLgTKyeiIqM19Y1mEVU8KFrXsrBRis/tuay4TxeM5PAGp4ZSXQ4tV+
-	 ZfLYeGRwzMqmCDymlDLOfekIjU31WKXGdGYB86y0TYsphOq30rX+C0CiKsClIlMO7b
-	 boHggpHfcD8n/Z6u43jkUO/rOTD1EIOQEWSuMa8Nt/q5XSGLf814olxvieRzUJ4UQM
-	 P0AHrd6t7k16g==
-Message-ID: <sashiko-outbox-266986@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 00/12] smb: client: byte-range lock and strict write
- fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paulo Alcantara" <pc@manguebit.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261213161520.1603884-1-pc@manguebit.org>
-References: <20261213161520.1603884-1-pc@manguebit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cmPRwiq6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=q+
+	XLMCeZlr4XCB0mVb6tA4wUk5yZuRiwz6qr9f6V5BE=; b=cmPRwiq6RWcQjeCLlu
+	EHspBDYMOsd9HFHSj7UT5A4o/Ytm+fADtA+7kbnk0YPjIEng6Ub8rcxw93GoUcXP
+	RfFnQh6kOPPC3/JsItZ/HBmTHNFwHMNSKCP3tTheJnpC5qCtX7P9Mw/+pMLPn2Sk
+	A6kwY2BBOpd/sfSqjmvvUBFzw=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDn7+sN0B5riplKPg--.57973S2;
+	Mon, 14 Dec 2026 01:04:13 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: pc@manguebit.org,
+	linkinjeon@kernel.org
+Cc: ronniesahlberg@gmail.com,
+	sprasad@microsoft.com,
+	tom@talpey.com,
+	bharathsm@microsoft.com,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Subject: [PATCH] smb: client: bound encrypted transform length to the received PDU
+Date: Sun, 13 Dec 2026 17:04:12 +0000
+Message-Id: <20261213170412.632111-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,27 +64,56 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:48:14 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDn7+sN0B5riplKPg--.57973S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFyrGw17uw4xWrWfWFy8Krg_yoW8tw47pr
+	15ta4UGr4Yqw12yF4kAa1kJryrZr1vyFyxGF97tryYqan5Aa4Ika48Kr9FqayxGws5Ga42
+	qr4vv39Fv3WqvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3yCJUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q6Zp2se0A56QwAA3T
 
-Sashiko has finished reviewing this 12-patch series:
+The SMB client derives an encrypted transform PDU length from
+OriginalMessageSize. In cifs_demultiplex_thread(), smb2_next_header() runs
+while server->pdu_size still holds the received RFC1002 length. The caller
+then replaces server->pdu_size with the advertised transform length before
+smb3_receive_transform() checks it, so that later check does not bound the
+advertised length against the received frame.
 
-- Patches 1, 2, 4, 5, 7, and 9: no issues found.
-- Patch 3 ("netfs: Serialise unbuffered O_APPEND writes"): 1 potential
-  issue (1 Medium)
-- Patch 6 ("smb: client: copy signed unbuffered writes before se..."): 2
-  potential issues (1 High, 1 Low)
-- Patch 8 ("smb: client: match byte-range unlocks by lock owner"): 1
-  potential issue (1 Medium)
-- Patch 10 ("smb: client: add byte-range locks to the list before..."):
-  3 potential issues (2 Medium, 1 Low)
-- Patch 11 ("smb: client: drop the byte-range lock if the VFS rej..."):
-  6 potential issues (1 High, 5 Medium)
-- Patch 12 ("smb: client: don't drop own exclusive lock when test..."):
-  4 potential issues (1 High, 3 Medium)
+For a large encrypted READ response, receive_encrypted_read() uses this length
+to allocate a folio queue before validating the AEAD tag. A short frame can
+therefore trigger a very large allocation. Reject a transform length larger
+than the received PDU in smb2_next_header(), before returning it to the caller.
 
-Detailed reviews have been sent as separate replies to patches 3, 6, 8,
-and 10-12.
+Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213161520.1603=
-884-1-pc@manguebit.org
+---
+Tested: exact-HEAD baseline and patched x86-64 KASAN/KCOV bzImage builds,
+        KUnit cases, and QEMU/KVM A/B runs. On 09a36f3815fa, a 65,668-byte
+        encrypted PDU advertising OriginalMessageSize=0xfffff000 drove the
+        baseline guest to MemAvailable=0, OOM kills, and a kernel panic. The
+        patched kernel rejected the same response before allocation and
+        completed the read. Earlier c7e6e954 tests also showed two baseline
+        runs losing about 2 GiB and two patched runs rejecting the same 2 GiB
+        advertisement. No code execution or information disclosure is claimed.
+        Full logs and hashes are in the report evidence bundle.
+Reproduction material: https://gist.github.com/shaos26/4529214bc2a43e3c44738d28a36ddc35
+
+ fs/smb/client/smb2ops.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a31ada..7df723940c977 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5679,6 +5679,9 @@ static int smb2_next_header(struct TCP_Server_Info *server, char *buf,
+ 		*noff = le32_to_cpu(t_hdr->OriginalMessageSize);
+ 		if (unlikely(check_add_overflow(*noff, sizeof(*t_hdr), noff)))
+ 			return -EINVAL;
++		/* The advertised transform length must fit in the received PDU. */
++		if (unlikely(*noff > server->pdu_size))
++			return -EINVAL;
+ 	} else {
+ 		*noff = le32_to_cpu(hdr->NextCommand);
+ 	}
+
