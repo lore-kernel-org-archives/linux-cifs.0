@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202884;
-	b=4AmL7F8jP3KDLSF7dlh2z9YnEMAj4OTkW88YIRTmLClw7sHs6rhB+IJRyjm/xNlWbdw0
-	 xCbuS4IC3Zh99Z/VUlXLi9q1P6erjZNTRdP984haaQyCsGj/ugnZfuuZYzKi/0v+S9zrj
-	 Kxp95A0N5bk798UneOwf8GlZvkMxRppr9uyKZkVC5VdE9NgqEixakukBOpODUPTjmEdjr
-	 NMb0q29iywSIERDANlBdBk+lj7i3CUiCRou6nvrm0OeJ1PIPVbgwYqGBERaCMj+NdLHO9
-	 g+DQerp1r2avXjMD6p+VX2cN6TDBZdwo7neKPduqQHI0twqYH1k2T+oKTdG2ZIlDnIA==
+	t=1797202888;
+	b=Z+DYBgEdrKW0Egskkn+RonAN2qv1lRGlmtZkHysL620rNfZbMGqhGeApAE9bptXK0j/N
+	 Q7BAGC1IaXPVyA9SfvfaEbKhnHkS+FAI9Bh0I3rnYb8f12LI7It9xkGmvvZCYTAL9RlRD
+	 y4en1lpE6jTPL4qLDvDCRc/tshcgIb/6BYBRZMI8KABEgzEfzqcR1qtWPVidchY9xFi5a
+	 uLOLcUV+Ckn/CN1COn15cm0BZCddbua4wm+6f4JTi1IG5bxGfNg2rE5QBgEzb3ZPUpLmD
+	 gr+yxT7vxmvPXwKa25kJTdO8iAFAhkzz1+zAmDRv0UeqpmKUFfnDNLvjhJfwCtbdMTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202888;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cTAU1qR70coZftBA7aLk+pRHKVxslMcAyM98nWqTMIU=;
-	b=d7W+KzzN1yhUTEhZrkJPqcPgG4uFnB/LwWSUc5e5hI7lH49v48KnOOw79SmUkFk6sBuW
-	 /yu1hbzYFjzFcUITII+umjNxG/bNL/fwG4GAZW1y75BoiwasCfXpBm6RLAH7fGFZ+EBPo
-	 Uir+7oEAgA8QOemNm6dnaZB3EC0LG4JJgRAylJUMznDGranBJ7uOqdRgHxKEzahH4XVyK
-	 VOFqK20qPJuTkq5dsuPc09hp6fLZE9MdjRjdS28mk6KYW8Ulb8suUUNLN4lRNRVZx8m56
-	 QjksEU7xKYJfHt+lZyyyDDktM5CcZFkt4FeI3mz8Q/7knUy6TtKuiH/qSHGpFo7CUpQ==
+	bh=T1HWBFqT3cSIu+H7W9CoB4F8QKLyFZhYGpzdAsF8fxc=;
+	b=LPY4JNEFzluqqftm2sXEU+Vms4q2fscYfDcEdwXBuZH8ju3s/1+Qvvj4Zfbrs0wSiAHK
+	 2q5cD6BboMUXe1ldYoakGNWUGyT8AT+5HPXDqfz6Jw/Ftdch9rCKlXvbkcdRofOznHkh4
+	 obI7KzuLV1EKZE9YlqZGfmtY5vuKWVEvIT6+vF9FdwP2lRK8rScS561EjhNdM56R7nCMy
+	 JU5L+lnCh0DLA1POu1E6zm9f8Pnw+Ch3Y6/yi1PcJe6gMSCpBJ2h3M2Tmr4wEscjvJgwW
+	 ylZZK37wG4eF53lnqy/vC+F+71b7Ae0yoiIKNrkf+qGYnT5lclD8Lll8AbLVhfFvXiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7rQVjLN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9MUhCrg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56609606A334;
-	Sun, 13 Dec 2026 23:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C5A606A31D;
+	Sun, 13 Dec 2026 23:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7rQVjLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5423A1F01563;
-	Sun, 13 Dec 2026 23:01:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9MUhCrg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFEC61F01562;
+	Sun, 13 Dec 2026 23:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202884;
-	bh=cTAU1qR70coZftBA7aLk+pRHKVxslMcAyM98nWqTMIU=;
+	s=k20260515; t=1797202887;
+	bh=T1HWBFqT3cSIu+H7W9CoB4F8QKLyFZhYGpzdAsF8fxc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I7rQVjLNwqaL1eeVu36RyPTibVOSoBiDkV0+brBdHbgLAMoBN59YTnLk+MP76flD/
-	 /j2VX+MYdt3TBeLpQ6mssbrWokoxyZePhk3YELZCNF3NtwjPcFDiHMaWu2puil1SJM
-	 ce6nQK7xCyu4ZZVPd4RG7Zeq68+o9i/93ro/LNysqcUYu0nEAoDk8ZyZ+QPYRs4JgL
-	 GXhDRkj5NejPHIcNiT5xQ3co+5cxZlprikWu948HF1QpXWdxAT6ih5hoSMVgEI/1XD
-	 q3r9bI4LoollqDr4/Jkf9Y7lF79oTdZXfH0WOdSP5soMYuwiCLFm+bhV7herhB80kx
-	 oeFwhcyOmuUCw==
-Message-ID: <sashiko-outbox-267400@kernel.org>
+	b=j9MUhCrg2bC3KklG+MZv9ribcBuChgvTitbzd7wn+1J1NoLwDKppqJgOA5eP4MqJG
+	 YRP+8GNcZ8JoGESJ4bOwoCUX7z23JwGr7U887LJMUtjoyS0aa76kiiY3y5TzUdNfmN
+	 QXu0xbEdtiLBa1fGxI5ABUoTHNKGyoq1lEq1R4TCbsGA9Y7em71eDUmErrrgU4lEhQ
+	 JBqXhMmgF5w+x/RT9ZpIGFV9AbcjlBh3QpD/IfUMnYlqW6iXuqgZ/xxpYWQ9VdHo1D
+	 dds1eq/rQ85qadPrk7BmnSFYkdlR1aQcylNBUE1KLlJGqxdyq/bXAG75o16oIzthfb
+	 yMt5Gh6zx6Q8A==
+Message-ID: <sashiko-outbox-267401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 06/14] smb: client: Clear idmap/SPNEGO caches when
- the last session is unloaded
+Subject: Re: [PATCH v8 07/14] s390/cert_store: Start tracking subsystem keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -66,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Myklebust" <trondmy@kernel.org>, "Vasily Gorbik" <gor@linux.ibm.com>, "Willem
  de Bruijn" <willemb@google.com>, "Chuck Lever" <cel@kernel.org>, "Jeff
  Layton" <jlayton@kernel.org>
-In-Reply-To: <20261212225653.4053928-7-jarkko@kernel.org>
+In-Reply-To: <20261212225653.4053928-8-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
- <20261212225653.4053928-7-jarkko@kernel.org>
+ <20261212225653.4053928-8-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -80,156 +79,132 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:01:21 +0000
+Date: Sun, 13 Dec 2026 23:01:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] smb: client: key_gc_flush() after keyring_clear() fails to
-  drain keys
-- [Medium] smb: client: cifs_cache_clear_workfn() holds mutex across
-  key_gc_flush()
-- [Medium] smb: client: serial key_gc_flush() on system_percpu_wq
-  doubles teardown waits
+- [High] keys: race between keyring_gc() quota refund and final
+  key_put()
+- [Medium] s390/cert_store: -EPERM collides with -1 sentinel in
+  cs_status_show()
+- [Low] keys: keyring_gc() quota leak fix lacks Fixes trailer and commit
+  split
 --
 
-commit db731b9bcddc78dc5dee81bed0ea31e29ac6eb1d
+commit 563bb40e67d36a4b6f0ce55b365287d13c4e2390
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+> s390/cert_store: Start tracking subsystem keys
+>
+> cert_store falls back to unregistering and re-registering
+> key_type_cert_store_key to purge keys when keyring invalidation fails.
+> Once unregister_key_type() stops reaping live keys via key_type_dead,
+> that fallback can no longer clear extant certificates.
+>
+> Register key_type_cert_store_key once during init before creating sysfs
+> attributes, and track subsystem-created keys explicitly so that the
+> refresh operation unlinks and invalidates previous entries directly.
+>
+> Unlink the old keyring from its parent before invalidating it so GC
+> cannot remove the link first. When GC removes links to invalidated
+> certificates from other keyrings, refund the quota for those links.
+> Otherwise, invalidating 50 keys leaves 200 bytes charged to an empty
+> keyring.
+>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-This commit clears the cifs.idmap and cifs.spnego cache keyrings and
-flushes key garbage collection via a work item when the last SMB session
-is freed, flushing the work synchronously in normal process context.
+[Severity: Low]
+The keyring_gc() change in security/keys/keyring.c fixes a pre-existing
+core keys quota leak introduced by commit b2a4df200d57 ("KEYS: Expand
+the capacity of a keyring").  Should that fix be split into its own
+patch with:
 
-> diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
-> index 44c4072756804..8072f7b9811dc 100644
-> --- a/fs/smb/client/cifs_spnego.c
-> +++ b/fs/smb/client/cifs_spnego.c
+  Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+
+> diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+> index 6e518ff383228..2e855c3c53eb8 100644
+> --- a/arch/s390/kernel/cert_store.c
+> +++ b/arch/s390/kernel/cert_store.c
 
 [ ... ]
 
-> @@ -190,6 +191,19 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
->  	return spnego_key;
->  }
+> @@ -738,13 +701,13 @@ static int fill_cs_keyring(void)
+>  	if (rc)
+>  		goto cleanup_keys;
 > =20
-> +void
-> +cifs_spnego_clear_cache(void)
-> +{
-> +	int ret;
-> +
-> +	ret =3D keyring_clear(spnego_cred->thread_keyring);
-> +	if (ret)
-> +		pr_warn_ratelimited("Failed to clear SPNEGO cache: %d; cache pins rema=
-in\n",
-> +				    ret);
-> +	else
-> +		key_gc_flush(&cifs_spnego_key_type);
-> +}
-> +
->  int
->  init_cifs_spnego(void)
->  {
+> -	rc =3D -ENOMEM;
+>  	cs_keyring =3D create_cs_keyring();
+> -	if (!cs_keyring)
+> +	if (IS_ERR(cs_keyring)) {
+> +		rc =3D PTR_ERR(cs_keyring);
+>  		goto cleanup_keys;
+> +	}
+> =20
+>  	rc =3D add_certificates_to_keyring(vcssb, cs_keyring);
+> -	key_put(cs_keyring);
+>  	if (rc)
+>  		goto cleanup_keys;
 
 [Severity: Medium]
-Can key_gc_flush() return here (and in cifs_idmap_clear_cache()) before
-the cleared keys have been put and reaped?
+Can propagating raw errors from create_cs_keyring() collide with the
+-1 sentinel in cs_status_show()?
 
-keyring_clear() calls keyring_index_free(), which defers
-__keyring_index_free() and its key_put() calls onto system_dfl_wq via
-rcu_work:
+keyring_alloc() returns -EPERM (-1) when the user session keyring has a
+link restriction such as restrict_link_reject() installed.
 
-security/keys/keyring.c:keyring_index_free() {
-	...
-	rcu_assign_pointer(keyring->index, NULL);
-	/* rhashtable_destroy() may sleep, so defer via rcu_work. */
-	queue_rcu_work(system_dfl_wq, &index->rcu_work);
-}
-
-key_gc_flush() only waits for rcu_barrier(), which finishes as soon as
-rcu_work_rcufn() queues the work onto system_dfl_wq, before
-keyring_index_free_work() runs.  If key_gc_flush() sees
-type->gc_pending =3D=3D 0 (or an incomplete count) and returns early,
-flush_work(&cifs_cache_clear_work) in sesInfoFree() returns while cleared
-keys are still alive, so once keys pin their key-type module an immediate
-rmmod cifs after unmount can fail with -EBUSY.
+refresh_store() stores that rc in cs_status_val, so cs_status_show()
+matches -1 and reports "uninitialized" instead of "failed (-1)" even
+after purging an active cert_store keyring.
 
 [ ... ]
 
-> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-> index a0e7818d3c8d0..38b6758a97c54 100644
-> --- a/fs/smb/client/misc.c
-> +++ b/fs/smb/client/misc.c
-
-[ ... ]
-
-> @@ -86,10 +93,31 @@ sesInfoAlloc(void)
->  		spin_lock_init(&ret_buf->chan_lock);
->  		get_random_bytes(&ret_buf->enc_nonce_high,
->  				 sizeof(ret_buf->enc_nonce_high));
-> +
-> +		mutex_lock(&cifs_session_mutex);
-> +		atomic_inc(&sesInfoAllocCount);
-> +		mutex_unlock(&cifs_session_mutex);
+> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> index 851fedb047a5f..6f2a819fe0949 100644
+> --- a/security/keys/keyring.c
+> +++ b/security/keys/keyring.c
+> @@ -1672,6 +1672,7 @@ void keyring_gc(struct key *keyring, time64_t limit)
+>  			WRITE_ONCE(index->nr, index->nr - 1);
+>  			call_rcu(&link->rcu, keyring_link_free_rcu);
+>  		}
+> +		key_payload_reserve(keyring, index->nr * KEYQUOTA_LINK_BYTES);
 >  	}
->  	return ret_buf;
->  }
 > =20
-> +static void
-> +cifs_cache_clear_workfn(struct work_struct *work)
-> +{
-> +	mutex_lock(&cifs_session_mutex);
-> +	if (!atomic_read(&sesInfoAllocCount)) {
-> +		cifs_idmap_clear_cache();
-> +		cifs_spnego_clear_cache();
-> +	}
-> +	mutex_unlock(&cifs_session_mutex);
-> +}
+>  	up_write(&keyring->sem);
 
-[Severity: Medium]
-Does cifs_cache_clear_workfn() need to hold cifs_session_mutex across the
-key_gc_flush() calls?
+[Severity: High]
+Can this key_payload_reserve() call race with a concurrent final
+key_put() and corrupt key->user->qnbytes?
 
-sesInfoAlloc() now acquires cifs_session_mutex on every new session
-allocation, so holding it across both key_gc_flush() calls stalls
-concurrent mounts (even unrelated ones) behind up to two rcu_barrier()
-and two synchronize_rcu() waits, global key_gc_flush_lock/key_gc_lock
-contention, and key_serial_tree scans.
+In security/keys/gc.c, key_garbage_collector() jumps to found_keyring
+and calls keyring_gc() without pinning key->usage via
+refcount_inc_not_zero().
 
-cifs_session_mutex is only needed around the !atomic_read(&sesInfoAllocCoun=
-t)
-check and the keyring_clear() calls; key_gc_flush() only reaps keys that
-are already unlinked and can run after releasing the mutex.
+A concurrent final key_put() does not take keyring->sem or clear
+KEY_FLAG_IN_QUOTA, so it subtracts the full pre-GC key->quotalen from
+key->user->qnbytes before keyring_gc() applies the negative delta a
+second time:
 
-[ ... ]
+CPU0 (kworker)                    CPU1
+key_garbage_collector()
+  spin_unlock(&key_serial_lock)
+  keyring_gc(key, ...)
+    down_write(&key->sem)
+    /* unlink dead keys */
+                                  key_put(key)
+                                    refcount_dec_and_test(&key->usage)
+                                    user->qnbytes -=3D key->quotalen
+    key_payload_reserve(key, ...)
+      user->qnbytes +=3D delta  <-- double-subtracts removed link bytes
 
-> @@ -117,6 +144,14 @@ sesInfoFree(struct cifs_ses *buf_to_free)
->  		kref_put(&iface->refcount, release_iface);
->  	spin_unlock(&buf_to_free->iface_lock);
->  	kfree_sensitive(buf_to_free);
-> +
-> +	if (atomic_dec_and_test(&sesInfoAllocCount)) {
-> +		schedule_work(&cifs_cache_clear_work);
-> +		if (!(current->flags &
-> +		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-> +		       PF_MEMALLOC_NOIO)))
-> +			flush_work(&cifs_cache_clear_work);
-> +	}
->  }
+Because qnbytes is a signed int, double-subtracting it can drive it
+negative and permanently lock the user out of key_alloc() with -EDQUOT
+via unsigned promotion in the maxbytes comparison, or let an
+unprivileged user bypass key_quota_maxbytes.
 
-[Severity: Medium]
-Should cifs_cache_clear_work be queued on system_long_wq or
-system_dfl_long_wq instead of system_percpu_wq?
-
-schedule_work() submits this work item to system_percpu_wq, even though it
-runs multiple global RCU barriers and takes global key GC mutexes, which
-conflicts with the system_percpu_wq guidance in include/linux/workqueue.h
-against queueing long-blocking work there.
-
-Also, cifs_cache_clear_workfn() runs cifs_idmap_clear_cache() through its
-full key_gc_flush() before clearing the SPNEGO keyring, preventing the two
-keyrings' RCU grace periods from overlapping and doubling the synchronous
-teardown wait here when both caches are populated.
+Acquiring a reference with refcount_inc_not_zero(&key->usage) before
+found_keyring (falling back to wait_unreferenced_key) and dropping it
+after keyring_gc() would prevent the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212225653.4053=
-928-1-jarkko@kernel.org?part=3D6
+928-1-jarkko@kernel.org?part=3D7
