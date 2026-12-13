@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120357;
-	b=nuwuPOLLmhHpgGU95Yo6W/a3+E9DIROLtAATJ8dN4n8kDZGQr1b7DFvEDGBnwGUTMthw
-	 elfR/DdF+WGPoAu0E0FQiNfcQkGhmg8hFFvIQpyyJUOvkcdjBMiLvetZRgbRoBNVhgP0A
-	 cSJZnxY1j5CXH/ZjdRu0PF07gmXuoOAKfVYhbJIJNo/jNwioU3pMNRSxVoU7jZq+7Prkz
-	 vjqTC4E+pFGRcLKkx4IY8p6M8Sa9c0QFC1boAQlgaaau3D+mpeFlGHf+Zw9NEmBewVd5M
-	 BHZkJh8kRURAn70iKGyv4p9XR6HVNlzof981pHoMXMa27mu4XWNoFI8PCtPZcbjWdQA==
+	t=1797120360;
+	b=Gz1KAsIcJPwsFLIHzW9s41R/FyUvXit13ijooDMvkE89qhOK2HEQb+43Z5ns1KHeM8Cq
+	 EAZxeMwgZOnXzTT0xqBv7C9o1Xxd8raND8WNTFoABu9OfAzuywJpegQxBZWxP38xqGwho
+	 8oaRbTsX9C6DigLL4Jp+2QNyO3dq8+31WxzYiVztncfnYCBAjgJrRShk3TBfUjCXljZe3
+	 EcdFvAO0f14lP7rSUjFzR3OOIt9cl2zbB9sYYVmCvteCGnBI4pl+UtBs5Y5H9IDNPiZfK
+	 2rMqNMD4g+2eTr8UjSQCkcErfJyiGuwskBIrNN6P0UtOgxOUeR3xZaPXDLzbB71OZeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bNLkcT2vlRKInwfMS3oMvrKI7r4RJPj2h+WSo/hcdVw=;
-	b=hnvcaxThADuRKcJ1Abbhjfu7lqwc6ywR/sH/t2pZBd5amioQMSB7JfC/SRG9zg/Qvvse
-	 N+Cf5J/Zt0DMANxNqfc4D3Za2e53w3mEVN8RsQPJ6o/+aMUhC4F8Sg8yZIU971RsVndG8
-	 4q09bWQtzW3CHf2FgiNpieukdt+VSKqdA5sLs3MSDA77VPaPldAK1XopSPio5gxUKvN/p
-	 zs+NsE+lLsqsavWCMY/xfVGaGvU8UCd8OEoEDSZ76keNgdJfoo4rG2P+sR5yB0simaKQm
-	 gx1IaCSbXQDqHiMkddUiNe++N2lQ57/0y3bssjU3PY1WdviBdm570plzXMgtfxwJpzw==
+	bh=SnAkX1MbMcRCYT/U0azkkWWz+G426qbsS7mf7H1C3iM=;
+	b=kVPv0Y6JKcl+giGtPpHpmFuCSrwmgKJobitVodVdwxVufBT4MUBgP/iYOXvqmk7amVjD
+	 AbRM++qdy461p6grqaXiPAnzuMoEAeoBsji/2mGlaMDX2HIYo8TXlL2VW28QjGINXZBiZ
+	 AWJLHiNSUUuWnCPSCRU6UPjew+ksoxHwRVje6ZlQ/xOT4u7sOabLex1zTD0yhMsWExEnG
+	 N9K9Kklv2uMXMV9T4k//ZVSvjICIz6C6ctXYmPnKejXAaSTmGM1NLvrwRhQPAjdp2a22k
+	 NLeyRCnPeT67u2MKkxjpk76w8B/M5yBUQwRAbYi3u5YCu3xfskzHeFJK8IXkDFDWcng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OIAsiLLM;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wGp/05aQ";
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01449606A31D
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 00:05:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01449606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE629606A32E
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 00:05:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE629606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OIAsiLLM
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94b067cc4bdso53675585a.0
-        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 16:05:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGp/05aQ
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b0803169eso38344485a.3
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 16:05:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120355; x=1797725155; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797120358; x=1797725158; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bNLkcT2vlRKInwfMS3oMvrKI7r4RJPj2h+WSo/hcdVw=;
-        b=OIAsiLLMzgJrMoVl9oP4emQDN9KHIAoZHwLN1E72vktA3/K1s1NR6k2P+yb+oLkl2x
-         uNKy85V24AajGisWCGAW6mFakG8yFW5Qi0sPEuqoFZwnakLD+dIT2F1oCtrWyHdapkLC
-         rgvRDs6M5MOKjnlj9SUYip/zbynQQyDz0lZ8LgZNdWvkUFIaQosxaLKVwIYi4G0Lw0CT
-         eyhvg665TzUFuPuic5PKxGvfDN3En566uHdU5gPXBp05zCeFLUgZ8sQ4Dw7o7vsKHkwh
-         DDmizf6GqHzG8W4DPQ4ZUiHmJTdataJMin7XKZgzn7iFSkgnfibDuyvbfBEtx5ow+d0W
-         dx/g==
+        bh=SnAkX1MbMcRCYT/U0azkkWWz+G426qbsS7mf7H1C3iM=;
+        b=wGp/05aQYE22/ZIymanIE5GDJaIFcDEmmR/It/CS/XMt1j0ImeB6t8VCsqEfP7iEY/
+         TpUUHNiLJuAESBDy8E34JQe4m+hKfE9UXRB366bSrB7jHVd/z3CTa2dtAAtUhTKdqO03
+         64CICM/Rzm2dxwcjbL6dRLsKZ+FIhGEen9mUaiwgJQkUcdxqH7TUOrR1zruS3areyCe7
+         m307FvQfmmgLjgqQCgFUn2+0j4QojGkbtyEH6uOtDVMzR32i9f2hHgw7L9qsRtsn9tB9
+         XL4L1YEnODxHH4aWpa7e+i9zqHY2cIcbEho48TlH764JR0JoZnf3ux9IKWZbRayVf8B3
+         Hmmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120355; x=1797725155;
+        d=1e100.net; s=20260707; t=1797120358; x=1797725158;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bNLkcT2vlRKInwfMS3oMvrKI7r4RJPj2h+WSo/hcdVw=;
-        b=o3Iur04uUC1/+NY3hou+7Y/u8eAT4P+lO0MZ2D40x+1XeQMgIMbzSEcMCn32bzfYvh
-         sUvza7sLtAoHqxNp+Gn4EfIWLNQ9EXhb66vd9fbysLz4sgsYnnL6BlQn4UQELn1eVdF9
-         x5vjUsOvo2dxTeG71Zh+roqN8PqVCxp0uVYlcOjyf232x9OUkIJuQ3MUl0nCxDJW4rAd
-         WJZXS9gKhmJ3r2V87FEGx+t0I3o1XRMPY+vlo8fXjyBwMdJOg4Bii2IWTgeT5fpejNqr
-         Ckq4ajpZvhR1o0TDUyBKctxaBmR3FoXNeXmmlHl3YBMMJ45+PqABkzWHRgEAwi4+rQ8m
-         S3oQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcPGrsmGtdVm0Sl22Xu/Hq9Mjnj3vZobtAtirG0W/KA0yMyuvkvrZfHjBS6vgZ8/+3EMjoihHkwpnG@vger.kernel.org
-X-Gm-Message-State: APuU4Z/J98K426PK+NyRw+dJIrMB6rgApVhWGGQ7Z3Bfo+pmTakc4mQJ
-	YEFi7UYeyRdS6yYo4uYm+NiF4CkyehpT/pWjOeAw+SQVVXKuL13lPR92
-X-Gm-Gg: AZFdTZeh4Q2yTSA//My97kYlqTiK9hysH62VhxWBHwffbzYKgjYYpA2/yYs+r3wJlOb
-	2BRTpwdK/zW/xizQpSgx3yODKslSGlt8EFbQRTmeDSqv4Mbvx5VIcUmOX+OuOIeA4yu5zn1KqWv
-	+iNCieLOqacOBgJkd7NFCZJSDpU9bI81U5I5P9LkTqjLeStOXbG1+OlhRrcSDwjrNakCZm6g2Kp
-	8EeVd3nkEUx3C7/RhSYEd/urixYyaESSk9KQQFPTcLAw0SbJsuPtvrIXOue/ZJSjgGkHxx4RZbQ
-	AqKbHykQOqbHI28fru9z8Ltkr9dYrGTisCGE39Cpw+UDP2S1Z+xBiV3RJPBzYA4tXQYJQ0Hff8h
-	AsotV4Vjo8zRVUbKdxUX5ffSJgsJmkFE61Zav5/yRCcwz3PdcI9kljbSjiXWdurzlMF67D4VMN+
-	4z1Afy/4VC9YIb9mFAWAkLeROaJrSpxTMKuTuo/6fvfB8rtvgxgq3PjOFaoKKtjdIy7V/4x5+2Y
-	daCJ/BDFHiBNc2EkqetAaMsY4cxF/R6h81ylcoLGHBoCKCjH0OsomsDRb/s4qWbmmbCh7RlQeM2
-	1EfS+2FTv7bm0z3a1FmHfp8DngVzFGl9TrLPNLN4hXTOmk6ePVNSLaTp4RpJ+UXTLHQijANoa8r
-	AcGRwDQLWQD6wksBotNy1StNJ9Ur+wV3wzm/3ghfb/jFco7BvKCSnC6JmKiB98pP9K3Vvr0c=
-X-Received: by 2002:a05:620a:46a3:b0:93c:664e:e212 with SMTP id af79cd13be357-94afdec8c35mr505159285a.32.1797120354498;
-        Sat, 12 Dec 2026 16:05:54 -0800 (PST)
+        bh=SnAkX1MbMcRCYT/U0azkkWWz+G426qbsS7mf7H1C3iM=;
+        b=iHLzLq5hLVPROSJAc7Tv89sBCGZQcVOtj5AORT9EOQzhUBg/lhPH7S1UIDK47svx3R
+         DxoPQUMyEcy/jAhHop3QNqof9qsufxG9cOe0uMr77tL/KWWjYCGHT/s/PUT6B+S/Aeaq
+         QVDVWL9uj8ncWSQ7MnuVDEmGnDZvk402Swe4NAhSuLOiQ9EH+d9sm989UXQP5d+84pr1
+         2G7U6JP8A/dE/Nx679iXXI7Vk3PM6W2D2LY4I5LhjgdhM6vvuTZk80p0zrA1ABuGWG4T
+         PcqqqYeelhqvRX8oqVKlCKQyLLkJCjVHnK6vBYuHQiYaC6nqZAya20TAeRdev8v0A89H
+         XiDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEq5wFI5gbX/iwzKP0Q92zTcnNPCNyf7nbJroCGW0Vw4odqXtt7dQwjDBPIOXuei9HzG1qDS3652rXa@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vNvtyg38u5srg7dcLk69TS38arvlMry5mw+nHbBFFf4y+ZE0G
+	lmZucLYsFUTHu05v4Pm3aETC864fVl2OlZpBb+HqQKhCjVj0Q91y50rq
+X-Gm-Gg: AZFdTZctGaPJUunlCOyA8DZXt3hiyFl+AuW2ejYm4DlvG3KZtClEEQC9IsU4MOM+RQ/
+	dQJmgzGZIiZ1HeNq+l09UUrof+hs+bt+AFaVsLiwOl8kVAciA0wbkrLwpm6e/Y/KvcAqQFKJ6W5
+	GcrNc4SK/tqrmIT/nvIpmi/vwML4/CvhVZl8qrZ1hqRveT2CR3udtAhVFVs1ICw6Z+K3NPqzx3Z
+	yMqMkUfAWxnqY16qVYNKdGTewNFN58LmAluAWatE17znQy3K066fCps27oojZtBXlFU6L9Ya+oL
+	/lTfN+ERD0wSA3NFvg65DbOb10J8qxC3FnWK16jkhdjnoFebc7Z7tzeCs+EUYa9HVLv4eUfp4V/
+	pMtlNhbw9iPDN1l79DbNo/Y63wkdGGPQ9RZhAieU8qVs4gVfZV9No+qjFVX4BjwHn7Eq0guquE5
+	hI4tFUkerUxWXsMDdvwi1KsWo8TicPTSSxwq1gAH6De2CI4hqnVQ7OclonDLLRaZzVpDPKrdGWu
+	JLdpDjCL9dKo5JrLoK3UfiVq5erv/9VK77IUuAx5xGEPtaBdYJew9C2n4b3SKnq/8TBRd17HSlo
+	X66iU8Gct3ThjqgvELm7Yd4adMCOPRNMG1C9MmfH73gVhA9olBlWhbwdOQ1ZMF7K3sMTwUdfCpI
+	vVLJiBjjQ4fBzt8kaFijuznl7CcWy0BlwVsSo1/Yso9yl8EAxvQ7ZEojWgMjlepbXcUfquC57
+X-Received: by 2002:a05:620a:44c2:b0:949:3302:1d9f with SMTP id af79cd13be357-94b003c0686mr412214385a.78.1797120357264;
+        Sat, 12 Dec 2026 16:05:57 -0800 (PST)
 Received: from wsfd-netdev58.anl.eng.rdu2.dc.redhat.com ([66.187.232.140])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm19211685a.23.2026.12.12.16.05.51
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm19211685a.23.2026.12.12.16.05.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 16:05:53 -0800 (PST)
+        Sat, 12 Dec 2026 16:05:56 -0800 (PST)
 From: Xin Long <lucien.xin@gmail.com>
 To: network dev <netdev@vger.kernel.org>,
 	quic@lists.linux.dev
@@ -127,9 +127,9 @@ Cc: davem@davemloft.net,
 	paul@jakma.org,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Hangbin Liu <hangbin.liu@linux.dev>
-Subject: [PATCH net-next 08/15] quic: implement packet processing functions
-Date: Sat, 12 Dec 2026 19:03:53 -0500
-Message-ID: <2f69afb5c539cbc27c04bbe76a11cb09af674901.1797120240.git.lucien.xin@gmail.com>
+Subject: [PATCH net-next 09/15] quic: support bind/listen/connect/accept/close()
+Date: Sat, 12 Dec 2026 19:03:54 -0500
+Message-ID: <2669ef6a72ee8334b3066519943062c8f3ab1e15.1797120240.git.lucien.xin@gmail.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797120240.git.lucien.xin@gmail.com>
 References: <cover.1797120240.git.lucien.xin@gmail.com>
@@ -145,1710 +145,1475 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch implements key packet processing functions that handle
-different stages of a QUIC connection.
+This patch adds support for bind(), listen(), connect(), accept(), poll(),
+close(), and shutdown() on QUIC sockets.
 
-During the handshake phase, long header packets are processed by a
-dedicated function that performs packet decryption, handles version
-negotiation and Retry packets, and buffers early or application data
-that arrives before cryptographic context is ready. This function also
-processes frames contained in the packets, updates acknowledgment
-tracking, and manages timers related to selective acknowledgments.
+1. bind()
 
-After the handshake, short header packets are processed by another
-function that decrypts the packets, deals with stateless resets, and
-processes frames. It also tracks packet acknowledgments, detects
-connection migrations, manages stream limits, and controls
-acknowledgment timers or triggers immediate acknowledgments when
-required.
+This patch implements quic_bind() to allow applications to bind a QUIC
+endpoint to a local address and port and associate it with a lower-layer
+UDP (tunnel) socket.
 
-Data extracted during these processing steps is forwarded to the inqueue
-subsystem via Frame APIs, enabling reassembly and delivery to the socket
-layer.
+Applications use bind() to specify with which local address and port the
+QUIC endpoint should associate itself.
 
-Data path: UDP tunnel -> [packet] -> frame -> inqueue -> socket
+The function prototype of bind() is
 
-It adds quic_outq_transmit_reset_stream() in outqueue.c to send
-RESET_STREAM frames and clean up lists when processing STOP_SENDING
-frames. It also adds a serv_scid field to struct quic_path_group to
-indicate whether the DCID was adopted from the server's SCID.
+  int bind(int sd,
+           struct sockaddr *addr,
+           socklen_t addrlen);
 
-It also adds an 'srtt' parameter to quic_crypto_verify_token() to
-calculate the Retry token timeout using the listen socket's
-initial_srtt, which is passed from quic_packet_listen_process().
+and the arguments are
+
+  sd: The socket descriptor returned by socket().
+  addr: The address structure (struct sockaddr_in for an IPv4 address or
+    struct sockaddr_in6 for an IPv6 address).
+  addrlen: The size of the address structure.
+
+bind() returns 0 on success and -1 in case of an error.
+
+Applications cannot call bind() multiple times to associate multiple
+addresses with an endpoint. After the first bind() call, all subsequent
+calls will return an error. However, multiple applications may bind() to
+the same address and port, sharing the same lower UDP socket in the kernel.
+
+The IP address part of addr can be specified as a wildcard (e.g.,
+INADDR_ANY for IPv4 or IN6ADDR_ANY_INIT or in6addr_any for IPv6).
+If the IPv4 sin_port or IPv6 sin6_port is set to 0, the operating
+system will choose an ephemeral port for the endpoint.
+
+If bind() is not explicitly called before connect() on the client, the
+system will automatically determine a valid source address based on the
+routing table and assign an ephemeral port to bind the socket during
+connect().
+
+Completing the bind() process does not permit the QUIC endpoint to accept
+inbound QUIC connection requests on the server. This capability is only
+enabled after a listen() system call, is performed on the socket.
+
+2. listen()
+
+This patch implements quic_inet_listen() to auto-bind if necessary,
+generate and install connection IDs, install initial keys for Retry and
+Stateless Reset tokens, and register the socket in the listen hash table.
+
+An application uses listen() to mark a socket as being able to accept new
+connections.
+
+The function prototype is
+
+  int listen(int sd,
+             int backlog);
+
+and the arguments are
+
+  sd: The socket descriptor of the endpoint.
+  backlog: If backlog is non-zero, enable listening, else disable
+    listening.
+
+listen() returns 0 on success and -1 in case of an error.
+
+Since ALPNs are considered when inserting a listen socket into the
+hash table in quic_hash(), this allows the kernel to parse ALPN from
+a Client Initial packet and direct the incoming request accordingly to
+different listening sockets bound to the same address and port. These
+sockets may belong to different user processes or kernel threads.
+
+The ALPNs for sockets are configured via a socket option (added later)
+prior to calling listen(). If no ALPNs are set before listen(), the
+listening socket will only be able to accept client connections that
+do not specify any ALPN.
+
+3. connect()
+
+This patch implements quic_connect() to perform destination routing,
+select a source address and port (auto-binding if bind() was not
+called), set socket addresses, generate connection IDs, and install
+initial keys required for encrypting handshake packets.
+
+Application use connect() to get the socket ready for handshake.
+
+The function prototype is
+
+  int connect(int sd,
+              const struct sockaddr *addr,
+              socklen_t addrlen);
+
+and the arguments are
+
+  sd: The socket descriptor of the endpoint.
+  addr: The address structure (struct sockaddr_in for an IPv4 address
+    or struct sockaddr_in6 for an IPv6 address).
+  addrlen: The size of the address structure.
+
+connect() returns 0 on success and -1 on error.
+
+connect() must be called before sending any handshake message.
+
+While implementing quic_connect(), also add a !quic_v6_is_any_addr(sa)
+check in quic_flow_route() to allow an IPv6 socket bound to :: to
+connect to an IPv4 address or an IPv4-mapped IPv6 address.
+
+4. accept()
+
+This patch implements quic_accept() to allow applications to accept
+incoming QUIC connection requests. The function blocks until a connection
+request is available in the accept queue. It then removes the request,
+allocates a new socket, and transfers transport parameters and
+configuration from the listening socket.
+
+The new socket is initialized via sk_prot->init() and shares the
+listener's UDP tunnel socket, followed by connection ID generation and
+installation of initial keys needed to decrypt Client Initial packets.
+
+Applications use the accept() call to remove a QUIC connection request
+from the accept queue of the endpoint. A new socket descriptor will be
+returned from accept() to represent the newly formed connection request.
+
+The function prototype is
+
+  int accept(int sd,
+             struct sockaddr *addr,
+             socklen_t *addrlen);
+
+and the arguments are
+
+  sd: The socket descriptor of the endpoint.
+  addr: The address structure (struct sockaddr_in for an IPv4 address or
+    struct sockaddr_in6 for an IPv6 address).
+  addrlen: The size of the address structure.
+
+The function returns the socket descriptor for the newly formed connection
+request on success and -1 in case of an error.
+
+Note that the incoming Client Initial packet triggers the accept() call,
+and the TLS message carried by the Client Initial packet will be queued
+in the receive queue of the socket returned by accept(). This TLS message
+will then be received and processed by userspace through the returned
+socket, ensuring that the TLS handshake is completed in userspace.
+
+5. poll()
+
+Applications use poll() (as well as epoll or select) to monitor socket
+readiness for reading, writing, error conditions, or connection closure.
+
+Polling behavior is as follows:
+
+  EPOLLIN / EPOLLRDNORM is returned when there is incoming application
+  data or, in the case of a listening socket, pending connection requests.
+
+  EPOLLOUT / EPOLLWRNORM is returned when the socket has sufficient
+  buffer space for writing.
+
+  EPOLLERR or EPOLLPRI is returned if the socket has encountered an
+  error.
+
+  On connection closure, most poll flags are typically returned to
+  notify the application.
+
+6. close()
+
+Applications use close() to gracefully close down a connection.
+
+The function prototype is
+
+  int close(int sd);
+
+and the arguments are
+
+  sd: The socket descriptor of the connection to be closed.
+  close() returns 0 on success and -1 in case of an error.
+
+After an application calls close() on a socket descriptor, no further
+socket operations will succeed on that descriptor.
+
+close() will send a CLOSE frame to the peer. The close information can
+be set via the CONNECTION_CLOSE socket option (added later) before
+calling close().
+
+7. shutdown()
+
+QUIC differs from TCP in that it does not have half close semantics.
+
+The function prototype is
+
+  int shutdown(int sd,
+               int how);
+
+and the arguments are
+
+  sd: The socket descriptor of the connection to be closed.
+
+  how: Specifies the type of shutdown
+
+    SHUT_RD: Closes the connection locally without sending a CLOSE frame;
+      both send and receive operations then fail, and incoming data is
+      discarded quietly. The peer is not notified.
+    SHUT_WR: Closes the connection and sends a CLOSE frame. Send operations
+      then fail.
+    SHUT_RDWR: Same as SHUT_WR.
+
+shutdown() returns 0 on success and -1 in case of an error.
+
+The implementation is capable of unblocking sendmsg() and recvmsg() with
+SHUT_RDWR. It is not supported on listening sockets, and accept() continues
+to work normally.
+
+This patch also updates quic_conn_id_add() to accept a NULL data argument,
+allowing listen sockets to skip inserting the source connection ID into
+the hash table, and adds quic_path_share_usock() in path.c to inherit
+the listen socket's UDP binding for accepted sockets.
+
+quic_hash() now calls reuseport_alloc() and reuseport_add_sock(), while
+quic_listen_sock_lookup() calls reuseport_select_sock() to support
+SO_REUSEPORT.
 
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: Pengtao He <hepengtao@xiaomi.com>
+Signed-off-by: Moritz Buhl <mbuhl@openbsd.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Tyler Fanelli <tfanelli@redhat.com>
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 Signed-off-by: Shardul Bankar <shardul.b@mpiricsoftware.com>
-Signed-off-by: Marc Blanchet <marc.blanchet@viagenie.ca>
 ---
 Sashiko:
-  - Ignore the concern about integer underflow in
-    quic_packet_version_process() and quic_packet_retry_process(). skb->len
-    >= hlen is already validated by quic_packet_get_long_header() before
-    quic_packet_version_process() or quic_packet_retry_process() is called
-    from quic_packet_handshake_header_process(), so skb->len - hlen cannot
-    underflow.
+  - Ignore the concern about the early return for listening sockets
+    bypassing the error checks in quic_inet_poll(). QUIC listening sockets
+    currently do not report network errors, consistent with TCP listening
+    socket behavior, so there is no error state that needs to be exposed
+    through poll() or epoll() for listening sockets.
 
-  - Ignore the concern about cb->errcode containing uninitialized data in
-    quic_packet_handshake_process(). The skb->cb control block is
-    explicitly zeroed in quic_udp_rcv() before the skb enters the QUIC
-    stack, so cb->errcode is initialized and cannot falsely trigger the
-    error path.
+  - Ignore the concern about a lost wakeup in quic_wait_for_accept(). The
+    accept queue is checked and modified under the socket lock, so a new
+    item cannot be enqueued concurrently between the list_empty() check and
+    prepare_to_wait_exclusive(). Therefore, there is no TOCTOU race or lost
+    wakeup here.
 
-  - Ignore the concern about skb_set_owner_sk_safe() returning false when
-    the packet is re-entered after asynchronous decryption.
-    skb_set_owner_sk_safe() does not fail when skb->sk is already set or
-    skb->sk differs from the passed sk, so the second pass will not trigger
-    a spurious WARN_ON_ONCE().
+  - Ignore the concern about SHUT_RD closing the connection without sending
+    a CLOSE frame in quic_shutdown(). In QUIC, SHUT_RD is intentionally
+    defined to close the local connection without sending an
+    application-level CONNECTION_CLOSE frame.
 
-  - Ignore the concern about modifying a shared skb in
-    quic_crypto_decrypt(). quic_crypto_header_protect() calls
-    skb_cow_data() before modifying the skb, which ensures the skb data is
-    writable and safely handles cloned or shared skb data.
+  - Ignore the concern about leaking nsk on the error path in
+    quic_accept(). sk_common_release() calls sock_put() internally, so the
+    final reference to the cloned socket is released there. No additional
+    sock_put(nsk) is required in this path.
 
-  - Ignore the concern about skb_pull() potentially triggering BUG_ON()
-    when processing fragmented or paged UDP payloads. The skb is always
-    linearized in quic_packet_rcv() before entering the QUIC stack, so
-    skb_pull() operates on a fully linear skb and cannot encounter this
-    condition.
+  - Ignore the concern about the zeroed list_head structures causing a NULL
+    pointer dereference in the error path in quic_accept().
+    quic_accept_sock_init() calls quic_init_sock() first, which initializes
+    the internal QUIC structures and their list_heads before any subsequent
+    initialization can fail. Therefore, even if quic_accept_sock_init()
+    returns an error, the lists used by quic_destroy_sock() are properly
+    initialized before sk_common_release() is called.
 
-  - Ignore the concern about cb->length underflow in
-    quic_packet_app_process(). The check skb->len < QUIC_HLEN +
-    QUIC_CONN_ID_DEF_LEN is already performed in quic_packet_get_sock()
-    and quic_packet_handshake_process() before quic_packet_app_process()
-    is called, ensuring skb->len is large enough for cb->number_offset.
+  - Ignore the concern about a use-after-free in the quic_inet_listen()
+    error path. The socket state is set to QUIC_SS_CLOSED before
+    release_sock(sk) is called. If release_sock() processes any queued
+    packets through quic_packet_process(), it will detect the closed state
+    and return without accessing the freed QUIC crypto or connection-ID
+    state. Therefore, processing the backlog after the cleanup does not
+    result in a use-after-free.
 
-  - Ignore the concern about a deferred QUIC timer incorrectly closing a
-    healthy connection when inq->sack_flag is QUIC_SACK_FLAG_NONE.
-    inq->sack_flag can only be cleared to QUIC_SACK_FLAG_NONE by the timer
-    handler itself, not after bundling or transmitting an ACK or backlog
-    processing, so releasing the socket lock cannot create this state as a
-    result of normal data transmission.
+  - Ignore the concern about retrying listen() or connect() after the error
+    path. When listen() is retried, the QUIC implementation re-allocates
+    and initializes the crypto contexts and connection ID sets before using
+    them again. Therefore, the previously freed state is not reused, and
+    there is no use-after-free or memory corruption from retrying. The same
+    applies to connect(): the required QUIC state is re-allocated and
+    initialized on a subsequent attempt.
 
-  - Ignore the concern about cb->length - cb->number_len underflow in
-    quic_packet_app_process(). On the normal encrypted RX path (enc ==
-    false), quic_crypto_header_protect() is called beforehand and checks
-    that cb->length >= QUIC_PN_MAX_LEN + QUIC_SAMPLE_LEN, which guarantees
-    sufficient length for the packet number and header-protection sample.
-    When disable_1rtt_encryption is negotiated (taglen == 0), the packet
-    number is parsed by quic_get_int() in quic_crypto_get_number(),
-    which checks that the remaining length is at least cb->number_len +
-    taglen. Therefore, in both cases, cb->length >= cb->number_len + taglen
-    is guaranteed before the subtraction, so it cannot underflow.
+  - Ignore the concern about double-decrementing sockets_allocated in
+    quic_accept(). sk_clone() increments it once, and the corresponding
+    sk_sockets_allocated_dec() immediately accounts for that reference.
+    quic_accept_sock_init() subsequently calls quic_init_sock(), which
+    increments it again even if initialization fails. Therefore, the
+    cleanup path does not result in a double decrement.
 
-  - Ignore the concern about cb->number being overwritten when the packet
-    is re-injected after asynchronous decryption. cb->number is
-    intentionally set to space->max_pn_seen before calling
-    quic_crypto_decrypt(), and quic_crypto_decrypt() calls
-    quic_crypto_get_number() to reconstruct the packet number using this
-    value. Therefore, the packet number is correctly recovered again during
-    re-entry.
+  - Ignore the concern about quic_inet_poll() reporting EPOLLERR for newly
+    created sockets. Calling poll() or epoll() on a newly created QUIC
+    socket before connect() or listen() is not a supported usage pattern.
+    The QUIC_SS_CLOSED state is therefore sufficient to report the
+    closed-state events here, without distinguishing newly allocated
+    sockets from closed connections.
 
-  - Ignore the concern about the minimum Initial packet size check
-    happening too late in quic_packet_handshake_process(). The cb->errcode
-    is set to QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION, which causes the
-    connection to be closed. Also, this check is only performed for packets
-    containing an ACK-eliciting frame, so we must process the frames first
-    before performing the check.
+  - Ignore the concern about freeing the connection IDs and paths in
+    quic_destroy_sock() while RCU readers are active. quic_path_unbind()
+    does not free the path/address storage; it only clears the address
+    state. quic_conn_id_set_free() also does not immediately free source
+    Connection IDs: their destruction is deferred through call_rcu().
+    Therefore, concurrent RCU readers cannot access freed Connection ID
+    memory, and there is no UAF regression requiring these structures to
+    be moved to quic_sock_destruct().
 
-  - Ignore the concern about the anti-amplification check being bypassed
-    during connection migration. For connection migration, we do not send
-    data on a new unvalidated path until it has been validated through the
-    PATH_CHALLENGE/PATH_RESPONSE exchange. Therefore, an unvalidated
-    alternate path cannot be used for unconstrained data transmission.
+  - Ignore the concern about shutdown() changing a listening socket to
+    QUIC_SS_CLOSED. In inet_shutdown(), a listening socket does not invoke
+    the protocol's shutdown() callback; it uses sk->sk_prot->disconnect()
+    instead. Therefore, this quic_shutdown() path is not reached for
+    listening sockets, and it cannot cause the described hash-table
+    corruption.
 
-  - Ignore the concern about suppressing the immediate ACK for client
-    Initial packets in quic_packet_handshake_process(). The client sends
-    the complete ClientHello, including all fragments, before waiting for a
-    response, so the server does not need to immediately ACK each Initial
-    packet. Instead, the server can bundle the ACK with the next handshake
-    message, avoiding an extra packet. If an Initial packet is lost, the
-    client's PTO and retransmission handle the loss.
+  - Ignore the concern about leaking the request socket when
+    quic_accept_sock_init() fails. These failures can only be caused by
+    -ENOMEM, so the request should remain on the accept queue and be
+    retried by a subsequent accept() call. We intentionally do not dequeue
+    or free the request in this error path.
 
-  - Ignore the concern about handling connection migration when no
-    alternative connection ID is available. If the first connection ID is
-    active, there must be an alternative connection ID available. If no
-    alternative connection ID is available, we must add one before
-    processing packets arriving on the new path; until then, packets from
-    the new path are intentionally discarded. Therefore, returning -EAGAIN
-    in this case is expected and does not break connection migration.
+  - Ignore the concern about pktoptions and rxpmtu not being cleared in
+    quic_accept_sock_init(). These fields are never set for QUIC sockets.
+    rxpmtu is populated through IPv6 output path used by ip6_append_data(),
+    which QUIC does not use; QUIC transmits through udp_tunnel6_xmit_skb().
+    Similarly, QUIC has its own receive path and does not use the TCP IPv6
+    receive logic that populates pktoptions. Therefore, the shallow copy
+    from the listening socket cannot leave either field referencing shared
+    state, and there is no double-free risk.
 
-  - Ignore the concern about processing deferred packets directly in
-    quic_release_cb(). There's no issue with doing frame parsing and state
-    machine updates in softirq context. The standard socket backlog is
-    already used when socket lock is taken during normal packet arrival;
-    the deferred RX queue is specifically for packets pending asynchronous
-    crypto processing and is handled separately. Therefore, processing
-    these packets synchronously in quic_release_cb() is intentional and
-    does not introduce a soft lockup issue.
+  - Ignore the concern about quic_wait_for_accept() potentially hanging
+    after shutdown() on a listening socket. quic_disconnect() intentionally
+    returns -EOPNOTSUPP, so shutdown is not supported for listening QUIC
+    sockets. The socket therefore remains in the listening state, and
+    quic_accept() is expected to continue working normally.
 
-  - Ignore the concern about quic_packet_decrypt_done() running in hardirq
-    context and deadlocking on bh_lock_sock(). The asynchronous crypto
-    completion is handled in softirq/process context rather than hardware
-    interrupt context, so bh_lock_sock() is safe here.
+  - Ignore the concern about treating listen(fd, 0) as an instruction to
+    exit the listening state. This behavior is intentional and consistent
+    with sctp_inet_listen(), where a zero backlog is used to stop listening
+    and release the associated protocol state.
 
-  - Ignore the concern about packets queued in backlog_list never being
-    processed in quic_packet_backlog_tail(). The backlog is intentionally
-    processed when the corresponding cryptographic key is installed via
-    setsockopt() in a later patch. Therefore, these packets are not
-    orphaned; they are held until the key becomes available and then
-    processed.
+  - Ignore the concern about dual-stack address handling in
+    quic_inet_getname(). IPv6 QUIC sockets allow IPv4 addresses and store
+    them internally as IPv4-mapped IPv6 addresses in sk->sk_v6_daddr /
+    sk->sk_v6_rcv_saddr. Therefore, quic_v6_get_sk_addr() intentionally
+    converts IPv4-mapped addresses back to AF_INET before returning them
+    to userspace.
 
-  - Ignore the concern about non-ack-eliciting packets not resetting
-    QUIC_TIMER_SACK during the handshake. QUIC_TIMER_SACK is intentionally
-    reset only when an ACK-eliciting packet is received, while
-    non-ack-eliciting packets such as ACK or PADDING do not keep the
-    connection alive. Therefore, allowing the existing timer to expire in
-    this case does not cause a spurious timeout.
+  - Ignore the concern about memcmp() allowing a specific-address socket to
+    conflict with a wildcard listener in quic_hash(). QUIC intentionally
+    allows a wildcard listener and other sockets bound to specific
+    addresses on the same port; incoming connections first match the
+    specific address and fall back to the wildcard address. This address
+    comparison is primarily for sk_reuseport, which requires sockets to use
+    exactly the same address.
 
-  - Ignore the concern about asynchronous decrypt completions causing
-    unbounded receive queueing in quic_packet_decrypt_done(). If the socket
-    is locked by the user, QUIC_RXQ_DEFERRED is set in sk->sk_tsq_flags,
-    and quic_packet_flush_rxq() is called when the socket is unlocked to
-    process the deferred packets.
+  - Ignore the concern about a use-after-free when dropping the socket lock
+    in quic_listen_sock_switch(). This function is always called through
+    quic_packet_deferred_work(), which holds a reference to sk before
+    scheduling the work. Therefore, the socket remains alive while the lock
+    is temporarily released and reacquired.
 
-  - Ignore the concern about leaking the skb when
-    quic_packet_deferred_schedule() returns a negative error code. The
-    function frees the skb on that path, so no additional cleanup is needed
-    in quic_packet_process_error() or its callers.
+  - Ignore the concern about the missing len < length check after
+    quic_get_int() for alpns in quic_listen_sock_lookup(). alpns is built
+    by quic_packet_get_alpn(), which validates each ALPN entry and
+    guarantees that the remaining length is at least the decoded entry
+    length before quic_listen_sock_lookup() processes it.
 
-  - Ignore the concern about leaking the skb when
-    quic_packet_deferred_schedule() returns a value less than or equal to
-    zero. When err == -EKEYREVOKED, cb->backlog must be 0, so
-    quic_packet_deferred_schedule() either enqueues the skb or frees it.
-    Therefore, the skb is handled regardless of the return value.
+  - Ignore the concern about misrouting connections without an ALPN
+    extension. When the ClientHello is parsed successfully and contains no
+    ALPN extension, quic_packet_get_alpn() sets alpn->len to 0 and
+    alpn->data to a non-NULL pointer. Therefore, quic_listen_sock_lookup()
+    still performs the ALPN matching logic rather than treating every
+    listening socket as a match.
 
-  - Ignore the concern about an off-path attacker permanently corrupting
-    the connection state in quic_packet_handshake_header_process(). Even if
-    a spoofed Initial packet causes the crypto keys to be updated for a
-    different compatible version, a subsequent packet using the correct
-    version triggers another key update, restoring the correct keys so that
-    legitimate packets can be decrypted normally.  Asynchronous crypto
-    operations are also handled by the existing pending-operation checks.
+  - Ignore the concern about quic_pnspace() returning NULL in
+    quic_accept(). The listening socket is fully initialized by
+    quic_init_sock(), which allocates all packet number spaces before
+    the socket can enter the listening state.  The NULL checks in
+    quic_destroy_sock() handle partial initialization failures.
 
-  - Ignore the concern about the missing QUIC Fixed Bit check for long
-    header packets. The check is intentionally relaxed because it is
-    difficult to determine whether the peer has processed the transport
-    parameter and supports grease_quic_bit, so long-header packets are not
-    rejected based on the Fixed Bit.
+  - Ignore the concern about a torn 64-bit read of the time field in
+    quic_accept(). Both the write in quic_accept() and the read in
+    quic_accept_sock_exists() are serialized by the listening socket lock.
+    Backlog processing reads the field while the socket is still owned
+    during release_sock()'s backlog drain, so there is no concurrent
+    access, including on 32-bit architectures.
 
-  - Ignore the concern about cb->level and frame.level defaulting to the
-    Initial encryption level in quic_packet_app_process(). QUIC_CRYPTO_APP
-    is defined as 0, while QUIC_CRYPTO_INITIAL is 1, so the
-    zero-initialized fields correctly select the 1-RTT encryption level.
+  - Ignore the concern about sk_unhashed() always returning true for
+    sockets inserted with __sk_nulls_add_node_rcu(). sk_node and
+    sk_nulls_node are members of a union in struct sock_common and share
+    the same pprev field. Hash insertion sets this field to a non-NULL
+    value, so sk_unhashed() correctly returns false and quic_unhash()
+    proceeds to remove the socket from the hash table. This is also the
+    standard kernel pattern used by TCP.
 
-  - Ignore the concern about bypassing the minimum UDP payload size check
-    before processing the frames in quic_packet_handshake_process(). The
-    implementation determines whether a packet is ACK-eliciting while
-    processing its frames, rather than pre-traversing them. Therefore, the
-    1200-byte check is performed afterward, and a violation results in the
-    connection being closed.
-
-  - Ignore the concern about using GFP_KERNEL in these functions. Both
-    quic_packet_retry_process() and quic_packet_version_process() are
-    called after quic_packet_deferred_schedule() queues the packet for
-    deferred work, so they execute in process context where GFP_KERNEL is
-    safe.
-
-  - Ignore the concern about the RETIRE_CONNECTION_ID frame remaining
-    unsent when quic_packet_path_alt_detect() returns -EAGAIN. In
-    quic_packet_path_alt_detect(), quic_outq_transmit_frame() is called
-    with cork == false, so the frame is transmitted immediately before the
-    function returns -EAGAIN. Therefore, the error path does not leave the
-    retirement frame queued for a later timer-based flush.
-
-  - Ignore the concern about incrementing ECN counts multiple times for a
-    coalesced UDP datagram. Each coalesced packet is processed in its own
-    packet number space, so each space's ECN count is incremented only
-    once. The 1-RTT packet is handled separately by
-    quic_packet_app_process(), which updates the application packet number
-    space. Therefore, the standard coalescing case does not inflate ECN
-    counts or cause ECN validation failures.
-
-  - Ignore the concern about packet number reconstruction changing during
-    asynchronous decryption. The PN decode window is wide, requiring
-    space->max_pn_seen to advance by thousands of packets during a single
-    async operation to risk incorrect reconstruction. Even then, the wrong
-    PN produces an incorrect AEAD nonce, causing decryption to fail and the
-    packet to be dropped rather than incorrectly acknowledged. The peer can
-    simply retransmit.
-
-  - Ignore the concern about unauthenticated trailing bytes inflating
-    anti-amplification credit. The loop advances past each processed
-    packet, so only the remaining bytes are credited, without
-    double-counting.  These bytes were also genuinely received from the
-    peer, meaning the server's total response remains bounded by the 3x
-    amplification limit. The attacker gains no amplification advantage over
-    sending the same amount of data in separate datagrams.
-
-  - Ignore the concern about restarting the idle timer for
-    non-ACK-eliciting packets. RFC 9000 Section 10.1 does not prohibit
-    restarting the timer for such packets, so the implementation is
-    compliant.
+  - Ignore the concern about missing wakeups after quic_set_state(sk,
+    QUIC_SS_CLOSED). quic_set_state() already calls
+    sk->sk_state_change(sk), which wakes waiters on sk_sleep(sk).
+    Therefore, both the listen-exit and close paths notify threads blocked
+    in quic_wait_for_accept().
 ---
- net/quic/crypto.c   |   18 +-
- net/quic/crypto.h   |    3 +-
- net/quic/family.c   |   16 +
- net/quic/family.h   |    1 +
- net/quic/frame.c    |    8 +-
- net/quic/outqueue.c |   22 +
- net/quic/outqueue.h |    3 +
- net/quic/packet.c   | 1093 ++++++++++++++++++++++++++++++++++++++++++-
- net/quic/packet.h   |    1 +
- net/quic/path.h     |    1 +
- net/quic/socket.c   |    4 +
- net/quic/socket.h   |    5 +-
- net/quic/timer.c    |   28 ++
- 13 files changed, 1184 insertions(+), 19 deletions(-)
+ net/quic/connid.c   |  64 +++---
+ net/quic/family.c   | 136 +++++++++++-
+ net/quic/family.h   |   4 +
+ net/quic/path.c     |  13 ++
+ net/quic/path.h     |   3 +
+ net/quic/protocol.c | 136 +++++++++++-
+ net/quic/socket.c   | 528 +++++++++++++++++++++++++++++++++++++++++++-
+ 7 files changed, 844 insertions(+), 40 deletions(-)
 
-diff --git a/net/quic/crypto.c b/net/quic/crypto.c
-index ccb1050921c3..b78e26978e16 100644
---- a/net/quic/crypto.c
-+++ b/net/quic/crypto.c
-@@ -1232,7 +1232,9 @@ int quic_crypto_generate_token(struct quic_crypto *crypto, void *addr,
- /* Validate a Retry or address validation token.
-  *
-  * Decrypts and authenticates the token, checks the client address and validates
-- * the timestamp against the timeout selected by the token flag. For a Retry
-+ * the timestamp against the timeout selected by the token flag. A Retry token's
-+ * timeout scales with @srtt, the initial RTT of the listening socket, but never
-+ * drops below a floor of QUIC_TOKEN_TIMEOUT_RETRY (3 seconds). For a Retry
-  * token, extracts the original destination connection ID.
-  *
-  * Token: [flag(1) | counter(8) | encrypted(ts | addr | conn_id) | tag(16)]
-@@ -1241,10 +1243,9 @@ int quic_crypto_generate_token(struct quic_crypto *crypto, void *addr,
-  */
- int quic_crypto_verify_token(struct quic_crypto *crypto, void *addr,
- 			     u32 addrlen, struct quic_conn_id *conn_id,
--			     u8 *token, u32 len)
-+			     u8 *token, u32 len, u32 srtt)
- {
--	s64 timeout = QUIC_TOKEN_TIMEOUT_RETRY;
--	u64 t, ts = quic_ktime_get_us();
-+	u64 t, ts = quic_ktime_get_us(), timeout;
- 	u8 *token_buf, *p, flag;
- 	u32 tslen = sizeof(ts);
- 	int err;
-@@ -1269,6 +1270,15 @@ int quic_crypto_verify_token(struct quic_crypto *crypto, void *addr,
- 	p += sizeof(u64);
- 	len -= sizeof(u64);
- 
-+	/* The client returns a Retry token one RTT after it was sent, and
-+	 * again each time it retransmits its Initial packet. Scale the
-+	 * lifetime of the token with the initial RTT, which is set to match
-+	 * the RTT of the path: the timeout is QUIC_TOKEN_RETRY_RTTS times
-+	 * @srtt, floored at QUIC_TOKEN_TIMEOUT_RETRY (3 seconds, roughly
-+	 * QUIC_TOKEN_RETRY_RTTS times the default initial RTT of 333 ms).
-+	 */
-+	timeout = max_t(u64, (u64)srtt * QUIC_TOKEN_RETRY_RTTS,
-+			QUIC_TOKEN_TIMEOUT_RETRY);
- 	if (flag == QUIC_TOKEN_FLAG_REGULAR)
- 		timeout = QUIC_TOKEN_TIMEOUT_REGULAR;
- 
-diff --git a/net/quic/crypto.h b/net/quic/crypto.h
-index 6f7b9b1fb820..2609446fe049 100644
---- a/net/quic/crypto.h
-+++ b/net/quic/crypto.h
-@@ -16,6 +16,7 @@
- #define QUIC_TOKEN_FLAG_REGULAR		0
- #define QUIC_TOKEN_FLAG_RETRY		1
- #define QUIC_TOKEN_TIMEOUT_RETRY	3000000
-+#define QUIC_TOKEN_RETRY_RTTS		9 /* Retry timeout in initial RTTs */
- #define QUIC_TOKEN_TIMEOUT_REGULAR	600000000
- 
- struct quic_cipher {
-@@ -109,6 +110,6 @@ int quic_crypto_get_retry_tag(struct quic_crypto *crypto, struct sk_buff *skb,
- 			      struct quic_conn_id *odcid, u32 version, u8 *tag);
- int quic_crypto_verify_token(struct quic_crypto *crypto, void *addr,
- 			     u32 addrlen, struct quic_conn_id *conn_id,
--			     u8 *token, u32 len);
-+			     u8 *token, u32 len, u32 srtt);
- 
- void quic_crypto_free(struct quic_crypto *crypto);
-diff --git a/net/quic/family.c b/net/quic/family.c
-index ddd4e4e18dc4..61fc730d2a41 100644
---- a/net/quic/family.c
-+++ b/net/quic/family.c
-@@ -256,6 +256,16 @@ static int quic_v6_get_mtu_info(struct sk_buff *skb, u32 *info)
- 	return -EINVAL;
+diff --git a/net/quic/connid.c b/net/quic/connid.c
+index 1ddf8bc9b791..cfad9968c779 100644
+--- a/net/quic/connid.c
++++ b/net/quic/connid.c
+@@ -113,7 +113,8 @@ static void quic_conn_id_del(struct quic_common_conn_id *common)
  }
  
-+static u8 quic_v4_get_msg_ecn(struct sk_buff *skb)
+ /* Add a connection ID with sequence number and associated private data to the
+- * connection ID set.
++ * connection ID set.  A source connection ID added with NULL data is not
++ * inserted into the hashtable.
+  */
+ int quic_conn_id_add(struct quic_conn_id_set *id_set,
+ 		     struct quic_conn_id *conn_id, u32 number, void *data,
+@@ -154,42 +155,43 @@ int quic_conn_id_add(struct quic_conn_id_set *id_set,
+ 		return -ENOMEM;
+ 	common->id = *conn_id;
+ 	common->number = number;
++	if (!data)
++		goto out;
+ 	if (!id_set->source) {
+ 		/* For destination connection IDs, copy the stateless reset
+-		 * token if available.
++		 * token.
+ 		 */
+-		if (data) {
+-			d_conn_id = (struct quic_dest_conn_id *)common;
+-			memcpy(d_conn_id->token, data, QUIC_CONN_ID_TOKEN_LEN);
+-		}
+-	} else {
+-		/* For source connection IDs, mark as hashed and insert into
+-		 * the global source connection ID hashtable.
+-		 */
+-		common->hashed = true;
+-		s_conn_id = (struct quic_source_conn_id *)common;
+-		s_conn_id->sk = data;
+-		net = sock_net(s_conn_id->sk);
+-
+-		head = quic_source_conn_id_head(net, common->id.data,
+-						common->id.len);
+-		spin_lock_bh(&head->lock);
+-
+-		/* Check for collision before inserting */
+-		hlist_nulls_for_each_entry(pos, node, &head->head, node) {
+-			if (net != sock_net(pos->sk))
+-				continue;
+-			if (quic_conn_id_cmp(&pos->common.id, &common->id))
+-				continue;
+-			spin_unlock_bh(&head->lock);
+-			kfree(common);
+-			WARN_ON_ONCE(1);
+-			return -EEXIST;
+-		}
++		d_conn_id = (struct quic_dest_conn_id *)common;
++		memcpy(d_conn_id->token, data, QUIC_CONN_ID_TOKEN_LEN);
++		goto out;
++	}
+ 
+-		hlist_nulls_add_head_rcu(&s_conn_id->node, &head->head);
++	/* For source connection IDs, mark as hashed and insert into the global
++	 * source connection ID hashtable.
++	 */
++	common->hashed = true;
++	s_conn_id = (struct quic_source_conn_id *)common;
++	s_conn_id->sk = data;
++	net = sock_net(s_conn_id->sk);
++
++	head = quic_source_conn_id_head(net, common->id.data, common->id.len);
++	spin_lock_bh(&head->lock);
++
++	/* Check for collision before inserting */
++	hlist_nulls_for_each_entry(pos, node, &head->head, node) {
++		if (net != sock_net(pos->sk))
++			continue;
++		if (quic_conn_id_cmp(&pos->common.id, &common->id))
++			continue;
+ 		spin_unlock_bh(&head->lock);
++		kfree(common);
++		WARN_ON_ONCE(1);
++		return -EEXIST;
+ 	}
++
++	hlist_nulls_add_head_rcu(&s_conn_id->node, &head->head);
++	spin_unlock_bh(&head->lock);
++out:
+ 	list_add_tail(&common->list, list);
+ 
+ 	if (number == quic_conn_id_last_number(id_set) + 1) {
+diff --git a/net/quic/family.c b/net/quic/family.c
+index 61fc730d2a41..9e118da14df5 100644
+--- a/net/quic/family.c
++++ b/net/quic/family.c
+@@ -266,6 +266,125 @@ static u8 quic_v6_get_msg_ecn(struct sk_buff *skb)
+ 	return (ipv6_get_dsfield(ipv6_hdr(skb)) & INET_ECN_MASK);
+ }
+ 
++static int quic_v4_get_user_addr(struct sock *sk, union quic_addr *a,
++				 struct sockaddr *addr, int addr_len, bool bind,
++				 bool any)
 +{
-+	return (ip_hdr(skb)->tos & INET_ECN_MASK);
++	struct net *net = sock_net(sk);
++	__be32 s_addr;
++	bool is_any;
++	int tb_id;
++
++	if (addr_len < sizeof(struct sockaddr_in) || addr->sa_family != AF_INET)
++		return -EINVAL;
++	s_addr = quic_addr(addr)->v4.sin_addr.s_addr;
++	if (ipv4_is_multicast(s_addr))
++		return -EINVAL;
++	is_any = (s_addr == htonl(INADDR_ANY));
++	if (is_any && !any)
++		return -EINVAL;
++
++	if (bind && !is_any && !inet_can_nonlocal_bind(net, inet_sk(sk))) {
++		tb_id = l3mdev_fib_table_by_index(net, sk->sk_bound_dev_if);
++		if (!tb_id)
++			tb_id = RT_TABLE_LOCAL;
++		if (inet_addr_type_table(net, s_addr, tb_id) != RTN_LOCAL)
++			return -EADDRNOTAVAIL;
++	}
++
++	memcpy(a, addr, offsetof(struct sockaddr_in, __pad));
++	return 0;
 +}
 +
-+static u8 quic_v6_get_msg_ecn(struct sk_buff *skb)
++static int quic_v6_get_user_addr(struct sock *sk, union quic_addr *a,
++				 struct sockaddr *addr, int addr_len, bool bind,
++				 bool any)
 +{
-+	return (ipv6_get_dsfield(ipv6_hdr(skb)) & INET_ECN_MASK);
++	u32 len = sizeof(struct sockaddr_in);
++	struct net *net = sock_net(sk);
++	struct net_device *dev = NULL;
++	struct sockaddr_in sin = {};
++	union quic_addr *ua;
++	bool is_any, local;
++	int type;
++
++	if (addr_len < len)
++		return -EINVAL;
++
++	if (addr->sa_family != AF_INET6) {
++		if (ipv6_only_sock(sk))
++			return -EINVAL;
++		return quic_v4_get_user_addr(sk, a, addr, addr_len, bind, any);
++	}
++
++	len = sizeof(struct sockaddr_in6);
++	if (addr_len < len)
++		return -EINVAL;
++	ua = quic_addr(addr);
++	type = ipv6_addr_type(&ua->v6.sin6_addr);
++	if (type == IPV6_ADDR_MAPPED) {
++		if (ipv6_only_sock(sk))
++			return -EINVAL;
++
++		sin.sin_family = AF_INET;
++		sin.sin_port = ua->v6.sin6_port;
++		sin.sin_addr.s_addr = ua->v6.sin6_addr.s6_addr32[3];
++
++		addr_len = sizeof(sin);
++		addr = (struct sockaddr *)&sin;
++		return quic_v4_get_user_addr(sk, a, addr, addr_len, bind, any);
++	}
++	is_any = (type == IPV6_ADDR_ANY);
++	if (!is_any && !(type & IPV6_ADDR_UNICAST))
++		return -EINVAL;
++	if (is_any && !any)
++		return -EINVAL;
++
++	local = (bind && !is_any && !ipv6_can_nonlocal_bind(net, inet_sk(sk)));
++	if (type & IPV6_ADDR_LINKLOCAL) {
++		if (!ua->v6.sin6_scope_id)
++			return -EINVAL;
++
++		rcu_read_lock();
++		dev = dev_get_by_index_rcu(net, ua->v6.sin6_scope_id);
++		if (!dev) {
++			rcu_read_unlock();
++			return -EINVAL;
++		}
++		/* Validate addr ownership if binding without nonlocal_bind. */
++		if (local && !ipv6_chk_addr(net, &ua->v6.sin6_addr, dev, 0)) {
++			rcu_read_unlock();
++			return -EADDRNOTAVAIL;
++		}
++		rcu_read_unlock();
++	} else if (local) {
++		rcu_read_lock();
++		if (sk->sk_bound_dev_if) {
++			dev = dev_get_by_index_rcu(net, sk->sk_bound_dev_if);
++			if (!dev) {
++				rcu_read_unlock();
++				return -EINVAL;
++			}
++		}
++		if (!ipv6_chk_addr(net, &ua->v6.sin6_addr, dev, 0)) {
++			rcu_read_unlock();
++			return -EADDRNOTAVAIL;
++		}
++		rcu_read_unlock();
++	}
++
++	memcpy(a, addr, len);
++
++	/* Clear sin6_flowinfo and sin6_scope_id so listen socket address
++	 * comparison can rely on memcmp() for hashing and lookup.
++	 */
++	if (any)
++		a->v6.sin6_flowinfo = 0;
++	if (!(type & IPV6_ADDR_LINKLOCAL))
++		a->v6.sin6_scope_id = 0;
++	return 0;
 +}
 +
  static bool quic_v4_cmp_sk_addr(struct sock *sk, union quic_addr *a,
  				union quic_addr *addr)
  {
-@@ -418,6 +428,12 @@ int quic_get_mtu_info(struct sk_buff *skb, u32 *info)
- 				    quic_v6_get_mtu_info(skb, info);
+@@ -397,7 +516,12 @@ void quic_udp_conf_init(struct sock *sk, struct udp_port_cfg *conf,
+ int quic_flow_route(struct sock *sk, union quic_addr *da, union quic_addr *sa,
+ 		    struct flowi *fl)
+ {
+-	if (sa->sa.sa_family && da->sa.sa_family != sa->sa.sa_family)
++	/* Exempt only an IPv6 wildcard source: its dual-stack tunnel socket
++	 * can reach either family. An IPv4 wildcard stays tied to its AF_INET
++	 * socket and must not serve an IPv6 destination.
++	 */
++	if (sa->sa.sa_family && da->sa.sa_family != sa->sa.sa_family &&
++	    !(sa->sa.sa_family == AF_INET6 && quic_v6_is_any_addr(sa)))
+ 		return -EINVAL;
+ 
+ 	return quic_af_ipv4(da) ? quic_v4_flow_route(sk, da, sa, fl) :
+@@ -434,6 +558,16 @@ u8 quic_get_msg_ecn(struct sk_buff *skb)
+ 				    quic_v6_get_msg_ecn(skb);
  }
  
-+u8 quic_get_msg_ecn(struct sk_buff *skb)
++int quic_get_user_addr(struct sock *sk, union quic_addr *a,
++		       struct sockaddr *addr, int addr_len, bool bind,
++		       bool any)
 +{
-+	return quic_skb_ipv4(skb) ? quic_v4_get_msg_ecn(skb) :
-+				    quic_v6_get_msg_ecn(skb);
++	memset(a, 0, sizeof(*a));
++	return quic_pf_ipv4(sk) ?
++	       quic_v4_get_user_addr(sk, a, addr, addr_len, bind, any) :
++	       quic_v6_get_user_addr(sk, a, addr, addr_len, bind, any);
 +}
 +
  bool quic_cmp_sk_addr(struct sock *sk, union quic_addr *a,
  		      union quic_addr *addr)
  {
 diff --git a/net/quic/family.h b/net/quic/family.h
-index e337899bb6e5..218edf226a64 100644
+index 218edf226a64..05bbcd9ee2f1 100644
 --- a/net/quic/family.h
 +++ b/net/quic/family.h
-@@ -32,6 +32,7 @@ void quic_udp_conf_init(struct sock *sk, struct udp_port_cfg *conf,
- void quic_get_msg_addrs(struct sk_buff *skb, union quic_addr *da,
- 			union quic_addr *sa);
+@@ -34,6 +34,10 @@ void quic_get_msg_addrs(struct sk_buff *skb, union quic_addr *da,
  int quic_get_mtu_info(struct sk_buff *skb, u32 *info);
-+u8 quic_get_msg_ecn(struct sk_buff *skb);
+ u8 quic_get_msg_ecn(struct sk_buff *skb);
  
++int quic_get_user_addr(struct sock *sk, union quic_addr *a,
++		       struct sockaddr *addr, int addr_len, bool bind,
++		       bool any);
++
  bool quic_cmp_sk_addr(struct sock *sk, union quic_addr *a,
  		      union quic_addr *addr);
-diff --git a/net/quic/frame.c b/net/quic/frame.c
-index 5fcd497daaad..aa10c860a39f 100644
---- a/net/quic/frame.c
-+++ b/net/quic/frame.c
-@@ -1786,8 +1786,7 @@ static int quic_frame_stop_sending_process(struct sock *sk,
- 	 */
- 	info.stream_id = (s64)stream_id;
- 	info.errcode = errcode;
--	err = quic_outq_transmit_frame(sk, QUIC_FRAME_RESET_STREAM, &info, 0,
--				       true, gfp);
-+	err = quic_outq_transmit_reset_stream(sk, stream, &info, true, gfp);
- 	if (err)
- 		return err;
+ int quic_get_sk_addr(struct socket *sock, struct sockaddr *a, int peer);
+diff --git a/net/quic/path.c b/net/quic/path.c
+index 7f56afc6d5cb..57e444adedf4 100644
+--- a/net/quic/path.c
++++ b/net/quic/path.c
+@@ -246,6 +246,19 @@ int quic_path_bind(struct sock *sk, struct quic_path_group *paths, u8 path)
+ 	return -EADDRINUSE;
+ }
  
-@@ -1799,7 +1798,6 @@ static int quic_frame_stop_sending_process(struct sock *sk,
- 	quic_inq_event_recv(sk, QUIC_EVENT_STREAM_UPDATE, &update,
- 			    sizeof(update), gfp);
++/* Share paths' path[0] UDP tunnel socket with npaths, taking a reference
++ * released by quic_path_unbind(). The caller must keep the source alive.
++ */
++void quic_path_share_usock(struct quic_path_group *npaths,
++			   struct quic_path_group *paths)
++{
++	struct quic_udp_sock *us = paths->path[0].udp_sk;
++
++	if (WARN_ON_ONCE(!us || !quic_udp_sock_get(us)))
++		return;
++	quic_path_set_udp_sk(&npaths->path[0], us);
++}
++
+ /* Swaps the active and alternate QUIC paths.
+  *
+  * Promotes the alternate path (path[1]) to become the new active path
+diff --git a/net/quic/path.h b/net/quic/path.h
+index 4a07db9450f2..3e6f79ab8324 100644
+--- a/net/quic/path.h
++++ b/net/quic/path.h
+@@ -174,6 +174,9 @@ void quic_path_init(struct quic_path_group *paths);
  
--	stream->send.state = update.state;
- 	sk->sk_write_space(sk);
- out:
- 	return (int)(frame->len - len);
-@@ -2414,7 +2412,6 @@ static void quic_frame_reset_stream_ack(struct sock *sk,
+ bool quic_path_detect_alt(struct quic_path_group *paths, union quic_addr *sa,
+ 			  union quic_addr *da, struct sock *sk);
++void quic_path_share_usock(struct quic_path_group *npaths,
++			   struct quic_path_group *paths);
++
+ int quic_path_bind(struct sock *sk, struct quic_path_group *paths, u8 path);
+ void quic_path_unbind(struct sock *sk, struct quic_path_group *paths, u8 path);
+ void quic_path_swap(struct quic_path_group *paths);
+diff --git a/net/quic/protocol.c b/net/quic/protocol.c
+index a510f2ad2663..1643dcb12d2b 100644
+--- a/net/quic/protocol.c
++++ b/net/quic/protocol.c
+@@ -44,7 +44,91 @@ static int quic_inet_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 
+ static int quic_inet_listen(struct socket *sock, int backlog)
  {
- 	struct quic_stream_table *streams = quic_streams(sk);
- 	struct quic_stream *stream = frame->stream;
--	struct quic_outqueue *outq = quic_outq(sk);
- 	struct quic_stream_update update = {};
+-	return -EOPNOTSUPP;
++	struct quic_conn_id_set *source, *dest;
++	struct quic_conn_id conn_id = {};
++	struct quic_path_group *paths;
++	struct quic_crypto *crypto;
++	struct sock *sk = sock->sk;
++	gfp_t gfp = GFP_KERNEL;
++	union quic_addr *a;
++	int err = -EINVAL;
++
++	lock_sock(sk);
++
++	crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
++	source = quic_source(sk);
++	dest = quic_dest(sk);
++	paths = quic_paths(sk);
++
++	if (!backlog) {
++		if (quic_is_listen(sk)) {
++			/* Exit listen state if backlog is zero. */
++			err = 0;
++			goto free;
++		}
++		goto out;
++	}
++
++	if (!sk_unhashed(sk)) { /* Already hashed/listening. */
++		if (quic_is_listen(sk)) {
++			sk->sk_max_ack_backlog = backlog;
++			err = 0;
++		}
++		goto out;
++	}
++
++	a = quic_path_saddr(paths, 0);
++	if (!a->v4.sin_port) { /* Auto-bind if not already bound. */
++		if (!a->sa.sa_family)
++			a->sa.sa_family = sk->sk_family;
++		err = quic_path_bind(sk, paths, 0);
++		if (err)
++			goto free;
++		quic_set_sk_addr(sk, a, true);
++	}
++	/* Generate and add destination and source connection IDs for sending
++	 * Initial-level CLOSE frames to refuse connection attempts in case of
++	 * verification failure.
++	 */
++	quic_conn_id_generate(&conn_id);
++	err = quic_conn_id_add(dest, &conn_id, 0, NULL, gfp);
++	if (err)
++		goto free;
++	quic_conn_id_generate(&conn_id);
++	/* Pass NULL sk so this source conn_id is not hashed, as
++	 * quic_packet_refuse_close_create_and_xmit() rewrites it before use.
++	 */
++	err = quic_conn_id_add(source, &conn_id, 0, NULL, gfp);
++	if (err)
++		goto free;
++	/* Install initial keys to generate Retry/Stateless Reset tokens. */
++	err = quic_crypto_set_cipher(crypto, TLS_CIPHER_AES_GCM_128);
++	if (err)
++		goto free;
++	err = quic_crypto_set_token_secret(crypto);
++	if (err)
++		goto free;
++
++	/* Set socket state to LISTENING and add to sock hash table. */
++	quic_set_state(sk, QUIC_SS_LISTENING);
++	sk->sk_max_ack_backlog = backlog;
++	paths->validated = 1;
++	err = sk->sk_prot->hash(sk);
++	if (err)
++		goto free;
++out:
++	release_sock(sk);
++	return err;
++free:
++	sk->sk_prot->unhash(sk);
++	quic_set_state(sk, QUIC_SS_CLOSED);
++	sk->sk_max_ack_backlog = 0;
++	paths->validated = 0;
++
++	quic_conn_id_set_free(source);
++	quic_conn_id_set_free(dest);
++	quic_crypto_free(crypto);
++	goto out;
+ }
  
- 	/* Notify that stream has been reset. */
-@@ -2433,9 +2430,6 @@ static void quic_frame_reset_stream_ack(struct sock *sk,
- 	 */
- 	stream->send.state = update.state;
- 	/* Release the send stream. */
--	quic_outq_list_purge(sk, &outq->transmitted_list, stream);
--	quic_outq_list_purge(sk, &outq->control_list, stream);
--	quic_outq_list_purge(sk, &outq->stream_list, stream);
- 	quic_stream_put(streams, stream, quic_is_serv(sk), true);
- 	/* Wake up processes blocked while attempting to open a stream. */
- 	sk->sk_write_space(sk);
-diff --git a/net/quic/outqueue.c b/net/quic/outqueue.c
-index 176c8b86ecc2..9030d49a1331 100644
---- a/net/quic/outqueue.c
-+++ b/net/quic/outqueue.c
-@@ -1448,6 +1448,28 @@ int quic_outq_transmit_frame(struct sock *sk, u8 type, void *data, u8 path,
+ static int quic_inet_getname(struct socket *sock, struct sockaddr *uaddr,
+@@ -56,7 +140,55 @@ static int quic_inet_getname(struct socket *sock, struct sockaddr *uaddr,
+ static __poll_t quic_inet_poll(struct file *file, struct socket *sock,
+ 			       poll_table *wait)
+ {
+-	return 0;
++	struct sock *sk = sock->sk;
++	struct list_head *head;
++	__poll_t mask;
++
++	sock_poll_wait(file, sock, wait);
++
++	sock_rps_record_flow(sk); /* Record flow's CPU association for RFS. */
++
++	/* A listening socket becomes readable when the accept queue is not
++	 * empty.
++	 */
++	if (quic_is_listen(sk))
++		return !list_empty(quic_reqs(sk)) ? (EPOLLIN | EPOLLRDNORM) : 0;
++
++	mask = 0;
++	/* Error check. */
++	if (sk->sk_err || !skb_queue_empty_lockless(&sk->sk_error_queue))
++		mask |= EPOLLERR |
++			(sock_flag(sk, SOCK_SELECT_ERR_QUEUE) ? EPOLLPRI : 0);
++
++	head = &quic_inq(sk)->recv_list;
++	if (!list_empty(head)) /* Readable check. */
++		mask |= EPOLLIN | EPOLLRDNORM;
++
++	if (quic_is_closed(sk)) {
++		/* A broken connection should report almost everything in order
++		 * to let applications to detect it reliably.
++		 */
++		mask |= EPOLLHUP;
++		mask |= EPOLLERR;
++		mask |= EPOLLIN | EPOLLRDNORM | EPOLLRDHUP;
++		mask |= EPOLLOUT | EPOLLWRNORM;
++		return mask;
++	}
++
++	/* Writable check. */
++	if (quic_outq_wspace(sk, NULL) > 0) {
++		mask |= EPOLLOUT | EPOLLWRNORM;
++	} else {
++		sk_set_bit(SOCKWQ_ASYNC_NOSPACE, sk);
++		/* Race breaker the same way as tcp_poll(). */
++		smp_mb__after_atomic();
++		/* Do writeable check again after the bit is set to avoid a
++		 * lost I/O signal, similar to sctp_poll().
++		 */
++		if (quic_outq_wspace(sk, NULL) > 0)
++			mask |= EPOLLOUT | EPOLLWRNORM;
++	}
++	return mask;
+ }
+ 
+ struct quic_net *quic_net(struct net *net)
+diff --git a/net/quic/socket.c b/net/quic/socket.c
+index a19157204070..439608b0eed4 100644
+--- a/net/quic/socket.c
++++ b/net/quic/socket.c
+@@ -102,6 +102,15 @@ int quic_request_sock_backlog_tail(struct sock *sk,
  	return 0;
  }
  
-+/* Send RESET_STREAM and purge the stream's frames: rfc9000#section-3.3 forbids
-+ * sending STREAM or STREAM_DATA_BLOCKED frames in the "Reset Sent" state.
-+ */
-+int quic_outq_transmit_reset_stream(struct sock *sk, struct quic_stream *stream,
-+				    struct quic_errinfo *info, bool cork,
-+				    gfp_t gfp)
++static void quic_request_sock_free(struct sock *sk,
++				   struct quic_request_sock *req)
 +{
-+	struct quic_outqueue *outq = quic_outq(sk);
-+	struct quic_frame *frame;
-+
-+	frame = quic_frame_create(sk, QUIC_FRAME_RESET_STREAM, info, gfp);
-+	if (IS_ERR(frame))
-+		return PTR_ERR(frame);
-+
-+	stream->send.state = QUIC_STREAM_SEND_STATE_RESET_SENT;
-+	quic_outq_list_purge(sk, &outq->transmitted_list, stream);
-+	quic_outq_list_purge(sk, &outq->control_list, stream);
-+	quic_outq_list_purge(sk, &outq->stream_list, stream);
-+	quic_outq_ctrl_tail(sk, frame, cork, gfp);
-+	return 0;
++	__skb_queue_purge(&req->backlog_list);
++	list_del_init(&req->list);
++	sk_acceptq_removed(sk);
++	kfree(req);
 +}
 +
- /* Send NEW_CONNECTION_ID frames.
+ /* Check if a matching accept socket exists. This is needed because an accept
+  * socket might have been created after this packet was enqueued in the listen
+  * socket's backlog.
+@@ -225,7 +234,9 @@ struct sock *quic_sock_lookup(struct sk_buff *skb, union quic_addr *sa,
   *
-  * This function sends multiple NEW_CONNECTION_ID frames for any connection IDs
-diff --git a/net/quic/outqueue.h b/net/quic/outqueue.h
-index a0c646dc61aa..920d137abd29 100644
---- a/net/quic/outqueue.h
-+++ b/net/quic/outqueue.h
-@@ -85,6 +85,9 @@ void quic_outq_update_path(struct sock *sk);
- 
- int quic_outq_transmit_frame(struct sock *sk, u8 type, void *data, u8 path,
- 			     bool cork, gfp_t gfp);
-+int quic_outq_transmit_reset_stream(struct sock *sk, struct quic_stream *stream,
-+				    struct quic_errinfo *info, bool cork,
-+				    gfp_t gfp);
- int quic_outq_transmit_retire_conn_id(struct sock *sk, u64 prior, u8 path,
- 				      bool cork, gfp_t gfp);
- int quic_outq_transmit_new_conn_id(struct sock *sk, u64 prior, u8 path,
-diff --git a/net/quic/packet.c b/net/quic/packet.c
-index b9a553fa0af7..6102dddbaeca 100644
---- a/net/quic/packet.c
-+++ b/net/quic/packet.c
-@@ -10,6 +10,8 @@
-  *    Xin Long <lucien.xin@gmail.com>
-  */
- 
-+#include <crypto/utils.h>
+  * This function searches the QUIC socket table for a listening socket that
+  * matches the dest address and port, and the ALPN(s) if presented in the
+- * ClientHello.
++ * ClientHello.  If multiple listening sockets are bound to the same address,
++ * port, and ALPN(s) (e.g., via SO_REUSEPORT), this function selects a socket
++ * from the reuseport group.
+  *
+  * Return: A pointer to the matching listening socket, or NULL if no match is
+  * found.
+@@ -292,6 +303,13 @@ struct sock *quic_listen_sock_lookup(struct sk_buff *skb, union quic_addr *sa,
+ 	 * hashtable size is fixed and a listen sk can not rehashed.
+ 	 */
+ out:
++	if (sk && sk->sk_reuseport) {
++		tmp = reuseport_select_sock(sk, quic_addr_hash(net, da),
++					    skb, 0);
++		if (tmp)
++			sk = tmp;
++	}
 +
- #include "socket.h"
- 
- #define QUIC_HLEN		1
-@@ -121,6 +123,33 @@ static int quic_packet_get_long_header(struct quic_conn_id *dcid,
- 	return quic_packet_get_connid(scid, pp, plen);
+ 	if (sk && unlikely(!refcount_inc_not_zero(&sk->sk_refcnt)))
+ 		sk = NULL;
+ 	rcu_read_unlock();
+@@ -358,6 +376,7 @@ static void quic_write_space(struct sock *sk)
+ 	rcu_read_unlock();
  }
  
-+/* Change the QUIC version for the connection.
-+ *
-+ * Frees existing initial crypto keys and installs new initial keys compatible
-+ * with the new version.
-+ */
-+static int quic_packet_version_change(struct sock *sk,
-+				      struct quic_conn_id *dcid, u32 version)
++/* Apply QUIC transport parameters to subcomponents of the socket. */
+ static void quic_sock_apply_transport_param(struct sock *sk,
+ 					    struct quic_transport_param *p)
+ {
+@@ -371,6 +390,20 @@ static void quic_sock_apply_transport_param(struct sock *sk,
+ 	quic_stream_set_param(quic_streams(sk), p, quic_is_serv(sk));
+ }
+ 
++/* Fetch QUIC transport parameters from subcomponents of the socket. */
++static void quic_sock_fetch_transport_param(struct sock *sk,
++					    struct quic_transport_param *p)
 +{
++	struct quic_conn_id_set *id_set =
++		p->remote ? quic_source(sk) : quic_dest(sk);
++
++	quic_inq_get_param(sk, p);
++	quic_outq_get_param(sk, p);
++	quic_conn_id_get_param(id_set, p);
++	quic_path_get_param(quic_paths(sk), p);
++	quic_stream_get_param(quic_streams(sk), p);
++}
++
+ static void quic_crypto_free_work(struct work_struct *w)
+ {
+ 	struct quic_crypto *crypto = container_of(w, struct quic_crypto, work);
+@@ -490,22 +523,236 @@ static void quic_destroy_sock(struct sock *sk)
+ static int quic_bind(struct sock *sk, struct sockaddr_unsized *addr,
+ 		     int addr_len)
+ {
+-	return -EOPNOTSUPP;
++	struct quic_path_group *paths = quic_paths(sk);
++	union quic_addr *sa, a;
++	int err = -EINVAL;
++
++	lock_sock(sk);
++
++	if (quic_path_saddr(paths, 0)->v4.sin_port)
++		goto out;
++	err = quic_get_user_addr(sk, &a, (struct sockaddr *)addr, addr_len,
++				 true, true);
++	if (err)
++		goto out;
++
++	sa = quic_path_saddr(paths, 0);
++
++	quic_path_set_saddr(paths, 0, &a);
++	err = quic_path_bind(sk, paths, 0);
++	if (err) {
++		memset(sa, 0, sizeof(*sa));
++		goto out;
++	}
++	quic_set_sk_addr(sk, sa, true);
++
++out:
++	release_sock(sk);
++	return err;
+ }
+ 
+ static int quic_connect(struct sock *sk, struct sockaddr_unsized *addr,
+ 			int addr_len)
+ {
+-	return -EOPNOTSUPP;
 +	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
++	struct quic_conn_id_set *source = quic_source(sk);
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_conn_id_set *dest = quic_dest(sk);
++	struct quic_packet *packet = quic_packet(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_conn_id conn_id = {}, *active;
++	struct quic_inqueue *inq = quic_inq(sk);
++	gfp_t gfp = GFP_KERNEL;
++	union quic_addr *sa, a;
++	int err = -EINVAL;
++
++	lock_sock(sk);
++	if (!sk_unhashed(sk))
++		goto out;
++	err = quic_get_user_addr(sk, &a, (struct sockaddr *)addr, addr_len,
++				 false, false);
++	if (err)
++		goto out;
++
++	/* Set destination address and resolve route (may also auto-set source
++	 * address).
++	 */
++	quic_path_set_daddr(paths, 0, &a);
++	__sk_dst_reset(sk);
++	err = quic_packet_route(sk);
++	if (err)
++		goto out;
++	quic_set_sk_addr(sk, &a, false);
++
++	sa = quic_path_saddr(paths, 0);
++	if (!sa->v4.sin_port) { /* Auto-bind if not already bound. */
++		err = quic_path_bind(sk, paths, 0);
++		if (err)
++			goto out;
++	}
++	quic_set_sk_addr(sk, sa, true);
++
++	/* Generate and add destination and source connection IDs. */
++	quic_conn_id_generate(&conn_id);
++	err = quic_conn_id_add(dest, &conn_id, 0, NULL, gfp);
++	if (err)
++		goto out;
++	/* Save original DCID for validating server's transport parameters. */
++	paths->orig_dcid = conn_id;
++	quic_conn_id_generate(&conn_id);
++	err = quic_conn_id_add(source, &conn_id, 0, sk, gfp);
++	if (err)
++		goto free;
++	active = quic_conn_id_active(dest);
++
++	/* Install initial encryption keys for handshake. */
++	err = quic_crypto_set_cipher(crypto, TLS_CIPHER_AES_GCM_128);
++	if (err)
++		goto free;
++	if (outq->version)
++		packet->version = outq->version;
++	inq->version = packet->version;
++	err = quic_crypto_initial_keys_install(crypto, active, packet->version,
++					       false);
++	if (err)
++		goto free;
++	err = quic_crypto_set_token_secret(crypto);
++	if (err)
++		goto free;
++
++	/* Add socket to hash table, change state to ESTABLISHING, and start
++	 * idle timer.
++	 */
++	quic_set_state(sk, QUIC_SS_ESTABLISHING);
++	err = sk->sk_prot->hash(sk);
++	if (err)
++		goto free;
++	quic_timer_start(sk, QUIC_TIMER_IDLE, inq->timeout);
++	quic_timer_start(sk, QUIC_TIMER_PATH, paths->keepalive_interval);
++out:
++	release_sock(sk);
++	return err;
++free:
++	quic_set_state(sk, QUIC_SS_CLOSED);
++	quic_conn_id_set_free(source);
++	quic_conn_id_set_free(dest);
++	quic_crypto_free(crypto);
++	goto out;
+ }
+ 
+ static int quic_hash(struct sock *sk)
+ {
+-	return 0;
++	struct quic_path_group *npaths, *paths = quic_paths(sk);
++	struct quic_data *alpns = quic_alpn(sk);
++	struct net *net = sock_net(sk);
++	struct hlist_nulls_node *node;
++	struct quic_shash_head *head;
++	union quic_addr *sa, *da;
++	struct sock *nsk;
++	int err = 0, any;
++	u32 hash;
++
++	sa = quic_path_saddr(paths, 0);
++	da = quic_path_daddr(paths, 0);
++	if (!quic_is_listen(sk)) {
++		/* Hash a regular socket with source and dest addrs/ports. */
++		head = quic_sock_head(quic_sock_hash(net, sa, da));
++		spin_lock_bh(&head->lock);
++		__sk_nulls_add_node_rcu(sk, &head->head);
++		spin_unlock_bh(&head->lock);
++		return 0;
++	}
++
++	if (quic_alpn(sk)->data)
++		static_branch_inc(&quic_alpn_demux_key);
++
++	/* Hash a listen socket with source port only. */
++	hash = quic_listen_sock_hash(net, ntohs(sa->v4.sin_port));
++	head = quic_listen_sock_head(hash);
++	spin_lock_bh(&head->lock);
++
++	any = quic_is_any_addr(sa);
++	sk_nulls_for_each(nsk, node, &head->head) {
++		if (net != sock_net(nsk))
++			continue;
++		npaths = quic_paths(nsk);
++		if (memcmp(quic_path_saddr(npaths, 0), sa, sizeof(*sa)))
++			continue;
++		if (quic_path_usock(paths, 0) != quic_path_usock(npaths, 0))
++			continue;
++
++		/* Take the ALPNs into account, which allows directing the
++		 * request to different listening sockets based on the ALPNs.
++		 */
++		if (!quic_data_cmp(alpns, quic_alpn(nsk))) {
++			err = -EADDRINUSE;
++			if (!sk->sk_reuseport || !nsk->sk_reuseport)
++				goto out;
++
++			/* Support SO_REUSEPORT: allow multiple sockets with
++			 * same addr/port/ALPNs.
++			 */
++			err = reuseport_add_sock(sk, nsk, any);
++			if (err)
++				goto out;
++			__sk_nulls_add_node_rcu(sk, &head->head);
++			goto out;
++		}
++		/* If ALPNs partially match, also consider address in use. */
++		if (quic_data_match(alpns, quic_alpn(nsk))) {
++			err = -EADDRINUSE;
++			goto out;
++		}
++	}
++
++	if (sk->sk_reuseport) { /* Allocate reuseport group if enabled. */
++		err = reuseport_alloc(sk, any);
++		if (err)
++			goto out;
++	}
++	__sk_nulls_add_node_rcu(sk, &head->head);
++
++out:
++	spin_unlock_bh(&head->lock);
++
++	if (err && quic_alpn(sk)->data)
++		static_branch_dec(&quic_alpn_demux_key);
++	return err;
+ }
+ 
+ static void quic_unhash(struct sock *sk)
+ {
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_request_sock *req, *tmp;
++	struct net *net = sock_net(sk);
++	struct quic_shash_head *head;
++	union quic_addr *sa, *da;
++	u32 hash;
++
++	if (sk_unhashed(sk))
++		return;
++
++	sa = quic_path_saddr(paths, 0);
++	da = quic_path_daddr(paths, 0);
++	if (quic_is_listen(sk)) {
++		/* Unhash listening socket; drop pending requests. */
++		list_for_each_entry_safe(req, tmp, quic_reqs(sk), list)
++			quic_request_sock_free(sk, req);
++		if (quic_alpn(sk)->data)
++			static_branch_dec(&quic_alpn_demux_key);
++		hash = quic_listen_sock_hash(net, ntohs(sa->v4.sin_port));
++		head = quic_listen_sock_head(hash);
++		goto out;
++	}
++	head = quic_sock_head(quic_sock_hash(net, sa, da));
++
++out:
++	spin_lock_bh(&head->lock);
++	/* If socket was part of a reuseport group, detach it. */
++	if (rcu_access_pointer(sk->sk_reuseport_cb))
++		reuseport_detach_sock(sk);
++	__sk_nulls_del_node_init_rcu(sk);
++	spin_unlock_bh(&head->lock);
+ }
+ 
+ static int quic_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+@@ -519,16 +766,280 @@ static int quic_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+ 	return -EOPNOTSUPP;
+ }
+ 
++/* Wait until a new connection request is available on the listen socket. */
++static int quic_wait_for_accept(struct sock *sk, u32 flags)
++{
++	long timeo = sock_rcvtimeo(sk, flags & O_NONBLOCK);
++	struct list_head *head = quic_reqs(sk);
++	DEFINE_WAIT(wait);
++	int err = 0;
++
++	for (;;) {
++		if (!list_empty(head))
++			break;
++		prepare_to_wait_exclusive(sk_sleep(sk), &wait,
++					  TASK_INTERRUPTIBLE);
++		if (!quic_is_listen(sk)) {
++			err = -EINVAL;
++			pr_debug("%s: sk not listening\n", __func__);
++			break;
++		}
++		if (signal_pending(current)) {
++			err = sock_intr_errno(timeo);
++			break;
++		}
++		if (!timeo) {
++			err = -EAGAIN;
++			break;
++		}
++
++		release_sock(sk);
++		timeo = schedule_timeout(timeo);
++		lock_sock(sk);
++	}
++	finish_wait(sk_sleep(sk), &wait);
++	return err;
++}
++
++static void quic_sock_fetch_config(struct sock *sk, struct quic_config *config)
++{
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_cong *cong = quic_cong(sk);
++
++	config->receive_session_ticket = outq->receive_session_ticket;
++	config->validate_peer_address = outq->validate_peer_address;
++	config->certificate_request = outq->certificate_request;
++	config->stream_data_nodelay = outq->stream_data_nodelay;
++	config->payload_cipher_type = outq->payload_cipher_type;
++	config->version = outq->version;
++
++	config->initial_smoothed_rtt = cong->initial_srtt;
++	config->congestion_control_algo = cong->algo;
++
++	config->plpmtud_probe_interval = paths->plpmtud_interval;
++	config->keepalive_probe_interval = paths->keepalive_interval;
++}
++
++/* Apply QUIC configuration settings to a socket. */
++static void quic_sock_apply_config(struct sock *sk, struct quic_config *config)
++{
++	struct quic_path_group *paths = quic_paths(sk);
++	struct quic_outqueue *outq = quic_outq(sk);
++	struct quic_cong *cong = quic_cong(sk);
++
++	outq->receive_session_ticket = config->receive_session_ticket;
++	outq->validate_peer_address = !!config->validate_peer_address;
++	outq->certificate_request = config->certificate_request;
++	outq->stream_data_nodelay = !!config->stream_data_nodelay;
++	outq->payload_cipher_type = config->payload_cipher_type;
++	outq->version = config->version;
++
++	quic_cong_set_srtt(cong, config->initial_smoothed_rtt);
++	quic_cong_set_algo(cong, config->congestion_control_algo);
++
++	paths->plpmtud_interval = config->plpmtud_probe_interval;
++	paths->keepalive_interval = config->keepalive_probe_interval;
++}
++
++/* Initialize an accept QUIC socket from a listen socket. */
++static int quic_accept_sock_init(struct sock *nsk, struct sock *sk)
++{
++	struct quic_data *alpn = quic_alpn(sk);
++	struct quic_transport_param param = {};
++	struct inet_sock *ninet = inet_sk(nsk);
++	struct quic_config config = {};
++	struct ipv6_pinfo *nnp;
 +	int err;
 +
-+	/* Cannot re-install key while async crypto is in progress. */
-+	if (unlikely(atomic_read(&crypto->async_pending[0])))
-+		return -EBUSY;
++	ninet->inet_opt = NULL;
++	ninet->mc_list = NULL;
++	if (!quic_pf_ipv4(sk)) { /* Set IPv6 state if applicable. */
++		ninet->pinet6 = &((struct quic6_sock *)nsk)->inet6;
++		ninet->ipv6_fl_list = NULL;
 +
-+	if (!crypto->recv_ready)
-+		return -EINVAL;
++		nnp = inet6_sk(nsk);
++		nnp->ipv6_mc_list = NULL;
++		nnp->ipv6_ac_list = NULL;
++		nnp->opt = NULL;
++	}
 +
-+	err = quic_crypto_initial_keys_install(crypto, dcid, version,
-+					       quic_is_serv(sk));
++	err = quic_init_sock(nsk);
 +	if (err)
 +		return err;
 +
-+	quic_packet(sk)->version = version;
++	/* Duplicate ALPN from listen to accept socket for handshake. */
++	if (quic_data_dup(quic_alpn(nsk), alpn->data, alpn->len, GFP_KERNEL))
++		return -ENOMEM;
++
++	memcpy(quic_crypto(nsk, QUIC_CRYPTO_INITIAL)->tx_secret[1],
++	       quic_crypto(sk, QUIC_CRYPTO_INITIAL)->tx_secret[1],
++	       QUIC_SECRET_LEN);
++
++	quic_inq(nsk)->events = quic_inq(sk)->events;
++
++	/* Copy the QUIC settings and transport parameters to accept socket. */
++	quic_sock_fetch_config(sk, &config);
++	quic_sock_apply_config(nsk, &config);
++	quic_sock_fetch_transport_param(sk, &param);
++	quic_sock_apply_transport_param(nsk, &param);
++
++	/* Inherit the listen socket's UDP binding, avoiding a rebind that
++	 * would re-check the privileged port and UID at accept().
++	 */
++	quic_path_share_usock(quic_paths(nsk), quic_paths(sk));
 +	return 0;
 +}
 +
- /* Extracts a QUIC token from a buffer in the Client Initial packet. */
- static int quic_packet_get_token(struct quic_data *token, u8 **pp, u32 *plen)
- {
-@@ -404,6 +433,30 @@ static int quic_packet_get_alpn(struct sk_buff *skb, struct quic_data *alpn)
- 	return 0;
- }
- 
-+static bool quic_packet_addrs_valid(struct sock *sk, struct sk_buff *skb,
-+				    bool strict)
++/* Finalize setup for an accept QUIC socket. */
++static int quic_accept_sock_setup(struct sock *sk,
++				  struct quic_request_sock *req)
 +{
++	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
++	struct quic_path_group *paths = quic_paths(sk);
 +	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_path_group *paths;
-+	union quic_addr *sa, *da;
++	struct quic_inqueue *inq = quic_inq(sk);
++	struct quic_conn_id conn_id = {};
++	gfp_t gfp = GFP_KERNEL;
++	struct sk_buff *skb;
++	int err;
 +
-+	quic_get_msg_addrs(skb, &packet->daddr, &packet->saddr);
++	quic_path_set_saddr(paths, 0, &req->daddr);
++	quic_set_sk_addr(sk, &req->daddr, true);
 +
-+	if (QUIC_SKB_CB(skb)->seqno == -1) /* Found by addrs; skip checks. */
-+		return true;
++	lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
++	/* Set destination address and resolve route (may also auto-set source
++	 * address).
++	 */
++	quic_path_set_daddr(paths, 0, &req->saddr);
++	err = quic_packet_route(sk);
++	if (err)
++		goto out;
++	quic_set_sk_addr(sk, &req->saddr, false);
 +
-+	if (!strict)
-+		return quic_skb_ipv4(skb) ? !ipv6_only_sock(sk) :
-+					    !quic_pf_ipv4(sk);
++	/* Generate and add destination and source connection IDs. */
++	quic_conn_id_generate(&conn_id);
++	err = quic_conn_id_add(quic_source(sk), &conn_id, 0, sk, gfp);
++	if (err)
++		goto out;
++	err = quic_conn_id_add(quic_dest(sk), &req->scid, 0, NULL, gfp);
++	if (err)
++		goto out;
 +
-+	paths = quic_paths(sk);
-+	sa = &packet->saddr;
-+	da = &packet->daddr;
++	/* Install initial encryption keys for handshake. */
++	err = quic_crypto_set_cipher(crypto, TLS_CIPHER_AES_GCM_128);
++	if (err)
++		goto out;
++	err = quic_crypto_initial_keys_install(crypto, &req->dcid, req->version,
++					       true);
++	if (err)
++		goto out;
++	err = quic_crypto_set_token_secret(crypto);
++	if (err)
++		goto out;
++	/* Record the QUIC version offered by the peer. May later change if
++	 * Compatible Version Negotiation is triggered.
++	 */
++	packet->version = req->version;
++	inq->version = packet->version;
 +
-+	return quic_cmp_sk_addr(sk, quic_path_saddr(paths, 0), da) &&
-+	       quic_cmp_sk_addr(sk, quic_path_daddr(paths, 0), sa);
++	/* Save original DCID and retry DCID for building transport parameters,
++	 * and identifying the connection in quic_sock_lookup().
++	 */
++	paths->orig_dcid = req->orig_dcid;
++	if (req->retry) {
++		paths->retry = 1;
++		paths->retry_dcid = req->dcid;
++	}
++
++	/* Add socket to hash table, change state to ESTABLISHING, and start
++	 * idle timer.
++	 */
++	quic_set_state(sk, QUIC_SS_ESTABLISHING);
++	err = sk->sk_prot->hash(sk);
++	if (err)
++		goto out;
++	quic_timer_start(sk, QUIC_TIMER_IDLE, inq->timeout);
++	quic_timer_start(sk, QUIC_TIMER_PATH, paths->keepalive_interval);
++
++	/* Process all packets in backlog list of this socket. */
++	while ((skb = __skb_dequeue(&req->backlog_list)) != NULL)
++		quic_packet_process(sk, skb, gfp);
++
++out:
++	release_sock(sk);
++	return err;
 +}
 +
- /* Determine the QUIC socket associated with an incoming packet. */
- static struct sock *quic_packet_get_sock(struct sk_buff *skb, struct sock *usk)
+ static struct sock *quic_accept(struct sock *sk, struct proto_accept_arg *arg)
  {
-@@ -1002,8 +1055,9 @@ static int quic_packet_listen_process(struct sock *sk, struct sk_buff *skb,
- 		/* Verify Token. */
- 		crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
- 		err = quic_crypto_verify_token(crypto, &packet->saddr,
--					       sizeof(packet->saddr),
--					       &odcid, token.data, token.len);
-+					       sizeof(packet->saddr), &odcid,
-+					       token.data, token.len,
-+					       quic_cong(sk)->initial_srtt);
- 		if (err) {
- 			if (!retry) {
- 				err = quic_packet_retry_create_and_xmit(sk);
-@@ -1067,18 +1121,1045 @@ static void quic_packet_local_close(struct sock *sk, u32 errcode, gfp_t gfp)
+-	arg->err = -EOPNOTSUPP;
+-	return NULL;
++	struct quic_request_sock *req;
++	struct sock *nsk = NULL;
++	int err = -EINVAL;
++
++	lock_sock(sk);
++
++	if (!quic_is_listen(sk))
++		goto out;
++
++	err = quic_wait_for_accept(sk, arg->flags);
++	if (err)
++		goto out;
++
++	nsk = sk_clone(sk, GFP_KERNEL, false);
++	if (!nsk) {
++		err = -ENOMEM;
++		goto out;
++	}
++
++	/* Clear QUIC-specific fields only (between inet_sock and ipv6_pinfo).
++	 * For IPv6 sockets, ipv6_pinfo was copied by sk_clone() and must be
++	 * preserved, though some pointers need special handling.
++	 */
++	memset((void *)nsk + sizeof(struct inet_sock), 0,
++	       sizeof(struct quic_sock) - sizeof(struct inet_sock));
++
++	/* sk_clone() increments sockets_allocated. quic_init_sock() will
++	 * account it again, so undo the extra increment.
++	 */
++	sk_sockets_allocated_dec(nsk);
++	sock_put(nsk); /* sk_clone() increments refcnt to 2; drop the extra. */
++
++	req = list_first_entry(quic_reqs(sk), struct quic_request_sock, list);
++
++	err = quic_accept_sock_init(nsk, sk);
++	if (err)
++		goto free;
++
++	err = quic_accept_sock_setup(nsk, req);
++	if (err) {
++		quic_request_sock_free(sk, req);
++		goto free;
++	}
++
++	/* Record the creation time of this accept socket in microseconds.
++	 * Used by quic_accept_sock_exists() to determine if a packet from
++	 * sk_backlog of listen socket predates this socket.
++	 */
++	quic_pnspace(sk, QUIC_CRYPTO_INITIAL)->time = quic_ktime_get_us();
++	quic_request_sock_free(sk, req);
++out:
++	release_sock(sk);
++	arg->err = err;
++	return nsk;
++free:
++	quic_set_state(nsk, QUIC_SS_CLOSED);
++	sk_common_release(nsk);
++	nsk = NULL;
++	goto out;
+ }
+ 
+ static void quic_close(struct sock *sk, long timeout)
+ {
+ 	lock_sock(sk);
+ 
++	quic_outq_transmit_app_close(sk);
++	sk->sk_prot->unhash(sk);
+ 	quic_set_state(sk, QUIC_SS_CLOSED);
+ 
+ 	release_sock(sk);
+@@ -649,6 +1160,11 @@ static int quic_disconnect(struct sock *sk, int flags)
+ 
+ static void quic_shutdown(struct sock *sk, int how)
+ {
++	if (!(how & SEND_SHUTDOWN))
++		goto out;
++
++	quic_outq_transmit_app_close(sk);
++out:
  	quic_set_state(sk, QUIC_SS_CLOSED);
  }
  
-+static int quic_packet_stateless_reset_process(struct sock *sk,
-+					       struct sk_buff *skb, gfp_t gfp)
-+{
-+	struct quic_conn_id_set *id_set = quic_dest(sk);
-+	u8 *token;
-+
-+	if (skb->len < QUIC_STATELESS_RESET_MIN_LEN)
-+		return -EINVAL;
-+
-+	/* rfc9000#section-10.3.1:
-+	 *
-+	 * An endpoint detects a potential Stateless Reset using the trailing
-+	 * 16 bytes of the UDP datagram. An endpoint remembers all stateless
-+	 * reset tokens associated with the connection IDs and remote addresses
-+	 * for datagrams it has recently sent. This includes Stateless Reset
-+	 * Token field values from NEW_CONNECTION_ID frames and the server's
-+	 * transport parameters but excludes stateless reset tokens associated
-+	 * with connection IDs that are either unused or retired. The endpoint
-+	 * identifies a received datagram as a Stateless Reset by comparing the
-+	 * last 16 bytes of the datagram with all stateless reset tokens
-+	 * associated with the remote address on which the datagram was
-+	 * received.
-+	 */
-+	token = skb->data + skb->len - QUIC_CONN_ID_TOKEN_LEN;
-+	if (!quic_conn_id_token_exists(id_set, token))
-+		return -EINVAL;
-+
-+	/* rfc9000#section-10.3:
-+	 *
-+	 * To support this process, an endpoint issues a stateless reset token,
-+	 * which is a 16-byte value that is hard to guess. If the peer
-+	 * subsequently receives a Stateless Reset, which is a UDP datagram
-+	 * that ends in that stateless reset token, the peer will immediately
-+	 * end the connection.
-+	 */
-+	quic_packet_local_close(sk, QUIC_TRANSPORT_ERROR_CRYPTO, gfp);
-+	consume_skb(skb);
-+	pr_debug("%s: peer reset\n", __func__);
-+	return 0;
-+}
-+
-+static int quic_packet_retry_process(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_conn_id *active;
-+	u8 *p, tag[QUIC_TAG_LEN];
-+	u32 hlen, len, version;
-+	gfp_t gfp = GFP_KERNEL;
-+	int err;
-+
-+	/* rfc9000#section-17.2.5.1:
-+	 *
-+	 * A client MUST discard a Retry packet that contains a Source
-+	 * Connection ID field that is identical to the Destination Connection
-+	 * ID field of its Initial packet.
-+	 */
-+	active = quic_conn_id_active(quic_dest(sk));
-+	if (active->len == packet->scid.len &&
-+	    !memcmp(active->data, packet->scid.data, active->len)) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+	/* rfc9000#section-17.2.5.2:
-+	 *
-+	 * A client MUST accept and process at most one Retry packet for each
-+	 * connection attempt. After the client has received and processed an
-+	 * Initial or Retry packet from the server, it MUST discard any
-+	 * subsequent Retry packets that it receives.
-+	 */
-+	if (paths->ampl_rcvlen || paths->retry) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
-+	hlen = QUIC_LONG_HLEN(&packet->dcid, &packet->scid);
-+	len = skb->len - hlen;
-+	if (len < QUIC_TAG_LEN ||
-+	    len - QUIC_TAG_LEN > QUIC_TOKEN_MAX_LEN) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+	p = skb->data + hlen;
-+	version = packet->version;
-+	/* rfc9000#section-17.2.5.2:
-+	 *
-+	 * Clients MUST discard Retry packets that have a Retry Integrity Tag
-+	 * that cannot be validated.
-+	 */
-+	err = quic_crypto_get_retry_tag(crypto, skb, &paths->orig_dcid, version,
-+					tag);
-+	if (err)
-+		goto err;
-+	if (crypto_memneq(tag, p + len - QUIC_TAG_LEN, QUIC_TAG_LEN)) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+	/* Save the Retry token into quic_token(). */
-+	err = quic_data_dup(quic_token(sk), p, len - QUIC_TAG_LEN, gfp);
-+	if (err)
-+		goto err;
-+	/* Update crypto keys with new DCID (like version negotiation). */
-+	err = quic_packet_version_change(sk, &packet->scid, version);
-+	if (err)
-+		goto err;
-+	/* rfc9000#section-17.2.5.2:
-+	 *
-+	 * A client sets the Destination Connection ID field of this Initial
-+	 * packet to the value from the Source Connection ID field in the Retry
-+	 * packet.
-+	 */
-+	quic_conn_id_update(active, packet->scid.data, packet->scid.len);
-+	/* rfc9000#section-7.3:
-+	 *
-+	 * If it sends a Retry packet, a server also includes the Source
-+	 * Connection ID field from the Retry packet in the
-+	 * retry_source_connection_id transport parameter.
-+	 *
-+	 * (Save conn ID for authenticating this transport parameter later).
-+	 */
-+	paths->retry = 1;
-+	paths->retry_dcid = *active;
-+	/* rfc9000#section-17.2.5.2:
-+	 *
-+	 * The client responds to a Retry packet with an Initial packet that
-+	 * includes the provided Retry token to continue connection
-+	 * establishment.
-+	 *
-+	 * (Retransmit CRYPTO in Initial packet, save token in quic_token()).
-+	 */
-+	quic_outq_retransmit_all(sk, QUIC_CRYPTO_INITIAL);
-+	quic_outq_update_loss_timer(sk);
-+	quic_outq_transmit(sk, gfp);
-+
-+	consume_skb(skb);
-+	return 0;
-+err:
-+	kfree_skb(skb);
-+	return err;
-+}
-+
-+static int quic_packet_version_process(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	u64 version, best = 0;
-+	u32 hlen, len;
-+	int err;
-+	u8 *p;
-+
-+	/* rfc9000#section-6.2:
-+	 *
-+	 * A client MUST discard any Version Negotiation packet if it has
-+	 * received and successfully processed any other packet, including an
-+	 * earlier Version Negotiation packet.
-+	 */
-+	if (paths->ampl_rcvlen || paths->retry || paths->version) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+	/* rfc9000#section-17.2.1:
-+	 *
-+	 * The value for Source Connection ID MUST be copied from the
-+	 * Destination Connection ID of the received packet, which is initially
-+	 * randomly selected by a client.
-+	 */
-+	if (quic_conn_id_cmp(&paths->orig_dcid, &packet->scid)) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+	hlen = QUIC_LONG_HLEN(&packet->dcid, &packet->scid);
-+	len = skb->len - hlen;
-+	if (len < QUIC_VERSION_LEN) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
-+	/* rfc9368#section-2.1:
-+	 *
-+	 * Upon receiving the Version Negotiation packet, the client SHALL
-+	 * search for a version it supports in the list provided by the server.
-+	 */
-+	p = skb->data + hlen;
-+	while (len >= QUIC_VERSION_LEN) {
-+		/* Parse all versions and choose the highest one. */
-+		quic_get_int(&p, &len, &version, QUIC_VERSION_LEN);
-+		if (quic_packet_compatible_versions(version) && best < version)
-+			best = version;
-+		/* A client MUST discard a Version Negotiation packet that lists
-+		 * the QUIC version selected by the client.
-+		 */
-+		if (packet->version == version) {
-+			err = -EINVAL;
-+			goto err;
-+		}
-+	}
-+	if (best) {
-+		/* Found one and update crypto keys using the new version. */
-+		err = quic_packet_version_change(sk, &packet->scid, best);
-+		if (err)
-+			goto err;
-+		/* Retransmit CRYPTO in Initial packet with new version. */
-+		quic_outq_retransmit_all(sk, QUIC_CRYPTO_INITIAL);
-+		quic_outq_update_loss_timer(sk);
-+		quic_outq_transmit(sk, GFP_KERNEL);
-+		paths->version = 1;
-+	} else {
-+		/* rfc9368#section-2.1: no supported version, abort. */
-+		u32 errcode = QUIC_TRANSPORT_ERROR_VERSION_NEGOTIATION;
-+
-+		quic_packet_local_close(sk, errcode, GFP_KERNEL);
-+	}
-+
-+	consume_skb(skb);
-+	return 0;
-+err:
-+	kfree_skb(skb);
-+	return err;
-+}
-+
-+void quic_packet_flush_rxq(struct sock *sk)
-+{
-+	struct sk_buff_head *head;
-+	struct sk_buff *skb;
-+
-+	head = &sk->sk_receive_queue;
-+	if (quic_is_closed(sk)) { /* Drop pending SKBs if socket closed. */
-+		__skb_queue_purge(head);
-+		return;
-+	}
-+
-+	while ((skb = __skb_dequeue(head)) != NULL) {
-+		/* Mark SKB decrypted before processing. */
-+		QUIC_SKB_CB(skb)->resume = 1;
-+		QUIC_SKB_CB(skb)->backlog = 0;
-+		quic_packet_process(sk, skb, GFP_ATOMIC);
-+	}
-+}
-+
-+static void quic_packet_decrypt_done(struct sk_buff *skb)
-+{
-+	struct sock *sk = skb->sk;
-+
-+	sock_hold(sk);
-+	local_bh_disable();
-+	bh_lock_sock(sk);
-+	__skb_queue_tail(&sk->sk_receive_queue, skb);
-+	if (sock_owned_by_user(sk)) {
-+		if (!test_and_set_bit(QUIC_RXQ_DEFERRED, &sk->sk_tsq_flags))
-+			sock_hold(sk);
-+		goto out;
-+	}
-+
-+	quic_packet_flush_rxq(sk);
-+out:
-+	bh_unlock_sock(sk);
-+	local_bh_enable();
-+	sock_put(sk);
-+}
-+
-+static int quic_packet_process_error(struct sock *sk, struct sk_buff *skb,
-+				     int err)
-+{
-+	struct quic_outqueue *outq = quic_outq(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	int ret;
-+
-+	if (!err) /* Invoked from backlog scheduling path. */
-+		goto send;
-+
-+	if (err == -EINPROGRESS) /* Async decryption or already consumed. */
-+		return err;
-+
-+	pr_debug("%s: failed, num: %llu, level: %d, err: %d\n",
-+		 __func__, cb->number, cb->level, err);
-+
-+	/* Do not generate a CONNECTION_CLOSE if the error is non-fatal (no
-+	 * transport errcode set), or a close is already pending.
-+	 */
-+	if (!cb->errcode || outq->close_pending) {
-+		kfree_skb(skb);
-+		return err;
-+	}
-+
-+	/* Schedule packet processing in backlog context so the CONNECTION_CLOSE
-+	 * can be sent from a safe/process context.
-+	 */
-+	ret = quic_packet_deferred_schedule(skb);
-+	if (ret) {
-+		if (ret > 0) /* Mark it only if scheduling succeeded. */
-+			outq->close_pending = 1;
-+		return err;
-+	}
-+
-+send:
-+	quic_outq_transmit_close(sk, cb->errframe, cb->errcode, cb->level);
-+	kfree_skb(skb);
-+	return err;
-+}
-+
-+static int quic_packet_backlog_tail(struct sock *sk, struct sk_buff *skb)
-+{
-+	int len = skb->truesize;
-+
-+	if (sk_rmem_alloc_get(sk) + len > sk->sk_rcvbuf ||
-+	    !__sk_rmem_schedule(sk, len, false)) {
-+		QUIC_INC_STATS(sock_net(sk), QUIC_MIB_PKT_RCVDROP);
-+		kfree_skb(skb);
-+		return -ENOBUFS;
-+	}
-+	QUIC_SKB_CB(skb)->backlog = 1;
-+	skb_set_owner_r(skb, sk);
-+	__skb_queue_tail(&quic_packet(sk)->backlog_list, skb);
-+	return 0;
-+}
-+
-+/* Process the header of an incoming long-header QUIC handshake packet. Parses
-+ * the packet type and handles Version Negotiation and Retry if present. Returns
-+ * -EINPROGRESS if the packet has been consumed or queued for later processing.
-+ */
-+static int quic_packet_handshake_header_process(struct sock *sk,
-+						struct sk_buff *skb, gfp_t gfp)
-+{
-+	u8 *p = (u8 *)quic_hshdr(skb), type = quic_hshdr(skb)->type;
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	bool is_serv = quic_is_serv(sk);
-+	u32 len = skb->len, version;
-+	struct quic_data token;
-+	u64 length;
-+	int err;
-+
-+	quic_packet_reset(packet); /* Reset packet for new parsing. */
-+	/* Read VERSION, Destination Connection ID and Source Connection ID. */
-+	err = quic_packet_get_long_header(&packet->dcid, &packet->scid,
-+					  &version, &p, &len);
-+	if (err)
-+		return err;
-+	if (!version) { /* Version == 0 means a Version Negotiation packet. */
-+		if (is_serv)
-+			return -EINVAL;
-+		if (!quic_packet_deferred_schedule(skb))
-+			quic_packet_version_process(sk, skb);
-+		return -EINPROGRESS;
-+	}
-+	/* Read Packet Type. */
-+	type = quic_packet_version_get_type(version, type);
-+	if (version != packet->version) {
-+		/* Version negotiation is already complete on this non-listen
-+		 * socket; skip the packet if the negotiated version is
-+		 * unsupported.
-+		 */
-+		if (type != QUIC_PACKET_INITIAL ||
-+		    !quic_packet_compatible_versions(version))
-+			return -EINVAL;
-+		if (quic_packet_deferred_schedule(skb))
-+			return -EINPROGRESS;
-+		/* Update crypto keys for the new negotiated version. */
-+		err = quic_packet_version_change(sk, quic_path_orig_dcid(paths),
-+						 version);
-+		if (err)
-+			return err;
-+	}
-+	switch (type) {
-+	case QUIC_PACKET_INITIAL:
-+		if (!quic_crypto(sk, QUIC_CRYPTO_INITIAL)->recv_ready)
-+			return -EINVAL;
-+		err = quic_packet_get_token(&token, &p, &len); /* Read Token. */
-+		if (err)
-+			return err;
-+		packet->level = QUIC_CRYPTO_INITIAL;
-+		if (!is_serv && token.len) {
-+			/* rfc9000#section-17.2.2:
-+			 *
-+			 * Initial packets sent by the server MUST set the
-+			 * Token Length field to 0; clients that receive an
-+			 * Initial packet with a non-zero Token Length field
-+			 * MUST either discard the packet or generate a
-+			 * connection error of type PROTOCOL_VIOLATION.
-+			 */
-+			cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
-+			return -EINVAL;
-+		}
-+		break;
-+	case QUIC_PACKET_HANDSHAKE:
-+		if (!quic_crypto(sk, QUIC_CRYPTO_HANDSHAKE)->recv_ready) {
-+			if (quic_is_established(sk))
-+				return -EINVAL;
-+			/* Queue to backlog until Handshake keys are ready. */
-+			quic_packet_backlog_tail(sk, skb);
-+			return -EINPROGRESS;
-+		}
-+		packet->level = QUIC_CRYPTO_HANDSHAKE;
-+		break;
-+	case QUIC_PACKET_0RTT:
-+		if (!is_serv)
-+			return -EINVAL;
-+		if (!quic_crypto(sk, QUIC_CRYPTO_EARLY)->recv_ready) {
-+			if (quic_is_established(sk))
-+				return -EINVAL;
-+			/* Queue to backlog until 0-RTT keys are ready. */
-+			quic_packet_backlog_tail(sk, skb);
-+			return -EINPROGRESS;
-+		}
-+		packet->level = QUIC_CRYPTO_EARLY;
-+		break;
-+	case QUIC_PACKET_RETRY:
-+		if (is_serv)
-+			return -EINVAL;
-+		if (!quic_packet_deferred_schedule(skb))
-+			quic_packet_retry_process(sk, skb); /* Handle Retry. */
-+		return -EINPROGRESS;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	/* Read Payload Length. */
-+	if (!quic_get_var(&p, &len, &length) || length > (u64)len)
-+		return -EINVAL;
-+	cb->length = (u16)length;
-+	cb->number_offset = (u16)(p - skb->data);
-+	return 0;
-+}
-+
-+/* Process an incoming long-header QUIC packet during the handshake phase. This
-+ * packet may be a coalesced packet, including multiple long headers and a
-+ * trailing short header.
-+ */
- static int quic_packet_handshake_process(struct sock *sk, struct sk_buff *skb,
- 					 gfp_t gfp)
- {
--	kfree_skb(skb);
--	return -EOPNOTSUPP;
-+	bool ack_eliciting = false, ack_immediate = false;
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	struct quic_inqueue *inq = quic_inq(sk);
-+	struct quic_cong *cong = quic_cong(sk);
-+	bool is_serv = quic_is_serv(sk);
-+	struct net *net = sock_net(sk);
-+	struct quic_conn_id *conn_id;
-+	struct quic_frame frame = {};
-+	struct quic_crypto *crypto;
-+	struct quic_pnspace *space;
-+	struct udphdr *uh;
-+	int err = 0;
-+
-+	if (cb->errcode) /* Re-entered after backlog scheduling. */
-+		return quic_packet_process_error(sk, skb, err);
-+
-+	if (!quic_packet_addrs_valid(sk, skb, true)) {
-+		kfree_skb(skb);
-+		return -EINVAL;
-+	}
-+
-+	/* Associate skb with sk to ensure sk is valid during async decryption
-+	 * completion.
-+	 */
-+	WARN_ON_ONCE(!skb_set_owner_sk_safe(skb, sk));
-+	sock_rps_save_rxhash(sk, skb);
-+
-+	/* Loop to handle each QUIC packet in this coalesced packet. */
-+	while (skb->len > 0) {
-+		if (quic_hshdr(skb)->form == QUIC_PACKET_FORM_SHORT) {
-+			/* If DCID doesn't match treat as padding, and increase
-+			 * anti-amplification credit if path isn't validated.
-+			 */
-+			conn_id = &packet->dcid;
-+			if (skb->len < QUIC_HLEN + QUIC_CONN_ID_DEF_LEN ||
-+			    conn_id->len != QUIC_CONN_ID_DEF_LEN ||
-+			    memcmp(conn_id->data, skb->data + QUIC_HLEN,
-+				   conn_id->len)) {
-+				if (!paths->validated)
-+					paths->ampl_rcvlen += skb->len;
-+				break;
-+			}
-+			/* Handle short-header packet via
-+			 * quic_packet_app_process().
-+			 */
-+			cb->number_offset = 0;
-+			cb->level = QUIC_CRYPTO_APP;
-+			quic_packet_process(sk, skb, gfp);
-+			skb = NULL;
-+			break;
-+		}
-+		/* Parse long-header and handle Retry or Version Negotiation if
-+		 * present.
-+		 */
-+		err = quic_packet_handshake_header_process(sk, skb, gfp);
-+		if (err) {
-+			if (err != -EINPROGRESS) {
-+				QUIC_INC_STATS(net, QUIC_MIB_PKT_INVHDRDROP);
-+				cb->level = packet->level;
-+			}
-+			break;
-+		}
-+
-+		cb->level = packet->level;
-+		crypto = quic_crypto(sk, cb->level);
-+		space = quic_pnspace(sk, cb->level);
-+
-+		/* Set highest received PN for PN decode during decryption. */
-+		cb->number = space->max_pn_seen;
-+		cb->crypto_done = quic_packet_decrypt_done;
-+		err = quic_crypto_decrypt(crypto, skb, gfp);
-+		if (err) {
-+			if (err == -EKEYEXPIRED) {
-+				cb->errcode =
-+					QUIC_TRANSPORT_ERROR_AEAD_LIMIT_REACHED;
-+				break;
-+			}
-+			if (err == -EINPROGRESS) {
-+				QUIC_INC_STATS(net, QUIC_MIB_PKT_DECBACKLOGS);
-+				break;
-+			}
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_DECDROP);
-+			/* rfc9000#section-12.2: skip only this packet and keep
-+			 * processing the remaining coalesced packets.
-+			 */
-+			goto next;
-+		}
-+		if (!cb->resume) /* Synchronous decrypt (fast path). */
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_DECFASTPATHS);
-+		if (quic_hshdr(skb)->reserved) {
-+			/* rfc9000#section-17.2:
-+			 *
-+			 * An endpoint MUST treat receipt of a packet that has
-+			 * a non-zero value for these bits after removing both
-+			 * packet and header protection as a connection error
-+			 * of type PROTOCOL_VIOLATION.
-+			 */
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_INVHDRDROP);
-+			cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
-+			err = -EINVAL;
-+			break;
-+		}
-+
-+		pr_debug("%s: recvd, num: %llu, level: %d, len: %d\n",
-+			 __func__, cb->number, cb->level, skb->len);
-+
-+		/* Use packet arrival time as current (may be from backlog). */
-+		space->time = cb->time;
-+		cong->time = cb->time;
-+		err = quic_pnspace_check(space, cb->number);
-+		if (err) {
-+			if (err > 0) { /* ACK if PN already marked. */
-+				packet->ack_eliciting = 1;
-+				goto skip;
-+			}
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_INVNUMDROP);
-+			goto next;
-+		}
-+
-+		/* Prepare a 'coalesced' frame for parsing and processing. */
-+		frame.data = skb->data + cb->number_offset + cb->number_len;
-+		frame.len = cb->length - cb->number_len -
-+			    quic_packet_taglen(packet);
-+		frame.level = cb->level;
-+		frame.skb = skb;
-+		/* Process this 'coalesced' frame. */
-+		err = quic_frame_process(sk, &frame, gfp);
-+		if (err) {
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_INVFRMDROP);
-+			break;
-+		}
-+		/* Mark packet number as received for ACK generation. */
-+		err = quic_pnspace_mark(space, cb->number, gfp);
-+		if (err)
-+			break;
-+
-+		/* rfc9000#section-13.4.1:
-+		 *
-+		 * On receiving an IP packet with an ECT(0), ECT(1), or ECN-CE
-+		 * codepoint, an ECN-enabled endpoint accesses the ECN field
-+		 * and increases the corresponding ECT(0), ECT(1), or ECN-CE
-+		 * count. These ECN counts are included in subsequent ACK
-+		 * frames.
-+		 */
-+		quic_pnspace_inc_ecn_local(space, quic_get_msg_ecn(skb));
-+
-+		if (paths->validated)
-+			goto skip;
-+
-+		/* Increase anti-amplification credit if not validated. */
-+		paths->ampl_rcvlen += cb->number_offset + cb->length;
-+		if (cb->level == QUIC_CRYPTO_HANDSHAKE) {
-+			/* rfc9000#section-8.1:
-+			 *
-+			 * Once an endpoint has successfully processed a
-+			 * Handshake packet from the peer, it can consider the
-+			 * peer address to have been validated.
-+			 *
-+			 * On the server this is PeerCompletedAddressValidation
-+			 * (rfc9002#appendix-A.8), so set validated here.  On
-+			 * the client, PeerCompletedAddressValidation requires a
-+			 * Handshake ACK or handshake confirmation, so validated
-+			 * is set when has_sack or on HANDSHAKE_DONE.
-+			 *
-+			 * Clean up transmitted initial packets on both sides.
-+			 */
-+			if (quic_is_serv(sk) || packet->has_sack)
-+				paths->validated = 1;
-+			if (quic_crypto(sk, QUIC_CRYPTO_INITIAL)->recv_ready)
-+				quic_outq_space_discard(sk, QUIC_CRYPTO_INITIAL,
-+							gfp);
-+		}
-+
-+skip:
-+		if (packet->has_sack) {
-+			/* rfc9002#section-6:
-+			 *
-+			 * QUIC senders use acknowledgments to detect lost
-+			 * packets and a PTO to ensure acknowledgments are
-+			 * received.
-+			 */
-+			quic_outq_retransmit_mark(sk, cb->level);
-+			quic_outq_update_loss_timer(sk);
-+		}
-+
-+		/* rfc9000#section-7.2: Upon first receiving an Initial or Retry
-+		 * packet from the server, the client uses the Source Connection
-+		 * ID supplied by the server as the Destination Connection ID
-+		 * for subsequent packets, including any 0-RTT packets.
-+		 */
-+		if (!is_serv && !paths->serv_scid) {
-+			conn_id = quic_conn_id_active(quic_dest(sk));
-+			quic_conn_id_update(conn_id, packet->scid.data,
-+					    packet->scid.len);
-+			paths->serv_scid = 1;
-+		}
-+
-+		if (!packet->ack_eliciting)
-+			goto next; /* No ACK-eliciting frame: skip ACK. */
-+
-+		if (packet->ack_immediate || cb->number < space->max_pn_seen)
-+			ack_immediate = true;
-+
-+		/* On server, don't arm ACK timer for Initial; next handshake
-+		 * msg can bundle the ACK.
-+		 */
-+		space->need_sack = 1; /* ACK needed for this packet space. */
-+		if (cb->level != QUIC_CRYPTO_INITIAL || !is_serv) {
-+			ack_eliciting = true;
-+			goto next;
-+		}
-+
-+		/* rfc9000#section-14.1:
-+		 *
-+		 * A server MUST discard an Initial packet that is carried in a
-+		 * UDP datagram with a payload that is smaller than the
-+		 * smallest allowed maximum datagram size of 1200 bytes. A
-+		 * server MAY also immediately close the connection by sending
-+		 * a CONNECTION_CLOSE frame with an error code of
-+		 * PROTOCOL_VIOLATION.
-+		 */
-+		uh = udp_hdr(skb);
-+		if (ntohs(uh->len) < sizeof(*uh) + QUIC_MIN_UDP_PAYLOAD) {
-+			cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
-+			err = -EINVAL;
-+			break;
-+		}
-+next:
-+		err = 0;
-+		cb->resume = 0; /* Clear resume for next decryption */
-+		/* Reset to mark header decryption incomplete. */
-+		cb->number_len = 0;
-+		/* Advance skb pointer to next QUIC packet. */
-+		skb_pull(skb, cb->number_offset + cb->length);
-+	}
-+	if (paths->blocked) {
-+		/* The path was previously blocked due to the
-+		 * anti-amplification limit. Now that additional credit may be
-+		 * available, unblock the path and update the loss timer to
-+		 * allow transmission of pending frames.
-+		 */
-+		paths->blocked = 0;
-+		quic_outq_update_loss_timer(sk);
-+	}
-+	if (ack_immediate) {
-+		quic_outq_transmit(sk, gfp);
-+		goto out;
-+	}
-+	if (inq->sack_flag == QUIC_SACK_FLAG_NONE && ack_eliciting) {
-+		/* ACKs are not sent immediately, as they are typically bundled
-+		 * with other TLS messages from userspace. If userspace doesn't
-+		 * send anything, start the ack_delay timer to ensure ACKs are
-+		 * eventually transmitted.
-+		 */
-+		quic_timer_reset(sk, QUIC_TIMER_SACK, inq->max_ack_delay);
-+		inq->sack_flag = QUIC_SACK_FLAG_XMIT;
-+	}
-+out:
-+	quic_timer_reset(sk, QUIC_TIMER_PATH, paths->keepalive_interval);
-+
-+	if (err)
-+		return quic_packet_process_error(sk, skb, err);
-+	consume_skb(skb);
-+	return 0;
-+}
-+
-+/* Check if the packet arrived on an alternate path. If so and no alternate
-+ * connection ID is available, sends a RETIRE_CONNECTION_ID frame to request a
-+ * new one.
-+ */
-+static int quic_packet_path_alt_detect(struct sock *sk, struct sk_buff *skb,
-+				       gfp_t gfp)
-+{
-+	struct quic_conn_id_set *source = quic_source(sk);
-+	struct quic_conn_id_set *dest = quic_dest(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	u64 seqno;
-+
-+	/* Detect alternate path if migration occurred. */
-+	cb->path = quic_path_detect_alt(quic_paths(sk), &packet->daddr,
-+					&packet->saddr, sk);
-+	if (!cb->path ||
-+	    quic_conn_id_select_alt(dest, cb->seqno == source->active->number))
-+		return 0;
-+
-+	/* Send RETIRE_CONNECTION_ID frame to request a new dest connection ID
-+	 * if no alternative one.
-+	 */
-+	seqno = quic_conn_id_first_number(dest);
-+	quic_outq_transmit_frame(sk, QUIC_FRAME_RETIRE_CONNECTION_ID, &seqno, 0,
-+				 false, gfp);
-+	return -EAGAIN;
-+}
-+
-+/* Process detected connection migration. Either initiate probing on a newly
-+ * discovered alternate path or finalize migration if new path is now active.
-+ */
-+static void quic_packet_path_alt_process(struct sock *sk, struct sk_buff *skb,
-+					 gfp_t gfp)
-+{
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+
-+	if (cb->path) {
-+		/* Start path probe for connection migration if an alternate
-+		 * path is detected and connection migration has not yet been
-+		 * initiated.
-+		 */
-+		if (quic_path_alt_state(paths, QUIC_PATH_ALT_NONE))
-+			quic_outq_probe_path_alt(sk, true, gfp);
-+		return;
-+	}
-+
-+	if (!quic_packet(sk)->non_probing ||
-+	    !quic_path_alt_state(paths, QUIC_PATH_ALT_SWAPPED))
-+		return;
-+
-+	/* Connection migration is complete: free old path resources if this is
-+	 * a non-probing, highest-numbered received packet after the new path
-+	 * was successfully swapped in as active.
-+	 */
-+	quic_path_unbind(sk, paths, 1);
-+	/* A frame created after the swap is still tagged with the old path,
-+	 * which this unbind has just zeroed.
-+	 */
-+	quic_outq_update_path(sk);
-+	quic_conn_id_set_alt(quic_dest(sk), NULL);
-+	/* Update the active source connection ID after connection migration.
-+	 * This ID is not used in 1-RTT packets but is tracked to detect
-+	 * changes in the destination connection ID of incoming packets. If the
-+	 * ID remains the same, it likely indicates a NAT rebinding rather than
-+	 * a true migration, and there's no need to use a new connection ID for
-+	 * the new path.
-+	 */
-+	quic_conn_id_update_active(quic_source(sk), cb->seqno);
- }
- 
-+/* Final processing steps for a 1-RTT QUIC packet. */
-+static int quic_packet_app_process_done(struct sock *sk, struct sk_buff *skb,
-+					gfp_t gfp)
-+{
-+	struct quic_pnspace *space = quic_pnspace(sk, QUIC_CRYPTO_APP);
-+	struct quic_stream_table *streams = quic_streams(sk);
-+	struct quic_path_group *paths = quic_paths(sk);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	struct quic_inqueue *inq = quic_inq(sk);
-+	s64 max_bidi, max_uni;
-+	u8 frame;
-+
-+	/* Only process migration on the latest PN seen. */
-+	if (cb->number == space->max_pn_seen)
-+		quic_packet_path_alt_process(sk, skb, gfp);
-+
-+	if (packet->has_sack) {
-+		/* rfc9002#section-6:
-+		 *
-+		 * QUIC senders use acknowledgments to detect lost packets and
-+		 * a PTO to ensure acknowledgments are received.
-+		 */
-+		quic_outq_retransmit_mark(sk, QUIC_CRYPTO_APP);
-+		quic_outq_update_loss_timer(sk);
-+	}
-+
-+	if (quic_stream_max_streams_update(streams, &max_uni, &max_bidi)) {
-+		/* Stream limits changed: advertise updated credits. Restore the
-+		 * pending flag on send failure so a later packet retries.
-+		 */
-+		if (max_uni) {
-+			frame = QUIC_FRAME_MAX_STREAMS_UNI;
-+			if (quic_outq_transmit_frame(sk, frame, &max_uni, 0,
-+						     true, gfp))
-+				streams->recv.uni_pending = 1;
-+		}
-+		if (max_bidi) {
-+			frame = QUIC_FRAME_MAX_STREAMS_BIDI;
-+			if (quic_outq_transmit_frame(sk, frame, &max_bidi, 0,
-+						     true, gfp))
-+				streams->recv.bidi_pending = 1;
-+		}
-+	}
-+
-+	if (!packet->ack_eliciting)
-+		goto out; /* No ACK-eliciting frame: skip ACK. */
-+
-+	if (packet->ack_immediate || cb->number < space->max_pn_seen ||
-+	    cb->path) {
-+		space->need_sack = 1; /* ACK needed for this packet space. */
-+		space->sack_path = cb->path; /* ACK on same path as packet. */
-+		space->sack_pending = 0;
-+		goto out;
-+	}
-+
-+	/* Start ack delay timer to generate ACK frames on 1-RTT level then
-+	 * transmit all pending ACKs.
-+	 */
-+	if (inq->sack_flag == QUIC_SACK_FLAG_NONE)
-+		quic_timer_reset(sk, QUIC_TIMER_SACK, inq->max_ack_delay);
-+	inq->sack_flag = QUIC_SACK_FLAG_APP;
-+	space->sack_pending = 1;
-+
-+out:
-+	if (quic_is_established(sk)) {
-+		/* If connection is established, send ACKs immediately.  Reuse
-+		 * ack_delay as an idle timer.
-+		 */
-+		if (inq->sack_flag == QUIC_SACK_FLAG_NONE)
-+			quic_timer_reset(sk, QUIC_TIMER_IDLE, inq->timeout);
-+		quic_outq_transmit(sk, gfp);
-+	} else if (inq->sack_flag == QUIC_SACK_FLAG_NONE) {
-+		/* If not yet established, ACKs are not sent immediately, as
-+		 * they are typically bundled with other TLS messages from
-+		 * userspace. If userspace doesn't send anything, start the
-+		 * ack_delay timer to ensure ACKs are eventually transmitted.
-+		 */
-+		inq->sack_flag = QUIC_SACK_FLAG_XMIT;
-+		quic_timer_reset(sk, QUIC_TIMER_SACK, inq->max_ack_delay);
-+	}
-+	/* Shared path timer: keepalive when not ALT probing. */
-+	if (!quic_path_alt_state(paths, QUIC_PATH_ALT_PROBING))
-+		quic_timer_reset(sk, QUIC_TIMER_PATH,
-+				 paths->keepalive_interval);
-+	consume_skb(skb);
-+	return 0;
-+}
-+
-+/* Process an incoming 1-RTT packet. */
- static int quic_packet_app_process(struct sock *sk, struct sk_buff *skb,
- 				   gfp_t gfp)
- {
--	kfree_skb(skb);
--	return -EOPNOTSUPP;
-+	struct quic_pnspace *space = quic_pnspace(sk, QUIC_CRYPTO_APP);
-+	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_APP);
-+	struct quic_packet *packet = quic_packet(sk);
-+	struct quic_skb_cb *cb = QUIC_SKB_CB(skb);
-+	struct net *net = sock_net(sk);
-+	struct quic_frame frame = {};
-+	u8 taglen, key_phase;
-+	int err = 0;
-+
-+	if (cb->errcode) /* Re-entered after backlog scheduling. */
-+		goto err;
-+
-+	if (!quic_packet_addrs_valid(sk, skb, false)) {
-+		kfree_skb(skb);
-+		return -EINVAL;
-+	}
-+
-+	sock_rps_save_rxhash(sk, skb);
-+
-+	quic_packet_reset(packet); /* Reset packet for new parsing. */
-+	if (!quic_hdr(skb)->fixed && !quic_inq(sk)->grease_quic_bit) {
-+		/* rfc9000#section-17.3.1:
-+		 *
-+		 * Packets containing a zero value for this bit are not valid
-+		 * packets in this version and MUST be discarded.
-+		 *
-+		 * rfc9287#section-3:
-+		 *
-+		 * An endpoint that advertises the grease_quic_bit transport
-+		 * parameter MUST accept packets with the QUIC Bit set to a
-+		 * value of 0.
-+		 */
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_INVHDRDROP);
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
-+	if (cb->seqno == -1) {
-+		/* No valid matched connection ID was found, so treat this as a
-+		 * potential stateless reset packet.
-+		 */
-+		err = quic_packet_stateless_reset_process(sk, skb, gfp);
-+		if (err)
-+			goto err;
-+		return 0;
-+	}
-+
-+	if (!crypto->recv_ready) {
-+		/* Queue to backlog until 1-RTT keys are ready. */
-+		quic_packet_backlog_tail(sk, skb);
-+		return 0;
-+	}
-+	/* Calculate Payload Length. */
-+	cb->number_offset = QUIC_CONN_ID_DEF_LEN + QUIC_HLEN;
-+	cb->length = (u16)(skb->len - cb->number_offset);
-+
-+	/* draft-banks-quic-disable-encryption#section-2.1:
-+	 *
-+	 * Advertising the disable_1rtt_encryption transport parameter
-+	 * indicates that the endpoint wishes to disable encryption for 1-RTT
-+	 * packets.  If successfully negotiated, all packets that would
-+	 * normally be encrypted with the 1-RTT key are instead sent as
-+	 * cleartext; both header and packet protections are disabled.
-+	 */
-+	taglen = quic_packet_taglen(packet);
-+	if (!taglen) { /* Indicates disable_1rtt_encryption was negotiated. */
-+		cb->number_len = quic_hdr(skb)->pnl + 1;
-+		cb->resume = 1;
-+	}
-+	/* Associate skb with sk to ensure sk is valid during async decryption
-+	 * completion.
-+	 */
-+	WARN_ON_ONCE(!skb_set_owner_sk_safe(skb, sk));
-+
-+	/* Set highest received PN for PN decode during decryption if packet
-+	 * number will be reconstructed in quic_crypto_decrypt().
-+	 */
-+	if (cb->resume || !cb->number_len)
-+		cb->number = space->max_pn_seen;
-+	cb->crypto_done = quic_packet_decrypt_done;
-+	err = quic_crypto_decrypt(crypto, skb, gfp);
-+	if (err) {
-+		if (err == -EKEYEXPIRED) {
-+			cb->errcode = QUIC_TRANSPORT_ERROR_AEAD_LIMIT_REACHED;
-+			goto err;
-+		}
-+		if (err == -EINPROGRESS) {
-+			QUIC_INC_STATS(net, QUIC_MIB_PKT_DECBACKLOGS);
-+			return err;
-+		}
-+		if (err == -EKEYREVOKED) {
-+			quic_packet_deferred_schedule(skb);
-+			return err;
-+		}
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_DECDROP);
-+		goto err;
-+	}
-+	if (cb->key_update) {
-+		/* Notify application of the key update with new key phase. */
-+		key_phase = cb->key_phase;
-+		quic_inq_event_recv(sk, QUIC_EVENT_KEY_UPDATE, &key_phase,
-+				    sizeof(key_phase), gfp);
-+	}
-+	if (!cb->resume) /* Synchronous decrypt (fast path). */
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_DECFASTPATHS);
-+	if (quic_hdr(skb)->reserved) {
-+		/* rfc9000#section-17.2:
-+		 *
-+		 * An endpoint MUST treat receipt of a packet that has a
-+		 * non-zero value for these bits after removing both packet and
-+		 * header protection as a connection error of type
-+		 * PROTOCOL_VIOLATION.
-+		 */
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_INVHDRDROP);
-+		cb->errcode = QUIC_TRANSPORT_ERROR_PROTOCOL_VIOLATION;
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
-+	pr_debug("%s: recvd, num: %llu, len: %d\n", __func__, cb->number,
-+		 skb->len);
-+
-+	/* Use packet arrival time as current (may be from backlog). */
-+	space->time = cb->time;
-+	quic_cong(sk)->time = cb->time;
-+	err = quic_pnspace_check(space, cb->number);
-+	if (err) {
-+		if (err > 0) { /* ACK if PN already marked. */
-+			packet->ack_eliciting = 1;
-+			goto out;
-+		}
-+		/* Drop if packet number is outside ACK tracking range. */
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_INVNUMDROP);
-+		goto err;
-+	}
-+
-+	if (cb->number >= space->max_pn_seen) {
-+		/* Only detect migration on the latest PN seen. */
-+		err = quic_packet_path_alt_detect(sk, skb, gfp);
-+		if (err)
-+			goto err;
-+	}
-+
-+	/* Prepare a 'coalesced' frame for parsing and processing. */
-+	frame.data = skb->data + cb->number_offset + cb->number_len;
-+	frame.len = cb->length - cb->number_len - taglen;
-+	frame.path = cb->path;
-+	frame.skb = skb;
-+	/* Process this 'coalesced' frame. */
-+	err = quic_frame_process(sk, &frame, gfp);
-+	if (err) {
-+		QUIC_INC_STATS(net, QUIC_MIB_PKT_INVFRMDROP);
-+		goto err;
-+	}
-+	/* Mark packet number as received for ACK generation. */
-+	err = quic_pnspace_mark(space, cb->number, gfp);
-+	if (err)
-+		goto err;
-+
-+	/* rfc9000#section-13.4.1:
-+	 *
-+	 * On receiving an IP packet with an ECT(0), ECT(1), or ECN-CE
-+	 * codepoint, an ECN-enabled endpoint accesses the ECN field and
-+	 * increases the corresponding ECT(0), ECT(1), or ECN-CE count. These
-+	 * ECN counts are included in subsequent ACK frames.
-+	 */
-+	quic_pnspace_inc_ecn_local(space, quic_get_msg_ecn(skb));
-+
-+out:
-+	return quic_packet_app_process_done(sk, skb, gfp);
-+
-+err:
-+	return quic_packet_process_error(sk, skb, err);
- }
- 
- int quic_packet_process(struct sock *sk, struct sk_buff *skb, gfp_t gfp)
-diff --git a/net/quic/packet.h b/net/quic/packet.h
-index 76117964cdf2..6e257dab0ff2 100644
---- a/net/quic/packet.h
-+++ b/net/quic/packet.h
-@@ -112,6 +112,7 @@ int quic_packet_config(struct sock *sk, u8 level, u8 path);
- 
- int quic_packet_create_and_xmit(struct sock *sk, gfp_t gfp);
- void quic_packet_flush_txq(struct sock *sk);
-+void quic_packet_flush_rxq(struct sock *sk);
- int quic_packet_route(struct sock *sk);
- 
- void quic_packet_mss_update(struct sock *sk, u32 mss);
-diff --git a/net/quic/path.h b/net/quic/path.h
-index 1b20419a3975..4a07db9450f2 100644
---- a/net/quic/path.h
-+++ b/net/quic/path.h
-@@ -98,6 +98,7 @@ struct quic_path_group {
- 	u32 keepalive_interval; /* Time interval to maintain path liveness */
- 
- 	u8 ecn_probes;  /* ECN probe counter */
-+	u8 serv_scid:1; /* Server SCID adopted as DCID from first Initial */
- 	u8 validated:1; /* Path validated with PATH_RESPONSE */
- 	u8 blocked:1;   /* Blocked by anti-amplification limit */
- 	u8 version:1;   /* Version negotiation performed */
-diff --git a/net/quic/socket.c b/net/quic/socket.c
-index 6a99e6ed4d79..a19157204070 100644
---- a/net/quic/socket.c
-+++ b/net/quic/socket.c
-@@ -636,6 +636,10 @@ static void quic_release_cb(struct sock *sk)
- 		quic_packet_flush_txq(sk);
- 		__sock_put(sk);
- 	}
-+	if (flags & QUIC_F_RXQ_DEFERRED) {
-+		quic_packet_flush_rxq(sk);
-+		__sock_put(sk);
-+	}
- }
- 
- static int quic_disconnect(struct sock *sk, int flags)
-diff --git a/net/quic/socket.h b/net/quic/socket.h
-index 57cd974ce0ca..6e2a57b45f82 100644
---- a/net/quic/socket.h
-+++ b/net/quic/socket.h
-@@ -46,6 +46,7 @@ enum quic_tsq_enum {
- 	QUIC_PMTU_DEFERRED,
- 	QUIC_PACE_DEFERRED,
- 	QUIC_TXQ_DEFERRED,
-+	QUIC_RXQ_DEFERRED,
- };
- 
- enum quic_tsq_flags {
-@@ -56,6 +57,7 @@ enum quic_tsq_flags {
- 	QUIC_F_PMTU_DEFERRED		= BIT(QUIC_PMTU_DEFERRED),
- 	QUIC_F_PACE_DEFERRED		= BIT(QUIC_PACE_DEFERRED),
- 	QUIC_F_TXQ_DEFERRED		= BIT(QUIC_TXQ_DEFERRED),
-+	QUIC_F_RXQ_DEFERRED		= BIT(QUIC_RXQ_DEFERRED),
- };
- 
- #define QUIC_DEFERRED_ALL (QUIC_F_MTU_REDUCED_DEFERRED |	\
-@@ -64,7 +66,8 @@ enum quic_tsq_flags {
- 			   QUIC_F_PATH_DEFERRED |		\
- 			   QUIC_F_PMTU_DEFERRED |		\
- 			   QUIC_F_PACE_DEFERRED |		\
--			   QUIC_F_TXQ_DEFERRED)
-+			   QUIC_F_TXQ_DEFERRED |		\
-+			   QUIC_F_RXQ_DEFERRED)
- 
- struct quic_request_sock {
- 	struct list_head	list;
-diff --git a/net/quic/timer.c b/net/quic/timer.c
-index be47664622b2..24aed1590cf7 100644
---- a/net/quic/timer.c
-+++ b/net/quic/timer.c
-@@ -33,6 +33,34 @@ static void quic_timer_timeout(struct quic_timer *t, int type, int defer_bit,
- 
- void quic_timer_sack_handler(struct sock *sk)
- {
-+	struct quic_pnspace *space = quic_pnspace(sk, QUIC_CRYPTO_APP);
-+	struct quic_inqueue *inq = quic_inq(sk);
-+	struct quic_connection_close c = {};
-+	gfp_t gfp = GFP_ATOMIC;
-+
-+	if (quic_is_closed(sk))
-+		return;
-+
-+	if (inq->sack_flag == QUIC_SACK_FLAG_NONE) {
-+		/* Idle timer expired, close the connection. */
-+		quic_inq_event_recv(sk, QUIC_EVENT_CONNECTION_CLOSE, &c,
-+				    sizeof(c), gfp);
-+		quic_set_state(sk, QUIC_SS_CLOSED);
-+
-+		pr_debug("%s: idle timeout\n", __func__);
-+		return;
-+	}
-+
-+	if (inq->sack_flag == QUIC_SACK_FLAG_APP && space->sack_pending) {
-+		space->need_sack = 1; /* Request APP-level ACK. */
-+		space->sack_path = 0; /* Send ACK on active path. */
-+		space->sack_pending = 0;
-+	}
-+
-+	/* Transmit queued frames, including ACKs. */
-+	quic_outq_transmit(sk, gfp);
-+	inq->sack_flag = QUIC_SACK_FLAG_NONE; /* Start as idle timer. */
-+	quic_timer_start(sk, QUIC_TIMER_IDLE, inq->timeout);
- }
- 
- static void quic_timer_sack_timeout(struct timer_list *t)
 -- 
 2.47.1
 
