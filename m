@@ -1,57 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197086;
-	b=2q3RJbRpvDeS8WcpPrq2FGWpwrdVUy3qw39iOhD9KUsy2hee9mIdqTectYLik4Ppv/fX
-	 FGomkyDLNfIPKwaXG7BV/EJxtPjnMrLoDGvPJoeNZPg23Fd7PjIwe4Aj1xpI4SEupCNZP
-	 AAghnQBZTuCzsQBpoyjP6Zwy+9FG7KOv3oIlxVUgTpzInQtDq1pBUeqZ9N9EgEvR1A82a
-	 gOR/KBVXsJ7wUdNWLumTOtH4wugGZL2IbRNrFnChw9JW+9x2Z7xdv/uFiJZrndRirt3QV
-	 gk33PKLcDaMLsTsorTPAjuTCpu2gDZ8Ktn5XucUAq4OcumREIcJHjWSYXy9JXqKFdYg==
+	t=1797197138;
+	b=xtlVwNOtSuxBeaCY7CVQg1tHW/nW1VXz04dzuFoEXRswy3+dAWRRuj8u7zCUoJ8rND8l
+	 fFQqXO05peZJR4jkPcoz0TfrdeaXzZgwHl4mMxbPOLds8mCijiz4MGcdbfnkFVyJrrLjd
+	 tuPdwT5N9SvF/cOTSgRmpEbtcY17di1nMhw9I7STR6C88c1f0IzlVNjTSNaHSUYKwbljr
+	 LJ5FRXH+Q8itzjxNEOUOtNMq4c4Yfz45nufxCOkE0uPELflXhZ45lLYFhrJyifT/re9/Y
+	 k74ecUarI9AJn4Fd3tKNpMFHNeKFjcXxClcrNUZ2OzJK8tmyjX65LWzhPeoMN1TNYYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197086;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2cP6mDb2qX+0E++IBDEkanY8g52JJmgfKYqPx068cf8=;
-	b=FJWW5H3+7UH8C3tWeRsnY/wZ+fZU3MH0TU8gdX/oLOOBry0JeMJ51Wj8BdR15zTro9yX
-	 Y4DWlLqKdyCuSs73Ydk89EZMYEk/VbriSLC9LK9qOJWMwNWY6qwPkbhBHqMmj6ZELTmaN
-	 KQd5g6XEp/VdWOVUQfklz0Lvarpr3aR6vdqd8PQzFfXp9cP31kseFj6/rGmkEDxX5nDVA
-	 ErNhaWzXlzDEZQJ6ivNJy9M4PmgiV/IHbSA+XXyT0LlwIQv2A7ibiOkGWv6QfkUFCjdxF
-	 ef27RYsP+a5Miq2ItCgtBU0yQQD1A/GIKtas3G+3zeRaOqRqnGhY8eWU6q713o894IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197138;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	b=2RB11W76BknuJcKwmhczR9KfLAcxDrCsFwVWdY5pGSMfERUWSoW1bNSU97YxlTGS6Eol
+	 c5wLiYOHe5hV8uMhBoRvcNHb5FsOBjQJ4MBuLu3IhSD3Df+6h8oa7V/sBeRJPAutOH3UR
+	 EcxqjcngAUBbvw3WtFJ0gempI0sWsTvQA5JpfMQxSI/RU59LdV/MaBuulBv7YBOm4WyH8
+	 KFxKpPsiY1nz9ZtMCkr+uNvOOUeXMhEbNj7vuYaZs8xhLMgaj8UijlXzNu2UjwAV2DUmZ
+	 BlnDYylqfUcgcMiPqieuIjHH1tRNP4i8GTRl8DsegAdHV+w4aE+fcLWoG3ZZX6NnEUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er6DiHbP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1YN/Uq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129EF606A31D
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 21:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 75633606A327;
+	Sun, 13 Dec 2026 21:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er6DiHbP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6BE1F00936;
-	Sun, 13 Dec 2026 21:24:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1YN/Uq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95E941F00936;
+	Sun, 13 Dec 2026 21:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197085;
-	bh=2cP6mDb2qX+0E++IBDEkanY8g52JJmgfKYqPx068cf8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Er6DiHbPqKvraLsCH3w2j6vyyB8CcBzurd0S+UavMC/jP1S8m+MyboCW1KmUDL8Av
-	 9exY9hyx73VtSifswT35Fr//QLZdzFbvF9DuU+phhaQAugG6Qz8LH1Eb6HxsG8l84N
-	 y/s5/EO6soPczN1YEQp1YaIDQPlIJgb3mK0lDhqyrtk9W6+QN69oyxkaKAH25BOT51
-	 ORlxWyDLRLW9aygetKBLijROdV8VLBQgIwBx7pxJiHdSKSGIVjw0uU8p46V/LCbBsl
-	 AT+sWETmMk2rw0Am9D4DhyE5cl0266ec5LmO089L40hvbkM+2ipBRograID0lrWYZf
-	 XuloIsNgSm9nw==
-Message-ID: <sashiko-outbox-267277@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] smb: client: flush dirty pages on writable
- handle release
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Graham" <petegeeg@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261213210826.0845c072c1ea52d5@gmail.com>
-References: <20261213210826.8512c0d642c0a504@gmail.com>
- <20261213210826.0845c072c1ea52d5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797197138;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AT1YN/Uq/QeAsfhgQLRpPiQkd/nkH13ztGvLVB8NK9y6ywUkALRfQSLtrtJsF/d1u
+	 oW0157+v+XRIx0+UC+XrzxvBaQJ0KDPIeNY3rp0+rXHGu1qBNbQQerZOodQ/u53MSC
+	 lkjGf/k/RaREd/OjxcbKIcyS5DxnUYoMNs+HS/vlGaeuli9Akk1M9flj7UOwumFP3w
+	 rzk3vkiH2/FbNmtNN6ValWAHY3qMZjJzHWYbechLkJPCSzL0OiROnilj1Ai2azLGet
+	 +yFmkgJJsX8/bVT+CLnSEC3xjyKqdBywUnPf8FDY/7ZfVSJoIsH2f0Coc82W6MM1uN
+	 o6GGi0pXvGl9w==
+Date: Sun, 13 Dec 2026 23:23:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ax8M1BdQYIepnxeh@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <ax3ZG8D_fQjmP_ui@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,137 +89,36 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:24:45 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax3ZG8D_fQjmP_ui@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] smb: client: cifs_close() hangs unkillably in do_exit() under
-  PF_EXITING
-- [High] smb: client: cifs_close() sleeps unkillably in WB_SYNC_ALL
-  writeback
-- [High] smb: client: cifs_close() PF_KTHREAD flush can stall
-  delayed_fput_work
-- [Medium] smb: client: cifs_close() skips writeback start on pending
-  fatal signal
-- [Medium] smb: client: O(N) unmarked XArray scan under rcu_read_lock in
-  cifs_close()
-- [Medium] smb: client: unconditional full-inode writeback in
-  cifs_close()
---
+On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> > When an LKM unregisters a key type, the garbage collector makes multiple
+> > passes over the serial tree for collecting live keys of that type, changes
+> > their type to key_type_dead and destroy the payloads.
+> > 
+> > Let  keys and keyring restrictions pin the module that provides their key
+> > type until the garbage collector releases them. This removes the need for
+> > key_type_dead and its multi-pass teardown. The user-visible change is that
+> > rmmod fails while keys or restrictions still pin to the module.
+> > 
+> > Subsystems caching their keys need to release them before module unload.
+> > For keys that can outlive their users, move the key type into a disjoint
+> > LKM so that the keys do not pin the client module. Reviews of the
+> > individual subsystem changes would be particularly helpful.
+> 
+> I went through Sashiko issues and they are mostly. I'll update this
+> probably couple of weeks from now.
+> 
+> No need for separate review better to fix those issues first. It's
+> important this is now rebased and they are visible (and totally
+> fixable).
 
-commit 7325e16ed3fc426c09f6bc42a5cd3fae33cc981d
-Author: Peter Graham <petegeeg@gmail.com>
+I got the issues fixed I think. Surpsingly much had happened since last
+rebase and this caused many mishaps but there were also mistakes of my
+very own. I think I'll send an update after I have cross-checked the
+issues one more time.
 
-smb: client: flush dirty pages on writable handle release
-
-This commit flushes dirty pages in cifs_close() before releasing or
-deferring a writable file handle, using filemap_flush() for kernel threads
-and filemap_fdatawrite() with a killable wait otherwise.
-
-> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-> index 2cc54cc155562..9cbedb9b6795f 100644
-> --- a/fs/smb/client/file.c
-> +++ b/fs/smb/client/file.c
-
-[ ... ]
-
-> @@ -1990,6 +1992,18 @@ int cifs_close(struct inode *inode, struct file *f=
-ile)
->  	struct cifs_deferred_close *dclose;
->  	struct cifs_tcon *tcon;
-> =20
-> +	if (file->private_data && (file->f_mode & FMODE_WRITE) &&
-
-[Severity: Medium]
-Should this flush be skipped when cfile->count > 1 or another writable
-handle remains on cinode->openFileList?
-
-cifs_open() reuses cached writable handles, so _cifsFileInfo_put() often
-only decrements cfile->count without closing the server handle.  Flushing
-here forces full-inode WB_SYNC_ALL writeback and serializes closers on
-NETFS_ICTX_WB_LOCK even while a writable handle remains open.
-
-> +	    !fatal_signal_pending(current) &&
-
-[Severity: Medium]
-Can !fatal_signal_pending(current) on the outer if skip starting writeback
-altogether instead of only skipping the wait as in cifs_flush()?
-
-When a task receives SIGKILL after munmap() or close(), get_signal() runs
-task_work_run() -> ____fput() -> cifs_close() while SIGKILL is still
-pending.  Skipping filemap_fdatawrite() drops the last writable handle
-and leaves dirty MAP_SHARED pages to fail with -EBADF on a healthy server.
-
-cifs_prepare_write() already handles dying tasks by deferring subrequests
-to cifs_writeback_wq with req->cfile pinned, so guarding only
-cifs_wait_writeback_killable() would avoid stranding dirty pages and match
-the commit message.
-
-> +	    filemap_range_needs_writeback(inode->i_mapping, 0, LLONG_MAX)) {
-
-[Severity: Medium]
-Can filemap_range_needs_writeback() over (0, LLONG_MAX) trigger an O(N)
-scan of clean cached folios under rcu_read_lock()?
-
-Whenever either root tag is set, filemap_range_needs_writeback() calls
-filemap_range_has_writeback(), which walks every leading clean folio from
-index 0 without cond_resched().  On large files with dirty pages near the
-tail, every writable close pays that linear scan inside rcu_read_lock().
-
-For the full mapping, checking mapping_tagged() for PAGECACHE_TAG_DIRTY
-or PAGECACHE_TAG_WRITEBACK directly gives the same answer in O(1).
-
-> +		if (current->flags & PF_KTHREAD) {
-> +			filemap_flush(inode->i_mapping);
-
-[Severity: High]
-Can filemap_flush() still stall delayed_fput_work on a hung mount?
-
-WB_SYNC_NONE only skips waiting for writeback completion; submission
-still runs synchronously in the kworker and can block in folio_lock()
-(writeback_get_folio()), smb2_wait_mtu_credits() when credits <=3D 0 before
-CifsNeedReconnect, or cifs_call_async() on cifs_server_lock() and send.
-
-On SMB1 hard mounts, cifs_async_writev() -> small_smb_init() also blocks
-indefinitely in cifs_reconnect_tcon().  Because delayed_fput() drains
-delayed_fput_list serially in one global work item, stalling here blocks
-deferred file teardown system-wide.
-
-> +		} else {
-> +			filemap_fdatawrite(inode->i_mapping);
-
-[Severity: High]
-Does filemap_fdatawrite() enter unkillable D-state sleeps before
-cifs_wait_writeback_killable() is ever reached?
-
-filemap_fdatawrite() uses WB_SYNC_ALL, so when writeback is already in
-flight, netfs_writepages() -> netfs_wb_begin_wait() sleeps in
-TASK_UNINTERRUPTIBLE until it completes.  folio_prepare_writeback() also
-calls unkillable folio_wait_writeback() on dirty folios under writeback.
-
-On a hard mount to an unreachable server, a task calling munmap() or
-close() while writeback is active hangs in unkillable D state and ignores
-SIGKILL.
-
-> +			cifs_wait_writeback_killable(inode->i_mapping, 0,
-> +						     LLONG_MAX);
-> +		}
-> +	}
-
-[Severity: High]
-Will a killed or exiting process still hang unkillably here during
-do_exit()?
-
-do_exit() calls exit_signals() before exit_mm(), exit_files(), and
-exit_task_work().  exit_signals() sets PF_EXITING and drains
-tsk->pending.signal, so fatal_signal_pending(current) is always false
-when exit_task_work() runs ____fput() -> cifs_close().
-
-Because wants_signal() rejects new signals once PF_EXITING is set, no
-subsequent SIGKILL can wake folio_wait_writeback_killable().  A task
-holding dirty MAP_SHARED pages on a hard mount to an unreachable server
-then hangs permanently in D state inside do_exit().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213210826.8512=
-c0d642c0a504@gmail.com?part=3D1
+Br, Jarkko
