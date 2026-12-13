@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202890;
-	b=zH1rMep36vD8hs9k4u9ObWM96IezfDlgxiscIltn7Qu2vK/a1j/szh/iHPb3hCRRbzL0
-	 jRnR6OoLGyeOB+0FGhEeVZ+i+WrfRllaolWB/82SoR5pJTVoYOpG9cyomoudh46C2JMQv
-	 XOK66LwzBHCev5IKXAoHqPpVaboC2iT3aKnUz07l8ifoZ601qTg1AQaQGwO0WmIfdnue1
-	 rY92i64Ni3X7tF7lmBwWQP8/n/6SKzCp00EFuEJYNRooWu40r+5NPy0ARlD+oRGuvLkd3
-	 n01azbqbiCYJxAzHxjhpbaxoI2CBvvWB+eARNXWzbe2X3poads1ktLB6S6uizyaucLw==
+	t=1797202899;
+	b=Uh1eoyo+piX5CHvWiR+xzsw8ykLSsedjyppeHrNNfonf6LAor0UN4ZRqOf9smVzNHZMT
+	 bleqrYyOfiEbp1l8Fc+xd07iO6W34EkTgtql5SdvWNrG5CGrxgSzPEmXCRvr3C74Uu8Jm
+	 EH7Lt1h17BqOXtgnR+W8ZwJ3TyQRuphQD8G8VRkQ3wwOQi/U3xJxIyZ64Z+OqdO+d3p+W
+	 5o89hHV+1QWb52/dgTJeynxoNAYagtZQhmG9gy6I0/2ClnquT1oPdZGZKs4E3zedlJAMj
+	 RjYKh/V3VeMrrt6653Igwf3ajto1biasBzrz5ADZJ/sLq+X/VL4yY7AuuAleE4oj+Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202899;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RO9sighrOgSX2B8sje8GP07N71RzygBs0MplekC/1Gc=;
-	b=kiS3QdhbkPib3ckiqScPpgc4fbJvWpnN/ib+xtBZURTeyOfaVb0XoQGML7+7iWf9PkSc
-	 1RVEdAhY7vsTec5KmvfoztQpS3f0RduUqq5mCeOB/yrb0TEexMKNL4eMbAik0wwJiXjgt
-	 NWnZkZpiaW0cNhDGYbGkddD2moIaPASoyVGhyjZR0VN8t36B9dTEniwXlsAnCOVRAH0KV
-	 n1DVzG2W35e6BVUT7h2H8oAU7wSIR6qcpq6/d7qHwe6SmvRjp/hgo28UAqEAHQGX4EVGE
-	 1xu38iiTcNejeuoVOhTGSSkyknJClya1QWLiNXaEAt81oVMNlZ5BHmWaWkTU2wQ1dlw==
+	bh=n+VI+SB73XDFJSXaA25IWuS5gIVYYEKkrJEqL6DlR4g=;
+	b=s9R9TvqL5tNMGGi4N2eKos7kNQmBTYaeFW3vC34sziTTazpamrtVj/u/fLbNrLi4JorO
+	 dHSn7n+iT9q0fPk11ILvYtYoJgNencGK6lQ+QznCyNRhT0SwUgrwY7mPTzHvuogkFFTwD
+	 3fBSC0Pc6RmPlOS6RRTbzPbGqvQIV70RkGW2axDDyoz8iEMen3tVd8BFMqofc5J4qp8Eo
+	 nyQMenwwVHKqknSjC2xdP5PgD8+tpDsqp37L20m+4uNPVjFCnhJCojLaIDF9+jwzWmZRm
+	 sAXeaJwQIppW/G8gtWSRvIEqbEDj+k+51ggrVmwyfigguzZyYYOV8NDUn054OR6PncQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8M5ILld;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBkyVaNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E39A606A31D;
-	Sun, 13 Dec 2026 23:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F48606A330;
+	Sun, 13 Dec 2026 23:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8M5ILld
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38AA1F01565;
-	Sun, 13 Dec 2026 23:01:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBkyVaNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138671F01562;
+	Sun, 13 Dec 2026 23:01:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202889;
-	bh=RO9sighrOgSX2B8sje8GP07N71RzygBs0MplekC/1Gc=;
+	s=k20260515; t=1797202898;
+	bh=n+VI+SB73XDFJSXaA25IWuS5gIVYYEKkrJEqL6DlR4g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B8M5ILld1WdcsFPQgGwEGePipqRwe/y+cqYk3k4kfGFcAJLH6INX9za1+lbYW5Unx
-	 0hFyl1nm39qRUK7lynbvmaH4mNeRyxUXjJ0DxA2bgvkOUbSsgXTzDG7ux0XQdMlQUc
-	 Fx/kX1oPi87zSoTsaAlGpiCo8duztSF5EAwDpFR34L2XCxiybKtS8GJSiXqlaOjwab
-	 sxOhZfC1ZoNZCI3dmCByghYgQSuiQxneTbO787xM4dNv2vvz/lBxRbfURh/Kzfh3HL
-	 xB+Ix3ffsVT91dh/NPiZUSjLyd1IAOMpb4QEChbHztjwtRQRSWRHjbJPaDJxU8kqU9
-	 FYBMmI1fAliJg==
-Message-ID: <sashiko-outbox-267404@kernel.org>
+	b=fBkyVaNnmhsLlOh208zymn79FZH/u8RF0ML+Wb3ExVYGW9arhowrTl6aKJ9t1T2Bk
+	 aUitqfBuf17wRIcOFOKsbsV5rddn3AM7rRbJWfBud7M0BFjL91Hmcm38ercAWGR9Zp
+	 McM3Tr5MpQdEkPh6BgWKNFu5UcHBzzHPORSFM0n729sPtE1AiX3/HCF9R5zac1LkK6
+	 b8YBX+H2HVgeNYSZhGGUWVNeWTSfz1OqAYmE18EA9QUPl5GuBU6GqtQuio9CbwBbAe
+	 ELqyS7JaCDTw2estvIpNroXeySbMvHSHOe4oiZR1bBdVZNR3kjPKfcWOSqCsnvgvBD
+	 +Y7osW7AHicBw==
+Message-ID: <sashiko-outbox-267408@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/14] nvme-keyring: Move the PSK key type into a
- separate module
+Subject: Re: [PATCH v8 14/14] KEYS: Remove key_type_dead
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -66,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Myklebust" <trondmy@kernel.org>, "Vasily Gorbik" <gor@linux.ibm.com>, "Willem
  de Bruijn" <willemb@google.com>, "Chuck Lever" <cel@kernel.org>, "Jeff
  Layton" <jlayton@kernel.org>
-In-Reply-To: <20261212225653.4053928-11-jarkko@kernel.org>
+In-Reply-To: <20261212225653.4053928-15-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
- <20261212225653.4053928-11-jarkko@kernel.org>
+ <20261212225653.4053928-15-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -80,99 +79,126 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:01:27 +0000
+Date: Sun, 13 Dec 2026 23:01:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] nvme-keyring: nvme_keyring_exit() races with deferred
-  keyring_index_free_work()
-- [Low] nvme-keyring: dead if (ret) guard skips key_gc_flush() in
-  nvme_keyring_exit()
-- [Low] nvme-keyring: unused keyctl.h and user-type.h includes in
-  keyring.c
+- [High] keys: UAF on module init unwind after removing key_type_dead
+- [Low] keys: stale Dead flag and restriction docs in core.rst
 --
 
-commit 9ce57d329cdc6fd8e416e9d132260b2fbe8935ae
+commit 8453250ca2b4619d5cad07108d9c6cc9a4ad0b8c
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-nvme-keyring: Move the PSK key type into a separate module
+KEYS: Remove key_type_dead
 
-This commit splits nvme_tls_psk_key_type out of nvme-keyring.ko into a
-separate nvme-psk-key.ko module and clears and flushes the .nvme keyring
-on nvme-keyring module exit.
+This patch removes key_type_dead, KEY_FLAG_DEAD, and the dead-keytype
+reaping paths from the key garbage collector, relying on module pinning
+by live keys and keyring restrictions instead.
 
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 87cb51e1f5a7f..62f9a1be11de6 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-> @@ -4,8 +4,8 @@
->   */
-> =20
->  #include <linux/module.h>
-> -#include <linux/seq_file.h>
->  #include <linux/key-type.h>
-> +#include <linux/keyctl.h>
->  #include <keys/user-type.h>
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/securit=
+y/keys/core.rst
+> index a60b2f725a0b3..d21c178a51ae2 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+[ ... ]
+> @@ -1289,9 +1285,9 @@ payload contents" for more information.
+>      the function that will be called each time an attempt is made to lin=
+k a
+>      key into the new keyring.  The structure may also contain a key poin=
+ter
+>      and an associated key type.  The function is called to check whether=
+ a key
+> -    may be added into the keyring or not.  The key type is used by the g=
+arbage
+> -    collector to clean up function or data pointers in this structure if=
+ the
+> -    given key type is unregistered.  Callers of key_create_or_update() w=
+ithin
+> +    may be added into the keyring or not.  If an associated key type is =
+set, its
+> +    owning module is pinned for the lifetime of the restriction.  Caller=
+s of
+> +    key_create_or_update() within
 
 [Severity: Low]
-Are linux/keyctl.h and keys/user-type.h needed here?  Nothing in
-keyring.c uses symbols from linux/keyctl.h, and moving
-nvme_tls_psk_key_type to psk_key.c leaves keys/user-type.h unused as
-well.
+Should the other two references to dead keys and unregistered restriction
+key types in Documentation/security/keys/core.rst be updated as well?
+
+The /proc/keys flags table still lists "D  Dead" even though
+KEY_FLAG_DEAD was removed and proc_keys_show() now unconditionally prints
+'-' in that column.  The KEYCTL_RESTRICT_KEYRING section also still
+states that unregistering the requested key type blocks adding further
+keys, which contradicts the module-pinning behavior documented here.
 
 [ ... ]
 
->  static void __exit nvme_keyring_exit(void)
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index a6ac676da4bd4..d3b73ebbfedee 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
+[ ... ]
+> @@ -1371,18 +1305,19 @@ EXPORT_SYMBOL(__register_key_type);
+>   * unregister_key_type - Unregister a type of key.
+>   * @ktype: The key type.
+>   *
+> - * Unregister a key type and mark all the extant keys of this type as de=
+ad.
+> - * Those keys of this type are then destroyed to get rid of their payloa=
+ds and
+> - * they and their links will be garbage collected as soon as possible.
+> + * Unregister a key type.
+>   */
+>  void unregister_key_type(struct key_type *ktype)
 >  {
-> -	unregister_key_type(&nvme_tls_psk_key_type);
-> +	int ret;
+> +	/* GC drops the module reference before decrementing nr_keys. */
+> +	if (atomic_read_acquire(&ktype->nr_keys))
+> +		synchronize_rcu();
 > +
-> +	ret =3D keyring_clear(nvme_keyring);
->  	key_revoke(nvme_keyring);
->  	key_put(nvme_keyring);
-> +	if (ret)
-> +		key_gc_flush(&key_type_keyring);
-
-[Severity: Low]
-Can key_gc_flush(&key_type_keyring) ever run behind this check?
-
-nvme_keyring is allocated via keyring_alloc() so its type is always
-&key_type_keyring, and keyring_clear() only returns non-zero (-ENOTDIR)
-when keyring->type !=3D &key_type_keyring.  That makes ret always 0,
-leaving nvme_keyring (and any sub-keyring linked into it holding PSK
-keys) un-flushed on module exit.
-
-> +	key_gc_flush(&nvme_tls_psk_key_type);
+>  	down_write(&key_types_sem);
+> +	WARN_ON_ONCE(atomic_read(&ktype->nr_keys));
+>  	list_del_init(&ktype->link);
+> -	downgrade_write(&key_types_sem);
+> -	key_gc_keytype(ktype);
+>  	pr_notice("Key type %s unregistered\n", ktype->name);
+> -	up_read(&key_types_sem);
+> +	up_write(&key_types_sem);
 >  }
+>  EXPORT_SYMBOL(unregister_key_type);
 
-[Severity: Medium]
-Can key_gc_flush(&nvme_tls_psk_key_type) return before the PSK keys
-unlinked from .nvme are actually put and reaped?
+[Severity: High]
+Can unregister_key_type() leave live or GC-pending keys pointing to a
+freed struct key_type and module when a module_init() fails and unwinds?
 
-keyring_clear() frees the keyring index via queue_rcu_work(system_dfl_wq,
-&index->rcu_work).  key_gc_flush() only calls rcu_barrier() before
-checking type->gc_pending, which guarantees the RCU callback queued the
-work item on system_dfl_wq but not that the worker has executed it:
+During do_init_module(), module_is_live() is true for MODULE_STATE_COMING,
+so try_module_get() in key_alloc() succeeds once register_key_type() runs.
+If a later init step fails (e.g. nfsiod_start() in init_nfs_fs()),
+do_init_module() ignores mod->refcnt and calls free_module():
 
-CPU0 (rmmod nvme-keyring)         kworker (system_dfl_wq)
-nvme_keyring_exit()
-  keyring_clear(nvme_keyring)
-    keyring_index_free()
-      queue_rcu_work(...)
-  key_gc_flush(&nvme_tls_psk_key_type)
-    rcu_barrier()
-      ... rcu_work_rcufn() queues work
-    atomic_read(&type->gc_pending)  <-- still 0, returns early
-                                  keyring_index_free_work()
-                                    __keyring_index_free()
-                                      key_put(psk_key)
+CPU0 (modprobe)                     CPU1 (unprivileged user / kworker)
+do_init_module() [MODULE_STATE_COMING]
+  init_nfs_fs()
+    nfs_register_key_type()
+                                    add_key() -> key_alloc()
+                                      try_module_get(type->owner) [succeeds]
+    nfsiod_start() -> error
+    nfs_unregister_key_type()
+      unregister_key_type()
+        WARN_ON_ONCE(nr_keys)
+        list_del_init(&ktype->link)
+  free_module(mod)
+                                    key_gc_unused_keys()
+                                      type->destroy(key)  <-- use-after-free
 
-Once PSK keys pin nvme-psk-key.ko, unloading nvme-keyring.ko immediately
-followed by unloading nvme-psk-key.ko (such as modprobe -r nvme-keyring)
-can race with the pending work item and fail with -EBUSY.  Flushing
-system_dfl_wq after rcu_barrier() in key_gc_flush() would close this
-window.
+Any later access via /proc/keys, keyctl(), or key_gc_unused_keys() then
+jumps into freed module text and writes to freed nr_keys, gc_pending, and
+mod->refcnt fields.
+
+In addition, unregister_key_type() checks nr_keys and calls
+synchronize_rcu() before taking key_types_sem and unlinking ktype, so a
+concurrent key_alloc() can still succeed before the write lock is
+acquired; it also does not flush GC-pending keys on key_gc_wq.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212225653.4053=
-928-1-jarkko@kernel.org?part=3D10
+928-1-jarkko@kernel.org?part=3D14
