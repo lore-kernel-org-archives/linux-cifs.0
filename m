@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797130524;
-	b=mAVa23GrK9qnHpnO6t/tsJjDUqAvnNVOndQXh/rBi4iXCkrKFng7e9E04/+QaixtnzxD
-	 YDHWQ8poBzBsLZEvsz2kIka0SIGwMpr2NhJlSAop1eCDa8sFAtNQpEEEHV74dg3QzZK67
-	 4ykHtZk0tOAvTrjYm7+06tf9O0h86wrUA/t/beqRVh3shHxXiGuaFFiBowidNA/C05U5k
-	 x8bR1+6Fl45mq8kThsDnxXpL3BrZfO6UWL1dsAz9+t6hVHifpOMaJTLPoC0Xl0mM1TNvy
-	 002LjDMoq/mqG2Ed6gKL5J1R+KAn2ZjzzTxJgXslwX4EECQTtHGyDv9vTXYT4AVj5rg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797130524;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=diT4yxmP2JLIFgyefXNJvMcRcAYZTktPddMIxlSqfHM=;
-	b=vKr/SjVUd3SLAJWkoaWmf4XvvC1IPq88xvoDte8mit97NMIrDbLjzwnnev7kwD0fRvkG
-	 5XavVjiG0T9ngGjClUoUeCLspKx6OvF1dAqVCDh572Cynvb8b/ML6IfTSG23C0vHNB7hR
-	 p/wm8VxKpUvB0servny4q2cafBUN+NxI78E6Fts3i4EmzyD80xtOMuIRGc6iEsBO0FQ7I
-	 f5zo1U8zgqkEWUGqK2/NCwDDDqgKshRMq8eo+3LxJanXlevCgTD9g+ID/ioVl5059zjO1
-	 TFRPXRVG8gfAlRI/JQ8czG2YK3AdDZ0GwroRE43ks8TKhntldj4KBhbAXzkJspD3gmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/O3+eNw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797139002;
+	b=WJyW82L32PB/K/IXdX28M5tCBeQA3eMSwGcyrHthL+N8H8/MHAVigfbxxtJUNybxYVdb
+	 NywxCwvYQS+11+r5Z1t9HshWul+9WDleopYRV0DtBsE9ZVgZoDVzH8xRAvutf7bSxmRc4
+	 qGv9EbGIWzXeFmG2Yl37CrRZLLuA15VLcHkJnbJDQSusQplbtrN09jflWHKCRZ3sDY5oz
+	 zh3mTmtMPIT8hVsnfb0NsOr/MONK2ZikiS+1XYWC8FeH4xxw3QiCahQY2AcHJ9cQXb8KC
+	 jxqAE6RybZ+oz8qZJt/y63z2VeMcOzdzquolNYl3kiRjAo1rhpjK5RVFoMHAXssCFrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797139002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ecKMRxuh5EnCcP/6gwQQce1HfUimzGOZjKeki+Ihd18=;
+	b=IQiFt2ZWutAB+0rTBxazfE3sdQarZgOb3I17WLxkKcj23qEYQ5q6ujkRlf1OCuiXXTNt
+	 Ec5s8nAEGclECIRfU4lCUG39Jn4OyBHtNFln9H4KVZ/knyTs5eu3pQwS+NmwSJ6aV1Y0H
+	 3k7Nt0BJCWV2B/8tg9aByYkNFwKD2ed5x7IxiW5HugCgndFi48+Rpl4WZWupo/r+9SL8Z
+	 MviMi4YOkDdxd//S5MTZDSmM5akNE8YmdhbazbXBBLcqETHiQq5S8qI9+aV79oh3mw+QS
+	 5mGRKCFSJdKV3vmvWy5yZSpbMaAUbAMqMPqVtHF3dmbm7Pef73hIjy74v2XYDZdg3Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0JPWsUJq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA98606A31D
-	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 02:55:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA2C606A31D
+	for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 05:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/O3+eNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44DF51F00936;
-	Sun, 13 Dec 2026 02:55:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797130524;
-	bh=diT4yxmP2JLIFgyefXNJvMcRcAYZTktPddMIxlSqfHM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n/O3+eNwnxk/1Sg7vXx1EtwtFV9JoF7pgytJ7+aMpjOPpLgFnmUrfM0EzcsLmHvHz
-	 Sko+1fBXo0dTivpXvQa66xso4qNnzkCKK3R9ghOMoqg18J/2ikLhT+z3UTMs6RYPGJ
-	 RPty5HFdLx6uwqkr8Z5BYbGe23Te5kjgbyz8fCcLwtG9clAE+coFVe/XRdHQNBXcS0
-	 DlRs/zavGDIiwW7HylKGLkTpG52bKQ18TK0eG7VxaXdRQoJfSGuWijFUmt5ammcFij
-	 NdcKNQbp7zP8xBsz0Ztv6YRwn2Louh4+VXQy3XfN5ZZQTRCxlX3Cw6ntN69Q+n2sKM
-	 elpdWnWM9pApw==
-Message-ID: <sashiko-outbox-266242@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: act on a pending mapping invalidation
- before caching on open
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Graham" <petegeeg@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261213022640.22ab5b4477977644@gmail.com>
-References: <20261213022640.22ab5b4477977644@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0JPWsUJq
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0414c1062so12542495ad.2
+        for <linux-cifs@vger.kernel.org>; Sat, 12 Dec 2026 21:16:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797139001; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UzeIKP9bXNi72s6jlGm/G66tdGXiPNWgcSgKwqJU+0LV+ZbThid+M+tdvUmRDDUso3
+         oi/ItAQzyv5A2//5kU2LtsuKvmVnPTdkuCrL2Wd/na/d/dQJp4s4duqmi+qngjejraxJ
+         0kZ8FlEXpfE6UQn6Bi8Jr35jE5wbVKJGC2VmDbPG/DWoPC0iGhLk4TrQ9AFF614qbukl
+         557iAe7kC7mazTSPxSEgbxSH8iS6tGnqYxc7e5fecyeQU9Q2IG7GBl3k0mpfgE/qY41/
+         WcYRrmG4dy9QQJeuMXvAj2ZGHxHAmKgEE2zmZUWscP6CIcaJe/rnpZj7Yx8E3DZIJ86N
+         k7PA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ecKMRxuh5EnCcP/6gwQQce1HfUimzGOZjKeki+Ihd18=;
+        fh=kyUmBcJ43F75fJPuhUaVBi2dkWfF0h8hp0kZyHPjDU0=;
+        b=L4d5qbP7b5snuT2GcRhs9EcZnGsgSk8M+/LuBVpGjX4uijSRakQtoypy8mQorW+8bX
+         5lVykoY44hd+e4r+mH2jK443ZQYPFi5j66+WmXqGMFzosjZRiAIRVau2fxpXj4t4gK6q
+         G/tkj4npX+gI7bNCr+kIGqgEYO0oxHYQvhe1eJP8eloml7MehwjnlEGNuD+qQM2KJowe
+         A25KrBRdI9QdGFuH6Mr9g94M1h8DSHeTCIiKLtHSdWOm6Y2Cibo9xfzCP3fUPp9OLsFr
+         fVelQJ8OopjDxlsIDNPeSEf7dwmXff5XB+fFcUNYfWgPgLtg4HD99VbTsPByIHshZFIP
+         Orzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797139001; x=1797743801; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ecKMRxuh5EnCcP/6gwQQce1HfUimzGOZjKeki+Ihd18=;
+        b=0JPWsUJqhCLc0ni6bbm2pyjlrzv/CxrOWbQTUtWXRSbN1XIDRHGkfmNJnKL4/UEPLJ
+         7REgRJZN0iM6qfGgfcdmyGFsZAu6SbFjw1gty18XzoKmhxlzKE41VDaZZfIHTawkVPR1
+         knMUL+vKD8ob/BU+qvPobZycgsH6hrojSlmmu0WvnlnAnsMVbHtihBdXDLsc/tKX0L+s
+         aM0AKzrjdqHapB2PMcAtzj4mJepqtL6keLrHslpcx8P1UH6v5A88M+HRPaf/lrJ7jKNb
+         SmWXf1OhF7lT7lqvprO7y5+8B1J24r6LRc8b4ZqWRrMFd2Pt3Lb+qrCYXqacC37Qc0hN
+         RVvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797139001; x=1797743801;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ecKMRxuh5EnCcP/6gwQQce1HfUimzGOZjKeki+Ihd18=;
+        b=vh25Yd5uoKgrrYI5uTbVWSodgOiURU1xnNA+mkz//29J3w0jg0QWas73nIFbIq/+sy
+         iecp0AIo8hxAnfmXV6zr2Arbg/PScJEl8Zs1AOi13cK1fm2FfF4L1hwSW42NmzqD0SUu
+         uvXq6819M+oB6c+xSiuZfGA6lPV3bn0WZh9DAXX9ecQDMoTHl0v2jvXbWPSftZ53bdMJ
+         0riIE3Aq+k1d2iLTwnM5R7lMljUb+alB0oUtm7okuYH3XXFn7Z/wZsQBLsFEInclohqR
+         Tpca1lZEWwAP2rOyTxULg4rEjrdnGmAoX461ATgSXQ41rJiaCWXUAXqfwxLX39mGMmk9
+         WXbA==
+X-Forwarded-Encrypted: i=1; AL+hErFIB+uG8Clbn23ZVHfsQ48njeh0NvuQS7jOl2CCu+mF9+MIrImDMOjBJ0+BF9iAeeQCaL48G2hBGErf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFs8L7FZdblZRH2QfFGsVHDvvtpSXAInIMKybu0ValKzHOu759G
+	c70hTIOdUQgwc0Xrjo6AQnM0JJgl6GOkDFe+ruzkWPdOpCBm9KIbdrPuEnRjoJXY+I6IRvN1aON
+	3knxthvKxk/HPfJLd07ilRkFVembkLA==
+X-Gm-Gg: AZFdTZdQeeWtOQH3gvP47f1AGMiSBUvM9E4idLLEmR3wmCI1WJnTD6R3yMoDn/PgP3y
+	bIO0stVS51BJUBcFrPUVtGfLXdqlp130R/hj6Wum65ozGw69tRYRghaVE4/JuaCjHBYnu5i54Jy
+	fZIJrVVWfyU7pjegxVEvpHQIQF80o8S8PIvnfs8Yj+FowSGP4k+CMth75pR9YPqC9Sr/ckL2pxY
+	KTi4N3Mue1sJq82pphsvBnMLKXqomuKcQyW9r1ymCK3wRJWWojIsctWWRTDdqE01AQaoZ1CZhKH
+	Tz0p5gU5CFZ25LpBSQRUUbPN+W/Cna9tJYQ/bUpYQlCk4p1wrHQ4dIKy23C2QdA3V3LGYRAAdg9
+	T5XZy9LBzfmuu23b2Z8bEQgZFpSGf8qafCqknhSOS4ifiqDeRcLvgRNe6snis7sV54uLyD47ojH
+	xAnm87JZyn8GF+vg==
+X-Received: by 2002:a17:903:2285:b0:2ed:21fb:e762 with SMTP id
+ d9443c01a7336-2f49f51928amr25350355ad.12.1797139000739; Sat, 12 Dec 2026
+ 21:16:40 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,223 +105,53 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 02:55:23 +0000
+References: <CA+wkgVBwKfDNz1fC=wsX12f5aXqwsLO0h0OUuGEzFHhZeEwMmg@mail.gmail.com>
+ <20261212234707.7473-1-icb@fastmail.org>
+In-Reply-To: <20261212234707.7473-1-icb@fastmail.org>
+From: taigo nakajima <noppe18@gmail.com>
+Date: Sun, 13 Dec 2026 14:16:23 +0900
+X-Gm-Features: Aa3M54o5nWrLocA1Xyr4-q_030ao6C8I7K9ejdC2_LCRb5wn_kMYPeIImHobLlc
+Message-ID: <CA+wkgVCyqqg4QB8oXHssA_Oui+8Ta4kqkL5RqxP7bDa-6zocVg@mail.gmail.com>
+Subject: Re: [RFC] ksmbd: validate negotiate info on SMB 2.1 connections too
+To: Ian Bridges <icb@fastmail.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+	linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] smb: client: oplock reset without invalidation corrupts
-  buffered writes/mmap
-- [High] smb: client: zeroing oplock clobbers active leases and strands
-  cached brlocks
-- [High] smb: client: cifs_new_fileinfo() flushes dirty pages before
-  openFileList add
-- [High] smb: client: zeroing oplock lets lease downgrade re-enable
-  stale read cache
-- [Medium] smb: client: unlocked invalid-mapping check in
-  cifs_reopen_file() races
-- [Medium] smb: client: TOCTOU between mapping revalidation and
-  set_fid() on open/reopen
-- [Medium] smb: client: cifs_reopen_file() permanently drops caching
-  after reconnect
-- [Medium] smb: client: cifs_new_fileinfo() revalidates mapping even
-  when oplock is 0
---
+On Sun, Dec 13, 2026 at 8:47=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
+> I checked the current behaviour on ksmbd-for-next (cd6a6303c644) with
+> a signed FSCTL_VALIDATE_NEGOTIATE_INFO request. The results below
+> match your description, and every response is signed.
+>
+> On a connection that negotiated SMB 2.1, a request that lists 2.1,
+> 3.0, 3.0.2, and 3.1.1 gets STATUS_NOT_SUPPORTED. On a connection that
+> negotiated 3.0 from a client that offered only 2.1 and 3.0, the same
+> list gets STATUS_INVALID_PARAMETER. A wrong Guid, SecurityMode, or
+> Capabilities gets STATUS_INVALID_PARAMETER as well. On a 3.1.1
+> connection the request succeeds. In every case a signed ECHO on the
+> same connection still succeeds afterwards.
 
-commit d6f0b2892b1a69ceb2f91658eebb93d36e9936dd
-Author: Peter Graham <petegeeg@gmail.com>
+Thank you for testing this on ksmbd-for-next.
 
-smb: client: act on a pending mapping invalidation before caching on open
+I don't have a bare-metal Linux box handy, so I set up a local test
+environment using virtme-ng on WSL2 (ksmbd-for-next at cd6a6303c644)
+and was able to reproduce these cases as well.
 
-This commit calls cifs_revalidate_mapping() in cifs_new_fileinfo() before
-setting the fid and oplock, and resets oplock to 0 if revalidation fails or
-if CIFS_INO_INVALID_MAPPING is still set during cifs_reopen_file().
+> Your proposal (b) makes a mismatch end the connection. MS-SMB2
+> 3.3.5.15.12 asks for the same when MaxOutputResponse is too small to
+> hold the response. ksmbd answers that with STATUS_INVALID_PARAMETER
+> and keeps the connection. It could be handled in the same change.
 
-> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-> index 2cc54cc155562..36b12faf45755 100644
-> --- a/fs/smb/client/file.c
-> +++ b/fs/smb/client/file.c
-> @@ -1175,6 +1175,10 @@ struct cifsFileInfo *cifs_new_fileinfo(struct cifs=
-_fid *fid, struct file *file,
->  		oplock =3D 0;
->  	}
-> =20
-> +	/* Invalidate a stale mapping before read caching is granted. */
-> +	if (cifs_revalidate_mapping(inode))
-> +		oplock =3D 0;
-> +
->  	cifs_down_write(&cinode->lock_sem);
->  	list_add(&fdlocks->llist, &cinode->llist);
->  	up_write(&cinode->lock_sem);
+I agree that it belongs in the same change, and I see the same
+behaviour for a small MaxOutputResponse locally too.
 
-[Severity: High]
-Can cifs_revalidate_mapping() discard dirty folios here because cfile is not
-on cinode->openFileList yet?
+Since this is a good opportunity to learn the codebase, I would like
+to try writing the patch myself. It will cover validation on SMB 2.1
+and the 3.3.5.15.12 disconnect conditions (mismatch, 3.1.1, and small
+MaxOutputResponse), and I will send it once tested.
 
-On a cache=3Dstrict mount, closing the last handle in _cifsFileInfo_put() s=
-ets
-CIFS_INO_INVALID_MAPPING while leaving cinode->openFileList empty.  Residual
-dirty folios can still exist, for example from a MAP_SHARED write after
-close() before munmap().
-
-When the next writable open runs cifs_revalidate_mapping() before linking
-cfile onto cinode->openFileList, cifs_begin_writeback() finds no writable
-handle and fails with -EBADF.  It sets -EIO on the mapping and skips the
-upload, so invalidate_inode_pages2_range() discards the dirty data.
-
-[Severity: High]
-Will unconditionally setting oplock =3D 0 clobber active Write/Handle leases
-and strand cached byte-range locks on the inode?
-
-Unlike the mandatory-lock check above it, both this path and
-cifs_reopen_file() zero oplock without checking is_read_op(oplock).  Since
-cifs_revalidate_mapping() waits killably on CIFS_INO_LOCK, a fatal signal or
-writeback error can pass oplock =3D 0 to smb2_set_fid() during an active le=
-ase.
-
-smb2_set_fid() overwrites cinode->oplock and clears cinode->can_cache_brlcks
-without flushing dirty pages or pushing cached locks.  Future lease breaks
-then skip cifs_push_locks(), and smb2_unlock_range() sends unlock requests
-for locks the server never held.
-
-[Severity: Medium]
-Can CIFS_INO_INVALID_MAPPING be set in the window between
-cifs_revalidate_mapping() and set_fid()?
-
-CPU0                                  CPU1
-cifs_new_fileinfo()
-  cifs_revalidate_mapping(inode) -> 0
-  cifs_down_write(&cinode->lock_sem)
-                                      _cifsFileInfo_put()
-                                        lock(&cinode->open_file_lock)
-                                        list_empty(&cifsi->openFileList)
-                                        set_bit(CIFS_INO_INVALID_MAPPING)
-                                        unlock(&cinode->open_file_lock)
-  lock(&cinode->open_file_lock)
-  set_fid(cfile, fid, oplock)  <-- grants read cache over invalid mapping
-
-Because cifs_revalidate_mapping() drops CIFS_INO_LOCK before
-cifs_down_write(&cinode->lock_sem) and open_file_lock, a concurrent last
-close can set CIFS_INO_INVALID_MAPPING before cfile is linked onto
-openFileList.
-
-A concurrent cifs_getattr() or cifs_readdir() calling cifs_revalidate_cache=
-()
-can likewise set CIFS_INO_INVALID_MAPPING before set_fid() in both
-cifs_new_fileinfo() and cifs_reopen_file().  set_fid() then grants read
-caching over stale pages and a stale zero_point.
-
-[Severity: Medium]
-Should cifs_revalidate_mapping() be skipped here when oplock is 0?
-
-Even when no read caching is being granted, such as when the server denies a
-lease or the mandatory-lock check above cleared oplock, every wire open sti=
-ll
-acquires CIFS_INO_LOCK on cinode->flags.
-
-If CIFS_INO_INVALID_MAPPING is set, this stalls open() behind synchronous
-full-file writeback, VMA unmapping, and page invalidation even though falli=
-ng
-back to oplock =3D 0 is a no-op.
-
-> @@ -1945,6 +1949,10 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool =
-can_flush, unsigned int flags)
->  		oplock =3D 0;
->  	}
-> =20
-> +	/* Do not grant read caching while a mapping invalidation is pending. */
-> +	if (test_bit(CIFS_INO_INVALID_MAPPING, &cinode->flags))
-> +		oplock =3D 0;
-> +
->  	scoped_guard(spinlock, &cinode->open_file_lock)
->  		server->ops->set_fid(cfile, &cfile->fid, oplock);
->  	if (oparms.reconnect)
-
-[Severity: High]
-Is resetting oplock to 0 without invalidating the mapping enough to protect
-buffered writes, splice_read, and existing mmaps?
-
-When cifs_reopen_file() refreshes attributes after a peer append (or when
-cifs_revalidate_mapping() fails in cifs_new_fileinfo()),
-CIFS_INO_INVALID_MAPPING stays set with stale folios and a stale
-netfs._zero_point.  Clearing cinode->oplock only diverts cifs_strict_readv(=
-).
-
-Subsequent non-O_DIRECT partial writes in cifs_strict_writev() still enter
-netfs_perform_write() without revalidating the mapping.  Above the stale
-zero_point, netfs_perform_write() zero-fills the unwritten bytes of the fol=
-io
-and writes those zeros back to the server, silently overwriting peer data.
-
-filemap_splice_read() and faults on existing mmap() mappings also read from
-the stale page cache and clamp reads to the stale zero_point, returning sta=
-le
-data or zeros despite oplock being 0.
-
-[Severity: High]
-Can a subsequent lease break downgrade re-enable read caching over the stale
-mapping after oplock is forced to 0 locally?
-
-When the server grants an RW or RHW lease at epoch E, forcing oplock =3D 0 =
-here
-(or in cifs_new_fileinfo()) makes smb3_set_oplock_level() store
-cinode->oplock =3D 0 while still recording cinode->epoch =3D E, leaving cli=
-ent
-and server lease state out of sync.
-
-If a remote peer then opens the file for reading, the server sends a lease
-break downgrading RW to R at epoch E + 1.  smb3_downgrade_oplock() sees
-epoch > old_epoch, upgrades cinode->oplock from 0 to CIFS_CACHE_READ_FLG, a=
-nd
-leaves *purge_cache false because old_state was 0.
-
-cifs_oplock_break() then sees cache_read true and purge_cache false, skips
-cifs_zap_mapping(), and serves subsequent reads from the stale page cache a=
-nd
-stale zero_point.
-
-[Severity: Medium]
-Can this unlocked test_bit(CIFS_INO_INVALID_MAPPING) race with an in-flight
-cifs_revalidate_mapping()?
-
-CPU0                                  CPU1
-cifs_revalidate_mapping(inode)
-  wait_on_bit_lock(CIFS_INO_LOCK)
-  test_and_clear_bit(
-    CIFS_INO_INVALID_MAPPING)
-  filemap_invalidate_inode()
-    ...                               cifs_reopen_file()
-                                        test_bit(CIFS_INO_INVALID_MAPPING)
-                                          -> 0
-                                        set_fid(..., oplock)  <-- grants R
-                                      cifs_strict_readv()
-                                        filemap_get_pages()   <-- stale read
-    invalidate_inode_pages2_range()
-
-cifs_revalidate_mapping() clears CIFS_INO_INVALID_MAPPING before calling
-filemap_invalidate_inode(), and only re-sets it on failure.  Either a
-concurrent reopen or writeback re-entry via cifs_reopen_writeback() can read
-the cleared bit and grant CIFS_CACHE_READ before stale folios are discarded.
-
-A concurrent cifs_strict_readv() then reads those uptodate folios without
-mapping->invalidate_lock, and if filemap_invalidate_inode() fails,
-CIFS_INO_INVALID_MAPPING is re-set while CIFS_CACHE_READ stays enabled.
-
-[Severity: Medium]
-Does forcing oplock =3D 0 here without clearing CIFS_INO_INVALID_MAPPING or
-scheduling recovery permanently drop caching for open handles after reconne=
-ct?
-
-Passing oplock =3D 0 to smb2_set_fid() strips read, write, and handle cachi=
-ng
-along with cinode->can_cache_brlcks.  Even if a later stat or lookup clears
-CIFS_INO_INVALID_MAPPING, nothing restores cinode->oplock until a new open()
-runs set_fid().
-
-For the remaining lifetime of existing descriptors, reads in cache=3Dstrict
-bypass the page cache and readahead, writes in cache=3Dloose flush synchron=
-ously
-on every write, and deferred close handle caching stays disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213022640.22ab=
-5b4477977644@gmail.com?part=3D1
+Thanks,
+Taigo Nakajima
