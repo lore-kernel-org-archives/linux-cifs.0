@@ -1,55 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202899;
-	b=pVg8XHv7hbGwq7j1PBLLr4c/2vCWEjt5K/3st36RCgPDqpGNBBECwQ/U5PrhWaWpAQqZ
-	 zj4F/RP9jvvAy2nZfww4Nq3TN1PEhsWPUbluHwVBFbWnEA3yBmYqzEP09qq4adidLUXGM
-	 Mn5SdO/Mizk5D9s21hijfXL49INMi9aLnWO8I2oEO6RM743wn51ZufQcMUFpHW6Xpcl5d
-	 /bpLq1Er1lrgDnaiU0FRjpH/AlQ/YI+QhGEQih+OL1N+K2gVpm5vE1DKIfm+/DfD/98Qy
-	 njk07S+HsN2GvqCcge2d5yx1N/qpfhd5ubg2epCVt35gfwn5eA/WtfU79CYNSqn3tLA==
+	t=1797202897;
+	b=MvitZ42hcakavgDu2rmATneuYLCOkF54oQfe6J88DCRMRtMZ/GS2NPYv23L3+6D0p6u+
+	 FZKYrg/E1UUOLR3tnPvb80OMw6RrZ8NonBzLxoESj2z4scm41n334OBAYEVrMnDdw09zq
+	 yxAV1TM4bYK8Z/xxjMmCazYX8cICYvND1Zgw1Norms1NIZNxczTbZ7b09+LTacaUg6BpW
+	 +P0H6FLcpXse15zhSZtPxWZjSfNCBgqxUJ/VQY0WwBHXaeyTqTPDRf7fr7h7+BVJAVUr0
+	 itluasHcLZjQO+EFb2x8Ip0uagxg04c3QYXtp1smjBiejar19L5oTKYpY/vO71eEeeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202897;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VmU/x/e7ONFEfhYx6ULHR+/CUDG2MRKWKhonH6rP6VU=;
-	b=sEo0M+jw8agdh+u53af+VDgKfP7L43exfrqVzg1/ttezAdBUzOgxXCrBEIaz/whgPDMu
-	 T+wf9mIgbsu5aXjbWTvBB4B2EnySfjkKC36olXJ6Eo3JW9YS3990DPExg+A0R/Vrx+/yp
-	 kTpFvWnmFJjNZiXv9qwQNOG3yy4XU5blwQkWB/tQq7KJmXl5kgwBgdzYfAlHTnzgXfc7y
-	 NYM+iyLpzKo+jWeQZx+0qiXlVb3+X+ogASYStL41A2w3Ulsl//07E/22OS/BJZR6Ewf/L
-	 5IDTjPe8xfVv4FPkJ3HidGRW28zibU8GgjzgfmgogAMcN68GvAW8KVZhAtQDJPMp6WQ==
+	bh=kzKCFiw9Aq/pCJXE59T+FzqSVxGp9UEk+ZgCV8sEO8c=;
+	b=huUw2roQpvaFldti2S69ojUPwOv4P064GVcUXrngZfDKPcHiJvPzQi/175d/RTJTvBph
+	 aLEsEnfLof4sYiekdbssNhmg0TBDp0TKGsE1kis3NWKbs1RuJY7NUJplsRhszVhsRAc0A
+	 Cfz6bwnb5/j8TRLDmA8ham7zAK1HxRKGq9lX3mzXMoEptvlyUWlcqnuQaXzgYGM1TRDLP
+	 p4A1AHng9J3d17RsEXz2/Z9PZiFtzuLWP7B6l4uvKucedUr+aUohJb0FOgQ1u8db4uM3o
+	 eR9SY9y0b8S3tWuHvKoCOwtpmALS7NbP77mLaDq+2swJhd9w9yyQ//G5XHUf88eN03w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHECKbJx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7rJw2vU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D506D606A329;
-	Sun, 13 Dec 2026 23:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130B2606A31D;
+	Sun, 13 Dec 2026 23:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHECKbJx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DFC1F01562;
-	Sun, 13 Dec 2026 23:01:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7rJw2vU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9111F00936;
+	Sun, 13 Dec 2026 23:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202899;
-	bh=VmU/x/e7ONFEfhYx6ULHR+/CUDG2MRKWKhonH6rP6VU=;
+	s=k20260515; t=1797202896;
+	bh=kzKCFiw9Aq/pCJXE59T+FzqSVxGp9UEk+ZgCV8sEO8c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZHECKbJx5bAFHNn7oRJH1uMmKM5PArpwo+/faWkvVR/B2U9UXMFqlOg6FtN+teeN2
-	 i8Xa1LuG0zkCkjl086R36DajP2HW2y6noQ+TQqPK2CMM3wyYKc+R3gnjtfF1h9fLvd
-	 WN0RQCEXPELm6JX5ZckcnlL1KWCS5wx/B8LBEnhllRx3FN4ui5Ra9OimUNnvBGqbjD
-	 olCZfoaDsI1SNiHfGwAKWtfvwK24nC3gm27/dd77cEAE69ok7nQcAf6Rnpfk/fzuHf
-	 K8uP7c4sh6EOpo5bw212wBmn/fehzZJM21gc71tBk2dgRMFUeRCPnSO5m7+eMiyk5B
-	 JKyxIj3uNufZA==
-Message-ID: <sashiko-outbox-267409@kernel.org>
+	b=c7rJw2vUtSzJi3PnCaVBwNjxNdiWI8d8iSE9wrvJBO8lbIaIqdR9Hl2mxqpI+puAJ
+	 Tm/ce0qFg5rbPm/mKTAksdNTB5hHbQjkWDsZ6wr9Xu5KeWfyaghp9gFCY1pB39/jQi
+	 RaOrUvVaBGEh43rEdtZxumD4YQ4zqVadaoEvvDOqu2y37CW2ppjfjauGYWJTO407V4
+	 x4TbbAzbf78r6f+FfNGMS3k287oI/9wxygEg5Tm69BKqXVj5xvqP4wWbxFUORKNt/V
+	 kExvEVU1bQP34zZ0/geKtpWt4MQIvrRdwDmUnOA2N8OhERmMwbmxS6jutBzL0iqNzI
+	 eU2kE2gacT5/A==
+Message-ID: <sashiko-outbox-267407@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Subject: Re: [PATCH v8 13/14] KEYS: Pin the backing kernel module for a key
+ type
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
+ Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
+ Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>,
+ =?utf-8?b?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Namjae
+ Jeon" <linkinjeon@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Paulo Alcantara" <pc@manguebit.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Ronnie Sahlberg" <ronniesahlberg@gmail.com>, "Sagi
+ Grimberg" <sagi@grimberg.me>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Shyam Prasad N" <sprasad@microsoft.com>, "Simon
+ Horman" <horms@kernel.org>, "Sumit Garg" <sumit.garg@kernel.org>, "Sven
+ Schnelle" <svens@linux.ibm.com>, "Tom Talpey" <tom@talpey.com>, "Trond
+ Myklebust" <trondmy@kernel.org>, "Vasily Gorbik" <gor@linux.ibm.com>, "Willem
+ de Bruijn" <willemb@google.com>, "Chuck Lever" <cel@kernel.org>, "Jeff
+ Layton" <jlayton@kernel.org>
+In-Reply-To: <20261212225653.4053928-14-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <20261212225653.4053928-14-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,37 +80,107 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:01:39 +0000
+Date: Sun, 13 Dec 2026 23:01:34 +0000
 
-Sashiko has finished reviewing this 14-patch series:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] keys: key_alloc() returns -ENOENT instead of -ENODEV on
+  unloading module
+- [Low] keys: missing NULL check on restrict_link in keyring_restrict()
+--
 
-- Patches 1, 8, and 9: no issues found.
-- Patch 2 ("KEYS: key_garbage_collector(): process in chunks"): 2
-  potential issues (2 Medium)
-- Patch 3 ("KEYS: Add key_gc_flush() for draining RCU callbacks"): 5
-  potential issues (1 High, 3 Medium, 1 Low)
-- Patch 4 ("dns_resolver: Move the key type into a separate module"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 5 ("NFSv4: Clear idmap keyring cache when the last clien..."): 4
-  potential issues (4 Medium)
-- Patch 6 ("smb: client: Clear idmap/SPNEGO caches when the last..."): 3
-  potential issues (3 Medium)
-- Patch 7 ("s390/cert_store: Start tracking subsystem keys"): 3
-  potential issues (1 High, 1 Medium, 1 Low)
-- Patch 10 ("nvme-keyring: Move the PSK key type into a separate..."): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 11 ("platform/cznic: turris-signing-key: Flush key GC on..."): 1
-  potential issue (1 Medium)
-- Patch 12 ("KEYS: trusted: Unregister key type on module exit in..."):
-  1 potential issue (1 Medium)
-- Patch 13 ("KEYS: Pin the backing kernel module for a key type"): 2
-  potential issues (2 Low)
-- Patch 14 ("KEYS: Remove key_type_dead"): 2 potential issues (1 High, 1
-  Low)
+commit 5dd29967d8463e9213c71a4e2b247c1b6f101d9f
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 2-7 and
-10-14.
+KEYS: Pin the backing kernel module for a key type
+
+This patch adds an owner field to struct key_type and pins the backing
+module during key allocation and keyring restriction setup, releasing
+the module reference under RCU read lock during garbage collection and
+allocation failure cleanup.
+
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index c9aa72d23d344..a6ac676da4bd4 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
+
+[ ... ]
+
+> @@ -234,21 +235,32 @@ struct key *key_alloc(struct key_type *type, const =
+char *desc,
+> =20
+>  	key =3D ERR_PTR(-EINVAL);
+>  	if (!desc || !*desc)
+> -		goto error;
+> +		goto out;
+>  	if (restrict_link && type !=3D &key_type_keyring)
+> -		goto error;
+> +		goto out;
+> +
+> +	if (!try_module_get(type->owner)) {
+> +		key =3D ERR_PTR(-ENOENT);
+> +		goto out;
+> +	}
+> +
+> +	if (restrict_link && restrict_link->keytype &&
+> +	    !try_module_get(restrict_link->keytype->owner)) {
+> +		key =3D ERR_PTR(-ENOENT);
+> +		goto out_put_module;
+> +	}
+
+[Severity: Low]
+Should key_alloc() return -ENODEV instead of -ENOENT when
+try_module_get() fails?
+
+While a module is unloading before unregister_key_type() runs,
+__key_create_or_update() passes key_type_lookup() and returns -ENOENT
+from key_alloc() to add_key(2) callers.  key_create_or_update() and
+key_create() document -ENODEV when a key type is unavailable.
+
+> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> index 6f2a819fe0949..a759463b37b07 100644
+> --- a/security/keys/keyring.c
+> +++ b/security/keys/keyring.c
+
+[ ... ]
+
+> @@ -931,7 +936,13 @@ int keyring_restrict(key_ref_t keyring_ref, const ch=
+ar *type,
+> =20
+>  	if (IS_ERR(restrict_link)) {
+>  		ret =3D PTR_ERR(restrict_link);
+> -		goto error;
+> +		goto out;
+> +	}
+> +
+> +	if (restrict_link && restrict_link->keytype &&
+> +	    !try_module_get(restrict_link->keytype->owner)) {
+> +		ret =3D -ENOENT;
+> +		goto out_free_restriction;
+>  	}
+
+[Severity: Low]
+Can keyring_restrict() dereference a NULL restrict_link in the success
+branch below?
+
+This patch guards restrict_link against NULL here and in the error paths,
+matching the lookup_restriction() contract in struct key_type that allows
+returning NULL, but the success branch still dereferences it:
+
+security/keys/keyring.c:keyring_restrict() {
+	...
+	} else {
+		if (restrict_link->keytype)
+			atomic_inc(&restrict_link->keytype->nr_keys);
+		keyring->restrict_link =3D restrict_link;
+	...
+}
+
+No in-tree key type returns NULL from lookup_restriction() today, but one
+following that contract would trigger a NULL pointer dereference while
+holding keyring->sem.  Checking restrict_link && restrict_link->keytype
+keeps the success path consistent with the surrounding checks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212225653.4053=
-928-1-jarkko@kernel.org
+928-1-jarkko@kernel.org?part=3D13
