@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212887;
-	b=4RHZ3sn9YXAbx8GHmS9crine3yu28A4Wa9+knsUFcdf9j8ZerUDweBLB45m08oxi3gP5
-	 yLOWE4WlxcqiZD1xCeLyfOzYdVw0gV0LM1i4qkgDnYiA3FoK3G5BamcvpzR5/sGikbSq2
-	 tkHQT4+SuC67AVKqN8Vh72BLkjRpb4LH0/ZRA2rFnQ6EfqqayYYr9sVigzXdcdtfPfbb4
-	 d59eCYtzgoY1d66CdL6SyXlvRJQ9v967SOZDLBnTCRKuclpsNzog/DFBSszZJ8Aevgq0m
-	 a2J1/tyJUNfBnIr8WjQkkRz13AI3aZJFXrhgXJoIuESYxSnNJJg1mggYXnWZWoVUK3Q==
+	t=1797213141;
+	b=fre7p2Bq84j7517bXpFi6hiA1R+LQ59wfAQGVmF4lPQ/oT3xyLg9pZx8728jAx619LhG
+	 DYEi+V0kVa8TNbHeEU8+RJw1tbA9CQCtURWAgfkYOLAyL03TH+iN5ZIwNZ3OnDSx5C6Ix
+	 XPqfwdSUbRwuY0d+cJT2tQXDKS5qhopIv8NkMUqnr3ZKXi7mco9jqXVD75Wni8OaYJPgW
+	 KmH2GxQ10UiuvyQwIAmyxUvUtPmSwms3J6yf4+n8pY5N+KugezxRbN/+aKplpZp9QvPLV
+	 rIXTaxvXOqwe7ISKzCm7FOVeB3v95iVje/MlRWokMoGA+x0Wmu8cXXE2MMv8+KEUt0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213141;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=AnuEAg6JHbDLOc+1kqsGHj2D0dQgxGJS7EppAHRmGIs=;
-	b=pwrGqRZ6Qx98ptlL8YV1lMmIAeyICORnd25dv2DMY+lMwQI4yXAU901WQ6wm932fVVdc
-	 QWQZ30pl4+BiVpC+RJOKm0eOj2hxUVLYCsL9QjedamzvgClcS+umc95UA4IOw3HbQsWHH
-	 bVz1NDBgF65mBxTSlTm/GPxU19hpbbobEvdoExbp7qobHFQYYOu2tz9ye62NMnTHHk+wu
-	 6e4g9/u0u+wyfurmzwuDi7lzCCi0BimuPkuPdbOQEadkAJMHjT1eJUrmBDCKnkpn3c/ea
-	 bB5tbKb0ja06N4wfTcs44+nO7z73aCVxEt8h9/32h6c5Exvt3grynx3zz8O0mJhODPw==
+	bh=bhB3i4SqJQuf2hGy8GO8va21fL54iG/h5RqI1xAnsTA=;
+	b=BwyfysJoiCCXIGAT3UKCy0yKNabwqb/R7ADosk1sPXGYDaDDrqzaWSHvalpDY9Z5A6L0
+	 e2PsjZRABpwULU8/RPk2xRG2IYRA+RnF2oAZBMidI419cmuMya9rwGhy80wKOcyDOW6v8
+	 +QinX9Ss3RtEVlumJykQ/TVKM9wzAXjBvnZDSogBuI6QyF0a72CzQ3hdnQ+SLZu/r3UU8
+	 Si7E0+rbS8XLplIpedBdQNgM1WDyAD/KAeKV8fBBcqWkMF7iMbJhps+herkAJu3s1BrBN
+	 N0vyaootEP7xaHeozgjmGOuInLJzTNzA4OE3IGCuvdVk9g5HPU86OS50jCsYB+mt+nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs7B99os;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fD1BDeSD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19016606A32E
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A69606A31D
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:52:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs7B99os
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21721F01567
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:48:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fD1BDeSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C871F01566
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:52:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797212886;
-	bh=AnuEAg6JHbDLOc+1kqsGHj2D0dQgxGJS7EppAHRmGIs=;
+	s=k20260515; t=1797213141;
+	bh=bhB3i4SqJQuf2hGy8GO8va21fL54iG/h5RqI1xAnsTA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gs7B99osNC8uP9CX5WLZTa8CvLyRPXa7+m+6jWUp4qYTizpO+ndNIUg8rZcENexny
-	 4zuDWb1n9f2buFF49R7XzWPRWytrQ/uoCnfiHGMORNjZ3yB04ZaXG68eW4eiyu25M7
-	 FT1sOLloXfcWCH6531MHqS8LwOjHaT6DQRMi8PjI7v1HYNDrPnn6G9NSDD9fKfVtSB
-	 EUT2Tf/HiVxUIAmJiiEUfvNAm65FYlwNc8VEikT2Q2BGxw7tR7CDNLsV15qTF0p0e8
-	 oyVuCJqMi3W/GHGENAreL9oMCJky+pVb2HLaDvbbACyp9Qi1fiXbagz29X5d23MTA0
-	 TlLBkI57HNcjg==
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so3914056a12.2
-        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 17:48:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHOfrIRELgTntu+jHvd1EukmFd0f0lyIfSSk2U8Mmvw7jnFfPTZazmvXFSPysVbKPP5vtJueH9EQLA@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJtP6dZk+DweNp2DPfyzPABeda/VZNC3MSjBfwwj8VovoaQXBO
-	66X0mZMInvper9mSsq0ud/TZ1ISK5VkGAmtVH6+wEEc9VAI4GPC1G0KO5Rq5s5wxIisSvj08akT
-	DCOXkj4qlRrFec/+y61uroHxjosf+f0Y=
-X-Received: by 2002:a05:6402:1cc8:b0:6c5:93f7:41a with SMTP id
- 4fb4d7f45d1cf-6c59406476bmr855333a12.28.1797212885494; Sun, 13 Dec 2026
- 17:48:05 -0800 (PST)
+	b=fD1BDeSDcYDWIDSpa/cdUb/XWa/ZA27wn5dBS4LCK87w1bRmt0u4Z8c4CK3IjuqF5
+	 nMn97HBXnLod4X6ys46tP+3KWYYkc4xu9kmILrJtMLoeO2N6Mi1Nf+7uYq30bzX27g
+	 JqntE6jJUPVjZNelihhkKQ9iTev9hShh+sFG1Cy5fOX3Obzz77Mn1FKu4wDrCZvijM
+	 +pb2Ulw2R3VBznklLcij/8umXiEvjrx9nzRI2xOxcLaCzn7Cq5yYLY4CFoxHINwXpA
+	 l9dVtHeHReNv/bSl3DJV1aNMuGXcgrCeSvxltOJ8eTqh+/Rp5+WUJ1y0BW2sow3p1P
+	 CsfzgInO0x8Wg==
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso2750621a12.0
+        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 17:52:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGa7Im7SlEOOORwCMvMhgPCy7V7KcRO8YJz3LPs78KcXMn4cHRPlvabvxsrYBAubwGuBW49CISoRkSx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL9ZEYWcmwwoq2BZC2YOROPrKclpWCQqnC0DViMnqMv6srB5Zf
+	KnSPjsolgXTom+LmWhP0I8PhObS3top/Qr0OtGnu7ydCniRGcG9YxWvW9r13YThN9RBcgV4iGjJ
+	DgEwqIhd2m4EVa5POJz1ccVWUq96c8V0=
+X-Received: by 2002:a05:6402:c748:b0:6bc:d93f:b63e with SMTP id
+ 4fb4d7f45d1cf-6c30c0550cdmr3163740a12.7.1797213139748; Sun, 13 Dec 2026
+ 17:52:19 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,39 +59,48 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213083424.422715-1-chenxiaosong@chenxiaosong.com> <20261213083424.422715-6-chenxiaosong@chenxiaosong.com>
-In-Reply-To: <20261213083424.422715-6-chenxiaosong@chenxiaosong.com>
+References: <20261213083424.422715-1-chenxiaosong@chenxiaosong.com> <20261213083424.422715-5-chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261213083424.422715-5-chenxiaosong@chenxiaosong.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 14 Dec 2026 10:47:52 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
-X-Gm-Features: Aa3M54qY_VtbQd1M6fjwUuQXONNWxNdHGdXTtXr9Q3GRad1JDc0vtERlhhLGCSQ
-Message-ID: <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
-Subject: Re: [RFC PATCH 5/5] smb/server: bound compound reply space for short reads
+Date: Mon, 14 Dec 2026 10:52:07 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9x_k7_Z6NjJ7iD4i9xEKVhWz1FivE7xU_bsB9=BWoP0A@mail.gmail.com>
+X-Gm-Features: Aa3M54q6E_GlCCRTvd3dOqOXRMlJtUgJ5X13ag0TefqjtuSck8oG8mEopvrSXbk
+Message-ID: <CAKYAXd9x_k7_Z6NjJ7iD4i9xEKVhWz1FivE7xU_bsB9=BWoP0A@mail.gmail.com>
+Subject: Re: [RFC PATCH 4/5] smb/server: limit stream information replies to
+ the requested length
 To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 Cc: tom@talpey.com, senozhatsky@chromium.org, linux-cifs@vger.kernel.org, 
 	ChenXiaoSong <chenxiaosong@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 
-> @@ -1051,6 +1051,17 @@ static size_t smb2_rsp_bound(const struct smb_version_values *vals,
->         case SMB2_CLOSE:
->                 *req_size = sizeof(struct smb2_close_req);
->                 break;
-> +       case SMB2_READ: {
-> +               const struct smb2_read_req *req = (const void *)hdr;
-> +
-> +               *req_size = sizeof(*req);
-> +               if (len < *req_size || req->Channel != SMB2_CHANNEL_NONE ||
-> +                   le32_to_cpu(req->Length) > vals->max_read_size)
-> +                       return 0;
-> +               /* The next header offset includes the separate data iov. */
-> +               bound = offsetof(struct smb2_read_rsp, Buffer) + le32_to_cpu(req->Length);
-The READ payload is carried in a separate iov...
-
-> +               return max(min_payload, bound);
-> +       }
->         case SMB2_IOCTL: {
->                 const struct smb2_ioctl_req *req = (const void *)hdr;
+> @@ -1171,10 +1178,12 @@ int smb2_allocate_rsp_buf(struct ksmbd_work *work)
+>                     req->FileInfoClass == FILE_ALL_INFORMATION)
+>                         sz = min(large_sz, sizeof(__be32) +
+>                                  smb2_query_info_rsp_bound(req->InfoType, req->FileInfoClass));
+> +               else if (req->InfoType == SMB2_O_INFO_FILE &&
+> +                        req->FileInfoClass == FILE_STREAM_INFORMATION)
+> +                       stream_info = true;
+>                 else if (req->InfoType == SMB2_O_INFO_FILE &&
+>                          (req->FileInfoClass == FILE_FULL_EA_INFORMATION ||
+> -                         req->FileInfoClass == FILE_NORMALIZED_NAME_INFORMATION ||
+> -                         req->FileInfoClass == FILE_STREAM_INFORMATION))
+> +                         req->FileInfoClass == FILE_NORMALIZED_NAME_INFORMATION))
+>                         sz = large_sz;
+>         }
 >
+> @@ -1186,7 +1195,7 @@ int smb2_allocate_rsp_buf(struct ksmbd_work *work)
+>                  * Leave room for the padding. kvzalloc() zeroes it.
+>                  */
+>                 pad_sz = ALIGN(sz - sizeof(__be32), 8) - (sz - sizeof(__be32));
+> -       } else if (cmd == SMB2_QUERY_DIRECTORY_HE || cmd == SMB2_IOCTL_HE) {
+> +       } else if (cmd == SMB2_QUERY_DIRECTORY_HE || cmd == SMB2_IOCTL_HE || stream_info) {
+Could we call smb2_rsp_bound() for QUERY_INFO requests in the common
+sizing path and remove stream_info? The helper already handles
+FILE_STREAM_INFORMATION, so this avoids checking the same class twice.
+
+>                 unsigned int len = get_rfc1002_len(work->request_buf);
+>                 unsigned int req_size;
+>                 size_t bound = smb2_rsp_bound(vals, hdr, len, &req_size);
 > --
 > 2.55.0
 >
