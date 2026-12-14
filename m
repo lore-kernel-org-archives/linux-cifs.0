@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231399;
-	b=yLM2gj+mNSBid/Nk2JHXAEKYcNXK1jI6PxSnyCdUn8IC1UiYMG0yLwc36Cjm123dOoqb
-	 1xERFRcZV5IIArUQODQEY/3KstI6Wju06r9h3dc2RqcYlqNFf7cEHD8alxmE9QWapdsXj
-	 Sip2RT4DdNhJrpKuQSFOTW4uWBIkTgN7cNw1fefEM5JhRYBsessyd5v08gQPd3Y8c1ZIJ
-	 nR0u6Jj0TcXOdKF0vknEe4J7xbFfQJuiogQlo+SPLwwmYt8+cx7yuqJsxrk2ILfnUpL3+
-	 f6ut/dTGT6iTgBUyHICfeq+RNgLfGSn14CTMur0AqQq4jx74K7QayKMQ351DWs8z6GQ==
+	t=1797243840;
+	b=A2Cn3RSFZgI6wK+qIqxs3sRODnGhePfwENLzdhZO0Uu5dz6mREAzU0IMUwQxEAsG32Rl
+	 ypkVIic7Zz59q/PB6xr1s94HtSAO+ncYMwcV56pGUHck46NSShfY5T6wG6YWL/c9cgIOg
+	 PfWhUZ4cldfaWvdwfysIHzx9oM8BV6ExJgrvu+F4bfvTugBgprA2IJPbLtBWaIYM9lANH
+	 R4SM0dgL+KuokXIvaCs7PeUrORabpqPr95EnVcEWjLIiu39bTgFVwits4jbGpYopHqMw7
+	 63QJayKwNrHRidG0lO0udwruF0cyn4i+HU+PSnOwokmtykjHuiY+Ru9Cz/T9ZFEBaLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231399;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=vjbZuKPKsyo7zkImrEFfz6oR9zkT4+wZIZd3GDPF/YY=;
-	b=s7Cdhlo5gLBZI80tTaTo6wbbUddYjxTLT1sV8Nb1SoI8RGq6qlbqSk7Oont5YQ5jfClE
-	 Ai5JXW52w6/3BwuXHtzgwBeUTm03F4BvM85RiI2Nf5ulPqXbyFaRrobvZFTK5jdg+z41K
-	 4sqZKaxPsUC4U5WcI/fNLDJGCzT/Wg5EhqJMGP/yuQwk1J/xFjCg6dIjNfoERuugGhQie
-	 8O8OyiSr2juhzOIfIz3gRVS5dienCKXAOlORpsSi+VxwgCX50ifGzmOgwVXQmxxaIiSfI
-	 u2yzEWi8IZ10AjoLggTERcmNGhHi2eazkk68uNrkn8ZaNHq6BcUIj4j+j13ffn9dofQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+	b=NN/adCBLfM5wF0e3XVzelEVEPG+d3pttdlFUjyfAMuXeUc3ZF+bQHA9NqAJI3m/9K6Yb
+	 te3B0lNrau+ToWXjBA2ds1mVBqTy2BqUPYkMkPZITb1sApZiP0E9r77LLIFwKfx5UZi3p
+	 Vr/LdFzwUrrsrO+y4n3AlD4/suI3cdPfaS9rXgpFk1Fy42Lk3FVIx08y4OcPLPRaIETbU
+	 W9OrXT1KqUvvqYfA5ysgP5bDUJXyXWxokvFlbuJBwqI9y1Ihhq1RZxbwENaJkR+tZiBNr
+	 3El6T4etmYYSLnp5AWS8l7Ajap+NsBaAKM1fJx2iaS0N5/6KN13MEhMbK4xeTfQ9Hhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnYZLnZz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qroelevR;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CF6606A336
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 06:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F8A606A31D
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 10:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F8A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnYZLnZz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB661F01565
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 06:56:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797231399;
-	bh=vjbZuKPKsyo7zkImrEFfz6oR9zkT4+wZIZd3GDPF/YY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mnYZLnZzEqlsCmI88P6TSAylYHji9tkyW5tl+1o7KLrVpH2LT5u/kA7+x3QEdWY+z
-	 VfF99tsL7LHK79cW7j1+2uuShHt8MfBL5eO2gEXmYoP0XRwyk+7PigEKe+dI9p5Evu
-	 97pVBk3LrGCGcThzkwNZTXrsb3pjRcgxT+nh2ymYLiinfhfpyJT7JeVPZTjrcgGe18
-	 6IHCt04r5vEIDE7b1z2dfzCx96wIoKHhXyGnl8c82DZgq8ZiyA3g4MQjuYcU3bowJp
-	 Qe2SQIer78zeljvxVq7sk5b0PLKKFLj70ks3BtEj8mP3pGq86ibf3qeBtQ3POCCxBD
-	 QrQeNNPLYWloA==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so26809561fa.2
-        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 22:56:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHrS/eWgRlT+dzAarFfOZjyHGOlC3pF3GHhqcKiAPFU3xstCHMj7V7UQ+G3J8sWESJSQmChTI6bzFts@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMrRWTxKBCkNABhMpuNO/DDb1WmfBSHqgUuSNay4Hw9NnsDX2d
-	Gh4eKjwSg0W+FPAim5DNwEZ8x3cLMpG6cFzVN3H3hTsFjlJHgXcRaCVXTz9MMDqaNMBLe9IZPzz
-	mb1nJXobyviPM2fWdJpqilJ3+je9IneY=
-X-Received: by 2002:a05:6512:1049:b0:5c0:bcb:bcf9 with SMTP id
- 2adb3069b0e04-5c51897d1a5mr1327073e87.50.1797231398067; Sun, 13 Dec 2026
- 22:56:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qroelevR
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc28257948so29802085e9.3
+        for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 02:23:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797243838; x=1797848638; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+        b=qroelevRC3WXI6aUjqgVNu4l93C8Jx4xYpMVVAzz/tDqga196j3ADtjrj3a4AGhWE0
+         nq6OZYR9k+bCjfZUxIO/nzqL1/5c35Ev82pGfXGKquKHpJVrpPnaBO2fOjmX824Pq/lD
+         +7eVhp9AZOeNadOBq16oYvEI8L8TOAA+OezWB/57lCuoXhFpjudwTMEW/0qcxXfxWd6P
+         5C1NqePVeY8sUp3+CvLm9dY3LFVPt1CquOm9mtDWr//3p82LhGao1TXSOJmG0tLYokaa
+         bhSYaopujgLhl0yd22zVVZ1Q8jHNDzRt4Z2Bw25f3djcOZBC5kwL6Od7OKtW8TCQPm1+
+         I7mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243838; x=1797848638;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+        b=tkWmbPMD+fMRdBp3WX/9aFN4ik8X6Ps/NBiSIInFMnGmEpTwleXk3+Xp2MApeXHF9T
+         G/yOPFgNpkuiwLkRl0aVIwHXw52le7KquQZDll50ue1YHy2z/f3OBmJbf9X8L8WMsdwB
+         mfHCUAOKgfWYowpgHFSSZmsDtpxtVpgqv0WqhYxO20YLWh9NXCXEOPBhOOtm0FHzTkBl
+         clj2JaFvDWJmIJm8x/kM7pcyOeNAHZtl9+1YGEb5/6ipPTLtk2uG9u0p+P70WlyWI67W
+         X9Mdtid9l9TnrXaBrbWHncmLtZkxL/gl9SnI7aygl3pkEDQu2/UW/jl82e4/FQihgoR0
+         cKdA==
+X-Gm-Message-State: APuU4Z9Qfh1HQC16J/qSwptPE9rsJVGB0GxO19eY6KUoiEd3ZKRA+7oq
+	mOFUe3pXS2IcQa4arNK8hMh9BPCa2iu4wZqI6E1wTUAMm3SYRfcpc7o3r4qPNlPG
+X-Gm-Gg: AZFdTZe7l/dLUNcIS9pHKV9wTYREM3hSmaqxgSvk5l2eOcQ2hz6JygGlm6jGv8XMfTg
+	xQ3gVspwcYyBicJf7IGMuQ/qUs6gDxjGS46Kz54paTZjkj21RXVbINAhiog5TBMOaxrpbM5fpDP
+	0sSIRzZMAO4OEPIp2Lou+rymbi85yPDkeQB4klAPcVYiFQq3AFSpfNA9t+GnhIjsg2Lw/wAVP5O
+	xZU1M2EFj6hTsnL37+rdUyvyeHewKeF1L5Xcw2XbUXy8s4VT1+mWBgiUWicFW6w0hxt9+iV7hrV
+	esCVZgr+beqlrfDO/AKOYAIG+jPIn6bqn3pYfz9YHviLMIG7ZPSwNoad+9+8PJHKY7rL6TBTKGL
+	0cz1t8KsoxGFTHbplyrGuWY4D9BCzOFsXsRB6IBfjgV2fNIZfTLtQ0Lc17mLlCMkDHsDRKbBAN/
+	bb4xh+fqHDE0HmHgD99d6YHGPsXumNB237r9c1Y0K8KX/bK6GT0asTi1Q7gnSd0BrLsuINqVVmi
+	gWPKvTEhK5As00MnXEs7M7D1nbBKzl3mPtqVtBLIpgb4mcFsZoG0wmisZMksNhHwMkVbhCdNaRa
+	Q5eVYovhFKH3P2Pwzy8RN6+wvFTT1FOU6OnGhdsBfvkcdJ2YrfEBfxQLRBRHn4loiXo31zCdU22
+	85kUn
+X-Received: by 2002:a05:600c:314f:b0:4bd:8751:8a4b with SMTP id 5b1f17b1804b1-4bd87519033mr14809425e9.22.1797243837969;
+        Mon, 14 Dec 2026 02:23:57 -0800 (PST)
+Received: from SurHub.localdomain ([196.188.113.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm302308485e9.3.2026.12.14.02.23.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:23:57 -0800 (PST)
+From: Abdifatah Suruur <suruurism@gmail.com>
+To: linux-cifs@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>,
+	Steve French <smfrench@gmail.com>,
+	stable@vger.kernel.org,
+	Abdifatah Suruur <suruurism@gmail.com>
+Subject: [PATCH 1/3] smb: client: clamp SMB1 reparse point buffer to the response length
+Date: Mon, 14 Dec 2026 13:23:50 +0300
+Message-ID: <20261214102352.73068-1-suruurism@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,63 +95,55 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117171958.2982801-1-dhowells@redhat.com> <20261117171958.2982801-15-dhowells@redhat.com>
-In-Reply-To: <20261117171958.2982801-15-dhowells@redhat.com>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Mon, 14 Dec 2026 07:56:25 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzwcs7=uDd2hMK_Pipp=oH1EKE1yyghjGn7b7pmiFN7Hgw@mail.gmail.com>
-X-Gm-Features: Aa3M54pZbs1mrEql0wjK7g-6O_ks3XmvCCnSBeS5VnzVK2bAE3tOEq-L5kJ32uo
-Message-ID: <CAOuZWzwcs7=uDd2hMK_Pipp=oH1EKE1yyghjGn7b7pmiFN7Hgw@mail.gmail.com>
-Subject: Re: [PATCH v18 14/17] netfs: Switch folioq to bvecq
-To: David Howells <dhowells@redhat.com>
-Cc: Christian Brauner <christian@brauner.io>, Paulo Alcantara <pc@manguebit.org>, 
-	Matthew Wilcox <willy@infradead.org>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Marc Dionne <marc.dionne@auristor.com>, Stefan Metzmacher <metze@samba.org>, 
-	Eric Van Hensbergen <ericvh@kernel.org>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Ilya Dryomov <idryomov@gmail.com>, netfs@lists.linux.dev, linux-afs@lists.infradead.org, 
-	linux-cifs@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, v9fs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Christoph Hellwig <hch@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi David,
+cifs_get_reparse_point_buffer() takes the buffer start from the
+server-provided DataOffset and the buffer length from ByteCount.  The
+only bounds check in cifs_query_reparse_point() is that the fixed 8-byte
+reparse header fits between DataOffset and the end of the response, so a
+malicious server can set DataOffset up to 512 and ByteCount up to the
+frame length.  parse_reparse_point() then reads up to
+DataOffset + ByteCount, running past the received response and up to
+~320 bytes past the cifs_request allocation.
 
-I ran the series (vfs-7.5.netfs, with both of Christian's folded
-fixups) on top of the ceph-client testing branch, in a KASAN + lockdep
-kernel against a vstart cluster.  14/17 needed a trivial context fixup
-in read_retry.c there, as testing doesn't have Paulo's read_retry
-fixes yet.  What I covered on CephFS:
+This is the remaining gap after commit 56e84c64fc25 ("cifs: Fix
+validation of SMB1 query reparse point response") and the subsequent
+CVE-2026-98168 fix (5f0306e731e2), which only added the 8-byte header
+bound.
 
- - kunit: bvecq 42/42, iov_iter 17/17.
- - Buffered reads and writes on 10 file sizes from 1 byte to 64 MiB +
-   4097 (page and bvecq-node boundaries included): sequential read,
-   random pread with FADV_RANDOM, random mmap reads (read_folio) and
-   partial writes into uncached files (write_begin).  Mounted with
-   default options, rsize=65536,rasize=8388608,
-   rsize=16384,rasize=1048576 and sparseread.  All data matched.
- - fsx without mmap (20000 ops), fsx with mmap (~29000 ops; stopped by
-   my timeout, as the OSDs in the VM are slow) and fsstress: no
-   miscompare.
- - netfs read retry: ceph never asks for one by itself, so I made it
-   return short reads for readahead in a test-only build and fed the
-   retries through.  That exercised netfs_reset_iter() and
-   subreq->bvecq_pin across bvecq nodes: 3888 retries without fscache
-   and 1408 with it, with all data correct.
- - fscache (PG_private_2 copy-to-cache, then reads from the cache): no
-   difference from the same tree without the series.
- - fscrypt (iov_iter_get_pages_alloc2() on ITER_BVECQ), with and
-   without sparseread: all data correct.
- - failslab on kmalloc-512..4k in the reader: 10 bvecq_alloc_one()
-   failures in rolling_buffer_bulk_load_from_ra(), no hung reads, no
-   locked folios left behind, and the re-reads were correct.
- - The bq count in /proc/fs/netfs/stats was 0 after every umount, and
-   there were no KASAN or WARN reports.  Lockdep switched itself off
-   partway through (MAX_LOCKDEP_CHAIN_HLOCKS, hit from btrfs on the VM),
-   so it didn't cover all of it.
+Clamp the length to what is actually left in the response so the parser
+cannot read beyond it.
 
-Tested-by: Xiubo Li <xiubo.li@clyso.com> # CephFS
+Fixes: 56e84c64fc25 ("cifs: Fix validation of SMB1 query reparse point response")
+Cc: stable@vger.kernel.org
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+---
+ fs/smb/client/smb1ops.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Thanks,
-Xiubo
+diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
+index c0d0eb0cdd2c5..f525725f1015b 100644
+--- a/fs/smb/client/smb1ops.c
++++ b/fs/smb/client/smb1ops.c
+@@ -1256,9 +1256,18 @@ static struct reparse_data_buffer *cifs_get_reparse_point_buffer(const struct kv
+ 								 u32 *plen)
+ {
+ 	TRANSACT_IOCTL_RSP *io = rsp_iov->iov_base;
+-	*plen = le16_to_cpu(io->ByteCount);
+-	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol +
+-					      le32_to_cpu(io->DataOffset));
++	u32 offset = le32_to_cpu(io->DataOffset);
++	u32 len = le16_to_cpu(io->ByteCount);
++
++	/*
++	 * ByteCount covers the data area including any padding, so it can be
++	 * larger than what is left after DataOffset in the received response.
++	 * Clamp it so the reparse parser cannot read beyond the response.
++	 */
++	if (offset < rsp_iov->iov_len && len > rsp_iov->iov_len - offset)
++		len = rsp_iov->iov_len - offset;
++	*plen = len;
++	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol + offset);
+ }
+ 
+ static bool
