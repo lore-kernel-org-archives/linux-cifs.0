@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206795;
-	b=krjQTgFClPud6VUasv+bue/WFKu5B3xLqmcWB7oK9epK8xz/Xxun/Ogf7Z6nL5ubTMBu
-	 urILexFeu7fbXUD7WsaEWboMCkEPu3H/4+/P7GT0qM9XGjZF3qCNl9gBD+KOIUvv6uEZy
-	 H4Xe5uEBBwwGlEJyq/2VgJXxty5m763sUS3GhMJbfj4sQkBsdRlERDFmJCdtO/HiU0N0T
-	 qsvjWdduwEsmbDEPDKUE9sxSAP4Egw0i6yi15KTRpWuYBgXltsL0eV4jPDFcNtyy20V3Z
-	 nGwBFTgVhNWBnSTI0NXwEZs9hj4CPE+zWquhvfihk10XcvYYWPk2D4lDOhG3R0tjyoA==
+	t=1797206796;
+	b=IUzL31xghOPMCiWjnlIgwLBcej6+Y16vLmjeflQlP2OE2IXWHwQa0Ih3jk/uvT6NPIl5
+	 2No+WrNLihWHk5tqIbVyv+j/Fwic9x6mhsbqw3xsmajZAJz7zdRltBmCGPXvcYNfOV00O
+	 P3P3MfsUJnQePxVvO93VDF/6ynC8XhgwCxOaKqHnvQ3DU0gy2YOayTcPC0BIiB6rMj3in
+	 9+vGwPXNTiRaP8GbTrBF+UAgRCJ1ki66R51HaSKOTvOsJmkk/MShFGGgMBcXwCvg6bY9c
+	 gCVpdy5Bv2TJ18Pl77xNKA5dyniPeFtyBZldIb4L2YzyKlYwe5xRey3bpvvl8bVcQng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=98Zcv9Hcfe2utf01nA55231l0i/EBl7ekP4MyK7WNTw=;
-	b=ixrNn43diNR6phaRCtrO5jgNK513/gX8/+8gSbHghjoarBllqdGVN79gaXyEt1D8fwir
-	 bnwRVHLGJx7D7KiN004gRXbQclkKYU/JD7YMjIu/ZH8X/sAll5r4XzKIWFanl416gvsk6
-	 quS79F465o6aPz0i8XDA9FcUSMfRVA/n6KQrKaRVQwXuiKEenwBVWCyjP0tN9TO4VLsdk
-	 VdnCyhZB+eQNeYoVI37xrdKMF4VnmBXR/f5fS19uwQzlU/VaS0snYbveY6jyW4SqKpxfL
-	 4Lh9SXpmbQ/zcYkGKLq4zhqe+jC/hyDfwftSATsogypSOdFvA7fmlRwYXHMcsACwcYg==
+	bh=fN56GhsbWEucxmb5K2iP4VLXkD1gptms72wiarzUt0E=;
+	b=nSOHOVkaTEAA+Z9JWQrKTJVivFA3qZSDRvNdAcICs82u5sLsJb1Bxhe0Apxq9wCseRP3
+	 hbx6ZpZ0gQI5xP5uvyp9rPkzqWP8ql9sQGCTHy3mPdLkcasaQLhHBwlBv+U600wT2u/oh
+	 Hzm/jZF/AGTkR0T7LMcmKNezKq1TqnPxr/mqgUi2j2J4Ud3VUp+RgcA/0/5z4+01IDLRp
+	 6VocYkQN8eCRZ7IFcWs0+P0HFL6fv2VyCoackh4ONKaTAaP43+pcWnN+B1L8aPL1E5cck
+	 QSQivAGU6ji9FfK00/jz3HdIgryqhWA6YmflUJH2/9o6qVcKVbJ3anL4e20xb5k3oaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXsSoF3G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3ZFPcwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77A5606A32F
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 00:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB59606A327
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 00:06:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXsSoF3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8495A1F01564;
-	Mon, 14 Dec 2026 00:06:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3ZFPcwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4AF1F00936;
+	Mon, 14 Dec 2026 00:06:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206795;
-	bh=98Zcv9Hcfe2utf01nA55231l0i/EBl7ekP4MyK7WNTw=;
+	s=k20260515; t=1797206796;
+	bh=fN56GhsbWEucxmb5K2iP4VLXkD1gptms72wiarzUt0E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RXsSoF3GwREgvhDcpLkXGP9ctSLwZxROgHtgEbhiITS7q/q2Oq4XVfq98cEX8dKJt
-	 2OjtSFHdsK9qBbOphT0wSAfS/Qy3lwXM72zrZVHghwfa9wwaFSfMtmxOGoR9j0ffrM
-	 qbdoTOa7l24o8/20m1luYC4XtPGmHjzv84GoGyiagzrSjXzch6oPcYFh180p7PKXtM
-	 z3fnTy8EdFvxdb5IiAdj7Whvz3g1c3aCsX0/wPqUovrl1P2yiLZzzr+j/MG2+TGi8M
-	 FxXjcS1UYGHyQcmzjbY2DqTAMcPag9SMqwQx8C/eAB4tMM5TjhHel6WXBIWir1J16H
-	 phfvpidVqF2cw==
-Message-ID: <sashiko-outbox-267475@kernel.org>
+	b=n3ZFPcwNKaO18LtrxAi/bltbMv5Y0WcolDIDqlb3++0GnXssgMlgzSk0lyjxiqKmG
+	 MkMXjjzJgstTmtrUja4Oamex0XomJ5OWhDXpkWGDGjTUrhdwbRmk1UTxCNcxhfQDwE
+	 dA4ezu8gesZLFyjAtmFdLiZDK+23yEE9xv2996SNb6hh88DhW8CrNMhe3nT/q+4MEw
+	 AiZiHWx8bG7AiFAzHdYAlP9BkRXS1Y2VzE/tIMSALLKLI06z2mcimEh3X14L7XWObu
+	 Ft+rrC0Kwpt+1RG5XMZgR75GBsnDq2rTAK2RemfQwn3kR2yh3sWiEySrr4xSdrOqNd
+	 8x7opNX1ixq4w==
+Message-ID: <sashiko-outbox-267476@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 12/15] quic: support socket options related to
- settings prior to handshake
+Subject: Re: [PATCH net-next 13/15] quic: support socket options related to
+ setup during handshake
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xin Long" <lucien.xin@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <aa01e235a4b3af32d6c34cf9492e277dc5b878e6.1797120240.git.lucien.xin@gmail.com>
+In-Reply-To: <a11d006f8c14954eb08c81f20f10fc821d8a3163.1797120240.git.lucien.xin@gmail.com>
 References: <cover.1797120240.git.lucien.xin@gmail.com>
- <aa01e235a4b3af32d6c34cf9492e277dc5b878e6.1797120240.git.lucien.xin@gmail.com>
+ <a11d006f8c14954eb08c81f20f10fc821d8a3163.1797120240.git.lucien.xin@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -65,339 +65,350 @@ Date: Mon, 14 Dec 2026 00:06:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Critical] quic: RCU UAF on quic_alpn() in quic_sock_set_alpn() after
-  listen(fd, 0)
-- [High] quic: local max_data sets sk_rcvbuf up to 2 GiB, bypassing rmem
-  limits
-- [Medium] quic: server session ticket key on listen socket not
-  inherited on accept
-- [Medium] quic: local transport param update while establishing
-  clobbers negotiated state
-- [Medium] quic: remote transport param update zeroes
-  cong->max_ack_delay when omitted
-- [Medium] quic: small local max_data sets sk_rcvbuf below
-  SOCK_MIN_RCVBUF and drops pkts
-- [Medium] quic: quic_do_getsockopt() reads optlen as u32 and accepts
-  negative lengths
-- [Medium] quic: whitespace-only ALPN enables quic_alpn_demux_key with
-  empty length
-- [Medium] quic: quic_sock_set_config() resets live RTT and ssthresh
-  during ESTABLISHING
-- [Low] quic: remote max_data and max_stream_data lack
-  QUIC_VARINT_8BYTE_MAX bound
-- [Low] quic: session ticket key material freed with kfree() not
-  kfree_sensitive()
+- [High] net/quic: quic_sock_set_crypto_secret() races async AEAD on
+  reinstall
+- [Medium] quic: missing disable_compatible_version check when parsing
+  version_information
+- [Medium] quic: broken incompatible version negotiation in
+  quic_packet_select_version()
+- [Medium] quic: async crypto race with key reinstall in
+  quic_packet_select_version()
+- [Medium] quic: quic_sock_set_crypto_secret() wipes server session
+  ticket master key
+- [Medium] quic: splicing early_list to head of recv_list breaks frame
+  priority order
+- [Medium] quic: missing quic_path_unbind() on client preferred-address
+  setup failure
+- [Medium] quic: hardcoded INITIAL level drops client transport-param
+  close frames
+- [Medium] quic: HANDSHAKE_DONE before APP send key probes unbound
+  preferred address
+- [Low] quic: commit message misstates replaced fields in
+  quic_stream_id_exceeds()
+- [Low] quic: out-of-order EARLY send secret wedges 1-RTT TX via
+  outq->data_level
 --
 
-commit 3caa139bcedd6cfdf95b5ce507da38bdd4b408f6
+commit 1c4982587aaff40907b8b01246d97b9316a48d91
 Author: Xin Long <lucien.xin@gmail.com>
 
-quic: support socket options related to settings prior to handshake
+quic: support socket options related to setup during handshake
 
-This patch implements the pre-handshake QUIC socket options
-QUIC_SOCKOPT_TRANSPORT_PARAM, QUIC_SOCKOPT_CONFIG, QUIC_SOCKOPT_ALPN,
-QUIC_SOCKOPT_TOKEN, and QUIC_SOCKOPT_SESSION_TICKET for setsockopt() and
-getsockopt().
+This patch adds the QUIC_SOCKOPT_TRANSPORT_PARAM_EXT and
+QUIC_SOCKOPT_CRYPTO_SECRET socket options for handshake setup, adds RCU
+protection for dst_dev_rcu(dst)->ifindex in quic_v6_flow_route(), and caps
+live send streams against QUIC_MAX_STREAMS in quic_stream_id_exceeds().
+
+> It also replaces streams->send.streams_bidi/uni with QUIC_MAX_STREAMS in
+> quic_stream_id_exceeds() to cap live send streams, since these counters,
+> like outq->max_data, reflect peer-advertised limits negotiated during
+> the handshake and should not be used as local resource limits on the
+> send side.
+
+[Severity: Low]
+This isn't a bug, but the commit message says this replaces
+streams->send.streams_bidi/uni with QUIC_MAX_STREAMS, whereas the diff in
+net/quic/stream.c keeps streams->send.streams_bidi/uni on the left-hand side
+and replaces streams->send.max_streams_bidi/uni.
+
+> diff --git a/net/quic/frame.c b/net/quic/frame.c
+> index aa10c860a39f2..8b8307b4c5bed 100644
+> --- a/net/quic/frame.c
+> +++ b/net/quic/frame.c
+> @@ -2955,3 +2955,624 @@ int quic_frame_stream_append(struct sock *sk, str=
+uct quic_frame *frame,
+
+[ ... ]
+
+> +		case QUIC_TRANSPORT_PARAM_VERSION_INFORMATION:
+> +			err =3D quic_frame_get_version_info(versions, &count, &p,
+> +							  &len, is_serv);
+> +			if (err)
+> +				return err;
+> +			err =3D quic_packet_select_version(sk, versions, count);
+> +			if (err)
+> +				return err;
+> +			params->disable_compatible_version =3D 0;
+> +			break;
+
+[Severity: Medium]
+Should this check quic_inq(sk)->disable_compatible_version before calling
+quic_packet_select_version()?
+
+If a server sets local disable_compatible_version =3D 1 and configures a
+preferred version (for example QUIC_VERSION_V2 via QUIC_SOCKOPT_CONFIG), a
+client initiating with QUIC_VERSION_V1 and version_information will still
+trigger quic_packet_select_version() to switch packet->version and Initial
+keys to QUIC_VERSION_V2.  quic_frame_build_transport_params_ext() then omits
+version_information because local disable_compatible_version is set, leaving
+the server sending QUIC_VERSION_V2 packets without version_information and
+causing compliant peers to abort the handshake.
+
+> diff --git a/net/quic/packet.c b/net/quic/packet.c
+> index 476cdb1e7d70a..42a7017ee680a 100644
+> --- a/net/quic/packet.c
+> +++ b/net/quic/packet.c
+> @@ -150,6 +150,100 @@ static int quic_packet_version_change(struct sock *=
+sk,
+
+[ ... ]
+
+> +		if (!quic_packet_version_compatible(original, chosen))
+> +			return err;
+> +		if (quic_paths(sk)->version) {
+> +			/* The set includes the Negotiated Version, which is
+> +			 * 'chosen' (checked above).
+> +			 */
+> +			if (best > chosen)
+> +				return err;
+> +		}
+
+[Severity: Medium]
+Does this break incompatible version negotiation when the client starts with
+an unsupported initial version?
+
+When a client initiates with a non-V1/V2 version (such as a GREASE version)
+and reacts to a Version Negotiation packet in quic_packet_version_process(),
+packet->version is updated to the negotiated version (e.g. QUIC_VERSION_V2)
+and paths->version is set to 1, while inq->version remains the initial
+unsupported version.  When the server then sends version_information,
+quic_packet_version_compatible(original, chosen) always returns false and
+aborts the handshake with -EPROTONOSUPPORT.  Should the compatibility check
+against original apply only when !paths->version?
+
+[ ... ]
+
+> +	/* Change to selected best version. */
+> +	return quic_packet_version_change(sk, quic_path_orig_dcid(paths), best);
+> +}
+
+[Severity: Medium]
+Can quic_packet_version_change() overwrite Initial keys while async Initial
+packets are still deferred on sk_write_queue or sk_receive_queue?
+
+quic_packet_version_change() only checks crypto->async_pending[0], but
+quic_crypto_done() decrements async_pending before queuing the completed skb
+for deferred processing under lock_sock(sk):
+
+CPU0 (setsockopt)                 CPU1 (async crypto)
+lock_sock(sk)
+...
+                                  quic_crypto_done()
+                                    atomic_dec(&crypto->async_pending[0])
+                                    quic_packet_encrypt_done()
+                                      __skb_queue_tail(&sk_write_queue, skb)
+                                      set QUIC_TXQ_DEFERRED
+  quic_packet_select_version()
+    quic_packet_version_change()
+      async_pending[0] =3D=3D 0
+      quic_crypto_initial_keys_install()
+release_sock(sk)
+  quic_release_cb()
+    quic_packet_flush_txq()
+      quic_crypto_header_protect()  <-- uses new version's tx_hp_tfm
+
+A deferred Initial TX packet then gets header-protected with the new
+version's tx_hp_tfm over an old-version header and payload, making it
+undecryptable.  Similarly, a deferred Initial RX packet resumed by
+quic_packet_flush_rxq() sees the old header version differ from
+packet->version in quic_packet_handshake_header_process() and schedules
+quic_packet_version_change() to revert the version and keys back.
 
 > diff --git a/net/quic/socket.c b/net/quic/socket.c
-> index 04cb60617a0c5..4eeb942565760 100644
+> index 4eeb942565760..8b94432d08e2c 100644
 > --- a/net/quic/socket.c
 > +++ b/net/quic/socket.c
-> @@ -2068,6 +2068,248 @@ static int quic_sock_key_update(struct sock *sk, =
-void *kopt, u32 optlen)
+> @@ -2310,6 +2310,214 @@ static int quic_sock_set_session_ticket(struct so=
+ck *sk, u8 *data, u32 len)
 
 [ ... ]
 
-> +	if (p->max_data) {
-> +		if (!p->remote && p->max_data > (S32_MAX / 4))
-> +			return -EINVAL;
-> +		param->max_data =3D p->max_data;
+> +	err =3D quic_frame_parse_transport_params_ext(sk, &param, p, len);
+> +	if (err) {
+> +		if (err =3D=3D -EBUSY)
+> +			return err;
+> +		errcode =3D QUIC_TRANSPORT_ERROR_TRANSPORT_PARAM;
+> +		if (err =3D=3D -EPROTONOSUPPORT)
+> +			errcode =3D QUIC_TRANSPORT_ERROR_VERSION_NEGOTIATION;
+> +		quic_outq_transmit_close(sk, 0, errcode, QUIC_CRYPTO_INITIAL);
+> +		return err;
 > +	}
+
+[Severity: Medium]
+Does hardcoding QUIC_CRYPTO_INITIAL here drop CONNECTION_CLOSE frames on the
+client?
+
+A server sends its transport parameters in EncryptedExtensions inside a
+Handshake packet.  When the client processes that packet in
+quic_packet_handshake_process(), it calls quic_outq_space_discard(sk,
+QUIC_CRYPTO_INITIAL, gfp), clearing QUIC_CRYPTO_INITIAL's send_ready.  If
+parameter parsing then fails, quic_outq_transmit_ctrl() skips sending the
+CONNECTION_CLOSE frame because send_ready is 0, and the socket closes witho=
+ut
+notifying the peer.  Selecting QUIC_CRYPTO_HANDSHAKE when Initial send keys
+are already discarded would allow the close frame to be sent.
+
+[ ... ]
+
+> +	crypto =3D quic_crypto(sk, s.level);
+> +	if ((s.send ? crypto->send_ready : crypto->recv_ready)) {
+> +		memzero_explicit(s.secret, sizeof(s.secret));
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* Install keys into the crypto context. */
+> +	err =3D quic_crypto_set_secret(crypto, &s, packet->version);
 
 [Severity: High]
-Can an unprivileged user bypass sysctl_rmem_max and sysctl_quic_rmem[2]
-by setting a large local max_data here?
+Can userspace re-install QUIC_CRYPTO_HANDSHAKE secrets while async Handshake
+AEAD requests are still in flight?
 
-quic_inq_set_param() multiplies p->max_data by 4 and writes it directly to
-sk->sk_rcvbuf whenever SOCK_RCVBUF_LOCK is unset, allowing sk->sk_rcvbuf
-to reach nearly 2 GiB without CAP_NET_ADMIN.  Because sk_add_backlog() in
-quic_packet_rcv() bounds backlog growth solely by sk->sk_rcvbuf, this lets
-a local user queue up to ~2 GiB of un-accounted skb memory per socket.
-Clamping sk->sk_rcvbuf to sysctl_quic_rmem[2] (as quic_outq_sync_window()
-does for sk_sndbuf with sysctl_quic_wmem[2]) would prevent this.
+On a client in QUIC_SS_ESTABLISHING, receiving HANDSHAKE_DONE after
+installing only the APP receive secret discards Handshake keys without
+draining crypto->async_pending[0] or leaving QUIC_SS_ESTABLISHING, allowing=
+ a
+second setsockopt() to reconfigure the live tfm:
 
-[Severity: Medium]
-What happens if a caller sets a small non-zero local max_data (for example
-1 to 575 bytes) without SO_RCVBUF?
+CPU0 (client setsockopt)          CPU1 (async AEAD worker)
+install HANDSHAKE secret
+...
+quic_crypto_payload_protect()
+  atomic_inc(&async_pending[0])
+  crypto_aead_encrypt/decrypt()   in-flight on tx_tfm[0]/rx_tfm[0]
+install APP recv secret (send=3D0)
+  HANDSHAKE_DONE received
+    quic_outq_space_discard(HANDSHAKE)
+      recv_ready =3D send_ready =3D 0
+install HANDSHAKE secret again
+  quic_crypto_set_secret()
+    crypto_aead_setkey(tfm, ...)  <-- data race with in-flight AEAD
 
-quic_inq_set_param() sets sk->sk_rcvbuf to p->max_data * 4 without a
-SOCK_MIN_RCVBUF floor.  Once sk->sk_rcvbuf falls below a single
-skb->truesize, incoming packets and handshake frames are dropped with
--ENOBUFS in quic_packet_backlog_tail() and the connection cannot complete
-the handshake.
+Calling crypto_aead_setauthsize(), crypto_aead_setkey(), and
+crypto_skcipher_setkey() concurrently with in-flight async AEAD requests
+violates the crypto API concurrency contract, risking torn key schedules in
+software async providers or crashes in async hardware offload drivers, and
+also re-enables discarded Handshake keys.  Rejecting reinstall when
+crypto->async_pending[phase] is non-zero (or once a level has been discarde=
+d)
+would close this race.
 
-> +	if (p->max_stream_data_bidi_local) {
-> +		if (!p->remote && p->max_stream_data_bidi_local > (S32_MAX / 8))
-> +			return -EINVAL;
-> +		param->max_stream_data_bidi_local =3D
-> +			p->max_stream_data_bidi_local;
-> +	}
-> +	if (p->max_stream_data_bidi_remote) {
-> +		if (!p->remote &&
-> +		    p->max_stream_data_bidi_remote > (S32_MAX / 8))
-> +			return -EINVAL;
-> +		param->max_stream_data_bidi_remote =3D
-> +			p->max_stream_data_bidi_remote;
-> +	}
-> +	if (p->max_stream_data_uni) {
-> +		if (!p->remote && p->max_stream_data_uni > (S32_MAX / 8))
-> +			return -EINVAL;
-> +		param->max_stream_data_uni =3D p->max_stream_data_uni;
-> +	}
+[ ... ]
+
+> +			if (s.level =3D=3D QUIC_CRYPTO_EARLY) {
+> +				outq->data_level =3D QUIC_CRYPTO_EARLY;
+> +				quic_outq_transmit(sk, gfp);
+> +			}
 
 [Severity: Low]
-Should remote max_data and max_stream_data_* values be bounded by
-QUIC_VARINT_8BYTE_MAX?
+Can installing a QUIC_CRYPTO_EARLY send secret after a QUIC_CRYPTO_APP send
+secret wedge 1-RTT transmission?
 
-When p->remote is set, values up to U64_MAX are accepted, but
-quic_put_var() assumes inputs fit in 62 bits and overwrites the top two
-bits with QUIC_VARINT_8BYTE_PREFIX when encoding DATA_BLOCKED or
-STREAM_DATA_BLOCKED frames.
-
-[ ... ]
-
-> +static int quic_sock_set_transport_param(struct sock *sk, void *kopt, u3=
-2 len)
-> +{
-> +	struct quic_transport_param param =3D {}, p =3D {};
-> +	int err;
-> +
-> +	if (quic_is_established(sk))
-> +		return -EINVAL;
-> +
-> +	quic_copy_common(&p, sizeof(p), kopt, len);
-> +
-> +	/* Manually setting remote transport parameters is required only to
-> +	 * enable 0-RTT data transmission during handshake initiation.
-> +	 */
-> +	if (p.remote && !quic_is_establishing(sk))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Can updating local transport parameters during QUIC_SS_ESTABLISHING
-clobber state already negotiated from remote parameters?
-
-If remote parameters have already been applied, a later local update runs
-the !p->remote path in quic_inq_set_param(), which unconditionally
-overwrites inq->timeout with inq->max_idle_timeout instead of keeping the
-smaller remote timeout.  It also skips clearing quic_packet(sk)->taglen
-when both peers enabled disable_1rtt_encryption, and resets inq->max_bytes
-to inq->max_data even if 0-RTT stream data already advanced inq->highest.
-
-> +	param.remote =3D !!p.remote;
-> +	quic_sock_fetch_transport_param(sk, &param);
-> +
-> +	err =3D quic_param_check_and_copy(&p, &param);
-> +	if (err)
-> +		return err;
-> +
-> +	quic_sock_apply_transport_param(sk, &param);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does setting remote transport parameters with p.max_ack_delay left as 0
-overwrite cong->max_ack_delay with 0?
-
-quic_outq_init() leaves outq->max_ack_delay at 0 while quic_cong_init()
-initializes cong->max_ack_delay to QUIC_DEF_ACK_DELAY.  When p.remote is
-set and p.max_ack_delay is 0, quic_sock_fetch_transport_param() reads 0
-and quic_outq_set_param() assigns cong->max_ack_delay =3D 0, causing
-quic_cong_rtt_update() to drop every RTT sample with a non-zero ack_delay.
+If userspace installs QUIC_CRYPTO_APP with send=3D1 while recv_ready is sti=
+ll
+0, the socket stays in QUIC_SS_ESTABLISHING with outq->data_level set to
+QUIC_CRYPTO_APP.  A subsequent QUIC_CRYPTO_EARLY send secret overwrites
+outq->data_level with QUIC_CRYPTO_EARLY, and when the APP receive secret
+later completes the handshake, out: discards QUIC_CRYPTO_EARLY without
+restoring outq->data_level to QUIC_CRYPTO_APP, stalling all later stream and
+datagram transmission.
 
 [ ... ]
 
-> +static int quic_sock_set_config(struct sock *sk, void *kopt, u32 len)
-> +{
-> +	struct quic_config config =3D {}, c =3D {};
-> +	int err;
-> +
-> +	if (quic_is_established(sk))
-> +		return -EINVAL;
-> +
-> +	quic_copy_common(&c, sizeof(c), kopt, len);
-> +
-> +	quic_sock_fetch_config(sk, &config);
-> +
-> +	err =3D quic_config_check_and_copy(&c, &config);
-> +	if (err)
-> +		return err;
-> +
-> +	quic_sock_apply_config(sk, &config);
-> +	return 0;
-> +}
+> +	/* Free previously stored TLS session ticket and QUIC token data,
+> +	 * allowing reception of fresh NewSessionTicket message and regular
+> +	 * token in NEW_TOKEN frames from the peer during handshake completion.
+> +	 */
+> +	quic_data_free(quic_ticket(sk));
+> +	quic_data_free(quic_token(sk));
 
 [Severity: Medium]
-Does calling QUIC_SOCKOPT_CONFIG during QUIC_SS_ESTABLISHING reset live
-RTT measurements and ssthresh even when modifying an unrelated field?
+Does this wipe a server-configured session ticket master key when the server
+installs its APP receive secret?
 
-quic_sock_apply_config() unconditionally calls quic_cong_set_srtt() and
-quic_cong_set_algo().  After Initial or Handshake ACKs have updated RTT
-and set cong->first_rtt_time, this overwrites smoothed_rtt and latest_rtt
-back to initial_srtt without clearing first_rtt_time (forcing slow 7/8
-EWMA decay and inflating PTO and pacing) and resets cong->ssthresh to
-U32_MAX.
+quic_sock_get_session_ticket() returns the pre-set master key stored in
+quic_ticket(sk) if present, and servers never accept 1-RTT NewSessionTicket
+or NEW_TOKEN frames.  Guarding these frees with !quic_is_serv(sk) would
+preserve a custom master key set via QUIC_SOCKOPT_SESSION_TICKET.
 
-> +static int quic_sock_set_alpn(struct sock *sk, u8 *data, u32 len)
-> +{
-> +	struct quic_data tmp, *alpns =3D quic_alpn(sk);
-> +	int err;
-> +
-> +	if (quic_is_listen(sk))
-> +		return -EINVAL;
-> +	/* +1 for each name's length byte, +2 for the ProtocolNameList length,
-> +	 * matching the extension body the ClientHello parser bounds.
-> +	 */
-> +	if (!len || len + 1 + sizeof(__be16) > QUIC_ALPN_MAX_LEN)
-> +		return -EINVAL;
-> +
-> +	tmp.len  =3D len + 1;
-> +	tmp.data =3D kzalloc(tmp.len, GFP_KERNEL);
-> +	if (!tmp.data)
-> +		return -ENOMEM;
-> +
-> +	err =3D quic_data_from_string(&tmp, data, len);
-> +	if (err) {
-> +		quic_data_free(&tmp);
-> +		return err;
+> +	if (!list_empty(&inq->early_list)) {
+> +		/* If any 0-RTT data was buffered (early_list), move it to the
+> +		 * main receive list (recv_list) so it becomes available to the
+> +		 * application.
+> +		 */
+> +		list_for_each_entry(pos, &inq->early_list, list)
+> +			inq->unread_bytes +=3D pos->bytes;
+> +		list_splice_init(&inq->early_list, &inq->recv_list);
+> +		sk->sk_data_ready(sk);
 > +	}
 
 [Severity: Medium]
-Should !tmp.len be rejected after quic_data_from_string()?
+Should this use list_splice_tail_init() instead of list_splice_init()?
 
-For whitespace-only input, quic_data_from_string() returns 0 with
-tmp.len =3D=3D 0 while tmp.data remains non-NULL.  Because quic_hash() chec=
-ks
-quic_alpn(sk)->data rather than len, calling listen() on such a socket
-enables the global quic_alpn_demux_key static branch, forcing all incoming
-QUIC Initial packets onto the deferred workqueue ALPN parsing path even
-though no ALPN was configured.
-
-> +	kfree(alpns->data);
-> +	*alpns =3D tmp;
-> +	return 0;
-> +}
-
-[Severity: Critical]
-Can this trigger an RCU use-after-free or slab out-of-bounds read in
-quic_listen_sock_lookup() after a listening socket exits listen via
-listen(fd, 0)?
-
-quic_inet_listen() handles backlog =3D=3D 0 by calling quic_unhash(sk)
-(__sk_nulls_del_node_init_rcu() without synchronize_rcu()) and setting
-sk->sk_state =3D QUIC_SS_CLOSED.  An immediate setsockopt(QUIC_SOCKOPT_ALPN)
-then passes the quic_is_listen(sk) check and synchronously frees
-alpns->data and overwrites *alpns while RCU readers still walk the listen
-hash chain:
-
-CPU0                                CPU1
-quic_listen_sock_lookup()
-  rcu_read_lock()
-  sk_nulls_for_each_rcu(tmp, ...)
-                                    quic_inet_listen(sk, 0)
-                                      quic_unhash(sk)
-                                      quic_set_state(sk, QUIC_SS_CLOSED)
-                                    quic_sock_set_alpn()
-                                      kfree(alpns->data)
-                                      *alpns =3D tmp
-  quic_data_has(quic_alpn(tmp), ...)
-    dereference d1->data            <-- use-after-free
-
-This is reachable by any unprivileged local user alternating listen(fd, 1),
-listen(fd, 0), and setsockopt(QUIC_SOCKOPT_ALPN) while sending loopback
-Initial packets.  Waiting for an RCU grace period or replacing the ALPN
-buffer with RCU-protected allocation and kfree_rcu() would avoid the race.
+inq->recv_list keeps handshake CRYPTO frames and event frames ahead of
+application data (for instance, a 0-RTT STREAM frame with FIN queues data on
+early_list while quic_inq_stream_tail() queues QUIC_EVENT_STREAM_UPDATE on
+recv_list).  Splicing early_list at the head of recv_list causes
+quic_recvmsg() to deliver 0-RTT application data ahead of pending handshake
+CRYPTO frames and events.
 
 [ ... ]
 
-> +static int quic_sock_set_session_ticket(struct sock *sk, u8 *data, u32 l=
-en)
-> +{
-> +	if (len < QUIC_TICKET_MIN_LEN || len > QUIC_TICKET_MAX_LEN)
-> +		return -EINVAL;
-> +
-> +	return quic_data_dup(quic_ticket(sk), data, len, GFP_KERNEL);
-> +}
+> +	if (!crypto->send_ready)
+> +		return 0;
+> +done:
+> +	/* Both send and receive keys are ready; handshake complete. */
+> +	if (!quic_is_serv(sk)) {
+> +		/* Userspace may set app crypto secret before sending handshake
+> +		 * crypto data. Cork app-level frames if no handshake data has
+> +		 * been sent yet to avoid flushing them before handshake msgs.
+> +		 */
+> +		cork =3D !quic_crypto(sk, QUIC_CRYPTO_HANDSHAKE)->send_offset;
+> +		if (!paths->pref_addr)
+> +			goto out;
 
 [Severity: Medium]
-Should a session ticket master key configured on a listening (or
-pre-listen) socket be copied to accepted sockets in
-quic_accept_sock_init(), or rejected here?
+Can a client receiving HANDSHAKE_DONE before installing its APP send secret
+probe an unbound preferred address?
 
-Right now quic_sock_set_session_ticket() succeeds on a listening socket,
-but quic_accept_sock_init() copies ALPN, tx_secret[1], events, config, and
-transport parameters while omitting quic_ticket(sk).  Accepted sockets
-therefore ignore the configured master key and fall back to deriving a
-peer-IP-bound key instead.
+When the APP receive secret is installed first, this returns early before
+done: routes and binds path 1.  If the client sends Client Finished before
+installing the APP send secret and the server's HANDSHAKE_DONE arrives in
+between, quic_frame_handshake_done_process() calls quic_outq_probe_path_alt=
+()
+and clears paths->pref_addr.  When the APP send secret is later installed,
+done: skips path 1 setup because !paths->pref_addr, so PATH_CHALLENGE is se=
+nt
+with UDP source port 0 and an unbound path[1].udp_sk, breaking preferred
+address migration.
 
-> @@ -2118,6 +2360,21 @@ int quic_do_setsockopt(struct sock *sk, int optnam=
-e, sockptr_t optval,
-
-[ ... ]
-
-> +	case QUIC_SOCKOPT_SESSION_TICKET:
-> +		retval =3D quic_sock_set_session_ticket(sk, kopt, optlen);
-> +		break;
->  	default:
->  		retval =3D -ENOPROTOOPT;
->  		break;
-
-[Severity: Low]
-Should the session ticket key material be scrubbed before freeing kopt
-and quic_ticket(sk)->data?
-
-quic_sock_get_session_ticket() clears its stack key buffer with
-memzero_explicit(), but QUIC_SOCKOPT_SESSION_TICKET frees kopt in
-quic_do_setsockopt(), replaced ticket buffers in quic_data_dup(), and
-quic_ticket(sk) in quic_destroy_sock() via plain kfree() instead of
-kfree_sensitive().
-
-[ ... ]
-
-> @@ -2284,6 +2675,21 @@ int quic_do_getsockopt(struct sock *sk, int optnam=
-e, sockptr_t optval,
->  		retval =3D quic_sock_get_connection_close(sk, len, optval,
->  							optlen);
->  		break;
-> +	case QUIC_SOCKOPT_TRANSPORT_PARAM:
-> +		retval =3D quic_sock_get_transport_param(sk, len, optval, optlen);
-> +		break;
-> +	case QUIC_SOCKOPT_CONFIG:
-> +		retval =3D quic_sock_get_config(sk, len, optval, optlen);
-> +		break;
-> +	case QUIC_SOCKOPT_ALPN:
-> +		retval =3D quic_sock_get_alpn(sk, len, optval, optlen);
-> +		break;
-> +	case QUIC_SOCKOPT_TOKEN:
-> +		retval =3D quic_sock_get_token(sk, len, optval, optlen);
-> +		break;
-> +	case QUIC_SOCKOPT_SESSION_TICKET:
-> +		retval =3D quic_sock_get_session_ticket(sk, len, optval, optlen);
-> +		break;
->  	default:
->  		retval =3D -ENOPROTOOPT;
->  		break;
+> +		if (quic_packet_config(sk, QUIC_CRYPTO_APP, 1)) {
+> +			paths->pref_addr =3D 0; /* Ignore preferred address. */
+> +			goto out;
+> +		}
+> +		/* If the local address for new path is different from the
+> +		 * current one, bind to the new address.
+> +		 */
+> +		a =3D quic_path_saddr(paths, 1);
+> +		a->v4.sin_port =3D quic_path_saddr(paths, 0)->v4.sin_port;
+> +		if (!quic_cmp_sk_addr(sk, quic_path_saddr(paths, 0), a)) {
+> +			a->v4.sin_port =3D 0;
+> +			if (quic_path_bind(sk, paths, 1)) {
+> +				/* Ignore preferred address. */
+> +				paths->pref_addr =3D 0;
+> +				goto out;
+> +			}
+> +		}
 
 [Severity: Medium]
-Should quic_do_getsockopt() reject negative *optlen values with -EINVAL?
+Should both error paths also call quic_path_unbind(sk, paths, 1)?
 
-do_sock_getsockopt() leaves *optlen sign validation to ops->getsockopt
-handlers, and quic_do_getsockopt() reads *optlen into unsigned u32 len
-without checking (int)len < 0.  Passing a negative length such as -1 turns
-into 0xffffffffU, bypassing the size checks in these newly added
-quic_sock_get_*() handlers and writing to userspace optval instead of
-returning -EINVAL.
+Clearing only paths->pref_addr leaves the rejected preferred address (with a
+non-zero sin_port) in paths->path[1].daddr.  Because quic_path_detect_alt()
+only records a new peer address when !quic_path_daddr(paths, 1)->v4.sin_por=
+t,
+that stale address permanently breaks peer connection migration and NAT
+rebinding detection for the connection.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797120240.gi=
-t.lucien.xin@gmail.com?part=3D12
+t.lucien.xin@gmail.com?part=3D13
