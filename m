@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249968;
-	b=4ZDIhJTxj2NCb/A3kZvYB4QXvGXlJcv0TaZXsJTSefwNWIYxyoZ8Y01sIDqi0TRW/DTP
-	 UkD7dA0CeRdusWi+SCpXcCiFpZBHerIjKxqCr4oLXKj/32dK0aN6sPlmWMxDc5mABvKgW
-	 HBzUK1NjnjmQksNHUzq2413P7ceo5abCOwSfNzmGi8Ry2+3s0aCe2eS5VHCs+2lrHHNHH
-	 KHPoJYWkOR+wDoMHMv7sTetqnb/AXANwa07vB1gwirpsPkp1BFPOabVVTYrpxOoX4DlZr
-	 Brd2eD450h2Mm/l9f4oBK847i+tN50NVqMJ5CSVCa7B1k1jW9W0MiqQTvuHW89cHsDQ==
+	t=1797250046;
+	b=M3IN3BGNh5Qiqm6jWXd16DQdprmweL3xG8zOgAkZ0PUN4PkhpI/1LmN9uojwhldxh5XW
+	 Wj8RmC/Leu3Dr3EM8MIDCojKK+MxO2B/s9dloZFx3itumEycN1BMOmVKqrmARmCjDPrqW
+	 vcsj88tpDkM8mgxs82W+3+4hlYkqAbjjbTxzC1/VhB7IfBCwPOAO4S0rb6lxfl85UY8o3
+	 NBWN4VfyDinRn+6KnowUfOmS2HdwtawwfBjylJdUe4mdkFUTL08wpOc9zLaAmV1j7XJBD
+	 isZYNasfxMArJhdpGyAN7Iv9DNdzJSyrwT/b4M4auo2WNS+E0JaPXB+TBwLILzGYBvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250046;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XAXNaDMBsZCbvyjEefgpuxtoQ6kEQenERCUbOH7057Q=;
-	b=BXB4hgQNoRONUiTbKLdHa6xrQ/NjWG9jwMFLG3hd7pjbocawSQiSOnGOx3P6lVHlxyrd
-	 eW5qEyjb3+jjKGdoKE/dVeQ24slXpN+95dLBQt3OPJ5e+yc7Qd7jttaeVewfu7T7oW83d
-	 HAPJ47XtskCUAVXzvNrSO7+wU7NzN4xK7UTuTtlBUspVA9Y4bhy/X4c9mf/00TttwXYRv
-	 o6FgSfL/wt4U2ltkFZgQUcRjky4tZYoYREr7XpgnRhuljKBDigC64ObTCzLQhxlbAp0sq
-	 ouQAcJWkoh+qc+2GBT7T4+5EMyJrEl91gGnOGkRmLoEIuV3pyxLKwRnbsv9X7RCki/g==
+	bh=Bk+aybZ3L0GHYV4AhwzzHrfkoDoKBodfoSdR+beLqNU=;
+	b=pOB88eYReMLJ0GQUEInpckAtImLlAdeEZ2nDzRnfB9r8Hn7sXeQBNiaFTV4SmoC/+t04
+	 CuKVDEAyqVgAZaGYC+ggLX6H/vayalO8dYAO8uEqHSiVAqVwkbsdHFhY9kEHpUg8LZjmq
+	 pShkytyVD3nnl+xN2h0TfqC4ZD1kCZQLScO6Oa4BczJ1AUQ6I5YQsHtZLSaqgufJkHc3u
+	 pmLekDPTIXN2Vxl3Qa13SbGRCw6mOXOVJ8iAknkcaCY8/czZ17APAhP3VQOdibbBv0yTm
+	 09oIyNJ3MxQmlqxBBKCvwB8JQDeE2wl5TZi57qFPlDyu5/5Yq6FqKnibaODhqEwTJKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKTlfzA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JcLeTCP/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F813606A31D
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 12:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D307E606A31D
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 12:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKTlfzA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E091F00936;
-	Mon, 14 Dec 2026 12:06:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcLeTCP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D75E1F01563;
+	Mon, 14 Dec 2026 12:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249968;
-	bh=XAXNaDMBsZCbvyjEefgpuxtoQ6kEQenERCUbOH7057Q=;
+	s=k20260515; t=1797250046;
+	bh=Bk+aybZ3L0GHYV4AhwzzHrfkoDoKBodfoSdR+beLqNU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hKTlfzA4rQDTSWtzkX/6PlJxvBL1PmcCJsRLis9ZUkNebW9HGkVNwue9bzfV9K3vL
-	 Ld0Kwvmudz8ZK0gGrXuFikqvpnaiDaYfAPXsNrGzms43rS2S8ay2XYn6aBauXOuzJm
-	 51+o3cTd4qQVTPiKdWduWTO7QFxKBjQP2nMG/tuxjf2XVitEloev/4xY3i6NpWcMjj
-	 w0QmLPBXXZN2vXYe4IwuNlCKjYuMM/Xh3rxeVvuFV23vwiRk/B1Ah5hpq4htMdIIru
-	 3xe+omKyJMJTlYXjXtyo/ngYGvMkSE8fsYo3DrxRahISeJAQawI9tNfiffYAT4Gdsw
-	 Pkwl6JcXLJFSQ==
-Message-ID: <sashiko-outbox-268507@kernel.org>
+	b=JcLeTCP/XKeI2Tdp6Dlf9v2GISoU0YHlEIETZ25Y0ph9XY8OWMAX89U3oEJoPsUpn
+	 FuqN6jWA2AAf2Lix9Rj4aE3t8P/dh+VS9kAns7KTDEdtaessOXvDiAUw62N0iA3sKN
+	 rtDqM/OqpJamtCTLLE4MYXy0DC3wgp5oCL8GBDnaW5ZsjuPWRcRTMotxdOBAsuG8wE
+	 wg0UVnQxFWun+jorhnj3Sbdp4Oe43sI2UxYRdpavGgC6M3CsfnzB7D7M36BJD3lta7
+	 zC7vesLxepehlFSw4WShBubr0wmISIRC0evM5OgWWoHeU/sVcvXAIonewKgQncbI1W
+	 aqzKipWkZMYEw==
+Message-ID: <sashiko-outbox-268511@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: smbdirect: reject impossible RDMA credit requests
+Subject: Re: [PATCH] smb: server: enforce max_connections for SMB Direct
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shawn Shao" <shawnq1@163.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261214115528.1001427-1-shawnq1@163.com>
-References: <20261214115528.1001427-1-shawnq1@163.com>
+In-Reply-To: <20261214115554.1001459-1-shawnq1@163.com>
+References: <20261214115554.1001459-1-shawnq1@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,37 +59,39 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 12:06:07 +0000
+Date: Mon, 14 Dec 2026 12:07:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: smbdirect: missing Fixes trailer for commit ee1b05589659
+- [Low] smb: server: missing Fixes trailer referencing commit
+  0d0d4680db22
 --
 
-commit 20cdb1bf132f49404e70ccb7c22e9c738d0891ad
+commit d8311ce7c209a8a0f8c09fe8750abacb4c00725e
 Author: Shawn Shao <shawnq1@163.com>
 
-> smb: smbdirect: reject impossible RDMA credit requests
+> smb: server: enforce max_connections for SMB Direct
 >
-> smbdirect_connection_rdma_xmit() sums the credits required by the supplied
-> RDMA descriptors and waits until that many credits are available. If the
-> request exceeds rw_io.credits.max, the wait condition cannot be satisfied
-> while the connection remains connected.
+> ksmbd enforces the global max_connections limit in the TCP accept path, b=
+ut
+> the SMB Direct listener creates connections without reserving a slot. Thu=
+s,
+> independent RDMA connections can exceed the configured server limit.
 >
-> Reject a request that exceeds the connection's entire credit pool before
-> entering the wait. This leaves waits for temporarily unavailable credits
-> unchanged.
+> The option is documented as the maximum number of simultaneous server
+> connections. Maintain the active count in the common connection code and
+> acquire and release a slot from both transport paths, including their err=
+or
+> paths.
 >
 > Signed-off-by: Shawn Shao <shawnq1@163.com>
 
 [Severity: Low]
-This fixes an indefinite wait introduced when multi-descriptor RDMA
-credit summation was added (before the server code was moved to
-smbdirect_rw.c).  Should this include a Fixes tag for stable backport
-tracking?
+This looks like a bug fix for max_connections enforcement, which was
+originally added only to the TCP transport path.  Should this include:
 
-  Fixes: ee1b05589659 ("ksmbd: smbd: handle multiple Buffer descriptors")
+  Fixes: 0d0d4680db22 ("ksmbd: add max connections parameter")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214115528.1001=
-427-1-shawnq1@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214115554.1001=
+459-1-shawnq1@163.com?part=3D1
