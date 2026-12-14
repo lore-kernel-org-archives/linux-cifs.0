@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243843;
-	b=HfXHxEhCipd9nklUcx/WGvo5UYl9sGRN2tGR3UcdG7BhKiTgYPyvafO6SFuKjA43lTYN
-	 I3FkkQv5UOvc/+igCnXbZqH/G/CsmnZECQt+84WIxVd9XQeWi3rJbG4SbcDILmenq3lXV
-	 FDwH0NJeN6if3HWP6I8sjHqOYUX7Hr2FciywmwyRMLOb3JkvzQ/rr2/KSxxg0KkpwCGYf
-	 tNBt+uQkdRkUQtl23mIaOBYuypYHEEpfQ7s5XcX94m7P/Q07oG02C6aWPdUBpDIxT5n/g
-	 7Z8NI1zJIT0KUzsI8SkFvVb/o0SZcL8UZJxGZMQ4mUN8i0KFK2tYpSbVdPcQxw6WCXQ==
+	t=1797244528;
+	b=QAENNPjqYgMN7QDqifO4Y5KQNiVAnKNkm3xc5lbrJflIBNz6eniKOuBBD041vNhO7GlF
+	 yY+5GG90Q8zJReflODN3A3bPP0A9q4gTjfOpKmyEWBIpKI5F0XqpJp/L65uGpfVlU6iOj
+	 NG+Iy2sXAYlWa2oEvswzbnSwq48XsG4iqPsOtyFYGaBX5wU3sFqGR5FkrH6Q7yiKxFsU6
+	 tPgkhyCfxTpA8zqtxvh2PSJIVywrZwXY+XGzHrHQ+YFI43HNo0/wI2TtugolrWzQwZL5M
+	 0l5diECqGhVSC64u+3SDKELYxUHxEBlya1k8A1wG/gs02ccZFju94zMYJ892kdXQpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-	b=IVOKpQMdW0/qXRmhjL8z34jgoqDDL7vjH09R5VgbenKIXnKZPNxzqhA1henkH1AkVgKO
-	 WuGBmqfOmc7z/HrdGANPboPaHvOG3Ui8HkOlwh+HFmfC43Av3Tfu/swASLTsXwsnINeU2
-	 XAOvSaNU6U8gCSI8G9IJGpIL2pI3NXQkMmgxb8rehcGuHY3Qt99PfjctYOK0P9xu+UZJg
-	 ZEXQZUkhfVzwTG1FcXFBeDU/AOJqazCESaDI60odSMVZK3FJJEfw86CPEcgKT5IyAqXbB
-	 LEF6OFFTHYPdhFHJflY6hFraIuHslysnmnkUFK/RvtdikBGuZ7mF9ilsFGQnhMV4QJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244528;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3Uqsg3nG6uYiJEFwvXNQJPZETM4a6q/Y/cG9mDUQse4=;
+	b=I0j64gJqWNQ6qQ3W2wanK2Rfvr/npXCFugdzCBE+D4NfaFx+3YRuSzVDCOPvdTB3EBl5
+	 D/XBPsl6zve7YVgbmidUxOusVb1MC7HFLqQRNYKAO+0oSXcCOcIPq7IDFc/Jpwb93mMTf
+	 RH3gjLYanJFz5RLkqtr8woHlsaoKFz6h7G2C1jr7EhVzvAC2kXp53Uk2m+zhw3IlrrYeb
+	 nHEIXj7ft7Qfh0ozVbkB9zMIKkqNXl+SdboAERhlaQGRBs5D+4MreFm1neX8LkLQsmnMy
+	 kDdtwD4Fahlhj8/BeAFbrcyt/4/30HSmvXe9T7Gl8wTUDVUy8/qGjdjRf228042TDVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZnzxB1m;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtKU5jZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86295606A327
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 10:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86295606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD217606A329
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 10:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZnzxB1m
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so13132685e9.0
-        for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 02:24:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243842; x=1797848642; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-        b=AZnzxB1m2GxDHd9KLqrrugzXAxWrapxWwzr4UH+PmhhYaP/o8Nry8GkTHvsU/m8M2w
-         llUZF5mmFzc3LYwU6WK0E/LxxKmtgcIqJ5k+mFwdnI19hZEotJr+qgfhxVvN8kmxZVMw
-         tvyIcQAZEyuM/QWIwOdpJUR4i8jNCTdMTwO1zaWepGK+KAbSn8LEzCpUibbvrf/WBE2Q
-         v0p38Fb4rgvEz/8krXe4m2hBcpYjBT1XXXhozkXDz1pJp6ZwuZV6NbELbzOXw4EQb1Gb
-         arcf1kzDBRek4my3Ekis6jxhBDrV2wEyziW0X/4BGTkXlp/pdb0FuUsWFSz9N46azomA
-         02LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243842; x=1797848642;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-        b=RdP8yDGcMcHzEw1b1mET2UC+j9gW23+vZ6fvo7BhEn1M7e3rVcDZwtvZTKmeruLKYQ
-         GZBy8TlUqasxFavxB8E3y7SAfMeyvS76enOpZpHkWzQepBOot1SRkb3I1NxkFUjMRorZ
-         /eNavo75IDY9aRT39IkdCohxrMqE4872l9QU/XiiRrYx1ebnCAa0co55NlJKJCKGMuqX
-         m2qum9ozT3ld8lyWfYPygqQ4twfuZdiXbGfwEILa0NJlwYJjKlJNDIbfl0/gTMIeOuAn
-         UHZKbRv5MLPlCOIuPTGicgnWhSCqIH80XpdRkbHc/RPq9ybd2XhQcbZPy6j+e+J0W4QH
-         hXCA==
-X-Gm-Message-State: APuU4Z9W7XJh71bJQdiRrE710TI3g2ql1BrDKWP0DL5nDy9dqb9iyZW/
-	Bsj9oyPQ01qiutHddPFotFn6flrBF5dyfobGFgi8SNMNESe8yz59m0GELn20FjDX
-X-Gm-Gg: AZFdTZdzykjW9/BMdqg6UZHTlREsU5+zO7U5qELB3lVNGz71Wox+8xK8qbaDWcNClSJ
-	EGZw7c7qgfmWK/m2bzctcKr9YmI2kcoMF7hR7SLDhDcgGYxaaPhNesk4x0+tf/ZaXhWK8Vgjs1Z
-	Cyw+8LfPedwL+kf1zopau0bOpwCxW35CuvXrrsn/SHjRrsk0fCnUx5M1ZYGvuP5HLfA3KjOVg7Z
-	s20KrhNZ9F3gbS9zvdeXi3ARoly8GuIgb/gFc3YtdlWyPj2Oz3jmW40Xiv1ljEa58pNCtdNMLML
-	106kLLTdeSq+3sq6kPQ4pgNuF6FV1xly1bQZR/lntXzj9NtEGb+KMwxieI5i7lg0/YSfArd/ecU
-	Jbz3tggbqfcHl4IlWX5rRGfqDXco8V8dfLXwiyDszqTmFlZa3sgkCZ1pA94b+RPFaQt+P85jmki
-	4lKQnonDa0dxs9b2ohvEX2UJ14sR4jr48AkmQELDrvfSzkB71c75lv8vSvKMwCXQ/W564zrOi4n
-	FC3nx+ZbksLy6BnswK7lFh2LB8EGKnP3C6N1sRDlqPDhv0TOyw/uix8qlIpaE/RZ1VLvmdvFId/
-	2H6dFyyqN8sNTpDeI3D/Hzy4HhLWC8aTODmAaazfi4NlnRZj4IJ0VotjLjuV13xo0bUf0I7bwW+
-	kG97E
-X-Received: by 2002:a05:600c:468a:b0:4bc:2ae7:6dad with SMTP id 5b1f17b1804b1-4bc34d7c74fmr116530365e9.23.1797243841883;
-        Mon, 14 Dec 2026 02:24:01 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.113.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm302308485e9.3.2026.12.14.02.24.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:24:01 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: linux-cifs@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>,
-	Steve French <smfrench@gmail.com>,
-	stable@vger.kernel.org,
-	Abdifatah Suruur <suruurism@gmail.com>
-Subject: [PATCH 3/3] smb: client: bound SMB1 TRANS2 data area in POSIX ACL query
-Date: Mon, 14 Dec 2026 13:23:52 +0300
-Message-ID: <20261214102352.73068-3-suruurism@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtKU5jZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE2C1F01566;
+	Mon, 14 Dec 2026 10:35:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797244528;
+	bh=3Uqsg3nG6uYiJEFwvXNQJPZETM4a6q/Y/cG9mDUQse4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=lJtKU5jZS9CaO+Nm+3njNi9dV8UKOSgiTR7LHnhEp1fRO16ynmzj54XL+pQz37M/g
+	 z6cSijWwKj0pCmsHg/5UT1O4t7lvGRS+mg9jaF6gNRMK7Db84zDlhbaHwdUPP33jgx
+	 R9ZGjXYIglKRdglVWVH8X/CriUTWR9UgqORNQ5KhJPvJO0zxkGsJatU6eQJDwm4TBN
+	 evLl2zYBoI+EZgCBWGEEFNLaIC3QhkCa2gZ+BVqIO6K0gYhk3DJXXdkvLsA05JxCei
+	 pEZoeCheOCuiHXs40PBntw5DRpzUChnCbqMunG6iyV9Nrd9HJXnVZgM5rGORiv75bP
+	 UpApret0nzsNg==
+Message-ID: <sashiko-outbox-268318@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] smb: client: clamp SMB1 reparse point buffer to the
+ response length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Abdifatah Suruur" <suruurism@gmail.com>, linux-cifs@vger.kernel.org
 In-Reply-To: <20261214102352.73068-1-suruurism@gmail.com>
 References: <20261214102352.73068-1-suruurism@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -99,49 +59,139 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 10:35:27 +0000
 
-cifs_do_get_acl() passes the TRANS2 DataCount and DataOffset fields
-straight to cifs_to_posix_acl().  validate_t2() caps DataOffset at 1024
-and requires ParameterCount + DataCount to fit in BCC, but does not
-check that DataOffset + DataCount stays inside the received response.
-The ACL parser reads up to DataCount bytes from DataOffset, so a
-malicious server can make it read up to ~850 bytes past the cifs_request
-allocation and leak heap contents through the returned POSIX ACL.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] smb: client: plen clamp misses NFS, WSL, and short native
+  symlink OOB reads
+- [High] smb: client: fail-open clamp and missing WordCount check allow
+  49 KB OOB read
+- [Low] smb: client: Fixes trailer cites 56e84c64fc25 instead of
+  ed3e0a149b58
+--
 
-Bound the data area against smbCalcSize(), as the POSIX lock path in the
-same file already does.
+commit 680cfd8fffd4dfee2b8fff03b7c1c315b8845518
+Author: Abdifatah Suruur <suruurism@gmail.com>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
----
- fs/smb/client/cifssmb.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> smb: client: clamp SMB1 reparse point buffer to the response length
+>
+> cifs_get_reparse_point_buffer() takes the buffer start from the
+> server-provided DataOffset and the buffer length from ByteCount.  The
+> only bounds check in cifs_query_reparse_point() is that the fixed 8-byte
+> reparse header fits between DataOffset and the end of the response, so a
+> malicious server can set DataOffset up to 512 and ByteCount up to the
+> frame length.  parse_reparse_point() then reads up to
+> DataOffset + ByteCount, running past the received response and up to
+> ~320 bytes past the cifs_request allocation.
+>
+> This is the remaining gap after commit 56e84c64fc25 ("cifs: Fix
+> validation of SMB1 query reparse point response") and the subsequent
+> CVE-2026-98168 fix (5f0306e731e2), which only added the 8-byte header
+> bound.
+>
+> Clamp the length to what is actually left in the response so the parser
+> cannot read beyond it.
+>
+> Fixes: 56e84c64fc25 ("cifs: Fix validation of SMB1 query reparse point re=
+sponse")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
 
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index ccda0cefc1022..5c6e3d81210b5 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3546,9 +3546,18 @@ int cifs_do_get_acl(const unsigned int xid, struct cifs_tcon *tcon,
- 		else {
- 			__u16 data_offset = le16_to_cpu(pSMBr->t2.DataOffset);
- 			__u16 count = le16_to_cpu(pSMBr->t2.DataCount);
--			rc = cifs_to_posix_acl(acl,
--				(char *)&pSMBr->hdr.Protocol+data_offset,
--				acl_type, count);
-+			unsigned int rsp_len = smbCalcSize(&pSMBr->hdr);
-+
-+			if (data_offset > rsp_len ||
-+			    count > rsp_len - data_offset) {
-+				cifs_dbg(VFS, "%s: data area offset %u count %u past response length %u\n",
-+					 __func__, data_offset, count, rsp_len);
-+				rc = -EINVAL;
-+			} else {
-+				rc = cifs_to_posix_acl(acl,
-+					(char *)&pSMBr->hdr.Protocol+data_offset,
-+					acl_type, count);
-+			}
- 		}
- 	}
- 	cifs_buf_release(pSMB);
+[Severity: Low]
+Does the Fixes tag point to the right commit?  Commit 56e84c64fc25
+("cifs: Fix validation of SMB1 query reparse point response") only
+changed request parameters and added SetupCount/ReturnedDataLen checks
+in fs/smb/client/cifssmb.c.
+
+Using io->ByteCount as the reparse buffer length was introduced by
+ed3e0a149b58 ("smb: client: implement ->query_reparse_point() for SMB1")
+(and the ByteCount check in cifssmb.c by 8a3c4e44c243 ("cifs: get rid of
+dup length check in parse_reparse_point()")).  Should this instead be:
+
+  Fixes: ed3e0a149b58 ("smb: client: implement ->query_reparse_point() for =
+SMB1")
+
+> diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
+> index c0d0eb0cdd2c5..f525725f1015b 100644
+> --- a/fs/smb/client/smb1ops.c
+> +++ b/fs/smb/client/smb1ops.c
+> @@ -1256,9 +1256,18 @@ static struct reparse_data_buffer *cifs_get_repars=
+e_point_buffer(const struct kv
+>  								 u32 *plen)
+>  {
+>  	TRANSACT_IOCTL_RSP *io =3D rsp_iov->iov_base;
+> -	*plen =3D le16_to_cpu(io->ByteCount);
+> -	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol +
+> -					      le32_to_cpu(io->DataOffset));
+> +	u32 offset =3D le32_to_cpu(io->DataOffset);
+> +	u32 len =3D le16_to_cpu(io->ByteCount);
+> +
+> +	/*
+> +	 * ByteCount covers the data area including any padding, so it can be
+> +	 * larger than what is left after DataOffset in the received response.
+> +	 * Clamp it so the reparse parser cannot read beyond the response.
+> +	 */
+> +	if (offset < rsp_iov->iov_len && len > rsp_iov->iov_len - offset)
+> +		len =3D rsp_iov->iov_len - offset;
+
+[Severity: High]
+What happens here if offset >=3D rsp_iov->iov_len?  Without an else branch
+setting len =3D 0, the clamp is skipped and *plen stays at the raw
+server-supplied io->ByteCount (up to 65535) while the returned pointer
+already lies past rsp_iov->iov_len.
+
+This is reachable because cifs_query_reparse_point() never checks
+io_rsp->hdr.WordCount =3D=3D 19.  With WordCount =3D 0 and get_bcc() =3D 26=
+0,
+SendReceive() sets io_rsp_len to 295, while cifs_query_reparse_point()
+computes end from &io_rsp->ByteCount as io_rsp + 333.
+
+Because DataOffset and io_rsp->ByteCount now fall in the payload,
+DataOffset =3D 300 and ByteCount =3D 65535 pass validation, bypass this
+clamp, and let parse_reparse_native_symlink() read ~49 KB past the
+cifs_request slab object.
+
+Validating io_rsp->hdr.WordCount =3D=3D 19 in cifs_query_reparse_point() and
+setting len =3D 0 when offset >=3D rsp_iov->iov_len would close this.
+
+> +	*plen =3D len;
+> +	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol + offse=
+t);
+
+[Severity: High]
+Does clamping *plen here stop NFS, WSL, or short native symlink reparse
+points from reading past the response?
+
+parse_reparse_point() does not pass plen to parse_reparse_nfs() or
+parse_reparse_wsl_symlink(), and posix_reparse_to_fattr() ignores it.
+They trust buf->ReparseDataLength, which cifs_query_reparse_point()
+checks against io_rsp->ByteCount rather than DataCount and end - start:
+
+fs/smb/client/cifssmb.c:cifs_query_reparse_point() {
+	...
+	data_count =3D le16_to_cpu(io_rsp->ByteCount);
+	buf =3D (struct reparse_data_buffer *)start;
+	len =3D sizeof(*buf);
+	if (data_count < len ||
+	    data_count < le16_to_cpu(buf->ReparseDataLength) + len) {
+	...
+}
+
+Because ByteCount includes up to 512 bytes of pre-data padding before
+DataOffset, a malicious server can still make ReparseDataLength extend
+up to ~319 bytes past the cifs_request slab allocation and leak kernel
+heap memory into symlink_target.
+
+Even for IO_REPARSE_TAG_SYMLINK, parse_reparse_native_symlink() reads
+SubstituteNameOffset and SubstituteNameLength (bytes 8..11) before
+checking plen, reading up to 4 bytes past the response when end - start
+is 8..11 bytes.
+
+Checking sizeof(*buf) + le16_to_cpu(buf->ReparseDataLength) <=3D data_count
+against io_rsp->DataCount (bounded by end - start) in
+cifs_query_reparse_point() would fix the underlying validation gap.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214102352.7306=
+8-1-suruurism@gmail.com?part=3D1
