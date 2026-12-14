@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206783;
-	b=V7T9K80PsCki48n+pLZxqFQMGbDz5NExxj8J+z40YdI3SfZciF7KjpjzBiHiOky+oT8a
-	 fQy5OlT6+OdIB1NB9FUoKNUMWvAjX/VYhOICKc4vt87W8qDM2lmFpT9q0EBwpXWM50yUR
-	 vyV5FOlqCLNBC07NJtSvZW4sT9mGIRRtF9v49VnTlL54HQUUTTgZRDIgThwqNg9hfCZGr
-	 KZ/A6EqLRWH3euH+p9IwviSjoigoGfiusXTcwZku7oC7h1cOq9vbrR6FKjRtOn7AiE8Rk
-	 cIXvU6y2ttgmrRbIWnY9WxSPqBupId8hrT/rzi+XfR1gFOlu7UVE8AjzA8XRy/DzqCg==
+	t=1797206784;
+	b=kNxfPx33bHYgnGCRS3d6uNrOf1NBG8p073cHmbnxvXoJYQRmJsyX3REQCv8dRw4C4PZd
+	 f98V69aAvLr6mmopYxp7JPd/ihQcnqR1wWkNk7aG9snD1hIB4bREwwTa0P0n84KsaVpTk
+	 4svXVZIJmEI3/lAq9MXGvh+i0SZsq6TFD6aAZ6hcSLPrlaOuW/kcUXAJjVMYD34EP4UoL
+	 rE/DK4vLuf4rb+Z92qClaJNPEBbGH4P6iXzMHerJMV8J/YWDw7L14TDdUMIeCVqW7IloL
+	 qtzAxs2RcpUpTD1gYZW9KoUUstRvazDxuSMPHjLTckYjoiU7QICRDMTneedmMNUjTCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206784;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dJuu2dEDDogmaNH2iI+9GPERu4kdAIEpIUOlK8f6JFE=;
-	b=pNXURGppe2Wz4c1/2vNgFA+9Qp3HNwYITLFuWOmPxJJ50OTq5F2VQewBTYJQWBAkD0lO
-	 b2KwiK/DxjM5l9sFQmT0Cuh9NbB5XkB1Bf0dYX8BsGAeENpKCe4aIwZCkPD5G9eQbrXAc
-	 5b12X45TAxdXa2IKBwdIjr5PPX5nlSYJZbigzy+Y1tSOu9dsdNhfxhq/zGN+ri/x5Y23U
-	 TGvERTefjAb1aA4QnNogUnxnM/d+oM0kWiJ/476StgDgz1gEqvVdZBRZXf13zjQp0k+QM
-	 DsVVVP5TUk/CEM4Ds7yBbReX+pHJvsMsqV/rfY1awNzY2LsBE1jD3W4kgzdASIkUF1A==
+	bh=bPrTvFP1sknk/Lth486Gv7qWu9eR+5sO/4hzt+UF0ME=;
+	b=sohEAp/I2WL7cHp2ZHPqva0bUyltxk7jt4DCmUjWQM3iePmpOebIAC4JmmtjAo0nrR/T
+	 n8G0Ouu5fUjn3yrnEaDWA2df8SEhoXNJ8I2HLhem4mToCAE11joIPtVMlHv6meQy4STey
+	 SFG+zUoNoWRvatA/IpAeD2sTnl09VdGgubrtXuNtXgwzVxW+/dglVLGuHdgnuny2GaJCJ
+	 fyYPAmyB399VFC/D/vyGlMpNh2+cNdpM3mMNBU1YmlPNqL1H7+utlsjWGNUoqtRggS0Gk
+	 Wea8iEqI047Dq5jVhLqz605aBHNutfecg317mxpMI3R+wohsd91SGiWcZOuiSpuF0Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N14oGl5N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XD7/NcNR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D868606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2810F606A31D
 	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 00:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N14oGl5N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6D51F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XD7/NcNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3671F00936;
 	Mon, 14 Dec 2026 00:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797206783;
-	bh=dJuu2dEDDogmaNH2iI+9GPERu4kdAIEpIUOlK8f6JFE=;
+	bh=bPrTvFP1sknk/Lth486Gv7qWu9eR+5sO/4hzt+UF0ME=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N14oGl5N9kTEmTd7Yh74aNilYXssu1hpIJIeLRhUXaK49vul5Or7j7phdAOTVc57v
-	 5S5MCsCfUioL1suUz4AIQH2fl79dHGTqcZ2vzemqooKPgzpOyNCVobmrGqyUk1iXpH
-	 td3iPGwaSpZ88COTcgYIHGnUk4pda29arSBGLMC20lOgllE6diA+MjGaQJDg2lhbLY
-	 ZxIJt8KUUFNlILeBEnhqzTyPQfAXnIR93LyjKCnjiMADi6SUneD7ROvkKf8IxSj6EG
-	 t6mR9+MxDXLnkKCZMtLLP0HXb5lBVUdaBZ7oCdnw9ceUF/QrHnr4kcR8clMiKiH5e/
-	 z+jhwhLNSDqSQ==
-Message-ID: <sashiko-outbox-267465@kernel.org>
+	b=XD7/NcNR+Qf54ONJGRFkMEgUrkgnsUwwPhsaI8c0CxmLAnfWsMjoSawFpR8wvVG2g
+	 /UDmP/QWPONTlJfN/v04DXX4T8KHdAJ2klLEVMoCuQiS0Da2llzsdD/YOyo2NSSg2L
+	 ISWoHCT0s0oO3TxhKRnq2/qYRbELqPWgI54YlPOqlvZY3X8lOTBt+iSB2AAX44XagP
+	 yP/hHrCx0ILesWE6h74TnfAQt/e85v5PhQBOUCoR+W4NUOeSoC6TAF/5j6xxp9u/Qy
+	 s3i4fniwEYZBu4/Zo6Nur2OBS+I3cywSIYM4dq9RZQbKSfc4pAHeOb0np9/7Pa6kcj
+	 zgmSbKN26pBXw==
+Message-ID: <sashiko-outbox-267466@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 02/15] quic: implement outqueue transmission
- and flow control
+Subject: Re: [PATCH net-next 03/15] quic: implement outqueue sack and
+ retransmission
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xin Long" <lucien.xin@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <94ca1d64b2e7684116f132ec9172060c62d0e004.1797120240.git.lucien.xin@gmail.com>
+In-Reply-To: <b3c89f2ac831245f536e8e8427a0d40675ea615f.1797120240.git.lucien.xin@gmail.com>
 References: <cover.1797120240.git.lucien.xin@gmail.com>
- <94ca1d64b2e7684116f132ec9172060c62d0e004.1797120240.git.lucien.xin@gmail.com>
+ <b3c89f2ac831245f536e8e8427a0d40675ea615f.1797120240.git.lucien.xin@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,163 +61,257 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 00:06:22 +0000
+Date: Mon, 14 Dec 2026 00:06:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] quic: quic_outq_list_purge() purges active RESET_STREAM frames
-- [High] quic: NULL deref in quic_v6_flow_route() on unbound path in
-  flush_txq()
-- [Medium] quic: wrong handshake level in app close and path keepalive
-- [Medium] quic: outqueue transmit loops ignore quic_packet_config()
-  errors
-- [Medium] quic: O(N^2) forward scan in quic_outq_ctrl_tail() for APP
-  control frames
-- [Medium] quic: single-packet-per-hrtimer pacing stall in
-  quic_outq_delay_check()
-- [Medium] quic: unconditional sk_write_space() wakeups in
-  quic_outq_data_wfree()
-- [Medium] quic: quic_packet_config() switches path without flushing
-  packet->head
-- [Medium] quic: quic_timer_path_handler() leaves stale dest alt CID set
-  on failure
-- [Low] quic: quic_outq_transmit_probe() uses stale packet->level for
-  taglen
-- [Low] quic: 32-bit overflow in anti-amplification check in
-  quic_outq_limit_check()
+- [High] quic: quic_outq_update_path() leaves stale path-1 skbs on
+  sk_write_queue
+- [Medium] quic: handshake deadlock in quic_outq_get_pto_time() with
+  0-RTT in flight
+- [Medium] quic: missing quic_is_serv() check with paths->validated in
+  PTO and ACK logic
+- [Medium] quic: missing paths->blocked check after PTO probe in
+  quic_outq_transmit_pto()
+- [Medium] quic: stale deferred loss timer fires spurious PTO in
+  quic_outq_transmit_pto()
+- [Medium] quic: missing send_ready and server checks in zero-inflight
+  PTO handling
+- [Medium] quic: unbatched sk_write_space() wakeups in
+  quic_outq_transmitted_sack()
+- [Medium] quic: O(K^2) list scan in quic_outq_retransmit_frame() on
+  bulk packet loss
+- [Medium] quic: O(K*N) backward scan in quic_outq_transmitted_tail() on
+  retransmission
+- [Medium] quic: missing pacing rate update in
+  quic_outq_retransmit_mark() after loss
+- [Low] quic: missing paths->blocked check in quic_outq_transmit_pto()
 --
 
-commit c7bee449929d6813ad7038658ada2a2a56e9cd8a
+commit f2c82d9079acf5e8702dcdb8f4bc45e76f1bd7db
 Author: Xin Long <lucien.xin@gmail.com>
 
-quic: implement outqueue transmission and flow control
+quic: implement outqueue sack and retransmission
 
-This commit adds struct quic_outqueue and its transmission, queuing, and
-flow-control helpers, along with deferred TX queue flushing and path,
-PLPMTUD, and pacing timer handlers.
+This patch adds ACK processing, loss detection, PTO handling, and
+retransmission support to the QUIC outqueue layer, along with path update
+and MSS/window synchronization helpers.
 
 > diff --git a/net/quic/outqueue.c b/net/quic/outqueue.c
-> new file mode 100644
-> index 0000000000000..5a6b48acbb22b
-> --- /dev/null
+> index 5a6b48acbb22b..738840485f430 100644
+> --- a/net/quic/outqueue.c
 > +++ b/net/quic/outqueue.c
-> @@ -0,0 +1,802 @@
 
 [ ... ]
 
-> +	/* Enforce congestion control for ack-eliciting frames except PING. */
-> +	if (!outq->single && quic_frame_ack_eliciting(frame->type) &&
-> +	    !quic_frame_ping(frame->type)) {
-> +		if (outq->inflight + len > outq->window)
-> +			return true;
-> +	}
+> @@ -502,6 +554,69 @@ void quic_outq_ctrl_tail(struct sock *sk, struct qui=
+c_frame *frame, bool cork,
+>  		quic_outq_transmit(sk, gfp);
+>  }
+> =20
+> +/* Inserts a frame into transmitted_list in order by level and number (f=
+irst
+> + * packet number used).
+> + */
+> +void quic_outq_transmitted_tail(struct sock *sk, struct quic_frame *fram=
+e)
+> +{
+> +	struct list_head *head =3D &quic_outq(sk)->transmitted_list;
+> +	struct quic_frame *pos;
+> +	u8 f_prio, p_prio;
 > +
-> +	/* rfc9000#section-21.1.1.1: Anti-amplification limit for server before
-> +	 * path validation.
+> +	/* Insert frame in priority order:
+> +	 *
+> +	 *   Initial (level =3D=3D 1) > Handshake (level =3D=3D 2) > Application
+> +	 *   (level =3D=3D 0); At same level: first packet number used less >
+> +	 *   first packet number used greater.
 > +	 */
-> +	if (quic_is_serv(sk) && !paths->validated) {
-> +		if (paths->ampl_sndlen + len > paths->ampl_rcvlen * 3) {
-> +			paths->blocked =3D 1;
-> +			return true;
+> +	f_prio =3D quic_level_prio(frame->level);
+> +	list_for_each_entry_reverse(pos, head, list) {
+> +		p_prio =3D quic_level_prio(pos->level);
+> +
+> +		if (f_prio < p_prio)
+> +			continue;
+> +		if (f_prio > p_prio) {
+> +			head =3D &pos->list;
+> +			break;
+> +		}
+> +		if (frame->number >=3D pos->number) {
+> +			head =3D &pos->list;
+> +			break;
 > +		}
 > +	}
-
-[Severity: Low]
-Can paths->ampl_rcvlen * 3 or paths->ampl_sndlen + len overflow u32 here?
-
-Both fields in struct quic_path_group are u32 and grow monotonically while
-!paths->validated.  Once paths->ampl_rcvlen exceeds U32_MAX / 3, the
-multiplication wraps and falsely sets paths->blocked =3D 1, stalling the
-server handshake.  Widening this comparison and the outq->inflight + len
-check above to u64 would avoid 32-bit wraparound.
-
-[ ... ]
-
-> +	head =3D &outq->control_list;
-> +	list_for_each_entry_safe(frame, next, head, list) {
-> +		if (!frame->level && level) /* Initial/Handshake before 1-RTT */
-> +			break;
-> +		if (frame->level !=3D level)
-> +			continue;
-> +		quic_packet_config(sk, frame->level, frame->path);
-> +		if (quic_outq_limit_check(sk, frame))
-> +			break;
-
-[Severity: Medium]
-Should the return value of quic_packet_config() be checked here, as well
-as in quic_outq_transmit_dgram() and quic_outq_transmit_stream()?
-
-When routing fails in quic_flow_route() (for example after a route is
-deleted or an interface goes down), ignoring the error lets the loop
-dequeue frames into packet->frame_list, encrypt them, and then silently
-drop the skb in quic_lower_xmit() when sk_dst_get(sk) is NULL.
-Non-retransmittable frames such as DATAGRAM, ACK, or PATH_CHALLENGE are
-permanently lost instead of staying queued, and
-quic_outq_transmit_stream() decrements stream_list_len and triggers a
-spurious delayed ACK.
-
-[ ... ]
-
-> +static bool quic_outq_delay_check(struct sock *sk, u8 level, bool nodela=
-y)
-> +{
-> +	struct quic_packet *packet =3D quic_packet(sk);
-> +	struct quic_outqueue *outq =3D quic_outq(sk);
-> +	u64 pacing_time;
 > +
-> +	if (level || outq->close_pending)
-> +		return false; /* No delay for early data/closing conn */
-> +
-> +	pacing_time =3D quic_cong(sk)->pacing_time;
-> +	if (pacing_time > ktime_get_ns()) { /* Delay data TX in PACE timer. */
-> +		quic_timer_start(sk, QUIC_TIMER_PACE, pacing_time);
-> +		return true;
-> +	}
-
-[Severity: Medium]
-Won't this cap paced transmission to one MSS packet per hrtimer wakeup?
-
-quic_cong_update_pacing_time() sets cong->pacing_time to at least
-now + len_ns / 2 after every single packet, so the next iteration of
-quic_outq_transmit_stream() or quic_outq_transmit_dgram() immediately sees
-pacing_time > ktime_get_ns(), arms QUIC_TIMER_PACE, and breaks out of the
-loop with no burst allowance.  When hrtimer wakeup latency exceeds the
-per-packet pacing interval, bulk throughput is throttled to one packet per
-timer firing with continuous softirq churn.
-
-It also calls ktime_get_ns() on every frame even when pacing_time is 0.
-
-[ ... ]
-
-> +/* Frees socket send memory resources. */
-> +static void quic_outq_data_wfree(int len, struct sock *sk)
-> +{
-> +	if (!len)
-> +		return;
-> +
-> +	WARN_ON_ONCE(refcount_sub_and_test(len, &sk->sk_wmem_alloc));
-> +	sk_wmem_queued_add(sk, -len);
-> +	sk_mem_uncharge(sk, len);
-> +
-> +	if (sk_stream_wspace(sk) > 0)
-> +		sk->sk_write_space(sk);
+> +	frame->transmitted =3D 1; /* Mark as in transmitted_list. */
+> +	list_add(&frame->list, head);
 > +}
 
 [Severity: Medium]
-Can calling sk->sk_write_space(sk) whenever sk_stream_wspace(sk) > 0 cause
-wakeup storms and waitqueue lock contention?
+Does scanning transmitted_list backward from the tail scale poorly when
+retransmitting lost frames?
 
-quic_write_space() does not check sock_writeable() or SOCK_NOSPACE, so it
-takes wq->wait.lock and wakes sleepers on sk->sk_wq on every call.  When
-sk_sndbuf is saturated, freeing a single frame wakes blocked writers only
-for them to send one frame and sleep again, and every ACKed packet wakes
-unrelated readers or epoll waiters sleeping on sk->sk_wq.  Gating the
-wakeup on sk_stream_is_writeable() or SOCK_NOSPACE would avoid this.
+frame->number retains the first packet number ever used for that frame.
+When K older lost frames are retransmitted while N newer frames remain in
+flight on transmitted_list, each retransmitted frame has a smaller number
+than all N newer frames and walks across the entire list under the socket
+lock, incurring O(K * N) pointer chases during loss recovery.
 
 [ ... ]
 
+> @@ -575,6 +690,665 @@ void quic_outq_transmit_app_close(struct sock *sk)
+>  	quic_outq_transmit_frame(sk, type, &level, 0, false, gfp);
+>  }
+
+[ ... ]
+
+> +	head =3D &outq->packet_sent_list;
+> +	list_for_each_entry_safe_reverse(sent, prev, head, list) {
+> +		if (level !=3D sent->level)
+> +			continue;
+> +		if (sent->number > largest)
+> +			continue;
+> +		if (sent->number < smallest)
+> +			break;
+> +
+> +		outq->inflight -=3D sent->len;
+> +		space->inflight -=3D sent->len;
+> +		/* Process the frames contained in the acknowledged packet. */
+> +		quic_outq_psent_sack_frames(sk, sent, gfp);
+
+[ ... ]
+
+> +		/* Call cong.on_packet_acked() and sync send window. */
+> +		quic_cong_on_packet_acked(cong, sent->sent_time, sent->len,
+> +					  sent->number);
+> +		quic_outq_sync_window(sk, cong->window);
+
+[Severity: Medium]
+Can this loop trigger an sk_write_space() wakeup storm on bulk ACKs?
+
+For every acknowledged packet in the range, quic_outq_psent_sack_frames()
+calls quic_outq_data_wfree() (performing an atomic decrement on
+sk_wmem_alloc and calling sk_write_space()), and quic_outq_sync_window()
+calls sk_write_space() a second time whenever cong->window grows.  Because
+quic_write_space() takes the waitqueue spinlock and invokes epoll/poll
+callbacks whenever skwq_has_sleeper(wq) is true without SOCK_NOSPACE or
+sock_writeable() gating, an ACK covering N packets can cause up to 2N
+spinlock-protected wakeups and N atomic decrements on the softirq hot path.
+
+Accumulating the freed length across the loop and calling
+quic_outq_data_wfree() and quic_outq_sync_window() once after the loop
+would avoid this.
+
+[ ... ]
+
+> +	/* Reset pto_count unless the client is unsure if the server has
+> +	 * validated the client's address.
+> +	 */
+> +	if (acked && quic_paths(sk)->validated)
+> +		outq->pto_count =3D 0;
+
+[Severity: Medium]
+Should this check quic_is_serv(sk) alongside paths->validated?
+
+On a server socket, paths->validated starts at 0 until a client Handshake
+packet is processed, whereas RFC 9002 section 6.2.2.1 only applies the
+address-validation restriction to clients.  Without quic_is_serv(sk), a
+server receiving an Initial ACK before a Handshake packet fails to reset
+outq->pto_count here.
+
+The same missing quic_is_serv(sk) check in quic_outq_update_loss_timer()
+and quic_outq_transmit_pto() keeps QUIC_TIMER_LOSS armed on a server when
+outq->inflight is 0 and causes it to send unprompted 1200-byte padded PING
+probes to an unvalidated peer, consuming anti-amplification budget.
+
+[ ... ]
+
+> +static u64 quic_outq_get_pto_time(struct sock *sk, u8 *level)
+> +{
+> +	u64 duration, t, time =3D 0, now =3D quic_ktime_get_us();
+> +	struct quic_outqueue *outq =3D quic_outq(sk);
+> +	struct quic_pnspace *s;
+> +
+> +	/* PTO duration scaled by (2 ^ pto_count). */
+> +	duration =3D (u64)quic_cong(sk)->pto * BIT(outq->pto_count);
+> +
+> +	if (!outq->inflight) {
+> +		/* If nothing is inflight, PTO is scheduled for the next
+> +		 * expected handshake or initial packet.
+> +		 */
+> +		*level =3D QUIC_CRYPTO_INITIAL;
+> +		if (quic_crypto(sk, QUIC_CRYPTO_HANDSHAKE)->send_ready)
+> +			*level =3D QUIC_CRYPTO_HANDSHAKE;
+> +		return now + duration;
+> +	}
+
+[Severity: Medium]
+Can this branch arm QUIC_TIMER_LOSS when neither Initial nor Handshake
+send keys are ready?
+
+On a client, if userspace installs the Handshake receive key before the
+Handshake send key and a buffered server Handshake packet without an ACK
+discards Initial keys, both INITIAL->send_ready and HANDSHAKE->send_ready
+are 0 while outq->inflight is 0 and paths->validated is 0.
+quic_outq_get_pto_time() still returns QUIC_CRYPTO_INITIAL and a non-zero
+deadline, so each PTO firing transmits nothing in
+quic_outq_transmit_single() and falls through in quic_outq_transmit_pto()
+to queue an unsendable QUIC_FRAME_PING onto control_list.
+
+Because quic_frame_size() returns 0 for PING frames, those stranded frames
+charge 0 bytes to sk_wmem_alloc and bypass sk_sndbuf on every PTO interval
+until handshake completion or idle timeout.  Separately, the zero-inflight
+checks in quic_outq_update_loss_timer() and quic_outq_transmit_pto() also
+lack a quic_is_serv(sk) check, letting a server arm PTO with nothing in
+flight before client address validation.
+
+[ ... ]
+
+> +	/* rfc9002#section-6.2.1: no 1-RTT PTO before handshake confirmation. */
+> +	if (!quic_is_confirmed(sk))
+> +		return time;
+
+[Severity: Medium]
+Can this cause a 0-RTT handshake deadlock when only 0-RTT packets remain
+in flight?
+
+quic_pnspace(sk, QUIC_CRYPTO_EARLY) maps 0-RTT onto space[QUIC_CRYPTO_APP],
+so 0-RTT packets increment outq->inflight.  If the client's Initial packets
+are acknowledged or discarded while the server is anti-amplification
+blocked (leaving Initial and Handshake inflight at 0, but outq->inflight
+non-zero from 0-RTT), quic_outq_get_pto_time() skips the !outq->inflight
+anti-deadlock branch and returns 0 here because !quic_is_confirmed(sk).
+
+quic_outq_update_loss_timer() then stops QUIC_TIMER_LOSS on the client
+even though !paths->validated, while the server's loss timer is also
+stopped by paths->blocked, deadlocking the handshake until idle timeout.
+
+[ ... ]
+
+> +/* Put the timeout frame back to the corresponding outqueue for transmit=
+ting. */
+> +static void quic_outq_retransmit_frame(struct sock *sk,
+> +				       struct quic_frame *frame)
+> +{
+> +	struct quic_outqueue *outq =3D quic_outq(sk);
+> +	struct quic_frame *pos;
+> +	struct list_head *head;
+> +	u8 f_prio, p_prio;
+> +
+> +	head =3D &outq->control_list;
+> +	if (quic_frame_stream(frame->type)) {
+> +		head =3D &outq->stream_list;
+> +
+> +		outq->stream_list_len +=3D frame->len;
+> +	}
+> +
+> +	/* Insert frame in priority order:
+> +	 *
+> +	 *   Initial (level =3D=3D 1) > Handshake (level =3D=3D 2) > Application
+> +	 *   (level =3D=3D 0); At same level: first packet number used less > f=
+irst
+> +	 *   packet number used greater > first packet number used negative.
+> +	 */
 > +	f_prio =3D quic_level_prio(frame->level);
-> +	frame_prio =3D quic_frame_prio(frame->type);
 > +	list_for_each_entry(pos, head, list) {
 > +		p_prio =3D quic_level_prio(pos->level);
 > +
@@ -227,229 +321,190 @@ wakeup on sk_stream_is_writeable() or SOCK_NOSPACE would avoid this.
 > +			head =3D &pos->list;
 > +			break;
 > +		}
-> +		if (frame_prio < quic_frame_prio(pos->type)) {
+> +		if (pos->number < 0 || frame->number < pos->number) {
 > +			head =3D &pos->list;
 > +			break;
 > +		}
 > +	}
-> +
-> +	quic_outq_wcharge(frame, sk);
 > +	list_add_tail(&frame->list, head);
-
-[Severity: Medium]
-Does inserting APP-level ACK-eliciting control frames walk the entire
-control_list every time?
-
-quic_level_prio(QUIC_CRYPTO_APP) returns the maximum value QUIC_CRYPTO_MAX
-and quic_frame_prio() returns the maximum value 2 for ACK-eliciting
-non-PING frames, so the forward scan can never break early and always
-traverses the whole list just to append at the tail.  Because
-quic_frame_size() returns 0 for control frames, control_list depth is not
-bounded by sk_sndbuf; while cwnd-limited, queueing N frames like
-MAX_STREAM_DATA or RESET_STREAM costs O(N^2) under the socket lock.
-Scanning in reverse or skipping the scan for lowest-priority frames would
-make the common append O(1).
-
-[ ... ]
-
-> +void quic_outq_transmit_probe(struct sock *sk, gfp_t gfp)
-> +{
-> +	struct quic_pnspace *space =3D quic_pnspace(sk, QUIC_CRYPTO_APP);
-> +	u32 taglen =3D quic_packet_taglen(quic_packet(sk));
-> +	struct quic_path_group *paths =3D quic_paths(sk);
-> +	struct quic_probeinfo info =3D {};
-> +	u32 pathmtu;
-> +
-> +	if (!quic_is_established(sk))
-> +		return;
-> +
-> +	/* Save the packet number used for confirming the probe via ACK. */
-> +	pathmtu =3D quic_path_pl_send(paths, space->next_pn);
-> +	if (pathmtu) /* Pathmtu may drop if probe failures exceeds. */
-> +		quic_packet_mss_update(sk, pathmtu + taglen);
-
-[Severity: Low]
-Can quic_packet_taglen(quic_packet(sk)) return the wrong tag length here?
-
-quic_packet_taglen() only returns packet->taglen when packet->level =3D=3D
-QUIC_CRYPTO_APP and falls back to QUIC_TAG_LEN (16) otherwise.  If
-disable_1rtt_encryption is negotiated (packet->taglen =3D=3D 0) and a prior
-Handshake packet left packet->level non-zero on an established client,
-this inflates the fallback MSS passed to quic_packet_mss_update() by
-16 bytes.  Reading quic_packet(sk)->taglen directly would avoid relying on
-packet->level.
-
-[ ... ]
-
-> +	if (quic_is_establishing(sk)) {
-> +		/* Handshake in progress: send in INITIAL/HANDSHAKE packets. */
-> +		level =3D quic_paths(sk)->validated ? QUIC_CRYPTO_HANDSHAKE :
-> +						    QUIC_CRYPTO_INITIAL;
-
-[Severity: Medium]
-Should this check quic_crypto(sk, QUIC_CRYPTO_HANDSHAKE)->send_ready
-instead of quic_paths(sk)->validated (and likewise in
-quic_timer_path_handler())?
-
-Address validation does not track encryption key availability.  When a
-client processes the server's first Handshake packet without a Handshake
-ACK, paths->validated stays 0 while Initial keys are discarded
-(send_ready =3D 0) and Handshake keys are ready (send_ready =3D 1).  If the
-client then aborts the handshake (for example on a certificate error) and
-closes the socket, quic_outq_transmit_app_close() queues the TLS alert
-CONNECTION_CLOSE at QUIC_CRYPTO_INITIAL, where quic_outq_transmit_ctrl()
-returns early because send_ready is 0.  Handshake keepalive PINGs in
-quic_timer_path_handler() are dropped the same way.
-
-[ ... ]
-
-> +			/* Purge the frames only after the corresponding stream
-> +			 * side closes.
-> +			 */
-> +			if (quic_frame_recv_ctrl(frame->type)) {
-> +				if (stream->recv.state <
-> +				    QUIC_STREAM_RECV_STATE_RECVD)
-> +					continue;
-> +			} else {
-> +				if (stream->send.state <
-> +				    QUIC_STREAM_SEND_STATE_RECVD)
-> +					continue;
-> +			}
-
-[Severity: High]
-Does the else branch mistakenly purge active QUIC_FRAME_RESET_STREAM
-frames while stream->send.state is QUIC_STREAM_SEND_STATE_RESET_SENT?
-
-In include/uapi/linux/quic.h, QUIC_STREAM_SEND_STATE_RESET_SENT (4) is
-greater than QUIC_STREAM_SEND_STATE_RECVD (3), even though RESET_SENT is
-not terminal (quic_stream_put() waits for RECVD or RESET_RECVD).  When
-the send side of a bidirectional stream is reset and the receive side then
-finishes (e.g., via FIN or peer RESET_STREAM), purging receive control
-frames hits this else branch for the pending QUIC_FRAME_RESET_STREAM
-frame, evaluates 4 < 3 as false, and unlinks and frees it.  The
-RESET_STREAM frame is then never sent or acknowledged, leaving the stream
-stuck in RESET_SENT and leaking the stream and its MAX_STREAMS slot until
-the connection closes.
-
-[ ... ]
-
-> diff --git a/net/quic/packet.c b/net/quic/packet.c
-> index c8663e3042a84..f7b1495da5c59 100644
-> --- a/net/quic/packet.c
-> +++ b/net/quic/packet.c
-
-[ ... ]
-
-> @@ -935,12 +935,51 @@ int quic_packet_config(struct sock *sk, u8 level, u=
-8 path)
->  	return quic_packet_route(sk);
->  }
-> =20
-> +static int quic_packet_xmit(struct sock *sk, struct sk_buff *skb, gfp_t =
-gfp);
-> +
-> +void quic_packet_flush_txq(struct sock *sk)
-> +{
-> +	struct sk_buff_head *head;
-> +	struct quic_skb_cb *cb;
-> +	struct sk_buff *skb;
-> +
-> +	head =3D &sk->sk_write_queue;
-> +	if (quic_is_closed(sk)) { /* Socket closed: drop all pending skbs. */
-> +		__skb_queue_purge(head);
-> +		return;
-> +	}
-> +
-> +	while ((skb =3D __skb_dequeue(head)) !=3D NULL) {
-> +		cb =3D QUIC_SKB_CB(skb);
-> +		if (quic_packet_config(sk, cb->level, cb->path)) {
-> +			kfree_skb(skb);
-> +			continue;
-> +		}
-
-[Severity: High]
-Can this trigger a NULL pointer dereference in quic_v6_flow_route() when
-an async-encrypted skb for path 1 is flushed after path 1 is unbound?
-
-If quic_crypto_encrypt() returns -EINPROGRESS for a path-1 packet and
-quic_timer_path_handler() then drops path 1 via quic_path_unbind(),
-paths->path[1].daddr and saddr are zeroed (sa_family =3D=3D 0) while the skb
-still carries cb->path =3D=3D 1.  In quic_release_cb(), QUIC_F_PATH_DEFERRED
-runs before QUIC_F_TXQ_DEFERRED.
-
-When quic_packet_flush_txq() calls quic_packet_config(sk, cb->level, 1) ->
-quic_packet_route() -> quic_flow_route(), quic_af_ipv4(da) is false for
-the zeroed address and execution dispatches to quic_v6_flow_route(), which
-dereferences inet6_sk(sk)->dst_cookie (NULL on AF_INET sockets).
-
-> +		cb->resume =3D 1; /* Mark this skb as encrypted before sending. */
-> +		quic_packet_xmit(sk, skb, GFP_ATOMIC);
-> +	}
-> +	quic_packet_flush(sk);
+> +	QUIC_INC_STATS(sock_net(sk), QUIC_MIB_FRM_RETRANS);
 > +}
 
 [Severity: Medium]
-Can switching paths in quic_packet_config() misroute or drop a buffered
-long-header skb in packet->head?
+Does restarting this list scan from the head on every frame cause O(K^2)
+work during bulk packet loss?
 
-quic_packet_config() overwrites packet->path, calls __sk_dst_reset(sk),
-and reroutes paths->fl without first calling quic_packet_flush(sk).  On an
-established client before HANDSHAKE_DONE discards Handshake keys, a
-Handshake packet on path 0 can be left buffered in packet->head (via
-quic_packet_bundle()) immediately before an APP packet on path 1 is
-processed in the same quic_outq_transmit() or quic_packet_flush_txq()
-batch.  The buffered path-0 Handshake skb is then coalesced with the
-path-1 packet, flushed to path 1's destination address, or dropped if
-path-1 routing fails.
+Both quic_outq_retransmit_mark() and quic_outq_retransmit_all() iterate
+packet_sent_list in ascending packet-number order.  Each re-queued frame
+therefore walks past all previously re-queued frames in stream_list or
+control_list, causing K*(K-1)/2 linked-list traversals in softirq/BH
+context while holding the socket BH lock on a large loss event.
+
+Maintaining an insertion cursor across the loop or tracking the boundary
+before unsent frames would keep bulk retransmission linear.
 
 [ ... ]
 
-> diff --git a/net/quic/timer.c b/net/quic/timer.c
-> index e40157e790ee5..3ac04c5aca2f8 100644
-> --- a/net/quic/timer.c
-> +++ b/net/quic/timer.c
-> @@ -51,8 +51,41 @@ static void quic_timer_loss_timeout(struct timer_list =
-*t)
->  			   QUIC_LOSS_DEFERRED, quic_timer_loss_handler);
->  }
-> =20
-> +#define QUIC_MAX_ALT_PROBES	3
-> +
->  void quic_timer_path_handler(struct sock *sk)
->  {
-> +	struct quic_path_group *paths =3D quic_paths(sk);
-> +	struct quic_probeinfo info =3D {};
-> +	gfp_t gfp =3D GFP_ATOMIC;
-> +	u64 timeout;
-> +
-> +	if (quic_is_closed(sk))
-> +		return;
-> +
-> +	if (quic_path_alt_state(paths, QUIC_PATH_ALT_PROBING)) {
-> +		/* Increment probe attempts; give up if exceeded max allowed. */
-> +		if (paths->alt_probes++ < QUIC_MAX_ALT_PROBES) {
-> +			quic_outq_transmit_frame(sk, QUIC_FRAME_PATH_CHALLENGE,
-> +						 NULL, 1, false, gfp);
-> +			timeout =3D max_t(u32, quic_cong(sk)->pto * 2,
-> +					QUIC_MIN_PATH_TIMEOUT);
-> +			goto out;
+> +		/* Call cong.on_packet_lost() and sync send window, except for
+> +		 * a lost PMTU probe (rfc9000#section-14.4).
+> +		 */
+> +		if (sent->level || !probe || sent->number !=3D probe) {
+> +			quic_cong_on_packet_lost(cong, sent->sent_time,
+> +						 sent->len, sent->number);
+> +			quic_outq_sync_window(sk, cong->window);
 > +		}
-> +		/* Probing failed; drop the alternate path. */
-> +		quic_path_unbind(sk, paths, 1);
-> +	}
 
 [Severity: Medium]
-Should this also clear quic_dest(sk)->alt via
-quic_conn_id_set_alt(quic_dest(sk), NULL) when probing fails?
+Should quic_outq_retransmit_mark() also update cong->pacing_rate after
+cong->window is reduced?
 
-Leaving id_set->alt set after quic_path_unbind() causes
-quic_conn_id_select_alt() to return immediately on a later active
-migration and reuse the stale (or active, after a failed NAT-rebinding
-probe) destination connection ID instead of selecting a fresh one,
-violating RFC 9000 Section 9.5.  It also leaves destination connection ID
-updates via setsockopt() failing with -EAGAIN until a later migration
-succeeds.
+quic_cong_pace_update() is only called at the end of
+quic_outq_transmitted_sack(), which runs before quic_outq_retransmit_mark()
+on ACK receipt and does not run at all when quic_outq_transmit_pto()
+handles a loss timeout.  As a result, retransmissions after congestion
+loss or persistent congestion collapse are paced at the stale pre-loss
+pacing rate until a subsequent ACK arrives, causing bursts that worsen
+queue overflow.
+
+[ ... ]
+
+> +	if (!outq->inflight && quic_paths(sk)->validated)
+> +		return quic_timer_stop(sk, QUIC_TIMER_LOSS);
+
+[Severity: Low]
+Does this stale-timer check miss || quic_paths(sk)->blocked?
+
+quic_outq_update_loss_timer() stops QUIC_TIMER_LOSS when paths->blocked is
+set, but if the timer already fired and was deferred to release_sock()
+before the server hit the 3x anti-amplification limit, this guard lets
+quic_outq_transmit_pto() proceed.  quic_outq_transmit_single() then
+transmits nothing, and the fallback queues a stale 1200-byte padded PING
+at the head of control_list (ahead of CRYPTO frames) while incrementing
+outq->pto_count.
+
+> +
+> +	/* No loss detected, get PTO time and associated packet number space. */
+> +	if (!quic_outq_get_pto_time(sk, &level))
+> +		return quic_timer_stop(sk, QUIC_TIMER_LOSS);
+
+[Severity: Medium]
+Can a deferred QUIC_TIMER_LOSS callback fire a spurious PTO after an ACK
+has already re-armed the timer for a later deadline?
+
+  CPU0 (user)                       CPU1 (softirq)
+  lock_sock(sk)
+                                    quic_timer_loss_timeout()
+                                      bh_lock_sock(sk)
+                                      sock_owned_by_user(sk) =3D=3D true
+                                      set QUIC_LOSS_DEFERRED
+  release_sock(sk)
+    __release_sock() -> backlog ACK
+      outq->pto_count =3D 0
+      quic_outq_update_loss_timer()  (re-arms timer in future)
+    quic_release_cb()
+      quic_timer_loss_handler()
+        quic_outq_transmit_pto()     <-- fires PTO before new deadline
+
+Because quic_outq_transmit_pto() never checks timer_pending() or whether
+the timestamp returned by quic_outq_get_pto_time() has actually passed, a
+deferred timer runs even after a backlog ACK reset pto_count and moved the
+deadline forward, sending a spurious probe and incrementing pto_count.
+The same deferral window also hits the omitted paths->blocked check above.
+
+> +
+> +	/* Attempt to send one ACK-eliciting probe packets for PTO. */
+> +	if (quic_outq_transmit_single(sk, level, gfp))
+> +		goto out;
+> +
+> +	/* If still no packet can be sent, send a PING frame to elicit ACK. */
+> +	if (level) {
+> +		info.level =3D level;
+> +		info.size =3D QUIC_MIN_UDP_PAYLOAD;
+> +	}
+> +	quic_outq_transmit_frame(sk, QUIC_FRAME_PING, &info, 0, false, gfp);
+> +
+> +out:
+> +	if (outq->pto_count < QUIC_MAX_PTO_COUNT)
+> +		outq->pto_count++; /* Used in quic_outq_get_pto_time(). */
+> +	quic_outq_update_loss_timer(sk);
+
+[Severity: Medium]
+Should paths->blocked be checked after quic_outq_transmit_single() returns
+0?
+
+When a server with !paths->validated enters quic_outq_transmit_pto() with
+remaining anti-amplification budget smaller than the PTO probe,
+quic_outq_limit_check() inside quic_outq_transmit_single() sets
+paths->blocked =3D 1 and returns true, so quic_outq_transmit_single()
+returns 0.  Falling through unconditionally queues an unsendable 1200-byte
+padded PING at the front of control_list (priority 0, ahead of CRYPTO
+frames at priority 2) and spuriously increments outq->pto_count.
+
+[ ... ]
+
+> @@ -617,6 +1393,25 @@ int quic_outq_probe_path_alt(struct sock *sk, bool =
+cork, gfp_t gfp)
+>  	return 0;
+>  }
+> =20
+> +/* Resets the path ID of all frames in the control and transmitted lists=
+, and
+> + * the path the next delayed ACK will be sent on.
+> + * Called after a path is unbound or swapped.
+> + */
+> +void quic_outq_update_path(struct sock *sk)
+> +{
+> +	struct quic_pnspace *space =3D quic_pnspace(sk, QUIC_CRYPTO_APP);
+> +	struct quic_outqueue *outq =3D quic_outq(sk);
+> +	struct quic_frame *pos;
+> +
+> +	space->sack_path =3D 0;
+> +
+> +	list_for_each_entry(pos, &outq->control_list, list)
+> +		pos->path =3D 0;
+> +
+> +	list_for_each_entry(pos, &outq->transmitted_list, list)
+> +		pos->path =3D 0;
+> +}
+
+[Severity: High]
+Can leaving path-1 skbs on sk->sk_write_queue after path unbind cause a
+NULL pointer dereference in quic_v6_flow_route() on PF_INET sockets?
+
+With an asynchronous AEAD crypto transform, alternate path probing queues
+encrypted path-1 skbs (QUIC_SKB_CB(skb)->path =3D=3D 1) on sk->sk_write_que=
+ue
+for quic_packet_flush_txq().  When probing fails in
+quic_timer_path_handler(), quic_path_unbind(sk, paths, 1) zeroes
+paths->path[1].daddr and saddr (setting sa_family to 0) and calls
+quic_outq_update_path(sk), which does not touch sk->sk_write_queue or
+packet->path.
+
+When release_sock() drains deferred work, quic_release_cb() runs
+QUIC_F_PATH_DEFERRED before QUIC_F_TXQ_DEFERRED, so quic_packet_flush_txq()
+dequeues the path-1 skb right after path 1 is zeroed and calls
+quic_packet_config() -> quic_packet_route() -> quic_flow_route():
+
+net/quic/family.c:quic_flow_route() {
+	...
+	if (sa->sa.sa_family && da->sa.sa_family !=3D sa->sa.sa_family)
+		return -EINVAL;
+
+	return quic_af_ipv4(da) ? quic_v4_flow_route(sk, da, sa, fl) :
+				  quic_v6_flow_route(sk, da, sa, fl);
+}
+
+With sa_family =3D=3D 0, quic_af_ipv4(da) is false, so quic_flow_route()
+dispatches to quic_v6_flow_route(), which dereferences
+inet6_sk(sk)->dst_cookie where inet6_sk(sk) is NULL on a PF_INET socket.
+On PF_INET6 sockets, leaving packet->path and the cached dst intact can
+also reuse a stale route for the unbound path.
+
+Rejecting !da->sa.sa_family (and validating the address family against the
+socket family) in quic_flow_route(), along with cleaning up path-1 skbs on
+sk->sk_write_queue and resetting packet->path / cached dst on unbind,
+would prevent this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797120240.gi=
-t.lucien.xin@gmail.com?part=3D2
+t.lucien.xin@gmail.com?part=3D3
