@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206797;
-	b=SPNibfZ/4wIEWwA3tVnrYiNHM6n2cp5MPtwsQnQI3eo2vJ0iF2nGwtca9NmHr0n+rrHB
-	 0PfbjkKsUlbIPYECVi5Iwqbgbc7+ZnGvuqyqGUZwannoa53GhxuKSSF6fiUtdGxpH1B26
-	 mS/6PPXkdsWs+aW3+sI48bKsO4fSkhXzJK4bx2dDWxAdTIB6ob2Vq248vO1NLbRnVMASA
-	 bhfucnY4yP0TTFyODCnnGt5dHXvfititDXXrW6aukT060KKHlUJtCYRkCdwXyG0fGQydU
-	 Nb6bNlrBY1Lx39KJKUXuJ9ZgstnFL6Il+mvRPOLJpARGcHyHIhWQqQh6KQ7LLbwxyCw==
+	t=1797212887;
+	b=4RHZ3sn9YXAbx8GHmS9crine3yu28A4Wa9+knsUFcdf9j8ZerUDweBLB45m08oxi3gP5
+	 yLOWE4WlxcqiZD1xCeLyfOzYdVw0gV0LM1i4qkgDnYiA3FoK3G5BamcvpzR5/sGikbSq2
+	 tkHQT4+SuC67AVKqN8Vh72BLkjRpb4LH0/ZRA2rFnQ6EfqqayYYr9sVigzXdcdtfPfbb4
+	 d59eCYtzgoY1d66CdL6SyXlvRJQ9v967SOZDLBnTCRKuclpsNzog/DFBSszZJ8Aevgq0m
+	 a2J1/tyJUNfBnIr8WjQkkRz13AI3aZJFXrhgXJoIuESYxSnNJJg1mggYXnWZWoVUK3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206797;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DaKTk7otwIlpyTScHasvSYo33AtjOv5I/n0TYZZbQQU=;
-	b=LeOWSiWb65BC1qN79DIMi+r3GWA88J1jMuwHl5BZFh9fO3uQT6KRdpD4kvhI0dK/aLew
-	 dqsJyh9tUeqVWPzErqZkzpN4TyejmAMfC01RUVwTtPGaB96DD/RuGsAGQhrInykc01x1X
-	 WlGk/a2P1msZ3g+UXfeE6LBCCgGWB1KDiyKrj4KQ5L2eJeFBOUmEaS6qArFMExrCCNV/g
-	 ji+KfU4kUO+Hwq6VCF8kg6DKqXGc+/WgjT7Mm7ioE1s2zqnR2DP3/XKyzMkgA37u8BrGg
-	 t1lmAes3MZhnJ4POqQ6kqbjQF/zDrSz4fPXzYjmjYcNaLR2t1pQlo2DvmYok0glo5Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212887;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=AnuEAg6JHbDLOc+1kqsGHj2D0dQgxGJS7EppAHRmGIs=;
+	b=pwrGqRZ6Qx98ptlL8YV1lMmIAeyICORnd25dv2DMY+lMwQI4yXAU901WQ6wm932fVVdc
+	 QWQZ30pl4+BiVpC+RJOKm0eOj2hxUVLYCsL9QjedamzvgClcS+umc95UA4IOw3HbQsWHH
+	 bVz1NDBgF65mBxTSlTm/GPxU19hpbbobEvdoExbp7qobHFQYYOu2tz9ye62NMnTHHk+wu
+	 6e4g9/u0u+wyfurmzwuDi7lzCCi0BimuPkuPdbOQEadkAJMHjT1eJUrmBDCKnkpn3c/ea
+	 bB5tbKb0ja06N4wfTcs44+nO7z73aCVxEt8h9/32h6c5Exvt3grynx3zz8O0mJhODPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs24c56p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs7B99os;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EF4606A329
-	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 00:06:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19016606A32E
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs24c56p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502451F00936;
-	Mon, 14 Dec 2026 00:06:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs7B99os
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21721F01567
+	for <linux-cifs@vger.kernel.org>; Mon, 14 Dec 2026 01:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206797;
-	bh=DaKTk7otwIlpyTScHasvSYo33AtjOv5I/n0TYZZbQQU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Rs24c56pFKfq6C5GC57eQK57jqpfSOw4SdU4J5pVWWIt/nKndOPs55Rn6NSJWTdRs
-	 uvkAIufMbwkawYPuWJK3qaufyox3x6mcJx6l49fE1lfmletSBdTqmjSW+THA3kY1JJ
-	 msAI3kMQGfjGR07SilSPpN+FvKbOdW27SV5E36i//tIcqS94tdYt96nm5zWkMz2nUd
-	 aVN7+toti1iklhlw8SPKvGFovWF2qn0/MCu83+hi4TyOKPcYrtI4s5BHa1NOEoDJ+T
-	 Of5hn1zoCz7J+X9FX7QKbrxyqLMeTMqQzJqt+lW8V/kMWNaQF99pKgQzKmcOhArkdE
-	 TXHV4t3ZuQt+w==
-Message-ID: <sashiko-outbox-267478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 15/15] Documentation: describe QUIC protocol
- interface in quic.rst
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xin Long" <lucien.xin@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
-References: <cover.1797120240.git.lucien.xin@gmail.com>
- <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797212886;
+	bh=AnuEAg6JHbDLOc+1kqsGHj2D0dQgxGJS7EppAHRmGIs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gs7B99osNC8uP9CX5WLZTa8CvLyRPXa7+m+6jWUp4qYTizpO+ndNIUg8rZcENexny
+	 4zuDWb1n9f2buFF49R7XzWPRWytrQ/uoCnfiHGMORNjZ3yB04ZaXG68eW4eiyu25M7
+	 FT1sOLloXfcWCH6531MHqS8LwOjHaT6DQRMi8PjI7v1HYNDrPnn6G9NSDD9fKfVtSB
+	 EUT2Tf/HiVxUIAmJiiEUfvNAm65FYlwNc8VEikT2Q2BGxw7tR7CDNLsV15qTF0p0e8
+	 oyVuCJqMi3W/GHGENAreL9oMCJky+pVb2HLaDvbbACyp9Qi1fiXbagz29X5d23MTA0
+	 TlLBkI57HNcjg==
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so3914056a12.2
+        for <linux-cifs@vger.kernel.org>; Sun, 13 Dec 2026 17:48:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHOfrIRELgTntu+jHvd1EukmFd0f0lyIfSSk2U8Mmvw7jnFfPTZazmvXFSPysVbKPP5vtJueH9EQLA@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJtP6dZk+DweNp2DPfyzPABeda/VZNC3MSjBfwwj8VovoaQXBO
+	66X0mZMInvper9mSsq0ud/TZ1ISK5VkGAmtVH6+wEEc9VAI4GPC1G0KO5Rq5s5wxIisSvj08akT
+	DCOXkj4qlRrFec/+y61uroHxjosf+f0Y=
+X-Received: by 2002:a05:6402:1cc8:b0:6c5:93f7:41a with SMTP id
+ 4fb4d7f45d1cf-6c59406476bmr855333a12.28.1797212885494; Sun, 13 Dec 2026
+ 17:48:05 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,113 +59,39 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 00:06:36 +0000
+References: <20261213083424.422715-1-chenxiaosong@chenxiaosong.com> <20261213083424.422715-6-chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261213083424.422715-6-chenxiaosong@chenxiaosong.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 14 Dec 2026 10:47:52 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
+X-Gm-Features: Aa3M54qY_VtbQd1M6fjwUuQXONNWxNdHGdXTtXr9Q3GRad1JDc0vtERlhhLGCSQ
+Message-ID: <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
+Subject: Re: [RFC PATCH 5/5] smb/server: bound compound reply space for short reads
+To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Cc: tom@talpey.com, senozhatsky@chromium.org, linux-cifs@vger.kernel.org, 
+	ChenXiaoSong <chenxiaosong@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] docs: quic.rst references nonexistent kernel_set/getsockopt()
-  APIs
-- [Low] docs: quic.rst falsely claims tls_*_hello_x509() block until
-  completion
-- [Low] docs: quic.rst omits sock_alloc_file() required before
-  tls_*_hello_x509()
---
-
-commit 7f92a82df19003e0f467b668864c4a4efb7987db
-Author: Xin Long <lucien.xin@gmail.com>
-
-Documentation: describe QUIC protocol interface in quic.rst
-
-This commit adds Documentation/networking/quic.rst describing the
-in-kernel QUIC implementation, architecture, and userspace and kernel
-socket interfaces, and registers it in Documentation/networking/index.rst
-and MAINTAINERS.
-
-> diff --git a/Documentation/networking/quic.rst b/Documentation/networking=
-/quic.rst
-> new file mode 100644
-> index 0000000000000..eff8276988745
-> --- /dev/null
-> +++ b/Documentation/networking/quic.rst
-> @@ -0,0 +1,194 @@
-
-[ ... ]
-
-> +  =E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=90
-> +  =E2=94=82 protocol, timer, =E2=94=82 socket (IPPROTO_QUIC) =E2=94=82<=
-=E2=94=80=E2=94=80=E2=94=90{kernel_send/recvmsg()}
-> +  =E2=94=82                  =E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=A4   =E2=94=82{kernel_set/getsockopt()}
-> +  =E2=94=82 common, family,  =E2=94=82 outqueue  |  inqueue  =E2=94=82  =
- =E2=94=82{kernel_recvmsg()}
-
-[Severity: Low]
-Should this diagram reference quic_do_setsockopt() and
-quic_do_getsockopt() instead of kernel_set/getsockopt()?
-
-Neither kernel_setsockopt() nor kernel_getsockopt() exists in the kernel.
-In-kernel QUIC consumers use quic_do_setsockopt() and
-quic_do_getsockopt() declared in include/linux/quic.h.
-
-[ ... ]
-
-> +    Client                             Server
-> +  =E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80
-> +  __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
-> +  kernel_bind(sock)                   kernel_bind(sock)
-> +                                      kernel_listen(sock)
-> +  kernel_connect(sock)
-> +  tls_client_hello_x509(args:{sock})
-> +                                      kernel_accept(sock, &newsock)
-> +                                      tls_server_hello_x509(args:{newsoc=
-k})
+> @@ -1051,6 +1051,17 @@ static size_t smb2_rsp_bound(const struct smb_version_values *vals,
+>         case SMB2_CLOSE:
+>                 *req_size = sizeof(struct smb2_close_req);
+>                 break;
+> +       case SMB2_READ: {
+> +               const struct smb2_read_req *req = (const void *)hdr;
 > +
-> +  kernel_sendmsg(sock)                kernel_recvmsg(newsock)
-> +  sock_release(sock)                  sock_release(newsock)
-> +                                      sock_release(sock)
+> +               *req_size = sizeof(*req);
+> +               if (len < *req_size || req->Channel != SMB2_CHANNEL_NONE ||
+> +                   le32_to_cpu(req->Length) > vals->max_read_size)
+> +                       return 0;
+> +               /* The next header offset includes the separate data iov. */
+> +               bound = offsetof(struct smb2_read_rsp, Buffer) + le32_to_cpu(req->Length);
+The READ payload is carried in a separate iov...
 
-[Severity: Low]
-Does this kernel example need sock_alloc_file() before the handshake
-calls, and fput() for teardown?
-
-Neither __sock_create() nor kernel_accept() populates sock->file, so
-passing sock or newsock directly to tls_client_hello_x509() or
-tls_server_hello_x509() fails with -EINVAL in handshake_req_submit().
-
-Once sock_alloc_file() attaches a struct file, __sock_release() skips
-iput() when sock->file is non-NULL, so releasing the socket requires
-fput() instead of bare sock_release().
-
-> +
-> +Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
-> +are APIs from net/handshake/. They are used to dispatch the handshake
-> +request to the userspace tlshd service and subsequently block until the
-> +handshake process is completed.
-
-[Severity: Low]
-Is it accurate to say that tls_client_hello_x509() and
-tls_server_hello_x509() block until the handshake completes?
-
-Both functions call handshake_req_submit(), which enqueues the request,
-notifies userspace, and returns 0 immediately without waiting.  Callers
-must wait asynchronously for the ta_done callback before starting I/O, or
-they can race with tlshd before keys are installed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797120240.gi=
-t.lucien.xin@gmail.com?part=3D15
+> +               return max(min_payload, bound);
+> +       }
+>         case SMB2_IOCTL: {
+>                 const struct smb2_ioctl_req *req = (const void *)hdr;
+>
+> --
+> 2.55.0
+>
