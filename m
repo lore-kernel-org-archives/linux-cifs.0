@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367134;
-	b=jGRB+dvaaZ3gIbo4b2lX5BOcEu2RXstOOl/5PgDmnyvwPWZCBz54rJRGSMTmRyDIKLqV
-	 OkNW6P9L62tvJX2ySp9VyyN00EBjCICgEE+6a6JZoZtPmBXh5kkoj1Ek2PU7gQvZWogu9
-	 r5Bwa7PYRRL8zMUP33UeOKxAlGUvyRLWLv7oWpk1pJ1KzWyApiXqL90lfQTce62fR09vM
-	 JED+42933EmdcqlJwKq4vg8FtGpn5K1Z3FG0MS2gnByfKYB6zHf1buMv94LAz0YwMWQbl
-	 wQ3cepo1fdXqYtsU8yenj+cr5xOOysA1K5NzmTPbfRw+NGdPGSCQud8zsnlpfoOH5uA==
+	t=1797367697;
+	b=UYxfar3+bbenRSU5zbatGWq7/4M9Owp0eUdXXDTNmXWgKtbZDq4OwNMGSnZ0LmQ2kiqH
+	 gjiGdiwFquckSNSFllPfnh4pztSVce3y3keaiCtnz4u0pJ1ltpdx06Yk12lj8zE57A7J9
+	 Zg152+E2xJ2JaeXONvLxAP1jaW79U4w+P5KiuXwiFvPqcYzKZXRBiOUXvggQQGG39CAiP
+	 oJfngSRQxNgX51DtWVFcUoZCfvTPMHtELyvZv8kWHr28q5nRRudNYtvunlMoPVyJCcoZm
+	 HGxq+kD+R1ciagW456O1MfA9xlcDv0pGKbYnkBE6wVcsSm5Tb6ZWcKu2Ot1LQze3a2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367134;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pjcjZimrg6LzYlfGAguP7IooBTfgQryNTSgr7dKvE8M=;
-	b=1ivCXdb2hD/1MuaefL2e8/meyv9TxgaCb93htC2lznJuAiy22ea2gtY3npvJ7bVvh2qN
-	 gW7QwZfJCm8dI34PY4Bl2oUmxX7aBFAmu8Y/phQmLu7MU8IW+6uteKKCSg7RJanlh1nE2
-	 3DZ6naiYn+G7K1xOMD/bFYJJJz4oIiuEASwG0uKb4F9T2kQrjWygkKM1OvulQnC2EuDEl
-	 1Bn9Rj8cNwcNo4iuRsAK44STNtKOiDrOAxbqs0IQoOycSMSRW8uJc2Y0S4hZFMW77ttJm
-	 iPl7h5Rk+c60aEBPc4Ien5xljifDkaxAw3sg+Jg463NqdbwjRr9BY1KiXXZZipDFSnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367697;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mKjevdbF/59pO3TJXdpeNCA23FIS6lrkxTWEGaMZN4A=;
+	b=z8w4ieTW9ykYK+9A6T9/rivtscuR6aXeNz5PlKCjjOP8RHPKSvSim1J0pQOx0n8iaDL+
+	 3ZiVjEz4PIavz+ppvMyEquyzqRVlW/m5eqFSPr5c2ULNOSX3lkqZbxjtqLAmboTtDsHyD
+	 DZkhj5Qmp69rwjY58FbDl8S6EzAV8fglvXtaavecXWllC26k/GuS9Wt5OqiY1cUHJNDeC
+	 xh/N/6pmdCIIrhnJB1ErJ6b+RnA1Fz9touy30odfd4jqv54GRK1u6CdSYLHZxhXX+/6Nd
+	 pd++wpyEs69JFYYwOu2mSYX/FNyakGCKcyfdC4m29i3hZgz+i3YjTzSUS+60pr2YWKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHp/xzy2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp6QnLGk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6F4606A31D
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 20:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B61606A31F
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 20:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHp/xzy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A2E1F00936;
-	Tue, 15 Dec 2026 20:38:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp6QnLGk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4EB1F00936;
+	Tue, 15 Dec 2026 20:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367134;
-	bh=pjcjZimrg6LzYlfGAguP7IooBTfgQryNTSgr7dKvE8M=;
-	h=From:To:Cc:Subject:Date;
-	b=YHp/xzy2jEgmzMetQis3kirzUMdamocfP2nhDQavActMLDAwQJXGohk+XAZ5Vzpwn
-	 EcLLaLa//+kNaMCb6GTPIYBHyuukKJjLTFulObIKnjyLm9mLIbgugN/55aLn3LBSEM
-	 xRrbUOka3VaIIhEllRp9Yxsz51wiaXSnH2lpmpEtMuh0xjLzYigMdqMSzFznKJYXPQ
-	 IuMV8ZNB8WwDHztqB1J2Q0tT1jDScx7pf/bu4M3iZ9gKsQvgpJyh4uQDkhU8fvOtGi
-	 8/F4fpYoNz2mApPuMk7COdPiuchPGOzJ+XiCHKbiT2TTmxrX6ruvYhaN85RTAZbb3U
-	 J4hHscy85P4yw==
-From: Sasha Levin <sashal@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Ronnie Sahlberg <lsahlber@redhat.com>,
-	linux-cifs@vger.kernel.org
-Subject: [PATCH] ksmbd: register the netlink family last in module init
-Date: Tue, 15 Dec 2026 15:38:52 -0500
-Message-ID: <20261215203852.2196119-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797367696;
+	bh=mKjevdbF/59pO3TJXdpeNCA23FIS6lrkxTWEGaMZN4A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fp6QnLGkoZAZyjdf6LjZawuKgyMflPMjVNQ/yv8tTpeuxJVaiOTO4oEX/37JP48sJ
+	 9XYYKl5m1bGVuIyPHltcrQizFFFSbCpgaLTZp2qAotdFiaPQXg/zj4IwUftUyNjXvN
+	 QP08v+qcm9PuPzWys/WDMC389o0LMy31BWXKutCUbi1c9ZVusO89q8TeNZi6gUzq5Z
+	 SnTkHkS6KgMu4x/wbx/5FbEt+47DzlbSPGYqUOEb4vhLfssDDQPtNYPb+fNhI9GVa6
+	 j7u5G8f3TNAE7n+dN0em2GgRthqg6JtjIb0J9S4yXkFLQMp4BhYSk02zDneSQGs5rn
+	 uYa48b69mQzfA==
+Message-ID: <sashiko-outbox-271446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: fix use-after-free when reading
+ /proc/fs/ksmbd/server
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261215203850.2196053-1-sashal@kernel.org>
+References: <20261215203850.2196053-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,101 +60,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 20:48:16 +0000
 
-ksmbd_server_init() registers the generic netlink family before it sets
-up the global file table, the inode hash, the crypto contexts and the
-request and connection release workqueues. A ksmbd.mountd started
-before the module keeps retrying until the family shows up, and its
-startup event can arrive while module init is still running, which
-queues the work that starts the TCP listener.
+> Reading /proc/fs/ksmbd/server while ksmbd is reset or configured can
+> print freed memory. proc_show_ksmbd_stats() prints the server string,
+> netbios name and work group from server_conf.conf[] without a lock,
+> while two paths free them. A reset frees all three: a write of "hard"
+> to /sys/class/ksmbd-control/kill_server, a reset after the daemon stops
+> answering heartbeats, or one after the transports fail to start. A
+> startup request from the daemon frees the old string before it stores
+> the new one, which matters when an earlier startup request failed after
+> the strings were set. A reader that loaded a pointer just before the
+> kfree() then reads freed memory in seq_printf().
+>=20
+> Reading the file needs root, the kill_server file is root only, and the
+> startup request needs CAP_NET_ADMIN with the default
+> CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN, so this is hit by a monitoring
+> tool that reads the file while ksmbd is restarted or reset. With KASAN:
+> [ ... ]
+>=20
+> Found while reading the code around a lockdep report from slockdep.
+>=20
+> Fixes: b38f99c1217a ("ksmbd: add procfs interface for runtime monitoring =
+and statistics")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-If a later init step then fails, the unwind unregisters the family but
-neither waits for that work nor stops the listener, and the module is
-freed. The queued work, or the listener thread once a client connects,
-then runs code of the freed module. With a later init step made to fail
-by fault injection and a startup event sent during the load, the first
-connection gives:
+Sashiko has reviewed this patch and found no issues.
 
-  Oops: int3: 0000 [#1] SMP KASAN NOPTI
-  CPU: 1 UID: 0 PID: 2182 Comm: ksmbd-lo Not tainted 7.4.0-rc7-00014-g741be8d29b7e #1 PREEMPT(full)
-  RIP: 0010:0xffffffffc0259147
-  [...]
-  Modules linked in: nls_ucs2_utils smb_compress [last unloaded: ksmbd]
-
-A client that connects before init has finished can also have work
-queued to the request or the connection release workqueue before it
-exists.
-
-Sending the startup event needs CAP_NET_ADMIN, or no privilege at all
-when CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN is disabled, and it has to
-arrive while the module is being loaded. A built-in ksmbd is not
-affected, as no daemon can run before the initcalls are done.
-
-Register the family as the last step of init that can fail. The daemon
-then cannot start the server before everything it uses is set up, and a
-failed init has no running server to undo. The files procfs entry stays
-last, as its creation does not fail init.
-
-Found while reading the code around a lockdep report from slockdep.
-
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-This applies on top of "ksmbd: create the files procfs entry after the
-global file table"
-(https://lore.kernel.org/r/20261215195158.1757554-1-sashal@kernel.org),
-which changes the end of the same function.
-
- fs/smb/server/server.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 7db8ac011b179..67b5503654feb 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -709,13 +709,9 @@ static int __init ksmbd_server_init(void)
- 	if (ret)
- 		goto err_destroy_work_pools;
- 
--	ret = ksmbd_ipc_init();
--	if (ret)
--		goto err_exit_file_cache;
--
- 	ret = ksmbd_init_global_file_table();
- 	if (ret)
--		goto err_ipc_release;
-+		goto err_exit_file_cache;
- 
- 	ret = ksmbd_inode_hash_init();
- 	if (ret)
-@@ -733,11 +729,17 @@ static int __init ksmbd_server_init(void)
- 	if (ret)
- 		goto err_workqueue_destroy;
- 
-+	ret = ksmbd_ipc_init();
-+	if (ret)
-+		goto err_conn_wq_destroy;
-+
- 	if (create_proc_files())
- 		pr_warn("Unable to create files procfs entry\n");
- 
- 	return 0;
- 
-+err_conn_wq_destroy:
-+	ksmbd_conn_wq_destroy();
- err_workqueue_destroy:
- 	ksmbd_workqueue_destroy();
- err_crypto_destroy:
-@@ -746,8 +748,6 @@ static int __init ksmbd_server_init(void)
- 	ksmbd_release_inode_hash();
- err_destroy_file_table:
- 	ksmbd_free_global_file_table();
--err_ipc_release:
--	ksmbd_ipc_release();
- err_exit_file_cache:
- 	ksmbd_exit_file_cache();
- err_destroy_work_pools:
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215203850.2196=
+053-1-sashal@kernel.org?part=3D1
