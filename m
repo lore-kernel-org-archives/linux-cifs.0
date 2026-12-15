@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376206;
-	b=4BJ3nDWZbSK4d4TZpNG92lS2REysZm149EfnCF5B5I3QqUP8Bpo+SawrggbEaIADyFg5
-	 B7vd8l7fTAkLhzoRtk6RnJiMNYEWFyTWksjPb7flBd7/0dLKkrMmKUX1Zqd07Eo8oXRcS
-	 Z413DPL0nRCmI3Hjvne1iuAVXdAdmtDz43h/7cKQ8T14gpPRWZrFfsrtPR/9f0W00vjN0
-	 ALwMLji3AKU7ckrLKvB93fyEslOHo/WAI2wlkPyp94cwC9I4J6IrQOJ07SSALsVi46eFn
-	 WGUkO6uYToH05+YMNrum9BgoA7145sJGLTDgk6K7gx6jRL0Td5tqJwZ6kjblyv62DYg==
+	t=1797377562;
+	b=rPasf1i3MHy0JzqgyN3OK6aY80yF77AFf+rs7sMXA3lxGonE8dNwWTLmMnhNehOxxGxZ
+	 GWDYxsh0CLdMap7tFCChZTd8AZp3Z4lHFUVf05cLvX1MqybKqczvvF//9Kc2aui8mZFEB
+	 N/HN57fvzJFkC2z49RtN+muj/8Ewrx3Sc56Lx32xKiJ1ExT0j9yjZHaC39zz+yncDFYL/
+	 SwXADJTZT6dHU6WseKVYsPiGlH18TehYyXDIVvNJpsiemxk5WB67MqVWR+IU0/JeMFWv1
+	 AmgcEBhq85JkQKIPpZiyANlofGrydJoJQDLsA9k9QhuYEcj5nL6Fz2gN/H5F5FdUW6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Content-Type:Mime-Version:Subject:In-Reply-To:
-	 Date:Cc:Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=2WPHXjqYyd1DZ6bFXeDrf2ufjsFAuWTSyi/QZIjOCGc=;
-	b=ISkSA5lMiwQMszIQj2b5paqhks6L6QEmkfQK8AABXwa47zpPpv4pLxrJgKkRjmI+bRTq
-	 0TR2Y0eZ7OgJMe/IR0xWGWoDjgHfwim+I+gFDtTYRE1w1YKx+UImUNIH2ZuHg/4U3tnZ8
-	 +WBMqslXI9P+2Wb9gyxShf8b/mU+8Z+0e85dq6QBkjZPi4y2UYDKIMxfylt9eV4NtnVoz
-	 aSWIGNFKnm9nVUW8g7Lz4iUJ4PCCztifV3OubMYbGMckYkYwi0hDv1T6JgFkcu30BbScm
-	 uoVLKsUIJPfOr4K7rJEWM0dFAlv7O76qY4SFjjHmw3ZvjCB6Hs8ex115McWbzF9S50g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377562;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hsvrt+D4Y8LBXmkHqOub9d4HYxJSKDHFKDjSxBvrDOg=;
+	b=qwT+3CADidpK382usN7Ug/2toMiJ0F/FvKISuGjXAPE2i4IiDaOR5KUgQcazk13ThIZB
+	 dQLuefhTfOOIaZOe2/5RTkezbrYnwERxvV9mNhSWnjn1b1aOQ0uj5JcTDcSKtKXEImsQd
+	 gWm7eZerjAhSp8I1eDn2PkIcJRi8G/JWSzUhM+m8KY1CwqPyZWfl4wUCIVFBd/7e1T04k
+	 poC19CWXA7cj+67YPJ50IKv+spG64zAV3SsrNhm7bADKVDw6VmhrBYVOCBiB4VRnZIUx6
+	 TpTR73Iqu+mZil+Erzus1XOYEg9OA7NweI6qbE7A8+gNUxUFUWo1eQDBRyngjivyNlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a5HzW2oh;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS81vVx+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756F5606A31F
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A3A606A31D
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a5HzW2oh
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso1519823a12.1
-        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:10:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376205; x=1797981005; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2WPHXjqYyd1DZ6bFXeDrf2ufjsFAuWTSyi/QZIjOCGc=;
-        b=a5HzW2oh5mb48hae/8416n1VrDvzKlZsEIL1HZJPoWyCbBl9RIQWMYLQa+oGA+4MnK
-         x7hjJHbg1RNXdiAuqHvJJvwpgFH+s1slind7xBqBVRUT0XvrlkFSHUeprwhzyOB06lwN
-         A8L8TbUdysjUNUEb2r1RZfDtyT8I2scLahwdHXnQxOnYU+zo5xEpd70SwLMcrUAugakj
-         X3eP82hDJG/jdW5/xgwpeSs/ofXd8nVfiaMeFEOkBb4u4f96jfqZ1v7vTC9UOrmeOerm
-         SX2xHtEQncQNyYjiKEgD9Uk9ubxsqxOjzQBaSu5i+jlR4EIz3uT3qihhXl9kcpgbxawT
-         mJ4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376205; x=1797981005;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2WPHXjqYyd1DZ6bFXeDrf2ufjsFAuWTSyi/QZIjOCGc=;
-        b=NtlCQbpgIVYjEglhmKXanoW/ZljOI5dt7TdF/w97kAAwPk2e56/xeJtHuIcCjjdStG
-         wsA5R9pgdiCiEY/kq+N6j7Kt5TB9dd/rL/TzA2+3fOTQYL/ihNw0dxKnHKCJKBmoAVnH
-         OgHMSNZ+iYOnMwf6iLay/70EMWiUBOyZT5zkT1hTo5tcavwXcAlh8ltTuk4vLPCQAjEC
-         Ux3XChyfGRdnZ45+t5rQPubHeIKSqlreOCJvuVy8e9eNR7A3BJwkLXao8wt6XH99kqoH
-         yhfYtk5Sd7eRFyUGzQguEsuZU7D0VkGnPCgAw0MLv3fEGz++4m2+IVkxBTUI2s0XkeoQ
-         Uf2Q==
-X-Gm-Message-State: AB4q+uEh72I1dnUV7Jchey7oYD53EP0NU4sti61rhvIlY1C71LKVZ6ri
-	pgxdVkwOoVhiKDcl6kAPMvyp6uw7PT99yqWtnIPDVn44AnnZn1MdOxZt
-X-Gm-Gg: AZFdTZc3uqHUuWO+J7lIm/WTVj7tH6nKEJmYX09S1PAd9dveHbO+hK8dQfg0A810aI+
-	GrxPcLoyDtx3DS0hGKQRpKyLbD9OelBxGpIUz0KsgtUjoMZxKHf4CaE131rh5SrJr5eFnmm5/+q
-	5jLPrkfl/FfnOMZ1LhQV9A0cbT8m1Nmu1CFiZt+nn2V8xmgTZZI2hE8lDxJoHKApXctT6Guh4Rr
-	pr73lN6SNMyXOx5T58SePJvJGjmV2gQduBhktYuABYM7MP/sBdTYw26klAcIk72GomxfLAIJ6r7
-	tMsYBkwNuVoe1GUAC1SGI3yR7prkZs3bCnBkma48Yv+aij8clZsBZShBshhkbab2c+puQVxCw5O
-	kuZzftFZu7rs8MIjh9YNNwQo9kfDeNw6gE/dxUIJSIQSZgmLDdBUbR2XxDPgsBIBcpR35UN0uaa
-	xRHWza0q3BrZTXV3rVVadeC8fqhejphc4gHS7kh9uFzAq0BRb1cQN79T7fr3Nkrn+Fb+S34Ba91
-	mmlESRg5Z9/V8S18MfK6p697i2tICmnBo9M114hZ28zcRGFK7lT5RXxtk/Gi1ijq5ZSVdOYUL9K
-	ZKQvhefoGHeXNZXJtxGbGAeNdS+XqTfyAVLDA3l5wjTY9yYGdru0uFE5Hky4jk6toycoZIr5B1U
-	ZiIyz1zA=
-X-Received: by 2002:a05:6402:c4c2:10b0:6c9:e94:a9e8 with SMTP id 4fb4d7f45d1cf-6c96038f389mr181439a12.10.1797376204661;
-        Tue, 15 Dec 2026 15:10:04 -0800 (PST)
-Received: from smtpclient.apple ([45.93.75.180])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1157940a12.17.2026.12.15.15.10.02
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 15:10:03 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-X-Google-Original-From: Michail Andreas Michalopoulos <Mike.michalo@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS81vVx+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8211F01565
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:32:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377562;
+	bh=hsvrt+D4Y8LBXmkHqOub9d4HYxJSKDHFKDjSxBvrDOg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CS81vVx+pxs2uelDEav5/zC9O1Egl+nCLn3akXIWAMDQfsGgpK+GD5oztRT/FidBm
+	 ceN+SfOr+IR0zIMZ74dHjiapIj+RW6xe2SWnQr7rnepOBVD9HdT7mvJUx7WYHFeqst
+	 656UU7jq21wnRyoJseCPihGFDq/03srohQpkYRwjht+hVEKGtUSxS2q5Z+OVuS62ht
+	 KvusPUCKfyI1DpSxqVcC1J8yq6ta00tgGRh159H7DLHuxJCIT9l7DgPxWKofnpFet7
+	 tARUjgbvBeGPQuKzfhDAc7mZJ/wFU3Xg3chOBeog3Nx/9wvyg2Fmrruh5Gn2EJeG4G
+	 zwZ4FQIGyqK/Q==
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso261750a12.2
+        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:32:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHlF/HZas8RpebmgRuEK83rCaHn16BMhCQX5ERCwCZ4SR84T7khKKutFkKnokiaf1CrhlPrpGG0RsVX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUqUW9/AxEs2EI403dlBVxur5nL6eZizgzbXrqhO/5w/C3B83S
+	kcHjCwP/fMSSaNA7XRwkMds8NBo7ZMcdihIFBUF58ZYXsc6KyPs2ovive5Xc7MSG+87Wv5c4i5J
+	O8FYQcTzbXeeHa+jsTMUPbXmBRqzIpus=
+X-Received: by 2002:a05:6402:13cf:b0:6c4:dcc9:4ba0 with SMTP id
+ 4fb4d7f45d1cf-6c95dbe5618mr313068a12.6.1797377560885; Tue, 15 Dec 2026
+ 15:32:40 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -91,47 +58,69 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [PATCH v5 1/2] ksmbd: use file credentials for writes and copy
- operations
-In-Reply-To: <20261215222902.45522-1-linkinjeon@kernel.org>
-Date: Wed, 16 Dec 2026 00:09:52 +0100
-Cc: linux-cifs@vger.kernel.org,
- senozhatsky@chromium.org,
- tom@talpey.com,
- atteh.mailbox@gmail.com,
- chenxiaosong@chenxiaosong.com,
- chenxiaosong@kylinos.cn,
- icb@fastmail.org,
- wangzhaolong633@gmail.com
-Content-Transfer-Encoding: 7bit
-Message-Id: <399E9EC1-B7BC-42F8-990C-113A7170D0AF@gmail.com>
-References: <20261215222902.45522-1-linkinjeon@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+MIME-Version: 1.0
+References: <20261215184623.1475736-1-sashal@kernel.org>
+In-Reply-To: <20261215184623.1475736-1-sashal@kernel.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 16 Dec 2026 08:32:28 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9S2HSv9b9XoFtGTppcZPHGWz+OiMwBeC3BFj6gQTizKQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rVdwZmD8RpGXVGRPuwR1A0EWJgq-A4GRT82e5_lG-zZsYmBxbDzudiNRs
+Message-ID: <CAKYAXd9S2HSv9b9XoFtGTppcZPHGWz+OiMwBeC3BFj6gQTizKQ@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: give global_ft.lock its own lockdep class
+To: Sasha Levin <sashal@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Namjae!
-
-Thanks for splitting it out.
-
-I tested 1/2 on ksmbd-for-next 1779a66b47d8, where it applies cleanly
-and builds with W=1 without warnings. Setup: ext4 with user quotas,
-10 MiB block and 40 inode limits, as a non-root user through smbclient
-and cifs.ko. SMB2 WRITE, allocation, file creation, COPYCHUNK and
-duplicate extents all stay within the limits, and writes, copies and
-allocation now fail with STATUS_QUOTA_EXCEEDED. An smbtorture subset
-gives the same results as without the patch, and there are no warnings
-in dmesg (KASAN and lockdep build).
-
-Only one comment, not too important: when duplicate extents falls back
-to vfs_copy_file_range() and the copy stops short at the quota, the
-short count is turned into -EINVAL, so the client gets
-STATUS_INVALID_PARAMETER rather than STATUS_QUOTA_EXCEEDED. On ext4 a
-50 MiB request copied 10 MiB and then failed that way. That predates
-this patch. I can send another fix separately, I don't believe this
-needs another revision.
-
-Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-
-Best,
-Michalis
+On Wed, Dec 16, 2026 at 3:46=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
+te:
+>
+> ksmbd_rebind_replay_fd() holds the session file table lock for reading
+> and then takes global_ft.lock for writing. Every file table lock is
+> set up by the one rwlock_init() in ksmbd_init_file_table(), so both
+> locks are in the same lockdep class, and lockdep complains when a
+> durable CREATE replay is rebound to a new channel, for example in
+> smbtorture's smb2.replay.dhv2-pending2n-vs-oplock-sane:
+>
+>   WARNING: possible recursive locking detected
+>   7.4.0-rc7-00014-g741be8d29b7e #1 Not tainted
+>   --------------------------------------------
+>   kworker/0:1/11 is trying to acquire lock:
+>   ffffffffad1e5f78 (&ft->lock){++++}-{3:3}, at: ksmbd_rebind_replay_fd+0x=
+224/0x630
+>
+>   but task is already holding lock:
+>   ffff88810cde92d0 (&ft->lock){++++}-{3:3}, at: ksmbd_rebind_replay_fd+0x=
+8d/0x630
+>
+>   other info that might help us debug this:
+>    Possible unsafe locking scenario:
+>
+>          CPU0
+>          ----
+>     lock(&ft->lock);
+>     lock(&ft->lock);
+>
+>    *** DEADLOCK ***
+>
+>    May be due to missing lock nesting notation
+>
+> This cannot deadlock. global_ft is a static table and the other lock
+> is embedded in a session, so they are never the same lock. No path
+> takes a session file table lock while it holds global_ft.lock;
+> ksmbd_reopen_durable_fd() drops global_ft.lock before it adds the
+> handle to the session table.
+>
+> Give global_ft.lock a lock class of its own when the global table is
+> initialised, and state the order in a comment. lockdep then tracks the
+> two locks separately, and still reports a cycle if it sees them taken
+> in both orders.
+>
+> Found with slockdep.
+>
+> Fixes: 864bbcd5dc5e ("ksmbd: rebind completed CREATE replays without drai=
+ning the old channel")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+Applied it to #ksmbd-for-next.
+Thanks!
