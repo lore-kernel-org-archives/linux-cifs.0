@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377616;
-	b=gdh+EdU+6uTzAdI3WnpGENcFB6sXaprYioPpfD+c9xny9nDS7Kz1l1azZToSRsgfdMYP
-	 OVjkW6/uVQGOMxsF+WIiOyHNnJIEoJCEgb9GJx0Zq4P/J+ZQYCA4Iyvoq8Gdc3UUER8ow
-	 NFwx+T8PGOeGa+h8F9ghKA0OmYWdRDMxB/0u/zNORCi71ENzFPWNq7c8BExk+zKIKb8LU
-	 wG3nWNFJG3xeuR6bvwIYdNktZeDlOKkU2rhgx+gvbLgO+0E+RqgnXh01mnKEr6GrfRDc2
-	 cY6S5tmDqKLk6M3Ix+RTAUdaIoU5zsyz4wVhluMUNFnDKg6Iq8yxpVrV/K5qBoAnLnw==
+	t=1797377660;
+	b=OY6Pl6bK3ecuMRU32R3yxf32pb78BMHTsIsPup31hb86gkvaXsVb7lIX1eVufWiumMj+
+	 heAXERNFPMQPu8O5QWvsPak1CwHZP5u7yg6Z45qzKQPnZ5sKaUr93LoayxAll162mnpy7
+	 oSll+btNeke/xc9rjHgAQVc2fyq6I9ms597cqH7n9qT+SCXqwXha7QprBdeSs+t37K1MH
+	 SSER2KPBE9CPhSnh0NUyYOesUzy6MxNIysU7mGLrfACDnY5AX62Tk7ZfSWDiGJz6P5tlJ
+	 Dct48DeTQiEQRxhe3aRFOcAWY2b2LlXGnIL5IeunXWL6DXZSbg4+9/jQu10RUyuEJzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377660;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W+DXVuXfqEg3otkzvdJyMjQ8Qth7uM4RtNpMHctA3F4=;
-	b=NP/MvRFWJa40MtzejADal2z4guDExlgaNz4Cy5LlyxFRoM/PLs/6nu17QJ223JgX2rZJ
-	 i6RllTHDTBISLxXDbn7/RjuYdjdwPiqSTd8COkEMwEhSDom4UXxUo7NnKAtMLKhXdQ0KH
-	 w1WUHLm2B0q1Rj+x9jN86diRhHyLyv7F3beP/ok8nTVcwBw6rAD2Njjt0pOBRg2z1WkAQ
-	 gmHLdgVhW8u+6OaNROKA07WO8+WB878BIMY91gYlpvfk1AuMNuXjrqhUOmhJ6TLLV9Jfy
-	 gxaJnLBgWmcvnn6Glyksu4u6EZtYzoMYjkpPe2MuO+F1n5GoTHI0Q8g0SEjO0p4NnUQ==
+	bh=wYxJu4NJEoWORF/ZDsy1b6XG9n820NMidoqfmoW9Jf0=;
+	b=cFibxrw9bp10hKDnd3vU5s8Tw1rPNvYkgMODxjO7cMT4uy22V2ZazHebhN5lZf7irgh+
+	 HgjFXldoeGDP/uynd2V/HkJqN+v+g2DXVfxx5EPOvhZ8DSuVaNEhN3k0VIZz2FUJ/mP9R
+	 tN8Dzu1ajy76pio+1K0pfch6ADke1ZjFQRVMbPyovVwOyA9+ltxV2SkkaLzLVQypT9Bdf
+	 Nk4QvQ3F+8r0fZeFZA4dRRXikB7x15snxbjykaMTVWxWy7airkJvfeCx9ug7uYliFUFCQ
+	 /6L1S//5TJrXPFSslgiJwP7aWvFpAh0A3TlyR24b9gcbjD6ZePVIyyeOut+zyTQLDow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGWKM3nR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFbMjA10;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845CA606A31D
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9667606A31D
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGWKM3nR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2841F01564
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFbMjA10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DBB31F01569
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377616;
-	bh=W+DXVuXfqEg3otkzvdJyMjQ8Qth7uM4RtNpMHctA3F4=;
+	s=k20260515; t=1797377660;
+	bh=wYxJu4NJEoWORF/ZDsy1b6XG9n820NMidoqfmoW9Jf0=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=oGWKM3nRT9XnW8MVJ2HMTjuxfxR8u9U0lE8DdkxJCYQpbzvIj8PWXRv53Md05jy0w
-	 zTfvnaoyTP++VBqNyvy+K9bMqhQppj8kFC4+zkh6DGmWdhf+bpgVe2pQ0zN1BUGJc7
-	 auoqJVLV8YHtr3LAyXGhIq3sU5fwRRdyeWkNQd8HYK+DIv2aOK7Q1hfWEKQ/fCM0Wv
-	 vi1IP9F0EsMQI0tHq0JXvAzReowOda6Ep273S0UWYKXBgdzSZUOFnPJ61kELhB5P8c
-	 LBRU8AcJ0aFcFJIvSTb74WiiAKHxT4CAN2tvZNGCmaL2HVu5re3c0E+IHw6+NbWo2J
-	 ngdo0EandHmSQ==
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so1588640a12.1
-        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:33:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHhz6MNBMIA8aoPg29RLP7gY2Xg6mQ5O3LqmeGlvZG1dQn8DXO2QgzVRpVJpdkdNx5QERuQcCSZ93KK@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtd7EXJqkMmUAx8QUzicZaw9viSsxlG2g8G80LBWmbiqEHJ6ul
-	gbmt0A+SSaIaK/4osMK5T3TGZ+wdQiTjlSkOJu1HvN84LXqemr640k4kdXGmj5rxTTwPdXwmtS2
-	AZhyY0sQJ8WUMjkk8ydduzpIhx72CioA=
-X-Received: by 2002:a05:6402:52db:20b0:6ba:583e:8ca6 with SMTP id
- 4fb4d7f45d1cf-6c961cb0777mr213281a12.30.1797377615086; Tue, 15 Dec 2026
- 15:33:35 -0800 (PST)
+	b=MFbMjA10vzaPGeRfJ8GPOb9ZkcW0X0Apv4L4PEojYc4NHV1YDagWfdJbE+JT6tjao
+	 D4aaokgqLkh6S79VnZDxZR+WHzt4SJK7jk5akGhVJRZLqpzY2j96QrPSPjK75OaENz
+	 oLuU/7g9FCt050uoYL1PiKp41Wussg0E6yDR0FoD3IzoNGRb7I3RG+PeIgIAtuJbYO
+	 zpToVtYBO6jbJdAlv6GvFxO3cOJusrAMiqJs2vAhoKvm1dsGXnnQrAHGYWbk8M2Jxi
+	 xBMIEyEPTduSrMPCceJ0m18TQj5xoVs0cK5CXCYPIx/7yxAm2Z0qQ2Ww/PL3ttUlQT
+	 j4sMX+oEm4yGw==
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so1844773a12.3
+        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:34:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE9QX61awXGNH8zh9q16tLRbgPnvjph94axetiILcmNGKMfowGHrIrL/QiVipaMqDmArwrryvxQsfZc@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwVpGDMxvi4vFzpyU4oGhrkS4KkLtUKdaPnkK7+vGdtdeKK4lp
+	xluftU3Ry23UQ9gJVappgBdZPV6s9T2bkQea1+NvdqE/0iLRlt/m1zWYH8qLFUZNynX+g7caXSF
+	c+vuK4d5B5IeN8ohABbPO7PtljjoFCo4=
+X-Received: by 2002:a05:6402:4444:b0:6c2:4f9a:6d6a with SMTP id
+ 4fb4d7f45d1cf-6c961ea13f2mr280409a12.22.1797377658947; Tue, 15 Dec 2026
+ 15:34:18 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,78 +59,69 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215195158.1757554-1-sashal@kernel.org>
-In-Reply-To: <20261215195158.1757554-1-sashal@kernel.org>
+References: <20261215203850.2196053-1-sashal@kernel.org>
+In-Reply-To: <20261215203850.2196053-1-sashal@kernel.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 16 Dec 2026 08:33:20 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9OT-4_kTP9SQw=jxesGqLy0zskgq+3pcVN7xmPt96CYg@mail.gmail.com>
-X-Gm-Features: Aa3M54qiGxMW_4V__PmMgtXodUaGSqbIwfesQCri67LhS2XIntcfsUwCreQADMg
-Message-ID: <CAKYAXd9OT-4_kTP9SQw=jxesGqLy0zskgq+3pcVN7xmPt96CYg@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: create the files procfs entry after the global
- file table
+Date: Wed, 16 Dec 2026 08:34:06 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9YcJ39LLkzGL_Mu67oQMJxywAB0J5QKPa-znypb9jDiA@mail.gmail.com>
+X-Gm-Features: Aa3M54pACxBII1X_ctEdxXkvgKXSC7TaNtXFnJX6bVk_uYeYxJ_HORo2palJmfs
+Message-ID: <CAKYAXd9YcJ39LLkzGL_Mu67oQMJxywAB0J5QKPa-znypb9jDiA@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: fix use-after-free when reading /proc/fs/ksmbd/server
 To: Sasha Levin <sashal@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Bahubali B Gumaji <bahubali.bg@samsung.com>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Sang-Soo Lee <constant.lee@samsung.com>, linux-cifs@vger.kernel.org
+	Sang-Soo Lee <constant.lee@samsung.com>, Hyunchul Lee <hyc.lee@gmail.com>, linux-cifs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 4:52=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
+On Wed, Dec 16, 2026 at 5:38=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
 te:
 >
-> /proc/fs/ksmbd/files can be read while the global file table it walks
-> is not set up or already freed, during module load and on its failure
-> paths. proc_show_files() then takes an uninitialised global_ft.lock and
-> walks a NULL global_ft.idr, which oopses, or a freed one, which is a
-> use-after-free.
+> Reading /proc/fs/ksmbd/server while ksmbd is reset or configured can
+> print freed memory. proc_show_ksmbd_stats() prints the server string,
+> netbios name and work group from server_conf.conf[] without a lock,
+> while two paths free them. A reset frees all three: a write of "hard"
+> to /sys/class/ksmbd-control/kill_server, a reset after the daemon stops
+> answering heartbeats, or one after the transports fail to start. A
+> startup request from the daemon frees the old string before it stores
+> the new one, which matters when an earlier startup request failed after
+> the strings were set. A reader that loaded a pointer just before the
+> kfree() then reads freed memory in seq_printf().
 >
-> ksmbd_init_global_file_table() creates the entry before it allocates
-> global_ft.idr and initialises global_ft.lock. If that allocation fails,
-> the entry stays readable with a NULL idr until ksmbd_server_init()
-> reaches ksmbd_proc_cleanup(). If a later step of ksmbd_server_init()
-> fails, the unwind frees global_ft.idr with
-> ksmbd_free_global_file_table() and only then removes the proc tree, so
-> a read in between uses the freed idr.
+> Reading the file needs root, the kill_server file is root only, and the
+> startup request needs CAP_NET_ADMIN with the default
+> CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN, so this is hit by a monitoring
+> tool that reads the file while ksmbd is restarted or reset. With KASAN:
 >
-> Reading the file in a loop while ksmbd.ko is loaded and unloaded hits
-> the first window within a few hundred loads:
->
->   BUG: rwlock bad magic on CPU#2, reader/271, ffffffffc007a240
->   Oops: general protection fault, probably for non-canonical address 0xdf=
-fffc000000000a: 0000 [#1] SMP KASAN NOPTI
->   KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
->   RIP: 0010:idr_get_next_ul+0x8f/0x340
+>   BUG: KASAN: slab-use-after-free in string+0x4b2/0x5b0
+>   Read of size 1 at addr ffff888006385940 by task reader/308
 >   Call Trace:
->    <TASK>
->    idr_get_next+0x90/0x140
->    proc_show_files+0x447/0x910 [ksmbd]
+>    string+0x4b2/0x5b0
+>    vsnprintf+0x3aa/0x16f0
+>    seq_printf+0x197/0x350
+>    proc_show_ksmbd_stats+0xf6/0xb00 [ksmbd]
 >    seq_read_iter+0x2e4/0x1280
->    proc_reg_read_iter+0x1ba/0x330
 >    vfs_read+0x6e9/0xb20
 >    ksys_read+0x111/0x250
->    do_syscall_64+0x110/0x600
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->
-> With a later init step made to fail by fault injection, the same reader
-> gets:
->
->   BUG: KASAN: slab-use-after-free in idr_get_next_ul+0x244/0x340
->   Read of size 4 at addr ffff888107a3a6d0 by task reader/1900
->   Call Trace:
->    idr_get_next_ul+0x244/0x340
->    idr_get_next+0x90/0x140
->    proc_show_files+0x447/0x910 [ksmbd]
 >   [...]
->   Freed by task 1914:
+>   Allocated by task 310:
+>    kstrdup+0x3f/0xb0
+>    ksmbd_set_work_group+0x4e/0x80 [ksmbd]
+>    handle_startup_event+0x94b/0x11d0 [ksmbd]
+>   [...]
+>   Freed by task 310:
 >    kfree+0x1d8/0x5b0
->    ksmbd_free_global_file_table+0x145/0x1a0 [ksmbd]
->    ksmbd_server_init+0x17b/0xf50 [ksmbd]
->    do_init_module+0x2b6/0x800
+>    kill_server_store.cold+0x6c/0x12e [ksmbd]
+>    kernfs_fop_write_iter+0x374/0x590
+>    vfs_write+0x4a2/0xf70
+>    ksys_write+0x111/0x250
 >
-> Create the entry at the end of ksmbd_server_init(), once every step
-> has succeeded. No failure path then runs while it exists, and module
-> exit already removes the proc tree before it frees the table.
+> Add a mutex for the three strings. Hold it while the proc file prints
+> them, while server_conf_free() frees them, and while
+> ___server_conf_set() swaps in the new string, which is now allocated
+> before the old one is freed. A reset stops all connections before it
+> frees the strings, so the request handlers that read the netbios name do
+> not race with that path.
 >
 > Found while reading the code around a lockdep report from slockdep.
 >
