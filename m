@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364057;
-	b=hkqy1fC5gUnOfYyvPMitSvikhkSy1i88Jvnp7zRU4pOCwceB8yYPCCI+EkropqFc+uT5
-	 H1l4g6NIoTuMSRa5htxLM9RigWDmYdumNqYb9N3pFCdZV0IoPxr6sd2tUxUjsSstRsq5f
-	 +UXaMnvz2zd/2PFTyUTmQBLbKd/LRgrJuCGAz6mJ/qI2019IhzUR2+ku+g5Uq6vPuzRvK
-	 baJlwE2x+ej5MQJ65SFqqHv57pqwgem7N/eUBOO1JLHUwfAl6WtEwTlXhJ+8JyKt/ZhYd
-	 fy81Tv3iDNwcOHYjrNvVEBIowHnWtKyEtbdvoNWyiQ2cezvJ6OB6deFsEN7dAgxNN+Q==
+	t=1797364320;
+	b=ERwaC74gPQoT6X3pEJar39g0qIu80S/C9Co2K8QfJHAMkFZwYQaBPwjgdnxW2JfCV8AK
+	 CmFDvMzDC3WUIg6C1yZuDi0PN13G+StJ2Qm/Vyf/q9jPLl534aP2XhRGY/okyK43mpNF8
+	 6+fma4KOIcyo175jsrsWxidEtNKIlXs6/U6RojbHpJhp50Ne6zSiztKe89yOYb2MGj/jR
+	 m60EsWkkUIh4weNE2CA+DhuUJ2J72ki7YBl5+Me4gejUzjax3yJbLSpn89UbraUL0o1iX
+	 L1w3WwdQXje9bm3X64PHSO+xR5UCjmVNCm1yRBZrdVulRvJ5KkXEGnMQuLtwbkExEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364057;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jiZIB9es+7LDmczBhfrnhos7yPuYtJedg8mW990MKmg=;
-	b=H2/latJY85bRTTjjNwuKp+z4EWQALlBa8UAsDSVjecUYW+2kT5uXuolRiHwPXoEp5+vU
-	 aQYcbLz5dzbQoF/tIdaeohz4Bhlv5us1KA/Czd6GIdKu3D2DfBDe5QazaV/tD0qvvhs3K
-	 AVWXBf3gUbQTnpR8ozS1PjDEjTLnz9iII5ieak81VUv8Qm1LiZqImEcoREb8fR2rRpGoC
-	 YzbAYpoRHsG7jI39S9QZCQb9lOtK3nki1a+IStQ9YbosgKQJM0HElmqzU5tWS0fZuWArD
-	 H8qZDQeK3gdsLEtyHQocnuArLGlhBZDZVNPany19ailJJmcoqwdDv7MQ+DPHS+A/X9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364320;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0OhBEWuTZYHmVbJ+196RRM6xerXirGHqXiFd2wjrnzs=;
+	b=RTnQzBVT+y3kECa7Utt8QNUppRFrisZgA+epqhS9XHzeXVh4f8F6ipk3gC+LoeT3uTX/
+	 HnaDqYsJhBhc9scUnB7hC2n9SiTEVM2J8zu4URvyfHFPIaVVKABQhEgYJAWcu2K5/xTc7
+	 BXcrqUo6MwrA3NRgCHYzj08DMeRqlj3Ebae2YXCVfAWKD6XFxnoJuE9fGB8X7JciBJ7b8
+	 ZuwqO0OJFqppkJ7bCN/XmhNYRF6omfrZaYmwC0bnRBniTgrt5xVuSZ2L6fgCQnofeJpfu
+	 4O/koDrDKjmsmu+fjU5qxIEHaZh+lTflWiME3mjDhTK/srL3X8KgJGv3ePszdb21kgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRLSNGUa;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTuEKFgp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF85606A6AE;
-	Tue, 15 Dec 2026 19:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF85606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A292A606A31D
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 19:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRLSNGUa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797364057; x=1828900057;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=jiZIB9es+7LDmczBhfrnhos7yPuYtJedg8mW990MKmg=;
-  b=WRLSNGUayJY9NsaTph4K5d607bLRKhcQTDkLzjDOfruiSgL2UZs45hZn
-   uplWxSWvPhAkKi47lMTwkGcHSqDHRrbuw43dROYbXRMFjODcVNZlGJLZf
-   9G6bMkSlZ1C5SJkXFcJRTv9jlGZnmZED+wmitQ5afIGPH9bGPEUbVdzjc
-   esXnOL77aL3c8QW8GERP1gXtWz3yHAkIwrfdSj/HUAXYFj5T/kzkj4QR3
-   buILqKEPcVzXHljI+TwHwqj/f6eyerM3uT89n4e5DlAB/XXNhbcUbpgIA
-   ywTXkVJsfEeAe4EVaLVjezD9kk6+TLCn81DZdh3nJZG7GylW5wviFNNtx
-   A==;
-X-CSE-ConnectionGUID: kLQYQVe+RQuk5mQGS904iw==
-X-CSE-MsgGUID: uWFtKBO0Tuurph+HblEtYg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6459064"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6459064"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:36 -0800
-X-CSE-ConnectionGUID: BX/+fMitQCqVBdd2n126TA==
-X-CSE-MsgGUID: FQ2igqfbR8eotftmsOC3Vg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17017468"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 11:47:34 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdYUl-00000000JhP-1JlF;
-	Tue, 15 Dec 2026 19:47:31 +0000
-Date: Wed, 16 Dec 2026 03:47:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Peter Graham <petegeeg@gmail.com>, Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] smb: client: check read caching and mandatory
- locks in strict splice_read
-Message-ID: <20261216033452.IDy1NgkP-lkp@intel.com>
-References: <20261213210826.393215f323a91427@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTuEKFgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5651F00936;
+	Tue, 15 Dec 2026 19:51:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797364320;
+	bh=0OhBEWuTZYHmVbJ+196RRM6xerXirGHqXiFd2wjrnzs=;
+	h=From:To:Cc:Subject:Date;
+	b=CTuEKFgpczfBsjW6RgsSG301WsrEHP36EvaCPlLq1Uzc4j7KXda9kZtqCYqFaLbDi
+	 OkzpVqdaidFVvAKZaEzTOfpXJox5CPludzQ9Tj8Z06eSvXRO72uNaTMXyaNTi07H48
+	 /P4PAjwswOqbQFvJnAkQ3ypdMRE2H5TkPRBobUj+Mrd5XNXMvydUgwPC0SSzhNDgGI
+	 wNRYURJcHK6GzAuG+d+fOW9ucOTB8UQmroE/h6cjRcLOtk/5TN6ckvKG1QPK66ibhA
+	 nIoTFpi3MN9Hq19ISd+99+HZWE7KtNfV7OBgFfmzYm1u51Fvny9+iglGF8bN1wJmaf
+	 qO3PzdRAKBvvA==
+From: Sasha Levin <sashal@kernel.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Bahubali B Gumaji <bahubali.bg@samsung.com>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Sang-Soo Lee <constant.lee@samsung.com>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH] ksmbd: create the files procfs entry after the global file table
+Date: Tue, 15 Dec 2026 14:51:58 -0500
+Message-ID: <20261215195158.1757554-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -87,100 +61,131 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213210826.393215f323a91427@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Peter,
+/proc/fs/ksmbd/files can be read while the global file table it walks
+is not set up or already freed, during module load and on its failure
+paths. proc_show_files() then takes an uninitialised global_ft.lock and
+walks a NULL global_ft.idr, which oopses, or a freed one, which is a
+use-after-free.
 
-kernel test robot noticed the following build errors:
+ksmbd_init_global_file_table() creates the entry before it allocates
+global_ft.idr and initialises global_ft.lock. If that allocation fails,
+the entry stays readable with a NULL idr until ksmbd_server_init()
+reaches ksmbd_proc_cleanup(). If a later step of ksmbd_server_init()
+fails, the unwind frees global_ft.idr with
+ksmbd_free_global_file_table() and only then removes the proc tree, so
+a read in between uses the freed idr.
 
-[auto build test ERROR on linux-review/Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640]
+Reading the file in a loop while ksmbd.ko is loaded and unloaded hits
+the first window within a few hundred loads:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/petegeeg-gmail-com/smb-client-flush-dirty-pages-on-writable-handle-release/20261213-202955
-base:   https://github.com/intel-lab-lkp/linux Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640
-patch link:    https://lore.kernel.org/r/20261213210826.393215f323a91427%40gmail.com
-patch subject: [PATCH v2 3/3] smb: client: check read caching and mandatory locks in strict splice_read
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216033452.IDy1NgkP-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216033452.IDy1NgkP-lkp@intel.com/reproduce)
+  BUG: rwlock bad magic on CPU#2, reader/271, ffffffffc007a240
+  Oops: general protection fault, probably for non-canonical address 0xdffffc000000000a: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
+  RIP: 0010:idr_get_next_ul+0x8f/0x340
+  Call Trace:
+   <TASK>
+   idr_get_next+0x90/0x140
+   proc_show_files+0x447/0x910 [ksmbd]
+   seq_read_iter+0x2e4/0x1280
+   proc_reg_read_iter+0x1ba/0x330
+   vfs_read+0x6e9/0xb20
+   ksys_read+0x111/0x250
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216033452.IDy1NgkP-lkp@intel.com/
+With a later init step made to fail by fault injection, the same reader
+gets:
 
-All errors (new ones prefixed by >>):
+  BUG: KASAN: slab-use-after-free in idr_get_next_ul+0x244/0x340
+  Read of size 4 at addr ffff888107a3a6d0 by task reader/1900
+  Call Trace:
+   idr_get_next_ul+0x244/0x340
+   idr_get_next+0x90/0x140
+   proc_show_files+0x447/0x910 [ksmbd]
+  [...]
+  Freed by task 1914:
+   kfree+0x1d8/0x5b0
+   ksmbd_free_global_file_table+0x145/0x1a0 [ksmbd]
+   ksmbd_server_init+0x17b/0xf50 [ksmbd]
+   do_init_module+0x2b6/0x800
 
-   In file included from include/uapi/linux/posix_types.h:5,
-                    from include/uapi/linux/types.h:14,
-                    from include/linux/types.h:5,
-                    from include/linux/kasan-checks.h:5,
-                    from include/asm-generic/rwonce.h:26,
-                    from ./arch/m68k/include/generated/asm/rwonce.h:1,
-                    from include/linux/compiler.h:394,
-                    from include/linux/cleanup.h:5,
-                    from fs/smb/client/file.c:11:
-   fs/smb/client/file.c: In function 'cifs_strict_splice_read':
-   include/linux/stddef.h:8:14: error: passing argument 7 of 'cifs_find_lock_conflict' makes integer from pointer without a cast [-Wint-conversion]
-       8 | #define NULL ((void *)0)
-         |              ^~~~~~~~~~~
-         |              |
-         |              void *
-   fs/smb/client/file.c:3823:54: note: in expansion of macro 'NULL'
-    3823 |                                             0, NULL, NULL, CIFS_READ_OP))
-         |                                                      ^~~~
-   fs/smb/client/file.c:2235:62: note: expected 'int' but argument is of type 'void *'
-    2235 |                         struct cifsLockInfo **conf_lock, int rw_check)
-         |                                                          ~~~~^~~~~~~~
->> fs/smb/client/file.c:3821:21: error: too many arguments to function 'cifs_find_lock_conflict'; expected 7, have 8
-    3821 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
-         |                     ^~~~~~~~~~~~~~~~~~~~~~~
-   fs/smb/client/file.c:2233:1: note: declared here
-    2233 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
-         | ^~~~~~~~~~~~~~~~~~~~~~~
+Create the entry at the end of ksmbd_server_init(), once every step
+has succeeded. No failure path then runs while it exists, and module
+exit already removes the proc tree before it frees the table.
 
+Found while reading the code around a lockdep report from slockdep.
 
-vim +/cifs_find_lock_conflict +3821 fs/smb/client/file.c
+Fixes: b38f99c1217a ("ksmbd: add procfs interface for runtime monitoring and statistics")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+This applies on top of "ksmbd: give global_ft.lock its own lockdep class"
+(https://lore.kernel.org/r/20261215184623.1475736-1-sashal@kernel.org),
+which changes the same function.
 
-  3798	
-  3799	ssize_t
-  3800	cifs_strict_splice_read(struct file *in, loff_t *ppos,
-  3801				struct pipe_inode_info *pipe, size_t len,
-  3802				unsigned int flags)
-  3803	{
-  3804		struct inode *inode = file_inode(in);
-  3805		struct cifsInodeInfo *cinode = CIFS_I(inode);
-  3806		struct cifs_sb_info *cifs_sb = CIFS_SB(inode);
-  3807		ssize_t rc;
-  3808	
-  3809		if (!CIFS_CACHE_READ(cinode))
-  3810			return copy_splice_read(in, ppos, pipe, len, flags);
-  3811	
-  3812		rc = netfs_start_io_read(inode);
-  3813		if (rc < 0)
-  3814			return rc;
-  3815	
-  3816		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NOPOSIXBRL) {
-  3817			struct cifsFileInfo *cfile = in->private_data;
-  3818			struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-  3819	
-  3820			down_read(&cinode->lock_sem);
-> 3821			if (cifs_find_lock_conflict(cfile, *ppos, len,
-  3822						    tcon->ses->server->vals->shared_lock_type,
-  3823						    0, NULL, NULL, CIFS_READ_OP))
-  3824				rc = -EACCES;
-  3825			else
-  3826				rc = filemap_splice_read(in, ppos, pipe, len, flags);
-  3827			up_read(&cinode->lock_sem);
-  3828		} else {
-  3829			rc = filemap_splice_read(in, ppos, pipe, len, flags);
-  3830		}
-  3831		netfs_end_io_read(inode);
-  3832		return rc;
-  3833	}
-  3834	
+ fs/smb/server/server.c    | 3 +++
+ fs/smb/server/vfs_cache.c | 6 ++----
+ fs/smb/server/vfs_cache.h | 1 +
+ 3 files changed, 6 insertions(+), 4 deletions(-)
 
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index 064f99427ca6f..7db8ac011b179 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -733,6 +733,9 @@ static int __init ksmbd_server_init(void)
+ 	if (ret)
+ 		goto err_workqueue_destroy;
+ 
++	if (create_proc_files())
++		pr_warn("Unable to create files procfs entry\n");
++
+ 	return 0;
+ 
+ err_workqueue_destroy:
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 257098d99c273..ed0f4678a0de9 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -254,14 +254,14 @@ static int proc_show_files(struct seq_file *m, void *v)
+ 	return 0;
+ }
+ 
+-static int create_proc_files(void)
++int create_proc_files(void)
+ {
+ 	if (!ksmbd_proc_create("files", proc_show_files, NULL))
+ 		return -ENOMEM;
+ 	return 0;
+ }
+ #else
+-static int create_proc_files(void) { return 0; }
++int create_proc_files(void) { return 0; }
+ #endif
+ 
+ static bool durable_scavenger_running;
+@@ -2116,8 +2116,6 @@ int ksmbd_init_global_file_table(void)
+ 
+ 	INIT_DELAYED_WORK(&oplock_break_timer_work, ksmbd_oplock_break_timer);
+ 	oplock_break_timer_pending = false;
+-	if (create_proc_files())
+-		pr_warn("Unable to create files procfs entry\n");
+ 	ret = ksmbd_init_file_table(&global_ft);
+ 	if (ret)
+ 		return ret;
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index 57c81287efe63..5fd04d6f30424 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -247,6 +247,7 @@ void ksmbd_wake_session_blocked_works(struct ksmbd_session *sess);
+ int ksmbd_close_inode_fds(struct ksmbd_work *work, struct inode *inode);
+ int ksmbd_init_global_file_table(void);
+ void ksmbd_free_global_file_table(void);
++int create_proc_files(void);
+ void ksmbd_schedule_oplock_break_timer(unsigned long timeout);
+ void ksmbd_set_fd_limit(unsigned long limit);
+ int ksmbd_update_fstate(struct ksmbd_file_table *ft, struct ksmbd_file *fp,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
