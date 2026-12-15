@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.160
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356492;
-	b=sKaaEhTDVQiAYkFRJCZ8eSI/WbTGRT7Vcy9jNMOkExvU8SOY71a91QzQEVNvf+7S5pZt
-	 HjxwSxXf5Wg/A72+reLbvBHUFYAWeNOnRZFl/xFReRON89zVs9pNSH8n+NKO9H4QGrdyc
-	 6DJkX0uz7tTAvSNEjXMKcC9kQ7XGi1uEGHYYDGkhZ9q7djr9yUwOJlxqVN/+VbAZDlCvi
-	 eI7rpOtUe3ka/PYNXuOXiLhxZbNNtdiUBsvFAH8Urh6QaqNRYkb6ZpZ1Oz3p7KCFSOLuO
-	 3A374OVYiWMr32xTAKuH94wGrrq9kyJYZvLt/gb4SEkwCrgI2LqPCqNsL+pag71K5Hw==
+	t=1797360385;
+	b=MwN18E0Gy6xY2bQZpe4JGqWUY4pIxpAB/B5XlKFyw0tNN6Ptc6xUooc/D4ejPhOxAxKZ
+	 Ik+VxUA51e8vlQTYfkNJrK6IWDjx/glSTypok8qgejV63v/deirrFC+T7bljF5nJDDbF1
+	 sk38Faf8etN0YuIpu+TQ7ClJwTNMoFBhVcbb9VPHNakUPZK93449q5cLFPrtwY59veEiT
+	 tfzwRyEXLTbMtUTMs1thddM3C/8h4344MjxBA++Egkqea6THXc/puJnZaS6BWqk2q5UTG
+	 TizRhoGV10D5aZqBgE0Psm+6WIBriA+h9cQsTAEaVN5hDqeMvnNVO6naUviWsAy733A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356492;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VrJHHTUn/E0wvQk9zJgNmlM9e9MHu1o/Odfip/urutU=;
-	b=KRt2GQeVz5OnP9fSDaO53CxDp0RPpyIwgu/YmgvFXt65shgSkZTwELK8SFUNha31cfXy
-	 ALp+RwjhNNCVOw96eWi+JRjKOJl4JNd/HeTAVXei7WDC83utg3LX1rxKgWinulPK+6jze
-	 sHAp3025CnNrlJxz9KqXKcXpdAVXziGR+v6HntnN6FP/qP89ttlq0VnneyTY1UZER3gpq
-	 YIEmVuMTujG+TKQRTHSlvuJUDY4muWwp3a085+C+zoNqYpa0eI6H5lWusej6TuUx7SR5E
-	 w3CuwZxrlYTlerlOt/x6tgvJ99Xj8mCJDULnoeu2yLq83iReMcN0al20CLwja/qKH5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360385;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lW3PH5LPHqfmzb7DeCRxPBz4wPGQ3cFD97GK/Vm+1iw=;
+	b=jAJ/fDZIzn4aQat5GWwWg2Rs58Nlr+x4obytBMfJ5B7CsdZ4l/YQRqfyuQdTMyc9J7A6
+	 Seu6Vw188KsyGwbH2p1C1yaEbowQDftJQ//6Jf+vN+BWFbfZAA5o6opjoHqhxolCFrVwF
+	 BrivT61DZQMOwg/XB6jJ9CGbqzVg8EEVnFPsRQCukbaJ2ngFZGtp2y+W/rlDjfErwT6+g
+	 ffnQ6dfiE5hkDYLc1TgEtNhVGg3QoS6fwhxWgPxF/k6NYyUf6Z06NxM2NFKsyk6z+KDAD
+	 sd0F4FFKM2r8XbZhPVIDyrGz7BgzIfo2lan4OjsXKOug1qBRRi9cMtWHbX/RrUyn6mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=y4sh.dev;
-	spf=pass smtp.mailfrom=cf-bounce.y4sh.dev;
-	dkim=pass header.d=y4sh.dev header.i=@y4sh.dev header.a=rsa-sha256 header.s=cf-bounce header.b=OlnKuL1t;
-	dkim=pass header.d=cloudflare-smtp.org header.i=@cloudflare-smtp.org header.a=rsa-sha256 header.s=cf2024-1 header.b=SLsnVeQp;
-	arc=none smtp.remote-ip=104.30.16.160
-Received: from bg-bga.cloudflare-smtp.org (bg-bga.cloudflare-smtp.org [104.30.16.160])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQSsJwK1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA04606A31D
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 17:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=y4sh.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.y4sh.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A189606A31D
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 18:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=y4sh.dev header.i=@y4sh.dev header.a=rsa-sha256 header.s=cf-bounce header.b=OlnKuL1t;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.org header.i=@cloudflare-smtp.org header.a=rsa-sha256 header.s=cf2024-1 header.b=SLsnVeQp
-DKIM2-Signature: i=1; m=1; t=1797356491; d=y4sh.dev; mf=PGJvdW5jZXNAY2Yt
-	Ym91bmNlLnk0c2guZGV2Pg==; rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==; s=
-	cf-bounce:rsa-sha256:Noqp/ENgIvbUI7T2eWTPLD6v369EOdQ+U7Wta/H6VeHcE/n1oRCO
-	A65fJ3lr2wA4DnYjePr9Epoy26wgRzBlUV42pNERjt3hkQG1hyuxMOfRr2RY8yM4xGhuL6wG
-	D7LrPCWooI1eLJ26FEF9WtCg3p0cciTHQr5ZMgxR02CmS9/xreZlyQuaN/n7MQxgxLA5/e4f
-	1hCMPNzkYbK8Ff6ZWhjUsY+im0FISAc3Sbb4vA4DUeMuC1Nci4W9pXlzAi0u5CC9YrLeCHB+
-	hOuVEfWAHpW7MpVDNUTpOdPrrzM5TRpUB1KVRzGiyunbovcZ+M5ajkpJoRkbyVwZb+t7WSTT
-	oQ==;
-Message-Instance: m=1; h=sha256:da7nnN4OOV2nG4b+fB9Ju6jgQ8Yf2b8k9eyIziVT
-	C6U=:VrJHHTUn/E0wvQk9zJgNmlM9e9MHu1o/Odfip/urutU=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=y4sh.dev; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797356491; x=1797961291; bh=
-	VrJHHTUn/E0wvQk9zJgNmlM9e9MHu1o/Odfip/urutU=; b=OlnKuL1tXwP3mF1VR9G1x/184Zl
-	y5rK6vI08Jz1/e8gL/LJfIfHOWpdk8yBdgIx8vkv0zl0TrmTLdUXnxSOoULnSxHhxkyz3RIWR/e
-	KURVVbRGUTqzW9NUKkI5aD70LsMUh5TxzrHq4si96ES2CnWWxcezzpc8fzGsh8WbFE1eXXfY1az
-	MvQdTaxHf5/cGoT13J8UmhvNLnr8gAp2Ey+1W82+Ek8dwB5JXUTG+FBGkeb2snp6fdq5aI+OgvY
-	NscTs8XkrddMbF+KBqCYZVzwmVphoFrtkhpazwkuUs+/JSeVVQ/DsfgoHYglqrcl6DH+LAvB+Qa
-	9xbkbOxypBZjIPg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.org; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797356491; x=1797961291; bh=
-	VrJHHTUn/E0wvQk9zJgNmlM9e9MHu1o/Odfip/urutU=; b=SLsnVeQphwMAU/s5TLX457H5DA3
-	8T8v1Uy7kwgaegOQc+mif42y0fuh8NikY9xacAXP+3jWYAsv32VXNreLS6T8M1iXIO7XCcZOGnj
-	48/PHIX8KHSTsUeT2l8LcQaHO06KupSjXuDXnvWEuwx7PAG7cKhTwmOeuU3iZD4MZjaxP4s3Qqp
-	aZS3WkSmKs23owP8kIrcB4CDsLCRkVnujyNQBhrUZQ57J3YtnZCDp67XucZq4dSr6CBHyhPUj+f
-	E2JqaK6lpBx78dr5H7ROw96RH4D7lQx4fL7C6WmbYJHOBaStdcx99L5i2QM1igfr/pLoRtdSiVt
-	EHnXwJC74/ii/dA==;
-Feedback-ID: y4sh.dev:5:6:Cloudflare
-From: Yash <_@y4sh.dev>
-Message-ID: <A3IRmHuAkT84yYlmPsEiLD1dqVZyneAI3p40@y4sh.dev>
-Date: Tue, 15 Dec 2026 17:41:23 +0000
-Subject: Re: [PATCH] ksmbd: update fp->conn under fp->f_lock in the durable
- unbind and rebind paths
-To: "Namjae Jeon" <linkinjeon@kernel.org>
-Cc: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Tom Talpey" <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, bobmcd@tuta.io
-In-Reply-To: <20261203-fix-k1-ksmbd-fp-conn-flock-v1-1-8b9a9957e6c1@tuta.io>
-References: <20261203-fix-k1-ksmbd-fp-conn-flock-v1-1-8b9a9957e6c1@tuta.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQSsJwK1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BFE21F01564;
+	Tue, 15 Dec 2026 18:46:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360384;
+	bh=lW3PH5LPHqfmzb7DeCRxPBz4wPGQ3cFD97GK/Vm+1iw=;
+	h=From:To:Cc:Subject:Date;
+	b=SQSsJwK1loPSqf3AiDy0Omw6t+FnJlM7OodL1JQfKLGH1wU6d6De2EYO0qZpy5NPo
+	 tho876zS5Wfl8uzJb7N5eVLi9Fs/guFkGHnUfzteh+QlLM5ol1AXaZdTqQs6BEyz+B
+	 C1WRwzDAE1m9xXTFEhlhqofPkSwOKj6EDB5eDIwmoTIrAx5uVsXNwGKjbeNAafTUjG
+	 hnLNl7xx9RqwSUgjUwMtYCjsSIo1MYJrs0gvHCD4ZOgTBQKYxZNsOzcjLx9Q+Yjsfs
+	 jC9x5BOIj6WDx+kpo1VrLE7/z2D1bE1TLCXEObMQpSio6DoObvaUiq6n2cg9SCUSyH
+	 7YanP8SG+XkGw==
+From: Sasha Levin <sashal@kernel.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH] ksmbd: give global_ft.lock its own lockdep class
+Date: Tue, 15 Dec 2026 13:46:21 -0500
+Message-ID: <20261215184623.1475736-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -87,17 +58,84 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Namjae,
+ksmbd_rebind_replay_fd() holds the session file table lock for reading
+and then takes global_ft.lock for writing. Every file table lock is
+set up by the one rwlock_init() in ksmbd_init_file_table(), so both
+locks are in the same lockdep class, and lockdep complains when a
+durable CREATE replay is rebound to a new channel, for example in
+smbtorture's smb2.replay.dhv2-pending2n-vs-oplock-sane:
 
-Gentle ping on this one. Ian Bridges added Reviewed-by and Tested-by
-earlier in the thread. Let me know if you want it rebased on
-ksmbd-for-next.
+  WARNING: possible recursive locking detected
+  7.4.0-rc7-00014-g741be8d29b7e #1 Not tainted
+  --------------------------------------------
+  kworker/0:1/11 is trying to acquire lock:
+  ffffffffad1e5f78 (&ft->lock){++++}-{3:3}, at: ksmbd_rebind_replay_fd+0x224/0x630
 
-(Writing from my other address; the patch was sent from bobmcd@tuta.io.)
+  but task is already holding lock:
+  ffff88810cde92d0 (&ft->lock){++++}-{3:3}, at: ksmbd_rebind_replay_fd+0x8d/0x630
 
-Thanks,
-Yashvardhan
+  other info that might help us debug this:
+   Possible unsafe locking scenario:
+
+         CPU0
+         ----
+    lock(&ft->lock);
+    lock(&ft->lock);
+
+   *** DEADLOCK ***
+
+   May be due to missing lock nesting notation
+
+This cannot deadlock. global_ft is a static table and the other lock
+is embedded in a session, so they are never the same lock. No path
+takes a session file table lock while it holds global_ft.lock;
+ksmbd_reopen_durable_fd() drops global_ft.lock before it adds the
+handle to the session table.
+
+Give global_ft.lock a lock class of its own when the global table is
+initialised, and state the order in a comment. lockdep then tracks the
+two locks separately, and still reports a cycle if it sees them taken
+in both orders.
+
+Found with slockdep.
+
+Fixes: 864bbcd5dc5e ("ksmbd: rebind completed CREATE replays without draining the old channel")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/server/vfs_cache.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index c846023e5adad..257098d99c273 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -2111,11 +2111,23 @@ void ksmbd_close_session_fds(struct ksmbd_work *work)
+ 
+ int ksmbd_init_global_file_table(void)
+ {
++	static struct lock_class_key global_ft_lock_key;
++	int ret;
++
+ 	INIT_DELAYED_WORK(&oplock_break_timer_work, ksmbd_oplock_break_timer);
+ 	oplock_break_timer_pending = false;
+ 	if (create_proc_files())
+ 		pr_warn("Unable to create files procfs entry\n");
+-	return ksmbd_init_file_table(&global_ft);
++	ret = ksmbd_init_file_table(&global_ft);
++	if (ret)
++		return ret;
++
++	/*
++	 * global_ft.lock may be taken while a session file table lock is
++	 * held, never the other way around.
++	 */
++	lockdep_set_class(&global_ft.lock, &global_ft_lock_key);
++	return 0;
+ }
+ 
+ void ksmbd_free_global_file_table(void)
+-- 
+2.53.0
 
