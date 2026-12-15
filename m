@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377593;
-	b=Ut4+LoTjvEwNfIYBX5de40a/LmCTS7LF61R/B9OY/yWk9fu2U/dPU5DiaAbYRFtXKy/E
-	 txoTSFbSAhAok8x3ddhJfANT4T9NSPtIOd0DiJ5V0T6CEAVo8ApKg1OR4LPTQFf0dlHMg
-	 xYH+Aujug89sy4MpSnyu9IdBnDstea40ApMgqRUAF4QDXIuNgCVlbrQm5SzjXFGzedRb9
-	 4jxXzQ+IquWzGOM3IqPH7QhxLrNYbt1aJN2D7p/90w192ALm1JkCNoZOa0hKWZ1CKDjHk
-	 Oiel4WPCsFy5vDbzUL7L1p7L4YFTsHMJQVUpfWrPUyn6WBT3u4p0HKUVIH0mrnxlOHw==
+	t=1797377616;
+	b=gdh+EdU+6uTzAdI3WnpGENcFB6sXaprYioPpfD+c9xny9nDS7Kz1l1azZToSRsgfdMYP
+	 OVjkW6/uVQGOMxsF+WIiOyHNnJIEoJCEgb9GJx0Zq4P/J+ZQYCA4Iyvoq8Gdc3UUER8ow
+	 NFwx+T8PGOeGa+h8F9ghKA0OmYWdRDMxB/0u/zNORCi71ENzFPWNq7c8BExk+zKIKb8LU
+	 wG3nWNFJG3xeuR6bvwIYdNktZeDlOKkU2rhgx+gvbLgO+0E+RqgnXh01mnKEr6GrfRDc2
+	 cY6S5tmDqKLk6M3Ix+RTAUdaIoU5zsyz4wVhluMUNFnDKg6Iq8yxpVrV/K5qBoAnLnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377616;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PnnE/BCiojAV4YzmDSetka3LYAGmepN4NnbK4QjHE/0=;
-	b=Ef/xZGpUmEY4N6D3Ge8SMDE1IR3bm3/OUP84UAe+Us2BdURMyYlm4iRtq0z8zI7FA6vN
-	 vFS5u83ZGwUANTz7PGQTjvFUqU0yZ0E5v3kL/3TlJWuZZ1rb+bFLakMBYLBs1oCCflNJ5
-	 ORqb++C25twLkvGZRutU/YqUWAKfVMSMikwDLKbIPTB7S+zwZZoaaN/0uMHj2E37GLFwa
-	 qhYqRZ1ZpzX0MIcZZfaCvVxszgQd8ggvVYUzps7SvGBb9A5VDDA0oMkA+kcvGdCFIDDbi
-	 NyyAX1BENQI2PsywrB7R1qKquxHEF6pr+Q8WqrnqXGHeAWvFY4JeJMbqcQi7mWlaT4w==
+	bh=W+DXVuXfqEg3otkzvdJyMjQ8Qth7uM4RtNpMHctA3F4=;
+	b=NP/MvRFWJa40MtzejADal2z4guDExlgaNz4Cy5LlyxFRoM/PLs/6nu17QJ223JgX2rZJ
+	 i6RllTHDTBISLxXDbn7/RjuYdjdwPiqSTd8COkEMwEhSDom4UXxUo7NnKAtMLKhXdQ0KH
+	 w1WUHLm2B0q1Rj+x9jN86diRhHyLyv7F3beP/ok8nTVcwBw6rAD2Njjt0pOBRg2z1WkAQ
+	 gmHLdgVhW8u+6OaNROKA07WO8+WB878BIMY91gYlpvfk1AuMNuXjrqhUOmhJ6TLLV9Jfy
+	 gxaJnLBgWmcvnn6Glyksu4u6EZtYzoMYjkpPe2MuO+F1n5GoTHI0Q8g0SEjO0p4NnUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4ApQZ0L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGWKM3nR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB85A606A31D
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845CA606A31D
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4ApQZ0L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17231F00936
-	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGWKM3nR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2841F01564
+	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 23:33:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377592;
-	bh=PnnE/BCiojAV4YzmDSetka3LYAGmepN4NnbK4QjHE/0=;
+	s=k20260515; t=1797377616;
+	bh=W+DXVuXfqEg3otkzvdJyMjQ8Qth7uM4RtNpMHctA3F4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=P4ApQZ0LpzjwXjzfzFGGTrjaBfe+Yp39W/IcyTc1YGBNeHj/gXhTBLOveOp6D42zt
-	 nUHot8ecl5EnKFzkB5xiGqX8eidKPeAVXw7Yur4w3NyQrSUGD/3fsO0hBB+T7/254Y
-	 ZNEoCkRAr9lcFQpz6Pzcz3E4SLKrkZ5wWLDfROjGZfATACNGJfnaMduaZuahEOZd3W
-	 E+GQFaosJQJjQLaf3XptiWRmvjrC2B3MweZNv7jK0FLnIobT2G1aaXtuMkRMqHKRKf
-	 mf1GHS0T5XdmnXmDTFAW09EhcnT61DH+JtahyUr1XH3Fmz1+gjIwwofqBCmsIxLRMq
-	 hnJoVHWemsyzA==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so1781830a12.2
-        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:33:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFtErf4QR/gawIfCGcdHr5inckTh1yoa6/9s/Ykl4jQCLpjqro+wfDGR/W+n52VKaVxrWVW5bub1Bki@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFuDQy7iOgiseR89ejlgCOEX3Kuty9vix9GnEeXHR4vmQUDBdh
-	NWee2PHcBHZx4pgLQrD4iWBhPxuJjWBlyLN4Of4/8ajKMCNjcJiYDTAMDsa+mTlAJvMxKBDfiut
-	oAtSzdnFnYJqy1GXe/mp8qwymzoc0vLo=
-X-Received: by 2002:a05:6402:1801:b0:6c4:faf0:111f with SMTP id
- 4fb4d7f45d1cf-6c962659399mr246435a12.42.1797377591358; Tue, 15 Dec 2026
- 15:33:11 -0800 (PST)
+	b=oGWKM3nRT9XnW8MVJ2HMTjuxfxR8u9U0lE8DdkxJCYQpbzvIj8PWXRv53Md05jy0w
+	 zTfvnaoyTP++VBqNyvy+K9bMqhQppj8kFC4+zkh6DGmWdhf+bpgVe2pQ0zN1BUGJc7
+	 auoqJVLV8YHtr3LAyXGhIq3sU5fwRRdyeWkNQd8HYK+DIv2aOK7Q1hfWEKQ/fCM0Wv
+	 vi1IP9F0EsMQI0tHq0JXvAzReowOda6Ep273S0UWYKXBgdzSZUOFnPJ61kELhB5P8c
+	 LBRU8AcJ0aFcFJIvSTb74WiiAKHxT4CAN2tvZNGCmaL2HVu5re3c0E+IHw6+NbWo2J
+	 ngdo0EandHmSQ==
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so1588640a12.1
+        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 15:33:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHhz6MNBMIA8aoPg29RLP7gY2Xg6mQ5O3LqmeGlvZG1dQn8DXO2QgzVRpVJpdkdNx5QERuQcCSZ93KK@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtd7EXJqkMmUAx8QUzicZaw9viSsxlG2g8G80LBWmbiqEHJ6ul
+	gbmt0A+SSaIaK/4osMK5T3TGZ+wdQiTjlSkOJu1HvN84LXqemr640k4kdXGmj5rxTTwPdXwmtS2
+	AZhyY0sQJ8WUMjkk8ydduzpIhx72CioA=
+X-Received: by 2002:a05:6402:52db:20b0:6ba:583e:8ca6 with SMTP id
+ 4fb4d7f45d1cf-6c961cb0777mr213281a12.30.1797377615086; Tue, 15 Dec 2026
+ 15:33:35 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,114 +59,83 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215184623.1475736-2-sashal@kernel.org>
-In-Reply-To: <20261215184623.1475736-2-sashal@kernel.org>
+References: <20261215195158.1757554-1-sashal@kernel.org>
+In-Reply-To: <20261215195158.1757554-1-sashal@kernel.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 16 Dec 2026 08:32:59 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_OWOfQHDgxM-gzbAXzxFbTCgmbPDjMjuiW8FLY--dv1g@mail.gmail.com>
-X-Gm-Features: Aa3M54pJ-F7ehhRvFaUH0J9lYInIhP4vneXlni92A6gc-0P-cLwZYdLe7TZ3yv0
-Message-ID: <CAKYAXd_OWOfQHDgxM-gzbAXzxFbTCgmbPDjMjuiW8FLY--dv1g@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: don't take conn->session_lock in show_proc_sessions()
+Date: Wed, 16 Dec 2026 08:33:20 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9OT-4_kTP9SQw=jxesGqLy0zskgq+3pcVN7xmPt96CYg@mail.gmail.com>
+X-Gm-Features: Aa3M54qiGxMW_4V__PmMgtXodUaGSqbIwfesQCri67LhS2XIntcfsUwCreQADMg
+Message-ID: <CAKYAXd9OT-4_kTP9SQw=jxesGqLy0zskgq+3pcVN7xmPt96CYg@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: create the files procfs entry after the global
+ file table
 To: Sasha Levin <sashal@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Bahubali B Gumaji <bahubali.bg@samsung.com>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Sang-Soo Lee <constant.lee@samsung.com>, linux-cifs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 3:46=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
+On Wed, Dec 16, 2026 at 4:52=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
 te:
 >
-> show_proc_sessions() takes chan->conn->session_lock for read while it
-> holds session->chann_lock. destroy_previous_session() and
-> ksmbd_conn_sessions_cleanup() take conn->session_lock and then a
-> session's chann_lock. Lockdep reports this as a possible circular
-> locking dependency once it has seen both orders, for example a read of
-> /proc/fs/ksmbd/sessions/sessions followed by smbtorture's
-> smb2.session.reconnect1:
+> /proc/fs/ksmbd/files can be read while the global file table it walks
+> is not set up or already freed, during module load and on its failure
+> paths. proc_show_files() then takes an uninitialised global_ft.lock and
+> walks a NULL global_ft.idr, which oopses, or a freed one, which is a
+> use-after-free.
 >
->   WARNING: possible circular locking dependency detected
->   7.4.0-rc7-00014-g741be8d29b7e #1 Not tainted
->   ------------------------------------------------------
->   kworker/0:2/42 is trying to acquire lock:
->   ffff888109cb7100 (&sess->chann_lock){++++}-{4:4}, at: destroy_previous_=
-session+0x1d6/0x4e0
+> ksmbd_init_global_file_table() creates the entry before it allocates
+> global_ft.idr and initialises global_ft.lock. If that allocation fails,
+> the entry stays readable with a NULL idr until ksmbd_server_init()
+> reaches ksmbd_proc_cleanup(). If a later step of ksmbd_server_init()
+> fails, the unwind frees global_ft.idr with
+> ksmbd_free_global_file_table() and only then removes the proc tree, so
+> a read in between uses the freed idr.
 >
->   but task is already holding lock:
->   ffff88810ca64168 (&conn->session_lock){++++}-{4:4}, at: destroy_previou=
-s_session+0x40/0x4e0
+> Reading the file in a loop while ksmbd.ko is loaded and unloaded hits
+> the first window within a few hundred loads:
 >
->   which lock already depends on the new lock.
+>   BUG: rwlock bad magic on CPU#2, reader/271, ffffffffc007a240
+>   Oops: general protection fault, probably for non-canonical address 0xdf=
+fffc000000000a: 0000 [#1] SMP KASAN NOPTI
+>   KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
+>   RIP: 0010:idr_get_next_ul+0x8f/0x340
+>   Call Trace:
+>    <TASK>
+>    idr_get_next+0x90/0x140
+>    proc_show_files+0x447/0x910 [ksmbd]
+>    seq_read_iter+0x2e4/0x1280
+>    proc_reg_read_iter+0x1ba/0x330
+>    vfs_read+0x6e9/0xb20
+>    ksys_read+0x111/0x250
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 >
->   the existing dependency chain (in reverse order) is:
+> With a later init step made to fail by fault injection, the same reader
+> gets:
 >
->   -> #1 (&conn->session_lock){++++}-{4:4}:
->          lock_acquire+0x18d/0x300
->          down_read+0x91/0x520
->          show_proc_sessions+0x2dd/0x4e0
->          seq_read_iter+0x2e4/0x1280
->          proc_reg_read_iter+0x1ba/0x330
->          vfs_read+0x6e9/0xb20
->          ksys_read+0x111/0x250
->          do_syscall_64+0x110/0x600
->          entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   BUG: KASAN: slab-use-after-free in idr_get_next_ul+0x244/0x340
+>   Read of size 4 at addr ffff888107a3a6d0 by task reader/1900
+>   Call Trace:
+>    idr_get_next_ul+0x244/0x340
+>    idr_get_next+0x90/0x140
+>    proc_show_files+0x447/0x910 [ksmbd]
+>   [...]
+>   Freed by task 1914:
+>    kfree+0x1d8/0x5b0
+>    ksmbd_free_global_file_table+0x145/0x1a0 [ksmbd]
+>    ksmbd_server_init+0x17b/0xf50 [ksmbd]
+>    do_init_module+0x2b6/0x800
 >
->   -> #0 (&sess->chann_lock){++++}-{4:4}:
->          check_prev_add+0xdb/0xea0
->          __lock_acquire+0xd89/0x1ce0
->          lock_acquire+0x18d/0x300
->          down_write+0x77/0x1c0
->          destroy_previous_session+0x1d6/0x4e0
->          smb2_sess_setup+0xde1/0x6510
->          handle_ksmbd_work+0x898/0x1d50
->          process_one_work+0x907/0x1650
->          worker_thread+0x4b5/0xd10
->          kthread+0x32f/0x420
->          ret_from_fork+0x520/0x770
->          ret_from_fork_asm+0x1a/0x30
+> Create the entry at the end of ksmbd_server_init(), once every step
+> has succeeded. No failure path then runs while it exists, and module
+> exit already removes the proc tree before it frees the table.
 >
->   other info that might help us debug this:
+> Found while reading the code around a lockdep report from slockdep.
 >
->    Possible unsafe locking scenario:
->
->          CPU0                    CPU1
->          ----                    ----
->     lock(&conn->session_lock);
->                                  lock(&sess->chann_lock);
->                                  lock(&conn->session_lock);
->     lock(&sess->chann_lock);
->
->    *** DEADLOCK ***
->
-> It cannot deadlock. Every nesting of the two locks runs under
-> sessions_table_lock, held for read in show_proc_sessions() and for write
-> everywhere else, so the two orders never run at the same time. Lockdep
-> does not know about such an outer lock.
->
-> The session_lock acquisition is also not needed. conn->session_lock
-> protects conn->sessions, which show_proc_sessions() does not read.
-> chan->conn is pinned by the channel's connection reference, and
-> channels are removed only with chann_lock held for write. The session
-> is pinned by the table reference while sessions_table_lock is held.
-> The address fields are set when the connection is created, before it
-> can join a session, and sess->user is set once and freed only when the
-> session is destroyed. ksmbd_session_get_channels() reads the channel
-> list under the same two locks, and show_proc_session() prints the same
-> connection fields under chann_lock alone.
->
-> The only thing the lock excluded was the sess->state write in
-> smb2_session_logoff(). destroy_previous_session() also writes it under
-> conn->session_lock, but with sessions_table_lock held for write. The
-> other writers do not take conn->session_lock, and show_proc_session()
-> already reads the state without it, so read it with READ_ONCE() in
-> session_state_string() instead.
->
-> Drop the conn->session_lock acquisition. After this no path takes
-> conn->session_lock while holding chann_lock.
->
-> Found with slockdep.
->
-> Fixes: 0080608706b3 ("ksmbd: fix missing chann_lock while iterating sessi=
-on channel list")
+> Fixes: b38f99c1217a ("ksmbd: add procfs interface for runtime monitoring =
+and statistics")
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 Applied it to #ksmbd-for-next.
 Thanks!
