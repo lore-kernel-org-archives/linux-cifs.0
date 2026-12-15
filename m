@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338644;
-	b=dRygBNeI7nwWxEmH6b7dywqddcLfz5XC2yFkSnOWV5Lj9Xu1SmiABjpUf2GvtTc4CQm3
-	 TopklhDPfunk0GRwH7QpyqQszWUv3wO9g1UbxN9A1ZqvlqCBaT3VG5npiDnYQb6pL5YRi
-	 eCS32Zx7MV3+DX9wqinpbq6/+4OF5aE2eZOK0M/ayiqtdtjcqNIoiqEx8xzLoHxJ0Byf6
-	 nim9q73R6dLJxCxiuZznFNYtg73KDy3pAAjFv5ox9WIAzvaHW9MUJiEtZnActNREuD6+X
-	 MU3aMjUXlQXJXn4F/67/+sZfgbfZsch6QNj85lML29+GOLNLEA4+2mOOdQD65dowxeg==
+	t=1797338646;
+	b=lzjTq0I6IM44EbMJqFDRwXiDUPr9OSjlmPdOHN7y894Y7t/hrnfglsT7o1y16+Gn7r1h
+	 aeZUdoGP7V0YJpO2tMZoT4rv6L+1G4zLc+3FKAqfiIt1QAFMyLADU1Ppmup9KbmMLFIFL
+	 Zkfu2tB1nDBKpK0c0XAMq7cR7I0Qxm3vdWmjvFvbgi305Lhv3IktHdo6rW6q+Urq1myys
+	 zXkq4iCNJHWXk9INuBsjNYHGh8RZsFed0ZSuugVRLCHvsxFg7/jJf5LIZOBZav2CrvWXA
+	 sgVhzQZjfVMXxQlZ/WouybfkFa7l63VohW8FODiR6f2jVUt1J/uOTA0l/NQDNVYCTbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338646;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NnnZ/2WlvCf0QKjKBcRPQNRbZebYmXmE7RVyASnuQpg=;
-	b=FkX7rtOOqTC58BL4EnuZHIahWhiqpU7UgW+QZIhfMFvMe9aAc3mcYbY+/eicoKM3sw+9
-	 904hldjMgOp4Lds3ibZ4MErDWFCCXNOClrq/nlTE6AurLWhIgfKcrlR7MDgmNUoI5ThGd
-	 Be/4TYtrWOZ3OV8ctIkQhrck0l0HvsZ8Etbgiaf8GlSRqSxJyRjPhMYG/PZDYn64JUPBx
-	 rebgnXcJEfqnNVrFPzZubVyqUOTBev3iN1UecreuuL8EaCJLVYQ5qnac6bRJ1c3hOJbD6
-	 p6T5FtEJZWdrA+Nv8lGwlJdLKnferjIjIJmjRymQB7zJ39RGI4uxf5e+fcdbWgY3XSw==
+	bh=PuZHV3uGwDh72Sg0Wb4hseAtRUdR7onZBv7Tu0rHnsU=;
+	b=ErY/PcZS3I8s+16GI6CJJzfLnDmKuhqCP9W/DZ4hJlI3zD+Qba1rMHHkFqSzyDm+aqEM
+	 qhkYTZ6vg0X8PaqWYU9IeHLOIvGjddmr5oWeUZDnApYHMJbufE0SFOhrQFlWmnbUWc4w1
+	 uJdmcwbMDmyjEwb55tRC4LfKLNiC76iNDlaeIcm8xHYBW5SWQCVRcdCV/YQdQJFmXYPcq
+	 5GA7WVNn4Fw9U7WnLF+BFEBnO3nnEAC/sHAv5zhIJSeGmHUTMBC7oL5BSf2oyNvF2/fBH
+	 cCBUoTkHtP06xiTZsqwG4IDAZFQdXHUJ3x1se9UEiyclWphnyYJym4bX5Gicj1zybMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,30 +26,30 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AC6606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA067606A322
 	for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 12:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AC6606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA067606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 301b78acf88511f19a56ed5b684f684d-20261215
+X-UUID: 3305a010f88511f19a56ed5b684f684d-20261215
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:070c4405-3bac-403e-8d24-78c2d9f30bf7,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:dcc3d6433db76dadde6cc0c50b02956d,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|865|898,TC:nil,Content:0|15|50|99,EDM:-3
-	,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV
-	:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.19,REQID:4db1d126-a593-40f6-a5a9-0141c920a950,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:f60f0925e6c5bbc37fa24c4b1c49e47f,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
+	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 301b78acf88511f19a56ed5b684f684d-20261215
+X-UUID: 3305a010f88511f19a56ed5b684f684d-20261215
 X-User: tanze@kylinos.cn
 Received: from desktop-od00ebi.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <tanze@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 361956569; Tue, 15 Dec 2026 20:43:54 +0800
+	with ESMTP id 751598166; Tue, 15 Dec 2026 20:43:59 +0800
 From: Ze Tan <tanze@kylinos.cn>
 To: Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
@@ -63,9 +63,9 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	Ze Tan <tanze@kylinos.cn>
-Subject: [RFC PATCH 14/29] ksmbd: query namespace-qualified EAs
-Date: Tue, 15 Dec 2026 20:43:10 +0800
-Message-ID: <6ef5e62dbf3478c30311baa0dea9672d9285d57a.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH 19/29] ksmbd: support Unix well-known SIDs in sid_to_id()
+Date: Tue, 15 Dec 2026 20:43:15 +0800
+Message-ID: <3ae9ba240827ab47b52ede282847b9a63bdd9bcf.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -80,122 +80,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use full xattr names on POSIX v2 opens. Look up an explicitly named
-attribute directly and use the existing enumeration path for a list.
+Commit fbe0bb2b75eb ("ksmbd: validate SID namespace before mapping IDs")
+restricted sid_to_id() owner lookups to server_conf.domain_sid and group
+lookups to S-1-22-2-<gid>. This rejects MS NFS/Apple well-known Unix SIDs
+sent by clients using idsfromsid (S-1-5-88-1-<uid>, S-1-5-88-2-<gid>) as
+well as S-1-22-1-<uid> emitted by ksmbd itself, silently dropping
+ownership updates.
 
-With the full series, prepare ea-test in the backing directory.
+Add sid_has_prefix() to accept server_conf.domain_sid, S-1-22-1-<uid>,
+and S-1-5-88-1-<uid> for owner SIDs, and S-1-22-2-<gid> and
+S-1-5-88-2-<gid> for group SIDs while preserving strict prefix and
+subauthority count validation.
+
+With the full series, use a root SMB account on a share mounted
+with vers=3.1.1,posix,idsfromsid. Run as local root.
 
   $ touch ea-test
-  $ setfattr -n user.foo -v exact ea-test
-  $ setfattr -n user.foobar -v longer ea-test
+  $ chown 1001:1002 ea-test
 
-On a POSIX v2 mount, run
-
-  $ getfattr -n user.foo ea-test
-  $ getfattr -n user.missing ea-test
-
-Expect exact and then ENODATA. Trace the server to confirm that
-the named lookup skips enumeration.
+Run stat -c '%u:%g' ea-test on the server and expect 1001:1002.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/server/smb2pdu.c | 46 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 42 insertions(+), 4 deletions(-)
+ fs/smb/server/smbacl.c | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 694ff55a37fe..a7714971c5b2 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3809,8 +3809,20 @@ static int ksmbd_map_ea_name_to_xattr(const char *ea_name,
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 58a72e72b265..2d06cafbc878 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -250,11 +250,17 @@ void id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
+ 	ssid->num_subauth++;
+ }
  
- static int ksmbd_map_xattr_to_ea_name(const char *name, size_t name_len,
- 				      const char **ea_name,
--				      size_t *ea_name_len)
-+				      size_t *ea_name_len, bool namespaced)
++static bool sid_has_prefix(const struct smb_sid *psid,
++			   const struct smb_sid *prefix)
++{
++	return psid->num_subauth == prefix->num_subauth + 1 &&
++	       !compare_sids(psid, prefix);
++}
++
+ static int sid_to_id(const struct mnt_idmap *idmap,
+ 		     const struct smb_sid *psid, uint sidtype,
+ 		     struct smb_fattr *fattr)
  {
-+	if (ksmbd_is_private_xattr(name, name_len))
-+		return 0;
-+
-+	if (namespaced) {
-+		if (ksmbd_validate_posix_ea_name(name, name_len))
-+			return 0;
-+
-+		*ea_name = name;
-+		*ea_name_len = name_len;
-+		return 1;
-+	}
-+
- 	if (strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN))
- 		return 0;
+-	const struct smb_sid *sid_prefix;
+ 	int rc = -EINVAL;
  
-@@ -7577,6 +7589,8 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 	ssize_t buf_free_len, rsp_data_cnt = 0;
- 	struct smb2_ea_info_req *ea_req = NULL;
- 	const struct path *path;
-+	bool namespaced = fp->is_posix_ctxt &&
-+		work->conn->posix_ext_version >= SMB2_POSIX_VERSION_2;
+ 	/*
+@@ -276,10 +282,13 @@ static int sid_to_id(const struct mnt_idmap *idmap,
+ 		kuid_t uid;
+ 		uid_t id;
  
- 	if (!(fp->daccess & FILE_READ_EA_LE)) {
- 		pr_err("Not permitted to read ext attr : 0x%x\n",
-@@ -7585,7 +7599,7 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 	}
- 
- 	path = &fp->filp->f_path;
--	/* single EA entry is requested with given user.* name */
-+	/* An input buffer requests an EA by name. */
- 	if (req->InputBufferLength) {
- 		if (le32_to_cpu(req->InputBufferLength) <=
- 		    sizeof(struct smb2_ea_info_req))
-@@ -7596,8 +7610,15 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 
- 		if (le32_to_cpu(req->InputBufferLength) <
- 		    offsetof(struct smb2_ea_info_req, name) +
--		    ea_req->EaNameLength)
-+		    ea_req->EaNameLength + 1)
+-		/* Only the server domain RID has a local uid representation. */
+-		sid_prefix = &server_conf.domain_sid;
+-		if (psid->num_subauth != sid_prefix->num_subauth + 1 ||
+-		    compare_sids(psid, sid_prefix))
++		/*
++		 * Local uids are represented by the server domain RID,
++		 * S-1-22-1-<uid>, or MS NFS/Apple style S-1-5-88-1-<uid>.
++		 */
++		if (!sid_has_prefix(psid, &server_conf.domain_sid) &&
++		    !sid_has_prefix(psid, &sid_unix_users) &&
++		    !sid_has_prefix(psid, &sid_unix_NFS_users))
  			return -EINVAL;
-+		if (namespaced &&
-+		    (ea_req->name[ea_req->EaNameLength] ||
-+		     ksmbd_validate_posix_ea_name(ea_req->name,
-+						 ea_req->EaNameLength))) {
-+			rsp->hdr.Status = STATUS_INVALID_EA_NAME;
-+			return -EINVAL;
-+		}
- 	} else {
- 		/* need to send all EAs, if no specific EA is requested*/
- 		if (le32_to_cpu(req->Flags) & SL_RETURN_SINGLE_ENTRY)
-@@ -7617,6 +7638,23 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 	if (IS_ERR(saved))
- 		return PTR_ERR(saved);
  
-+	if (namespaced && ea_req) {
-+		if (ksmbd_is_private_xattr(ea_req->name, ea_req->EaNameLength))
-+			return -EACCES;
-+
-+		eainfo = (struct smb2_ea_info *)rsp->Buffer;
-+		rc = smb2_append_ea(path, ea_req->name, ea_req->name,
-+				    ea_req->EaNameLength, true, eainfo, buf_free_len);
-+		if (rc == -ENODATA)
-+			goto done;
-+		if (rc < 0) {
-+			smb2_set_ea_err_status(rsp, rc);
-+			return rc;
-+		}
-+		rsp_data_cnt = rc;
-+		goto done;
-+	}
-+
- 	rc = ksmbd_vfs_listxattr(path->dentry, &xattr_list);
- 	if (rc < 0) {
- 		smb2_set_ea_err_status(rsp, rc);
-@@ -7640,7 +7678,7 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		idx += name_len + 1;
+ 		id = le32_to_cpu(psid->sub_auth[psid->num_subauth - 1]);
+@@ -293,10 +302,12 @@ static int sid_to_id(const struct mnt_idmap *idmap,
+ 		kgid_t gid;
+ 		gid_t id;
  
- 		if (!ksmbd_map_xattr_to_ea_name(name, name_len, &ea_name,
--						&visible_name_len))
-+						&visible_name_len, namespaced))
- 			continue;
+-		/* Local gids are represented by S-1-22-2-<gid>. */
+-		sid_prefix = &sid_unix_groups;
+-		if (psid->num_subauth != sid_prefix->num_subauth + 1 ||
+-		    compare_sids(psid, sid_prefix))
++		/*
++		 * Local gids are represented by S-1-22-2-<gid> or
++		 * MS NFS/Apple style S-1-5-88-2-<gid>.
++		 */
++		if (!sid_has_prefix(psid, &sid_unix_groups) &&
++		    !sid_has_prefix(psid, &sid_unix_NFS_groups))
+ 			return -EINVAL;
  
- 		name_len = visible_name_len;
+ 		id = le32_to_cpu(psid->sub_auth[psid->num_subauth - 1]);
 -- 
 2.43.0
 
