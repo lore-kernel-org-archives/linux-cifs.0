@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347128;
-	b=N7If5dayesiOffeiY7Ae4DzItPOqtGBI1LkHCrPZJg4BHfErhseqxFMd3zEBpH74+cpc
-	 BQDzY7ypyEH6gmQQ8QdYEWi/HogfOkOA3ctro3GlY4kBB6z87h1nsNHTrqdYKxwQquX9V
-	 eEq82cOLnyDoh/0X12o0vnIW5j+Cwh9r3GSU/XPArkjEOQao+8O4hDMM2KwIqCAzxrEJ1
-	 RXwdQ9cpMIbFgV5jQPVafOi5w0ulnlU3h7kM2jgTUXSmUH+8/jQGTOPv8s1AEIsKk2wYa
-	 zbbsrJmAupI2owjjMLV4SWnGxGbsWAoVkfWGIXCXk6jLKc5kTIWmm//ZNi8NzXHIZgw==
+	t=1797347131;
+	b=xE6RxYC37UF6UHEJZXyhXjSC8XWVTnc8WgLljAQH5U77YOjUe7cyD/1j4jCHxMPpDJBH
+	 MfYNjOO8LxPvdvzkKBl1F727+/X5IQ8ExINuFZno3RWuykBoQ6MzqNSxICC5P+3/v2xRS
+	 odDDwP8bBj14wvQsvNFAX1SERpurP53rwi69ZaxDpSjv2kQzsVppFHLGatJhZof9VE2JE
+	 tD4eFZalqZ/h9/bKDVhsXjiBhSuUOcP0Y3Yd/W9UO8QTDp8JVMBXRumM01oHZjMup6oXw
+	 hJC4y2/GHJdmzxp7BIgmr/LcYg5xUr5YkHN4UWY9k8P7nnICeS32qFgmaAsyXzskkuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347131;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wdfK7S3tYQdAbrDPK/MifLIKCHnWvfA8Z8PFH4sDiSA=;
-	b=bYDhgF951GY1vhBq7eLFJsnMbN41Wm1E3H3gHRZBn+giDBy0ag4bqwjnILmpAkVrtjFW
-	 QkNmULbi8Zrg+zJrdc833VHojJF7Kuzhybzjmd0PZxXjeNDPAp661ky0JfBIK0zFyHa0e
-	 b5hxF3tvYSYZ3eLxbdD17UZ/O75wogmUzBB1I6NqrVXpZ9rCr7ZNma7VdscHPMlDWU90B
-	 2AX7Cq80Uo/hhprw3+ZMgNFr7H68B4LzmVigODjmxsyUVklg4LoNmSofIVlYlJ3Y3u8jW
-	 qaKPeXnblmAxYuhT0C66fMfQZSgPGCBzdre7DIRBeGnC+tFPdg3xoDaLBy9H26Q+dQg==
+	bh=fpJO63bADuoX24v3FESjyWiLOdWAGUhpz57S9ndiMSU=;
+	b=kSq6SYlPpevB8WnqUJDj/eYaeOxRENCt+tKpQPipYwj6tHhykkDa1Qn9gnjLbOqTX96p
+	 8T+1ibj6i3gvPw6KwOYWI8NjG0Gh9tLLx5/m8BjnrCeN0znweID3z/MCTzxIlwsUh3RxZ
+	 JMIr4OpE9OHrrnhG0ONfh7IBV2eJKFCjF9vTl5lk7r4JWdVYT0Ya5Z9cNersqOdL9YMyn
+	 99p799YXXZ6ChCFsMMZ+yeZhdXQqaaj45TUDdLdoiLVlT/4g28mlnpr1NaLM/UyEkChHh
+	 xHeZq52dU3VIAv6z7dWVLS46HB+kHMTjYLBBBppBd2pp7YLeEVUN3mQDwPhTSoZIRSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjAKNH7W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mfb3H1SL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B60E606A31F;
-	Tue, 15 Dec 2026 15:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB51B606A31D;
+	Tue, 15 Dec 2026 15:05:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjAKNH7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3DDF1F01565;
-	Tue, 15 Dec 2026 15:05:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mfb3H1SL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5001F01564;
+	Tue, 15 Dec 2026 15:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347128;
-	bh=wdfK7S3tYQdAbrDPK/MifLIKCHnWvfA8Z8PFH4sDiSA=;
+	s=k20260515; t=1797347131;
+	bh=fpJO63bADuoX24v3FESjyWiLOdWAGUhpz57S9ndiMSU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZjAKNH7Wt6x5bFe3hzolfwj1Wc8vMjp60H9ERJtoiJDV3of24wkoI4vEuqrT4JMGN
-	 vyQ641dDyRMGCGbWy/8k7xlrH+sVOlUpJM9xCV1UGJFQqFze/sZcXhvq91eZnvmHFF
-	 +pC1vTC4XrsRP0un/vYaQifygQvJ3Bzv8iymuomdApR2+a0ObdgPccv3aQZ8WcFRR0
-	 XvyROUD49FPEqL6yfSWgZajnHZae2ggHujkWyCPrkifMWXIt+QPhF/IyCZrEnyTVFx
-	 9bLT2DoGqx7BB1C8lMTcGoS4vyNUKig5qw1dALqhDP0cS6dKvIkWFn3moulh2YaElA
-	 1y5C+H01xa0Yw==
-Subject: Re: [PATCH net-next 14/15] quic: support socket ioctls and socket
- dump via procfs
+	b=Mfb3H1SLjk70Fh9mxXAr1rbWZtZjImok4ldUzRm/8n7BUUbYx2UQ+rulb8pLUcDAS
+	 AyqJxEYUmE+/EJdhMc2ZzJXh6ZSVVwm+bU4KG4lnlMuyoLKjikB7k5kwWyFUN60ChV
+	 Qe2a+NaRYT8wCtLcWUbXiiOqTOxc8IrBGaE4atgid2nAX5b/RxgxxNeLGnqRKRzLYg
+	 f8ywl1ot5r/ikVXVLHXIGJoOD3kuKv4EFUD+9h0AcowT2oo7T1kKlIRoLcS1nALmx3
+	 Wi1aubPgt6DxAKI0T8vF2gzOGG6XjeLP+3RSKCLhyULdmbwRkQTcoteOPgUe3O5xxY
+	 hHt2GY4CxinfQ==
+Subject: Re: [PATCH net-next 15/15] Documentation: describe QUIC protocol
+ interface in quic.rst
 From: netdev-bot+sashiko@kernel.org
 To: lucien.xin@gmail.com
 Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
@@ -59,13 +59,13 @@ Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
  sd@queasysnail.net, marcelo.leitner@gmail.com, daniel@haxx.se,
  andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu, paul@jakma.org,
  kuniyu@google.com, hangbin.liu@linux.dev
-Date: Tue, 15 Dec 2026 15:05:25 +0000
-Message-ID: <179734712557.3136.15838905190802386591@kernel.org>
-In-Reply-To: <eaeb938c1d0c8aab518a834896cd2de0c7a4e523.1797120240.git.lucien.xin@gmail.com>
-References: <eaeb938c1d0c8aab518a834896cd2de0c7a4e523.1797120240.git.lucien.xin@gmail.com>
-X-sashiko-severity: Medium
+Date: Tue, 15 Dec 2026 15:05:28 +0000
+Message-ID: <179734712845.3136.13108138318830202379@kernel.org>
+In-Reply-To: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
+References: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -76,386 +76,280 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] quic: racy lockless hlist_nulls procfs walk can jump tables or
-  loop
-- [Low] The commit message documents a /proc/net/quic/conns format that
-  the code does not produce.
-- [Low] quic_conns_seq_show() (net/quic/protocol.c) reads sk->sk_state,
-  outq->window, outq->inflight and quic_packet(sk)->mss (through=E2=80=A6
+- [Low] docs: quic.rst falsely claims tls_*_hello_x509() block until
+  completion
+- [Low] docs: quic.rst references nonexistent kernel_set/getsockopt()
+  APIs
+- [Low] docs: quic.rst omits sock_alloc_file() required before
+  tls_*_hello_x509()
 
 --
 
-quic: support socket ioctls and socket dump via procfs
-
-This commit adds SIOCINQ, SIOCOUTQ and SIOCOUTQNSD ioctl support to QUIC
-sockets. It also adds /proc/net/quic/conns, which dumps connection
-sockets per netns, and /proc/net/quic/eps, which dumps listening sockets.
-
-> The state dump is organized per network namespace (netns) and appears
-> in the following format:
->
-> LOCAL_ADDRESS   REMOTE_ADDRESS  UDP_ADDRESS     STATE   WINDOW  MSS   ...
-> 127.0.0.1:1234  127.0.0.1:43019 0.0.0.0:1234    1       131926  65491
-> 0.0.0.0:1234    0.0.0.0:0       0.0.0.0:1234    10      0       0
-> 127.0.0.1:43019 127.0.0.1:1234  127.0.0.1:43019 1       132351  65491
+> diff --git a/Documentation/networking/quic.rst b/Documentation/networking/quic.rst
+> --- /dev/null
+> +++ b/Documentation/networking/quic.rst
+> @@ -0,0 +1,194 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +=================
+> +Linux Kernel QUIC
+> +=================
+> +
+> +Introduction
+> +============
+> +
+> +The QUIC protocol, defined in RFC 9000, is a secure, multiplexed transport
+> +built on top of UDP. It enables low-latency connection establishment,
+> +stream-based communication with flow control, and supports connection
+> +migration across network paths, while ensuring confidentiality, integrity,
+> +and availability.
+> +
+> +This implementation introduces QUIC support in Linux Kernel, offering
+> +several key advantages:
+> +
+> +- **In-Kernel QUIC Support for Subsystems**: Enables kernel subsystems
+> +  such as SMB and NFS to operate over QUIC with minimal changes. Once the
+> +  handshake is complete via the net/handshake APIs, data exchange proceeds
+> +  over standard in-kernel transport interfaces.
+> +
+> +- **Standard Socket API Semantics**: Implements core socket operations
+> +  (listen(), accept(), connect(), sendmsg(), recvmsg(), close(),
+> +  getsockopt(), setsockopt(), getsockname(), and getpeername()),
+> +  allowing user space to interact with QUIC sockets in a familiar,
+> +  POSIX-compliant way.
+> +
+> +- **ALPN-Based Connection Dispatching**: Supports in-kernel ALPN
+> +  (Application-Layer Protocol Negotiation) routing, allowing demultiplexing
+> +  of QUIC connections across different user-space processes based
+> +  on the ALPN identifiers.
+> +
+> +- **Performance Enhancements**: Handles all control messages in-kernel
+> +  to reduce syscall overhead, supports sendfile() to avoid the extra
+> +  user-space copy of file data, and is structured to support future
+> +  enhancements such as a fully zero-copy data path and crypto hardware
+> +  offloads.
+> +
+> +This implementation offers fundamental support for the following RFCs:
+> +
+> +- RFC9000 - QUIC: A UDP-Based Multiplexed and Secure Transport
+> +- RFC9001 - Using TLS to Secure QUIC
+> +- RFC9002 - QUIC Loss Detection and Congestion Control
+> +- RFC9221 - An Unreliable Datagram Extension to QUIC
+> +- RFC9287 - Greasing the QUIC Bit
+> +- RFC9368 - Compatible Version Negotiation for QUIC
+> +- RFC9369 - QUIC Version 2
+> +
+> +The socket APIs for QUIC follow the RFC draft [1]_:
+> +
+> +- The Sockets API Extensions for In-kernel QUIC Implementations
+> +
+> +Implementation
+> +==============
+> +
+> +The central design is to implement QUIC within the kernel while delegating
+> +the handshake to userspace.
+> +
+> +Only the processing and creation of raw TLS Handshake Messages are handled
+> +in userspace, facilitated by a TLS library like GnuTLS. These messages are
+> +exchanged between kernel and userspace via sendmsg() and recvmsg(), with
+> +cryptographic details conveyed through control messages (cmsg).
+> +
+> +The entire QUIC protocol, aside from the TLS Handshake Messages processing
+> +and creation, is managed in the kernel. Rather than using an Upper Layer
+> +Protocol (ULP) layer, this implementation establishes a socket of type
+> +IPPROTO_QUIC (similar to IPPROTO_MPTCP), operating over UDP tunnels.
+> +
+> +For kernel consumers, they can initiate a handshake request from the kernel
+> +to userspace using the existing net/handshake netlink. The userspace
+> +component, such as tlshd service [2]_, then manages the processing
+> +of the QUIC handshake request.
+> +
+> +Handshake Architecture
+> +----------------------
+> +
+> +::
+> +
+> +  ┌──────┐  ┌──────┐
+> +  │ APP1 │  │ APP2 │ ...
+> +  └──────┘  └──────┘
+> +  ┌──────────────────────────────────────────┐
+> +  │     {quic_client/server_handshake()}     │<─────────────┐
+> +  └──────────────────────────────────────────┘       ┌─────────────┐
+> +   {send/recvmsg()}      {set/getsockopt()}          │    tlshd    │
+> +   [CMSG handshake_info] [SOCKOPT_CRYPTO_SECRET]     └─────────────┘
+> +                         [SOCKOPT_TRANSPORT_PARAM_EXT]    │   ^
+> +                │ ^                  │ ^                  │   │
+> +  Userspace     │ │                  │ │                  │   │
+> +  ──────────────│─│──────────────────│─│──────────────────│───│───────
+> +  Kernel        │ │                  │ │                  │   │
+> +                v │                  v │                  v   │
+> +  ┌──────────────────┬───────────────────────┐       ┌─────────────┐
+> +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐   │ handshake   │
+> +  │                  ├───────────────────────┤   │   │netlink APIs │
+> +  │ common, family,  │ outqueue  |  inqueue  │   │   └─────────────┘
+> +  │                  ├───────────────────────┤   │      │       │
+> +  │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
+> +  │                  ├───────────────────────┤   │   │     │ │     │
+> +  │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
+> +  │                  ├───────────────────────┤   │   │     │ │     │
+> +  │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
+> +  └──────────────────┴───────────────────────┘   └──────┴───────┘
+> +
+> +User Data Architecture
+> +----------------------
+> +
+> +::
+> +
+> +  ┌──────┐  ┌──────┐
+> +  │ APP1 │  │ APP2 │ ...
+> +  └──────┘  └──────┘
+> +   {send/recvmsg()}   {set/getsockopt()}              {recvmsg()}
+> +   [CMSG stream_info] [SOCKOPT_KEY_UPDATE]            [EVENT conn update]
+> +                      [SOCKOPT_CONNECTION_MIGRATION]  [EVENT stream update]
+> +                      [SOCKOPT_STREAM_OPEN/RESET/STOP]
+> +                │ ^               │ ^                     ^
+> +  Userspace     │ │               │ │                     │
+> +  ──────────────│─│───────────────│─│─────────────────────│───────────
+> +  Kernel        │ │               │ │                     │
+> +                v │               v │  ┌──────────────────┘
+> +  ┌──────────────────┬───────────────────────┐
+> +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐{kernel_send/recvmsg()}
+> +  │                  ├───────────────────────┤   │{kernel_set/getsockopt()}
 
 [Severity: Low]
-Does this sample match what /proc/net/quic/conns prints? The header
-written by quic_conns_seq_show() is:
+There is no kernel_setsockopt() or kernel_getsockopt() in the tree
+any more; they were removed years ago. Listing them next to
+kernel_sendmsg() and kernel_recvmsg() will send kernel users looking
+for an API that doesn't exist.
 
-    seq_printf(seq, "SOCK\tSTATE\tLOCAL_ADDRESS\tREMOTE_ADDRESS\t"
-                    "UDP_ADDRESS\tWINDOW\tMSS\tIN_FLIGHT\t"
-                    "TX_QUEUE\tRX_QUEUE\tSNDBUF\tRCVBUF\t"
-                    "UID\tINODE\n");
+As far as I can see, in-kernel users are expected to use
+quic_do_setsockopt() and quic_do_getsockopt() for QUIC options.
+They are declared in include/linux/quic.h and exported from
+net/quic/socket.c.
 
-Each row starts with the %pK socket pointer and sk_state, followed by the
-addresses. So STATE comes before the addresses. The output also has SOCK,
-UID and INODE columns, and the sample shows none of them.
+Should the diagram name those instead? Or is there some other path
+kernel consumers are meant to use for things like key update and
+connection migration?
 
-The second row looks like a listening socket, since 10 is
-QUIC_SS_LISTENING. quic_hash() adds listening sockets only to the listen
-hash through quic_listen_sock_head(). quic_conns_seq_start() calls:
-
-    return quic_get_idx_sock(seq, *pos - 1, false);
-
-That call walks only quic_sock_head(). Wouldn't that row appear only in
-/proc/net/quic/eps?
-
-Is this sample from an earlier version of the patch, before eps was split
-out? Could it be updated to match the current output?
-
-> diff --git a/net/quic/protocol.c b/net/quic/protocol.c
-> index 1643dcb12d2b9..8b215fa0e06d9 100644
-> --- a/net/quic/protocol.c
-> +++ b/net/quic/protocol.c
-
-[ ... ]
-
-> +static int quic_conns_seq_show(struct seq_file *seq, void *v)
-> +{
-> +	struct quic_path_group *paths;
-> +	struct quic_outqueue *outq;
-> +	struct sock *sk =3D v;
-> +	struct net *net;
-> +	uid_t uid;
+> +  │ common, family,  │ outqueue  |  inqueue  │   │{kernel_recvmsg()}
+> +  │                  ├───────────────────────┤   │
+> +  │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
+> +  │                  ├───────────────────────┤   │   │     │ │     │
+> +  │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
+> +  │                  ├───────────────────────┤   │   │     │ │     │
+> +  │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
+> +  └──────────────────┴───────────────────────┘   └──────┴───────┘
 > +
-> +	if (v =3D=3D SEQ_START_TOKEN) {
-> +		seq_printf(seq, "SOCK\tSTATE\tLOCAL_ADDRESS\tREMOTE_ADDRESS\t"
-> +				"UDP_ADDRESS\tWINDOW\tMSS\tIN_FLIGHT\t"
-> +				"TX_QUEUE\tRX_QUEUE\tSNDBUF\tRCVBUF\t"
-> +				"UID\tINODE\n");
-> +		return 0;
-> +	}
+> +Interface
+> +=========
 > +
-> +	net =3D seq_file_net(seq);
-> +	seq_printf(seq, "%pK\t%d\t", sk, sk->sk_state);
+> +This implementation supports a mapping of QUIC into sockets APIs. Similar
+> +to TCP and SCTP, a typical Server and Client use the following system call
+> +sequence to communicate:
 > +
-> +	paths =3D quic_paths(sk);
-> +	quic_seq_dump_addr(seq, quic_path_saddr(paths, 0));
-> +	quic_seq_dump_addr(seq, quic_path_daddr(paths, 0));
-> +	quic_seq_dump_addr(seq, quic_path_uaddr(paths, 0));
+> +::
 > +
-> +	outq =3D quic_outq(sk);
-> +	seq_printf(seq, "%u\t%u\t%u\t%u\t%u\t%u\t%u\t", outq->window,
-> +		   quic_packet_mss(quic_packet(sk)), outq->inflight,
-> +		   READ_ONCE(sk->sk_wmem_queued), sk_rmem_alloc_get(sk),
-> +		   READ_ONCE(sk->sk_sndbuf), READ_ONCE(sk->sk_rcvbuf));
+> +    Client                             Server
+> +  ──────────────────────────────────────────────────────────────────────
+> +  sockfd = socket(IPPROTO_QUIC)      listenfd = socket(IPPROTO_QUIC)
+> +  bind(sockfd)                       bind(listenfd)
+> +                                     listen(listenfd)
+> +  connect(sockfd)
+> +  quic_client_handshake(sockfd)
+> +                                     sockfd = accept(listenfd)
+> +                                     quic_server_handshake(sockfd, cert)
+> +
+> +  sendmsg(sockfd)                    recvmsg(sockfd)
+> +  close(sockfd)                      close(sockfd)
+> +                                     close(listenfd)
+> +
+> +Please note that quic_client_handshake() and quic_server_handshake()
+> +functions are currently sourced from libquic [3]_. These functions are
+> +responsible for receiving and processing the raw TLS handshake messages
+> +until the completion of the handshake process.
+> +
+> +For utilization by kernel consumers, it is essential to have tlshd
+> +service [2]_ installed and running in userspace. This service receives
+> +and manages kernel handshake requests for kernel sockets. In the kernel,
+> +the APIs closely resemble those used in userspace:
+> +
+> +::
+> +
+> +    Client                             Server
+> +  ────────────────────────────────────────────────────────────────────────
+> +  __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
+> +  kernel_bind(sock)                   kernel_bind(sock)
+> +                                      kernel_listen(sock)
+> +  kernel_connect(sock)
+> +  tls_client_hello_x509(args:{sock})
+> +                                      kernel_accept(sock, &newsock)
+> +                                      tls_server_hello_x509(args:{newsock})
+> +
+> +  kernel_sendmsg(sock)                kernel_recvmsg(newsock)
+> +  sock_release(sock)                  sock_release(newsock)
+> +                                      sock_release(sock)
+> +
+> +Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
+> +are APIs from net/handshake/. They are used to dispatch the handshake
+> +request to the userspace tlshd service and subsequently block until the
+> +handshake process is completed.
+> +
+> +The QUIC module is currently labeled as "EXPERIMENTAL".
+> +
+> +.. [1] https://datatracker.ietf.org/doc/html/draft-lxin-quic-socket-apis
+> +.. [2] https://github.com/oracle/ktls-utils
+> +.. [3] https://github.com/lxin/quic
 
 [Severity: Low]
-Do these plain loads of outq->window, outq->inflight and
-quic_packet(sk)->mss race with the socket owner? quic_conns_seq_show()
-holds only rcu_read_lock() and a socket reference, not the socket lock.
-Meanwhile the transmit and ack paths write these fields, for example:
+The kernel sequence here can't work as written. Both
+tls_client_hello_x509() and tls_server_hello_x509() end up in
+handshake_req_submit(), which returns -EINVAL when sock->file is
+NULL.
 
-net/quic/packet.c:
-    outq->inflight +=3D sent->len;
-    ...
-    packet->mss =3D (u16)mss;
+Neither __sock_create() nor kernel_accept() attaches a file.
+kernel_accept() allocates newsock with sock_create_lite(), so it has
+no file either. A consumer following this diagram gets -EINVAL from
+both hello calls. tls-handshake.rst already says the consumer has to
+call sock_alloc_file() before submitting the handshake.
 
-net/quic/outqueue.c:
-    outq->window =3D window;
+That also changes teardown. Once sock_alloc_file() has bound a file
+to the socket, __sock_release() only clears sock->file and the
+socket lifetime belongs to the file. The release should then be
+fput() on the file rather than a bare sock_release().
 
-The same seq_printf() wraps sk_wmem_queued, sk_sndbuf and sk_rcvbuf in
-READ_ONCE(), but window, inflight and mss get no annotation. The
-sk->sk_state read in the first seq_printf() above is also a plain load.
+Could you add the sock_alloc_file() step before the two hello calls
+and update the matching release lines? The listening socket never
+goes through net/handshake, so presumably sock_release() is still
+right for that one.
 
-Could KCSAN report these as data races? Would READ_ONCE() here, with
-matching WRITE_ONCE() on the writer side, be more consistent?
+[Severity: Low]
+This sentence doesn't match how net/handshake works. Both
+tls_client_hello_x509() and tls_server_hello_x509() build a
+handshake_req and return handshake_req_submit() directly.
+handshake_req_submit() queues the request, sends the netlink
+notification to tlshd and returns 0 right away.
 
-Also, quic_packet_mss() computes packet->mss - quic_packet_taglen(packet)
-from two separate loads. Can the printed MSS therefore come from two
-different states?
+A 0 return only means the request was enqueued. Completion is
+reported later through the ta_done callback in tls_handshake_args.
+The kernel-doc in net/handshake/tlshd.c and
+Documentation/networking/tls-handshake.rst both describe it that way.
 
-> +
-> +	uid =3D from_kuid_munged(seq_user_ns(seq), sock_net_uid(net, sk));
-> +	seq_printf(seq, "%u\t%llu\n", uid, sock_i_ino(sk));
-> +
-> +	return 0;
-> +}
+I understand the call sequence diagram above is meant to be high
+level, but this prose explicitly says the calls block. A kernel
+consumer reading it could go straight to kernel_sendmsg() or
+kernel_recvmsg() once the call returns, before tlshd has finished
+the handshake and installed any keys.
 
-[ ... ]
+Could this say instead that the call dispatches the request? It
+should also say the caller has to wait for ->ta_done, for example
+on a completion as the existing in-tree consumers do, before doing
+any I/O on the socket.
 
-> @@ -197,6 +197,196 @@ struct quic_net *quic_net(struct net *net)
->  }
-> =20
->  #if IS_ENABLED(CONFIG_PROC_FS)
-> +struct quic_iter_state {
-> +	struct seq_net_private p;
-> +	u32 bucket;
-> +};
-> +
-> +static struct sock *quic_get_bucket_sock(struct seq_file *seq, bool listen)
-> +{
-> +	struct quic_iter_state *st =3D seq->private;
-> +	struct net *net =3D seq_file_net(seq);
-> +	struct hlist_nulls_node *node;
-> +	struct quic_shash_head *head;
-> +	struct sock *sk;
-> +	u32 size;
-> +
-> +	size =3D listen ? quic_listen_sock_hash_size() : quic_sock_hash_size();
-> +	for (; st->bucket < size; st->bucket++) {
-> +		head =3D listen ? quic_listen_sock_head(st->bucket) :
-> +				quic_sock_head(st->bucket);
-> +		sk_nulls_for_each_rcu(sk, node, &head->head) {
-> +			if (net =3D=3D sock_net(sk) &&
-> +			    likely(refcount_inc_not_zero(&sk->sk_refcnt)))
-> +				return sk;
-> +		}
-> +	}
-> +	return NULL;
-> +}
-> +
-> +static struct sock *quic_get_first_sock(struct seq_file *seq, bool listen)
-> +{
-> +	struct quic_iter_state *st =3D seq->private;
-> +
-> +	st->bucket =3D 0;
-> +	return quic_get_bucket_sock(seq, listen);
-> +}
-> +
-> +static struct sock *quic_get_next_sock(struct seq_file *seq, struct sock *=
-sk,
-> +				       bool listen)
-> +{
-> +	struct quic_iter_state *st =3D seq->private;
-> +	struct net *net =3D seq_file_net(seq);
-> +	struct hlist_nulls_node *node;
-> +	struct sock *nsk;
-> +
-> +	node =3D rcu_dereference_raw(sk->sk_nulls_node.next);
-> +	sock_put(sk);
-> +
-> +	while (!is_a_nulls(node)) {
-> +		nsk =3D hlist_nulls_entry(node, struct sock, sk_nulls_node);
-> +		if (net =3D=3D sock_net(nsk) &&
-> +		    likely(refcount_inc_not_zero(&nsk->sk_refcnt)))
-> +			return nsk;
-> +		node =3D rcu_dereference_raw(node->next);
-> +	}
-> +
-> +	st->bucket++;
-> +	return quic_get_bucket_sock(seq, listen);
-> +}
-> +
-> +static struct sock *quic_get_idx_sock(struct seq_file *seq, loff_t pos,
-> +				      bool listen)
-> +{
-> +	struct sock *sk =3D quic_get_first_sock(seq, listen);
-> +
-> +	while (sk && pos--)
-> +		sk =3D quic_get_next_sock(seq, sk, listen);
-> +	return sk;
-> +}
-> +
-> +static int quic_conns_seq_show(struct seq_file *seq, void *v)
-> +{
-> +	struct quic_path_group *paths;
-> +	struct quic_outqueue *outq;
-> +	struct sock *sk =3D v;
-> +	struct net *net;
-> +	uid_t uid;
-> +
-> +	if (v =3D=3D SEQ_START_TOKEN) {
-> +		seq_printf(seq, "SOCK\tSTATE\tLOCAL_ADDRESS\tREMOTE_ADDRESS\t"
-> +				"UDP_ADDRESS\tWINDOW\tMSS\tIN_FLIGHT\t"
-> +				"TX_QUEUE\tRX_QUEUE\tSNDBUF\tRCVBUF\t"
-> +				"UID\tINODE\n");
-> +		return 0;
-> +	}
-> +
-> +	net =3D seq_file_net(seq);
-> +	seq_printf(seq, "%pK\t%d\t", sk, sk->sk_state);
-> +
-> +	paths =3D quic_paths(sk);
-> +	quic_seq_dump_addr(seq, quic_path_saddr(paths, 0));
-> +	quic_seq_dump_addr(seq, quic_path_daddr(paths, 0));
-> +	quic_seq_dump_addr(seq, quic_path_uaddr(paths, 0));
-> +
-> +	outq =3D quic_outq(sk);
-> +	seq_printf(seq, "%u\t%u\t%u\t%u\t%u\t%u\t%u\t", outq->window,
-> +		   quic_packet_mss(quic_packet(sk)), outq->inflight,
-> +		   READ_ONCE(sk->sk_wmem_queued), sk_rmem_alloc_get(sk),
-> +		   READ_ONCE(sk->sk_sndbuf), READ_ONCE(sk->sk_rcvbuf));
-> +
-> +	uid =3D from_kuid_munged(seq_user_ns(seq), sock_net_uid(net, sk));
-> +	seq_printf(seq, "%u\t%llu\n", uid, sock_i_ino(sk));
-> +
-> +	return 0;
-> +}
-> +
-> +static void *quic_conns_seq_start(struct seq_file *seq, loff_t *pos)
-> +{
-> +	rcu_read_lock();
-> +
-> +	if (!*pos)
-> +		return SEQ_START_TOKEN;
-> +
-> +	return quic_get_idx_sock(seq, *pos - 1, false);
-> +}
-> +
-> +static void *quic_conns_seq_next(struct seq_file *seq, void *v, loff_t *po=
-s)
-> +{
-> +	struct sock *sk;
-> +
-> +	++*pos;
-> +	if (v =3D=3D SEQ_START_TOKEN)
-> +		sk =3D quic_get_first_sock(seq, false);
-> +	else
-> +		sk =3D quic_get_next_sock(seq, v, false);
-> +	return sk;
-> +}
-> +
-> +static void quic_conns_seq_stop(struct seq_file *seq, void *v)
-> +{
-> +	if (v && v !=3D SEQ_START_TOKEN)
-> +		sock_put((struct sock *)v);
-> +
-> +	rcu_read_unlock();
-> +}
-> +
-> +static int quic_eps_seq_show(struct seq_file *seq, void *v)
-> +{
-> +	struct quic_path_group *paths;
-> +	struct sock *sk =3D v;
-> +	struct net *net;
-> +	uid_t uid;
-> +
-> +	if (v =3D=3D SEQ_START_TOKEN) {
-> +		seq_printf(seq, "SOCK\tSTATE\tLOCAL_ADDRESS\tUDP_ADDRESS\t"
-> +				"UID\tINODE\n");
-> +		return 0;
-> +	}
-> +
-> +	net =3D seq_file_net(seq);
-> +	seq_printf(seq, "%pK\t%d\t", sk, sk->sk_state);
-> +
-> +	paths =3D quic_paths(sk);
-> +	quic_seq_dump_addr(seq, quic_path_saddr(paths, 0));
-> +	quic_seq_dump_addr(seq, quic_path_uaddr(paths, 0));
-> +
-> +	uid =3D from_kuid_munged(seq_user_ns(seq), sock_net_uid(net, sk));
-> +	seq_printf(seq, "%u\t%llu\n", uid, sock_i_ino(sk));
-> +
-> +	return 0;
-> +}
-> +
-> +static void *quic_eps_seq_start(struct seq_file *seq, loff_t *pos)
-> +{
-> +	rcu_read_lock();
-> +
-> +	if (!*pos)
-> +		return SEQ_START_TOKEN;
-> +
-> +	return quic_get_idx_sock(seq, *pos - 1, true);
-> +}
-> +
-> +static void *quic_eps_seq_next(struct seq_file *seq, void *v, loff_t *pos)
-> +{
-> +	struct sock *sk;
-> +
-> +	++*pos;
-> +	if (v =3D=3D SEQ_START_TOKEN)
-> +		sk =3D quic_get_first_sock(seq, true);
-> +	else
-> +		sk =3D quic_get_next_sock(seq, v, true);
-> +	return sk;
-> +}
-> +
-> +static void quic_eps_seq_stop(struct seq_file *seq, void *v)
-> +{
-> +	if (v && v !=3D SEQ_START_TOKEN)
-> +		sock_put((struct sock *)v);
-> +
-> +	rcu_read_unlock();
-> +}
-> +
->  static const struct snmp_mib quic_snmp_list[] =3D {
->  	SNMP_MIB_ITEM("QuicConnCurrentEstabs", QUIC_MIB_CONN_CURRENTESTABS),
->  	SNMP_MIB_ITEM("QuicConnPassiveEstabs", QUIC_MIB_CONN_PASSIVEESTABS),
-
-[Severity: Medium]
-quic: racy lockless hlist_nulls procfs walk can jump tables or loop
-
-Severity calibration: Consequence includes cross-table traversal (dumping con=
-nected chash sockets inside /proc/net/quic/eps), skipping/duplicating buckets=
- during connection migration, and backward list traversal allowing non-termin=
-ating /proc/net/quic/eps reads that escalate into unbounded RCU read-side spi=
-nning inside quic_get_idx_sock(); no memory corruption or UAF occurs because =
-SOCK_RCU_FREE keeps struct sock valid across rcu_read_lock(). Actor/threat-mo=
-del boundary: Triggerable by an unprivileged local user in the same netns via=
- concurrent listen()/connect() syscalls and reading mode-0444 /proc/net/quic/=
-eps, but CONFIG_IP_QUIC is marked Experimental in net/quic/Kconfig so this is=
- a regular bug rather than a Critical security vulnerability. Likelihood/prec=
-onditions: Bucket jumps occur whenever connection migration races with /proc/=
-net/quic/conns reads, while cross-table jumps and non-terminating backward lo=
-ops require active concurrent listen(fd, 0)/listen(fd, N) or listen(fd, 0)/co=
-nnect() transitions racing with seq_next.
-
-1. quic_get_bucket_sock() and quic_get_next_sock() walk quic_hashinfo.chash a=
-nd quic_hashinfo.lhash solely under rcu_read_lock(), without acquiring the pe=
-r-bucket head->lock (spin_lock_bh) and without checking get_nulls_value(node)=
- =3D=3D st->bucket. Furthermore, quic_get_next_sock() uses rcu_dereference_ra=
-w() instead of hlist_nulls_next_rcu(), bypassing lockdep RCU validation.
-2. Between seq_show() returning and quic_get_next_sock() resuming from node =
-=3D rcu_dereference_raw(sk->sk_nulls_node.next), another CPU can unhash sk vi=
-a __sk_nulls_del_node_init_rcu() and rehash it via __sk_nulls_add_node_rcu(),=
- overwriting sk->sk_nulls_node.next.
-3. Cross-table jump (lhash to chash): Calling listen(fd, 0) in quic_inet_list=
-en() (net/quic/protocol.c:63-68, 123-124) unhashes sk from lhash and sets QUI=
-C_SS_CLOSED. A subsequent connect() in quic_connect() (net/quic/socket.c:608,=
- 665) hashes the same sk into chash. A concurrent /proc/net/quic/eps reader c=
-alling quic_get_next_sock(seq, sk, true) then follows sk->sk_nulls_node.next =
-straight into a chash bucket and dumps connected sockets while skipping the r=
-est of lhash[st->bucket].
-4. Bucket jump on migration: Connection migration in quic_frame_path_response=
-_process() (net/quic/frame.c:2221-2227) unhashes sk from chash[B] and rehashe=
-s it at the head of chash[B'], causing quic_get_next_sock() to jump into chas=
-h[B'], terminate on nulls(B') without validating get_nulls_value(node) !=3D s=
-t->bucket, and advance st->bucket to B + 1.
-5. Unbounded backward loop: Although the patch changelog notes that perfectly=
- consistent debug dumps are not required, unhashing and rehashing at the head=
- of the same bucket reverses node order (head -> sk2 -> sk1 becomes head -> s=
-k1 -> sk2 via listen(fd, 0) followed by listen(fd, N)). Two sockets alternati=
-ng listen(0)/listen(N) in the same lhash bucket cause quic_get_next_sock() to=
- step backwards from sk1 to sk2 and sk2 to sk1 indefinitely without reaching =
-EOF, continuously increasing *pos and causing unbounded RCU read-side spinnin=
-g in quic_get_idx_sock(). Holding the per-bucket spin_lock_bh(&head->lock) ac=
-ross bucket iteration (as TCP/UDP procfs iterators do) avoids all three failu=
-re modes.
-
---=20
-Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patchset/=
-cover.1797120240.git.lucien.xin%40gmail.com
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com
