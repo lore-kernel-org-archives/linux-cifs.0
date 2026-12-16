@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455833;
-	b=I7V1K6AquBPO1pztdovCfgC3P1U8tYi6kSDQtGHsEFGxKCdJ0TxVoJjE286fh1lPNb58
-	 n2/m9pHWdBaZavgj1t3QOuil7we4R0E757165GWpbVr+D7T0HJESeFhBqRhGsjduPqEME
-	 bLlZFuf5zFPqd6uRDKOdM925nP2OGJkMD/0fXohYNK/EXTd9R94M1AWWTG4LcEaS3hNqN
-	 ddni5IChq+tNH7ZNXXnNmXU21e3bzgjP4HSdtE1YWnf5mHQAFNFjnDVI7SpmgFujrPxBn
-	 EttUNY1RSNdGtVqrVgYlE5H5jC6ZRmQTDKv8rUWF3NhyUza/DB5fgWoK9iSG8z3yKLQ==
+	t=1797455877;
+	b=GyO/b0DHFiuKmJTwpyfD+QybZgpDWOTtfBJlNkLfTXdkkfD2pMRUmyzEkhlqi8RaU3qY
+	 QsIouxtUitJv4Nu9WMMW5/T09iLc9LJKyWufUNZk1ujBxh3dLiju9trQMl+oma1F3+0Bl
+	 fHCN1wA/rb4PlGnqoWCrnlfR/b/LEG1kTcgIrL54MbIGc3ygVD6sjWMNoomeHIyRi9CzX
+	 dziBtsPHUi9qzzFXpohNe0QPY3Azyfasl7c8rT5M3DUViyb2XkXtgX/27Lef/pCB0SA3U
+	 7NHIQFA7Z7/8PnOroDL5oJ/W6f/UCudn/DD52T150JEmuIUcz9n0rJuD3g7ilfVGezA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455877;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EqIhOxVLyNiZQdEUS+B8eLGaYoMEWbE6EUz+ME7+bYE=;
-	b=y09DwAFwC/2wpviaH+XImKbreBgCERf4yJcRPTIiulxkvfm64B7XGcKKc3ofV5NEZVFN
-	 OYySZRFAUPRwGx98iTCof5h/vn/2VjlPQwbT6Iop0PwV5c2u3AWeW/Z5WjXuHy5oYgZtE
-	 emJEgVfC52acZtu/h4CM6/WGgIyQDsx5BMzGmMcvjD2e9RDtDZh/3Dh6rcaVakFdbfLSt
-	 xTaMhY4CqRG9RbY8gTeDGRLs/mQoHzrXI6HpIm0RxyL+xKAFDld7SpZ3gPGrTslIf3wcL
-	 PKEx6dtJVMKmDh4d1+lNuV6eoP8VR5nDDM/vwmTmuFm4HA/Sul3QQxTbKlKksl3Vizg==
+	bh=G9soVrJeJA5a3ydeWUklTY4TniHRf+FwgxOZxetWu0k=;
+	b=5VaI5NbGnWoeuES/9iYrvjiz5291AMLNlAUS4XMukIlEk5XG/WauR+tIIKZM5Y0LwPo6
+	 XfIhUnHLSJi1ms0FVrxKR2Vre9f3rv0ekHo7egdpLP4sGZqG4ds2CoGl+8XPIvOhZ/EGj
+	 v7zZigTeHqiaZGnSeL11J4ypWhDuTbPKg0rxVV0oqmK1VA8afcJbTf7BNk0lC+lS/zRrG
+	 6Il6zY5KIbaJ19tKTK5sFNjCtSaiTt/78ej4tZLRyFHu/lJ1rTy2pzC+AcpC/H2WW6my0
+	 5kUNf5jV8kZTui1039zsTtjbHRt4tko39JZssYEV9RF8yQUOA7YQaLQgGUu+umA8A4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPL+eevS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaXdIdwf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF77606A321
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 21:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C7E606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 21:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPL+eevS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2210E1F01565;
-	Wed, 16 Dec 2026 21:17:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaXdIdwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8BE1F01562;
+	Wed, 16 Dec 2026 21:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455833;
-	bh=EqIhOxVLyNiZQdEUS+B8eLGaYoMEWbE6EUz+ME7+bYE=;
+	s=k20260515; t=1797455877;
+	bh=G9soVrJeJA5a3ydeWUklTY4TniHRf+FwgxOZxetWu0k=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=iPL+eevSkXx0LczbTDb8DajVt/BZmJjquMl28ho8VZoNmbBGduUcOlYAVwY5NiKuN
-	 TVe/7yP6VRpbDYkEdswnudDcSoVELCxbHwE49jEKkEbAuFci9EOw91muh3M1bOlZ8b
-	 Ay5fxctGVyhCwMYRO126tX06NfE2MkvtwGIkbQ6Rk0AnN55LevminFj92t0evyRdIN
-	 aVEcGvfdJEzQGZkjtzUfI429gZwpeLfofQHoU7/1EqKVpmZDLGRfghMOiihr1KcHAH
-	 K8zYeCuOzd/hqftgISPcgmE2UiXTJ+bEkLXHiQCVBYtwnOOklWe6OEnPiQF0DsSlEn
-	 1cKWjNTb5saEA==
-Message-ID: <sashiko-outbox-273924@kernel.org>
+	b=TaXdIdwfueafqaS3SfJ6QJhUDRy4n03InnYcaIGbqTptIPxz+7UizvoTlyu/X9QpN
+	 Ev28k7+JI18EpQuYVLRzuX9S66fUbBYEAsSQ0gNBroYD/UE9uVEPrujoFvhEHb/V4/
+	 sYOae1/Bd7ApbtYDb1v9VrEbF7FiZlSA4zmrGteqfxxBypwrKICBNo21aYV5BU+1py
+	 o2gkG6qXjtwjRpv86s2Q0S46sB+kKSmX3Y5vMyFu0XLD5b6ykrifVnDbHMgNXt6Lim
+	 Oce2xRKWQz7t70i5F/59lTEDw2EET/7AMhAKjEwpVxkI4akz/xfDPMbkY1e4GFTtdT
+	 OUTEznMNWU3rg==
+Message-ID: <sashiko-outbox-273926@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 16/24] smb: client: soft mounts only wait until a
- reconnect attempt failed locally
+Subject: Re: [PATCH v9 15/24] smb: client: let SMB Direct connections use
+ the srcaddr= mount option
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <41a87170aed17b429b854e3dc651dc9aec31702c.1797453368.git.metze@samba.org>
+In-Reply-To: <89037192001da0bd0348f6aada6a4b5b3751f888.1797453368.git.metze@samba.org>
 References: <cover.1797453367.git.metze@samba.org>
- <41a87170aed17b429b854e3dc651dc9aec31702c.1797453368.git.metze@samba.org>
+ <89037192001da0bd0348f6aada6a4b5b3751f888.1797453368.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,63 +60,69 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:17:12 +0000
+Date: Wed, 16 Dec 2026 21:17:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: cifs_reconnect_failed() spuriously wakes
-  hard-mount/IPC waiters
+- [Medium] smb: client: pre-binding :: in _smbd_get_connection() drops
+  IPv6 scope ID
 --
 
-commit 50108b287ce87e677fcbb1e18694471b4a6ee3ec
+commit f9a8e83510a2dede86f821bb2ec6a960ce9d6c1f
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: soft mounts only wait until a reconnect attempt failed locally
+smb: client: let SMB Direct connections use the srcaddr=3D mount option
 
-This patch counts reconnect attempts that fail due to local errors in
-server->reconnect_local_failures and wakes server->response_q so that
-requests on soft mounts stop waiting instead of blocking for the full
-reconnect timeout.
+This commit binds the SMB Direct socket to server->srcaddr in
+_smbd_get_connection() before calling smbdirect_connect_sync() when the
+srcaddr=3D mount option is specified.
 
-> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-> index cd1248e1a3da4..a51fcf56d9559 100644
-> --- a/fs/smb/client/connect.c
-> +++ b/fs/smb/client/connect.c
-
-[ ... ]
-
-> +static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool l=
-ocal)
-> +{
-> +	if (!local)
-> +		return;
-> +
+> diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+> index 5ffbac935d88c..df49788d5d65f 100644
+> --- a/fs/smb/client/smbdirect.c
+> +++ b/fs/smb/client/smbdirect.c
+> @@ -343,6 +343,21 @@ static struct smbd_connection *_smbd_get_connection(
+> =20
+>  	*sport =3D htons(port);
+> =20
 > +	/*
-> +	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
-> +	 * in the context of a request.
+> +	 * Use the local address given with the srcaddr=3D mount option,
+> +	 * like the TCP connect in bind_socket(). rdma_bind_addr() fails
+> +	 * if it's not a local address (anymore).
 > +	 */
-> +	atomic_inc(&server->reconnect_local_failures);
-> +	wake_up_all(&server->response_q);
-> +}
+> +	if (server->srcaddr.ss_family !=3D AF_UNSPEC) {
+> +		ret =3D smbdirect_socket_bind(sc,
+> +					    (struct sockaddr *)&server->srcaddr);
+> +		if (ret) {
+> +			log_rdma_event(ERR, "bind to %pISpsfc failed: %1pe\n",
+> +				       &server->srcaddr, ERR_PTR(ret));
+> +			goto bind_failed;
+> +		}
+> +	}
+> +
+>  	ret =3D smbdirect_connect_sync(sc, dstaddr);
 
-[Severity: Low]
-Can this wake all hard-mount and IPC waiters on server->response_q every 3
-seconds during a local outage, even when no soft-mount waiters exist?
+[Severity: Medium]
+Can pre-binding the IPv6 wildcard address (::) here drop the destination
+sin6_scope_id for a link-local server address?
 
-Both smb2_reconnect() and cifs_reconnect_tcon() call
-cifs_wait_for_server_reconnect() before acquiring ses->session_mutex, so ma=
-ny
-tasks blocked on hard mounts or IPC shares can sleep on server->response_q =
-at
-once.
+When mounting with rdma, srcaddr=3D::, and a scoped link-local destination
+(fe80::...%scope_id), smbdirect_socket_bind() calls rdma_bind_addr(),
+which moves the cm_id into RDMA_CM_ADDR_BOUND with
+dev_addr.bound_dev_if left at 0 because :: is not link-local.
 
-In reco_wait_done(), the reconnect_local_failures check requires !tcon->ret=
-ry
-&& !tcon->ipc, so every woken hard-mount or IPC waiter evaluates it to fals=
-e,
-contends on response_q.lock, and goes right back to sleep.  Tracking active
-soft-mount waiters or using a separate waitqueue would avoid these wakeups.
+Later, rdma_resolve_addr() -> resolve_prepare_src() sees the cm_id is
+already bound and skips cma_bind_addr(), the only place that copies a
+link-local destination's sin6_scope_id into dev_addr.bound_dev_if.
+addr6_resolve() then sets fl6.flowi6_oif solely from bound_dev_if.
+
+On a multi-interface host, IPv6 route lookup then picks the first
+fe80::/64 route instead of the requested interface, failing with
+-ETIMEDOUT or -ENODEV or connecting on the wrong link.
+
+Skipping smbdirect_socket_bind() for an unspecified srcaddr would avoid
+this regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797453367.gi=
-t.metze@samba.org?part=3D16
+t.metze@samba.org?part=3D15
