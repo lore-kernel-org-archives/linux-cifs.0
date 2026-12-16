@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417417;
-	b=SZG7kukGBNVt4RU9QL3+A06lgld9nRhG8AFkQggt+1YiMLd22k8QGNbFCYPA8riRz2q0
-	 5MV9tqGbkT7P1672E2GtqAdeJ/55iSrsGkSoOnUO9s4f86MaHVoU//DotBIqjtJ5FeTux
-	 I8nT4992C5i8qAU6Pvon/CDKHJtxtYqu8/Ac8UnrOVL7Tf+MYaYhul7PYMfai/V1Kq9GJ
-	 mTrbsTEBRxvKsPA/s0LdC0TvUtgm0EiV/m2PbSxgXAql13Je6Gf1cRFdgVgO1JSOOFi9y
-	 M5TUETlwzJw826csSqoqo1Y4VeY3T9kPoXbbPafYVG79cOVvqTMQyY+zLaV6YgOOiBw==
+	t=1797418298;
+	b=waqavcJ4vMXG1tEHIfvAvO/0FlhL1GVyR+lAv6jcf+IWQTJ7DOwchVfELjwlTKhj73+/
+	 E2LgRd9vZ0fZg4sVYzTBjkkfvjIxDdSEB4Cn9rcJtYD6NnuQa9svn5F4JyT/c9hVihgPZ
+	 5Eb0tdvW9OOXyFfCxV6d0Y1KlEioA8valEFVBmRZSNfWisRvtE0zIfOAWctOp+47XcJDb
+	 ztY3omczzkLmZdO5Cn0eXLdefRx4w4YLqx9gX6Aew7uW7vUV2tJirwln+d7R4YB7hq2Ws
+	 en0RlJBQi2b89Vm+f+jNF2pb2trDwbC+Meq0SnFUaksrbOHR+CGSbbK2QjY3e0CM3ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417417;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z6Plb9fvPw+DWvkuQQP742r7Nil1vC3xs919LOC00Gs=;
-	b=CWujmGJazNa7E8ZAc7qF0Ukexml3ZSq+TOZpt6TsqPGui4Fb3gH3Z+rb+ecKvYaaHb9I
-	 sVZi0NDPn3NxOkXfU1JMKmatXWsmEiKNdMawLK+nU1FfZjwBZ1TTLTcGKV1e0pAdZAC2W
-	 X2d80vm3yLB6SMaoL2MNrfbSEW1BDSfy/n27UuvheanYcMA9Sza1Uf9NhyY2POdF8deDM
-	 BRAQSnI3U8G2Osx1agA6YO3U47Dyj5mX1uBIKELg+EU6X9w2pqGtu5y4kWtRwu7zKae8P
-	 mDNtlIMLkwhkzyCqPV4S+uWf83D99gYWLMwHv0RKytJtyD+2mvWz0Su7yeAxYpc8IEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418298;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8vzqIGfS+nYU3p9c6B70uBMTA4JTigky9suXR2XdArk=;
+	b=b5psq2+7Vs/k77y4nMmk7LiCsTpjlMeq9dBLHxZrF2RzEju1k3AFOTtBfprvAZdz9DvK
+	 u0MnglZdqsQL+FKvGjhN8AfvbQI6RCrP7iIsUWObpYBfYOe94zpxrSB9tNOt1frNsUyNF
+	 pswo72IxKH0htiziOdL399nVjFjDrIKxZnyFAVWu3M8o33JsxNH7JC1yIbvOeRbD0ZM6v
+	 HkG29k2uFd+Wa12nDA/V5DQBH9OZJ2clpzuy6izpm6/r40rsIW13ubNXuHhVQr9v1TuAE
+	 pJOy2+BFHIQz3zTMZz/uJzIiZ8jwJ4GQWco7Zyvgua4byN2jqzjCG1QeS6qWocCmRQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Tz6e5cSv;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta2Q+uxF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2AA606A320;
-	Wed, 16 Dec 2026 10:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2AA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7782606A320
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 10:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Tz6e5cSv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=z6Plb9fvPw+DWvkuQQP742r7Nil1vC3xs919LOC00Gs=; b=Tz6e5cSvqK7G0hkHhVuFi8lIVe
-	LQ+rLBh4ur/BFugtZv4iQ/8N0KpNJPY1RjlFM8PTDNz2jN7QOx8noM0oFMEdbwH4gFUaAfZLDKWe4
-	ZJAbil+Gdho1BmNEpKxMY3l83z/0VyQNCy1lf3mh8ztRcI5CiG5guc1eR01Xa1OQXqqDias4yLApZ
-	XYNFVvlQglkmUvi+123gdJAUjZytzwd+DfWJc5YkNl260OhogWXjioW/wT2Z+nkNllZAWaocE1mgv
-	ngck3il8UIdVwKH4AfYW5TGNn3qrDZqiFdssH45KkkasGB41qfeHS3JrpBYsctnBoXWxQpFk6Qx7b
-	MXS5f7kB0oXMY5sWpjHav3RT7LgeeLrkV7Mph/Cj+iwTHFTEC5rmA2+FLukSO/gAZhCOB/BZivKRC
-	igseRPEAReA11Sw44xACeS1uzkAi1+iD4CVZfZAvxjNdZvK0hgJt2TctdFOGUZ2zJM/h9x9OhxnVx
-	ME0Kak40gvfO75+moX5T4E5E;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdmKA-00000003Wwu-2qbv;
-	Wed, 16 Dec 2026 10:33:34 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 23/23] smb: client: pass MSG_WAITALL in cifs_readv_from_socket()
-Date: Wed, 16 Dec 2026 11:29:42 +0100
-Message-ID: <07e28305135c7c16c5be2dcac6da5a2971d443f7.1797416283.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797416283.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta2Q+uxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B43B1F01567;
+	Wed, 16 Dec 2026 10:51:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797418297;
+	bh=8vzqIGfS+nYU3p9c6B70uBMTA4JTigky9suXR2XdArk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Ta2Q+uxFNMNECmWHF4Kcv7Uuwk0SE1EGXsmjmVN6QtGX/f+z1BUA0j++S3yBdlAQM
+	 dKhEPoOeBZUw9ivbQQGveNyVLrTvCUdcEzp5o7N8CAiFMjwcF3tyVqDvQ4arTrxCV7
+	 vXHj3DRNyr+1vYX70vql1TVIlQsAR2yaQj6MVnfjPPc1ZEQyQ63Efb/cOR0dVwEw13
+	 BgnhokHxjqxq/zLfvZN/rUyR4AEcSs3yuanWikz5CspRjfJsgzrSntINRYWUrLYzk+
+	 y09lXdPP38TzVvCR/PHX42MxzL2QoG3g4GG3j++t3RQRSYjZdsC6em8K8/naSAfq/U
+	 n32YwK3JHErfw==
+Message-ID: <sashiko-outbox-272801@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 09/23] smb: client: wait for pending mids instead of
+ sleeping 46 seconds
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <fa8a36607d6934f37e8fd3bbadd8fa287f3dcbd6.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
+ <fa8a36607d6934f37e8fd3bbadd8fa287f3dcbd6.1797416283.git.metze@samba.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -75,57 +60,108 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 10:51:37 +0000
 
-The callers want the whole msg_data_left(), so let the socket wait
-for it instead of looping over short reads, e.g. when a large
-response arrives in many TCP segments.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] smb: client: lockless list_empty_careful() on pending_mid_q
+  during exit
+- [Low] smb: client: unmarked tcpStatus stores race with lockless
+  READ_ONCE()
+--
 
-The loop is still needed, as a short read is still possible on
-timeout or signal, or if the peer closes or resets the connection,
-which is when server_unresponsive() and the reconnect conditions are
-checked.
+commit c75f8fb82944bae2d815d470d2242b00087ace4b
+Author: Stefan Metzmacher <metze@samba.org>
 
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Jeff Layton <jlayton@kernel.org>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/connect.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+smb: client: wait for pending mids instead of sleeping 46 seconds
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 4b5d9b553044..5a6641966421 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1068,10 +1068,17 @@ cifs_readv_from_socket(struct TCP_Server_Info *server, struct msghdr *smb_msg)
- 			return -ECONNABORTED;
- 		}
- 
--		if (cifs_rdma_enabled(server))
-+		if (cifs_rdma_enabled(server)) {
- 			length = smbd_recv(server->smbd_conn, smb_msg);
--		else
--			length = sock_recvmsg(server->ssocket, smb_msg, 0);
-+		} else {
-+			/*
-+			 * MSG_WAITALL avoids extra rounds of this loop, a
-+			 * short read is still possible on timeout or signal,
-+			 * or if the peer closes or resets the connection.
-+			 */
-+			length = sock_recvmsg(server->ssocket, smb_msg,
-+					      MSG_WAITALL);
-+		}
- 
- 		spin_lock(&server->srv_lock);
- 		if (server->tcpStatus == CifsExiting) {
--- 
-2.43.0
+This commit replaces the fixed 46-second msleep() in clean_demultiplex_info=
+()
+with wait_event_timeout() on server->response_q for server->pending_mid_q to
+empty, waking it from mid removal paths when the server is exiting.
 
+> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+> index 22f4d256445d9..5653644aa2740 100644
+> --- a/fs/smb/client/connect.c
+> +++ b/fs/smb/client/connect.c
+
+[ ... ]
+
+> @@ -1211,7 +1209,9 @@ clean_demultiplex_info(struct TCP_Server_Info *serv=
+er)
+>  		 * response and going ahead and killing cifsd.
+>  		 */
+>  		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
+> -		msleep(46000);
+> +		wait_event_timeout(server->response_q,
+> +				   list_empty_careful(&server->pending_mid_q),
+> +				   46 * HZ);
+>  		/*
+>  		 * If threads still have not exited they are probably never
+>  		 * coming home not much else we can do but free the memory.
+
+[Severity: Low]
+Is lockless list_empty_careful() safe to use on server->pending_mid_q here?
+
+list_empty_careful() is only safe when list_del_init() is the sole
+concurrent mutation, but senders like smb2_get_mid_entry() still call
+list_add_tail() under server->mid_queue_lock while clean_demultiplex_info()
+waits.
+
+__list_add() and __list_del() also write pending_mid_q.prev with plain
+stores, racing with READ_ONCE(head->prev) in list_empty_careful() under
+KCSAN.
+
+Checking list_empty(&server->pending_mid_q) under server->mid_queue_lock
+in a helper would avoid both issues and drop the unconditional smp_mb() in
+cifs_wake_up_mid_queue_empty_locked() on every mid removal.
+
+[ ... ]
+
+> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+> index 3c5d67e12499b..558bb944cca86 100644
+> --- a/fs/smb/client/transport.c
+> +++ b/fs/smb/client/transport.c
+> @@ -120,6 +120,28 @@ void __release_mid(struct TCP_Server_Info *server, s=
+truct mid_q_entry *midEntry)
+>  	cifs_tcp_server_put(server);
+>  }
+> =20
+> +/*
+> + * clean_demultiplex_info() waits for the pending mids to
+> + * be removed once the server is exiting.
+> + */
+> +void
+> +cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
+> +{
+> +	lockdep_assert_held(&server->mid_queue_lock);
+> +
+> +	/*
+> +	 * Order the removal of the mid before reading tcpStatus,
+> +	 * clean_demultiplex_info() sets CifsExiting before it checks
+> +	 * pending_mid_q in wait_event_timeout(), which has the barrier
+> +	 * on its side, otherwise both may see the old values and it
+> +	 * would wait the full time.
+> +	 */
+> +	smp_mb();
+> +	if (READ_ONCE(server->tcpStatus) =3D=3D CifsExiting &&
+> +	    list_empty(&server->pending_mid_q))
+> +		wake_up_all(&server->response_q);
+> +}
+
+[Severity: Low]
+Does READ_ONCE(server->tcpStatus) race with unmarked writes to
+server->tcpStatus?
+
+cifs_wake_up_mid_queue_empty_locked() reads server->tcpStatus under
+server->mid_queue_lock, while writers such as clean_demultiplex_info() and
+cifs_put_tcp_session() update it under server->srv_lock with plain
+assignments.
+
+With no shared lock, pairing READ_ONCE() with plain stores causes a KCSAN
+data race.  Converting the server->tcpStatus stores to WRITE_ONCE() would
+close it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797416283.gi=
+t.metze@samba.org?part=3D9
