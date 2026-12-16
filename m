@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439908;
-	b=xOit+TxF8g15fJvyVtL6GVnza8pF5jiebmfhG1jxSY+pHiy5s/Kj5RrjfyyaD1hWO5Gk
-	 zRQgaPNDmpta+xS1qbGP5080iMb8/e+83B5sTUmNhc4TCRixorjVY+iH71JKx8pC8YS+d
-	 roE93I3uR/5T79SLLxxJRvqDkhHS/gAiTFSheiHbGPp0RQO7FNvtKmuGSU574wAKLrsWH
-	 yUOYoNhwh4S1DTPQf6ouNsy9bUd+Fl8QUjjetBL0U/VboHy08Ky4I1zs4J27X2s3sxRzX
-	 HpsciJNGhsGe6Qk+IhJDG/attrd17NPWGFtTqlWyKubqB9K2yCK7xMVt6DkJJdagd0Q==
+	t=1797442332;
+	b=4JeTMkPcWsufl2E7RG3U+PqxhqxeV1yWebNcC+jwZaGBczC3WgT0zA4JixSMsFIuq8Lv
+	 bc9sVNYUhiSPu9Gzj/j73nVXoD3wAEfrPIyIUHjx5mMShtYiRz123BCjzJg7YBzXA2E9t
+	 Rn4Khbs6NaHDr7FczLhL3VQsnRP2sZMHRjiC98C565rOhTPeqeCOJedx6W1kHOkN6p/Xa
+	 5ZovpgLFvzDGLVJfxi9OsNU+5Ufj8d9iF6D4JCVt6c3U7HCxLayRphKfz8rhxBYHHXGZy
+	 z4yYbSKslNjXX0axhhROZn1gZuimm3xCOaIvOBlAVFI9A96gq4Ll/vJGRO7TAy1iuwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GkiAlfecMsDhxpPzqOQbsZ4i8LxweHXfyrcQt7eH9ng=;
-	b=eS8zoLefaXYcEhxX7xtViKCZE9Yo9ctvZHUC3sOMD8pkCI/dlrIC0+We4eZdm9ntIbys
-	 b5Op2TPxj0gUf1/MbnLqLjWa7dVWi96So0+/tu1tWb3KVWU0GkuzVB6OwcEKCpx9cA+Lh
-	 OLcXN4JqHVSvnReIG7pDQ/nmQNAQzFZNCxp91/E0XZMatF/IXW3YJNs7t+kl/68Hk1U5q
-	 /F4qMnUy2X0COwPF/1V5tEfpJxuWD0/ueGsAI+mIPSznavIKoqOcRMwtEJmkUYuPNnqeX
-	 88CTQ+yjG3kZz2g+a47FPxr1TVGidZXXxWlLRIKQHHnmyUdpqMhem8kjBPJtvCCUNUg==
+	bh=WAO5DgJ+Mba/Y5GwmszZmimxG9HZY/5EGsBTaW839w4=;
+	b=Q6Ljsxt6JNvDc5Us/YLsWulOCAKs3X/4JhQNZGbMqArd4BsVUt5D8XGOEoF2CYd0llL0
+	 XhvHY0P1rQQrNfVhPbcLt8iVLdcfB/6wAfyg3DJJ03oolr5hoZnLLQJP5iRuU8iyM8BBR
+	 xF3ymRJn3r55ZTV6MDBj/SmUK2GgZ28GcI9UJscoZhiKCtKPLN2byOegTtNlDFUhCzvgb
+	 Xqrx8EKYL1u6SqqaRhjs6mvBYtFo9+YlA2x+FKVt3O0klUbYGLE8XeTlhvkUX+ztgmuWb
+	 bl9pNseYXh354Bh4tjE6+TJtEUN0UsxtvS2QEK3J8NiUvKSAh150TdyoegHx9XFrxhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7YT6KsT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rGZJHGed;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486B1606A320;
-	Wed, 16 Dec 2026 16:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F383E606A31D;
+	Wed, 16 Dec 2026 17:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7YT6KsT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4F31F00936;
-	Wed, 16 Dec 2026 16:51:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rGZJHGed
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DF4C1F00936;
+	Wed, 16 Dec 2026 17:32:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439908;
-	bh=GkiAlfecMsDhxpPzqOQbsZ4i8LxweHXfyrcQt7eH9ng=;
+	s=korg; t=1797442331;
+	bh=WAO5DgJ+Mba/Y5GwmszZmimxG9HZY/5EGsBTaW839w4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d7YT6KsTiu/3z2ocpXQ0A24IxBUukMYf+jbsjj/5aqcxGVa7T6dVxUe10OSTJIEZB
-	 Q6BDo5lW3qHG0MO5VKc+ncY7n5sYz+IMY4YpmQbsdyRW1e6pknDVE8S7wOe0QHae4K
-	 sk+lNIzUSPqr5bsS0o96Y8zKfNiGy+cHdTco0pBw=
+	b=rGZJHGedoy7OZoNLt6fkiwoRjwlAVTQwiI8n4fJuChaBQqJ/wJYlDgiBPnFiewKn5
+	 xA2wU0eNEh77P/mvP1Pmyl3Fx0ZZr/Woo51WkKprNWYuYkCUw3fwSWjzl3BpZ/00qn
+	 m7Ge/g7fw2lx8j29vXQ5aHvdp0dkvHmVyAZ5tDp4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -50,12 +50,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 6.18 864/986] smb: client: use a counter for the nonce of encrypted messages
-Date: Wed, 16 Dec 2026 15:52:03 +0100
-Message-ID: <20261216145349.632998782@linuxfoundation.org>
+Subject: [PATCH 6.12 742/747] smb: client: use a counter for the nonce of encrypted messages
+Date: Wed, 16 Dec 2026 15:53:32 +0100
+Message-ID: <20261216145325.144219267@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+References: <20261216145305.510565757@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -70,7 +70,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
@@ -118,7 +118,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/fs/smb/client/cifsglob.h
 +++ b/fs/smb/client/cifsglob.h
-@@ -1104,6 +1104,9 @@ struct cifs_ses {
+@@ -1069,6 +1069,9 @@ struct cifs_ses {
  	__u16 session_flags;
  	__u8 smb3signingkey[SMB3_SIGN_KEY_SIZE];
  	__u8 smb3encryptionkey[SMB3_ENC_DEC_KEY_SIZE];
@@ -130,7 +130,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  
 --- a/fs/smb/client/misc.c
 +++ b/fs/smb/client/misc.c
-@@ -84,6 +84,8 @@ sesInfoAlloc(void)
+@@ -83,6 +83,8 @@ sesInfoAlloc(void)
  		spin_lock_init(&ret_buf->iface_lock);
  		INIT_LIST_HEAD(&ret_buf->iface_list);
  		spin_lock_init(&ret_buf->chan_lock);
@@ -141,7 +141,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  }
 --- a/fs/smb/client/smb2ops.c
 +++ b/fs/smb/client/smb2ops.c
-@@ -4629,9 +4629,64 @@ smb2_dir_needs_close(struct cifsFileInfo
+@@ -4545,9 +4545,64 @@ smb2_dir_needs_close(struct cifsFileInfo
  	return !cfile->invalidHandle;
  }
  
@@ -209,7 +209,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  {
  	struct smb2_hdr *shdr =
  			(struct smb2_hdr *)old_rq->rq_iov[0].iov_base;
-@@ -4640,12 +4695,10 @@ fill_transform_hdr(struct smb2_transform
+@@ -4556,12 +4611,10 @@ fill_transform_hdr(struct smb2_transform
  	tr_hdr->ProtocolId = SMB2_TRANSFORM_PROTO_NUM;
  	tr_hdr->OriginalMessageSize = cpu_to_le32(orig_len);
  	tr_hdr->Flags = cpu_to_le16(0x01);
@@ -225,7 +225,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  }
  
  static void *smb2_aead_req_alloc(struct crypto_aead *tfm, const struct smb_rqst *rqst,
-@@ -4971,7 +5024,9 @@ smb3_init_transform_rq(struct TCP_Server
+@@ -4887,7 +4940,9 @@ smb3_init_transform_rq(struct TCP_Server
  	}
  
  	/* fill the 1st iov with a transform header */
