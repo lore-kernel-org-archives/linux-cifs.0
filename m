@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397346;
-	b=EvXwpNt6bZVGwhEdN0uuMFUkRFCZY4D6KpufiUkLbFpBRe0+kcWJrdtLA0aSwA2uj2cj
-	 i/limfVeOW0KHXmR5W3YPGSbvFKzwS27OLJN/neRWa1EDMhc9UIqo4JNfUyDQtQcsUf3W
-	 TZFcOvIivAUeV2I+GIhM8WPIPXHmhi+aKfLeWMhC4y4Gd2Hpb0miK390qy3CwAw01J+tl
-	 Z4RbACuu9Z41vs6atMZdxD91RXJV8sgsCPxBteADUwpk3aLUwDr7I+p/f1Lo0egNF+QEX
-	 W6pXfdWcgwcPmDDSjexrwm67k6teYCfRjsFsqeLyL0y9hnnlFGeHGyMDAeFRUAirP5w==
+	t=1797397420;
+	b=PPKDpRwNG/Q+q80+DOFcwUDh5tRSWVKDLKtk/JNmuxPvJG1QewkPgBX/tvfrG1dgSI1X
+	 OsOvY3jahuOa20MJBCQoO2co7QF9DPMxiYW+eQ30GMegs97+WRlRimdvdBxLgqaXKKF4d
+	 Ri8HMynAV1xBa18OnX4fInlLA4pmrpCD3+YjzIjAl0P63Qwwm4xPKe/t2GTekDQ3/8Ae/
+	 uzT/rNel0fGi6PxHJZamUCqRCzh6dwYGmHleU1aXNGLJK4UpBqv8hqKvoOXLAFzusMYd6
+	 Y5tD3OpCGnO0oGsR6i5LY6XIrCCyJnmX54rn1/dCJtAOUYwudmVANAIjlp2ecDugbtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397420;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QIKB+cJeFMT+OIKHZqMoTnbwJfrXysV5bRKQ8139dzM=;
-	b=5N7e5739le8UbFhsGLY7bILwnT31Agp13vybmcT5Kde6tPEKiGQJC1HTYDFdZGl8pfvH
-	 vCnjYqz1jXKsCMWI6/MkXF7dvrHe89P9uT1uNHGTG7AyKoOGPAtCFS6tPAlVnQmepNXVB
-	 wQV4RHvSCeSeAElEQud751BeiZm4ZSVOp2XRwmYIBdfdRt5o6sN7YofQvup2C8BMuQJju
-	 icnHTk551mF1vc3ZpWf2hYv9xXE8pPyKqrdAj3+3vBmBnVOZepHmOcIch/6FeUuG1y142
-	 JhMFnBmg/ttq1rEVMvnCRRruVus2u2axAZ1nkvu0hTwAcpt4mCuN5KBRZzrwJQwtOJw==
+	bh=MbLK+25FZ72TeZbQnf/vq3vSg/E/PcBW0EU8y0BXLSE=;
+	b=OowRA9sMYKoMGRcPDbxLCSjbsReGVpELucsuVB7YBbXZThGCbPbxqRib2oDIHlbpPOEC
+	 Q/LPNB63NGTQuE76Y5fPp1BXPVZDvaWILLbJL8cDPlcX1vCVEKaIYQnXzAhNRxdf8HMWy
+	 XyG7hMbsjrJ1GUA63rjNUqZJXMRJTlXBdthRm7Lr6JwSzXQ4VWHxkhAe6mUGdDNsZ4o11
+	 6KW/CVmblFmEw8J2Ut8yA64ZTUbFJZcL8n1xZRCK7xH8n+P1ExKUV/CJix3a9r4UK3nE5
+	 fsaVt7IprYXMGmQM/t+L3/25s4k8rxSD5s0i6oCGrzPzFtaJk+MyAFCF7sfdF6FDJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REN+5eW7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JweYA6Pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA96606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 05:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDE0606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 05:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REN+5eW7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581731F01562;
-	Wed, 16 Dec 2026 05:02:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JweYA6Pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F2F1F00936;
+	Wed, 16 Dec 2026 05:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397346;
-	bh=QIKB+cJeFMT+OIKHZqMoTnbwJfrXysV5bRKQ8139dzM=;
+	s=k20260515; t=1797397419;
+	bh=MbLK+25FZ72TeZbQnf/vq3vSg/E/PcBW0EU8y0BXLSE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=REN+5eW7IKoMCP3Ys0EVKVhHhwfs0GktUqDtRbLwG1qk0ijGj5JtyV0a8Uzhp8DqO
-	 rJr9BqpMUaiMyq9ohxy5/1pr7NBQfr7ZHaSvkxAOBRlDEj12w0x8+8Z6AQ5WE31IjR
-	 LAD58IosstKg81m5HaeAE2FlgCcaX/9P3iEczgja8Bhj5o7HmbqAzQr3SzXdlL4pPZ
-	 4+xfCL/nbSdG1CNWVC25xuwi3YPN7L/nMDAPflPvFcZXPedtVwEtjFruxvAlfzrJDL
-	 O8eGFjo49XCVLVD0okatTqvGNPk+PoJUbOv+WQvRGokI1vNNQQhi8yuLinPm19k/JN
-	 Jymh2AyCLCx1w==
-Message-ID: <sashiko-outbox-272127@kernel.org>
+	b=JweYA6PlM3Xk3bYJklrl3H6h7HYTkRfGqgkDM9wyyrVYQkZgjIRw27zocH202nanv
+	 JjTyx768BWcKk4AU66T/nagPF/4PuowAnmrvvacew5b0UJ8wO1BZqRGxNl12ZleigC
+	 +0vByWo5rTgJkoREv1oBY4kN3yFLcHKHkNvNPfeVnIQtmIz8JNiGyX1lPf0IW99t0M
+	 AQXaT3at1K7YI/nXu+yt9A2DRuhFgb+qqtv+U1kiQNHCXTsOO8Pe5AdImQusH6a8Wo
+	 7tSliyB8IGertRl8V0yb09AN/5/5lQx/08NMgNaH8TRxfkUReTjNwoq85eZLMn9TIy
+	 4r9VU7nuxU5ow==
+Message-ID: <sashiko-outbox-272128@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 23/29] smb: client: reuse inode leases when
- listing EAs
+Subject: Re: [RFC PATCH RESEND 26/29] smb: client: reject EA values that
+ cannot be sent
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044028.z5vnq-sgb8hKXU_UBx56Wl89JVMAXru9kwXgtDskQd8@z>
+In-Reply-To: <20261216044031.9T-ipajnkQ7R3oiJ0bFwLrf5_UCPFx_dPGDdfgtB4PA@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044028.z5vnq-sgb8hKXU_UBx56Wl89JVMAXru9kwXgtDskQd8@z>
+ <20261216044031.9T-ipajnkQ7R3oiJ0bFwLrf5_UCPFx_dPGDdfgtB4PA@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,70 +61,74 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:02:25 +0000
+Date: Wed, 16 Dec 2026 05:03:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] smb: client: missing retries/cur_sleep reset on EA non-lease
-  fallback
+- [High] smb: client: XATTR_POSIX bypasses DAC/capability checks for
+  system.* xattrs
 --
 
-commit 938469ce3c4820169fb8f79757e1943cb61c128c
+commit 29981afcd96568eb5fa35127edb47734ccdcdac4
 Author: Ze Tan <tanze@kylinos.cn>
 
-smb: client: reuse inode leases when listing EAs
+smb: client: reject EA values that cannot be sent
 
-This commit passes d_inode(direntry) to query_all_EAs() in
-cifs_listxattr() so that the temporary EA open can reuse an existing
-inode lease key.
+This commit rejects EA values larger than U16_MAX with -E2BIG, prevents
+empty non-removal setxattr requests from turning into deletions, and
+preserves DOS attribute and creation time aliases for OS/2 xattr names.
 
 > diff --git a/fs/smb/client/xattr.c b/fs/smb/client/xattr.c
-> index 48d1b58a50f69..77028cca11de0 100644
+> index a893fb6d292f7..daacc90ce5b0b 100644
 > --- a/fs/smb/client/xattr.c
 > +++ b/fs/smb/client/xattr.c
-> @@ -423,7 +423,8 @@ ssize_t cifs_listxattr(struct dentry *direntry, char =
-*data, size_t buf_size)
+
+[ ... ]
+
+> @@ -208,12 +203,18 @@ static int cifs_xattr_set(const struct xattr_handle=
+r *handler,
+>  			break;
+>  		}
+>  		fallthrough;
+> -	case XATTR_OS2:
+>  	case XATTR_POSIX:
 > =20
->  	if (pTcon->ses->server->ops->query_all_EAs)
->  		rc =3D pTcon->ses->server->ops->query_all_EAs(xid, pTcon,
-> -				full_path, NULL, data, buf_size, cifs_sb, NULL);
-> +				full_path, NULL, data, buf_size, cifs_sb,
-> +						      d_inode(direntry));
+>  		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NO_XATTR)
+>  			goto out;
+> =20
+> +		if (size > U16_MAX) {
+> +			rc =3D -E2BIG;
+> +			break;
+> +		}
+> +		if (size > MAX_EA_VALUE_SIZE || (value && !size))
+> +			break;
+> +
+>  		ea_name =3D cifs_xattr_wire_name(handler, name, pTcon,
+>  					       &allocated_name);
+>  		if (IS_ERR(ea_name)) {
 
-[Severity: Medium]
-Should smb2_query_info_compound() reset retries and cur_sleep to 0 on the
-retry_without_lease fallback?
+[Severity: High]
+Does the XATTR_POSIX path allow unprivileged users to read, modify, or
+delete arbitrary system.* xattrs without permission checks?
 
-Passing a non-NULL inode here activates the lease-reuse fallback added in
-commit "smb: client: reuse inode leases for EA opens":
+cifs_posix_xattr_handler (added in commit "smb: client: send
+namespace-qualified EAs") registers a catch-all empty prefix with
+XATTR_POSIX, so any system.* name not matched by a more specific handler
+routes into both cifs_xattr_set() and cifs_xattr_get().
 
-fs/smb/client/smb2ops.c:smb2_query_info_compound() {
-	...
-	if (retry_without_lease) {
-		inode =3D NULL;
-		goto replay_again;
-	}
-}
+xattr_permission() returns 0 for system.* names to delegate access control
+to the filesystem, and commoncap only checks capabilities for security.*.
+Neither cifs_xattr_set(), cifs_xattr_get(), nor cifs_xattr_wire_name()
+checks inode_permission(), capabilities, or a namespace allowlist.
 
-If the initial lease-reusing open hits a replayable error (-EAGAIN) and
-smb2_should_replay() bumps retries and cur_sleep, and the replayed CREATE
-is then rejected with STATUS_INVALID_PARAMETER, the non-lease fallback
-jumps to replay_again with stale retries and cur_sleep.
+On an SMB3.11 POSIX v2 mount without nouser_xattr, an unprivileged local
+user can read, overwrite, or remove system.* xattrs on any file, including
+root-owned mode 0000 files, using the mount's SMB credentials and updating
+the inode ctime.
 
-As a result, the fresh non-lease request sleeps unnecessarily via
-msleep(cur_sleep), inherits the depleted retries budget (failing with
--EAGAIN once retries reaches server->retrans), and spuriously sets
-oparms.replay and SMB2_FLAGS_REPLAY_OPERATION on untransmitted PDUs.
-
-Servers enforcing SMB3 replay semantics, such as ksmbd in
-smb_grant_oplock(), reject a CREATE marked with
-SMB2_FLAGS_REPLAY_OPERATION with STATUS_FILE_NOT_AVAILABLE while an
-existing lease break is pending.
-
-smb2_set_ea() has the same missing reset on its retry_without_lease path,
-unlike smb2_unlink() which resets both retries and cur_sleep to 0 before
-retrying without a lease.
+Restricting XATTR_POSIX to an explicit namespace allowlist or enforcing
+permission and capability checks for system.* names would close this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D23
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D26
