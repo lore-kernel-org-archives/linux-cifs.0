@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436462;
-	b=rnGz74zh7T6k2Li+wIucZ1bsc3xYdFLlvtvKAS8U5ePeEKtHeWgZrHc5Hx2SDlT0m9Kj
-	 XQa5x7ozw0khv5AytG3XVQAW52xZEzNG7qVu7kobjs4mPGTr3f9doI/4E83gaO9QfyUSr
-	 y6VnE3bz68JZkHbTeb3JxqlIAiWiXVZyTyLVBKzYxDOol2/cfC2xcoEaMHMpubeHgEPao
-	 1Dh8NYbnrMxBKMZ8/gxRTm2AOMMJVLD+1O3mZFSK1gA36pWgspnqCusErLonciu/nzE6z
-	 HsSwRrSj7pVlkkeOBHxwehI+D574JBMmV3n2B+XbBPydyUO/RCC7M4bmx7kZwUI+9lA==
+	t=1797436482;
+	b=hP24gt7AvCsY1bdMhzt4mNMJKsnh9XCVJu4BpAvx5z5xr5cE7pH9mUsb20jL+aPQSbYe
+	 uvQYI2KLU1HWS03edXv9rCXbSp8jWEedYANMngcXbO8qUDoKviDtdkXkse3Mze79vu7gX
+	 EyIAqgR/gKYqd0e0znoWggsANsTNDmdY9uBdkjiQxcyr1KXGPc/I9tqQOYJlAdJ9uf7Yo
+	 hOOIhwa8B+MDqZ82eXFsiW4lyt/z6+1FJhPBzMNjHQD4P0MKX+CyzTbu0KIt8jzuLE7u5
+	 QVHWaFUIAECINmLDNunJBpHjL5QuVEbUal5JX/9F5smeJnQYV1sTjwyq7FN392O1xgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yAegPqmSQPGygAY3K1CmdADC3sKHQ5DHsK/DIO7iVQw=;
-	b=DUWJzIjxgYquPVVSuEqHcE/WT5o+WVilmFp8cO2R3OPhervWHCNqAtqVJlhavlc4XwA2
-	 JeNiqeGUWHYOEi193YyPym3mLjNy2ugFddiKvQYnrJ45Wna4+85G2C+3rOt1/Tk5iFN1g
-	 PmGyr94PrH3WAyIQlPNvUNptINDaZrIlOEory4Jz+WUOtuSbqG603fBLbX9LQHYYESj5S
-	 9btwu2SljzcJla0zDd6nZN4eFp4akhDPS5HDdWdU00ua4R94rQ2EdpnplATrF3vHjVt+y
-	 lVAIoL+S7m2I8HvxA2RFoLnHC87SHfgGXU5DQ/oIUygzM8OQptHJxWB7E2Y47GXnStw==
+	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
+	b=cyusYMQSEEAKv6UDUO7ItaOzcYswEyiXDSovniyz5NhDRE8gSHjlXY2dm3GHsD+K1qI7
+	 4R/622w661t2jRdVTcpNdoMrOW7gjMcKci8EpLr1MBx2c5U33qWIjZlNDeGDh9dRkOPF+
+	 2EMagIRRLIeze3I16YamMAGdgZde4cIClgjUjgoytuma7KlDAVhb0t25bQemaxlkFfNQW
+	 zLPzPn8vbiZcLB+aB2ksJblm25VNdAJQ86qc9Jb/XXBjueMOpbnhgnbks1+6JCZ+H1+Tz
+	 xdLsc6cCDReRFR7ba9mAIXboHdPx1qneqPgzrh1X8YB4DEISEwq1UuBTV2v+BF17X6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RCIwHLe3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A79606A321;
-	Wed, 16 Dec 2026 15:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0184A606A324;
+	Wed, 16 Dec 2026 15:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RCIwHLe3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A011F00936;
-	Wed, 16 Dec 2026 15:54:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D6E1F00936;
+	Wed, 16 Dec 2026 15:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436461;
-	bh=yAegPqmSQPGygAY3K1CmdADC3sKHQ5DHsK/DIO7iVQw=;
+	s=korg; t=1797436481;
+	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RCIwHLe3NKK258fCDNNqFBty5f4OR7XjZBxMDzL3Z0QCmJTbLDDe2dlPoEMMOph8h
-	 LtQKWMO90qwSVkOoeHpwVgdK8iJYW35ee/VYJP8FOmPBPc7c+VyOjg27vw3ykdsuTU
-	 TmmOPJ+HvdDXdI6e/y5nNP36VxCuuySwmW7enzvA=
+	b=suq4lg1w8+93Kp/wEFZAgty6iH4s1Dj2B0vetbSHCeNIhDKdQP5LB7RDC15Pnm1Hj
+	 KzzXCtbTjYhWaF41Mk4dTrYB/f0pVlCc2V2jpGapBBvKx6xrAUkAG359uA8mcyzDl4
+	 BeGH2Vwjm4JELTnLsod62UJjIUGyUu0B/4LPawxA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,11 +46,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tom Talpey <tom@talpey.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
-	Sashiko <sashiko-bot@kernel.org>,
+	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1062/1124] smb: smbdirect: dont let MR work requests miss the QP drain
-Date: Wed, 16 Dec 2026 15:53:23 +0100
-Message-ID: <20261216145409.390936313@linuxfoundation.org>
+Subject: [PATCH 7.3 1064/1124] smb: smbdirect: dont warn about a status changed by a concurrent teardown
+Date: Wed, 16 Dec 2026 15:53:25 +0100
+Message-ID: <20261216145409.442613188@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -74,143 +74,140 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit 6fea946cc9b6c433003e6bdd0afcda49f15e3082 upstream.
+commit c6173c363f6cf1d61a2182593d7d02aeac5968bf upstream.
 
-smbdirect_connection_register_mr_io() and
-smbdirect_connection_deregister_mr_io() check sc->status under
-mr->mutex and then post IB_WR_REG_MR or IB_WR_LOCAL_INV.
-smbdirect_socket_destroy() changes the status and drains the QP
-without that mutex, it only waits for it later in
-smbdirect_connection_destroy_mr_list():
+syzbot reported this warning:
 
-CPU0                     CPU1
-register_mr_io()
-  mutex_lock(&mr->mutex)
-  status == CONNECTED
-                         smbdirect_socket_destroy()
-                           status = DISCONNECTED
-                           ib_drain_qp()
-                           destroy_mr_list()
-                             mutex_lock(&mr->mutex) [waits]
-  ib_post_send(REG_MR)
-  mutex_unlock(&mr->mutex)
-                             disable_locked(mr)
-                             mr->socket = NULL
-                             kref_put(&mr->kref)
-<send cq>
-mr_io_register_done()
-  schedule_cleanup(mr->socket == NULL)
+  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
+  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
+  Workqueue: rdma_cm cma_work_handler
+  Call Trace:
+   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
+   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
 
-The work request posted after the drain is flushed asynchronously, so
-its completion handler passes the NULL mr->socket to
-smbdirect_socket_schedule_cleanup(), and if the caller already dropped
-the last reference of the mr, the cqe is part of freed memory. The
-same happens with IB_WR_LOCAL_INV from
-smbdirect_connection_deregister_mr_io().
+The waiter in smbdirect_connection_wait_for_connected() was interrupted
+by a signal, so it called smbdirect_socket_schedule_cleanup(), which
+sets first_error and changes the status, without the handler lock of
+the rdma cm id, while smbdirect_connect_rdma_event_handler() was
+running.
 
-Take and release each mr->mutex in smbdirect_socket_destroy() after
-the status changed and before ib_drain_qp(), so a work request posted
-after a status check that still saw CONNECTED is posted before the
-drain, which then also runs its completion while the mr is still
-attached. Later callers see the new status under the mutex and don't
-post anything.
+SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
+the status, but there was nothing that made sure the first_error
+written before the status is also seen before it, the compiler could
+even reuse the value of the first_error check at the start of the
+event handler. So the handler saw first_error == 0 and the status
+changed by the teardown, which is not unexpected.
 
-Fixes: b0432201a11b ("smb: client: let destroy_mr_list() keep smbdirect_mr_io memory if registered")
-Fixes: de5ef8ec3c46 ("smb: smbdirect: introduce smbdirect_mr.c with client mr code")
+Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
+itself, smbdirect_socket_cleanup_work() write first_error with
+WRITE_ONCE() and order it before the status changes with smp_wmb() and
+__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
+checks first_error again, after smp_rmb(), if the status is not the
+expected one, so such a status change is handled like an error
+without a warning.
+
+Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-4461fbd8-a522-43ee-81d1-651432a55de9
+Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/internal.h |    2 ++
- fs/smb/smbdirect/mr.c       |   31 ++++++++++++++++++++++++++++++-
- fs/smb/smbdirect/socket.c   |   10 ++++++++++
- 3 files changed, 42 insertions(+), 1 deletion(-)
+ fs/smb/smbdirect/socket.c |   21 ++++++++++++++++++---
+ fs/smb/smbdirect/socket.h |   18 +++++++++++++++---
+ 2 files changed, 33 insertions(+), 6 deletions(-)
 
---- a/fs/smb/smbdirect/internal.h
-+++ b/fs/smb/smbdirect/internal.h
-@@ -136,6 +136,8 @@ void smbdirect_connection_invalidate_rke
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+ 		if (error)
+-			sc->first_error = error;
++			WRITE_ONCE(sc->first_error, error);
+ 		else
+-			sc->first_error = -ECONNABORTED;
++			WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
  
- int smbdirect_connection_create_mr_list(struct smbdirect_socket *sc);
+ 		/*
+@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
-+void smbdirect_connection_wait_mr_io_posts(struct smbdirect_socket *sc);
++	/*
++	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
++	 * may run concurrently without our locks, they need
++	 * to see first_error before the status changes below,
++	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
++	 */
++	smp_wmb();
 +
- void smbdirect_connection_destroy_mr_list(struct smbdirect_socket *sc);
+ 	if (was_first)
+ 		___smbdirect_log_generic(sc, func, line,
+ 			lvl,
+@@ -471,7 +479,7 @@ static void smbdirect_socket_cleanup_wor
+ 	 */
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+-		sc->first_error = -ECONNABORTED;
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
  
- int smbdirect_accept_connect_request(struct smbdirect_socket *sc,
---- a/fs/smb/smbdirect/mr.c
-+++ b/fs/smb/smbdirect/mr.c
-@@ -146,6 +146,33 @@ static void smbdirect_mr_io_free_locked(
- 	kfree(mr);
+ 		disable_work(&sc->connect.work);
+@@ -482,6 +490,13 @@ static void smbdirect_socket_cleanup_wor
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ 
++	/*
++	 * Like in __smbdirect_socket_schedule_cleanup(),
++	 * first_error needs to be seen before the status
++	 * changes below.
++	 */
++	smp_wmb();
++
+ 	if (was_first)
+ 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
+ 			"%s called with first_error==0\n",
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -692,14 +692,26 @@ static __always_inline void smbdirect_so
+ 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
  }
  
 +/*
-+ * smbdirect_connection_register_mr_io() and
-+ * smbdirect_connection_deregister_mr_io() check the status under
-+ * mr->mutex before they post IB_WR_REG_MR or IB_WR_LOCAL_INV.
-+ * smbdirect_socket_destroy() calls this once the status is no longer
-+ * CONNECTED and before ib_drain_qp(), so every work request posted
-+ * after a check that still saw CONNECTED is posted before the drain
-+ * and its completion runs while the mr is still attached to the
-+ * socket. Later callers see the new status and don't post anything.
-+ *
-+ * The list is only changed by smbdirect_connection_create_mr_list(),
-+ * from connect.work, which smbdirect_socket_destroy() already disabled
-+ * and waited for, and by smbdirect_connection_destroy_mr_list() after
-+ * us. Each mr on the list also holds a reference of the socket until
-+ * smbdirect_connection_destroy_mr_list(), so we can walk it without
-+ * sc->mr_io.all.lock and sleep on the mutexes.
++ * A concurrent __smbdirect_socket_schedule_cleanup() or
++ * smbdirect_socket_cleanup_work() sets first_error before it changes
++ * the status, so if the status is not the expected one, it may only
++ * have changed because of that, which is not unexpected. That's why
++ * first_error is checked again after smp_rmb().
 + */
-+void smbdirect_connection_wait_mr_io_posts(struct smbdirect_socket *sc)
-+{
-+	struct smbdirect_mr_io *mr;
-+
-+	list_for_each_entry(mr, &sc->mr_io.all.list, list) {
-+		mutex_lock(&mr->mutex);
-+		mutex_unlock(&mr->mutex);
-+	}
-+}
-+
- void smbdirect_connection_destroy_mr_list(struct smbdirect_socket *sc)
- {
- 	struct smbdirect_mr_io *mr, *tmp;
-@@ -363,7 +390,9 @@ smbdirect_connection_register_mr_io(stru
- 	 * smbdirect_connection_destroy_mr_list() (which runs before
- 	 * smbdirect_connection_destroy_qp() zeroes sc->ib.qp) blocks on
- 	 * this mutex, so the QP can't be destroyed under the
--	 * ib_post_send() below.
-+	 * ib_post_send() below. smbdirect_socket_destroy() also waits
-+	 * for this mutex before it drains the QP, see
-+	 * smbdirect_connection_wait_mr_io_posts().
- 	 *
- 	 * If the teardown already disabled this mr, it also detached it
- 	 * from the socket and dropped its reference, so we only drop
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -634,6 +634,16 @@ static void smbdirect_socket_destroy(str
- 		smbdirect_socket_wake_up_all(sc);
- 	}
- 
-+	/*
-+	 * An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
-+	 * that still saw SMBDIRECT_SOCKET_CONNECTED needs to be posted
-+	 * before the drain below, so that its completion runs while the
-+	 * mr is still attached to the socket. An earlier drain from the
-+	 * rdma cm event handler doesn't cover that, as such a post can
-+	 * still happen after it.
-+	 */
-+	smbdirect_connection_wait_mr_io_posts(sc);
-+
- 	if (sc->ib.qp) {
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 			"drain qp\n");
+ #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
+ 	bool __failed = false; \
+-	if (unlikely((__sc)->first_error)) { \
++	if (unlikely(READ_ONCE((__sc)->first_error))) { \
+ 		__failed = true; \
+ 		__error_cmd \
+-	} else if (unlikely((__sc)->status != (__expected_status))) { \
++	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
+ 		__failed = true; \
+-		__unexpected_cmd \
++		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
++		if (READ_ONCE((__sc)->first_error)) { \
++			__error_cmd \
++		} else { \
++			__unexpected_cmd \
++		} \
+ 	} \
+ 	__failed; \
+ })
 
 
