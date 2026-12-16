@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396706;
-	b=FCQ0Zukhih5tqFJnxeB5FxnEJrZpKiorc7TmVqwfNMvc7U+ebi6JpNDwhPfsOi+XGq9Z
-	 jVjhUFcACjvpDr6wjndrxiqqQhENZUeTL4N61xbK+/XxygWyH4HMFlKZJat+1vgb+7Jq8
-	 b4TSp7QVuJ8A5NWHUjn4GydpDLqhawEfJVdfZ1CzPiN8Wnu4zocdlN/JsrOliJVOnEyox
-	 AyB8lAvcASo1nizcwsx1/27h2kMAYvp9ad91KsKdlWGfJOdA5p80MGSAKo4tsfGvD0kX6
-	 GZtnGC9Pnb+oCVcmk8WwOdh6wsafW1U1/3BdF+jya//MCJThXEcO/Q1/DhCXaQA/zhA==
+	t=1797396757;
+	b=jqGN1OJlLyHAQL4iP3mVYJA7ICboRe+F97uxsC+NX5U7n29pIdkPeT6uD9B+bpBNfYVi
+	 ZLLte7PySbfllEw1TNhIRkz+J8gV4Lxd4PMgEEmDMVI6wxVfvlWFX/93GO07oKlvULvD+
+	 pbw6TJBJLAiuCDMUib+owkqDiz5sadaX3gwh7hlo0FFKM96BqgFKzaBdUCG1yl+jb6HqH
+	 7YGoiWsoKjQaWfmkcrnhGJEu7fUD1YFJNNB6sl8foj+ZGL4wo66hfryQYSL3w1/StVdM/
+	 N74POG8OiN1wjdZ/kIAyRJOd+nrCs/DDkpOfNXC2ydWl6sB75YEUxX+E4PDW8Ejf7TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396757;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EshyA/iwbNprtyEhc/xeAX8BwATfdWsJJEQbVmUmUCs=;
-	b=XzdeAWRjl8p9zBIOEMzgbKJXuizESrFBOqoBpkhAZEijQFDs9DDf5SITYjs41ExoXATU
-	 H4qAvL8hIdrCtQmq6hxcDiL1RKWXkz896TN36cgrcL0gdzdE+BBk6MqMdbhsUmO9/Aw8c
-	 k9c+Qnu8NDew342kbSYzUQFbmmJLckVOzFXWG2rQZJkXxqURZ6eGl+ttm30JvpB/tPmzt
-	 wZQq2t9cZopkMy6vG0epNKa2oW6U7pWnBDdVqR8rqJ/EsYztnmcxxFBgYpyTo+QCWTuum
-	 kRERy8aUq60Dvoy0x85IwfPnqzqlkcGLSggd1E+lepis7tEQNkgVVwo2OGcMTuJX2ug==
+	bh=bO6MEm+Qfhkt6GaxURvh5lvuk9ReMJ1sqsW1HCU6y9o=;
+	b=H+Obl9k9mJtrNTrv9i3k24EK/ptAu7nFiP5a28k8DKqxTppWliIksevEHWx2JOCE8gZE
+	 NI7TDcEcq9tksYBTa3CVT8QT4i36dza3wvrijhISK1JZHa9BviWlDDVdYNVWWKfpwUADw
+	 TApCf4zdJScAPqqvu/U60G6+KyiwR2znPDF2DBK5TpTDeCOfiROAzx1gbyhvACpeVsPS6
+	 GNUBy3egPumOyHH79X9Bo/AuEQa3KuIlfJhQNep7DVHQaLiqDtsK1hUmAh1hbNYf7NPDU
+	 vNfZU8sQZojTWNzlSd7rV1OrkS65Qtf1IRKmwWpmoF772AI87fBS4++ZtbtU1QIAO9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxxf0AdN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZi0pph6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9C9606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB1D606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxxf0AdN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173B91F00936;
-	Wed, 16 Dec 2026 04:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZi0pph6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9EB71F00936;
+	Wed, 16 Dec 2026 04:52:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797396706;
-	bh=EshyA/iwbNprtyEhc/xeAX8BwATfdWsJJEQbVmUmUCs=;
+	s=k20260515; t=1797396756;
+	bh=bO6MEm+Qfhkt6GaxURvh5lvuk9ReMJ1sqsW1HCU6y9o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vxxf0AdNxLl8zl5nSyqWWUwE1OjVrv3tHZV12wgeeAIdX2OeSHjGH6rR3EwhA28wf
-	 MgKmwUUQ59efo738lf8GuwejifIKLquN7suiyxV+BvrIELnvDdpe6UouW2M0/1fiIn
-	 WHJ7lN8GfGv2gCoUAKY2rDFvHeL2R8nxppoxCaPQogIJ2c3sw7Q2Ff1i8so+qy1Dtc
-	 r6lSEZsQoSJkfn5VyKrwC12j8hpn3KbmDjRlhmc1j8vG/J4XnxBCPtXst0iWVuJYF9
-	 cfQzTJX1Ryi97DNPr4+mUzz3Q0is7nVafuq7Q/gG+hYmnRC5CjV0pHHhx1kTbpQxxk
-	 abXFZ7kG8B1Vg==
-Message-ID: <sashiko-outbox-272106@kernel.org>
+	b=nZi0pph6RZEwwrJcUHKdOZYzEZcoNN6Ty7a3nOnr1oQ4n9wwDoRg0jmffydKgcqeU
+	 IsCeTzZ2v27srRd/31BLQO41OQIo0gYD1qjwiOOG2vYfDeBjkWUlIE7OevDBWY+guG
+	 +TnFoG7bL9xsSoOK9Gk93mckkNNVpNufss2IA6nhZpS8TImQJaDxUgTpERK3RJBSY0
+	 Ouk6VAJSCzPd2LHH0U5TmjLiBDKdRhTGYl1sUOfxR+YWvzp5vad4w6yM2TqkMDErrh
+	 KyPK4fnItjydkJoYJTI5n73pfgCte6eEuzQKHZVFXhOlishij+lN0iI2RgoksKYI//
+	 TiCq3wJoqHKYA==
+Message-ID: <sashiko-outbox-272107@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 12/29] ksmbd: restrict credentials for EA
- queries
+Subject: Re: [RFC PATCH RESEND 13/29] ksmbd: factor single EA response
+ encoding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044017.Tju59t8NS34fLzs4jBwfDeC-CPicu7G8mtDXVQaEeEs@z>
+In-Reply-To: <20261216044018.YxSREeWWyCdjO2d0jCsujokteCs7s7TnFztYmDB1HnI@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044017.Tju59t8NS34fLzs4jBwfDeC-CPicu7G8mtDXVQaEeEs@z>
+ <20261216044018.YxSREeWWyCdjO2d0jCsujokteCs7s7TnFztYmDB1HnI@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,60 +61,65 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:51:45 +0000
+Date: Wed, 16 Dec 2026 04:52:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ksmbd: smb2_get_ea() declares __free() as NULL and mixes with
-  goto cleanup
+- [Medium] ksmbd: smb2_append_ea() maps oversized xattr values to
+  -ENOSPC
 --
 
-commit f39e4f4cc80ded7d77c1aa9b297841b37cde3505
+commit 90596f525875023be944080e4e78c973a5ebab5a
 Author: Ze Tan <tanze@kylinos.cn>
 
-ksmbd: restrict credentials for EA queries
+ksmbd: factor single EA response encoding
 
-This commit applies the SMB user credential override to smb2_get_ea()
-before listing and reading extended attributes.
+This commit factors single EA encoding out of smb2_get_ea() into
+smb2_append_ea(), adding alignment padding only between complete records
+and mapping EA query errors through smb2_set_ea_err_status().
 
 > diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 22e71b77bf4d2..973d225f80834 100644
+> index 973d225f80834..694ff55a37fe7 100644
 > --- a/fs/smb/server/smb2pdu.c
 > +++ b/fs/smb/server/smb2pdu.c
-> @@ -7512,6 +7512,7 @@ static int smb2_get_ea(struct ksmbd_work *work, str=
-uct ksmbd_file *fp,
->  		       struct smb2_query_info_req *req,
->  		       struct smb2_query_info_rsp *rsp, void *rsp_org)
->  {
-> +	const struct cred *saved __free(ksmbd_ea_creds) =3D NULL;
->  	struct smb2_ea_info *eainfo, *prev_eainfo;
->  	char *name, *ptr, *xattr_list =3D NULL, *buf;
->  	int rc, name_len, value_len, xattr_list_len, idx;
-> @@ -7555,6 +7556,10 @@ static int smb2_get_ea(struct ksmbd_work *work, st=
-ruct ksmbd_file *fp,
->  	if (buf_free_len < 0)
->  		return -EINVAL;
-> =20
-> +	saved =3D ksmbd_ea_override_creds();
-> +	if (IS_ERR(saved))
-> +		return PTR_ERR(saved);
+
+[ ... ]
+
+> +static int smb2_append_ea(const struct path *path, char *xattr_name,
+> +			  const char *name, size_t name_len, bool allow_empty,
+> +			  struct smb2_ea_info *entry, size_t available)
+> +{
+> +	char *value __free(kfree) =3D NULL;
+> +	int value_len;
+> +	size_t len;
 > +
->  	rc =3D ksmbd_vfs_listxattr(path->dentry, &xattr_list);
->  	if (rc < 0) {
->  		rsp->hdr.Status =3D STATUS_INVALID_HANDLE;
+> +	value_len =3D ksmbd_vfs_getxattr(mnt_idmap(path->mnt), path->dentry,
+> +				      xattr_name, &value);
+> +	if (value_len < 0)
+> +		return value_len;
+> +	if (!value_len && !allow_empty)
+> +		return -ENODATA;
+> +
+> +	len =3D sizeof(*entry) + name_len + 1 + value_len;
+> +	if (value_len > U16_MAX || len > available)
+> +		return -ENOSPC;
 
-[Severity: Low]
-Could smb2_get_ea() avoid declaring saved with __free(ksmbd_ea_creds) =3D N=
-ULL
-at the top of the function and mixing __free() with the existing goto clean=
-up
-for xattr_list?
+[Severity: Medium]
+Should value_len > U16_MAX return a distinct error instead of -ENOSPC?
 
-All exits before ksmbd_ea_override_creds() are plain returns and all gotos
-come after it, so defining saved in one statement there gives the right
-scope.  Converting xattr_list to __free(kvfree) as well, or reverting creds
-at the out label, would avoid mixing the two cleanup styles.
+Linux permits xattr values up to XATTR_SIZE_MAX (65536 bytes), which
+exceeds the 16-bit EaValueLength field in struct smb2_ea_info.  No
+output buffer size can represent such an attribute.
+
+In smb2_get_ea(), -ENOSPC is handled as output buffer exhaustion, so a
+65536-byte xattr returns STATUS_BUFFER_OVERFLOW (truncating remaining
+EAs) if earlier records were encoded, or STATUS_BUFFER_TOO_SMALL if it
+is the first entry.
+
+Returning -E2BIG for value_len > U16_MAX and mapping it to
+STATUS_EA_TOO_LARGE in smb2_set_ea_err_status() would avoid misleading
+clients into retrying with a larger buffer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D12
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D13
