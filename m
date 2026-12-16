@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397541;
-	b=3gx4kbQXt5yKARldR5i6PBrMP0EyWncPUbAre1HSsPGPrgJPwgbNkLWCza0JaIfy+ojq
-	 xRE2KMf4JKS+7kxsefBiyRZjmPZQBYo/IexO9U29qcafPkjpxpTR7kHlCoYvY3ZeKlHEm
-	 uzeVnjeZbLIpItSdL/FXyRf5ljceYtc65E1K5O+ZaY2URGZGYcp/SPDdqPu+lTZPr89mK
-	 e6k1/KkEWKigcOxAoJU7TIWzfDzDssflQSA7ryEO41EI9JwrQk/MsIzQts2mI84+kliIW
-	 qZPzjc+p08woTXheG0cg75UueKNy/zf4jbdYraEZ3SDbShuwW3N1FSHMmnQG0lSP0IA==
+	t=1797397547;
+	b=gOGxtJig9W/Zcf/vKsHnkp/VF0I3NXKqESHkOWNxikNkMJMsjxsY3/g0xwPkAvQVD0Is
+	 4B1PTKMMFMBmDJgcvv/4bp28t1l8qGKb9hWMvaCpq/orRW1WIMMiat2NTkdMyqjoKOMv+
+	 yt4aBM/+GTxH13+cMhhDMoHQ10d/ldL4qf3UTbrMCJHGhFlvx/tUj6w/nvuC2byjNo3sW
+	 7VKB0ernJRrJMY6PYU97A3LeRcKD7IyaNbAp7xWfuzB0Rvw+9h6GNnel62WkBkJ42v4MM
+	 ZSE/NyeyyxWRPvuu/PZmM+vMXXzK/iEMFlkVHSnHfOVQ0UQw9M75L2/sOHDc5PSFhyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397547;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=btT4P6AgH2M/RT/7l3ObzWhJxdXg1HKrN5v8P/B0YOU=;
-	b=Ty0arj5x0kqnR+m4rbXk22IrVv+1RAeg1XpKtm614Ui64HHcBBCOfHYXpLQmWs2E6OQB
-	 dmevuxYdsqx73mKEsT/n73qeBN00Auo4g980BtbIwQaciBTZzGhqHPy2OqIFmWcuTyNPz
-	 pFNe6R3s1cWzorMv5Z9m0wFrhyrB7wN1H8wso6F4OZXI7FWbcMVcIuD3cPEVA+c6qH61w
-	 TLXddLm/odtcOnv7waNlk8EB/nfWA4yj2AEx2TSlysCPhKy3++2PWMEaSMsQacv547HVe
-	 swmJ0JV9JNy9rT+te2mKD93NcG2AwRYohJ+N2FOD+qHMzjMysPGhKklAH8/Ielz5tfA==
+	bh=wrVrURs1gt0yDeCbq7cI3CHxq65WY9mDAFerlGZa4DA=;
+	b=bivqbNGHq0bmQA/v+/kyhKnP5uNPYVGYlwVU5sAawXcjBft5jE9whQC8h9H6phwILDB/
+	 Pj8XLiaoW6heDGJ9lCvJmiRUAn7fuJ+/r6Kn3/5GJbFzwCLvUL6vCprcFLuI3Tfoedqf7
+	 0yS08JsEFLtzUA44l+bWXTpe2IS1Nhu0sZfa/Pdu8GD6D2DOXQItN0Fg752fpO0AheCId
+	 dy4JXwZZIySCk2fDmE/IaZ9wmLp2PwaGHrjgQiGL6oq2WFJ6XCWD9rzTSH7v7TUWdT632
+	 GhUAQsi3S6O1b7R/kNTHIAxPzoRG3e5KCQvGL67Zf1XHqWRol86OX7vd2SHlzIKy30Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGcwz+vo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYasiK5c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7310606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 05:05:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20092606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 05:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGcwz+vo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEF71F00936;
-	Wed, 16 Dec 2026 05:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYasiK5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954E21F00936;
+	Wed, 16 Dec 2026 05:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397540;
-	bh=btT4P6AgH2M/RT/7l3ObzWhJxdXg1HKrN5v8P/B0YOU=;
+	s=k20260515; t=1797397546;
+	bh=wrVrURs1gt0yDeCbq7cI3CHxq65WY9mDAFerlGZa4DA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bGcwz+vokTKtuoYj1ItzyodSEcWwoYd0jlHFnh6PkoUK0asNnmJbxVaTZDZCxEyze
-	 YSDHzMMbrV+wyIBKaSJ41T+l2cNl83dQSmik07/vwDYKyVMSyrq49iGHh2pR/1e0ZN
-	 SIrRcSu2fCT0ZeIRx7242T8IpbgJq0qFFyQ14PVCEos8ojpCIzlZ3qzBTnqz+RACaN
-	 gGm4c+q/nT1SMh0Z8zA01jeLOAYIhnHasyxedIsc7UuJeQ6Kin2LDPYvvXyGfNE3ee
-	 PRKgs9BH4iunF3XqfPFLDoJF2guwmCCkTn9o0ngWFhAVsvPulDJVClS+JaWMLRjatD
-	 EbNaHA5KRa79A==
-Message-ID: <sashiko-outbox-272131@kernel.org>
+	b=EYasiK5c/TaGxB26YscdWY1ykAnH/a4MhCax4/CwgQgIEqvC1SWcIzoYfxg+C1jvF
+	 w/0o1lRbZVDv9gOgqthFntB7iMXRBIQR+W1v8VHfAPD5MclWJ7ZVFwTx0t1NXxm4Vh
+	 ZLE7ypBUgv1rfJvDZmfnai63/81AaBQUSFGVrd1eenWBaJTJTkAw3ZefHC/GO+9Pht
+	 tiygx93HEj10NL+caW6QQKpmla7UlzzdaQhoaA2v787t3YqE0lAsgMIFaITvMkfMzV
+	 Fp6qBOH4KsG+zcTLBssdM5DPLUkTtaca2ol/SyyuRn5VwGOTdS3vlpf1wEV7rPo6oH
+	 Lf78ddMtBCgwQ==
+Message-ID: <sashiko-outbox-272132@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 28/29] smb: client: query named POSIX v2 EAs
- directly
+Subject: Re: [RFC PATCH RESEND 27/29] smb: client: parse namespace-qualified
+ EAs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044033.5FbjS3pFl7IaZf6NgX-SUmOO5DsoQRMSmeJOhxtKS5k@z>
+In-Reply-To: <20261216044032.lgILZCk-d3QXIIKLQRVWZAnTal2axuYDaoJt4Od1dK0@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044033.5FbjS3pFl7IaZf6NgX-SUmOO5DsoQRMSmeJOhxtKS5k@z>
+ <20261216044032.lgILZCk-d3QXIIKLQRVWZAnTal2axuYDaoJt4Od1dK0@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,75 +61,88 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:05:40 +0000
+Date: Wed, 16 Dec 2026 05:05:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] smb: client: cifs_posix_xattr_handler bypasses DAC and
-  capability checks for system xattrs
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] smb: client: missing permission checks for system.* xattrs
+- [Low] smb: client: unmarked read of posix_ext_version in
+  smb2_query_eas()
 --
 
-commit f95b516deb42b7a88b735213a7e01ae32c446cde
+commit 29676b5552d0df556b75aeff10c64fb36a455837
 Author: Ze Tan <tanze@kylinos.cn>
 
-smb: client: query named POSIX v2 EAs directly
+smb: client: parse namespace-qualified EAs
 
-This commit supplies a FILE_GET_EA_INFORMATION input buffer in
-smb2_query_eas() for named POSIX v2 EA queries instead of enumerating all
-EAs and matching on the client.
+This commit updates SMB2 EA response parsing on POSIX v2 mounts to
+preserve namespace-qualified EA names, validate them with
+cifs_valid_posix_ea_name(), and filter trusted.* names from listxattr
+results for unprivileged callers.
 
 > diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-> index 3a4bb971c9fa9..942664a6bc29e 100644
+> index bb6dbda8396e9..3a4bb971c9fa9 100644
 > --- a/fs/smb/client/smb2ops.c
 > +++ b/fs/smb/client/smb2ops.c
-> @@ -1205,6 +1205,26 @@ smb2_query_eas(const unsigned int xid, struct cifs=
+
+[ ... ]
+
+> @@ -1221,7 +1236,10 @@ smb2_query_eas(const unsigned int xid, struct cifs=
 _tcon *tcon,
->  	int buftype =3D CIFS_NO_BUFFER;
->  	struct smb2_query_info_rsp *rsp;
->  	struct smb2_file_full_ea_info *info =3D NULL;
-> +	struct smb2_file_get_ea_info *get_ea =3D NULL;
-> +	size_t input_len =3D 0;
-> +	bool namespaced =3D tcon->posix_extensions &&
-> +		tcon->ses->server->posix_ext_version >=3D SMB2_POSIX_VERSION_2;
-> +
-> +	/* Older servers may return only the first prefix match. */
-> +	if (ea_name && namespaced) {
-> +		size_t name_len =3D strlen(ea_name);
-> +
-> +		if (name_len > U8_MAX)
-> +			return -EINVAL;
-> +
-> +		input_len =3D sizeof(*get_ea) + name_len + 1;
-> +		get_ea =3D kzalloc(input_len, GFP_KERNEL);
-> +		if (!get_ea)
-> +			return -ENOMEM;
-> +
-> +		get_ea->ea_name_length =3D name_len;
-> +		memcpy(get_ea->ea_name, ea_name, name_len);
-> +	}
+>  	info =3D (struct smb2_file_full_ea_info *)(
+>  			le16_to_cpu(rsp->OutputBufferOffset) + (char *)rsp);
+>  	rc =3D move_smb2_ea_to_cifs(ea_data, buf_size, info,
+> -			le32_to_cpu(rsp->OutputBufferLength), ea_name);
+> +			le32_to_cpu(rsp->OutputBufferLength), ea_name,
+> +			tcon->posix_extensions &&
+> +			tcon->ses->server->posix_ext_version >=3D
+> +				SMB2_POSIX_VERSION_2);
+
+[Severity: Low]
+Should this read tcon->ses->server->posix_ext_version with READ_ONCE()?
+
+SMB2_negotiate() writes WRITE_ONCE(server->posix_ext_version,
+posix_version) on every successful reconnect without a lock shared with
+smb2_query_eas(), so a concurrent reconnect causes a KCSAN data race
+here.  Other lockless readers such as assemble_neg_contexts() pair with
+that store using READ_ONCE().
+
+[ ... ]
+
+> diff --git a/fs/smb/client/xattr.c b/fs/smb/client/xattr.c
+> index daacc90ce5b0b..dd2289169b823 100644
+> --- a/fs/smb/client/xattr.c
+> +++ b/fs/smb/client/xattr.c
+> @@ -40,7 +40,7 @@ enum { XATTR_USER, XATTR_CIFS_ACL, XATTR_ACL_ACCESS, XA=
+TTR_ACL_DEFAULT,
+>  	XATTR_CIFS_NTSD_SACL, XATTR_CIFS_NTSD_OWNER,
+>  	XATTR_CIFS_NTSD, XATTR_CIFS_NTSD_FULL, XATTR_OS2, XATTR_POSIX };
+> =20
+> -static bool cifs_valid_posix_ea_name(const char *name, size_t name_len)
+> +bool cifs_valid_posix_ea_name(const char *name, size_t name_len)
+>  {
+>  	const char *separator;
+>  	size_t offset =3D 0;
 
 [Severity: High]
-Can this forward unchecked system.* xattr names from unprivileged local
-users directly to the server?
+Can an unprivileged local user read or modify arbitrary system.* xattrs
+on files they do not own?
 
-In fs/xattr.c:xattr_permission(), the VFS returns 0 for system.* without
-calling inode_permission() or checking CAP_SYS_ADMIN, leaving access
-control to the filesystem handler.
+cifs_valid_posix_ea_name() accepts arbitrary system.* names, and the
+catch-all cifs_posix_xattr_handler (added in commit "smb: client: send
+namespace-qualified EAs") forwards them in cifs_xattr_get() and
+cifs_xattr_set() without any permission or capability check.
 
-Commit "smb: client: send namespace-qualified EAs" added the catch-all
-cifs_posix_xattr_handler (.prefix =3D "") in fs/smb/client/xattr.c, and
-neither cifs_xattr_get() nor cifs_xattr_set() rejects system.* or checks
-permissions before calling smb2_query_eas() or smb2_set_ea().
+In the VFS, xattr_permission() returns 0 immediately for system.* and
+leaves authorization to the filesystem handler, while
+cap_inode_setxattr() and cap_inode_removexattr() only require
+CAP_SYS_ADMIN for security.*.
 
-On a shared-credential POSIX v2 mount, an unprivileged user without file
-permissions can read, set, or remove backing-filesystem system.* xattrs on
-arbitrary files.  Packing ea_name into FILE_GET_EA_INFORMATION here routes
-those reads straight to ksmbd_vfs_getxattr() without listxattr filtering.
-
-Should XATTR_POSIX reject unhandled system.* names in
-cifs_xattr_wire_name(), or enforce inode_permission() and CAP_SYS_ADMIN
-checks before forwarding them?
+On a POSIX v2 mount using privileged SMB credentials, an unprivileged
+user can therefore get, set, or remove non-POSIX-ACL system.*
+attributes (such as system.nfs4_acl or system.ntfs_security) on
+root-owned files and update their ctime.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D28
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D27
