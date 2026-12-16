@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797394935;
-	b=qSHiVoYcInro/i6iLBjeOdQGjxmvYQOqAuJJpy96nXlzR6GtddDx2sekU2rvysWHTo+O
-	 6ZcJ++vvF+/8qWjCso9h+MZV8dKml99pvi9gfa1PH0YyaIIyCi67rtEjPOyeyUcaw0994
-	 aPm74LBlfIxB+3XLFomR1vu/Kf/L6NisZ3xFGmJbyE9hU8yeiw8SXmZ9F+2hTdHP3o1u3
-	 B/ujy7b2hpl/6GpbCsnKqlAWShibNVN2y5/hgqcpfl3xgy1F95qthvgn1orPIiuWKiTd3
-	 sP7CuS//KQu8I5IurrMiw14hYS99ZhiEDEj5bxLk7OMoju3twhTzC6IMuiVpSiPpEPg==
+	t=1797394937;
+	b=AIbAxZqsJaMhp7ag/jAD9m+AnW7XIfsxiaATGL9m+N9qd3OtOvJoCKT2KowNcChf5sPU
+	 V5bxNYvMSDjArRo4vHvq3TfarJo82yOkBt0oKHX+cShk6qF84D5R5jHInYEmjTdE4ApN0
+	 9/CLVkAk/fDbJQuIvEsxgE5FlErBFFzKcOPT0iN9DmA7OeRCIAvcHrFaidThQqnfbB6Yp
+	 EHtedVja/ipWJhUw5Xs3ITGmTMjNmJT1u3Mey6GPD1eytwRKAbI4wcvUl1y2dG8xxOI7L
+	 YaDFxLLJEl6Ikoh4rO6PO11VRlRRmNwoAFpaUa3JF/2CnSLvmV8DBqFTgfB+ezdW5gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797394935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394937;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=y57qgCMprn9WH2bRgpDyVrQrWp2FJ9eeUshhX8XDHtQ=;
-	b=BBVKWv52nYJ6ivUu+N1bIrPFDooPcb2DRckYMTEiSRxJ09Vs4yKUD/+o4bgGaePcuJJn
-	 1MaTIpJHo5wTMeEuOWIkUsLGMGSqH1qg+ftltNNCZPVfXCD6pRHnAeouq+9Yvt7Zquly3
-	 6ma80ie96PL6r1720vlWiEY8Z/E6GirgFXRAzyrq2Tnvn+F04dDFBgbV4W1VU+7y8Ije5
-	 yMiwkzsYk+hYYpY0KuCr2RperSPZOThaoc6teJNNdR/MPZeDPfZfhTSdZW3JK+Pyq5SV4
-	 +uz+aviuNVKkUq0a2UKrLjyVGuwLhLA95YwfTqsbQMsIL5Hoz/o2TemBUX2yx5Lplkw==
+	bh=lOzhQmWlDrnlcQV2O/3d1zzPJ45cdFRwyXLv1n21+50=;
+	b=ifwB5LB+SYerjLhhmil/CHHzyrTfQqPUUxfc/3QzrLOJUuPqLYutIUGKG19JSEWes4Dt
+	 a+lBOoqKy68+RehtktTBWt4V8llHxhC7YWZjxJUOGM4mSki1VtcSFtL8KcVlWy94NgRG8
+	 lA7drJUv8z/73Sy25ii8PCrYa+3Y/l+0zej/N5gRkaY/xrRdeFRqaHPX5kWdAT9FF7/nR
+	 XOfXyPxvJImgsJsyossNIszoLrthUBXfPVtPPrxTt0bILnpx73+1HopPHYnb3VJ7nrqUg
+	 KRoUA4GL0OGv+H9Huf8HQIdOmNPwgJyubdZMh8ZeXa+AKs2AdxzsNE4nFk1oWu/R8Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chenxiaosong.com;
 	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=T6ANRaPg;
-	arc=none smtp.remote-ip=95.215.58.85
-Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=I00Ngsgp;
+	arc=none smtp.remote-ip=91.218.175.235
+Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F21606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F21606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C98606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=T6ANRaPg
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=I00Ngsgp
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pPi4N73baqjhsNpFji+FppJ0HKlaO53p8rB4Ft3E2lg=;
+DKIM-Signature: a=rsa-sha256; bh=x5yBBEbQR+i7orx7PWXlVhRXrHkERvk3fa/CyP1c5+k=;
  c=simple/simple; d=chenxiaosong.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797394932; v=1; x=1797999732;
- b=T6ANRaPgam4QYMX2XdBO5LS+BfEZLnW+z9d+sn5z1KZu4rE16KaNG9MgHwhzWYsOd1KwWvBq
- tMw91ILUEUFtuk8b8lbNX9pvhYSTpBnWVjMahVknofl4qKH5KFiTBA0xcqZzy1pNB38Cb8yVpHU
- coBJTFbHg2x0y4EVTJQInXF3z8EI8PVPiOA8hYPnwODe0iB21XZfx7BzxlZhNsaQ86ZpRznzpuD
- naKhf6Q+NtOqGpvcRJkefeSMrcgnW+S79t04dUm84Xe1bz4qYrXHiUFgyxEpHeUa5nh3kqFsGpi
- BuM2fzLzdYrrw80auiqsR7LB9drw77aFzmtZuOFqf7/Zg==
+ t=1797394935; v=1; x=1797999735;
+ b=I00NgsgpgBumafvN240Jm+Hjuc7gPhaoI9gpHFCkTWt2ON30IO1y0IBL9WlCpA/By0x6x/Vc
+ ogrP4o2fZWRuIgQ44xjvQgpSjyPZeq+REcegmBMw0thAQtREnYqonlLdJWkfAkB9CrxTzJMB7X/
+ 5HufR6+OS1g6hyAL17yV7h0/xLLPR3pnOPKhqUpsIUnmKE3r+G5T/rvDUeOQvAR9ASmGulKCKb/
+ wwxcxmkS53spPyUj2QWaVaE83DQS5xJr36m/8M4HN/IQ1Z8VWeV+Wgo/C7frL8R02PzZI64nUSs
+ +rmAAPPzpOgN0dj0Mwp8MSSENWYwyxs3jVxKCTCkQrnGQ==
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 29f1e86c987f2782;
-	Wed, 16 Dec 2026 04:22:11 +0000
-X-Mizu-Trace-ID: 29f1e86c987f2782
+Received: by smtp.migadu.com with ESMTPS id c5c8230a36b0241f;
+	Wed, 16 Dec 2026 04:22:14 +0000
+X-Mizu-Trace-ID: c5c8230a36b0241f
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 To: linkinjeon@kernel.org,
@@ -62,9 +62,9 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	chenxiaosong@chenxiaosong.com,
 	Ze Tan <tanze@kylinos.cn>
-Subject: [RFC PATCH 21/29] smb: client: reuse inode leases for EA opens
-Date: Wed, 16 Dec 2026 04:21:49 +0000
-Message-ID: <ed0b7cf092c3316a01915c3a3fe43cea2178aeb0.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH 22/29] smb: client: negotiate POSIX extension versions
+Date: Wed, 16 Dec 2026 04:21:50 +0000
+Message-ID: <a090b042a74849bca9ed0ba01728d60cb72d93fc.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -81,362 +81,419 @@ Content-Transfer-Encoding: 8bit
 
 From: Ze Tan <tanze@kylinos.cn>
 
-Pass the optional inode to EA operations and request its lease key on
-temporary POSIX opens. A server can reject the key on a hard link to
-the same inode. Retry once without the key only when the failed CREATE
-returned STATUS_INVALID_PARAMETER.
+Offer v1 and v2 in SMB3.1.1 NEGOTIATE and validate the server selection.
+Some servers only accept a single v1 tag. When the dual-tag request
+gets STATUS_INVALID_PARAMETER, wait for a fresh transport and retry
+once with v1. Match the primary channel's version on secondary channels
+and preserve the format of EA traffic across reconnects.
 
-With the full series, enable leases and use a POSIX mount with
-serverino. Keep the first path open while accessing its hard link.
+With the full series, mount a share on a fresh connection.
 
-  $ touch ea-test
-  $ ln ea-test ea-link
-  $ exec 3<>ea-test
-  $ setfattr -n user.review -v hello ea-link
-  $ getfattr -n user.review ea-link
-  $ exec 3>&-
+  $ opts=vers=3.1.1,posix,nosharesock,credentials=/path/to/creds
+  $ mount -t cifs //server/TEST /mnt/test -o "$opts"
+  $ grep 'posix=' /proc/fs/cifs/DebugData
+  $ umount /mnt/test
 
-Expect hello. If the server rejects the reused key on CREATE,
-check for a single retry without a lease in the SMB trace.
+Expect posix=2 with a v2 server. Repeat with an older ksmbd
+rejecting the two-tag offer. Expect one retry over a new connection
+and posix=1.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/client/cifsglob.h  |  4 +--
- fs/smb/client/cifssmb.c   |  6 ++--
- fs/smb/client/inode.c     |  2 +-
- fs/smb/client/smb1ops.c   |  4 +--
- fs/smb/client/smb1proto.h |  5 ++--
- fs/smb/client/smb2ops.c   | 59 ++++++++++++++++++++++++++++++++++-----
- fs/smb/client/smb2proto.h |  3 +-
- fs/smb/client/xattr.c     |  6 ++--
- 8 files changed, 68 insertions(+), 21 deletions(-)
+ fs/smb/client/cifs_debug.c |   4 +-
+ fs/smb/client/cifsglob.h   |   4 +-
+ fs/smb/client/connect.c    |  18 ++++-
+ fs/smb/client/smb1ops.c    |   2 +-
+ fs/smb/client/smb2ops.c    |   4 +-
+ fs/smb/client/smb2pdu.c    | 133 ++++++++++++++++++++++++++-----------
+ fs/smb/client/smb2proto.h  |   2 +-
+ 7 files changed, 116 insertions(+), 51 deletions(-)
 
+diff --git a/fs/smb/client/cifs_debug.c b/fs/smb/client/cifs_debug.c
+index 577f0ddede90..36e53c773eef 100644
+--- a/fs/smb/client/cifs_debug.c
++++ b/fs/smb/client/cifs_debug.c
+@@ -521,8 +521,8 @@ static int cifs_debug_data_proc_show(struct seq_file *m, void *v)
+ 			server->dialect);
+ 		if (server->sign)
+ 			seq_printf(m, " signed");
+-		if (server->posix_ext_supported)
+-			seq_printf(m, " posix");
++		if (server->posix_ext_version)
++			seq_printf(m, " posix=%u", server->posix_ext_version);
+ 		if (server->nosharesock)
+ 			seq_printf(m, " nosharesock");
+ 
 diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 3bfa9b1bacf5..b537f8454c4e 100644
+index b537f8454c4e..c658699e636f 100644
 --- a/fs/smb/client/cifsglob.h
 +++ b/fs/smb/client/cifsglob.h
-@@ -571,10 +571,10 @@ struct smb_version_operations {
- 	int (*validate_negotiate)(const unsigned int, struct cifs_tcon *);
- 	ssize_t (*query_all_EAs)(const unsigned int, struct cifs_tcon *,
- 			const unsigned char *, const unsigned char *, char *,
--			size_t, struct cifs_sb_info *);
-+			size_t, struct cifs_sb_info *, struct inode *);
- 	int (*set_EA)(const unsigned int, struct cifs_tcon *, const char *,
- 			const char *, const void *, const __u16,
--			struct cifs_sb_info *);
-+			struct cifs_sb_info *, struct inode *);
- 	struct smb_ntsd * (*get_acl)(struct cifs_sb_info *cifssb, struct inode *ino,
- 			const char *patch, u32 *plen, u32 info);
- 	struct smb_ntsd * (*get_acl_by_fid)(struct cifs_sb_info *cifssmb,
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index 3905e76a2f64..2398ad78e541 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3176,7 +3176,7 @@ struct inode *cifs_create_reparse_inode(struct cifs_open_info_data *data,
- 					  &ea->ea_data[0],
- 					  &ea->ea_data[ea->ea_name_length+1],
- 					  le16_to_cpu(ea->ea_value_length),
--					  cifs_sb);
-+					  cifs_sb, NULL);
- 			if (rc)
- 				goto out_close;
- 			if (le32_to_cpu(ea->next_entry_offset) == 0)
-@@ -6219,7 +6219,7 @@ ssize_t
- CIFSSMBQAllEAs(const unsigned int xid, struct cifs_tcon *tcon,
- 		const unsigned char *searchName, const unsigned char *ea_name,
- 		char *EAData, size_t buf_size,
--		struct cifs_sb_info *cifs_sb)
-+		struct cifs_sb_info *cifs_sb, struct inode *inode)
- {
- 		/* BB assumes one setup word */
- 	TRANSACTION2_QPI_REQ *pSMB = NULL;
-@@ -6421,7 +6421,7 @@ CIFSSMBQAllEAs(const unsigned int xid, struct cifs_tcon *tcon,
- int CIFSSMBSetEA(const unsigned int xid, struct cifs_tcon *tcon,
- 		 const char *fileName, const char *ea_name,
- 		 const void *ea_value, const __u16 ea_value_len,
--		 struct cifs_sb_info *cifs_sb)
-+		 struct cifs_sb_info *cifs_sb, struct inode *inode)
- {
- 	struct smb_com_transaction2_spi_req *pSMB = NULL;
- 	struct smb_com_transaction2_spi_rsp *pSMBr = NULL;
-diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-index 70f3a86014a5..de395c8564d1 100644
---- a/fs/smb/client/inode.c
-+++ b/fs/smb/client/inode.c
-@@ -748,7 +748,7 @@ static int cifs_sfu_mode(struct cifs_fattr *fattr, const unsigned char *path,
+@@ -367,7 +367,7 @@ struct smb_version_operations {
+ 	/* negotiate to the server */
+ 	int (*negotiate)(const unsigned int xid,
+ 			 struct cifs_ses *ses,
+-			 struct TCP_Server_Info *server);
++			 struct TCP_Server_Info *server, bool *posix_v1_only);
+ 	/* set negotiated write size */
+ 	unsigned int (*negotiate_wsize)(struct cifs_tcon *tcon, struct smb3_fs_context *ctx);
+ 	/* set negotiated read size */
+@@ -798,7 +798,7 @@ struct TCP_Server_Info {
+ 	__le16	cipher_type;
+ 	 /* save initial negprot hash */
+ 	__u8	preauth_sha_hash[SMB2_PREAUTH_HASH_SIZE];
+-	bool	posix_ext_supported;
++	u8	posix_ext_version;
+ 	struct delayed_work reconnect; /* reconnect workqueue job */
+ 	struct mutex reconnect_mutex; /* prevent simultaneous reconnects */
+ 	bool need_sock_shutdown; /* shutdown socket when need to reconnect */
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index b56b9022d120..1e4f5d8644af 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -2852,7 +2852,7 @@ cifs_get_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx, bool unlinked)
+ 	}
  
- 	rc = tcon->ses->server->ops->query_all_EAs(xid, tcon, path,
- 			"SETFILEBITS", ea_value, 4 /* size of buf */,
--			cifs_sb);
-+			cifs_sb, NULL);
- 	cifs_put_tlink(tlink);
- 	if (rc < 0)
- 		return (int)rc;
+ 	if (ctx->linux_ext) {
+-		if (ses->server->posix_ext_supported) {
++		if (ses->server->posix_ext_version) {
+ 			tcon->posix_extensions = true;
+ 			pr_warn_once("SMB3.11 POSIX Extensions are experimental\n");
+ 		} else if ((ses->server->vals->protocol_id == SMB311_PROT_ID) ||
+@@ -4102,7 +4102,7 @@ int
+ cifs_negotiate_protocol(const unsigned int xid, struct cifs_ses *ses,
+ 			struct TCP_Server_Info *server)
+ {
+-	bool in_retry = false;
++	bool in_retry = false, posix_v1_only = false;
+ 	int rc = 0;
+ 
+ 	if (!server->ops->need_neg || !server->ops->negotiate)
+@@ -4128,7 +4128,19 @@ cifs_negotiate_protocol(const unsigned int xid, struct cifs_ses *ses,
+ 	server->neg_start = jiffies;
+ 	spin_unlock(&server->srv_lock);
+ 
+-	rc = server->ops->negotiate(xid, ses, server);
++	rc = server->ops->negotiate(xid, ses, server, &posix_v1_only);
++	if (rc == -EAGAIN && posix_v1_only && !in_retry) {
++		/* Let the demultiplex thread reconnect before repeating NEGOTIATE. */
++		if (!cifs_tcp_ses_needs_reconnect(server, 1))
++			return -EHOSTDOWN;
++		rc = wait_event_killable_timeout(server->response_q,
++			READ_ONCE(server->tcpStatus) != CifsNeedReconnect, 10 * HZ);
++		if (rc <= 0)
++			return rc ?: -EHOSTDOWN;
++
++		in_retry = true;
++		goto retry;
++	}
+ 	if (rc == -EAGAIN) {
+ 		/* Allow one retry attempt */
+ 		if (!in_retry) {
 diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
-index c0d0eb0cdd2c..2c5c5965c2d9 100644
+index 2c5c5965c2d9..2ed5ff1f855e 100644
 --- a/fs/smb/client/smb1ops.c
 +++ b/fs/smb/client/smb1ops.c
-@@ -667,7 +667,7 @@ static int cifs_query_path_info(const unsigned int xid,
- 
- 		rc = CIFSSMBQAllEAs(xid, tcon, full_path, SMB2_WSL_XATTR_MODE,
- 				    &ea->ea_data[SMB2_WSL_XATTR_NAME_LEN + 1],
--				    SMB2_WSL_XATTR_MODE_SIZE, cifs_sb);
-+				    SMB2_WSL_XATTR_MODE_SIZE, cifs_sb, NULL);
- 		if (rc == SMB2_WSL_XATTR_MODE_SIZE) {
- 			ea->next_entry_offset = cpu_to_le32(0);
- 			ea->flags = 0;
-@@ -713,7 +713,7 @@ static int cifs_query_path_info(const unsigned int xid,
- 
- 		rc = CIFSSMBQAllEAs(xid, tcon, full_path, SMB2_WSL_XATTR_DEV,
- 				    &ea->ea_data[SMB2_WSL_XATTR_NAME_LEN + 1],
--				    SMB2_WSL_XATTR_DEV_SIZE, cifs_sb);
-+				    SMB2_WSL_XATTR_DEV_SIZE, cifs_sb, NULL);
- 		if (rc == SMB2_WSL_XATTR_DEV_SIZE) {
- 			ea->next_entry_offset = cpu_to_le32(0);
- 			ea->flags = 0;
-diff --git a/fs/smb/client/smb1proto.h b/fs/smb/client/smb1proto.h
-index 7175b458724c..ac96c5862f0c 100644
---- a/fs/smb/client/smb1proto.h
-+++ b/fs/smb/client/smb1proto.h
-@@ -203,11 +203,12 @@ int CIFSSMBUnixSetPathInfo(const unsigned int xid, struct cifs_tcon *tcon,
- ssize_t CIFSSMBQAllEAs(const unsigned int xid, struct cifs_tcon *tcon,
- 		       const unsigned char *searchName,
- 		       const unsigned char *ea_name, char *EAData,
--		       size_t buf_size, struct cifs_sb_info *cifs_sb);
-+		       size_t buf_size, struct cifs_sb_info *cifs_sb,
-+		       struct inode *inode);
- int CIFSSMBSetEA(const unsigned int xid, struct cifs_tcon *tcon,
- 		 const char *fileName, const char *ea_name,
- 		 const void *ea_value, const __u16 ea_value_len,
--		 struct cifs_sb_info *cifs_sb);
-+		 struct cifs_sb_info *cifs_sb, struct inode *inode);
- 
- /*
-  * smb1debug.c
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 4a5a2f2dd6e7..3784a57742a3 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1060,6 +1060,30 @@ static int smb2_query_file_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	return SMB2_query_info(xid, tcon, fid->persistent_fid, fid->volatile_fid, &data->fi);
- }
- 
-+static void smb2_reuse_inode_lease(struct cifs_tcon *tcon,
-+				   struct TCP_Server_Info *server,
-+				   struct inode *inode, struct cifs_fid *fid,
-+				   u8 *oplock)
-+{
-+	if (!inode || !tcon->posix_extensions ||
-+	    !(server->capabilities & SMB2_GLOBAL_CAP_LEASING) ||
-+	    !CIFS_I(inode)->lease_granted || !server->ops->get_lease_key)
-+		return;
-+
-+	*oplock = SMB2_OPLOCK_LEVEL_LEASE;
-+	server->ops->get_lease_key(inode, fid);
-+}
-+
-+/* Hard links can share an inode lease key but have different SMB paths. */
-+static bool smb2_ea_lease_rejected(u8 oplock, const struct kvec *iov)
-+{
-+	const struct smb2_hdr *hdr = iov->iov_base;
-+
-+	return oplock == SMB2_OPLOCK_LEVEL_LEASE && hdr &&
-+		iov->iov_len >= sizeof(*hdr) && hdr->Command == SMB2_CREATE &&
-+		hdr->Status == STATUS_INVALID_PARAMETER;
-+}
-+
- #ifdef CONFIG_CIFS_XATTR
- static ssize_t
- move_smb2_ea_to_cifs(char *dst, size_t dst_size,
-@@ -1159,7 +1183,7 @@ static ssize_t
- smb2_query_eas(const unsigned int xid, struct cifs_tcon *tcon,
- 	       const unsigned char *path, const unsigned char *ea_name,
- 	       char *ea_data, size_t buf_size,
--	       struct cifs_sb_info *cifs_sb)
-+	       struct cifs_sb_info *cifs_sb, struct inode *inode)
+@@ -410,7 +410,7 @@ cifs_need_neg(struct TCP_Server_Info *server)
+ static int
+ cifs_negotiate(const unsigned int xid,
+ 	       struct cifs_ses *ses,
+-	       struct TCP_Server_Info *server)
++	       struct TCP_Server_Info *server, bool *posix_v1_only)
  {
  	int rc;
- 	struct kvec rsp_iov = {NULL, 0};
-@@ -1174,7 +1198,7 @@ smb2_query_eas(const unsigned int xid, struct cifs_tcon *tcon,
- 				      CIFSMaxBufSize -
- 				      MAX_SMB2_CREATE_RESPONSE_SIZE -
- 				      MAX_SMB2_CLOSE_RESPONSE_SIZE,
--				      &rsp_iov, &buftype, cifs_sb);
-+				      &rsp_iov, &buftype, cifs_sb, inode);
- 	if (rc) {
- 		/*
- 		 * If ea_name is NULL (listxattr) and there are no EAs,
-@@ -1207,7 +1231,7 @@ smb2_query_eas(const unsigned int xid, struct cifs_tcon *tcon,
- static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 		       const char *path, const char *ea_name,
- 		       const void *ea_value, const __u16 ea_value_len,
--		       struct cifs_sb_info *cifs_sb)
-+		       struct cifs_sb_info *cifs_sb, struct inode *inode)
+ 	rc = CIFSSMBNegotiate(xid, ses, server);
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 3784a57742a3..3c9c85ddbf7c 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -473,14 +473,14 @@ smb2_need_neg(struct TCP_Server_Info *server)
+ static int
+ smb2_negotiate(const unsigned int xid,
+ 	       struct cifs_ses *ses,
+-	       struct TCP_Server_Info *server)
++	       struct TCP_Server_Info *server, bool *posix_v1_only)
  {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
-@@ -1228,8 +1252,10 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct smb2_query_info_rsp *rsp;
- 	int rc, used_len = 0;
- 	int retries = 0, cur_sleep = 0;
-+	bool retry_without_lease;
+ 	int rc;
  
- replay_again:
-+	retry_without_lease = false;
- 	/* reinitialize for possible replay */
- 	used_len = 0;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
-@@ -1260,7 +1286,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 		if (!ea_value) {
- 			rc = ses->server->ops->query_all_EAs(xid, tcon, path,
- 							     ea_name, NULL, 0,
--							     cifs_sb);
-+							     cifs_sb, inode);
- 			if (rc == -ENODATA)
- 				goto sea_exit;
- 		} else {
-@@ -1276,7 +1302,8 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 				      CIFSMaxBufSize -
- 				      MAX_SMB2_CREATE_RESPONSE_SIZE -
- 				      MAX_SMB2_CLOSE_RESPONSE_SIZE,
--				      &rsp_iov[1], &resp_buftype[1], cifs_sb);
-+				      &rsp_iov[1], &resp_buftype[1], cifs_sb,
-+				      inode);
- 			if (rc == 0) {
- 				rsp = (struct smb2_query_info_rsp *)rsp_iov[1].iov_base;
- 				used_len = le32_to_cpu(rsp->OutputBufferLength);
-@@ -1312,6 +1339,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 		.replay = !!(retries),
- 	};
+ 	spin_lock(&server->mid_counter_lock);
+ 	server->current_mid = 0;
+ 	spin_unlock(&server->mid_counter_lock);
+-	rc = SMB2_negotiate(xid, ses, server);
++	rc = SMB2_negotiate(xid, ses, server, posix_v1_only);
+ 	return rc;
+ }
  
-+	smb2_reuse_inode_lease(tcon, server, inode, &fid, &oplock);
- 	rc = SMB2_open_init(tcon, server,
- 			    &rqst[0], &oplock, &oparms, utf16_path);
- 	if (rc)
-@@ -1369,6 +1397,8 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	rc = compound_send_recv(xid, ses, server,
- 				flags, 3, rqst,
- 				resp_buftype, rsp_iov);
-+	if (rc == -EINVAL)
-+		retry_without_lease = smb2_ea_lease_rejected(oplock, &rsp_iov[0]);
- 	/* no need to bump num_remote_opens because handle immediately closed */
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index a109a03914b8..56ae2436e58b 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -750,43 +750,41 @@ build_netname_ctxt(struct smb2_netname_neg_context *pneg_ctxt, char *hostname)
+ 	return ALIGN(le16_to_cpu(pneg_ctxt->DataLength) + sizeof(struct smb2_neg_context), 8);
+ }
  
-  sea_exit:
-@@ -1383,6 +1413,11 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- out_free_path:
- 	kfree(utf16_path);
- 
-+	if (retry_without_lease) {
-+		inode = NULL;
-+		goto replay_again;
-+	}
+-static void
+-build_posix_ctxt(struct smb2_posix_neg_context *pneg_ctxt)
++static unsigned int
++build_posix_ctxt(struct smb2_neg_context *pneg_ctxt, u8 version)
+ {
++	u8 *tags = (u8 *)(pneg_ctxt + 1);
++	unsigned int len = SMB2_POSIX_TAG_LEN;
 +
- 	if (is_replayable_error(rc) &&
- 	    smb2_should_replay(tcon, &retries, &cur_sleep))
- 		goto replay_again;
-@@ -2972,7 +3007,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 			 const char *path, u32 desired_access,
- 			 u32 class, u32 type, u32 output_len,
- 			 struct kvec *rsp, int *buftype,
--			 struct cifs_sb_info *cifs_sb)
-+			 struct cifs_sb_info *cifs_sb, struct inode *inode)
+ 	pneg_ctxt->ContextType = SMB2_POSIX_EXTENSIONS_AVAILABLE;
+-	pneg_ctxt->DataLength = cpu_to_le16(POSIX_CTXT_DATA_LEN);
+-	/* SMB2_CREATE_TAG_POSIX is "0x93AD25509CB411E7B42383DE968BCD7C" */
+-	pneg_ctxt->Name[0] = 0x93;
+-	pneg_ctxt->Name[1] = 0xAD;
+-	pneg_ctxt->Name[2] = 0x25;
+-	pneg_ctxt->Name[3] = 0x50;
+-	pneg_ctxt->Name[4] = 0x9C;
+-	pneg_ctxt->Name[5] = 0xB4;
+-	pneg_ctxt->Name[6] = 0x11;
+-	pneg_ctxt->Name[7] = 0xE7;
+-	pneg_ctxt->Name[8] = 0xB4;
+-	pneg_ctxt->Name[9] = 0x23;
+-	pneg_ctxt->Name[10] = 0x83;
+-	pneg_ctxt->Name[11] = 0xDE;
+-	pneg_ctxt->Name[12] = 0x96;
+-	pneg_ctxt->Name[13] = 0x8B;
+-	pneg_ctxt->Name[14] = 0xCD;
+-	pneg_ctxt->Name[15] = 0x7C;
++	pneg_ctxt->Reserved = 0;
++	memcpy(tags, version == SMB2_POSIX_VERSION_2 ? SMB2_POSIX_TAG_V2 :
++	       SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN);
++	if (!version) {
++		memcpy(tags + SMB2_POSIX_TAG_LEN, SMB2_POSIX_TAG_V2,
++		       SMB2_POSIX_TAG_LEN);
++		len += SMB2_POSIX_TAG_LEN;
++	}
++	pneg_ctxt->DataLength = cpu_to_le16(len);
++	return sizeof(*pneg_ctxt) + len;
+ }
+ 
+-static void
++static bool
+ assemble_neg_contexts(struct smb2_negotiate_req *req,
+-		      struct TCP_Server_Info *server, unsigned int *total_len)
++		      struct TCP_Server_Info *server, unsigned int *total_len,
++		      bool posix_v1_only)
  {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
-@@ -2988,8 +3023,10 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	__le16 *utf16_path;
- 	struct cached_fid *cfid;
- 	int retries = 0, cur_sleep = 0;
-+	bool retry_without_lease;
+ 	unsigned int ctxt_len, neg_context_count;
+ 	struct TCP_Server_Info *pserver;
+ 	char *pneg_ctxt;
+ 	char *hostname;
++	u8 posix_version;
++	bool offer_posix;
  
- replay_again:
-+	retry_without_lease = false;
- 	/* reinitialize for possible replay */
- 	cfid = NULL;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
-@@ -3034,6 +3071,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 		.replay = !!(retries),
- 	};
- 
-+	smb2_reuse_inode_lease(tcon, server, inode, &fid, &oplock);
- 	rc = SMB2_open_init(tcon, server,
- 			    &rqst[0], &oplock, &oparms, utf16_path);
- 	if (rc)
-@@ -3097,6 +3135,8 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 					resp_buftype, rsp_iov);
+ 	if (*total_len > 200) {
+ 		/* In case length corrupted don't want to overrun smb buffer */
+ 		cifs_server_dbg(VFS, "Bad frame length assembling neg contexts\n");
+-		return;
++		return false;
  	}
- 	if (rc) {
-+		if (rc == -EINVAL && !cfid)
-+			retry_without_lease = smb2_ea_lease_rejected(oplock, &rsp_iov[0]);
- 		free_rsp_buf(resp_buftype[1], rsp_iov[1].iov_base);
- 		if (rc == -EREMCHG) {
- 			tcon->need_reconnect = true;
-@@ -3120,6 +3160,11 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- out_free_path:
- 	kfree(utf16_path);
  
-+	if (retry_without_lease) {
-+		inode = NULL;
-+		goto replay_again;
+ 	/*
+@@ -825,10 +823,16 @@ assemble_neg_contexts(struct smb2_negotiate_req *req,
+ 		neg_context_count = 2;
+ 	cifs_server_unlock(pserver);
+ 
+-	build_posix_ctxt((struct smb2_posix_neg_context *)pneg_ctxt);
+-	*total_len += sizeof(struct smb2_posix_neg_context);
+-	pneg_ctxt += sizeof(struct smb2_posix_neg_context);
+-	neg_context_count++;
++	posix_version = READ_ONCE(pserver->posix_ext_version);
++	offer_posix = !SERVER_IS_CHAN(server) || posix_version;
++	if (posix_v1_only)
++		posix_version = SMB2_POSIX_VERSION_1;
++	if (offer_posix) {
++		ctxt_len = build_posix_ctxt((void *)pneg_ctxt, posix_version);
++		*total_len += ctxt_len;
++		pneg_ctxt += ctxt_len;
++		neg_context_count++;
++	}
+ 
+ 	if (server->compression.requested) {
+ 		build_compression_ctxt((struct smb2_compression_capabilities_context *)
+@@ -850,9 +854,9 @@ assemble_neg_contexts(struct smb2_negotiate_req *req,
+ 	/* check for and add transport_capabilities and signing capabilities */
+ 	req->NegotiateContextCount = cpu_to_le16(neg_context_count);
+ 
++	return offer_posix && !posix_version;
+ }
+ 
+-/* If invalid preauth context warn but use what we requested, SHA-512 */
+ static void decode_preauth_context(struct smb2_preauth_neg_context *ctxt)
+ {
+ 	unsigned int len = le16_to_cpu(ctxt->DataLength);
+@@ -1009,15 +1013,38 @@ static void decode_signing_ctx(struct TCP_Server_Info *server,
+ 		     server->signing_algorithm);
+ }
+ 
++static int decode_posix_ctx(struct TCP_Server_Info *server,
++			    struct smb2_posix_neg_context *pctxt, u8 *version)
++{
++	const u8 *tag = (u8 *)pctxt + sizeof(struct smb2_neg_context);
++
++	if (le16_to_cpu(pctxt->DataLength) != SMB2_POSIX_TAG_LEN) {
++		cifs_server_dbg(VFS, "Invalid POSIX negotiate context length\n");
++		return -EINVAL;
 +	}
 +
- 	if (is_replayable_error(rc) &&
- 	    smb2_should_replay(tcon, &retries, &cur_sleep))
- 		goto replay_again;
-@@ -3143,7 +3188,7 @@ smb2_queryfs(const unsigned int xid, struct cifs_tcon *tcon,
- 				      FS_FULL_SIZE_INFORMATION,
- 				      SMB2_O_INFO_FILESYSTEM,
- 				      sizeof(struct smb2_fs_full_size_info),
--				      &rsp_iov, &buftype, cifs_sb);
-+				      &rsp_iov, &buftype, cifs_sb, NULL);
- 	if (rc)
- 		goto qfs_exit;
++	if (!memcmp(tag, SMB2_POSIX_TAG_V2, SMB2_POSIX_TAG_LEN))
++		*version = SMB2_POSIX_VERSION_2;
++	else if (!memcmp(tag, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN))
++		*version = SMB2_POSIX_VERSION_1;
++	else {
++		cifs_server_dbg(VFS, "Unknown POSIX negotiate context tag\n");
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
  
+ static int smb311_decode_neg_context(struct smb2_negotiate_rsp *rsp,
+ 				     struct TCP_Server_Info *server,
+-				     unsigned int len_of_smb)
++				     unsigned int len_of_smb, u8 *posix_version)
+ {
+ 	struct smb2_neg_context *pctx;
+ 	unsigned int offset = le32_to_cpu(rsp->NegotiateContextOffset);
+ 	unsigned int ctxt_cnt = le16_to_cpu(rsp->NegotiateContextCount);
+ 	unsigned int len_of_ctxts, i;
++	int posix_ctxt_cnt = 0;
+ 	int rc = 0;
+ 
+ 	cifs_dbg(FYI, "decoding %d negotiate contexts\n", ctxt_cnt);
+@@ -1032,7 +1059,7 @@ static int smb311_decode_neg_context(struct smb2_negotiate_rsp *rsp,
+ 		int clen;
+ 		/* check that offset is not beyond end of SMB */
+ 		if (len_of_ctxts < sizeof(struct smb2_neg_context))
+-			break;
++			return -EINVAL;
+ 
+ 		pctx = (struct smb2_neg_context *)(offset + (char *)rsp);
+ 		clen = sizeof(struct smb2_neg_context)
+@@ -1045,7 +1072,7 @@ static int smb311_decode_neg_context(struct smb2_negotiate_rsp *rsp,
+ 		if (i + 1 != ctxt_cnt)
+ 			clen = ALIGN(clen, 8);
+ 		if (clen > len_of_ctxts)
+-			break;
++			return -EINVAL;
+ 
+ 		if (pctx->ContextType == SMB2_PREAUTH_INTEGRITY_CAPABILITIES)
+ 			decode_preauth_context(
+@@ -1056,9 +1083,13 @@ static int smb311_decode_neg_context(struct smb2_negotiate_rsp *rsp,
+ 		else if (pctx->ContextType == SMB2_COMPRESSION_CAPABILITIES)
+ 			decode_compress_ctx(server,
+ 				(struct smb2_compression_capabilities_context *)pctx);
+-		else if (pctx->ContextType == SMB2_POSIX_EXTENSIONS_AVAILABLE)
+-			server->posix_ext_supported = true;
+-		else if (pctx->ContextType == SMB2_SIGNING_CAPABILITIES)
++		else if (pctx->ContextType == SMB2_POSIX_EXTENSIONS_AVAILABLE) {
++			if (posix_ctxt_cnt++)
++				rc = -EINVAL;
++			else
++				rc = decode_posix_ctx(server,
++					(struct smb2_posix_neg_context *)pctx, posix_version);
++		} else if (pctx->ContextType == SMB2_SIGNING_CAPABILITIES)
+ 			decode_signing_ctx(server,
+ 				(struct smb2_signing_capabilities *)pctx);
+ 		else
+@@ -1145,19 +1176,21 @@ add_posix_context(struct kvec *iov, unsigned int *num_iovec, umode_t mode)
+ int
+ SMB2_negotiate(const unsigned int xid,
+ 	       struct cifs_ses *ses,
+-	       struct TCP_Server_Info *server)
++	       struct TCP_Server_Info *server, bool *posix_v1_only)
+ {
+ 	struct smb_rqst rqst;
+ 	struct smb2_negotiate_req *req;
+ 	struct smb2_negotiate_rsp *rsp;
+ 	struct kvec iov[1];
+-	struct kvec rsp_iov;
++	struct kvec rsp_iov = {};
+ 	int rc;
+ 	int resp_buftype;
+ 	int blob_offset, blob_length;
+ 	char *security_blob;
+ 	int flags = CIFS_NEG_OP;
+ 	unsigned int total_len;
++	u8 posix_version = 0;
++	bool offered_two_tags = false;
+ 
+ 	cifs_dbg(FYI, "Negotiate protocol\n");
+ 
+@@ -1220,7 +1253,9 @@ SMB2_negotiate(const unsigned int xid,
+ 		     SMB3ANY_VERSION_STRING) == 0) ||
+ 		    (strcmp(server->vals->version_string,
+ 		     SMBDEFAULT_VERSION_STRING) == 0))
+-			assemble_neg_contexts(req, server, &total_len);
++			offered_two_tags = assemble_neg_contexts(req, server,
++								 &total_len,
++								 *posix_v1_only);
+ 	}
+ 	iov[0].iov_base = (char *)req;
+ 	iov[0].iov_len = total_len;
+@@ -1240,8 +1275,16 @@ SMB2_negotiate(const unsigned int xid,
+ 	if (rc == -EOPNOTSUPP) {
+ 		cifs_server_dbg(VFS, "Dialect not supported by server. Consider  specifying vers=1.0 or vers=2.0 on mount for accessing older servers\n");
+ 		goto neg_exit;
+-	} else if (rc != 0)
++	} else if (rc) {
++		if (rc == -EINVAL && offered_two_tags &&
++		    rsp_iov.iov_len >= sizeof(rsp->hdr) &&
++		    rsp->hdr.Command == SMB2_NEGOTIATE &&
++		    rsp->hdr.Status == STATUS_INVALID_PARAMETER) {
++			*posix_v1_only = true;
++			rc = -EAGAIN;
++		}
+ 		goto neg_exit;
++	}
+ 
+ 	u16 dialect = le16_to_cpu(rsp->DialectRevision);
+ 	if (strcmp(server->vals->version_string,
+@@ -1380,16 +1423,26 @@ SMB2_negotiate(const unsigned int xid,
+ 			rc = smb_EIO1(smb_eio_trace_neg_decode_token, rc);
+ 	}
+ 
+-	if (server->dialect == SMB311_PROT_ID) {
++	if (!rc && server->dialect == SMB311_PROT_ID) {
+ 		if (rsp->NegotiateContextCount)
+ 			rc = smb311_decode_neg_context(rsp, server,
+-						       rsp_iov.iov_len);
++						       rsp_iov.iov_len,
++						       &posix_version);
+ 		else
+ 			cifs_server_dbg(VFS, "Missing expected negotiate contexts\n");
+ 	}
+ 
++	if (!rc &&
++	    ((SERVER_IS_CHAN(server) &&
++	      posix_version != READ_ONCE(server->primary_server->posix_ext_version)) ||
++	     (server->posix_ext_version && posix_version != server->posix_ext_version) ||
++	     (*posix_v1_only && posix_version == SMB2_POSIX_VERSION_2)))
++		rc = -EOPNOTSUPP;
++
+ 	if (server->cipher_type && !rc)
+ 		rc = smb3_crypto_aead_allocate(server);
++	if (!rc)
++		WRITE_ONCE(server->posix_ext_version, posix_version);
+ neg_exit:
+ 	free_rsp_buf(resp_buftype, rsp);
+ 	return rc;
 diff --git a/fs/smb/client/smb2proto.h b/fs/smb/client/smb2proto.h
-index b2acff8938f3..7bd118dd39d0 100644
+index 7bd118dd39d0..8965aef07475 100644
 --- a/fs/smb/client/smb2proto.h
 +++ b/fs/smb/client/smb2proto.h
-@@ -281,7 +281,8 @@ void smb311_update_preauth_hash(struct cifs_ses *ses,
- int smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 			     const char *path, u32 desired_access, u32 class,
- 			     u32 type, u32 output_len, struct kvec *rsp,
--			     int *buftype, struct cifs_sb_info *cifs_sb);
-+			     int *buftype, struct cifs_sb_info *cifs_sb,
-+			     struct inode *inode);
- /* query path info from the server using SMB311 POSIX extensions*/
- int posix_info_parse(const void *beg, const void *end,
- 		     struct smb2_posix_info_parsed *out);
-diff --git a/fs/smb/client/xattr.c b/fs/smb/client/xattr.c
-index a1048f2355d9..48d1b58a50f6 100644
---- a/fs/smb/client/xattr.c
-+++ b/fs/smb/client/xattr.c
-@@ -155,7 +155,7 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
- 		if (pTcon->ses->server->ops->set_EA) {
- 			rc = pTcon->ses->server->ops->set_EA(xid, pTcon,
- 				full_path, name, value, (__u16)size,
--				cifs_sb);
-+				cifs_sb, NULL);
- 			if (rc == 0)
- 				inode_set_ctime_current(inode);
- 		}
-@@ -314,7 +314,7 @@ static int cifs_xattr_get(const struct xattr_handler *handler,
- 
- 		if (pTcon->ses->server->ops->query_all_EAs)
- 			rc = pTcon->ses->server->ops->query_all_EAs(xid, pTcon,
--				full_path, name, value, size, cifs_sb);
-+				full_path, name, value, size, cifs_sb, NULL);
- 		break;
- 
- 	case XATTR_CIFS_ACL:
-@@ -423,7 +423,7 @@ ssize_t cifs_listxattr(struct dentry *direntry, char *data, size_t buf_size)
- 
- 	if (pTcon->ses->server->ops->query_all_EAs)
- 		rc = pTcon->ses->server->ops->query_all_EAs(xid, pTcon,
--				full_path, NULL, data, buf_size, cifs_sb);
-+				full_path, NULL, data, buf_size, cifs_sb, NULL);
- list_ea_exit:
- 	free_dentry_path(page);
- 	free_xid(xid);
+@@ -138,7 +138,7 @@ bool smb2_should_replay(struct cifs_tcon *tcon, int *pretries,
+  * are contained within these calls.
+  */
+ int SMB2_negotiate(const unsigned int xid, struct cifs_ses *ses,
+-		   struct TCP_Server_Info *server);
++		   struct TCP_Server_Info *server, bool *posix_v1_only);
+ int SMB2_sess_setup(const unsigned int xid, struct cifs_ses *ses,
+ 		    struct TCP_Server_Info *server);
+ int SMB2_logoff(const unsigned int xid, struct cifs_ses *ses);
 -- 
 2.43.0
 
