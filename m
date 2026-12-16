@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417014;
-	b=dTTkOPepA+Dg/ZnSc/GDZ697TPM5HmrW7PexcBur8hAhxyGj1dpZ5ZkbrAfGlIm4D76L
-	 Mr6kb4+1X3RqzxF/cmxtur2YJML27cPDvQ2Vm8qK+lCXh4ncAWGGtXbkyfo3CO5gxwT7W
-	 dX7h/Wtd1oi6m6hk9wT3Xn65I8aP/ZXg4X+LsLSCuHY38+EJSOLRC3p8chqTR0MYbWs63
-	 SB2CzaP7GF7eHZDxsu3A2eCyL3jbnJAipndtNU5bdIG5VYYfRIV9uCucjP2iO+86yj34j
-	 deJQxb+SnkHxdkWvGyc1n1hmoZgG8ouBoI5J+VQqcrp5bPmNy+AhKq7PMJJ1iouL9nQ==
+	t=1797417043;
+	b=ese2aRPb+o4sw3CwG9qTJhUQD1rh+jltO7/otvce/NwP1S2iYErgrxtJR4sp77RU63Hp
+	 UcqQxUVqPendNvP3d3sED+6e+nxGuns3PaGPHPwf+qMd1wDpBd8PpV4zE4LehY4VR5bGX
+	 QEhvw7qQJ501VDXUesgwZCfOKLwIGOpyLjT6OuUWf75uGzViOe74Rh2/gBLgodMxTb77B
+	 L2wqBbe3ijGv3xxVDtJ0z9uYZaqMI8ajrTAMar/WmHcUDqUWU4R8EVVX4MQiSqOCvmm70
+	 F9wu/+Ta/6CAecWFAdH1viVLp/nZlMyPl8TsDArzPBJ3S9TywbRZ/hiBQV8FHCcpFqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417043;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3AO6kUyjFTgv8wIomBxuveduTiwv783G30WAjWBHuHM=;
-	b=HyKuGRd4exDJ+sqF+vlnjfH/phRayUzsmI9T+VymeTgxmRkWWwxjBooadE/bsBivbrdt
-	 EFFOjP+B0l3xpN4jF8AHGihjXDjBLVQhce35QoBAP0kLIbQhUr3fk4vhCKXGjjJsF2FVp
-	 RyM0rHkr9eitLbX6e2EAoymifVIwsirS2GGaVVNi617k2w6VixppiVkmf1eD1ZYSRXZnd
-	 xPF16jP5NKUlubt1M6P4UljtvS4U7GchFcrGHr8iEIKFupR10hZcbxSSLSB14BvellttU
-	 1PsbsgBqwgq1Z/WXVwuEk0d5eVBBtUGQwbn3L5o9D6KdZKfkpTPF6gROqRaApLPVckQ==
+	bh=4IVgpcGWu7F8iB5H9GN0aP0v09ClD+alUPEGXP/mHWI=;
+	b=MQ3YcYifbcgZ9RwmEQxxOXYyWY83oWjVc7SI6TYq5h7CimFg4Og66seu8BRpiy5ucehx
+	 hF1Bg6/YGODA4c7e2foDgokzmY2Ox7k4Abmp1GWbwFSjMHv4ckwMEP1VAGkkZ/d6lkZJ7
+	 ESU+paYJ9WnT0jjbK14WH9bX2LjXDnZ+M1R78e/2FJaNepmMozVKGHoKvey7HPcF07E34
+	 HlnkyIDhDtEznRXSG2Wn7StNUn761HFV79M7sEOkgQuWnVBKJZjLFr63uiVgq0ROvF+mG
+	 ppOGKUd9A55cXBNn5hQH6qgpL48YRsxo5nzg7kGDlYbUP5oOcztbXNpm2RhnpXtHSSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=l6EAjooD;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=E79rMjna;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1854606A327;
-	Wed, 16 Dec 2026 10:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1854606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366BE606A31F;
+	Wed, 16 Dec 2026 10:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366BE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=l6EAjooD
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=E79rMjna
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=3AO6kUyjFTgv8wIomBxuveduTiwv783G30WAjWBHuHM=; b=l6EAjooDDBTMnbFRmclEn2r+TI
-	cUyZs8ElAnVaWSWbJIdi08XvizOzfaJKhwMjDtVouvFJdnprn2+v32oudYtRob1XwRp4TpjIrOZpc
-	4zH1Z3oGYNSSD6qrzOCQYGWlZNHzZ+Qbcoc5KMzbIePQl6VoGG5LwSgRnzGOnrwRMq0i721vhSrQ/
-	K8DcmwwzkmHS+HBD2Z1qXk7fvInFvhhA+s10o67jAOFec9iU+2HmW2NGIGNf42LqbqHN1KnwhGNCB
-	RHDTRHxrmB8snpGXN0mzYfdnz02KigGRtjKy9zfFomGhJvizBdoS4r+Xy5v8cXKKgl0r0TLTRuwef
-	4cbCT+U22UpFVLeJ3LXM4s4UnqNYHIsEzx7fNo2pOsBDt2Avpd8xAqFExIPi7nTdFFRuD7prIJS0q
-	wQnam71zv4fNfDXRsjNEeYZYzf4VFlJstwi7WFYXlSgupl3WIDEk33pxFnr/lTaIcZ65G72uXjIGC
-	SPVD0EQhjAgO7XMYsVjfdgF0;
+	bh=4IVgpcGWu7F8iB5H9GN0aP0v09ClD+alUPEGXP/mHWI=; b=E79rMjnaztwJC6DepwVQ1RR2AH
+	WLEOK4X5irIvIL1RX6D1OCCjEpw9XXBtz/h3b92I9pKsE3U7OMFI1/maITe0YFhr2ND611hYM6OgH
+	6LlUptziXxRUuTTs8Nd9k42WwJ/nwJohchIK+MUuh5pbKIwr51pPM4jw/77O7sC+3HhThjD6mWYrq
+	ZOi5aU35x26LqLcsZdqxxKgu8Aqmf39Q0oIL0o4Nj/9uvFtgNMagoahZ9HXHoqfohWzu0wxd+UjkN
+	TgkPmfQ7LFGQG+zbzgZcjbT1kH0ZUUJo9GdN+P3/iuTJgdX59hk8NmV/vrFZl4V9UeFJBUWKm5qkl
+	c9eqS98ijdhO3B01KDOTXxIm4ivZ/3EstrbDuteOI/OC7UnLoBxFMDsSVPjUd45k9k60ZgAI6kkT/
+	O89mAMx43lohnJdl+ak/lW1UtO7+MuruktMsEpfyFeUKM6JQrlw2dpC+UUnVYFwQumB6w+gcQwoH4
+	m2fg6xx5o/tuLkIUtgVLENgx;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdmGt-00000003WZV-43RQ;
-	Wed, 16 Dec 2026 10:30:08 +0000
+	id 1xdmH2-00000003Wa1-1vKM;
+	Wed, 16 Dec 2026 10:30:17 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -61,9 +61,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 03/23] smb: client: let in-flight requests hold a TCP_Server_Info reference
-Date: Wed, 16 Dec 2026 11:29:22 +0100
-Message-ID: <ae3c65a68c0d96f7c8a70f8f1896741e9ec48b06.1797416283.git.metze@samba.org>
+Subject: [PATCH v8 04/23] smb: client: let the decrypt offload work hold a TCP_Server_Info reference
+Date: Wed, 16 Dec 2026 11:29:23 +0100
+Message-ID: <548859597c2d170049a72a7477105ff21a72a8d1.1797416283.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
@@ -78,59 +78,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 482c117c6dbe ("smb: client: hold server info until cifsd
-exits") struct TCP_Server_Info is freed by the last of two holders:
-the session side (srv_count) and the cifsd demultiplex thread at the
-end of clean_demultiplex_info().
+receive_encrypted_read() queues smb2_decrypt_offload() on decrypt_wq
+with a bare server pointer. The work doesn't own a mid reference until
+smb2_find_dequeue_mid() found the mid, but it uses the server before
+that for decrypt_raw_data() and server->lstrp.
 
-But in-flight requests don't hold a reference. clean_demultiplex_info()
-completes the pending mids, sleeps 46 seconds if pending_mid_q is still
-not empty and then drops its reference, normally the last one. A
-request can still use the server at that point, e.g. a thread that just
-removed its mid from pending_mid_q, so that the unlocked list_empty()
-check skips the 46 second sleep:
+clean_demultiplex_info() doesn't wait for decrypt_wq, so cifsd can
+drop its server reference, which can be the last one, before the work
+runs or while it runs.
 
-  CPU0 (request)                     CPU1 (cifsd)
-  compound_send_recv()
-   delete_mid()
-    spin_lock(&mid_queue_lock)
-    list_del_init(&mid->qhead)
-                                     clean_demultiplex_info()
-                                      list_empty(&pending_mid_q) == true
-                                      cifs_tcp_server_put(server)
-                                       kfree_sensitive(server)
-    spin_unlock(&mid_queue_lock)     <- use after free
-    release_mid()
-     __release_mid()
-      server->vals, server->ops      <- use after free
-
-The same applies to everything a request does after removing its mid:
-cifs_server_unlock(), cond_sock_shutdown() and add_credits() in
-compound_send_recv() and cifs_call_async(), and to requests that are
-still running after the 46 seconds.
-
-No time based wait can be correct here, it only makes the race window
-smaller. struct TCP_Server_Info has to stay alive as long as anything
-still uses it.
-
-So let each mid hold a server reference: alloc_mid() and
-smb2_mid_entry_alloc() take one and __release_mid() drops it as its
-very last action. The mid callbacks and their callers dereference the
-server after the callback released its mid reference, but all callers
-of mid_execute_callback() hold their own mid reference across the
-callback, so that is covered by the mid reference as well.
-
-compound_send_recv() and cifs_call_async() use the server after
-deleting their mids (on send failure) and after the response of an
-async request may already have been processed, so they hold their own
-reference across the whole request.
-
-Now the struct lives until the last request using it is done, so
-clean_demultiplex_info() dropping its reference is no longer a problem.
-The 46 second sleep is kept for now.
+Take a server reference before queueing the work and drop it at the
+end of the work.
 
 Fixes: 482c117c6dbe ("smb: client: hold server info until cifsd exits")
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 35cf94a39728 ("smb3: allow parallelizing decryption of reads")
 Cc: stable@vger.kernel.org
 Cc: Eduard Zateev <hackerowskiy@gmail.com>
 Cc: Paulo Alcantara <pc@manguebit.org>
@@ -144,158 +105,53 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/smb1transport.c |  2 +
- fs/smb/client/smb2transport.c |  2 +
- fs/smb/client/transport.c     | 82 +++++++++++++++++++++++++++++------
- 3 files changed, 72 insertions(+), 14 deletions(-)
+ fs/smb/client/smb2ops.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/smb1transport.c b/fs/smb/client/smb1transport.c
-index 42e95cc1bd89..4ba3a3316288 100644
---- a/fs/smb/client/smb1transport.c
-+++ b/fs/smb/client/smb1transport.c
-@@ -47,6 +47,8 @@ alloc_mid(const struct smb_hdr *smb_buffer, struct TCP_Server_Info *server)
- 	memset(temp, 0, sizeof(struct mid_q_entry));
- 	refcount_set(&temp->refcount, 1);
- 	spin_lock_init(&temp->mid_lock);
-+	/* dropped as the very last step of __release_mid() */
-+	cifs_tcp_server_get(server);
- 	temp->mid = get_mid(smb_buffer);
- 	temp->pid = current->pid;
- 	temp->command = cpu_to_le16(smb_buffer->Command);
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index 7c4b5faf9de6..53ef87091f47 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -627,6 +627,8 @@ smb2_mid_entry_alloc(const struct smb2_hdr *shdr,
- 	memset(temp, 0, sizeof(struct mid_q_entry));
- 	refcount_set(&temp->refcount, 1);
- 	spin_lock_init(&temp->mid_lock);
-+	/* dropped as the very last step of __release_mid() */
-+	cifs_tcp_server_get(server);
- 	temp->mid = le64_to_cpu(shdr->MessageId);
- 	temp->credits = credits > 0 ? credits : 1;
- 	temp->pid = current->pid;
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index ea1f4fe42ee5..0fefb84fcd0e 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -111,6 +111,13 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
- 	put_task_struct(midEntry->creator);
- 
- 	mempool_free(midEntry, &cifs_mid_pool);
-+
-+	/*
-+	 * Drop the server reference taken when the mid was allocated.
-+	 * This might be the last reference, so @server must not be
-+	 * touched after this.
-+	 */
-+	cifs_tcp_server_put(server);
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 91a32920aeab..a9c8f9974635 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5416,6 +5416,21 @@ static void smb2_decrypt_offload(struct work_struct *work)
  }
  
- void
-@@ -694,15 +701,11 @@ static void cond_sock_shutdown(struct TCP_Server_Info *server)
- 		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
- }
- 
--/*
-- * Send a SMB request and set the callback function in the mid to handle
-- * the result. Caller is responsible for dealing with timeouts.
-- */
--int
--cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
--		mid_receive_t receive, mid_callback_t callback,
--		mid_handle_t handle, void *cbdata, const int flags,
--		const struct cifs_credits *exist_credits)
-+static int
-+__cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
-+		  mid_receive_t receive, mid_callback_t callback,
-+		  mid_handle_t handle, void *cbdata, const int flags,
-+		  const struct cifs_credits *exist_credits)
- {
- 	int rc;
- 	struct mid_q_entry *mid;
-@@ -776,6 +779,31 @@ cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
- 	return rc;
- }
  
 +/*
-+ * Send a SMB request and set the callback function in the mid to handle
-+ * the result. Caller is responsible for dealing with timeouts.
++ * The worker runs independently of cifsd, which can exit and drop its
++ * server reference meanwhile, so receive_encrypted_read() takes one for
++ * the worker, which is dropped after smb2_decrypt_offload() freed dw.
 + */
-+int
-+cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
-+		mid_receive_t receive, mid_callback_t callback,
-+		mid_handle_t handle, void *cbdata, const int flags,
-+		const struct cifs_credits *exist_credits)
++static void smb2_decrypt_offload_work(struct work_struct *work)
 +{
-+	int rc;
++	struct smb2_decrypt_work *dw = container_of(work,
++				struct smb2_decrypt_work, decrypt);
++	struct TCP_Server_Info *server = dw->server;
 +
-+	/*
-+	 * Once the request is sent, the response can be processed and
-+	 * the mid released before we return. Hold our own reference,
-+	 * as we still unlock the server and return credits after that.
-+	 */
-+	cifs_tcp_server_get(server);
-+	rc = __cifs_call_async(server, rqst, receive, callback, handle,
-+			       cbdata, flags, exist_credits);
++	smb2_decrypt_offload(work);
 +	cifs_tcp_server_put(server);
-+
-+	return rc;
 +}
 +
- int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server)
- {
- 	int rc = 0;
-@@ -911,11 +939,11 @@ struct TCP_Server_Info *cifs_pick_channel(struct cifs_ses *ses)
- 	return server;
- }
+ static int
+ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 		       int *num_mids)
+@@ -5431,7 +5446,7 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 	dw = kzalloc_obj(struct smb2_decrypt_work);
+ 	if (!dw)
+ 		return -ENOMEM;
+-	INIT_WORK(&dw->decrypt, smb2_decrypt_offload);
++	INIT_WORK(&dw->decrypt, smb2_decrypt_offload_work);
+ 	dw->server = server;
  
--int
--compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
--		   struct TCP_Server_Info *server,
--		   const int flags, const int num_rqst, struct smb_rqst *rqst,
--		   int *resp_buf_type, struct kvec *resp_iov)
-+static int
-+__compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
-+		     struct TCP_Server_Info *server,
-+		     const int flags, const int num_rqst, struct smb_rqst *rqst,
-+		     int *resp_buf_type, struct kvec *resp_iov)
- {
- 	int i, j, optype, rc = 0;
- 	int num_processed = 0;
-@@ -1189,6 +1217,32 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- }
+ 	*num_mids = 1;
+@@ -5491,6 +5506,8 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 		dw->buf = server->smallbuf;
+ 		server->smallbuf = (char *)cifs_small_buf_get();
  
- int
-+compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
-+		   struct TCP_Server_Info *server,
-+		   const int flags, const int num_rqst, struct smb_rqst *rqst,
-+		   int *resp_buf_type, struct kvec *resp_iov)
-+{
-+	int rc;
-+
-+	/*
-+	 * The mids hold server references, but we still use the server
-+	 * after deleting them (e.g. unlock, cond_sock_shutdown() and
-+	 * add_credits() on send failure) and cancelled mids are
-+	 * released by the demultiplex thread. Hold our own reference.
-+	 *
-+	 * __compound_send_recv() reports a NULL server.
-+	 */
-+	if (server)
++		/* dropped by smb2_decrypt_offload_work() */
 +		cifs_tcp_server_get(server);
-+	rc = __compound_send_recv(xid, ses, server, flags, num_rqst, rqst,
-+				  resp_buf_type, resp_iov);
-+	if (server)
-+		cifs_tcp_server_put(server);
-+
-+	return rc;
-+}
-+
-+int
- cifs_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 	       struct TCP_Server_Info *server,
- 	       struct smb_rqst *rqst, int *resp_buf_type, const int flags,
+ 		queue_work(decrypt_wq, &dw->decrypt);
+ 		*num_mids = 0; /* worker thread takes care of finding mid */
+ 		return -1;
 -- 
 2.43.0
 
