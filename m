@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417069;
-	b=V0aCB0BeA8DotgXdH3Ue+LxcCyXe1idx5T8CLrMBHKyVCWI+soe12jxiEVD7tJhJ2nQp
-	 46BakzmCzzvAU+SJyYbFYnRSp2ojw9WxyxfiuB0WlLmHpErZRf5v+HMYBEa4SSXRE2jVK
-	 w6DiWNkDQF4dGYIXvls3swDy2ZlhrWGX9N+bUzpYwkqPaUOF+3p7pjP4mp+fravRJzoBu
-	 DT/2jM06wQl8DagawomLCHCrsMCSvJWFZ1dFqGsKLsx8fNtWii/W3+2vcS3qAk77oyiI3
-	 xB2rnE32vw7xNIqPiA48tjbl8vRAdqbH2zbW2VWdgL1OKK1B0FsX7gnIqtqRU3ObnJA==
+	t=1797417083;
+	b=SiYSURB+uCZpaqQyHe8oYjl6/UWgWvfp4hNNQ2x4F1fEmlSTfl4VWILxAMBr1I2p6UFK
+	 xXFXMpuoLyFG2CmvX/Hkksns6D2TXM3U/yroSJaOmgyJ85tF5CTzq0+7ew08CmHWrsIwU
+	 P+hzQtwFvhyBI0mvfSItzp4dQXS1nWVG0EUSVWtqUwH1D9z76tUnr3IfuDUMBggb9XSCO
+	 t/SGC6/IygU5j/8wnWHcQwVojMbR+3tyOfsOiqMXSj6hG9KziL7s/XBi+YhmQCPcFsywv
+	 9Q7chprAX9pkNvjOgtrQ4UETSWwmaR656SPO9YBICs2VDutOZULdTtaaXdQQMLJ88VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417083;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DfPiDcV812cRxXEjARcuSnJphjC+DYtw9IAq18CCi5s=;
-	b=I9TRJBF8KzW9DY4Kma73sFUNn9GqhlREl8AQ3legtKPJOtJzJVdJxYH4+lsuzthEwKzG
-	 Q3ZM8/qFZ3EiVKgd/W9SOHJ9dw/HkDNAymmAi245sY/Mv5wd3HLDtOztAYY1hFCPdKS8H
-	 INS1iaBprNgVs4xm+eH09+BrGvLoie01ZtgO3Qq6rP6r/pnXduMP5bo0pHFhaKfHkclB6
-	 M6LRuJjn8Mx78EV9KxEY9F8bf5IqYuJqso56vBJ+y12zIh62ELuEgaegJxmPNyULCLDKY
-	 O6cbpRgBuPX7rssQh6PHlf2hxuxkawyW2ocyYN7z4a/ZbVVofJKgmI0X4nhUDjVetAA==
+	bh=Petfw2dNMOYaiMgvwgsdPOP7jbmoRaPqPn4ighe1rxc=;
+	b=ShDxHrhH0Dp+20B5cG3TncQvzP7ykJp34f+27vIR6iXxzVmztiEWrbEuPI+/SMX4Di+V
+	 8R9r4dNGRdzG5uM4NEW/5xLSABBo+RGycgFkFfuyiz55+kO4QyGUl0wcvJ0nX3DBmadMf
+	 vds4KdHJo29aZBxy0Xk3kXhKZJu0vRAzqo/zBd7MAqgc+fr6mMJlHOzq7aWOXrNh6rggg
+	 ZL9tFL9Ir0XcxOsIw2VCbifj7rvigFbz0ESSCvGskdvZR4eDRKHdr4Plp/zER4lqrjIjU
+	 YivkZHHrDKl/Sh9jElbDckwPzYLS9tTuXDNWWFBsYjUn8A49lbSVXKgl8eNiTXnqg3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=DFlVabFw;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=WagXIySx;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819C6606A31F;
-	Wed, 16 Dec 2026 10:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 819C6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D5F606A322;
+	Wed, 16 Dec 2026 10:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D5F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=DFlVabFw
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=WagXIySx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=DfPiDcV812cRxXEjARcuSnJphjC+DYtw9IAq18CCi5s=; b=DFlVabFw/j8UpcM1NmIQctyQwh
-	zcp+TUCcylLNQjJEO0UbKSrjMrQH7DXzhbtyjj3SevHfXqoFxS23Acji+zkB61N/l70Pmqb6cMPi6
-	Ls9LHNi4T5zOvqm8+2ITspuqr2EbHeHY6LROcFe/TfTcK78TyJrBKEF/VVT9Mk0m38iVO1AV58UpE
-	4oQrEYRjFZqxrHxYiyj9Y5cvxGUr3G7hfio8IXLVo/mdE/tt4UNMXHqEDYYmwA55VA+Mo0OcTyvvn
-	ueLtkfaMWXxcrMyhR6Ed92EMjhFsm2KDYSf0swGEQhK9ufsBMVxAnBTZPRUI9hsISbygXR1hUdnGv
-	U94P/ngGTf31gXue7NnNR8B1LZaigeLbK1ygSlcimJApHINPdG68yzco3Ezc+B4QdQMYRSsLgNQIi
-	DCgQ3g1aAkG8zuxu/ill72E3GTdFdXfL+PT5OrmuJiJfCShGbH4BrknaIjlmiP/g2Bk7fWDHgOPkq
-	MIoQuOKddir3UPNOw4dg8uUK;
+	bh=Petfw2dNMOYaiMgvwgsdPOP7jbmoRaPqPn4ighe1rxc=; b=WagXIySxnTzVy4AI7nOIxot/tK
+	SA5NezlC5n4qqz7LVhyK50korwgNJdZQsTRe2tS/vFtAD5kaq6LE/HVNPyLIdkCSbSmDTr0rB8Zx2
+	C9xBCgZOq9+dXeRpFoexmbzQR09zZ22G0t7pRf93eb+0VCtEzs64XHm1essA2gOAIjw5fXpe3GEZF
+	ikBvg3aPgbUt98rW2xNT/S/7rpnnWz7Vr2RO04nu8L+MI6XNqPP1w3M/87IgBqnmes/awwNvn8LQ4
+	ZeLyHIG5gcAxsMkZEFqPEHuY2oCMsh3xMQtccxEr7WriYrHtu0ju3LBlo2LB3JmBzJq2lq0/Tt9hS
+	0melubIKlGJZZEqMx7T5IzfpnUS5KSAhhakckg8gIo/HF22vlx581dKbot2jj2zxpfJMSSWLD1yR0
+	Ct4WDF2OTKxFBdrnTZBjpV3ZvRpnEM+ozOJbJVoB9dAE/k+1xneQaGxFA+T1fqSSPSaTh1g29Xv1w
+	T1x7WZDW2Zloc4p0ycfKn0PL;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdmHh-00000003WdB-2H4w;
-	Wed, 16 Dec 2026 10:30:59 +0000
+	id 1xdmHr-00000003WeH-0eDW;
+	Wed, 16 Dec 2026 10:31:10 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -60,9 +60,9 @@ Cc: metze@samba.org,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 07/23] smb: client: use a blocking connect for root file systems too
-Date: Wed, 16 Dec 2026 11:29:26 +0100
-Message-ID: <8c7202dc13ae7557a10ea93657317d81c4db75f1.1797416283.git.metze@samba.org>
+Subject: [PATCH v8 08/23] smb: client: stop waiting between reconnect attempts once the server exits
+Date: Wed, 16 Dec 2026 11:29:27 +0100
+Message-ID: <099d15749b7a9f4b328d777bd137d1958e5c6ef1.1797416283.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
@@ -77,41 +77,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Root file system mounts (the rootfs mount option, used by cifsroot)
-connected with O_NONBLOCK and treated -EINPROGRESS as success, see
-commit 8eecd1c2e5bc ("cifs: Add support for root file systems") and
-commit d532cc7efdfd ("cifs: Handle -EINPROGRESS only when noblockcnt
-is set"), in order not to block in the connect.
+cifs_reconnect() and the DFS reconnect loop used msleep(3000) between
+failed reconnect attempts. Once cifs_put_tcp_session() marks the
+server as CifsExiting, e.g. during umount, the loop still slept the
+full 3 seconds before noticing it. The SIGKILL sent to cifsd doesn't
+interrupt msleep() either.
 
-But that only moves the wait for the TCP handshake from
-kernel_connect() to the first send, which has to wait for it anyway,
-in the context of the reconnect or of a request, while holding
-cifs_server_lock(). A blocking connect is already bounded:
-generic_ip_connect() sets sk_sndtimeo to 5 seconds before
-kernel_connect(), and inet_stream_connect() uses it as timeout.
-Nothing above it is non-blocking either, cifs_mount() runs
-synchronously and mount_cifs_root() retries a failed mount with a
-back-off.
+Use wait_event_timeout() on server->response_q instead, in the new
+helper cifs_reconnect_wait_before_retry() used by both loops, so the
+wait ends as soon as tcpStatus isn't CifsNeedReconnect anymore, and
+wake up response_q in cifs_put_tcp_session() after setting
+CifsExiting.
 
-As the non-blocking connect reports success at once, a refused or
-unreachable server only showed up at the first send: the reconnect
-loop didn't wait between the attempts, a DFS root file system stayed
-on its first target instead of failing over, ip_connect() didn't fall
-back from port 445 to 139, and the error of the connect itself was
-never seen by the reconnect. The NetBIOS session request was also sent
-while the connect was still in progress, which only worked with the
-noblocksend polling.
+It's not interruptible on purpose, as cifs_reconnect() is also called
+from user processes and a pending signal would otherwise remove the
+delay between the attempts. That's also why the commit in the Fixes
+tag replaced the interruptible sleep, which the SIGKILL ended, with
+msleep().
 
-So connect blocking for root file systems as well and remove
-noblockcnt, they now behave like all other mounts: a connect that
-doesn't complete within the 5 seconds fails with -EINPROGRESS and goes
-through the normal error handling of a failed connect, the port
-fallback and the back-off of the reconnect, while before the first
-send waited up to about 15 seconds for the handshake. The rootfs mount
-option is still accepted and still requires CONFIG_CIFS_ROOT, the now
-unused rootfs flag of the mount context is removed.
-
-Fixes: 8eecd1c2e5bc ("cifs: Add support for root file systems")
+Fixes: 0cb766ae629c ("[PATCH] cifs: Do not sleep interruptible after socket connect failure")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -124,100 +108,63 @@ Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
-Paulo, was there a reason for the non-blocking connect that isn't in
-the commit messages, e.g. a specific boot setup where a blocking
-connect was a problem? If so, please let me know and I'll handle that
-case instead.
----
- fs/smb/client/cifsglob.h   |  1 -
- fs/smb/client/connect.c    | 12 ++----------
- fs/smb/client/fs_context.c |  5 ++++-
- fs/smb/client/fs_context.h |  1 -
- fs/smb/client/sess.c       |  1 -
- 5 files changed, 6 insertions(+), 14 deletions(-)
+ fs/smb/client/connect.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 03271da88513..fdd643b03f8d 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -816,7 +816,6 @@ struct TCP_Server_Info {
- 	 * reconnect.
- 	 */
- 	int nr_targets;
--	bool noblockcnt; /* use non-blocking connect() */
- 
- 	/*
- 	 * If this is a session channel,
 diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 94575dc8077a..fdbd89855f4a 100644
+index fdbd89855f4a..22f4d256445d 100644
 --- a/fs/smb/client/connect.c
 +++ b/fs/smb/client/connect.c
-@@ -1844,7 +1844,6 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+@@ -394,6 +394,22 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
+ }
  
- 	tcp_ses->sign = ctx->sign;
- 	tcp_ses->conn_id = atomic_inc_return(&tcpSesNextId);
--	tcp_ses->noblockcnt = ctx->rootfs;
- 	tcp_ses->noautotune = ctx->noautotune;
- 	tcp_ses->tcp_nodelay = ctx->sockopt_tcp_nodelay;
- 	tcp_ses->rdma = ctx->rdma;
-@@ -3532,15 +3531,8 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 		 socket->sk->sk_sndbuf,
- 		 socket->sk->sk_rcvbuf, socket->sk->sk_rcvtimeo);
+ /*
++ * Wait before the next reconnect attempt, but stop waiting once the
++ * server is exiting, cifs_put_tcp_session() wakes up response_q after
++ * setting CifsExiting.
++ *
++ * It's not interruptible on purpose, as cifs_reconnect() is also called
++ * from user processes and a pending signal would remove the delay
++ * between the attempts.
++ */
++static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
++{
++	wait_event_timeout(server->response_q,
++			   READ_ONCE(server->tcpStatus) != CifsNeedReconnect,
++			   3 * HZ);
++}
++
++/*
+  * cifs tcp session reconnection
+  *
+  * mark tcp session as reconnecting so temporarily locked
+@@ -446,7 +462,7 @@ static int __cifs_reconnect(struct TCP_Server_Info *server,
+ 			/* If was asked to reconnect only once, do not try it more times */
+ 			if (once)
+ 				break;
+-			msleep(3000);
++			cifs_reconnect_wait_before_retry(server);
+ 		} else {
+ 			atomic_inc(&tcpSesReconnectCount);
+ 			set_credits(server, 1);
+@@ -579,7 +595,7 @@ static int reconnect_dfs_server(struct TCP_Server_Info *server)
+ 			/* Failed to reconnect socket */
+ 			cifs_server_unlock(server);
+ 			cifs_dbg(FYI, "%s: reconnect error %d\n", __func__, rc);
+-			msleep(3000);
++			cifs_reconnect_wait_before_retry(server);
+ 			continue;
+ 		}
+ 		/*
+@@ -1789,6 +1805,8 @@ cifs_put_tcp_session(struct TCP_Server_Info *server, int from_reconnect)
+ 	spin_lock(&server->srv_lock);
+ 	server->tcpStatus = CifsExiting;
+ 	spin_unlock(&server->srv_lock);
++	/* stop a reconnect waiting before its next try */
++	wake_up_all(&server->response_q);
  
--	rc = kernel_connect(socket, (struct sockaddr_unsized *)saddr, slen,
--			    server->noblockcnt ? O_NONBLOCK : 0);
--	/*
--	 * When mounting SMB root file systems, we do not want to block in
--	 * connect. Otherwise bail out and then let cifs_reconnect() perform
--	 * reconnect failover - if possible.
--	 */
--	if (server->noblockcnt && rc == -EINPROGRESS)
--		rc = 0;
-+	/* bounded by sk_sndtimeo */
-+	rc = kernel_connect(socket, (struct sockaddr_unsized *)saddr, slen, 0);
- 	if (rc < 0) {
- 		cifs_dbg(FYI, "Error %d connecting to server\n", rc);
- 		trace_smb3_connect_err(server->hostname, server->conn_id, &server->dstaddr, rc);
-diff --git a/fs/smb/client/fs_context.c b/fs/smb/client/fs_context.c
-index cec9828b05b9..9fb5e0735887 100644
---- a/fs/smb/client/fs_context.c
-+++ b/fs/smb/client/fs_context.c
-@@ -1757,7 +1757,10 @@ static int smb3_fs_context_parse_param(struct fs_context *fc,
- 		cifs_dbg(VFS, "rootfs support requires CONFIG_CIFS_ROOT config option\n");
- 		goto cifs_parse_mount_err;
- #endif
--		ctx->rootfs = true;
-+		/*
-+		 * Only accepted for root file systems, which
-+		 * need nothing special anymore.
-+		 */
- 		break;
- 	case Opt_posixpaths:
- 		if (result.negated)
-diff --git a/fs/smb/client/fs_context.h b/fs/smb/client/fs_context.h
-index d3bd6a358943..fa66b6279c72 100644
---- a/fs/smb/client/fs_context.h
-+++ b/fs/smb/client/fs_context.h
-@@ -325,7 +325,6 @@ struct smb3_fs_context {
- 	unsigned int max_channels;
- 	unsigned int max_cached_dirs;
- 	bool compress; /* enable SMB2 messages (READ/WRITE) de/compression */
--	bool rootfs:1; /* if it's a SMB root file system */
- 	bool witness:1; /* use witness protocol */
- 	int unicode;
- 	char *leaf_fullpath;
-diff --git a/fs/smb/client/sess.c b/fs/smb/client/sess.c
-index 5b5f32964d85..447fe6fafccf 100644
---- a/fs/smb/client/sess.c
-+++ b/fs/smb/client/sess.c
-@@ -577,7 +577,6 @@ cifs_ses_add_channel(struct cifs_ses *ses,
- 	ctx->dfs_conn = ses->server->dfs_conn;
- 	ctx->ignore_signature = ses->server->ignore_signature;
- 	ctx->leaf_fullpath = ses->server->leaf_fullpath;
--	ctx->rootfs = ses->server->noblockcnt;
- 	ctx->retrans = ses->server->retrans;
- 
- 	/*
+ 	task = xchg(&server->tsk, NULL);
+ 	if (task)
 -- 
 2.43.0
 
