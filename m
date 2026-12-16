@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418934;
-	b=W602nLLzuEUE8aC9MWUgS9L/ASJffxoW5ZnuYDuBLzUIM4VTyKSXDw/H482DUHk8U4sE
-	 UqEG8A7ber+noRh3YCWpKHOPQ+Y/okdoRYFmXNWC46klnwiHKF+pxfSjKbgCh6EyXggyp
-	 TUuhLBomw2khE+DHe7rosF2LwBQntlww4rQoLdlkuOaw8JUXDyxMqvAKIu2k12PotmZKx
-	 GaZhxaTPMtZNuZYdHBy5XUkEMxsH/tQlMVChV7fEoHh9S6w263oPYNaG7tErlXix7KIXq
-	 6Db57jtroSHQUR7P/Bd+MW+hzw6meRt3gYH5Gl6BWfUFdMw9+3bEHoqSNlg13dsMkHA==
+	t=1797419084;
+	b=MO29hRvW+qe3ZtlwmXTpJV22SUQjA31u5v4YsSa3YJZutdjTHp4jTZVvotbFoFuIzFyF
+	 5+yflINFGFPza3owEa7l5Mdkk5WKsMoE4Qo8uShXRgfaDYRo260tn/rLfNUZ3DRZlrqN5
+	 fBpYp/YY39Yfftiu2g/OskVEje5TZdJ3Me7THcW30cLTDr40DdQ6i9WnCJSLbV70tPE8o
+	 DlqBTKr2HfKPM+eERmA8hqpPiHhb8Lsu/6cdfjAkisLHmspjOe3vsSbYONdTvtEZSEGQF
+	 X+86xHXBBhPHuWBUsFLenM4pFDTOW0v9LqPPr2kINnlnjgHNPuR2UtieNcX4ykyhV8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419084;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a/D2rok/85WXQ65Y8PygDQOEnk5HXUfQvheD30MBqb0=;
-	b=DN7OzuTQkiSpJZWoUVRKDHSitY0tI5QJTGDXiu+UyF3fLdjDMQXsbJcHJPC5xVHRCJy+
-	 OMvC2/Dsu8ixau8pTVOANiVt1kUoU3UECgOuvSNUk0CtE6otA5Hqv/XdXaw+NdahgiGo2
-	 6Rx6VR1Y65lNwzeJqhQ0Qf14QEnFoP7UZo/atdFRJlR7YAsSlQjzfjxTzlDPv9osTwuly
-	 wR7fzHiJg8QHwUrRZ4sw6gOmqlo0kqM17s29FtZA8OtQiFR/rfXh3cXNE0JJMZM51V1aY
-	 eKXZLwQoYM1JJBUcgpJRbEVkcWuYdtuVB8mR4dl2xB2/CXnRkLDd8UW4GYyG5ECIaIA==
+	bh=RgWIC7Y7V5ot8knjEYpcoBurxxeGWkvDDAjoyo7efhk=;
+	b=J2Ro8Y+jyaAevQX5/5zOluS8NJFwk8EFgDbPHuYX1ezOxz/joW9Z3QV9A9q5Zd9BImI5
+	 yQIeVvSfIXIjjQpXhOvvzG4PIO6ihe3YJzkBoOVV9TTf2goFGRpMKjFT96xO0tG9xLqVQ
+	 lU6Ih0UMXsOc7dBnyold7ll7sluQhnZpKTRCVS8TaxXJVo4ZuScXOws8Hx8m8SYBVwHoP
+	 MBoBv7m0Faxumbm4HhLANV6Xtx6IVKz3ymFiAna9Coyp7yCcTw4yIH78hfnokNX7HYf8U
+	 mwVvA5c3HmauZtRF6FPGSS9UPIdKCnA4yk7LY3NrRFKf2FU0kpWirN85oP62xL1K2ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7EZIF6b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLx8eHwH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFA3606A324
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 11:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D122606A31F
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 11:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7EZIF6b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F441F00936;
-	Wed, 16 Dec 2026 11:02:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLx8eHwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D191F00936;
+	Wed, 16 Dec 2026 11:04:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418934;
-	bh=a/D2rok/85WXQ65Y8PygDQOEnk5HXUfQvheD30MBqb0=;
+	s=k20260515; t=1797419084;
+	bh=RgWIC7Y7V5ot8knjEYpcoBurxxeGWkvDDAjoyo7efhk=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=n7EZIF6bv7aBwY/qQS5f4njAzkeHxdbNH8fQo9/pDHTM337KuzVGFXrBTvaBifhWZ
-	 63masZbFyTvVbTvG8LnRqbiI8SXzM8tkDWd2pZUnPvVvLXgInzkXBREfwS4cRmzeZt
-	 htTtr8whxDexrw7EsNQ6JYqaXe9iZtQCrIqljcFsPoBFgF4Ig6ElQdAkVpnnfVzXi1
-	 Fub9UzTiq+LcHv05Mcz/3KbrvnGVsRZrw8P9jrtfWgEmKSmAYJA5f8APRbPXGrLPhL
-	 4bPBKo57T8D7idUhiIxgB9Z+SJUqBJQSAJGxH+1R/GKuBv7ydqOpB9Dkcl3SoxDrXX
-	 1yG97l6StD/HA==
-Message-ID: <sashiko-outbox-272826@kernel.org>
+	b=nLx8eHwHqUHeCeYoNQIyCMK5eEbqWjBD4lpDTb9txfySQgELh2jrcvQ69HWsLdqN5
+	 ius22gJm4ltjQMztwNwt6vHVwtXcXomZ2Jzwwrge/qUqMIvjY/g27AHOBcRtdyINnn
+	 xvml7orzshF6jT0X/tlfv6STI2LTkETdiRWFf4avw9QwHLaukuzU4JMzaukZqMI/IZ
+	 Vq7q50+W/S7o5KIww0klEIqOrEnkGBIe8XyK2amfKfqP4yeXSJGCdfzlzjfFh4Pt4i
+	 3RmrtaT0XLakUwQY62q+4UOPg1nWXBlvTsE4DhaCWKQUctc/aZ6TF0fCGrOQDYu1qy
+	 qv03iLIgO1rEA==
+Message-ID: <sashiko-outbox-272837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 16/23] smb: client: let cifs_pick_channel() return
- the channel server with a reference
+Subject: Re: [PATCH v8 15/23] smb: client: soft mounts only wait until a
+ reconnect attempt failed locally
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <c522f40c4c8bd63c540a58639797d86c8d2af34b.1797416283.git.metze@samba.org>
+In-Reply-To: <8e0119c1b50be16f267e97c58425f6d4e544922c.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
- <c522f40c4c8bd63c540a58639797d86c8d2af34b.1797416283.git.metze@samba.org>
+ <8e0119c1b50be16f267e97c58425f6d4e544922c.1797416283.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,66 +60,59 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:02:13 +0000
+Date: Wed, 16 Dec 2026 11:04:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: unnecessary server refcount churn on
-  open_cached_dir() cache hits
+- [Low] smb: client: cifs_reconnect_failed() spuriously wakes
+  hard-mount/IPC waiters
 --
 
-commit 8415a65d931a69929bce84b7a71ca0fe314d989d
+commit 80209161c628979ee257ae85fae7d46204cd0e9c
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: let cifs_pick_channel() return the channel server with a refer=
-ence
+smb: client: soft mounts only wait until a reconnect attempt failed locally
 
-This commit makes cifs_pick_channel() take a reference on the returned
-TCP_Server_Info under ses->chan_lock and updates callers to release it
-via cifs_put_channel() or cifs_repick_channel().
+This commit counts reconnect attempts that fail due to local network errors
+in server->reconnect_local_failures and wakes server->response_q so soft
+mounts stop waiting once a local reconnect failure occurs.
 
-> diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-> index 50217f47a0ed1..5e0e33d288156 100644
-> --- a/fs/smb/client/cached_dir.c
-> +++ b/fs/smb/client/cached_dir.c
-> @@ -138,7 +138,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tco=
-n *tcon,
->  		    bool lookup_only, struct cached_fid **ret_cfid)
->  {
->  	struct cifs_ses *ses;
-> -	struct TCP_Server_Info *server;
-> +	struct TCP_Server_Info *server __free(cifs_put_channel) =3D NULL;
->  	struct cifs_open_parms oparms;
->  	struct smb2_create_rsp *o_rsp =3D NULL;
->  	struct smb2_query_info_rsp *qi_rsp =3D NULL;
-> @@ -174,7 +174,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tco=
-n *tcon,
->  	/* reinitialize for possible replay */
->  	flags =3D 0;
->  	oplock =3D SMB2_OPLOCK_LEVEL_II;
-> -	server =3D cifs_pick_channel(ses);
-> +	cifs_repick_channel(&server, ses);
-> =20
->  	if (!server->ops->new_lease_key)
->  		return smb_EIO(smb_eio_trace_no_lease_key);
+> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+> index 6a8350e29e6ea..8fae41ee0c089 100644
+> --- a/fs/smb/client/connect.c
+> +++ b/fs/smb/client/connect.c
+
+[ ... ]
+
+> +static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool l=
+ocal)
+> +{
+> +	if (!local)
+> +		return;
+> +
+> +	/*
+> +	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
+> +	 * in the context of a request.
+> +	 */
+> +	atomic_inc(&server->reconnect_local_failures);
+> +	wake_up_all(&server->response_q);
+> +}
 
 [Severity: Low]
-Does calling cifs_repick_channel() here add avoidable server->obj_refs
-refcount churn on open_cached_dir() cache hits?
+Does this wake_up_all() on server->response_q spuriously wake hard-mount and
+IPC waiters every 3 seconds during a local outage?
 
-Every cache hit (for example from cifs_readdir()) and lookup_only miss
-now runs kref_get(&server->obj_refs) under ses->chan_lock and
-kref_put(&server->obj_refs) on return without doing any network I/O.
+Both smb2_reconnect() and cifs_reconnect_tcon() wait on server->response_q
+before taking ses->session_mutex, so all tasks blocked on a hard mount or
+IPC share sleep there together.
 
-Because struct TCP_Server_Info places obj_refs next to credits,
-in_flight, and req_lock, this dirties an active channel's hot I/O
-cacheline against concurrent data I/O.
+Because reco_wait_done() returns false when tcon->retry or tcon->ipc is set,
+every 3-second local failure wakes them all to contend on response_q.lock
+only to re-sleep, even when no soft-mount waiter is present.
 
-Since server is otherwise unused until after find_or_create_cached_dir(),
-checking ses->server->ops->new_lease_key upfront and deferring
-cifs_repick_channel(&server, ses) until after the cached fast paths
-return would avoid the refcount traffic on cache hits.
+Tracking active soft-mount waiters or using a separate waitqueue would avoid
+waking hard-mount and IPC waiters unnecessarily.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797416283.gi=
-t.metze@samba.org?part=3D16
+t.metze@samba.org?part=3D15
