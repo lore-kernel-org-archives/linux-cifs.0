@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396086;
-	b=hQtd1+gbzgbuKTWvBipgKBM8tESa99TYaahmOMRl/6T5F6AQbvooTYHFja38stvlLTyW
-	 PGeTRfHQRxg0nHIKPredWTLE/sKevVlGhWBSDhJ2Q2Iy4T/NnRBPfCyAsFOxEVIewagfV
-	 JaxzTlOtrY2bSqSp171XtzOHsTNNuTurOcgifP39J1OhAZP4izHtt3JzhZGcZyKbt99Pu
-	 aG0fK9a+T8KzIYQRgzaYFlR8hz4wTemYLg11VJaOwVpj5pJmTv+0qIY+kp96FRrKTq1AO
-	 Tp8x3G1wlLT+JMq5I1YEOCjP156MN3C24wuehJZTrh84hDAvK4Ti5JyaMzDwvT1GV1w==
+	t=1797396089;
+	b=B+z6Q4QSwCV6rCZlPynYKwnB3P9dYECjDizwnRl8/WsjPkwdHldMW5rcHZN+BXvpYYCj
+	 QEucS1KjvpkTmEUE2pZpT199dBdIJccadlsFTXQ5mTWVgFJS2EUgrYL576UPzZ1A7LiKt
+	 Is1NymtIhDHgh7q0QQGSu2tLAj40RuaLjv++tiN6H4vFiKGjHbAxWraOQBXlDjroPxDSP
+	 BTtXZ/PvITbHTMjQ6ZyOiVeZ1e+ccE3rMr/3IDvOhKiQm20popfEhyOHApuyC0pFV1u/n
+	 NY2r2vq9Og49ndrYGNuXGL+1uk+Yyhc9RBJ+L6KY/D10XOCCZEhcnbLQuA9Fsr7LZJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396089;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oUd7HZMJ+yFnq7UW6h6HrnPpXGTvfbnSbwKG4xfey8E=;
-	b=Z1YTPgtGtXPW8zpfQDkya5UFP+Ch2Mw01uFGohS9UHb0tqUnuu9y3Ctx3Uk/rEyfqntd
-	 OyXzF8ICUhEnCh648m2WXHPwgaXPbVes9nnKPHPkD0qLZ/9HKCADB0cJq3YOE95uiLJWj
-	 TKnJ+NFSqpsyS/W3eRVh6+njZeYJRWiOxdu4K8AhVtvp96xP39akcgCmETpHnWbWR3yih
-	 OIhCmegQ8bSEMv5lB/nqPpGp+/Bk23ff12NQLdt7pI1l52Ok3jsvj+5x80XxtcfginMmi
-	 lakacEu5oSKni6m6agMV7bzJdhH3JCdcxR83HJCS1MeAOTx37tYIzxinwD1lF+jSYUw==
+	bh=RdygD97m0eTlnPdvYDZ/YJ4jDPXgQpC8XxtKhKlfrPc=;
+	b=oD80XeRiimX5s0ulRZWZO/1tus+s63k0BwvWS8afMxRPcWyqCEoERxcMA6VmTR8JI9wZ
+	 Uul/w/T+RzVujjyrKUr45R7EdlHep4MvMoRqveIcqWmgsqC9PV3eGdXt+9hv8aSlQ/9w5
+	 TKNtYvTHPMzmiKBdGcMZblX3h+G22E7vPYUSydZQTmuqWP4r2Bzl93E27EViHBshqy+S6
+	 Vq4AFVPgw9l6ZvU3e+p4p0TV8BIikVVA5qb9FL38ap2nNPQ/OI6h4GuCQN/Av0I0mk04M
+	 5cC9QYkdwb6DmxgVYbL+t/O5w4foYSn7JmM9QHLO7/76aMVTQPGZcG4MFuoY6KlvbWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V7JXy1eL;
-	arc=none smtp.remote-ip=91.218.175.187
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hPgTHAY5;
+	arc=none smtp.remote-ip=91.218.175.192
+Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA4B606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA4B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2186606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2186606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V7JXy1eL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hPgTHAY5
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=j6iZIRmVl0ccYMDD6DyanbpF0IHCibMtw0OE4THZdoc=;
+DKIM-Signature: a=rsa-sha256; bh=CvcsGatF6QJfvHezf4ZFU4GRFAs47FvvMPJGCxVMHOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797396083; v=1; x=1798000883;
- b=V7JXy1eLUTAHFQ0LG7Jlz6QZPm9HV9HmKn51nvF9Kk47PM4/gcgc1ItVFVgVsykhKD3jj4K5
- oD5GKxZMXzkKwjC9FzleMD4yjaMgu1hNMTutar0WbrXR1mMnYEFqtgt+TyQzZ5A/hF6zVr3oyEL
- LnGmbTNqFyKdaTd/IVE/2dXc=
+ t=1797396086; v=1; x=1798000886;
+ b=hPgTHAY5Rj89XIxz8FXyaTlBoJaLTrpYaraHSF25op6kUa8JvePIbT4i5AXQDqAkCyjRrr2h
+ 16oZtXAH2kCcT102YKeOZMFEenHjboMI5lq6oHbY5CfuAT2gZBh+bxYJ28mIG5wWe7mAWO6HgDH
+ wf/J6dygVwEgQQoSZnH8Y5Us=
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 955e4e3dbe04b973;
-	Wed, 16 Dec 2026 04:41:23 +0000
-X-Mizu-Trace-ID: 955e4e3dbe04b973
+Received: by smtp.migadu.com with ESMTPS id 816456dd3327ecc8;
+	Wed, 16 Dec 2026 04:41:26 +0000
+X-Mizu-Trace-ID: 816456dd3327ecc8
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chen.xiaosong@linux.dev>
 To: linkinjeon@kernel.org,
@@ -61,9 +61,9 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	tanze@kylinos.cn,
 	chenxiaosong@chenxiaosong.com
-Subject: [RFC PATCH RESEND 11/29] ksmbd: fetch xattr data after a zero-length size probe
-Date: Wed, 16 Dec 2026 04:40:16 +0000
-Message-ID: <96c252adbe92e47a1d38fd43f67a97293e9f648d.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH RESEND 12/29] ksmbd: restrict credentials for EA queries
+Date: Wed, 16 Dec 2026 04:40:17 +0000
+Message-ID: <2885ca37d98567bdb62bcdd7b1616c57acbbb029.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -77,43 +77,51 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216044016.zwEMjke07KF6rNMNCO8Zj_-XQST20l-b11VknfYkvk8@z>
+Message-ID: <20261216044017.Tju59t8NS34fLzs4jBwfDeC-CPicu7G8mtDXVQaEeEs@z>
 
 From: Ze Tan <tanze@kylinos.cn>
 
-Pass a nonzero buffer length to the second getxattr call. A value that
-grows from zero bytes must be copied or return an error.
+Apply the SMB user credential restrictions used for EA updates to
+query and enumeration as well.
 
-In the backing directory, alternate between empty and nonempty
-values while a POSIX client reads user.flip on the same file.
+In the backing directory, as root, prepare a world-readable file.
 
   $ touch ea-test
-  $ for i in $(seq 1000); do
-  >   setfattr -n user.flip -v "" ea-test
-  >   setfattr -n user.flip -v abc ea-test
-  > done
+  $ chmod 644 ea-test
+  $ setfattr -n trusted.review -v hidden ea-test
 
-Successful reads should return either zero bytes or exactly abc.
-A growth race may also cause the read to fail.
+With the full series, use local root and a non-root SMB account
+on a POSIX v2 mount. Expect getfattr -m - ea-test to omit
+trusted.review and getfattr -n trusted.review ea-test to fail.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/server/vfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index a619d4349b09..eb9358082b92 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -975,7 +975,7 @@ ssize_t ksmbd_vfs_getxattr(const struct mnt_idmap *idmap,
- 		return -ENOMEM;
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 22e71b77bf4d..973d225f8083 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -7512,6 +7512,7 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		       struct smb2_query_info_req *req,
+ 		       struct smb2_query_info_rsp *rsp, void *rsp_org)
+ {
++	const struct cred *saved __free(ksmbd_ea_creds) = NULL;
+ 	struct smb2_ea_info *eainfo, *prev_eainfo;
+ 	char *name, *ptr, *xattr_list = NULL, *buf;
+ 	int rc, name_len, value_len, xattr_list_len, idx;
+@@ -7555,6 +7556,10 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	if (buf_free_len < 0)
+ 		return -EINVAL;
  
- 	xattr_len = vfs_getxattr(idmap, dentry, xattr_name,
--				 (void *)buf, xattr_len);
-+				 buf, max_t(ssize_t, xattr_len, 1));
- 	if (xattr_len > 0)
- 		*xattr_buf = buf;
- 	else
++	saved = ksmbd_ea_override_creds();
++	if (IS_ERR(saved))
++		return PTR_ERR(saved);
++
+ 	rc = ksmbd_vfs_listxattr(path->dentry, &xattr_list);
+ 	if (rc < 0) {
+ 		rsp->hdr.Status = STATUS_INVALID_HANDLE;
 -- 
 2.43.0
 
