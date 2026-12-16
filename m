@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418298;
-	b=waqavcJ4vMXG1tEHIfvAvO/0FlhL1GVyR+lAv6jcf+IWQTJ7DOwchVfELjwlTKhj73+/
-	 E2LgRd9vZ0fZg4sVYzTBjkkfvjIxDdSEB4Cn9rcJtYD6NnuQa9svn5F4JyT/c9hVihgPZ
-	 5Eb0tdvW9OOXyFfCxV6d0Y1KlEioA8valEFVBmRZSNfWisRvtE0zIfOAWctOp+47XcJDb
-	 ztY3omczzkLmZdO5Cn0eXLdefRx4w4YLqx9gX6Aew7uW7vUV2tJirwln+d7R4YB7hq2Ws
-	 en0RlJBQi2b89Vm+f+jNF2pb2trDwbC+Meq0SnFUaksrbOHR+CGSbbK2QjY3e0CM3ug==
+	t=1797418350;
+	b=VwWbm4o/3Aikn+Zm9VW7kWIjO++hoSC6JwlBF6GMKEFJTScLclsaTstCeaeTTXa5v3c+
+	 5Oha98rhyhyAXOvrIQzY59z/BfgfCXEFjXPrjOWb4CbOa1x6FKbkO0qE8QRNCcjgfI0qg
+	 YR7eLSH/43HztJe88++PGT9Snc1nUyfq1jmBrHTqqbBTrmAWsNDlnkoaLIhT4iuFE/HVZ
+	 OQfaLqpf/7I8nBg9ar42u1g+W8LaEhr/oliSczqLxO4EZQK2WwnFv/yWl1OIMh0k5YuxI
+	 FkCt6QTvtNJZC97LC5q2g+Ef/zreDF8RUqFyhhQ0FCzy91IRybWyNhQiCpryBo7eYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418350;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8vzqIGfS+nYU3p9c6B70uBMTA4JTigky9suXR2XdArk=;
-	b=b5psq2+7Vs/k77y4nMmk7LiCsTpjlMeq9dBLHxZrF2RzEju1k3AFOTtBfprvAZdz9DvK
-	 u0MnglZdqsQL+FKvGjhN8AfvbQI6RCrP7iIsUWObpYBfYOe94zpxrSB9tNOt1frNsUyNF
-	 pswo72IxKH0htiziOdL399nVjFjDrIKxZnyFAVWu3M8o33JsxNH7JC1yIbvOeRbD0ZM6v
-	 HkG29k2uFd+Wa12nDA/V5DQBH9OZJ2clpzuy6izpm6/r40rsIW13ubNXuHhVQr9v1TuAE
-	 pJOy2+BFHIQz3zTMZz/uJzIiZ8jwJ4GQWco7Zyvgua4byN2jqzjCG1QeS6qWocCmRQg==
+	bh=FQlqVC1n0y6J/S5idlbbYTyffC/69OKMBDxAfae3zTo=;
+	b=T+VHX5LhNyEOff9HK8Asa9QBmatJzDIOh/PqTTqzb4swsfxmwy3mo3gbrL2hr4mOHSDx
+	 JMK0y6nW9wVGVs5wkJW6n+QlBA1V/WYprcLewUViYaQF78yLWpr4vLv74EkKDYuqHPFNL
+	 RPexQnHawdwGlEl2G9ujtnXPa0/E8mRWAE6O3219BI4fp61foA5w6a/L7pAFPx2vcjcBI
+	 4XMBSHbLQ+xBOvkToG0EVEd605CR99pdX7DNgqxDWOJcSoHvU0U+5l+K/dA4joVrW0JgH
+	 QrrfX9C34X6Foz2ryayMIMBUvcXJ+Dq+8vHLB800eyViSnJVuMzirboSbiXQ4U5HTOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta2Q+uxF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbAZOgLj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7782606A320
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 10:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9173C606A321
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 10:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ta2Q+uxF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B43B1F01567;
-	Wed, 16 Dec 2026 10:51:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbAZOgLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F1E1F0156A;
+	Wed, 16 Dec 2026 10:52:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418297;
-	bh=8vzqIGfS+nYU3p9c6B70uBMTA4JTigky9suXR2XdArk=;
+	s=k20260515; t=1797418350;
+	bh=FQlqVC1n0y6J/S5idlbbYTyffC/69OKMBDxAfae3zTo=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Ta2Q+uxFNMNECmWHF4Kcv7Uuwk0SE1EGXsmjmVN6QtGX/f+z1BUA0j++S3yBdlAQM
-	 dKhEPoOeBZUw9ivbQQGveNyVLrTvCUdcEzp5o7N8CAiFMjwcF3tyVqDvQ4arTrxCV7
-	 vXHj3DRNyr+1vYX70vql1TVIlQsAR2yaQj6MVnfjPPc1ZEQyQ63Efb/cOR0dVwEw13
-	 BgnhokHxjqxq/zLfvZN/rUyR4AEcSs3yuanWikz5CspRjfJsgzrSntINRYWUrLYzk+
-	 y09lXdPP38TzVvCR/PHX42MxzL2QoG3g4GG3j++t3RQRSYjZdsC6em8K8/naSAfq/U
-	 n32YwK3JHErfw==
-Message-ID: <sashiko-outbox-272801@kernel.org>
+	b=MbAZOgLjKrCk2TB0gI/CE/0YZV2sBvBf8yiyT9s28PrHtPG+XcfzJBvWpQPT4oAxA
+	 jtEGpJESgzyfUP62o7+SIKJXvkyfn5qirY1RAdXmNLhleMNzRNBq47IWy9Sf7wVMxP
+	 RIfwZ4dpUpheGvRiAEfapR1Wtmj45FuKHLh8iFCuNCQ4Ag3LqisqgT410Wifvsa7Vz
+	 iWeWitsEnQzNfmBeHPvza5MM1bV+1HQvs3Jjin6cxVDI1NDOPaNq3SWjxeXRVBcw6F
+	 HgZH8ApKcRRNLXOcYv8iDpCrlNwAvDgI/bpWJkoqdiWtRj9K3lXpTS2hzaQe/GKj4Q
+	 iVmhrtnFqPgug==
+Message-ID: <sashiko-outbox-272804@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 09/23] smb: client: wait for pending mids instead of
- sleeping 46 seconds
+Subject: Re: [PATCH v8 11/23] smb: client: add
+ cifs_server_wait_for_exit_ms()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <fa8a36607d6934f37e8fd3bbadd8fa287f3dcbd6.1797416283.git.metze@samba.org>
+In-Reply-To: <5242719aa551d3fdda6b54e30717905aa0f25931.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
- <fa8a36607d6934f37e8fd3bbadd8fa287f3dcbd6.1797416283.git.metze@samba.org>
+ <5242719aa551d3fdda6b54e30717905aa0f25931.1797416283.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,108 +60,61 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:51:37 +0000
+Date: Wed, 16 Dec 2026 10:52:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] smb: client: lockless list_empty_careful() on pending_mid_q
-  during exit
-- [Low] smb: client: unmarked tcpStatus stores race with lockless
-  READ_ONCE()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] smb: client: KCSAN race on server->tcpStatus in
+  cifs_server_wait_for_exit_ms()
 --
 
-commit c75f8fb82944bae2d815d470d2242b00087ace4b
+commit 051b33532f35ee77af3abb890613ddc30f03ce87
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: wait for pending mids instead of sleeping 46 seconds
+smb: client: add cifs_server_wait_for_exit_ms()
 
-This commit replaces the fixed 46-second msleep() in clean_demultiplex_info=
-()
-with wait_event_timeout() on server->response_q for server->pending_mid_q to
-empty, waking it from mid removal paths when the server is exiting.
+This commit adds cifs_server_wait_for_exit_ms() to sleep for up to the
+given timeout while waking early when server->tcpStatus becomes
+CifsExiting, and uses it to replace msleep() calls in the demultiplex
+thread.
 
-> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-> index 22f4d256445d9..5653644aa2740 100644
-> --- a/fs/smb/client/connect.c
-> +++ b/fs/smb/client/connect.c
-
-[ ... ]
-
-> @@ -1211,7 +1209,9 @@ clean_demultiplex_info(struct TCP_Server_Info *serv=
-er)
->  		 * response and going ahead and killing cifsd.
->  		 */
->  		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
-> -		msleep(46000);
-> +		wait_event_timeout(server->response_q,
-> +				   list_empty_careful(&server->pending_mid_q),
-> +				   46 * HZ);
->  		/*
->  		 * If threads still have not exited they are probably never
->  		 * coming home not much else we can do but free the memory.
-
-[Severity: Low]
-Is lockless list_empty_careful() safe to use on server->pending_mid_q here?
-
-list_empty_careful() is only safe when list_del_init() is the sole
-concurrent mutation, but senders like smb2_get_mid_entry() still call
-list_add_tail() under server->mid_queue_lock while clean_demultiplex_info()
-waits.
-
-__list_add() and __list_del() also write pending_mid_q.prev with plain
-stores, racing with READ_ONCE(head->prev) in list_empty_careful() under
-KCSAN.
-
-Checking list_empty(&server->pending_mid_q) under server->mid_queue_lock
-in a helper would avoid both issues and drop the unconditional smp_mb() in
-cifs_wake_up_mid_queue_empty_locked() on every mid removal.
-
-[ ... ]
-
-> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-> index 3c5d67e12499b..558bb944cca86 100644
-> --- a/fs/smb/client/transport.c
-> +++ b/fs/smb/client/transport.c
-> @@ -120,6 +120,28 @@ void __release_mid(struct TCP_Server_Info *server, s=
-truct mid_q_entry *midEntry)
->  	cifs_tcp_server_put(server);
+> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+> index a0e7818d3c8d0..197f39c231198 100644
+> --- a/fs/smb/client/misc.c
+> +++ b/fs/smb/client/misc.c
+> @@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned =
+int xid,
 >  }
+>  #endif
 > =20
 > +/*
-> + * clean_demultiplex_info() waits for the pending mids to
-> + * be removed once the server is exiting.
+> + * Sleep for at most @msecs, but stop early once the server is exiting,
+> + * cifs_put_tcp_session() and clean_demultiplex_info() wake up
+> + * server->response_q after setting CifsExiting.
+> + *
+> + * Returns true if the server is exiting.
 > + */
-> +void
-> +cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
+> +bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
+> +				  unsigned int msecs)
 > +{
-> +	lockdep_assert_held(&server->mid_queue_lock);
+> +	wait_event_timeout(server->response_q,
+> +			   READ_ONCE(server->tcpStatus) =3D=3D CifsExiting,
+> +			   msecs_to_jiffies(msecs));
 > +
-> +	/*
-> +	 * Order the removal of the mid before reading tcpStatus,
-> +	 * clean_demultiplex_info() sets CifsExiting before it checks
-> +	 * pending_mid_q in wait_event_timeout(), which has the barrier
-> +	 * on its side, otherwise both may see the old values and it
-> +	 * would wait the full time.
-> +	 */
-> +	smp_mb();
-> +	if (READ_ONCE(server->tcpStatus) =3D=3D CifsExiting &&
-> +	    list_empty(&server->pending_mid_q))
-> +		wake_up_all(&server->response_q);
+> +	return READ_ONCE(server->tcpStatus) =3D=3D CifsExiting;
 > +}
 
 [Severity: Low]
-Does READ_ONCE(server->tcpStatus) race with unmarked writes to
-server->tcpStatus?
+Can this trigger a KCSAN data race on server->tcpStatus?
 
-cifs_wake_up_mid_queue_empty_locked() reads server->tcpStatus under
-server->mid_queue_lock, while writers such as clean_demultiplex_info() and
-cifs_put_tcp_session() update it under server->srv_lock with plain
-assignments.
+cifs_server_wait_for_exit_ms() reads server->tcpStatus locklessly with
+READ_ONCE(), while writers like cifs_put_tcp_session() and
+clean_demultiplex_info() use plain assignments under server->srv_lock.
 
-With no shared lock, pairing READ_ONCE() with plain stores causes a KCSAN
-data race.  Converting the server->tcpStatus stores to WRITE_ONCE() would
-close it.
+Under CONFIG_KCSAN_STRICT=3Dy, KCSAN flags a data race when this runs
+concurrently with cifs_put_tcp_session() setting CifsExiting.  Using
+WRITE_ONCE() for server->tcpStatus updates would pair the accesses.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797416283.gi=
-t.metze@samba.org?part=3D9
+t.metze@samba.org?part=3D11
