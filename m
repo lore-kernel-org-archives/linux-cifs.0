@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396804;
-	b=CKdFC69OrHnRAdl6Q+WH5njXeObvmGvO8cEDz9OIYeu4va//QdB+BrH35ay/jXxiZqEj
-	 6yIy/pNffFyOKEVutvi7aHHXp108eZEWwUIHi5PYmeIWQS5epuAcUkBqZxq+TyK7VZVwH
-	 lM2dRkW0vCeruYvdusx4SOmlJwTdHsAH+csfkqm0fc5ZnxABJdwktPqX2e82gyiZhtFLN
-	 Xx0lovG93N5uQIKDXMJgJG5i0Vmr+JdF5qXmFLB528hb4i2eEEFBcgvzk+TiafjJWZrNc
-	 1SVQj4Qktd0RFBYWs5QPWogEygRN5MUOAjoewr6FP5cI0xrEmdC6iNGhJaBNUeLoHwQ==
+	t=1797396869;
+	b=n8uxaehDvxL1lfekm+JraSAt/oS/5WnFvhCjTpFKQi9DEubPUWCxQ4qCNV8OS2tbBSVI
+	 cDiHzGpXvEq+16IWd+WwLeTeK8saaGUimfS36pg/Gnux6Fb7Lgc66gQASonZzAONMcWXv
+	 lB2c0+nn+vIQzk17LNKoKCEwzzmxXupXToZGNv7Ugk85vNVzQg4CPW8ULeKn1/1A8OWin
+	 Smg4HE1kt7iaopRXeIlEJpaW7yz9JU6IFqYozLh/QZsYRCupC/7Sh/bAk9XKyZ9YHh5Zf
+	 ffJUzPkz0DhsrSPHKs625dgdenceMTn9YwDQx8Pbz+N/FRhATohTf8CUB67wheLxWhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jZreONOph7bOL29A+cRMTtnYuHgGPqYL3lbKy7a35IY=;
-	b=h538TOwrvn9w7tw6ZQ2kx9W4C/wffbEUWhSbOxo4VkmoflsD8CUMLqq/so4otbWPthH7
-	 C0diuibbyfwPWeCm+WFI5D8oNbAgvDJh5uO5xQ7Ua1TZwqsWEpxzsl3OGLDVlkmwKEhnd
-	 +sLwCNykgpFxNHmxb+L1Cm+V1iwWM8N7JwbfFgJ9GAug4NvIjeIXibEqpkHgvBh1Kq+1H
-	 BGRxb9fb5ODnNnOFn/UKUwumhIYC2gWMUTHeGBIe4f3LqldOwaO9330Z9NDWXnOnoL3eO
-	 BaXaf2mqC7H/ovJqDl+AmUX7sufqA8DucxeZeigxlEVjWP88nwQuFk5njiRYbcX5Wrw==
+	bh=jGH6NCH6MT13NcoF/9Uq4set+cf0jEdd3dPTM5yudM0=;
+	b=bGmmzgTNSixUrwZIMy05M3zo+DOp1y+zxvWJEMH8zvXa61UX999oO0c3CH20s414CYAA
+	 zOGa/Eedkukk97jq97mf1UxwUuUv4WIc8F5kMLsfjQmgBodaIRIIVi3dNXcpyHxOODJH6
+	 XpSPOH7QWdROxKoDjpedqBdSJlHmMEkPmS0ikrDeVID4M5BG1fOUdMQwTpq/BqhKSUWsQ
+	 0HGwSzVdxdsFESBURQQJOZup0Q5o1WND94lIqoZrFZM8Xpvi4Sty8nmlTknux5MMAEmsR
+	 K7SzMONCxyjiQBRK5W9g6ekOyTyYqKnPsfMSJy5HB9MpHqNT6f4DeYOJo4P9uLcAbig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkNza8h6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtIO8SQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F52606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D86606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkNza8h6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66AEC1F00936;
-	Wed, 16 Dec 2026 04:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtIO8SQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9851F00936;
+	Wed, 16 Dec 2026 04:54:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797396803;
-	bh=jZreONOph7bOL29A+cRMTtnYuHgGPqYL3lbKy7a35IY=;
+	s=k20260515; t=1797396869;
+	bh=jGH6NCH6MT13NcoF/9Uq4set+cf0jEdd3dPTM5yudM0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dkNza8h6wIf9YFU1NSbLx++i6DyAook0UwfF19dmEULsrk0uqCfkU5VO/xWOC+YDJ
-	 BfkxaG/rlGC/EC3GgEchXoHqSYBw4usKl8CuRaPZNaJUS3d0NQvu6QAXnsEjwU8qwK
-	 +EAwLx3gZOjgSt57l04PNwv9iKIvEOCRoTdY8bGjED9LVWk0oW677PmfZ6CPW45YUr
-	 8Wo6ZfY46VxfpjXigpYpHr9p6VpS2J3JrGqet6hy+e5n+TDt8f5v2eGa/KHhtMZ504
-	 6hIu54AhgpTbN71hZrPWfnx4ie0vkcxLfqO2+44sq2bVMVWoen/EVr0fI/diJ/+n7+
-	 bBbdO6GvNuiTA==
-Message-ID: <sashiko-outbox-272109@kernel.org>
+	b=TYtIO8SQ5qKoBKrMr0lhoxCWaH8vsyFk5U759TiMftXr18NlQRB888fboPqQJDIsP
+	 c4Ew0h8ZygX5jvWfh1yDsjQ+CeP40/+vvVIQDqsD8sfa1orI2K/tbdtwXO+jzMIFBK
+	 5BmeSaTci1VNdztaMzwaty+afqaWcSRkq/Q+klKCgwyWA88IjPwu+/tN0NhDkyCP17
+	 nWXgWsMdhYtDnlOV6H+40Flh3nOj5dZ0Z6cKZvNQyppZ4pICpt5qikjIGtR7LCG7La
+	 rXY795m9/ENrN+/naKNMb5mXYIwX2wmnsJyoNQkJR3JVCUwNwo+dWpCIBDJ9Bs7lIL
+	 +3Rd6KDxtLeZw==
+Message-ID: <sashiko-outbox-272111@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 16/29] ksmbd: validate EA lists before CREATE
- and SET_INFO
+Subject: Re: [RFC PATCH RESEND 15/29] ksmbd: exclude ACL xattrs from SMB2 EA
+ queries and sets
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044021.Juni27TNYOKKY81avyVDQiyprL6udVceGE642svSEpU@z>
+In-Reply-To: <20261216044020.NS7eQIYcDyi0jWIfWU4YqjlMzRxuYujx0FWz-XaZxOU@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044021.Juni27TNYOKKY81avyVDQiyprL6udVceGE642svSEpU@z>
+ <20261216044020.NS7eQIYcDyi0jWIfWU4YqjlMzRxuYujx0FWz-XaZxOU@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,62 +61,70 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:53:23 +0000
+Date: Wed, 16 Dec 2026 04:54:29 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ksmbd: smb2_open() pre-validates EAs before checking O_CREAT
+- [High] ksmbd: ksmbd_is_acl_xattr() denylist misses non-POSIX
+  filesystem ACL xattrs
 --
 
-commit de6663122232978465c49e798b7c8b7272209adf
+commit 404d135de4ea093fd6e510e35e1501390f8c1ef6
 Author: Ze Tan <tanze@kylinos.cn>
 
-ksmbd: validate EA lists before CREATE and SET_INFO
+ksmbd: exclude ACL xattrs from SMB2 EA queries and sets
 
-This commit adds a validation pass to smb2_set_ea() when path is NULL
-and runs it before creating a file in smb2_open() or applying
-multi-entry EA updates in smb2_set_info_file().
+This commit adds ksmbd_is_acl_xattr() to reject POSIX and XFS ACL xattr
+names in SMB2 EA queries and sets and omit them from EA enumeration.
 
 > diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index ea189f60bec48..8ba7359f06880 100644
+> index a7714971c5b21..ea189f60bec48 100644
 > --- a/fs/smb/server/smb2pdu.c
 > +++ b/fs/smb/server/smb2pdu.c
-
-[ ... ]
-
-> @@ -5500,6 +5505,17 @@ int smb2_open(struct ksmbd_work *work)
+> @@ -3756,6 +3756,24 @@ static bool ksmbd_is_private_xattr(const char *nam=
+e, size_t name_len)
+>  		!strncasecmp(name, XATTR_NAME_STREAM, XATTR_NAME_STREAM_LEN);
+>  }
 > =20
->  	/*create file if not present */
->  	if (!file_present) {
-> +		bool namespaced =3D posix_ctxt &&
-> +			conn->posix_ext_version >=3D SMB2_POSIX_VERSION_2;
+> +static bool ksmbd_is_acl_xattr(const char *name, size_t name_len)
+> +{
+> +	if (name_len =3D=3D XATTR_NAME_POSIX_ACL_ACCESS_LEN &&
+> +	    !memcmp(name, XATTR_NAME_POSIX_ACL_ACCESS, name_len))
+> +		return true;
 > +
-> +		if (ea_ctx) {
-> +			rc =3D smb2_set_ea(work, smb2_context_data(ea_ctx),
-> +					 le32_to_cpu(ea_ctx->DataLength),
-> +					 NULL, false, namespaced);
-> +			if (rc)
-> +				goto err_out;
-> +		}
+> +	if (name_len =3D=3D XATTR_NAME_POSIX_ACL_DEFAULT_LEN &&
+> +	    !memcmp(name, XATTR_NAME_POSIX_ACL_DEFAULT, name_len))
+> +		return true;
 > +
->  		rc =3D smb2_creat(work, &path, name, open_flags,
->  				posix_ctxt ? posix_mode : (umode_t)-1,
->  				req->CreateOptions & FILE_DIRECTORY_FILE_LE);
+> +	if (name_len =3D=3D XATTR_NAME_XFS_ACL_FILE_LEN &&
+> +	    !memcmp(name, XATTR_NAME_XFS_ACL_FILE, name_len))
+> +		return true;
+> +
+> +	return name_len =3D=3D XATTR_NAME_XFS_ACL_DEFAULT_LEN &&
+> +		!memcmp(name, XATTR_NAME_XFS_ACL_DEFAULT, name_len);
+> +}
+> +
 
-[Severity: Medium]
-Should this pre-validation check (open_flags & O_CREAT) before calling
-smb2_set_ea()?
+[Severity: High]
+Does this four-name denylist let non-POSIX filesystem ACL and
+security-descriptor xattrs through smb2_set_ea() and smb2_get_ea()?
 
-For a non-creating disposition such as FILE_OPEN_LE on a missing file,
-smb2_create_open_flags() clears O_CREAT.  Previously, smb2_creat()
-immediately returned -EBADF, which smb2_open() mapped to
-STATUS_OBJECT_NAME_NOT_FOUND without inspecting ea_ctx.
+On an ntfs3-backed share, a POSIX v2 client can write system.ntfs_security
+with only FILE_WRITE_EA access, bypassing FILE_WRITE_DAC checks.
 
-Running smb2_set_ea() first causes a malformed or prohibited EA list to
-return an EA validation error instead of STATUS_OBJECT_NAME_NOT_FOUND,
-and unnecessarily allocates and walks a valid EA list before failing in
-smb2_creat().  Guarding this with (open_flags & O_CREAT) avoids both.
+xattr_permission() in fs/xattr.c returns 0 for all system.* xattrs, and
+ntfs_setxattr() updates std->security_id without owner or capability checks,
+so an unprivileged remote client can overwrite a file's on-disk security
+descriptor.
+
+NFSv4 ACL xattrs (system.nfs4_acl, system.nfs4_dacl, system.nfs4_sacl) also
+bypass ksmbd_is_acl_xattr(), staying visible in EA enumeration and
+accessible with only FILE_READ_EA or FILE_WRITE_EA.
+
+Excluding the entire system.* namespace alongside the XFS trusted.SGI_ACL_*
+names, or restricting namespaced EAs to an explicit safe allowlist, would
+keep filesystem-internal ACL xattrs out of the EA path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D16
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D15
