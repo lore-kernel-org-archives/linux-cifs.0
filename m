@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437288;
-	b=QYZmfjChYUWiXs49wifX6AhTZXhU+oe9w13VU53s/F+dslFEw3T8g0SvONnbybXZZ9zE
-	 WY7NHfYqzDpGsVJfLNd5dN/JEtu26dmGlgv/8fRdNlF/IBmhSi93+wmAkmc+47jwcvE6E
-	 ZuVvySchZ3H6p/kiavHKo0LmQGO62rICjvlJnVXnBo2L44CCf8fC2Y6aEBanbBVjzSR1A
-	 9noIgwFEG176317zxh+3jyuIFsE07JNWrefemO1iSF1i8g7jOLYfPcf+gfT9eIr8q6994
-	 3YazrLbaZA1soIddiwWPb1wAoB2wLaOlxzxo0c/3gmfJ+mY6XPY5n8W5GkCLMcs+Hsg==
+	t=1797437376;
+	b=edFjYahflpj6wM5pU4ySTUnybffwy2nZ3lefM31e0JAJuuk24CjXgkAK2aZWjrTbJT8r
+	 TacJGFY1VT8RDUPRcYeeC4paHq9WDXMfjkSePyDa6ELQUjLh99p6LKASPsiY1yFbM9wvM
+	 ZDXhr5biIrY/SrOaYOXnm/Foyu6SDUx/UUwJ3gobIj30WhOLCx3Zyt8IkmDegY5+EqnHz
+	 lg2j5pUWQ3M0Y155A0FnBGD+kQKFXuPFI7R6LnlIiG91ZyS8UGKzi1aeY8KXLOiX9LmUR
+	 Vr7O3454LuKvXgSuWgkEZn7LJJa1QaZA5ykXmICUks0lt+NOdqCVa0C/KEVdkh3E3Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437376;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P3piyjg+GtwfrLWGAfbbSfuhAzI0B+AvSXPU8Wfa+a0=;
-	b=C2GLw9YY0BDrlrGXSaCkDq3jEJj2S8k4JrN1nA/hidqqo2YCT4wgMOmIk3b8PI5ZDdlA
-	 EWTyhNaOeoiewyDyv44dOwvUTaAufAwtlrnEUVmGb91MQpJkdvLR6tQvULbT2xkFwlNv8
-	 AOvlyL7njZJOF4+ayVLAnmO/EP0jowfyllIykRuCl7g/2DXJfyo5f7CoZf/Dcl+HVN2bY
-	 yCMk4F8Vm+JjJYfpeT5K151Dyriy3yx0Jlvn4mB/6dWo2iUBtWbG6Vl8ZlnXk2cbAPYcJ
-	 Nem/PNLmih1Jy9+rNFueJLphkPXNPynBqPT9XDM1rmCTpRDQ7doiQmYyd/j/dwNWKLA==
+	bh=bb+rBpdc14PAo9bahK4lgYt/krwv9Y5bFZQUrL9F6yM=;
+	b=G+C4iYKPoq/d0gnurY8HyB/hCzgk+XD/O5bNEj2F1V31PZCo2ugqir6Dr/jF0eDN3wud
+	 BPA/qogGB3jG4Eqg8xwWmWUQEhEOrYYU2dIM6OUYSRutCTlsP41rV//3w2v+qGui1KbFX
+	 Npa0qDBYGjkx62KBebN7QToH4o98akjcuU9/fSUIyYn6botdZep27hsPMVRh1DjpbD4+a
+	 nJNPm36IfoPE7Di4hYXzVu8LTJNJVMh4gNV/SAiHdKTCzQvMwM98qXX55mo3Y3KJc5Wgv
+	 8iuVh7CbTfdJWo5mKR31fNEUTnRD8xtLhG48KX9qmBvBciSISsElmV70xQSySJWyrSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elR3ywLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="joPj/G5L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE8606A329
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 16:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C519A606A324
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 16:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elR3ywLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF721F00936;
-	Wed, 16 Dec 2026 16:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joPj/G5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC191F01565;
+	Wed, 16 Dec 2026 16:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437287;
-	bh=P3piyjg+GtwfrLWGAfbbSfuhAzI0B+AvSXPU8Wfa+a0=;
+	s=k20260515; t=1797437376;
+	bh=bb+rBpdc14PAo9bahK4lgYt/krwv9Y5bFZQUrL9F6yM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=elR3ywLZNGtdPOXzaYLynA0rxTcSPCu7ivPuziJ/t29didgMul/VWMSZZV3yuIEcy
-	 Yl8U6OnrpUtb0H3NksnMm5W383TxBtj1ELopnmhwpUXG56dT1blDz6ieWyzipeNLpg
-	 hcPuAmihFmdvupbVW5IcejA7NQ/a4f2XgiAbVI3Y4sGNc+X11fME/cXh+19QD44QQs
-	 g0JPqp2us8nvqjMlp6krc3auND3taKlLP/+LTbxK/Vsf7KxiYP09/nkS/rIkxj7Mo4
-	 Tkza0FWCubZyQF8aaL4cI5aM53llEaB1qsa/kLShL1hYkb5H4hFu+Z99YwV+u+wdP8
-	 NlRGZJWeY+Jrw==
-Message-ID: <sashiko-outbox-273417@kernel.org>
+	b=joPj/G5L2PCmfuJfdeaKxTPn1UFtyseEyXMl0JxpuCbbTKHwnCe3mQWoVJqIcnCVT
+	 FwUYprhF3TAxm0yIonHKQCyAPZztQECzPfjbGHKsw8hYVTGuuSKvXc3XWmSt/Y+gQ5
+	 dt4vHGcpTaVtGjjGeUjhqvjwIfTXCUy4/jDFsksZ32M1N9zSeg1wIehkCm6gZr7Zzp
+	 LAEfhtb+U01XRrYV9SqJ8RnzvL97WpYdPAItdAO1b6KQ5OP0/t2LC6RRO0MgKTRjkI
+	 g2xoS+lKERxeczk9fjp7bHahFhykmR0pTuoiKjys0hFZNeEbkzZM5NRHGYINxRgq4S
+	 P7bpudsV8R8vw==
+Message-ID: <sashiko-outbox-273422@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ksmbd: drain the control work before tearing down
- the server at unload
+Subject: Re: [PATCH 1/2] ksmbd: destroy the request workqueues after the
+ transports are stopped
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216155404.897670-2-sashal@kernel.org>
+In-Reply-To: <20261216155404.897670-1-sashal@kernel.org>
 References: <20261216155404.897670-1-sashal@kernel.org>
- <20261216155404.897670-2-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,67 +60,74 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:08:07 +0000
+Date: Wed, 16 Dec 2026 16:09:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ksmbd: draining ksmbd_ctrl_wq clobbers shutdown state and
-  starts listeners
+- [Low] ksmbd: request workers can call ipc_msg_send() after
+  genl_unregister_family()
 --
 
-commit 646e577558f43923eb2b8234ff27bd32bc76c9d5
+commit aa4bd7dcb1a2c0cf8611dc742115496d89eaa9ca
 Author: Sasha Levin <sashal@kernel.org>
 
-ksmbd: drain the control work before tearing down the server at unload
+ksmbd: destroy the request workqueues after the transports are stopped
 
-This commit moves ksmbd control work onto a dedicated ordered workqueue,
-unregisters the netlink family before cancelling the heartbeat timer, and
-drains the control workqueue during module shutdown before tearing down
-the transports.
+This commit moves ksmbd_workqueue_destroy() in ksmbd_server_shutdown() to r=
+un
+after ksmbd_ipc_release(), ksmbd_conn_transport_destroy(), and
+ksmbd_proc_cleanup().
 
 > diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index b55fe69177f78..6d8c89e50eabf 100644
+> index b3d22883d8396..b55fe69177f78 100644
 > --- a/fs/smb/server/server.c
 > +++ b/fs/smb/server/server.c
-
-[ ... ]
-
-> @@ -792,6 +793,8 @@ static int ksmbd_server_shutdown(void)
+> @@ -791,7 +791,6 @@ static int ksmbd_server_shutdown(void)
+>  	WRITE_ONCE(server_conf.state, SERVER_STATE_SHUTTING_DOWN);
 > =20
 >  	class_unregister(&ksmbd_control_class);
+> -	ksmbd_workqueue_destroy();
 >  	ksmbd_ipc_release();
-> +	/* Run the control work queued before the heartbeat was cancelled. */
-> +	destroy_workqueue(ksmbd_ctrl_wq);
 >  	ksmbd_conn_transport_destroy();
+>  	/*
+> @@ -800,6 +799,7 @@ static int ksmbd_server_shutdown(void)
+>  	 * Keep the procfs tree alive until these entries have been removed.
+>  	 */
+>  	ksmbd_proc_cleanup();
+> +	ksmbd_workqueue_destroy();
 
-[Severity: Medium]
-Can draining ksmbd_ctrl_wq overwrite server_conf.state and start listeners
-while the module is unloading?
+[Severity: Low]
+Can in-flight request workers now call ipc_msg_send() after
+ksmbd_ipc_release() unregisters ksmbd_genl_family?
 
-Neither server_ctrl_handle_work() nor its handlers check for
-SERVER_STATE_SHUTTING_DOWN.  Draining a queued SERVER_CTRL_TYPE_INIT item
-calls ksmbd_conn_transport_init() and sets server_conf.state to
-SERVER_STATE_RUNNING, which ksmbd_server_shutdown() never restores.
+Before this change, ksmbd_workqueue_destroy() drained handle_ksmbd_work()
+before genl_unregister_family(&ksmbd_genl_family).  With the workqueues
+destroyed later, ksmbd_ipc_release() leaves ksmbd_tools_pid non-zero and do=
+es
+not wake waiters in ipc_msg_table:
 
-A client connecting before ksmbd_conn_transport_destroy() passes
-ksmbd_conn_alive() and runs ksmbd_conn_handler_loop().  On disconnect,
-ksmbd_conn_free() unlinks conn from conn_list before the handler returns,
-letting stop_sessions() and rmmod unmap module text underneath it.
+rmmod                            kworker
+ksmbd_server_shutdown()
+  ksmbd_ipc_release()
+    genl_unregister_family(...)
+                                 handle_ksmbd_work()
+                                   ...
+                                     ipc_msg_send()
+                                       genlmsg_unicast(...)
+                                         <-- unregistered family ID
+                                     wait_event_interruptible_timeout(...)
+  ksmbd_conn_transport_destroy()
+    stop_sessions()              <-- stalled for 2s on conn->r_count
 
-Leaving server_conf.state as SERVER_STATE_RUNNING also keeps
-ksmbd_session_expiration_worker() active across teardown until
-ksmbd_conn_wq_destroy() runs in ksmbd_server_exit().
+If a worker calls an IPC helper such as ksmbd_ipc_login_request() while
+ksmbd.mountd is still running, ipc_msg_send() emits a unicast netlink messa=
+ge
+with the unregistered family ID, and ipc_msg_send_request() blocks for
+IPC_WAIT_TIMEOUT (2 seconds) waiting for a reply that can never arrive.
 
-Similarly, a queued SERVER_CTRL_TYPE_RESET item running before
-genl_unregister_family() calls server_conf_init(), setting
-server_conf.state back to SERVER_STATE_STARTING_UP and re-enabling
-ksmbd_server_configurable() during shutdown.
-
-Setting SERVER_STATE_SHUTTING_DOWN under ctrl_lock in
-ksmbd_server_shutdown() and skipping init or reset in
-server_ctrl_handle_work() when shutting down would keep the shutdown state
-sticky and avoid starting listeners during unload.
+Clearing ksmbd_tools_pid in ksmbd_ipc_release() (as ksmbd_ipc_soft_reset()
+does) and waking pending ipc_msg_table waiters would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216155404.8976=
-70-1-sashal@kernel.org?part=3D2
+70-1-sashal@kernel.org?part=3D1
