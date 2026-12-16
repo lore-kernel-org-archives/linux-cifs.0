@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380659;
-	b=k0cm2uNGSYr6O2W2K/4Tiih8v3nH8JVIcds0dma3WOJ0ZkOZLdHnWYS5HmxvRm5fXxbw
-	 5v1FcBApLAv3XdeU97Pvk1dyH2w8NQ7Jjq0d4qChIohOyK3tOOjbzurl9BgO2YMkkuHHP
-	 h3ccfYlQPsA2E/ykfa5CzQWoGKoh2Ci8aH3H4JRrwsHXU8DMBuXsda2aEPFuE8JNB3Tf7
-	 d9c9p0u39/yzlyxEjdGj5lFkDrshOepkM7JdxAtdPT5f7H4bdQ0PZmNiUJ07e428gL9io
-	 HNvVzaiMzJr3Uc5KwuRTdCgks/jCMluZNVZ48higGuSRHjvefpO9urVL/TLsflH8ptw==
+	t=1797383146;
+	b=uPar2OEostANU0YSoQ4Vq3umrHvsC7qbux8ksuRiUTQ6cQh/XRZvpiti0s7z9hevvyKE
+	 0EH9apPVMPeUVdJT9OU9jLjBk0KK4sKPe9D8owsk30gQWQ7ewCpTA6yXqMQB/KJ5l82qY
+	 Gyq0OTmk/dXV+06YtE8NB2+kTxU2QPvzJtzw2h5/MmJw8LvhufO9C4mQD8ow4V0bUzSsw
+	 DeBwhGcsXwb1n5MMJzHo+EEz7/HN8Gt48y22sYg/CTk38VjEOK+a4ThI2p7yU907lFb80
+	 c61X0pAbUpVikzgbuBZsaQRW4dLmyRXeaENUigFg9bjCDiXgOrdZz8hiQ7hYyWHFpgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380659;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=s9nTWNZZceXRtL8f7yoTrBS5vREcvNLvlEr/s8fLCaQ=;
-	b=g/r6t9JJhY2U1fsko2WVfVjePOpIXdjCMT0zRy8afgtBuIVatL00LOG2S9AHrpeU9TUD
-	 XwGySd2mHxOZjzujM6zLpk5NMGEdFgPhSqlas4XNYMYBozuDzoxgzNW4XvxSlBm2fp4do
-	 LkaR81e1g56MO9/TDmIe40QdezAKmI6sETiMeGw3cJjZFfm7VNlNZcIfLxaV7VOzUpHG1
-	 lrw0Ao8GG8cL8YQcdjUBfeyvBxpnCxo72pWEH/hWSjVHAJkzJFaGAjeCnAZd8GbiOkNEK
-	 mvM+ImjPJRR9g7uBoDWGTlQXDInNcfOq8+9YGVG1xLgvJ3aIF5wrrpVOJVfw257JYKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383146;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=T0+y2n2lkqDBfksfaDUhQ8gT4dSR7pTp6PL+YD4eees=;
+	b=054BivrhlmMEY5JdY/JqCh4n+mjA+VHTxlL6jUyPVl2pFQsglkZiWcZZbFxpXWAOWiDI
+	 MmJIiIVkRdgjxaCbiVlmmtJlUoABhTiq+A4bQiWiKq6mJ4cMuACf2O0Cayj7bwNIf2O7Q
+	 xtgHptrkJa5UklwctuOfrcLXuiXlCE9fV37m5ZEXhFlHhUeZ9l5bNR/2mE4gyA7O2bqFn
+	 9vkRfwjm+ltqU7yIns797wjL9cBEk3zvwM0E4kEiE/mB30JigZIYcsuqfcG3eRcBbMywr
+	 nlj3XUsQpvr3Qq/4//+hcR0FTjhLBNwkbFQdGsUvkEINs2TNinx6fdAVA6PMMU8b+VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=buKeCvwJ;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EW7CkM2q;
+	arc=none smtp.remote-ip=95.215.58.123
+Received: from mta1.migadu.com (out-123.mta1.migadu.com [95.215.58.123])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D6C606A31D;
-	Wed, 16 Dec 2026 00:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D6C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B87606A321
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 01:05:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B87606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=buKeCvwJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380659; x=1828916659;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=s9nTWNZZceXRtL8f7yoTrBS5vREcvNLvlEr/s8fLCaQ=;
-  b=buKeCvwJXysUJb24FDPKmrROM0JZVbqYLoOgmgU136AibKCR3lKxA3aG
-   PMBtYqyZGL5A5mYcVgcOYBIg4UyhSzLKuzhCfK+G/4Zv9uOmhwLOXJG1Q
-   U4LrhW54cS4v40kmIuXOTGobwWfwqcD8cOK9n0CBDlyiCC8g49T6t7YL9
-   w520MJXWq9pXPoYTlzz16rymIaEh7a9tKB60KCWkepUCvfYlDg76OA6lf
-   Qsobth6wfKnKgU/2W5zq+siwdrb1c9c+X7OlHqk9XP5n7yEPKahuwqEb+
-   ZGuPUHoEsKrVPUe1+NkJ2ppoIBE3fZ8KKSlgddLczB9jJsguAgsTVRuRN
-   w==;
-X-CSE-ConnectionGUID: itjVffHRRDiivjqDR/C8AA==
-X-CSE-MsgGUID: pD+sIvurSsK1MuRPS2D1Dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475555"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6475555"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:24:17 -0800
-X-CSE-ConnectionGUID: iFnjc96cQEm/uG5/JhyjYg==
-X-CSE-MsgGUID: jGQV3BRuRV60RPhbqZMaYA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17379866"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 16:24:14 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdcoV-00000000K47-34Hj;
-	Wed, 16 Dec 2026 00:24:11 +0000
-Date: Wed, 16 Dec 2026 08:23:13 +0800
-From: kernel test robot <lkp@intel.com>
-To: Peter Graham <petegeeg@gmail.com>, Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] smb: client: check read caching and mandatory
- locks in strict splice_read
-Message-ID: <20261216081209.QR4J5kqd-lkp@intel.com>
-References: <20261213210826.393215f323a91427@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EW7CkM2q
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=auAwAVtKW0SVPbUt5YgM1xeoxYoQkPmds338hP927xE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797383143; v=1; x=1797987943;
+ b=EW7CkM2q3Si5pjLa19A8rTb5+PMEDilLiQyfp4mnAgQU21Q1/Xu8G6BRs3dta0wqOBScJ6Kh
+ jFgA5+KIiuhhUBBgIvetbguIAqJXmuy0A+6EfDstlOmE6v+4OaNuvKR8Ppo5mTRochv7NvaTC/u
+ XyADx/2i5brjC0wdZTCj6Yxw=
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 48115cd350c3572a;
+	Wed, 16 Dec 2026 01:05:42 +0000
+X-Mizu-Trace-ID: 48115cd350c3572a
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 09:05:15 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: lucien.xin@gmail.com, netdev@vger.kernel.org, quic@lists.linux.dev,
+	davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, metze@samba.org,
+	mbuhl@openbsd.org, tfanelli@redhat.com, hepengtao@xiaomi.com,
+	dreibh@simula.no, jamie.bainbridge@gmail.com,
+	omermetekaya0@gmail.com, me@ys.lc, shardul.b@mpiricsoftware.com,
+	hirochachacha@gmail.com, cristian.calin@simplekube.ro,
+	marc.blanchet@viagenie.ca, geliang@kernel.org,
+	linux-cifs@vger.kernel.org, pc@manguebit.org, linkinjeon@kernel.org,
+	tom@talpey.com, henrique.carvalho@suse.com,
+	kernel-tls-handshake@lists.linux.dev, cel@kernel.org,
+	jlayton@kernel.org, steved@redhat.com, hare@suse.de,
+	aahringo@redhat.com, dhowells@redhat.com, matttbe@kernel.org,
+	mail@johnericson.me, xiyou.wangcong@gmail.com,
+	alibuda@linux.alibaba.com, jbaron@akamai.com,
+	illiliti@protonmail.com, sd@queasysnail.net,
+	marcelo.leitner@gmail.com, daniel@haxx.se,
+	andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu,
+	paul@jakma.org, kuniyu@google.com
+Subject: Re: [PATCH net-next 15/15] Documentation: describe QUIC protocol
+ interface in quic.rst
+Message-ID: <ayHjy5dVUO-ItdSp@fedora>
+References: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
+ <179734712845.3136.13108138318830202379@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -87,91 +83,189 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213210826.393215f323a91427@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179734712845.3136.13108138318830202379@kernel.org>
 
-Hi Peter,
+On Tue, Dec 15, 2026 at 03:05:28PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] docs: quic.rst falsely claims tls_*_hello_x509() block until
+>   completion
+> - [Low] docs: quic.rst references nonexistent kernel_set/getsockopt()
+>   APIs
+> - [Low] docs: quic.rst omits sock_alloc_file() required before
+>   tls_*_hello_x509()
+> 
+> --
+> 
+> > diff --git a/Documentation/networking/quic.rst b/Documentation/networking/quic.rst
+> > --- /dev/null
+> > +++ b/Documentation/networking/quic.rst
+> > @@ -0,0 +1,194 @@
+...
+> > +Handshake Architecture
+> > +----------------------
+> > +
+> > +::
+> > +
+> > +  ┌──────┐  ┌──────┐
+> > +  │ APP1 │  │ APP2 │ ...
+> > +  └──────┘  └──────┘
+> > +  ┌──────────────────────────────────────────┐
+> > +  │     {quic_client/server_handshake()}     │<─────────────┐
+> > +  └──────────────────────────────────────────┘       ┌─────────────┐
+> > +   {send/recvmsg()}      {set/getsockopt()}          │    tlshd    │
+> > +   [CMSG handshake_info] [SOCKOPT_CRYPTO_SECRET]     └─────────────┘
+> > +                         [SOCKOPT_TRANSPORT_PARAM_EXT]    │   ^
+> > +                │ ^                  │ ^                  │   │
+> > +  Userspace     │ │                  │ │                  │   │
+> > +  ──────────────│─│──────────────────│─│──────────────────│───│───────
+> > +  Kernel        │ │                  │ │                  │   │
+> > +                v │                  v │                  v   │
+> > +  ┌──────────────────┬───────────────────────┐       ┌─────────────┐
+> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐   │ handshake   │
+> > +  │                  ├───────────────────────┤   │   │netlink APIs │
+> > +  │ common, family,  │ outqueue  |  inqueue  │   │   └─────────────┘
+> > +  │                  ├───────────────────────┤   │      │       │
+> > +  │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
+> > +  │                  ├───────────────────────┤   │   │     │ │     │
+> > +  │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
+> > +  │                  ├───────────────────────┤   │   │     │ │     │
+> > +  │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
+> > +  └──────────────────┴───────────────────────┘   └──────┴───────┘
+> > +
+> > +User Data Architecture
+> > +----------------------
+> > +
+> > +::
+> > +
+> > +  ┌──────┐  ┌──────┐
+> > +  │ APP1 │  │ APP2 │ ...
+> > +  └──────┘  └──────┘
+> > +   {send/recvmsg()}   {set/getsockopt()}              {recvmsg()}
+> > +   [CMSG stream_info] [SOCKOPT_KEY_UPDATE]            [EVENT conn update]
+> > +                      [SOCKOPT_CONNECTION_MIGRATION]  [EVENT stream update]
+> > +                      [SOCKOPT_STREAM_OPEN/RESET/STOP]
+> > +                │ ^               │ ^                     ^
+> > +  Userspace     │ │               │ │                     │
+> > +  ──────────────│─│───────────────│─│─────────────────────│───────────
+> > +  Kernel        │ │               │ │                     │
+> > +                v │               v │  ┌──────────────────┘
+> > +  ┌──────────────────┬───────────────────────┐
+> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐{kernel_send/recvmsg()}
+> > +  │                  ├───────────────────────┤   │{kernel_set/getsockopt()}
+> 
+> [Severity: Low]
+> There is no kernel_setsockopt() or kernel_getsockopt() in the tree
+> any more; they were removed years ago. Listing them next to
+> kernel_sendmsg() and kernel_recvmsg() will send kernel users looking
+> for an API that doesn't exist.
+> 
+> As far as I can see, in-kernel users are expected to use
+> quic_do_setsockopt() and quic_do_getsockopt() for QUIC options.
+> They are declared in include/linux/quic.h and exported from
+> net/quic/socket.c.
+> 
+> Should the diagram name those instead? Or is there some other path
+> kernel consumers are meant to use for things like key update and
+> connection migration?
 
-kernel test robot noticed the following build errors:
+Maybe remove the "_" and change it to kernel set/getsockopt().
 
-[auto build test ERROR on linux-review/Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640]
+> > +
+> > +Please note that quic_client_handshake() and quic_server_handshake()
+> > +functions are currently sourced from libquic [3]_. These functions are
+> > +responsible for receiving and processing the raw TLS handshake messages
+> > +until the completion of the handshake process.
+> > +
+> > +For utilization by kernel consumers, it is essential to have tlshd
+> > +service [2]_ installed and running in userspace. This service receives
+> > +and manages kernel handshake requests for kernel sockets. In the kernel,
+> > +the APIs closely resemble those used in userspace:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/petegeeg-gmail-com/smb-client-flush-dirty-pages-on-writable-handle-release/20261213-202955
-base:   https://github.com/intel-lab-lkp/linux Peter-Graham/smb-client-act-on-a-pending-mapping-invalidation-before-caching-on-open/20261212-212640
-patch link:    https://lore.kernel.org/r/20261213210826.393215f323a91427%40gmail.com
-patch subject: [PATCH v2 3/3] smb: client: check read caching and mandatory locks in strict splice_read
-config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261216/20261216081209.QR4J5kqd-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216081209.QR4J5kqd-lkp@intel.com/reproduce)
+Not sure if "The high level APIs ..." could stop Sashiko's complain.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216081209.QR4J5kqd-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> fs/smb/client/file.c:3823:25: error: too many arguments to function call, expected 7, have 8
-    3821 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
-         |                     ~~~~~~~~~~~~~~~~~~~~~~~
-    3822 |                                             tcon->ses->server->vals->shared_lock_type,
-    3823 |                                             0, NULL, NULL, CIFS_READ_OP))
-         |                                                            ^~~~~~~~~~~~
-   fs/smb/client/file.c:2189:22: note: expanded from macro 'CIFS_READ_OP'
-    2189 | #define CIFS_READ_OP    1
-         |                         ^
-   fs/smb/client/file.c:2233:1: note: 'cifs_find_lock_conflict' declared here
-    2233 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
-         | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    2234 |                         __u8 type, __u16 flags,
-         |                         ~~~~~~~~~~~~~~~~~~~~~~~
-    2235 |                         struct cifsLockInfo **conf_lock, int rw_check)
-         |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
 
-vim +3823 fs/smb/client/file.c
-
-  3798	
-  3799	ssize_t
-  3800	cifs_strict_splice_read(struct file *in, loff_t *ppos,
-  3801				struct pipe_inode_info *pipe, size_t len,
-  3802				unsigned int flags)
-  3803	{
-  3804		struct inode *inode = file_inode(in);
-  3805		struct cifsInodeInfo *cinode = CIFS_I(inode);
-  3806		struct cifs_sb_info *cifs_sb = CIFS_SB(inode);
-  3807		ssize_t rc;
-  3808	
-  3809		if (!CIFS_CACHE_READ(cinode))
-  3810			return copy_splice_read(in, ppos, pipe, len, flags);
-  3811	
-  3812		rc = netfs_start_io_read(inode);
-  3813		if (rc < 0)
-  3814			return rc;
-  3815	
-  3816		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NOPOSIXBRL) {
-  3817			struct cifsFileInfo *cfile = in->private_data;
-  3818			struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-  3819	
-  3820			down_read(&cinode->lock_sem);
-  3821			if (cifs_find_lock_conflict(cfile, *ppos, len,
-  3822						    tcon->ses->server->vals->shared_lock_type,
-> 3823						    0, NULL, NULL, CIFS_READ_OP))
-  3824				rc = -EACCES;
-  3825			else
-  3826				rc = filemap_splice_read(in, ppos, pipe, len, flags);
-  3827			up_read(&cinode->lock_sem);
-  3828		} else {
-  3829			rc = filemap_splice_read(in, ppos, pipe, len, flags);
-  3830		}
-  3831		netfs_end_io_read(inode);
-  3832		return rc;
-  3833	}
-  3834	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> > +
+> > +::
+> > +
+> > +    Client                             Server
+> > +  ────────────────────────────────────────────────────────────────────────
+> > +  __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
+> > +  kernel_bind(sock)                   kernel_bind(sock)
+> > +                                      kernel_listen(sock)
+> > +  kernel_connect(sock)
+> > +  tls_client_hello_x509(args:{sock})
+> > +                                      kernel_accept(sock, &newsock)
+> > +                                      tls_server_hello_x509(args:{newsock})
+> > +
+> > +  kernel_sendmsg(sock)                kernel_recvmsg(newsock)
+> > +  sock_release(sock)                  sock_release(newsock)
+> > +                                      sock_release(sock)
+> > +
+> > +Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
+> > +are APIs from net/handshake/. They are used to dispatch the handshake
+> > +request to the userspace tlshd service and subsequently block until the
+> > +handshake process is completed.
+> > +
+> > +The QUIC module is currently labeled as "EXPERIMENTAL".
+> > +
+> > +.. [1] https://datatracker.ietf.org/doc/html/draft-lxin-quic-socket-apis
+> > +.. [2] https://github.com/oracle/ktls-utils
+> > +.. [3] https://github.com/lxin/quic
+> 
+> [Severity: Low]
+> The kernel sequence here can't work as written. Both
+> tls_client_hello_x509() and tls_server_hello_x509() end up in
+> handshake_req_submit(), which returns -EINVAL when sock->file is
+> NULL.
+> 
+> Neither __sock_create() nor kernel_accept() attaches a file.
+> kernel_accept() allocates newsock with sock_create_lite(), so it has
+> no file either. A consumer following this diagram gets -EINVAL from
+> both hello calls. tls-handshake.rst already says the consumer has to
+> call sock_alloc_file() before submitting the handshake.
+> 
+> That also changes teardown. Once sock_alloc_file() has bound a file
+> to the socket, __sock_release() only clears sock->file and the
+> socket lifetime belongs to the file. The release should then be
+> fput() on the file rather than a bare sock_release().
+> 
+> Could you add the sock_alloc_file() step before the two hello calls
+> and update the matching release lines? The listening socket never
+> goes through net/handshake, so presumably sock_release() is still
+> right for that one.
+> 
+> [Severity: Low]
+> This sentence doesn't match how net/handshake works. Both
+> tls_client_hello_x509() and tls_server_hello_x509() build a
+> handshake_req and return handshake_req_submit() directly.
+> handshake_req_submit() queues the request, sends the netlink
+> notification to tlshd and returns 0 right away.
+> 
+> A 0 return only means the request was enqueued. Completion is
+> reported later through the ta_done callback in tls_handshake_args.
+> The kernel-doc in net/handshake/tlshd.c and
+> Documentation/networking/tls-handshake.rst both describe it that way.
+> 
+> I understand the call sequence diagram above is meant to be high
+> level, but this prose explicitly says the calls block. A kernel
+> consumer reading it could go straight to kernel_sendmsg() or
+> kernel_recvmsg() once the call returns, before tlshd has finished
+> the handshake and installed any keys.
+> 
+> Could this say instead that the call dispatches the request? It
+> should also say the caller has to wait for ->ta_done, for example
+> on a completion as the existing in-tree consumers do, before doing
+> any I/O on the socket.
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com
