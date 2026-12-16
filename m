@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417086;
-	b=tN2vQINACo8xWbj9ZQQsN0zeG3V8rPnQEITznAad7bmO8l+ffTcc+PhJngGhGI1zHLpa
-	 2FID1LzDHYevkPyW3Qe91Kjbe6Ac68TpooYqI9xl06+xbxz+0+umoFYofTrCw0/QDrg0X
-	 ZkcAafjMJioOrJKf4uw7IvKhcjpGwZypD/rmfuCVPLxFwgppVOrjtyvCdMG9KlAXLzZRp
-	 5VS8jC+V1puFSAewUM4WdjlusSiW1tXG0vMY92x5iJhS/YTxenSPj3qaniEjfmbpbmMeX
-	 QukrtIpgBM41Ysaw0Jfsl3P/D0q1mX2YVV98QhQ7zBWLSFSQgauh5/wHZdGBP2tMroQ==
+	t=1797417093;
+	b=GO+llpUwpmxIx3Ivyuh5e1VHSxmsJhCFLlaMrE22/E7z7TJRYShisBfO3fSxXw/4xd2q
+	 LkhOP+4a8a1IEVM8LfO1gtMzyhzlG1KvQIdMsj605tzqY5qqp+jUUT5t1dX2h+7vB0qqm
+	 bWZ9QwwaXjj4x4hTgqGiiiEbohs2f06EJShvkrGxyB0Hm6J5j8wFI190kYdiWCu+mDikd
+	 AE/+2TPuwf32dJ42esil3Euij6p0jesDLYFEmu//NNaoUhOhH7fcZrOPawtpp9bmXf7pz
+	 9Qtuiib2vrXSUBQIVR7LMPmt/jtfnc1ZVY7Yhu/g2611/jcjeU7UvMF1p93IngTQ+eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417093;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yoAd7VWZzgJ4Ii2deq/S7IqQ4Evd5lqZkUTOJKxZXk8=;
-	b=0CS+mjV8FUMgNQ6LxlRLLEfrQYjdk4yfhbHwpu12QEK+DefeJlyZVrmifSLphLe5QZ41
-	 zujLA3ymkLW99iye7cVi4fstys4sjuJtedx6sFlewNU90JZwxMJJ9jNjmwpfabW6qk/UJ
-	 qVTHZ+hIhJyym2MGLwzEsHrDsre5+n8CGshiqkGGPJ3rqYXhdNasSWhFqfhD+brp+F1Rv
-	 YYiB8/4Q+7vCf7h3ZZxM9JuncOlQF267JoFQm5/Uxn3N7lZ0yovq8fk++7z95wHAMC8Ue
-	 D+4nd9L7qJLtpxnQDZwktNDCFbh3xLkj/K9gtZIjRVuqBbylSUrvAfsVb/4il1r1X/w==
+	bh=ahtLblBTxWaZtcSyBmYdFecSsCfjEPG8JnUMPWkhHUA=;
+	b=AzAiHh8YCLqAHLYGIrfUi5LElMVqrk47zSQr71kclxqEnqFwySkMiNpFyhBTI1pHHBO4
+	 edPyD4G6HRarcePzC5ZBm+lSmEom1r9Z1OXg7hXb8HtSgfbbCslYdq3drNrWzUierVgoG
+	 Ly+arZBtgai6lLqMAEsvWoKFGzy/jB0p1yfDrAYD2Sqocai0P3CnzUj7IEe6Su2WC5ssV
+	 7aBcmFuiFhIbts0IAIh0IVKpXZ1tpTN+/3rEk6Gx0fwxldHu1szYgFYBFTuN5Zka0DRGH
+	 3Juq8Z4XC110Kljcg5AlwpxZ50mBUrqp3zH4YlWz/7yGpU6ccIiG4vkXkWc1SMG2xjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=QKaMWnxX;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Z4gJk5nH;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AC4606A320;
-	Wed, 16 Dec 2026 10:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04AC4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA55606A32E;
+	Wed, 16 Dec 2026 10:31:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA55606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=QKaMWnxX
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Z4gJk5nH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=yoAd7VWZzgJ4Ii2deq/S7IqQ4Evd5lqZkUTOJKxZXk8=; b=QKaMWnxXO+0KsL1AXUqseptVow
-	wY3drhQlKyRAadMf69DwRIQZBsRTAmdKvmkzaqyZo/oqL+NmFi6WrLWM+2x5iHmja96G+ovt9qLtI
-	QihSqPsEsN37qDf7MYcnbgpAt2GCcT19qCHhnQqNJVfzUXwLch/eyD43fiGiDMSLTSlWC1penIOqk
-	pi0ftTslpqek+vCsIPxbRwAnsHfx3nfZdLH20FDn+1nKNrVrKUKDbfw0IqAeXKRc9lfbnUfP0QHEX
-	cTSnw7jfH3bIHk5RWmnrU0juB1ku54TjmPaFQz5PUbBW8O69NEQRoFOY7mKkzzCM0InFWY5LkeuIU
-	k4a026aIaE8PgKF/vJd5u4IrfxfhCD72IPO3qR1zngN1vbQrfCMoVMqVQ1iZzTr9iOJKT+kV5GOHk
-	mbd+yug4gT7BzyzvI1/cy/0X0hDbHDj5K5XPi3eNGDEkH1JIZ5/qGlxsdzpBXbVtRT5qWZXQz6jQ9
-	knAjsmU11X8OJ9+seGyoQ+mN;
+	bh=ahtLblBTxWaZtcSyBmYdFecSsCfjEPG8JnUMPWkhHUA=; b=Z4gJk5nHFk0KKNR6tqbV0rgU7G
+	ffw2yeMWQXLC3ExVEHYAsrHOly0HQzLVk9T78l4jWEE03l2VfW286gg9HKTOtub8bQAR51LzBOya+
+	SwRWvt0YGgqF5y7YsxQNEJwlRfSj+k0oY+1vq6ub1Bqajkh2iuT1nhJxYvtxBZE060Mb4LOfEy0f5
+	Q3MF6ou/jjB96Q89CK6qeszsP4ubT7mf9Vadvjy1ik/wPFZCdsqzQhlELWYI0QCeeE7PWH59zj/q5
+	3Ry4dKsmu38vjsUPlZ9HYzXvEXSa7nTrcDsENv01/V9NOgWOP8wS0PT1ltTIS9gaxkJx2FenUbNiS
+	DalqlBYsJHtTW/wZ3A0YzfaiH32+1yrZG3PYpHhj3o48kzPlsgQ2HIN1NuHgrzvQitOhEDuKaQlpy
+	X4bS+xsVcJN4p4jz4jLEDQjzzASYZ5gLI72gyHKyo+XhbQqVSvvc0k6IBaEZwtgeKbEDcZDwAT7ed
+	vBmEaq61lu0YkumxM7YuulSt;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdmI4-00000003WfC-174p;
-	Wed, 16 Dec 2026 10:31:20 +0000
+	id 1xdmIA-00000003WgZ-3ZEo;
+	Wed, 16 Dec 2026 10:31:27 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
+	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
@@ -59,10 +60,11 @@ Cc: metze@samba.org,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
+	Jeff Layton <jlayton@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 09/23] smb: client: wait for pending mids instead of sleeping 46 seconds
-Date: Wed, 16 Dec 2026 11:29:28 +0100
-Message-ID: <fa8a36607d6934f37e8fd3bbadd8fa287f3dcbd6.1797416283.git.metze@samba.org>
+Subject: [PATCH v8 10/23] smb: client: don't let cifs_call_async() clean up after a handled response
+Date: Wed, 16 Dec 2026 11:29:29 +0100
+Message-ID: <b07d52905b90f5a8f793ab53734597a2e1c36405.1797416283.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
@@ -77,27 +79,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If there are still mids on pending_mid_q after the demultiplex thread
-shut down the others, clean_demultiplex_info() did msleep(46000) in
-order to give the waiting threads time to exit, even if they removed
-their mids much earlier.
+cifs_call_async() puts the mid on pending_mid_q and sends the request.
+The send can fail after the request reached the server, e.g.
+smbd_send() while it waits for the send completions, or a TCP send of
+a large write, if the server answered the partly received request,
+e.g. with an error, and reset the connection. Then the
+demultiplex thread may already have found the mid of the response, or
+clean_demultiplex_info() dequeued it, and called the callback, which
+terminates the netfs subrequest, returns the credits and drops the
+reference of the request on the mid:
 
-Wait on server->response_q for pending_mid_q to become empty instead,
-still with 46 seconds as maximum. delete_mid(),
-cifs_sync_mid_result() and the dequeue in __smb2_find_mid(), e.g.
-from smb2_decrypt_offload(), wake it up once they removed the last mid
-while the server is exiting.
+CPU0                              cifsd
+smb2_async_writev()
+  cifs_call_async()
+    list_add_tail(&mid->qhead, &server->pending_mid_q)
+    smb_send_rqst()
+                                  smb2_find_mid()
+                                  mid_execute_callback()
+                                    smb2_writev_callback()
+                                      cifs_write_subrequest_terminated()
+                                      release_mid()
+                                  release_mid()
+    returns an error
+    revert_current_mid(server, mid->credits)  <-- use-after-free
+    delete_mid(server, mid)                   <-- use-after-free
+  cifs_write_subrequest_terminated()          <-- terminated twice
 
-The 125 ms sleep after calling the callbacks of the remaining mids is
-not needed anymore either: they were all dequeued before, so the wait
-is only entered for mids that were added meanwhile.
+delete_mid() may also remove another mid that reused the memory of
+the freed one from pending_mid_q.
 
-This relies on "smb: client: let in-flight requests hold a
-TCP_Server_Info reference": the thread that removes the last mid wakes
-cifsd while it still uses the server, which is only safe because its
-mid and the request itself hold server references.
+Take a reference on the mid before it's put on pending_mid_q. After a
+failed send only remove it, if nobody else has it, i.e. it's still
+queued and only the reference of the request and ours exist, everyone
+else takes a reference or dequeues it under mid_queue_lock. Then the
+callback never runs and the caller cleans up after the error as before.
+Otherwise return 0, the callback reports the result like for a request
+sent without an error, so the caller must not clean up what the
+callback does. The locked part of delete_mid() moves into
+__delete_mid_locked() and the check into cifs_mid_handed_over_locked(),
+so that compound_send_recv() can use them as well.
 
-Fixes: 31ca3bc3c569 ("[PATCH] cifs: Do not init smb requests or block when sending requests")
+An interim response (STATUS_PENDING) also shows that the request reached
+the server, but the demultiplex thread drops its reference again without
+dequeuing the mid, so note that in the mid with the new
+cifs_mid_handle_status_pending() and count it as handed over as well.
+Such a mid, or one that was only looked up, gets its callback on the
+reconnect, so always ask for it then, a failed send doesn't always do
+it, e.g. not for -EAGAIN from smbd_send() after the request was posted.
+
+Fixes: a6827c184ea9 ("cifs: add cifs_call_async")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-88069c2c-57a0-47b1-b8bf-0ee08bfb0c5a
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -105,115 +137,243 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Jeff Layton <jlayton@kernel.org>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/cifsproto.h |  1 +
- fs/smb/client/connect.c   |  6 +++---
- fs/smb/client/smb2ops.c   |  2 ++
- fs/smb/client/transport.c | 24 ++++++++++++++++++++++++
- 4 files changed, 30 insertions(+), 3 deletions(-)
+ fs/smb/client/cifsglob.h  |   3 +
+ fs/smb/client/cifsproto.h |   2 +
+ fs/smb/client/connect.c   |   3 +-
+ fs/smb/client/smb2ops.c   |   3 +-
+ fs/smb/client/transport.c | 114 +++++++++++++++++++++++++++++++++++---
+ 5 files changed, 112 insertions(+), 13 deletions(-)
 
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index fdd643b03f8d..1aaba22be1ac 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1772,6 +1772,8 @@ struct mid_q_entry {
+ 	__le16 command;		/* smb command code */
+ 	unsigned int optype;	/* operation type */
+ 	spinlock_t mid_lock;
++	/* got an interim response, under mid_queue_lock */
++	bool interim_received;
+ 	bool wait_cancelled:1;  /* Cancelled while waiting for response */
+ 	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
+ 	bool large_buf:1;	/* if valid response, is pointer to large buf */
+@@ -2066,6 +2068,7 @@ require use of the stronger protocol */
+  * TCP_Server_Info->srv_lock	(anything in struct not protected by another lock and can change)
+  * TCP_Server_Info->mid_queue_lock	TCP_Server_Info->pending_mid_q	cifs_get_tcp_session
+  *				mid_q_entry->deleted_from_q
++ *				mid_q_entry->interim_received
+  * TCP_Server_Info->mid_counter_lock    TCP_Server_Info->current_mid    cifs_get_tcp_session
+  * TCP_Server_Info->req_lock	TCP_Server_Info->in_flight	cifs_get_tcp_session
+  *				->credits
 diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index f6c95a47525b..402446435105 100644
+index 402446435105..0981e7bb9e11 100644
 --- a/fs/smb/client/cifsproto.h
 +++ b/fs/smb/client/cifsproto.h
-@@ -82,6 +82,7 @@ char *cifs_build_path_to_root(struct smb3_fs_context *ctx,
+@@ -82,6 +82,8 @@ char *cifs_build_path_to_root(struct smb3_fs_context *ctx,
  			      struct cifs_tcon *tcon, int add_treename);
  char *cifs_build_devname(char *nodename, const char *prepath);
  void delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid);
-+void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
++bool cifs_mid_handle_status_pending(struct TCP_Server_Info *server,
++				    struct mid_q_entry *mid, char *buf);
+ void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
  void __release_mid(struct TCP_Server_Info *server,
  		   struct mid_q_entry *midEntry);
- void cifs_wake_up_task(struct TCP_Server_Info *server,
 diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 22f4d256445d..5653644aa274 100644
+index 5653644aa274..108154e70856 100644
 --- a/fs/smb/client/connect.c
 +++ b/fs/smb/client/connect.c
-@@ -1197,8 +1197,6 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
- 			mid_execute_callback(server, mid_entry);
- 			release_mid(server, mid_entry);
- 		}
--		/* 1/8th of sec is more than enough time for them to exit */
--		msleep(125);
+@@ -1285,8 +1285,7 @@ cifs_handle_standard(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 		return -1;
  	}
  
- 	if (!list_empty(&server->pending_mid_q)) {
-@@ -1211,7 +1209,9 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
- 		 * response and going ahead and killing cifsd.
- 		 */
- 		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
--		msleep(46000);
-+		wait_event_timeout(server->response_q,
-+				   list_empty_careful(&server->pending_mid_q),
-+				   46 * HZ);
- 		/*
- 		 * If threads still have not exited they are probably never
- 		 * coming home not much else we can do but free the memory.
+-	if (server->ops->is_status_pending &&
+-	    server->ops->is_status_pending(buf, server))
++	if (cifs_mid_handle_status_pending(server, mid, buf))
+ 		return -1;
+ 
+ 	if (!mid)
 diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index a9c8f9974635..7120822bf6ff 100644
+index 7120822bf6ff..94f5d180ff69 100644
 --- a/fs/smb/client/smb2ops.c
 +++ b/fs/smb/client/smb2ops.c
-@@ -426,6 +426,8 @@ __smb2_find_mid(struct TCP_Server_Info *server, char *buf, bool dequeue)
- 			if (dequeue) {
- 				list_del_init(&mid->qhead);
- 				mid->deleted_from_q = true;
-+				/* e.g. smb2_decrypt_offload() while exiting */
-+				cifs_wake_up_mid_queue_empty_locked(server);
- 			}
- 			spin_unlock(&server->mid_queue_lock);
- 			return mid;
+@@ -5212,8 +5212,7 @@ handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid,
+ 		return -1;
+ 	}
+ 
+-	if (server->ops->is_status_pending &&
+-			server->ops->is_status_pending(buf, server))
++	if (cifs_mid_handle_status_pending(server, mid, buf))
+ 		return -1;
+ 
+ 	/* set up first two iov to get credits */
 diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index 3c5d67e12499..558bb944cca8 100644
+index 558bb944cca8..b844e138fe25 100644
 --- a/fs/smb/client/transport.c
 +++ b/fs/smb/client/transport.c
-@@ -120,6 +120,28 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
- 	cifs_tcp_server_put(server);
+@@ -142,16 +142,66 @@ cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
+ 		wake_up_all(&server->response_q);
  }
  
-+/*
-+ * clean_demultiplex_info() waits for the pending mids to
-+ * be removed once the server is exiting.
-+ */
-+void
-+cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
-+{
-+	lockdep_assert_held(&server->mid_queue_lock);
-+
-+	/*
-+	 * Order the removal of the mid before reading tcpStatus,
-+	 * clean_demultiplex_info() sets CifsExiting before it checks
-+	 * pending_mid_q in wait_event_timeout(), which has the barrier
-+	 * on its side, otherwise both may see the old values and it
-+	 * would wait the full time.
-+	 */
-+	smp_mb();
-+	if (READ_ONCE(server->tcpStatus) == CifsExiting &&
-+	    list_empty(&server->pending_mid_q))
-+		wake_up_all(&server->response_q);
-+}
-+
- void
- delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+-void
+-delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
++static void
++__delete_mid_locked(struct TCP_Server_Info *server, struct mid_q_entry *mid)
  {
-@@ -128,6 +150,7 @@ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+-	spin_lock(&server->mid_queue_lock);
++	lockdep_assert_held(&server->mid_queue_lock);
+ 
  	if (!mid->deleted_from_q) {
  		list_del_init(&mid->qhead);
  		mid->deleted_from_q = true;
-+		cifs_wake_up_mid_queue_empty_locked(server);
+ 		cifs_wake_up_mid_queue_empty_locked(server);
  	}
++}
++
++/*
++ * Whether someone else, e.g. the demultiplex thread for the response,
++ * already found or dequeued the mid of a request whose send failed,
++ * or got an interim response for it, which shows that the request
++ * reached the server, even if the demultiplex thread dropped its
++ * reference again. Everyone else only takes a reference or dequeues
++ * a mid under mid_queue_lock while it's queued, so besides the
++ * @own_refs of the sender, including the one of the request, there
++ * are no others, unless someone else has it.
++ */
++static bool
++cifs_mid_handed_over_locked(struct TCP_Server_Info *server,
++			    struct mid_q_entry *mid, unsigned int own_refs)
++{
++	lockdep_assert_held(&server->mid_queue_lock);
++
++	return mid->deleted_from_q || mid->interim_received ||
++	       refcount_read(&mid->refcount) > own_refs;
++}
++
++/*
++ * Whether @buf is an interim response (STATUS_PENDING), then
++ * ->is_status_pending() adds the granted credits and it's noted in
++ * @mid, if there is one, see cifs_mid_handed_over_locked(). Call it
++ * only once per response.
++ */
++bool
++cifs_mid_handle_status_pending(struct TCP_Server_Info *server,
++			       struct mid_q_entry *mid, char *buf)
++{
++	if (!server->ops->is_status_pending ||
++	    !server->ops->is_status_pending(buf, server))
++		return false;
++
++	if (mid) {
++		spin_lock(&server->mid_queue_lock);
++		mid->interim_received = true;
++		spin_unlock(&server->mid_queue_lock);
++	}
++
++	return true;
++}
++
++void
++delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
++{
++	spin_lock(&server->mid_queue_lock);
++	__delete_mid_locked(server, mid);
  	spin_unlock(&server->mid_queue_lock);
  
-@@ -826,6 +849,7 @@ int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server
- 		if (mid->deleted_from_q == false) {
- 			list_del_init(&mid->qhead);
- 			mid->deleted_from_q = true;
-+			cifs_wake_up_mid_queue_empty_locked(server);
- 		}
- 		spin_unlock(&server->mid_queue_lock);
- 		cifs_server_dbg(VFS, "%s: invalid mid state mid=%llu state=%d\n",
+ 	release_mid(server, mid);
+@@ -768,6 +818,15 @@ __cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
+ 	mid->handle = handle;
+ 	mid->mid_state = MID_REQUEST_SUBMITTED;
+ 
++	/*
++	 * Keep the mid alive until we checked it below after a failed
++	 * send. Once it's on the pending_mid_q, e.g.
++	 * clean_demultiplex_info() may dequeue it and call the callback,
++	 * which drops the reference of the request, so take ours before
++	 * it's published.
++	 */
++	smb_get_mid(mid);
++
+ 	/* put it on the pending_mid_q */
+ 	spin_lock(&server->mid_queue_lock);
+ 	list_add_tail(&mid->qhead, &server->pending_mid_q);
+@@ -775,19 +834,57 @@ __cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
+ 
+ 	/*
+ 	 * Need to store the time in mid before calling I/O. For call_async,
+-	 * I/O response may come back and free the mid entry on another thread.
++	 * I/O response may come back on another thread, our reference keeps
++	 * the mid alive.
+ 	 */
+ 	cifs_save_when_sent(mid);
+ 	rc = smb_send_rqst(server, 1, rqst, flags);
+ 
+ 	if (rc < 0) {
+-		revert_current_mid(server, mid->credits);
+-		server->sequence_number -= 2;
+-		delete_mid(server, mid);
++		bool handed_over;
++
++		/*
++		 * The send may fail after the request reached the server,
++		 * e.g. while waiting for the send completions. Then the
++		 * demultiplex thread may already have found the mid for
++		 * the response (with a reference) or dequeued it, and it
++		 * calls the callback, which also drops the reference of
++		 * the request.
++		 *
++		 * Only if nobody else has it, we remove it, then the
++		 * callback never runs and the caller cleans up after
++		 * the error. Otherwise the callback reports the result
++		 * like for a request sent without an error, so we
++		 * return 0, the caller must not clean up what the
++		 * callback does, e.g. the netfs subrequest, its
++		 * credits or the MRs of an RDMA read/write.
++		 *
++		 * A mid that was only looked up or got an interim
++		 * response gets its callback when the connection is
++		 * reconnected, so always ask for that, a failed send
++		 * doesn't always do it, e.g. not for -EAGAIN from
++		 * smbd_send() after the request was posted.
++		 */
++		spin_lock(&server->mid_queue_lock);
++		/* the reference of the request and ours */
++		handed_over = cifs_mid_handed_over_locked(server, mid, 2);
++		if (!handed_over)
++			__delete_mid_locked(server, mid);
++		spin_unlock(&server->mid_queue_lock);
++
++		if (handed_over) {
++			cifs_signal_cifsd_for_reconnect(server, false);
++			rc = 0;
++		} else {
++			revert_current_mid(server, mid->credits);
++			server->sequence_number -= 2;
++			release_mid(server, mid);
++		}
+ 		cond_sock_shutdown(server);
+ 	}
+ 
+ 	cifs_server_unlock(server);
++	release_mid(server, mid);
+ 
+ 	if (rc == 0)
+ 		return 0;
+@@ -1350,8 +1447,7 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 		return -1;
+ 	}
+ 
+-	if (server->ops->is_status_pending &&
+-	    server->ops->is_status_pending(buf, server)) {
++	if (cifs_mid_handle_status_pending(server, mid, buf)) {
+ 		cifs_discard_remaining_data(server);
+ 		return -1;
+ 	}
 -- 
 2.43.0
 
