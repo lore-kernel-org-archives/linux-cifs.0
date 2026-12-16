@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396869;
-	b=n8uxaehDvxL1lfekm+JraSAt/oS/5WnFvhCjTpFKQi9DEubPUWCxQ4qCNV8OS2tbBSVI
-	 cDiHzGpXvEq+16IWd+WwLeTeK8saaGUimfS36pg/Gnux6Fb7Lgc66gQASonZzAONMcWXv
-	 lB2c0+nn+vIQzk17LNKoKCEwzzmxXupXToZGNv7Ugk85vNVzQg4CPW8ULeKn1/1A8OWin
-	 Smg4HE1kt7iaopRXeIlEJpaW7yz9JU6IFqYozLh/QZsYRCupC/7Sh/bAk9XKyZ9YHh5Zf
-	 ffJUzPkz0DhsrSPHKs625dgdenceMTn9YwDQx8Pbz+N/FRhATohTf8CUB67wheLxWhA==
+	t=1797396885;
+	b=S5I6hdQoKbfVshrGBbRsVE6BSFrnTOIRKMYSViaIAHtNqeCtcutToiTy6ur1wcMNb5w9
+	 xErwJERAR/bGr2/JWR1JGbt+XOdu7G6uHJXem96G2KcQYffHT+YedT86joKtXlRSA0jSs
+	 MW8zIDA9svKAfV1Zach9/4dQaPQjRSq8MXHnyh2Qcdb/SaNOeDrC3DCLVMy8Km/V/Nzwz
+	 FeC83/1A6P4xQZLMEmeC0cI9KdcD6olzupLANWidKPcc3GrGkBe8Y3Jxj4fFQJ25QIwaX
+	 v8+ha36QbxOJjUqXYxnulk/9BGmLEp1XWSU6uQmFl5umhgCbKMogoD+3VjYPsFV6KGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396885;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jGH6NCH6MT13NcoF/9Uq4set+cf0jEdd3dPTM5yudM0=;
-	b=bGmmzgTNSixUrwZIMy05M3zo+DOp1y+zxvWJEMH8zvXa61UX999oO0c3CH20s414CYAA
-	 zOGa/Eedkukk97jq97mf1UxwUuUv4WIc8F5kMLsfjQmgBodaIRIIVi3dNXcpyHxOODJH6
-	 XpSPOH7QWdROxKoDjpedqBdSJlHmMEkPmS0ikrDeVID4M5BG1fOUdMQwTpq/BqhKSUWsQ
-	 0HGwSzVdxdsFESBURQQJOZup0Q5o1WND94lIqoZrFZM8Xpvi4Sty8nmlTknux5MMAEmsR
-	 K7SzMONCxyjiQBRK5W9g6ekOyTyYqKnPsfMSJy5HB9MpHqNT6f4DeYOJo4P9uLcAbig==
+	bh=XDf0/aVxxkg9fB+96p2WeaAPffesiZ+/yl/EWwO4Jm4=;
+	b=pxsmOdcU5f27v8EKMiyAsumDxtLVm6Kt9CJ104nSCxqCt8lHyDykSHFGikqJZZ5Ls71I
+	 rDSLgmGmSMVjzDwMtKKSkwTU/7SBWJ973zUc9Pd263dLha/UEX1xny76S/xCvIO+qvx22
+	 6pKaTEIVISuPhHnhwe26wQqed6OPBO+wcz+P1CZ33cNIjhpX4T+X+leo5fKQlwu3EjACh
+	 71zg4opQbuNnsega1xUSBL88bk+9cMkFLFIg/fwap7OVtE2PtDltvADj4iUq5amyh6K8E
+	 cejffZb+WCrCbFEqb/vhAg3jEHMMBeMVOMH52Snznw9T46WlaYx/34ep69CPUSy7p7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtIO8SQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht+zJyYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D86606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5133F606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtIO8SQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9851F00936;
-	Wed, 16 Dec 2026 04:54:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht+zJyYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 187B31F00936;
+	Wed, 16 Dec 2026 04:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797396869;
-	bh=jGH6NCH6MT13NcoF/9Uq4set+cf0jEdd3dPTM5yudM0=;
+	s=k20260515; t=1797396885;
+	bh=XDf0/aVxxkg9fB+96p2WeaAPffesiZ+/yl/EWwO4Jm4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TYtIO8SQ5qKoBKrMr0lhoxCWaH8vsyFk5U759TiMftXr18NlQRB888fboPqQJDIsP
-	 c4Ew0h8ZygX5jvWfh1yDsjQ+CeP40/+vvVIQDqsD8sfa1orI2K/tbdtwXO+jzMIFBK
-	 5BmeSaTci1VNdztaMzwaty+afqaWcSRkq/Q+klKCgwyWA88IjPwu+/tN0NhDkyCP17
-	 nWXgWsMdhYtDnlOV6H+40Flh3nOj5dZ0Z6cKZvNQyppZ4pICpt5qikjIGtR7LCG7La
-	 rXY795m9/ENrN+/naKNMb5mXYIwX2wmnsJyoNQkJR3JVCUwNwo+dWpCIBDJ9Bs7lIL
-	 +3Rd6KDxtLeZw==
-Message-ID: <sashiko-outbox-272111@kernel.org>
+	b=ht+zJyYD4B07ZmF57DRUyCn5wUeB7MylnTLWxTc6CASPYSsFJtES+WDggB3gaYp5I
+	 aMVT/ivRlHxePDoLBBFa+Gk11ODFeok2bEWtB2CWDAE2QgYu29m3ywoxFGQue4y8VF
+	 TapmQcWYK+viHp/o/wI6pY3o5ir5kogD/Ni8fqKQ0NbA44jPn7EOrxBX2/rWBILgWl
+	 kt+WRflC694JbsE0A+BWtI2ttG/9i+i8Ztkw1AGqagw9XjzUF2fYFRUUxm7Ze610EH
+	 ukUXf88WeIM6qo2DtB91OKCEq1m+29+x0IWpROpfpvj4bhNQ2p5ev3lWim2EKdy4yz
+	 /M8vYT69btHFg==
+Message-ID: <sashiko-outbox-272112@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 15/29] ksmbd: exclude ACL xattrs from SMB2 EA
- queries and sets
+Subject: Re: [RFC PATCH RESEND 05/29] ksmbd: handle empty and disappearing
+ EAs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044020.NS7eQIYcDyi0jWIfWU4YqjlMzRxuYujx0FWz-XaZxOU@z>
+In-Reply-To: <20261216044010.F9HIxjvqb4G62uAA3zfeDuUi_4ED2WydPh5_Pg5-3fU@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044020.NS7eQIYcDyi0jWIfWU4YqjlMzRxuYujx0FWz-XaZxOU@z>
+ <20261216044010.F9HIxjvqb4G62uAA3zfeDuUi_4ED2WydPh5_Pg5-3fU@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,70 +61,82 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:54:29 +0000
+Date: Wed, 16 Dec 2026 04:54:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] ksmbd: ksmbd_is_acl_xattr() denylist misses non-POSIX
-  filesystem ACL xattrs
+- [Medium] ksmbd: smb2_set_ea() can remove wrong case-variant xattr
 --
 
-commit 404d135de4ea093fd6e510e35e1501390f8c1ef6
+commit 38ade7eac3bf73ceaf19dd49f3d37de039a7828e
 Author: Ze Tan <tanze@kylinos.cn>
 
-ksmbd: exclude ACL xattrs from SMB2 EA queries and sets
+ksmbd: handle empty and disappearing EAs
 
-This commit adds ksmbd_is_acl_xattr() to reject POSIX and XFS ACL xattr
-names in SMB2 EA queries and sets and omit them from EA enumeration.
+This commit updates EA enumeration to return empty values on POSIX opens
+and skip disappearing entries, and updates legacy EA removal to look up
+and remove the full backing xattr name using its stored case.
 
 > diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index a7714971c5b21..ea189f60bec48 100644
+> index f876417d3343e..a363f5d6e34fc 100644
 > --- a/fs/smb/server/smb2pdu.c
 > +++ b/fs/smb/server/smb2pdu.c
-> @@ -3756,6 +3756,24 @@ static bool ksmbd_is_private_xattr(const char *nam=
-e, size_t name_len)
->  		!strncasecmp(name, XATTR_NAME_STREAM, XATTR_NAME_STREAM_LEN);
->  }
+> @@ -3800,28 +3800,16 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf=
+, unsigned int buf_len,
+>  		value =3D (char *)&eabuf->name + eabuf->EaNameLength + 1;
 > =20
-> +static bool ksmbd_is_acl_xattr(const char *name, size_t name_len)
-> +{
-> +	if (name_len =3D=3D XATTR_NAME_POSIX_ACL_ACCESS_LEN &&
-> +	    !memcmp(name, XATTR_NAME_POSIX_ACL_ACCESS, name_len))
-> +		return true;
-> +
-> +	if (name_len =3D=3D XATTR_NAME_POSIX_ACL_DEFAULT_LEN &&
-> +	    !memcmp(name, XATTR_NAME_POSIX_ACL_DEFAULT, name_len))
-> +		return true;
-> +
-> +	if (name_len =3D=3D XATTR_NAME_XFS_ACL_FILE_LEN &&
-> +	    !memcmp(name, XATTR_NAME_XFS_ACL_FILE, name_len))
-> +		return true;
-> +
-> +	return name_len =3D=3D XATTR_NAME_XFS_ACL_DEFAULT_LEN &&
-> +		!memcmp(name, XATTR_NAME_XFS_ACL_DEFAULT, name_len);
-> +}
-> +
+>  		if (!eabuf->EaValueLength) {
+> -			rc =3D ksmbd_vfs_casexattr_len(idmap,
+> -						     path->dentry,
+> -						     attr_name,
+> -						     attr_name_len, NULL);
+> -
+> -			/* delete the EA only when it exits */
+> -			if (rc > 0) {
+> -				rc =3D ksmbd_vfs_remove_xattr(idmap,
+> -							    path,
+> -							    attr_name,
+> +			rc =3D ksmbd_vfs_casexattr_len(idmap, path->dentry,
+> +						    attr_name, attr_name_len + 1,
+> +						    attr_name);
+> +			if (rc >=3D 0)
+> +				rc =3D ksmbd_vfs_remove_xattr(idmap, path, attr_name,
+>  							    get_write);
+> -
+> -				if (rc < 0) {
+> -					ksmbd_debug(SMB,
+> -						    "remove xattr failed(%d)\n",
+> -						    rc);
+> -					break;
+> -				}
+> -			}
+> -
+> -			/* if the EA doesn't exist, just do nothing. */
+> -			rc =3D 0;
+> +			if (rc =3D=3D -ENOENT || rc =3D=3D -ENODATA)
+> +				rc =3D 0;
+> +			if (rc < 0)
+> +				break;
+>  		} else {
+>  			rc =3D ksmbd_vfs_setxattr(idmap, path, attr_name, value,
+>  						le16_to_cpu(eabuf->EaValueLength),
 
-[Severity: High]
-Does this four-name denylist let non-POSIX filesystem ACL and
-security-descriptor xattrs through smb2_set_ea() and smb2_get_ea()?
+[Severity: Medium]
+Can this remove the wrong xattr when an inode holds case-variant names
+such as user.Foo and user.foo?
 
-On an ntfs3-backed share, a POSIX v2 client can write system.ntfs_security
-with only FILE_WRITE_EA access, bypassing FILE_WRITE_DAC checks.
+Non-empty EAs are written with exact case via ksmbd_vfs_setxattr(), so a
+file can hold both user.Foo and user.foo.  ksmbd_vfs_casexattr_len() scans
+xattr_list in filesystem order and breaks on the first case-insensitive
+match, overwriting attr_name with it without preferring an exact match.
 
-xattr_permission() in fs/xattr.c returns 0 for all system.* xattrs, and
-ntfs_setxattr() updates std->security_id without owner or capability checks,
-so an unprivileged remote client can overwrite a file's on-disk security
-descriptor.
+If user.Foo precedes user.foo in xattr_list, deleting user.foo removes
+user.Foo instead and leaves user.foo intact.
 
-NFSv4 ACL xattrs (system.nfs4_acl, system.nfs4_dacl, system.nfs4_sacl) also
-bypass ksmbd_is_acl_xattr(), staying visible in EA enumeration and
-accessible with only FILE_READ_EA or FILE_WRITE_EA.
-
-Excluding the entire system.* namespace alongside the XFS trusted.SGI_ACL_*
-names, or restricting namespaced EAs to an explicit safe allowlist, would
-keep filesystem-internal ACL xattrs out of the EA path.
+Trying ksmbd_vfs_remove_xattr() with the exact attr_name first and falling
+back to ksmbd_vfs_casexattr_len() on -ENODATA would preserve exact-case
+removal without breaking case-insensitive legacy deletion.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D15
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D5
