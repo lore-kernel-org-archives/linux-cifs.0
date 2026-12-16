@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401553;
-	b=Sq2cHHPUlqAxSMxhwE/BLKA9oXP4c/jBMYKeg9+WHxONOVuQlllwvQTBkKitd8xkf2n3
-	 VG1KuMbRcyIp+m4dHfCxS/Z/XZVw1jNf38kQWfcE782RmO8BSA1VePr9/IIE7v49u9WMA
-	 y22MhRdIPJ++18R1LmU2RFwB7MiCEA33lg2fwVhZIsEC8v6Gh2RrfbsN31XAIiuWYcV8n
-	 dUWgUZiNS91J1awEN2r7qY7Vqjfml31MboBcFSas4nfwkUCJsrp+70AGeilPiwFLbPGjs
-	 g/CsHt74U/j5lhauwHjD1QfHL357wff+hyQta//meuVMk8vM5s2FJ3m9kz1hL+Iz82A==
+	t=1797401556;
+	b=TV2Tr/eVygZgGtTocjjqJvIAbLtWXwGvEvH1Ioafgqtgq6AfGvUhHK+FbwZnRWEsQTX6
+	 kTEie37YYrkZPL6rPp9kGLFqEAGaRasFksafZ4YCnBGVwz/fM/K7lW6nSs5uv3kVJHJHA
+	 UQFUBiifv9k9ZBlgYABZ+qLHmOxnV5+zqxg4J1foEcgzsWfxDizN8mDN+nOfx+dPUwYL5
+	 a3KaGWi6m3acuJ+rThAgDdFzADirDUGVSmcNu0mwnSV3lq5YfkfYxlG0PdvXtELPaEF0u
+	 nlDeGagejiTgrlIm4at9/+NRktGe2ms9Bw4YLlaZ7Stz/gaQQS8RGus+Hol22EYkDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iRBi0E+NiT73cYbI0/Lj2vdVzctZI7A/bz5apNMWMyo=;
-	b=vCZbz5gNGhn9uWdzTuFKccGWs9dvu/bfLt8vi40lrC68jxPfCMaim2u+LRPoC413DVY5
-	 zVnJkQrxqMQ8SKWwbF0a9jfBlsU1iMuAcjinyjcw0H8sOsbEzbMAOrj61iNGbcwr8hSkz
-	 KQT7gnyUd5YSnSAZ5tbb460A7lBlwN2PyCndOMoTyR4f4sHB47DLnye+QiZZTtqN3T7dd
-	 UanV06l6RIocJ6OsjKPES7o4OgZ3dOyFood1aY74ThAVbWu7Z7fJATyruA68oqiVtpXRc
-	 box50IKvubhA4uLYf9tX3aaJKbJNM7/pAmLC/Yq0aWwjWrODebeHlFdLs9nuSsQrmHw==
+	bh=ItRNqkxp4Upl55Ag1LT2oHSCK1R0BarAlDRRhT9AO4c=;
+	b=fyOzwtBzuWf4Y26jta1/0u1Plj/Gb3D8mGcC8cSoxdLUTFLhhOPYCoh1eSFKOAEXY8/S
+	 zppdmnickl37IEM47tbvncQA6DclgiAQnfNy+aU7tQwOr3bjJpuR7/dAJO+z0ZzjIj5vt
+	 ud+rmWAdBz/1+KbDisq1de2y+tjXAQwVbex9lwS7Fuv2C1LlQ98GhztfAxTR4yZW4ZDYC
+	 QtHT949nggOe4dfkEcSpX4DCnE7RwGiM+4tUt8kShkl3dtUJSIzEnPPUNSAp/7YCSDlPA
+	 2QbiHg86pEpHHfSv8DCKGuEcFu+u446KaQqdIqotNkDA9JebmtxwQmSWgYDHbXTXTWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dAobC5lY;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRbdNnB+;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E288B606A32D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 06:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E288B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6148E606A334
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 06:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6148E606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dAobC5lY
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f2f2edb19so146785085a.0
-        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 22:12:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRbdNnB+
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55f19d45cf4so16542861cf.0
+        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 22:12:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797401552; x=1798006352; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797401554; x=1798006354; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iRBi0E+NiT73cYbI0/Lj2vdVzctZI7A/bz5apNMWMyo=;
-        b=dAobC5lYAUXIyea/v+tqqY+04UEHYWdsjU+F1V32CRIk7UnB3lV+POiae/HX8RZc/P
-         hkwIV5D2DR4mx2J65BG6zxDCQ+Dbl6+f72Bt/R4+6nOGMl0dBIJFM7LKm3okkqJApB2b
-         NiccPTOIGk9x+ada7Amr7mmOlsLJaxJx4/8GOwoT82YhqESDzFuo41y/4oRSSAYijSud
-         jf1mh0uC8ywBgL2aqvFT6j4j2DA0ExNyjS/zMA2ngRgTziE0Ev/zIuGf/2uZuSbk3v67
-         2gdByHzKszW6SDQ4ye91A/lziHON0RLswDg+sMPFR5pyTo1Ru6bosIFZch3GDiLsFHJx
-         5h1A==
+        bh=ItRNqkxp4Upl55Ag1LT2oHSCK1R0BarAlDRRhT9AO4c=;
+        b=uRbdNnB+2L3B32oM+g/DLrWrWYn32E54GqiOpyc/BjceEZS8iGZbQ5aiDQH3zMdfBr
+         UzHbMYY7PQZkI4KBrmq4gDZ8eCpgfxelVMxXBJUZc1u0SyooaouXuOsaw/GoWQNJJCXT
+         ikA4GQVAci8AGRv1Y8Q9Mf3fqvQBxzcXdba5yWtAFRjiLgx56Sq9wAY/sHv/TkWgCXSl
+         CA5lWe4KhGVpHGn/xSccGdLU+55UdOhgjEcUYWYFJ9MPzBoAqhcFz5ucHD9YDDo+JZlm
+         pbDsfeE0P7NeeLduFImJ87uuDHDbshWyUEU6tdwrUAK8Z1ur6AazCUYlyu53g2WkJ8gh
+         aeVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401552; x=1798006352;
+        d=1e100.net; s=20260707; t=1797401554; x=1798006354;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iRBi0E+NiT73cYbI0/Lj2vdVzctZI7A/bz5apNMWMyo=;
-        b=T3oOF74dHMKopAOk/T66luLWSTbXkiNM1DH59oZ9S28ePHpsRzGNyarKGNUmUcQFTF
-         MMmtCGW8UV7m0EOBMGB734nBpSdCbaYFUO+sfcqkXwDGNzXyJOcSA1e6AlrwFpvdezmo
-         KbKuWLCyI2BtIWFwq06eYfjNiHrbau+xydcCs34tspA+EYDPo9lqXgUxqF4e7MEfBkW1
-         FrQNMOLNlw0fdSecGFxu91ZP5ds9tOwofNO0Vo7EiXMwITLFxB7vEACPcYklKWGUxcFw
-         l6zVIxo+NBm0WDfTgNSydYuAkwZZb4pVbTU+rHZKSOBN03vzhLLwzql6FOEb7F4Uqlwi
-         Q3jw==
-X-Forwarded-Encrypted: i=1; AL+hErFvoUkiBE7V0/slKO1dPvNjSAg51vHG7RGD0fzeT0QCVmPrWzPqzEuftcBzvufkdUE9pubYB+omjE5N@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWVaBP2mnUjOVqiZe2+r+7boR/Svb0A8Mj34JI0zyr7K1qmcks
-	DFHkdTDNncSeYlF+JjkjN+0YTUsQ3Dtc1xh9w0LMZXK2pN7p3ixKR177
-X-Gm-Gg: AZFdTZdCSdQxv3JtmR24XfRyeTSPjFEBC5Y14x6OATpNP3/SlQu740tgvfUXMEi+xX0
-	AwbJUmhCRlGQFUkOUZr2TnAfD1XCsGdIGhIb5ttABige5tZ3G+xVEMsC+pgDm4c4kTmOPjVdS/S
-	BBCE35to4Q+k1Vkh7K5sDrNQgDCWLlZBmdm38Kqw66vVxrzK2K/q3GacbPiEPG40AH1sg6PAh4V
-	eqZttoHx+yqeFbxUCLIhFKaZOXBpae8bclCWzHGCtJykrqyHFIMOiL4sxdb5h6rplaXWaYz8PWW
-	lzZQUD6zL62ByNubYDM4szPEyg563NV4YRs1leBbmSVLY4JGjr2cst2IESDLECQU3AITnkXEWJS
-	2n9Iyz2/5/0aR4/f1EmWpHCUwrTVvFbMhAVGl8queG1dff69jdo6lVF8qSOGCVwgqSXlgaB/VoK
-	GVUcEVBKeryLR30fnoFZijWCvZJTRPBa8jrFejbm1bZLGDWWwq/zWYhth/ZGr02b5nO93dgUbdS
-	tR9VNZ8H1/MDSewwfCgWCvPOvX9dWE03zYnbV4ObQ0TlkuHJAFUR+AjWd/sMnkw0KTDUKfFGUAH
-	iosTXiIUmbgI/0tY5JmZxWJyPEMvUTE9YQRskSB0SbpcRYoFjPvIV2xz
-X-Received: by 2002:a05:620a:691a:b0:94d:e5b9:697e with SMTP id af79cd13be357-94de5b96b95mr24214985a.71.1797401551776;
-        Tue, 15 Dec 2026 22:12:31 -0800 (PST)
+        bh=ItRNqkxp4Upl55Ag1LT2oHSCK1R0BarAlDRRhT9AO4c=;
+        b=B/RE+DjyVVC33B9fY+LdVts5GTAavFiUErfDzPgvE9DFTvh9tfXuydcl1U39ndV5XX
+         8y03kUpZwWxPaGwvYNCuLwoNRXYySQdDtFIHkSay1yFep/hiK4UJoDWsSvGz353Q9Vdb
+         RGv33J64mSSHO7geO62kWlSG18CVjakTPBg5LFZid190tZwRB6YeiRV6vZ1UvQuKMq5i
+         dQQy1sGPJNOGbALqmGwwa2F4pdSKCGflkeGWA6GM98YHgIRbbieD9d6KIO1y3I1y315z
+         2Go8HkPEboYDFFioLjaMiVawQ6qhlGmUI4ba69o188pjlb8pV+NDZAJstmNoMgViKEMF
+         oclg==
+X-Forwarded-Encrypted: i=1; AL+hErH3HCUDJXx9VwkxXslC4hmTBQ/jdoP3S4bnqwakuuJV76ZZDWYJlf66D3v65JX1ji+NsjNLUgowwXKG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHC6XqdrlUFsDlnzsVIYoUXTKCzvV4HC7oQVgzVMx3CT74QL6sx
+	q1Kd0ZEpDHt0vako6W3DcS7LOu2bgMqwftNwqIhWmwcp8PiQw3Z81y+F7jqJhFrXbcg=
+X-Gm-Gg: AZFdTZecdeFbJfHBm0aCBQczDIPoExFR1WN/PSe5Aegh5qdMxLb+3tDQ/zoxABl20/p
+	GiTttoGgHujhuS2TpBonqOGGT/LJyjwoHDKchXgxehQ1RoTbky8Pngjit5eqjRYsugL1de0u+At
+	EirOKHQ8dO0zZsba1y+I9EUBWc9ViAaB56hd66ablib/K6IdUOd6uM+6cM6PyRIqTtHipI8Exdd
+	VHY1vQjYtZN7MwUdZhg3mry0KGCjfJnGzoHJ9vQBwk1QNVTi/A12xz2zCO36n7mHUv1D9xPmd0A
+	dR4XZkvLyO6KjrcP4GZMNrAjkUYkKUgtOh9Sd5SY7FsE2TnMUAm7QgLn/WHcyCP3+a/j2ShSx2H
+	pza3l5MtX9loJ+QVKUv5DRG8JhMZRx3f1h/9aSMpeQXwyl7JSuwoa+LvJCGbVBoUyiA0xwDT0CZ
+	pNrPf7V/Tqk7JeI1iGJ6soTKu8HNQFUvPQ7AAitc1bwCIWdJK495FYzuTnxpNMsXKlxYW5MYEeU
+	QpK0dRTEXIJm67P832/5niwo8xrt8d6WYcpX2/ekcibCBaMsC+tGwba/sCCOP2lvTI6lKFalQZU
+	VuBtIW58hwixMaqMzNjhtAM5ygAX7qiYI45LyYhVaRxcizqOoglywgwy
+X-Received: by 2002:a05:620a:7088:b0:94c:c657:1a65 with SMTP id af79cd13be357-94d49342b9emr328425085a.57.1797401554288;
+        Tue, 15 Dec 2026 22:12:34 -0800 (PST)
 Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id af79cd13be357-94d3aa7f91dsm114980285a.2.2026.12.15.22.12.30
+        by smtp.gmail.com with UTF8SMTPSA id af79cd13be357-94d3aa8017esm115478985a.6.2026.12.15.22.12.33
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 22:12:31 -0800 (PST)
+        Tue, 15 Dec 2026 22:12:34 -0800 (PST)
 From: "Peter Graham" <petegeeg@gmail.com>
 To: "Paulo Alcantara" <pc@manguebit.org>,
  "Namjae Jeon" <linkinjeon@kernel.org>
@@ -86,9 +86,9 @@ Cc: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>,
  "Shyam Prasad N" <sprasad@microsoft.com>, "Tom Talpey" <tom@talpey.com>,
  "Bharath SM" <bharathsm@microsoft.com>, <linux-cifs@vger.kernel.org>,
  <stable@vger.kernel.org>
-Subject: [PATCH v4 2/3] smb: client: do not treat batch oplock or NOCHANGE as read-only
+Subject: [PATCH v4 3/3] smb: client: check read caching and mandatory locks in strict splice_read
 Date: Wed, 16 Dec 2026 01:10:41 -0500
-Message-ID: <20261216061041.27a133b8ebffd91f@gmail.com>
+Message-ID: <20261216061041.c97bfc46b831c5e3@gmail.com>
 In-Reply-To: <20261216061041.be6eb077c79257af@gmail.com>
 References: <20261216061041.be6eb077c79257af@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -103,38 +103,112 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On SMB2.1+ mounts with forcemandatorylock, smb21_is_read_op() treats
-SMB2_OPLOCK_LEVEL_BATCH (0x09) and SMB2_OPLOCK_LEVEL_NOCHANGE (0x99) as
-read-only leases, because both have bit 0 set and bit 2 clear.
-cifs_new_fileinfo() and cifs_reopen_file() then drop a granted Batch
-oplock, or a lease kept across a NOCHANGE reopen, to no oplock, and all
-later I/O on the file goes uncached. Return false for NOCHANGE and for
-exclusive or batch oplocks, matching smb21_set_oplock_level().
+cifs_file_strict_ops and cifs_file_strict_nobrl_ops set .splice_read to
+filemap_splice_read(), which skips the uncached fallback and the
+mandatory lock check done by cifs_strict_readv(). So splice(2) on a
+strict-cache mount without a read lease or oplock returns stale cached
+data or stops at a stale file size, and under forcemandatorylock it
+ignores byte-range locks held by other owners. Add
+cifs_strict_splice_read(), which uses copy_splice_read() when reads are
+not cached and otherwise, like cifs_strict_readv(), takes
+netfs_start_io_read() and checks cifs_find_lock_conflict() under
+CIFS_MOUNT_NOPOSIXBRL before calling filemap_splice_read().
 
-Fixes: 53ef1016fd0e ("CIFS: Store lease state itself rather than a mapped oplock value")
+Fixes: 4e260a8fd740 ("cifs: Implement splice_read to pass down ITER_BVEC not ITER_PIPE")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Assisted-by: Gemini:gemini-4-neon
 Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
- fs/smb/client/smb2ops.c | 5 +++++
- 1 file changed, 5 insertions(+)
+v4: fix build error reported by the kernel test robot; no other change.
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 4a5a2f2dd..b0c8dc1f2 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -4609,6 +4609,11 @@ smb2_is_read_op(__u32 oplock)
- static bool
- smb21_is_read_op(__u32 oplock)
- {
-+	oplock &= 0xFF;
-+	if (oplock == SMB2_OPLOCK_LEVEL_NOCHANGE ||
-+	    (oplock & SMB2_OPLOCK_LEVEL_EXCLUSIVE))
-+		return false;
-+
- 	return (oplock & SMB2_LEASE_READ_CACHING_HE) &&
- 	       !(oplock & SMB2_LEASE_WRITE_CACHING_HE);
+ fs/smb/client/cifsfs.c |  4 ++--
+ fs/smb/client/cifsfs.h |  3 +++
+ fs/smb/client/file.c   | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 9faba158f..4ac0080a0 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -1830,7 +1830,7 @@ const struct file_operations cifs_file_strict_ops = {
+ 	.fsync = cifs_strict_fsync,
+ 	.flush = cifs_flush,
+ 	.mmap_prepare = cifs_file_strict_mmap_prepare,
+-	.splice_read = filemap_splice_read,
++	.splice_read = cifs_strict_splice_read,
+ 	.splice_write = iter_file_splice_write,
+ 	.llseek = cifs_llseek,
+ 	.unlocked_ioctl	= cifs_ioctl,
+@@ -1886,7 +1886,7 @@ const struct file_operations cifs_file_strict_nobrl_ops = {
+ 	.fsync = cifs_strict_fsync,
+ 	.flush = cifs_flush,
+ 	.mmap_prepare = cifs_file_strict_mmap_prepare,
+-	.splice_read = filemap_splice_read,
++	.splice_read = cifs_strict_splice_read,
+ 	.splice_write = iter_file_splice_write,
+ 	.llseek = cifs_llseek,
+ 	.unlocked_ioctl	= cifs_ioctl,
+diff --git a/fs/smb/client/cifsfs.h b/fs/smb/client/cifsfs.h
+index e54d3798e..27d65e9d6 100644
+--- a/fs/smb/client/cifsfs.h
++++ b/fs/smb/client/cifsfs.h
+@@ -108,6 +108,9 @@ int cifs_close(struct inode *inode, struct file *file);
+ int cifs_closedir(struct inode *inode, struct file *file);
+ ssize_t cifs_strict_readv(struct kiocb *iocb, struct iov_iter *to);
+ ssize_t cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from);
++ssize_t cifs_strict_splice_read(struct file *in, loff_t *ppos,
++				struct pipe_inode_info *pipe, size_t len,
++				unsigned int flags);
+ ssize_t cifs_file_write_iter(struct kiocb *iocb, struct iov_iter *from);
+ ssize_t cifs_direct_write_iter(struct kiocb *iocb, struct iov_iter *from);
+ ssize_t cifs_loose_read_iter(struct kiocb *iocb, struct iov_iter *iter);
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 3c35f2f97..ec2f64091 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3788,6 +3788,42 @@ cifs_strict_readv(struct kiocb *iocb, struct iov_iter *to)
+ 	return rc;
  }
+ 
++ssize_t
++cifs_strict_splice_read(struct file *in, loff_t *ppos,
++			struct pipe_inode_info *pipe, size_t len,
++			unsigned int flags)
++{
++	struct inode *inode = file_inode(in);
++	struct cifsInodeInfo *cinode = CIFS_I(inode);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(inode);
++	ssize_t rc;
++
++	if (!CIFS_CACHE_READ(cinode))
++		return copy_splice_read(in, ppos, pipe, len, flags);
++
++	rc = netfs_start_io_read(inode);
++	if (rc < 0)
++		return rc;
++
++	if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NOPOSIXBRL) {
++		struct cifsFileInfo *cfile = in->private_data;
++		struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
++
++		down_read(&cinode->lock_sem);
++		if (cifs_find_lock_conflict(cfile, *ppos, len,
++					    tcon->ses->server->vals->shared_lock_type,
++					    0, NULL, CIFS_READ_OP))
++			rc = -EACCES;
++		else
++			rc = filemap_splice_read(in, ppos, pipe, len, flags);
++		up_read(&cinode->lock_sem);
++	} else {
++		rc = filemap_splice_read(in, ppos, pipe, len, flags);
++	}
++	netfs_end_io_read(inode);
++	return rc;
++}
++
+ static vm_fault_t cifs_page_mkwrite(struct vm_fault *vmf)
+ {
+ 	return netfs_page_mkwrite(vmf, NULL);
 -- 
 2.53.0
