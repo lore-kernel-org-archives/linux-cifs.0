@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455760;
-	b=ShImkWSWkmsRiW6t40xjuL6spinYLIfJ/Fp5YwVS2rLGa9Kqz8bnuUvk+uylCkzMyupK
-	 zrvIqKkYa0/eSr7V41T+9JhNOZd7O0L6pflgqFBeOuLFf7NgPBxYjzH05fdwomLJXLEEg
-	 D59u34Y5D48llS2eJDZ1NrEbPHNnGKxyJgajQS4RCiTxXTv5Lo3EOxMbB1g2CYV6JxHFk
-	 tRNjHlTZtJt/ZJoPJrOiHqh01f98pRHxvTYX5vLmcRLhb88iTkNVqCkgQOIZwYBPYHDdQ
-	 YKM3yAbAjHaxj5Ssj/8rTiMjY5jTolR/tQLQQPjAdTQxWQRmgCCG27wz+CqOF4V+ZNg==
+	t=1797455833;
+	b=I7V1K6AquBPO1pztdovCfgC3P1U8tYi6kSDQtGHsEFGxKCdJ0TxVoJjE286fh1lPNb58
+	 n2/m9pHWdBaZavgj1t3QOuil7we4R0E757165GWpbVr+D7T0HJESeFhBqRhGsjduPqEME
+	 bLlZFuf5zFPqd6uRDKOdM925nP2OGJkMD/0fXohYNK/EXTd9R94M1AWWTG4LcEaS3hNqN
+	 ddni5IChq+tNH7ZNXXnNmXU21e3bzgjP4HSdtE1YWnf5mHQAFNFjnDVI7SpmgFujrPxBn
+	 EttUNY1RSNdGtVqrVgYlE5H5jC6ZRmQTDKv8rUWF3NhyUza/DB5fgWoK9iSG8z3yKLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455833;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LXjmDOWhvut0uVU5lQNtjhptOff6vwzIzEdV8V/EOQU=;
-	b=oTbHjJK+z2OvyQ+gyGQV0lCyyVftE9TOEnPaL0O+5Othv4L+Y5vkI1AZwkClWhGsWm2D
-	 WwMT7jr8+2TlLQXM1iKe9x4RQONV/rZCbsYbg+hadDufFR3vZ0EJzffgvEaMHxLF/Qqrb
-	 jVyrUktCc2IZgXGiP6fqzp6ZGzEgxMXjLPaLyhitVrALJhiP7Ckd+SJo1wFZcGNkntHKR
-	 830Pw/Hb1P+99hNcxpjR7YY8PbqxhgpM0EoESggmGu5SU9UPO8dHnB37LAAd/EyA5g20W
-	 4/U1S+aFJxPq24Ve4Nug2rZFzaRmyUOmGtZ0AkmRS5X4EFoe9VS5Nlq62UKxfqIuCkQ==
+	bh=EqIhOxVLyNiZQdEUS+B8eLGaYoMEWbE6EUz+ME7+bYE=;
+	b=y09DwAFwC/2wpviaH+XImKbreBgCERf4yJcRPTIiulxkvfm64B7XGcKKc3ofV5NEZVFN
+	 OYySZRFAUPRwGx98iTCof5h/vn/2VjlPQwbT6Iop0PwV5c2u3AWeW/Z5WjXuHy5oYgZtE
+	 emJEgVfC52acZtu/h4CM6/WGgIyQDsx5BMzGmMcvjD2e9RDtDZh/3Dh6rcaVakFdbfLSt
+	 xTaMhY4CqRG9RbY8gTeDGRLs/mQoHzrXI6HpIm0RxyL+xKAFDld7SpZ3gPGrTslIf3wcL
+	 PKEx6dtJVMKmDh4d1+lNuV6eoP8VR5nDDM/vwmTmuFm4HA/Sul3QQxTbKlKksl3Vizg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7j47A0J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPL+eevS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02A1606A324
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 21:16:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF77606A321
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 21:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7j47A0J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84BDC1F00936;
-	Wed, 16 Dec 2026 21:16:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPL+eevS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2210E1F01565;
+	Wed, 16 Dec 2026 21:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455760;
-	bh=LXjmDOWhvut0uVU5lQNtjhptOff6vwzIzEdV8V/EOQU=;
+	s=k20260515; t=1797455833;
+	bh=EqIhOxVLyNiZQdEUS+B8eLGaYoMEWbE6EUz+ME7+bYE=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=X7j47A0JaEnjIV9o/2+FCdqv4PFGm2UlHBi1PGd4UFHNcLTdZmgP9jz25maq0o9PT
-	 LP7YxEgR2ZvXfy0CvfFyxlLgjS6L343gT+MLVxjUOE0wyaNOLhb9fERzfY2fnBDQ1B
-	 K8J1njWWBvvWv3lRlm59a5M12MQzjmLyu1UUfhAmmayeircosz2hAEBh5AA2Rgxu7F
-	 nPkbDvu8YklfK9ZOFaWX6t7dY6lzzN7SZFOsTkRHKA9WB9X26thcCz5cwEAOzcHPGS
-	 CLxSf4tF1RkusGv/5vblnLipcwp+BJ+QHfjfkm7cRAgVz3MzG8HDUu7skJewjtSF9r
-	 Enwpgz9a7SiGA==
-Message-ID: <sashiko-outbox-273918@kernel.org>
+	b=iPL+eevSkXx0LczbTDb8DajVt/BZmJjquMl28ho8VZoNmbBGduUcOlYAVwY5NiKuN
+	 TVe/7yP6VRpbDYkEdswnudDcSoVELCxbHwE49jEKkEbAuFci9EOw91muh3M1bOlZ8b
+	 Ay5fxctGVyhCwMYRO126tX06NfE2MkvtwGIkbQ6Rk0AnN55LevminFj92t0evyRdIN
+	 aVEcGvfdJEzQGZkjtzUfI429gZwpeLfofQHoU7/1EqKVpmZDLGRfghMOiihr1KcHAH
+	 K8zYeCuOzd/hqftgISPcgmE2UiXTJ+bEkLXHiQCVBYtwnOOklWe6OEnPiQF0DsSlEn
+	 1cKWjNTb5saEA==
+Message-ID: <sashiko-outbox-273924@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 10/24] smb: client: wait for pending mids instead of
- sleeping 46 seconds
+Subject: Re: [PATCH v9 16/24] smb: client: soft mounts only wait until a
+ reconnect attempt failed locally
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <d95b266b2fae89cb1a61dae5abdf53f8659bd885.1797453368.git.metze@samba.org>
+In-Reply-To: <41a87170aed17b429b854e3dc651dc9aec31702c.1797453368.git.metze@samba.org>
 References: <cover.1797453367.git.metze@samba.org>
- <d95b266b2fae89cb1a61dae5abdf53f8659bd885.1797453368.git.metze@samba.org>
+ <41a87170aed17b429b854e3dc651dc9aec31702c.1797453368.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,62 +60,63 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:16:00 +0000
+Date: Wed, 16 Dec 2026 21:17:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: unmarked tcpStatus stores race with lockless
-  READ_ONCE()
+- [Low] smb: client: cifs_reconnect_failed() spuriously wakes
+  hard-mount/IPC waiters
 --
 
-commit 0fa7fec2d4d2f7a2180981c3b0ac26e1342ac9b4
+commit 50108b287ce87e677fcbb1e18694471b4a6ee3ec
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: wait for pending mids instead of sleeping 46 seconds
+smb: client: soft mounts only wait until a reconnect attempt failed locally
 
-This commit replaces the fixed 46-second sleep in clean_demultiplex_info()
-with wait_event_timeout() on server->response_q, waking it when the last
-mid is removed from pending_mid_q while the server is exiting.
+This patch counts reconnect attempts that fail due to local errors in
+server->reconnect_local_failures and wakes server->response_q so that
+requests on soft mounts stop waiting instead of blocking for the full
+reconnect timeout.
 
-> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-> index ec8d43c26d08a..f680d634e7c0f 100644
-> --- a/fs/smb/client/transport.c
-> +++ b/fs/smb/client/transport.c
-> @@ -120,6 +120,42 @@ void __release_mid(struct TCP_Server_Info *server, s=
-truct mid_q_entry *midEntry)
+> diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+> index cd1248e1a3da4..a51fcf56d9559 100644
+> --- a/fs/smb/client/connect.c
+> +++ b/fs/smb/client/connect.c
 
 [ ... ]
 
-> +void
-> +cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
+> +static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool l=
+ocal)
 > +{
-> +	lockdep_assert_held(&server->mid_queue_lock);
+> +	if (!local)
+> +		return;
 > +
 > +	/*
-> +	 * clean_demultiplex_info() sets CifsExiting before it checks
-> +	 * pending_mid_q under mid_queue_lock, see
-> +	 * cifs_pending_mids_empty(), so either it sees the removal of
-> +	 * the mid, or we see CifsExiting here.
+> +	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
+> +	 * in the context of a request.
 > +	 */
-> +	if (READ_ONCE(server->tcpStatus) =3D=3D CifsExiting &&
-> +	    list_empty(&server->pending_mid_q))
-> +		wake_up_all(&server->response_q);
+> +	atomic_inc(&server->reconnect_local_failures);
+> +	wake_up_all(&server->response_q);
 > +}
 
 [Severity: Low]
-Can this READ_ONCE(server->tcpStatus) cause a data race with unmarked
-stores to server->tcpStatus?
+Can this wake all hard-mount and IPC waiters on server->response_q every 3
+seconds during a local outage, even when no soft-mount waiters exist?
 
-cifs_wake_up_mid_queue_empty_locked() runs under server->mid_queue_lock
-without holding server->srv_lock, while writers such as
-clean_demultiplex_info() and cifs_put_tcp_session() assign
-server->tcpStatus =3D CifsExiting as a plain store under server->srv_lock.
+Both smb2_reconnect() and cifs_reconnect_tcon() call
+cifs_wait_for_server_reconnect() before acquiring ses->session_mutex, so ma=
+ny
+tasks blocked on hard mounts or IPC shares can sleep on server->response_q =
+at
+once.
 
-Under CONFIG_KCSAN, a concurrent mid removal during teardown or reconnect
-triggers a data-race report, and plain stores do not prevent compiler
-store tearing.  Using WRITE_ONCE() for the server->tcpStatus stores in
-fs/smb/client/connect.c would pair them with this READ_ONCE().
+In reco_wait_done(), the reconnect_local_failures check requires !tcon->ret=
+ry
+&& !tcon->ipc, so every woken hard-mount or IPC waiter evaluates it to fals=
+e,
+contends on response_q.lock, and goes right back to sleep.  Tracking active
+soft-mount waiters or using a separate waitqueue would avoid these wakeups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797453367.gi=
-t.metze@samba.org?part=3D10
+t.metze@samba.org?part=3D16
