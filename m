@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395425;
-	b=iEJsRG8ODjaGYQdf3EohtsgYfOYBZL+5EKQZGqnT0IbeKEjHWXgYnpV4/8J4CKUQ69+1
-	 E+dxDQuS7be4yLbc9HaVsHKPrmtwerrN5yUwLw4g7MPt7snPipmT8UFSbKNx7K2i4SpNc
-	 AB1XrwQXv3M3knWCv+wyEDGL9DjJuXLFua9RfLYeNkQF6OHT8ciKDCd4awH+ZW7h/7qWt
-	 O3+5bem2SEnjpU0hfRU6G+0kO0jGJVqSmMsyqxSyLEH3sBxDpj3hDjLOLLRz6ZpfX4uRe
-	 l2c1McXL7in71vP26nVgJEkuv4zKzjtzC7lftdhLMOO3JFQGCQ6OBG9YJqwYW5st2Kg==
+	t=1797396045;
+	b=4PnvwDI81UGH9CteZ4wmCeqW06o2ev4HVRjcnPftadixuaw9U6wG7Ix37bv1Ch6cO2sy
+	 P/y/SS0FFtGhAEkKvchaLy7wnhDS4tM4mx0B15q7RjRy4BpcomNWDtS7FlhQmwQqdNAMT
+	 z62LmwGudZRu7t7FjNqL5y33CdHxkYmJbBFJPBBY7knIbNM13C2a4XWILlPEprAQ0fOQn
+	 /OfQ/Vd5D+7jQ26iIx4jJt4wC7t1MgEbsBI2E51Ux74by0aHNMui+rHeuPVVa6hB5D5UP
+	 1KzBxncmC4aNRmYR1Q7Ivh12okqdsQuawOJq4yYrx6c9WpYcVTpKARTb711gxdLuX3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396045;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0CRKzB3sxo9NgWy6mLvw1oGOo1qYUM/vMo96+gidb7U=;
-	b=tlKYEjuDv/zfaZw6GWuIZgk0Mqa4PoXtP6KWoC5F/8osF7CmLBbAYx1nLFOgJ5ZGreID
-	 lBerAw1tRy/M6LqQ7D555kWTihWyH2Jt9Zp9Sn4+8gWdNnwk5j3AUi0zXzhQmEpY/JKLB
-	 w+j/JNh56fIfHrneGLR6uJ+FZWAqmBo0f6BqK8g9OmAWP3g5pThcYQGaicWuX+OP42Rby
-	 N+guLjbboz4ooEmV3/rKDX5TUGN/WQ8lEU3eTmR4f6emvj3oQekfafuEJrxuleMde5v00
-	 1uKJw4nfkmxLiZXbTyOYBulUF7qCa+dbvBAIer3lMPp1Uo1DsEbwq2DANlZdNg3gUHA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=df2eWKVkzgxLX6GhrXDzy9jP6ciPqla9cgPRVOLel1o=;
+	b=vaAJ/iRfBNbzRLjGDN8lwCIjzP/YxAP02o5lX+D7p3OK+GAO3N/xG0vOGJkhLpx4g65q
+	 b/82/Kj+2X3KP/zSA0RFCDu5jKkvubVHlrcZpMGw6MsLX7kdAs6gGMTx8clIRSfVgf1+9
+	 W57JyEsJ/T4n8TuDjv+ncKN6E4aj5buEyDSlbGyxqpMpmw/u4ubPBmlZ5RCUtHVmLDP44
+	 1pH0C3oyPRGtqdMjET746Ao32Mur43fQfRwSf7NPJfv643GxI+UHGp3Kdc26gyXbdAbDi
+	 S/z8B9inXhsVa7C2LOl06FC0aOLWEMKkvpg4ibIocyvIE/+EdbBepHoSaZtODPkljRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IOGtvDb6;
-	arc=none smtp.remote-ip=91.218.175.77
-Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NbAyt3uU;
+	arc=none smtp.remote-ip=95.215.58.243
+Received: from mta1.migadu.com (out-243.mta1.migadu.com [95.215.58.243])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38147606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38147606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8710E606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8710E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IOGtvDb6
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NbAyt3uU
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ySUQTcVnzk9FZ4Aq66UeDPNQ1ggal6EkLs9uVcLFOJ4=;
- c=simple/simple; d=chenxiaosong.com;
+DKIM-Signature: a=rsa-sha256; bh=L8hrXupBbfS0ZeiAX6sV2w9NB6NlY7pu7CLDvtBH3AY=;
+ c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797395423; v=1; x=1798000223;
- b=IOGtvDb645/7Fw2IBXfS7wALSnFPVuIiTQVUmZajOJjvvRw1maVW7sYtL8Q/NDkdCmk309R0
- FSjCoVaQqt7riICYx1DDjzF7jNuhwve5593QF71Hrl+zM8eb+wGeFMj1zAIK0pCibfHu62sH44J
- KmgZLrewL5V7qEnzq4uK8xjFDensibdAVH1vVzK7XjqoJ4+zia+KMd69CIrcFozBmjl62DfIYg4
- V5nwEDh7Wk5LiuJuPvD+mlxgqZ9mTfh0VzXNJcefwfikm+69zj8Qn1uIu10wW1CHTuh9hV5pr1/
- lb4DSRKqIKh4+h5h3VlMaSR7RHz7Q48ZmRhtaJbeUsbEA==
+ t=1797396041; v=1; x=1798000841;
+ b=NbAyt3uUDK+a26XthAfBzZxxdxKFcCjYVc8AlaRnLsELTN8K+DHBA9FrPox5sFJbD+aUOYUU
+ zNTeQdk6+3P7s+eq8KowSs8vLW+65gDSX0HrqxlFUpfmFY4Tr7zdjdm21+tdnn24eYEIBKl7MDj
+ v9/ZkSbrr+hceXCeBIbtSIDY=
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9dc82c167c1cf5c4;
-	Wed, 16 Dec 2026 04:30:21 +0000
-X-Mizu-Trace-ID: 9dc82c167c1cf5c4
+Received: by smtp.migadu.com with ESMTPS id 0f39b1aee3575b7e;
+	Wed, 16 Dec 2026 04:40:40 +0000
+X-Mizu-Trace-ID: 0f39b1aee3575b7e
 X-Migadu-Flow: FLOW_OUT
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+From: ChenXiaoSong <chen.xiaosong@linux.dev>
 To: linkinjeon@kernel.org,
 	pc@manguebit.org,
 	ronniesahlberg@gmail.com,
@@ -63,12 +60,10 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	tanze@kylinos.cn,
 	chenxiaosong@chenxiaosong.com
-Subject: [RFC PATCH 07/29] ksmbd: prepare POSIX extension version negotiation
-Date: Wed, 16 Dec 2026 04:28:54 +0000
-Message-ID: <050196ce0667f63a9903fc4f86c4f90bebd64e04.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH RESEND 00/29] smb: support SMB3 POSIX v2 namespace-qualified EAs
+Date: Wed, 16 Dec 2026 04:40:05 +0000
+Message-ID: <cover.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
-References: <cover.1797337087.git.tanze@kylinos.cn>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -79,166 +74,214 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216042854.yVkDfFzefUCWxeg0gcTP5VMdUiRgdSCGnyh926wKP7I@z>
+Message-ID: <20261216044005.8-6cf0C_intn2qYqBRNTqazGSwj0P5T6PGNJoqGKhbI@z>
 
 From: Ze Tan <tanze@kylinos.cn>
 
-Replace conn->posix_ext_supported with a u8 posix_ext_version field and
-add decode_posix_ctxt() to parse the SMB2_POSIX_EXTENSIONS_AVAILABLE
-negotiate context as an array of 16-byte tags, rejecting empty or
-unaligned lengths while ignoring unknown tags.
+This RFC series implements SMB3 POSIX extensions v2 negotiation and
+namespace-qualified Extended Attributes (EAs) across fs/smb/common,
+ksmbd, and the Linux SMB client.
 
-Preserve the outer negotiation status in deassemble_neg_contexts() when
-decode_posix_ctxt() succeeds so an optional POSIX context cannot mask a
-missing mandatory preauth integrity context or later context error.
+Why RFC
+=======
 
-Keep negotiation limited to POSIX v1 until the server-side POSIX v2
-namespace-qualified EA handling is in place.
+This series is a follow-up to the earlier discussion on exposing
+non-user Linux xattr namespaces over SMB EAs [1]. Based on that
+feedback, instead of overloading legacy or unversioned EA naming with
+special-case namespace handling, this series implements the protocol
+approach proposed in SMB3 POSIX extensions MR !10 [2].
 
-Test this commit with an SMB 3.1.1 NEGOTIATE request containing
-the mandatory preauth context and one POSIX context. Offer an
-unknown 16-byte tag followed by v1 and expect a single v1 tag.
-Repeat with a 17-byte POSIX context payload and expect
-STATUS_INVALID_PARAMETER.
+It is posted as an RFC rather than for immediate merge because:
 
-Signed-off-by: Ze Tan <tanze@kylinos.cn>
----
- fs/smb/server/connection.c        |  2 +-
- fs/smb/server/connection.h        |  2 +-
- fs/smb/server/mgmt/user_session.c |  2 +-
- fs/smb/server/smb2pdu.c           | 46 ++++++++++++++++++++++++++-----
- 4 files changed, 42 insertions(+), 10 deletions(-)
+  1. The protocol specification in MR !10 [2] is still under review and
+     not yet finalized, including the proposed 16-byte POSIX v2 tag and
+     several edge-case semantics.
+  2. The series spans fs/smb/common, ksmbd, and fs/smb/client, and
+     temporarily bundles a few prerequisite/companion fixes needed for
+     end-to-end POSIX + idsfromsid testing (such as xfstests
+     generic/093). We would like feedback on both the protocol behavior
+     and how maintainers prefer to split the series for submission.
 
-diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
-index 9c54acf5e6b9..818c98e96212 100644
---- a/fs/smb/server/connection.c
-+++ b/fs/smb/server/connection.c
-@@ -82,7 +82,7 @@ static void proc_show_conn_features(struct seq_file *m,
- 			       "compress");
- 	proc_show_conn_feature(m, &separator, conn->rdma_transform_ids,
- 			       "rdma-transform");
--	proc_show_conn_feature(m, &separator, conn->posix_ext_supported, "posix");
-+	proc_show_conn_feature(m, &separator, conn->posix_ext_version, "posix");
- 	if (!separator)
- 		seq_puts(m, "none");
- }
-diff --git a/fs/smb/server/connection.h b/fs/smb/server/connection.h
-index 891612382d0f..8b8ad704c30c 100644
---- a/fs/smb/server/connection.h
-+++ b/fs/smb/server/connection.h
-@@ -148,7 +148,7 @@ struct ksmbd_conn {
- 	/* Bitmap indexed by SMB2_RDMA_TRANSFORM_* IDs. */
- 	unsigned long			rdma_transform_ids;
- 	bool				rdma_transform_negotiated;
--	bool				posix_ext_supported;
-+	u8				posix_ext_version;
- 	bool				signing_negotiated;
- 	__le16				signing_algorithm;
- 	bool				binding;
-diff --git a/fs/smb/server/mgmt/user_session.c b/fs/smb/server/mgmt/user_session.c
-index 4146d00e89a3..73ac5307375e 100644
---- a/fs/smb/server/mgmt/user_session.c
-+++ b/fs/smb/server/mgmt/user_session.c
-@@ -166,7 +166,7 @@ static int show_proc_session(struct seq_file *m, void *v)
- 				chan->conn->vals->req_capabilities);
- 		seq_putc(m, '\n');
- 		seq_printf(m, "posix_extensions:\t%s\n",
--			   chan->conn->posix_ext_supported ? "yes" : "no");
-+			   chan->conn->posix_ext_version ? "yes" : "no");
- 
- 		if (sess->sign) {
- 			unsigned int algorithm =
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 6c7de51fa774..0931a6cc9cb8 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1677,7 +1677,8 @@ static void build_posix_ctxt(struct smb2_posix_neg_context *pneg_ctxt)
- {
- 	pneg_ctxt->ContextType = SMB2_POSIX_EXTENSIONS_AVAILABLE;
- 	pneg_ctxt->DataLength = cpu_to_le16(POSIX_CTXT_DATA_LEN);
--	memcpy(pneg_ctxt->Name, SMB2_CREATE_TAG_POSIX, POSIX_CTXT_DATA_LEN);
-+	pneg_ctxt->Reserved = 0;
-+	memcpy(pneg_ctxt->Name, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN);
- }
- 
- static unsigned int assemble_neg_contexts(struct ksmbd_conn *conn,
-@@ -1732,7 +1733,7 @@ static unsigned int assemble_neg_contexts(struct ksmbd_conn *conn,
- 		neg_ctxt_cnt++;
- 	}
- 
--	if (conn->posix_ext_supported) {
-+	if (conn->posix_ext_version) {
- 		ctxt_size = round_up(ctxt_size, 8);
- 		ksmbd_debug(SMB,
- 			    "assemble SMB2_POSIX_EXTENSIONS_AVAILABLE context\n");
-@@ -1969,6 +1970,33 @@ static __le32 decode_rdma_ctx(struct ksmbd_conn *conn,
- 		if (id == SMB2_RDMA_TRANSFORM_ENCRYPTION)
- 			conn->rdma_transform_ids |= BIT(id);
- 	}
-+
-+	return STATUS_SUCCESS;
-+}
-+
-+static __le32 decode_posix_ctxt(struct ksmbd_conn *conn,
-+				const struct smb2_neg_context *pctx)
-+{
-+	unsigned int len = le16_to_cpu(pctx->DataLength);
-+	unsigned int i;
-+
-+	conn->posix_ext_version = 0;
-+	if (!len || len % SMB2_POSIX_TAG_LEN)
-+		return STATUS_INVALID_PARAMETER;
-+
-+	for (i = 0; i < len; i += SMB2_POSIX_TAG_LEN) {
-+		const u8 *tag = (const u8 *)pctx + sizeof(*pctx) + i;
-+
-+		if (!memcmp(tag, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN)) {
-+			conn->posix_ext_version = SMB2_POSIX_VERSION_1;
-+			break;
-+		}
-+	}
-+
-+	if (conn->posix_ext_version)
-+		ksmbd_debug(SMB, "negotiated POSIX extension version %u\n",
-+			    conn->posix_ext_version);
-+
- 	return STATUS_SUCCESS;
- }
- 
-@@ -2056,16 +2084,20 @@ static __le32 deassemble_neg_contexts(struct ksmbd_conn *conn,
- 			if (status != STATUS_SUCCESS)
- 				break;
- 		} else if (pctx->ContextType == SMB2_POSIX_EXTENSIONS_AVAILABLE) {
-+			__le32 rc_status;
-+
- 			ksmbd_debug(SMB,
- 				    "deassemble SMB2_POSIX_EXTENSIONS_AVAILABLE context\n");
--			if (posix_ctxt_seen || clen != POSIX_CTXT_DATA_LEN) {
-+			if (posix_ctxt_seen) {
- 				status = STATUS_INVALID_PARAMETER;
- 				break;
- 			}
- 			posix_ctxt_seen = true;
--			if (!memcmp((char *)pctx + sizeof(*pctx),
--				    SMB2_CREATE_TAG_POSIX, POSIX_CTXT_DATA_LEN))
--				conn->posix_ext_supported = true;
-+			rc_status = decode_posix_ctxt(conn, pctx);
-+			if (rc_status != STATUS_SUCCESS) {
-+				status = rc_status;
-+				break;
-+			}
- 		} else if (pctx->ContextType == SMB2_SIGNING_CAPABILITIES) {
- 			ksmbd_debug(SMB,
- 				    "deassemble SMB2_SIGNING_CAPABILITIES context\n");
-@@ -3309,7 +3341,7 @@ int smb2_tree_connect(struct ksmbd_work *work)
- 	}
- 
- 	status.tree_conn->maximal_access = le32_to_cpu(rsp->MaximalAccess);
--	if (conn->posix_ext_supported)
-+	if (conn->posix_ext_version)
- 		status.tree_conn->posix_extensions = true;
- 
- 	down_write(&sess->tree_conns_lock);
+Background
+==========
+
+Under legacy SMB and SMB3 POSIX v1 [3], wire EA names are unqualified
+and mapped solely into the Linux "user." namespace. That prevents
+passing native "trusted.*" or "security.*" xattrs (such as
+"security.capability") without prefix mangling or client/server
+ambiguity.
+
+Following MR !10 [2], when both client and server negotiate SMB3 POSIX
+extensions v2 during SMB 3.1.1 NEGOTIATE, EA operations on POSIX opens
+carry full, case-sensitive, namespace-qualified Linux xattr names over
+the wire (e.g. "user.foo", "trusted.bar", "security.capability").
+Non-POSIX and POSIX v1 opens keep their existing "user."-only behavior.
+
+Base Tree
+=========
+
+To allow end-to-end testing between the Linux SMB client and ksmbd in a
+single RFC series, these patches are based on a merge of:
+
+  - cifs-next: commit 46468e30a3c0
+    ("smb: client: apply traditional oplock breaks on SMB3 connections")
+  - ksmbd-for-next: commit 9d42f13410d5
+    ("smb: smbdirect: reject impossible RDMA credit requests")
+
+Series Organization
+===================
+
+  Patch 01:
+    Shared protocol definitions for SMB3 POSIX v1/v2 version tags in
+    fs/smb/common/smb2pdu.h while keeping SMB2_CREATE_TAG_POSIX on v1.
+
+  Patches 02-06, 08, 11, 13:
+    ksmbd EA refactoring and pre-existing bug fixes (mapping helpers,
+    exact-length matching, empty/disappearing EAs, bounded debug
+    output, EA list entry bounds checks, zero-length size-probe
+    handling, and single-record response encoding with proper
+    STATUS_BUFFER_TOO_SMALL / STATUS_BUFFER_OVERFLOW handling).
+
+  Patches 07, 09-10, 12, 14-17:
+    ksmbd POSIX v2 negotiation and namespace-qualified EA support:
+    multi-tag NEGOTIATE parsing, scoped user credentials for EA
+    mutations and queries/enumeration so non-root SMB users cannot
+    bypass VFS capability checks, namespace/UTF-8 validation, direct
+    named EA lookup, filtering of ksmbd private xattrs and POSIX/XFS
+    ACL xattrs, upfront EA list validation for CREATE and SET_INFO, and
+    finally advertising POSIX v2 once all checks are in place.
+
+  Patches 18-20:
+    ksmbd security descriptor permission enforcement and Unix
+    well-known SID support (S-1-22-1/2-* and S-1-5-88-1/2-*), plus
+    skipping the zero-mask deny ACE marker for S-1-5-88-3-4095. These
+    are independent of the POSIX v2 EA wire format, included here so
+    POSIX + idsfromsid end-to-end tests work out of the box, and can be
+    split into a separate patchset.
+
+  Patches 21-28:
+    SMB client POSIX v2 negotiation and namespace-qualified EA support:
+    reusing inode lease keys for temporary EA opens and listxattr (with
+    a single no-lease retry on hard links), dual-tag negotiation with a
+    single-v1-tag reconnect fallback for older ksmbd servers that
+    reject 32-byte POSIX negotiate contexts, avoiding batch oplocks on
+    POSIX v2 data-writing opens when leases are unavailable to prevent
+    killpriv reentrant EA self-deadlocks, sending/parsing/validating
+    namespace-qualified EAs with local caller visibility checks,
+    rejecting values > U16_MAX and empty non-delete sets, and direct
+    named EA queries on POSIX v2.
+
+  Patch 29:
+    SMB client fix to query POSIX inode info using the open FID from
+    OPEN/CREATE (including O_TMPFILE) instead of re-querying by path.
+    Like patches 18-20, this is independent of POSIX v2 EA and can be
+    submitted separately.
+
+Open Questions & Known Limitations
+==================================
+
+Feedback is especially welcome on the following points:
+
+  1. POSIX v2 tag & compatibility fallback:
+     - Is the 16-byte tag proposed in MR !10
+       (610677E9-43EA-4C26-B519-E975782C3ADC) expected to remain
+       unchanged?
+     - Older ksmbd servers require an exact 16-byte POSIX negotiate
+       context and return STATUS_INVALID_PARAMETER for a two-tag offer.
+       Is the client reconnect-and-retry-v1 approach acceptable? (Note:
+       transport wake-up during reconnect fallback has not yet been
+       verified on SMB Direct / RDMA.)
+
+  2. Empty EA values vs. deletion:
+     In MS-FSCC FileFullEaInformation, EaValueLength == 0 deletes an
+     EA. To prevent Linux setxattr(name, "", 0) from silently deleting
+     an existing xattr, the client currently rejects empty non-delete
+     sets with -EOPNOTSUPP. Should POSIX v2 keep this limitation?
+
+  3. Remaining MR !10 / implementation edge cases for follow-up:
+     - ksmbd named POSIX v2 queries currently handle only the first
+       FILE_GET_EA_INFORMATION entry in the input list.
+     - ksmbd v2 enumeration currently skips backing xattr names that
+       cannot be represented on the wire rather than failing with
+       STATUS_INVALID_EA_NAME.
+     - Conditional XATTR_CREATE / XATTR_REPLACE flags are not yet
+       enforced atomically on the new POSIX v2 xattr path.
+     - Patch 18 still needs merging semantics for partial SD updates
+       when KSMBD_SHARE_FLAG_ACL_XATTR is enabled.
+
+  4. Series split:
+     Should the independent fixes (pre-existing ksmbd EA bug fixes,
+     patches 18-20, and patch 29) be split out as regular non-RFC
+     patches first, leaving only the POSIX v2 protocol work in this
+     series?
+
+
+References
+==========
+
+[1] https://lore.kernel.org/all/8356a15c-5ad7-4f98-a8fd-01d6aa4e2dec@samba.org/
+[2] https://gitlab.com/smb3-posix-extensions/smb3-posix-extensions/-/merge_requests/10
+[3] https://smb3posix.org/spec/latest/smb3_posix_extensions.html
+
+Ze Tan (29):
+  smb: common: define SMB3 POSIX extension version tags
+  ksmbd: extract SMB EA backing xattr name mapping
+  ksmbd: extract SMB EA response name handling
+  ksmbd: match SMB2 EA names by exact length
+  ksmbd: handle empty and disappearing EAs
+  ksmbd: bound SMB2 EA name debug output
+  ksmbd: prepare POSIX extension version negotiation
+  ksmbd: validate SMB2 EA list entry boundaries
+  ksmbd: restrict credentials for EA mutations
+  ksmbd: set namespace-qualified EAs
+  ksmbd: fetch xattr data after a zero-length size probe
+  ksmbd: restrict credentials for EA queries
+  ksmbd: factor single EA response encoding
+  ksmbd: query namespace-qualified EAs
+  ksmbd: exclude ACL xattrs from SMB2 EA queries and sets
+  ksmbd: validate EA lists before CREATE and SET_INFO
+  ksmbd: advertise POSIX extension v2
+  ksmbd: enforce SD permissions before modifying ACLs
+  ksmbd: support Unix well-known SIDs in sid_to_id()
+  ksmbd: skip zero-mask deny ACEs for the NFS mode SID
+  smb: client: reuse inode leases for EA opens
+  smb: client: negotiate POSIX extension versions
+  smb: client: reuse inode leases when listing EAs
+  smb: client: avoid batch oplocks for reentrant POSIX EAs
+  smb: client: send namespace-qualified EAs
+  smb: client: reject EA values that cannot be sent
+  smb: client: parse namespace-qualified EAs
+  smb: client: query named POSIX v2 EAs directly
+  smb: client: query POSIX inode info by open file ID
+
+ fs/smb/client/cifs_debug.c        |   4 +-
+ fs/smb/client/cifsfs.h            |   1 +
+ fs/smb/client/cifsglob.h          |   8 +-
+ fs/smb/client/cifssmb.c           |   6 +-
+ fs/smb/client/connect.c           |  18 +-
+ fs/smb/client/dir.c               |  21 +-
+ fs/smb/client/file.c              |  39 +-
+ fs/smb/client/inode.c             |   4 +-
+ fs/smb/client/smb1ops.c           |   6 +-
+ fs/smb/client/smb1proto.h         |   5 +-
+ fs/smb/client/smb2file.c          |  20 ++
+ fs/smb/client/smb2inode.c         |  63 ++--
+ fs/smb/client/smb2ops.c           | 135 +++++--
+ fs/smb/client/smb2pdu.c           | 153 +++++---
+ fs/smb/client/smb2pdu.h           |  10 +
+ fs/smb/client/smb2proto.h         |  12 +-
+ fs/smb/client/xattr.c             | 123 ++++++-
+ fs/smb/common/smb2pdu.h           |  13 +-
+ fs/smb/server/connection.c        |   2 +-
+ fs/smb/server/connection.h        |   2 +-
+ fs/smb/server/mgmt/user_session.c |   2 +-
+ fs/smb/server/smb2pdu.c           | 575 ++++++++++++++++++++++--------
+ fs/smb/server/smbacl.c            |  88 +++--
+ fs/smb/server/smbacl.h            |   3 +-
+ fs/smb/server/vfs.c               |   4 +-
+ fs/smb/server/xattr.h             |  14 +
+ 26 files changed, 995 insertions(+), 336 deletions(-)
+
 -- 
 2.43.0
 
