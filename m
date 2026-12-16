@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396102;
-	b=HHHuqQT1fy6IfV+eeesgqvqee9yYtgUZb4hDQpVueXgjHEzM5WSbg8VBWDll6yRktoHj
-	 MJ5FkMMwX6hFbvaVxliwK9Ys0Kj/ofAgU15tydzX9OSgZrlx0BISsGrmpik9GNz0gS7i0
-	 9fQ0l6MSxU78FSnGKyfxCgFYwO8ijeqY+e2hC4PIMt8KT1t/Ssp2RT1R1X6g0KMS2P0l5
-	 AgutACiMJP15mQAK9QbwgUwxODbSjcRGXKHNd6gn8WAmIRao0hfJSq0jwPC8ij9Im4Yzm
-	 t2HQIg6GkP3mAAHSK5IgMEjnJY27/Iqp4fpia5jr4iHVwsvkfqk1Esyh+dYaIiokF0g==
+	t=1797396106;
+	b=hO9XzjfVDk7TxexC2zhFSFWD8EfaH+wvKR4XWHLGvDNWUaYaecCAb4ctQ7FHTFV97g0W
+	 A/3DUnQg3jwOYRGojJj0QerNZGwvxQMf6v6lHKaEaoL6QYid+ZPOE97tVaVqVc3kB1HoV
+	 oKQFiqnH0FVGp6Y/igGD1p7TNbAazo4RCR+4tNwqSaeLE/mdSKiqGa7/A5IvyUF6dFpij
+	 TyihuKD+QzmFyOnGK4WnUODQeyjp/TSpfrlZ6feV8YBYrxPpUOLb90hBnOvO/NExqeP7L
+	 t7E3FkNuQ1LGlhOHNE05q8fGhC0qf2egWlG8ITZPPlPlASIJEuv3YDh2IAW+9UTzxgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396106;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qV5Sc3tYKjM0iwme+CmnRwE1yIJ7rdw7pbt7jJXsRHo=;
-	b=eOf4Z9tgUegVDZhj1h1JQeihQBa1H0GGh1cJuNQ10i2gdjH6LE7DqLLGBsLh/tOIjD+w
-	 K1n1H768/ylTmncUR40chjBhLkth7Kve0NEjpLcC3MGziQfhnggbFIAwSyqO5O0j3g61G
-	 GUvmikfzPm3qGrmzjRTQhLoIkkun4Yc4tfBQAWmvSI0HjNdCUbZ9rMUzO7momS2Q1/2V3
-	 LVAZGEcfyEd6Qn/MMd1d3p8VsiRs/sDTDfTbeUNRpSEUWnmjL10H+LarOuQCmZ5qMvlu+
-	 JcPTYXqzaA6Ix7neDJviszySAn/AzP+N+BnT8AmafWG6PDNJysf3gGJxOFgQS9OhH5A==
+	bh=AZvtLoOvWrzQm75PkFSU0+pyddpJABLquBnLak6QG4I=;
+	b=4ptZNxo2YERO/GWrpTEXx/SaPFnFRM6Gv/HGuuMGWB4zos/TTo6363uX+ljjRQkI2LEe
+	 yey4jhBvB8xcx3Q2JFcSVwPnntppy1ADoPO64qnTEr4siDTMIc1fLRp1MyG9WhMTnuywL
+	 MDULlkwj3mbc2v9zDtlRR0lSeDF6Pt1ImRw1Z4hTg6Itue1qEj8GVx2+EndBqJ9PjAVWn
+	 GhXkglDpCFXNdTPhsHC9u9cO8myF6IlSFcMr0cPE/AaSa/HAGm0z9czlRuFUDwMb0FV/4
+	 s8vDfro6GncYtgoxRrQ038VJefeEjSwk6L9Cr2kIHw0KtcRrvbOBac2TFKJMTJs4xZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i6GolT14;
-	arc=none smtp.remote-ip=95.215.58.53
-Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="MSn/eoUb";
+	arc=none smtp.remote-ip=95.215.58.58
+Received: from mta1.migadu.com (out-58.mta1.migadu.com [95.215.58.58])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E5D606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E5D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83055606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83055606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i6GolT14
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MSn/eoUb
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Vmg1Ozt8FGWx0EsNJBGK9xdrwBl8z/M9YMWPO4bBiaM=;
+DKIM-Signature: a=rsa-sha256; bh=YmXhrCswo5ulkv60Ix4+U0Uqxo0mHF/rzMU4q7UwWmA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797396099; v=1; x=1798000899;
- b=i6GolT146bJUJ+Ijc2oHSxw+cNn1XI5BaJ7NAXjExIKSeEQy6+/uMNLMDVGSKljH+1nSW+r3
- yQEge/LLWJlhbMboF2r/Np0TgKY6Vm0rTba49mBugYWXnmoFhgQvtUMVpMAhNh8IxsioVzlJ2/B
- vfBjxBqyHParCsykz7ZaqB40=
+ t=1797396103; v=1; x=1798000903;
+ b=MSn/eoUbVUn7Iuj+mBxPCB60pHlth0wb0RcCtsRIeA87HqGTeOqcniy+pHEJZvD+eNu8H07h
+ mm/SYk8W/93D3eqb22ORANpO4CkDmRQ2BJ97Y4FheWEDN7tULXBYjYZ0z4yENlHamEeEpu+ZAMi
+ Hyi2bWSBe8W5gZG6tVqRQTlc=
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fa4c9baf840d3ae2;
-	Wed, 16 Dec 2026 04:41:39 +0000
-X-Mizu-Trace-ID: fa4c9baf840d3ae2
+Received: by smtp.migadu.com with ESMTPS id d77e0403f32886a1;
+	Wed, 16 Dec 2026 04:41:43 +0000
+X-Mizu-Trace-ID: d77e0403f32886a1
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chen.xiaosong@linux.dev>
 To: linkinjeon@kernel.org,
@@ -61,9 +61,9 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	tanze@kylinos.cn,
 	chenxiaosong@chenxiaosong.com
-Subject: [RFC PATCH RESEND 16/29] ksmbd: validate EA lists before CREATE and SET_INFO
-Date: Wed, 16 Dec 2026 04:40:21 +0000
-Message-ID: <cf9811cee22617fd667de0f71578f30e7985cbf4.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH RESEND 17/29] ksmbd: advertise POSIX extension v2
+Date: Wed, 16 Dec 2026 04:40:22 +0000
+Message-ID: <a4009c75e77032e64fb36aa6957fa4c57b0dcde7.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -77,130 +77,75 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216044021.Juni27TNYOKKY81avyVDQiyprL6udVceGE642svSEpU@z>
+Message-ID: <20261216044022.F8BcjlmDKEBWRlw-62Phqsf1xpH2cDdM0pZE9qc3kvE@z>
 
 From: Ze Tan <tanze@kylinos.cn>
 
-Check the entire list before creating an object or changing the first
-EA in a multi-entry SET_INFO request. A malformed or prohibited later
-entry must fail before any earlier entry has been applied.
+Now that namespace-qualified EA sets, queries, enumeration, and ACL
+xattr exclusions are in place, recognize SMB2_POSIX_TAG_V2 as the
+preferred version in decode_posix_ctxt() and return the negotiated tag
+in build_posix_ctxt().
 
-With the full series, send two EAs on a POSIX v2 handle. Put
-user.first before system.posix_acl_access in the list.
-
-For CREATE with an ExtA context, expect STATUS_NOT_SUPPORTED and
-no new file. For SET_INFO on an existing file, expect the same
-status and verify that user.first retains its previous value.
+Send separate SMB 3.1.1 NEGOTIATE requests on fresh connections.
+Offer v1 alone, then v1 and v2 together in either order. Check
+the POSIX response context for one 16-byte tag, v1 for the first
+request and v2 for both two-tag requests.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/server/smb2pdu.c | 47 +++++++++++++++++++++++++++++------------
- 1 file changed, 34 insertions(+), 13 deletions(-)
+ fs/smb/server/smb2pdu.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index ea189f60bec4..8ba7359f0688 100644
+index 8ba7359f0688..e9f2fe7efe13 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -3882,7 +3882,7 @@ DEFINE_FREE(ksmbd_ea_creds, const struct cred *, ksmbd_ea_revert_creds(_T));
-  * @work:	SMB work for setting the response status
-  * @eabuf:	set info command buffer
-  * @buf_len:	set info command buffer length
-- * @path:	dentry path for get ea
-+ * @path:	dentry path, or NULL to validate the EA list
-  * @get_write:	get write access to a mount
-  * @namespaced:	the wire name includes the xattr namespace
-  *
-@@ -3895,14 +3895,16 @@ static int smb2_set_ea(struct ksmbd_work *work, struct smb2_ea_info *eabuf,
- 	struct smb2_hdr *rsp_hdr = work->next_smb2_rcv_hdr_off ?
- 		ksmbd_resp_buf_next(work) : smb_get_msg(work->response_buf);
- 	const struct cred *saved __free(ksmbd_ea_creds) = NULL;
--	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
-+	const struct mnt_idmap *idmap = path ? mnt_idmap(path->mnt) : NULL;
- 	char *attr_name = NULL, *value;
- 	int rc = 0, attr_name_len;
- 	unsigned int next;
+@@ -1674,12 +1674,16 @@ static void build_sign_cap_ctxt(struct smb2_signing_capabilities *pneg_ctxt,
+ 	pneg_ctxt->SigningAlgorithms[0] = sign_algo;
+ }
  
--	saved = ksmbd_ea_override_creds();
--	if (IS_ERR(saved))
--		return PTR_ERR(saved);
-+	if (path) {
-+		saved = ksmbd_ea_override_creds();
-+		if (IS_ERR(saved))
-+			return PTR_ERR(saved);
-+	}
+-static void build_posix_ctxt(struct smb2_posix_neg_context *pneg_ctxt)
++static void build_posix_ctxt(struct smb2_posix_neg_context *pneg_ctxt,
++			     u8 version)
+ {
++	const char *tag = version == SMB2_POSIX_VERSION_2 ?
++		SMB2_POSIX_TAG_V2 : SMB2_POSIX_TAG_V1;
++
+ 	pneg_ctxt->ContextType = SMB2_POSIX_EXTENSIONS_AVAILABLE;
+ 	pneg_ctxt->DataLength = cpu_to_le16(POSIX_CTXT_DATA_LEN);
+ 	pneg_ctxt->Reserved = 0;
+-	memcpy(pneg_ctxt->Name, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN);
++	memcpy(pneg_ctxt->Name, tag, SMB2_POSIX_TAG_LEN);
+ }
  
- 	attr_name = kmalloc(XATTR_NAME_MAX + 1, KSMBD_DEFAULT_GFP);
- 	if (!attr_name)
-@@ -3972,6 +3974,9 @@ static int smb2_set_ea(struct ksmbd_work *work, struct smb2_ea_info *eabuf,
+ static unsigned int assemble_neg_contexts(struct ksmbd_conn *conn,
+@@ -1739,7 +1743,8 @@ static unsigned int assemble_neg_contexts(struct ksmbd_conn *conn,
+ 		ksmbd_debug(SMB,
+ 			    "assemble SMB2_POSIX_EXTENSIONS_AVAILABLE context\n");
+ 		build_posix_ctxt((struct smb2_posix_neg_context *)
+-				 (pneg_ctxt + ctxt_size));
++				 (pneg_ctxt + ctxt_size),
++				 conn->posix_ext_version);
+ 		neg_ctxt_cnt++;
+ 		ctxt_size += sizeof(struct smb2_posix_neg_context);
+ 	}
+@@ -1988,10 +1993,14 @@ static __le32 decode_posix_ctxt(struct ksmbd_conn *conn,
+ 	for (i = 0; i < len; i += SMB2_POSIX_TAG_LEN) {
+ 		const u8 *tag = (const u8 *)pctx + sizeof(*pctx) + i;
+ 
+-		if (!memcmp(tag, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN)) {
+-			conn->posix_ext_version = SMB2_POSIX_VERSION_1;
++		if (!memcmp(tag, SMB2_POSIX_TAG_V2, SMB2_POSIX_TAG_LEN)) {
++			conn->posix_ext_version = SMB2_POSIX_VERSION_2;
  			break;
  		}
- 
-+		if (!path)
-+			goto next;
 +
- 		value = (char *)&eabuf->name + eabuf->EaNameLength + 1;
- 
- 		if (!eabuf->EaValueLength) {
-@@ -5500,6 +5505,17 @@ int smb2_open(struct ksmbd_work *work)
- 
- 	/*create file if not present */
- 	if (!file_present) {
-+		bool namespaced = posix_ctxt &&
-+			conn->posix_ext_version >= SMB2_POSIX_VERSION_2;
-+
-+		if (ea_ctx) {
-+			rc = smb2_set_ea(work, smb2_context_data(ea_ctx),
-+					 le32_to_cpu(ea_ctx->DataLength),
-+					 NULL, false, namespaced);
-+			if (rc)
-+				goto err_out;
-+		}
-+
- 		rc = smb2_creat(work, &path, name, open_flags,
- 				posix_ctxt ? posix_mode : (umode_t)-1,
- 				req->CreateOptions & FILE_DIRECTORY_FILE_LE);
-@@ -5514,9 +5530,6 @@ int smb2_open(struct ksmbd_work *work)
- 		created = true;
- 		idmap = mnt_idmap(path.mnt);
- 		if (ea_ctx) {
--			bool namespaced = posix_ctxt &&
--				conn->posix_ext_version >= SMB2_POSIX_VERSION_2;
--
- 			rc = smb2_set_ea(work, smb2_context_data(ea_ctx),
- 					 le32_to_cpu(ea_ctx->DataLength),
- 					 &path, true, namespaced);
-@@ -9905,6 +9918,11 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
++		if (!conn->posix_ext_version &&
++		    !memcmp(tag, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN))
++			conn->posix_ext_version = SMB2_POSIX_VERSION_1;
  	}
- 	case FILE_FULL_EA_INFORMATION:
- 	{
-+		struct smb2_ea_info *ea = (struct smb2_ea_info *)buffer;
-+		bool namespaced = fp->is_posix_ctxt &&
-+			work->conn->posix_ext_version >= SMB2_POSIX_VERSION_2;
-+		int rc;
-+
- 		if (!(fp->daccess & FILE_WRITE_EA_LE)) {
- 			pr_err("Not permitted to write ext  attr: 0x%x\n",
- 			       le32_to_cpu(fp->daccess));
-@@ -9914,11 +9932,14 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		if (buf_len < sizeof(struct smb2_ea_info))
- 			return -EMSGSIZE;
  
--		return smb2_set_ea(work, (struct smb2_ea_info *)buffer,
--				   buf_len, &fp->filp->f_path, true,
--				   fp->is_posix_ctxt &&
--				   work->conn->posix_ext_version >=
--					SMB2_POSIX_VERSION_2);
-+		if (ea->NextEntryOffset) {
-+			rc = smb2_set_ea(work, ea, buf_len, NULL, false, namespaced);
-+			if (rc)
-+				return rc;
-+		}
-+
-+		return smb2_set_ea(work, ea, buf_len, &fp->filp->f_path, true,
-+				   namespaced);
- 	}
- 	case FILE_POSITION_INFORMATION:
- 	{
+ 	if (conn->posix_ext_version)
 -- 
 2.43.0
 
