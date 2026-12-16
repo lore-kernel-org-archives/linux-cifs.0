@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385747;
-	b=Co4ozY5TroWgpSBdvxqLi5LtmmjLfWCiaHkw7OT0Mr4NuGUB3I9L4O6URLCyMMJGapw/
-	 VxmQG/RUN+ZaUnP80svaELSpbVY1g52Z/Tue1GN/p6ydSv0GkKyW+icvAWN2O+zZZucQ+
-	 i7a+Db975UTbMfO5HQWZY/yj6oadsqAPqvzhguMhW2NHfyyj590+pCFp9HiaXqUU619dt
-	 AnW44F2zak3Y5lUke2EoCezw5eTYFsp0+FY5aDDlPBvidW4JqH6n4aKVGr+0YPBjhlzHd
-	 tffWx/cfTpZoGi05+hpyZIcuZ8I9XKsfMu16wMfVQY9ynIKUDBl/JlBdDGD0NL3ZROg==
+	t=1797387164;
+	b=eKmCL+T6Ltklz3uKz7VLbgK/JiTw/SBd3jOYfo0B7YES6oOz50p8rr8XJb9OXxqtQRH7
+	 bOgjSMjv7zXEMljOtvsj2rSZvQEB7/ZKfpbRQwjv4Cfqx7f4cC2zlN+edLwm4q9zWF3ri
+	 AvDaAx5bskCJyxKBjmrAwjn3XfXm5ssLdA+Y8CxBI7XP5JKZ593EWw2HY53TguEyS+bdc
+	 kd/673deFcJqPArH5lxIJd5Fc/MxWkbAZs0nVvZcFMBGp4WGUlE+UVbwCqgbgaTs3O5Mh
+	 X+SJ3ayT/RFGAOpF9j2EmK/nZ4Xf1QIZnF8pvztJ+4CwooPxqqfxaNxVZ+mrKXGTjUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387164;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mlBZd2fojFgtoXwQu1Mdrg6ZgZvsv6TQJUdis9EaePo=;
-	b=QBVGslt8kKlhvlDRN2BVo5fcdBG/llGX9Q9M1bqvwExLcgcOIt6frGSqN02WdlKnRD3+
-	 qDWhC9a7w3eeNRXXKDFB0tyG9v87XKcsiPHTjHr984qA+HWoffhcpDHdqF+P+pSEfKvV9
-	 ChAvyI8GpQZA2qqhrQZ9uW6O+pUjpe1zx5wyO9+CWhwnUWeKcATCoyTJ+oOS8HtZEXTve
-	 hZQExiZEzN2dbERUkriN5zdxa5s1HX3C2pSjvzYQRIAfErbwrTJ4tjmqlfy6yXFDKCb35
-	 ozmbzXxBvluNGgaXQXT8D1u3NnOHE1vC8p7PE5trV5UzWewsGmj/9r+8O5r5UhSiGRQ==
+	bh=uyk/AHcztOxdLtpaTgxefChiOcA1XprIOV3zKeQyOT8=;
+	b=1ks+aXZ92C9QuS2OVMCEholgFCUXBNmGaFBAJu+dcnMArbjCrX15aaqLqOyp5Y4ITfMj
+	 nUtKhlJcfh/fyLPXwX9LoWJyDdDE9HdheiomAW5WMYQBJ/PDv7pzgZxKpzy6iiV8edJRU
+	 /V1TOmK62cfPiJ3M7wqIFfnlTncU+qWn11LuIM5dWozbycxBaKqhzMQcIVJdWyBUjGlzM
+	 AllJnGZWol7H12ejl1o4VbcIUocsay0DLABCpYczHGV5gGM8QFcSd4Oe0jMnbzerbE7mV
+	 xayZ0JUAY38dSRBprCrke27zpTEsJfC5wdweIQOx6EUvcjig8gqCt2iKrc+IfI9LVzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcMfFsnk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRKS+Wyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FDA606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 01:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A97F606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 02:12:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcMfFsnk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6792D1F00936
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 01:49:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRKS+Wyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653AC1F01567
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 02:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385747;
-	bh=mlBZd2fojFgtoXwQu1Mdrg6ZgZvsv6TQJUdis9EaePo=;
+	s=k20260515; t=1797387163;
+	bh=uyk/AHcztOxdLtpaTgxefChiOcA1XprIOV3zKeQyOT8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OcMfFsnkdTD666SYIjszZJFJFL3Op8gYI2oIQsJ2BhP3Ro67OKl4YQc6a+S4EY6jj
-	 ruRXAYWLwOsmxKZhRtvAz+5tfViMF7+J0I2q12Roz6Trnd1NI2PtLUUDpSbBGxryhb
-	 I4D7fRsgk8KZaI8AypBzqOYVHvI24LieFCcoWuq4+AD2srMQeZ8KCLQv54XqotIj4j
-	 RFGbmZu8YiSf4rfU3GWQ8cwhnYwEf601WkmiRorSLtTPu/BeJuniV1vJGBjmD+styV
-	 M+X9MzDuwjvwV9KlJV3yWQMNkzIF/Yap+MJD7IfddwrnT/z37yfSQWzOQqBPcvlnug
-	 BUywSfH8LyHyw==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c527383d51eso244037066b.0
-        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 17:49:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErES/MsljGgT9i9OKRVunl4ZSvAxNk0PGeLycIy3A2WapKbORtvYMPSo8Chyx94fZ4UAuTtQNJiOPw1m@vger.kernel.org
-X-Gm-Message-State: AB4q+uFv98QKYGUk9bJn9ClOn0XOK9OhAQH4RbxryLMJ02HcD9xahnLz
-	shdRcpybRei4LhVW429nESjDsPHgVEwuJtwwMx7IvXh/7hX9pzFvn4UZOVssyw8UAPs+WygGr5x
-	11qT+Zo+InVwenZZdpvh3Y5LAr2skVTY=
-X-Received: by 2002:a17:907:d310:b0:c55:64aa:921a with SMTP id
- a640c23a62f3a-c56746c9274mr41043066b.3.1797385746156; Tue, 15 Dec 2026
- 17:49:06 -0800 (PST)
+	b=ZRKS+WypGKh+YEOjPLrEDm//aw6jVRl8lDsVlqgqcr95oIHAKaz9myr/gkhRoa8xk
+	 C8Hsom+iBGAs9NOLCL+a2obalFT86y/kOpf1TfdDzMw4YaJQiGWTDz5yctcQiZqT92
+	 PS/ZBoQqlG6igs4pwxnRCg42FALfRxtuIJIYMDZmvw8f5gRYalJ0ndkrMLgO77lYsC
+	 P4WlkgEnSHtbF6H3veeMYHLWbfOZ3LlYTlugAvS89FABLwpaApqjgIDwAkOT9o+b5P
+	 kVszcpOxjCvC/G8onWjTv1K7+XmsWvs41fzsW8Pe/FuzdX8XATDUuOpp0FSWWxA986
+	 sjjQToVq+ooNg==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55ca0025c1so253913566b.0
+        for <linux-cifs@vger.kernel.org>; Tue, 15 Dec 2026 18:12:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG78UPF7gOufaWz6dVs+2BE1ESh20Red82gAIA51fBXxEyy8trdAJNoB52HArx+GW76LKL6M7PnEdBJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFUDlFUTzH+5y6DrgQlDfONgQ9XoP7uw8rwtqiBbtly51kWClV
+	KCluC7WJ3fiSFpsJzbGNI9xsvZkFYr3lcjjm7kDsUgnZPEtQuGnebm/m1dd+aUVa4+cyAN8OtNp
+	+y2a3enJjIfmS1Ckgd4PcnJru3MhJHlI=
+X-Received: by 2002:a17:907:9446:b0:c51:268c:a129 with SMTP id
+ a640c23a62f3a-c567515ec1bmr41846666b.25.1797387162098; Tue, 15 Dec 2026
+ 18:12:42 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,34 +59,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-fix-k1-ksmbd-fp-conn-flock-v1-1-8b9a9957e6c1@tuta.io> <A3IRmHuAkT84yYlmPsEiLD1dqVZyneAI3p40@y4sh.dev>
-In-Reply-To: <A3IRmHuAkT84yYlmPsEiLD1dqVZyneAI3p40@y4sh.dev>
+References: <cover.1797337087.git.tanze@kylinos.cn>
+In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 16 Dec 2026 10:48:52 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_j=FsrLwrfo=QrmdKUN_ifO9NRBk1BNToLV++ea_F2bg@mail.gmail.com>
-X-Gm-Features: Aa3M54qksvaFnmB6Z6Oc-B1omhq4Gj6Wq1XOJj4hZ4crYmDACKBT9w-TsbLY0dg
-Message-ID: <CAKYAXd_j=FsrLwrfo=QrmdKUN_ifO9NRBk1BNToLV++ea_F2bg@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: update fp->conn under fp->f_lock in the durable
- unbind and rebind paths
-To: Yash <_@y4sh.dev>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, bobmcd@tuta.io
+Date: Wed, 16 Dec 2026 11:12:28 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_ByFy2im-QSpxywq_rz-y487+6h5M3csAft0eq1fsMgA@mail.gmail.com>
+X-Gm-Features: Aa3M54r3PtVRAIydujo_nWTdLE3GB2cLEkrDiwebE1ISNkr3lQpcGtF-zUsLIrw
+Message-ID: <CAKYAXd_ByFy2im-QSpxywq_rz-y487+6h5M3csAft0eq1fsMgA@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/29] smb: support SMB3 POSIX v2 namespace-qualified EAs
+To: Ze Tan <tanze@kylinos.cn>
+Cc: Paulo Alcantara <pc@manguebit.org>, Ralph Boehme <slow@samba.org>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, 
+	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 2:41=E2=80=AFAM Yash <_@y4sh.dev> wrote:
+On Tue, Dec 15, 2026 at 9:43=E2=80=AFPM Ze Tan <tanze@kylinos.cn> wrote:
 >
-> Hi Namjae,
->
-> Gentle ping on this one. Ian Bridges added Reviewed-by and Tested-by
-> earlier in the thread. Let me know if you want it rebased on
-> ksmbd-for-next.
->
-> (Writing from my other address; the patch was sent from bobmcd@tuta.io.)
-I=E2=80=99ve already applied this patch to ksmbd-for-next and replied
-confirming that. What=E2=80=99s the issue?
+> This RFC series implements SMB3 POSIX extensions v2 negotiation and
+> namespace-qualified Extended Attributes (EAs) across fs/smb/common,
+> ksmbd, and the Linux SMB client.
+I noticed that this patch series contains 29 patches, but only 19 are
+visible on the mailing list. It looks like the remaining 10 patches
+may not have been delivered. Could you please check and resend them if
+necessary?
 
->
-> Thanks,
-> Yashvardhan
->
+https://lore.kernel.org/linux-cifs/cover.1797337087.git.tanze@kylinos.cn/T/=
+#t
