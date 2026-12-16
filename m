@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395405;
-	b=T5FPHMwOVP6MWSZAeBmVjydQc+PRZ6s+z6WkGS9C6NooCWTfIsyAYf12srZSZuensWFR
-	 GKxo1GU/dKY6nI2TF0rgt8kgu2FdP39rOlVpozzOvbH/cJQA6whK0A0vvZ8CerP/Bg1qy
-	 ocsHelSZuiwinCFfpgz3CfHsIkoAiMy2ASEmYo4ddk9NKYLoXtKmBCNgUxDmM/dKiWqiR
-	 GDDArVMpFxoLCaHIhWEfmb/JhXNhCMbPAhYW8QwIXY0NkYv56ei+3KOLseDSlRAsWpMC0
-	 bvBLXiuqB/U8JOUfOzisu9vCr0JcX5E12tqQR3dNFYFgGbJUp3RTvMbgyhNE9eMPiig==
+	t=1797395408;
+	b=5ofKDieoN9DEmhg/RIDC5FCOgcB/1tMTqfIi9NGKbTHbqjvL/8kzdR1Ov2wzqKAhmI2q
+	 H1vo3UilIkx4RBAnY7ZDMreJGRtMkfWEBl9LOxt0NOEwFUqiX8QWbtTaDr7l+X6iUb953
+	 t7mp/4h6FGQiz7ekPguOy9MTbi9ssOBguUlexHfWv+dyxJIK4YAIallvFdxYss3HuaIHv
+	 r9msfvM/J/t5TSDSSYgtoycL6ftno356t81yCI81mhRFi1AZsHgWBoPZ6i83OPOzenECn
+	 fmSgoSDwDK2r11KVeM2200z/gryO7rGKWvkgDexmtnZP8GIcxNd8Wb6q9Svswu848zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395408;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9sKTa7x6Zz2GS8Mk+6gnlAIwYPO8sfzX45eVaKBJa4E=;
-	b=p64nQ0vYKv9uat+X5A8aRCCPpGQ3f0TKbvvqskHVkW/cXccbjklgdIeu4vHaEgXymGLo
-	 GLid5uaQsNJxHHnbdaCLNPemiR+7TzmrnqesFb7I58h85+fDJHqj6UJIssTLD5WZHfREA
-	 6me8Gnux617NhZEnLlKc2X/biOXygsjG0JYGO7xsgMqBa08ivoLjuqX0jt4yZhtZ8/UCC
-	 8xprLcI1gV0Jw/HQJ6GUHW8xsauzgeObbzBO6/4uxnldaafH7OgrblXoASIOeVjDwDv6R
-	 9kv7QUh5ORQh89sANA2nh0Pjesa+s/LtFSHXYyBHhxRvT9UE0jTtTQwwVSRITcw2E0w==
+	bh=ktrTISU0AlHYrhvaNxs5oR0S9U1MHyeTpyFO0udbMXM=;
+	b=jC9WBGk6GHjakZ6kYZgGkD2m4j2KhbQP2/vVbpiATlAL9vW5I2p0udSrAJKZh5hxvReC
+	 GkCuWB/VC2E91WPSGLnje1s4GmRzIWfK7A5ZSt3OCQKzeZpz2PU3QU5nxj7SXRGlH4h6z
+	 +qeX1TQGJzFQFuTPRI+C3qGownXBM0PSq+9N2oaNXn8LhRtj/hzJOLdxNMXgOoD6anrL5
+	 XdbYN0mZCONVPboChST9HFOi0F95ko0br24UyeVRtqs7XxxWXdcdJl1opg1hiGnsKnISQ
+	 DYHhsOEzN5hvys5RUy2QY0m0FpOaX/L07nPTa6QGJ6kbNad/UZwQG9+wMdzl+nwfyzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chenxiaosong.com;
 	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=uzFCX+dx;
-	arc=none smtp.remote-ip=91.218.175.64
-Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=rSONsS11;
+	arc=none smtp.remote-ip=91.218.175.68
+Received: from mta0.migadu.com (out-68.mta0.migadu.com [91.218.175.68])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DF1606A336
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50DF1606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26EE606A321
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26EE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=uzFCX+dx
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=rSONsS11
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7TjQ9PDBUhvQQUy8uy5LU55hOBK8AGe7olMeNFmAS7A=;
+DKIM-Signature: a=rsa-sha256; bh=RKNBYSh4iuZ7xEMj5Ub7I+kliVDp5kjJy86M/+ILkXI=;
  c=simple/simple; d=chenxiaosong.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797395401; v=1; x=1798000201;
- b=uzFCX+dxC09mbXIDI5Wk4aDk4Gn1DBL/787gflcYUTtoVwFCoMXhHhLlYAIk44z5eNRw4dSY
- yOmYm7gMrCTo/6kJq6Hu7Z6WPU6IPUeALBZ4dO/s6cf4lCN5KNJ/bsh0FwYu8Qpd+Q/1SljTK5O
- tMFj7hOUEFcGOSRJf+4vaIP6eE0j0g+8YVUV6df/0UuOP48cliFmFLqnFuZgs/fkzd1tqhf5Ym4
- m4SXSj3lM6A38Ag04IIybcCRffU1txeZSC8SBZvU1a3Vox8/r2dzV3r1qopGx3SovCro3Ez54AK
- ACWoaNhrv68WLGBJk7CXGVXxEdcbG8PyVKDAFe9HLH1pg==
+ t=1797395406; v=1; x=1798000206;
+ b=rSONsS11Yz5JWUakOFnByaEDxz41/6DldRgdji3IT1534cAIt/d4i4E64gG8+nr7XA68W5CL
+ CTZvW8TSecpJ9wczcBt9/Qzw0BdmYZzPrJXT96RYUT/pOiKlGW6Yen1wTWJds139Q8veqRlF10N
+ 8qSncCuWvIYo6EJ2fJMT4sBBnSoFg/2ylzVJAOO+o93hPH8kgilWfjtknRcnUWyRz2KFaN3IwOS
+ aKX+L1XL8+Cyr0Myy21NgIu1dAHdnci9fNMz25IHGi/fwEWAlCOiHKr06spc4Fmr6tNqS2A++In
+ tYnSIsfGaVyf6Y+D8YdHBWeKiWYrSiwJGviTlzGdiC0pQ==
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2d74ade90130de67;
-	Wed, 16 Dec 2026 04:30:00 +0000
-X-Mizu-Trace-ID: 2d74ade90130de67
+Received: by smtp.migadu.com with ESMTPS id dcf863f2152e4e47;
+	Wed, 16 Dec 2026 04:30:04 +0000
+X-Mizu-Trace-ID: dcf863f2152e4e47
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 To: linkinjeon@kernel.org,
@@ -63,9 +63,9 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	tanze@kylinos.cn,
 	chenxiaosong@chenxiaosong.com
-Subject: [RFC PATCH 04/29] ksmbd: match SMB2 EA names by exact length
-Date: Wed, 16 Dec 2026 04:28:51 +0000
-Message-ID: <a26b0584111cd1f9b819c0960c8e8b8b4b288914.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH 05/29] ksmbd: handle empty and disappearing EAs
+Date: Wed, 16 Dec 2026 04:28:52 +0000
+Message-ID: <ad8b50a15be116940c21592648fb5e97fbf0ceb6.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -79,43 +79,120 @@ List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216042851.wxOl7RNJo0JWKLyesmSvJYzoMVDGHsOGMrgdc9hNbcA@z>
+Message-ID: <20261216042852.HihKTNeg0GOYr_tlFb0Y1gwIdcnHEvWQYiwOkpxi9ME@z>
 
 From: Ze Tan <tanze@kylinos.cn>
 
-smb2_get_ea() uses the requested name length as the comparison bound.
-That also matches a longer EA whose name starts with the requested
-bytes. Compare equal-length names so a request for "foo" cannot return
-the value of "foobar".
+Return empty values on POSIX opens and skip entries which disappear
+during enumeration. Match the complete backing name during legacy EA
+removal and use its actual case, including when the value is empty.
 
-In the backing directory, create a file with only a longer EA name.
+On the server, prepare a file in the backing directory.
 
   $ touch ea-test
-  $ setfattr -n user.foobar -v longer ea-test
+  $ setfattr -n user.empty -v '' ea-test
+  $ setfattr -n user.keep -v yes ea-test
 
-On a non-POSIX handle, send QUERY_INFO FileFullEaInformation with
-a single FILE_GET_EA_INFORMATION for foo. Expect STATUS_NO_EAS_ON_FILE.
-Query foobar on the same handle and expect the value longer.
+On a POSIX mount, getfattr -d ea-test should show both entries.
+Remove user.empty on the server and repeat the listing. Expect
+user.keep="yes" even if removal races with enumeration.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/server/smb2pdu.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 46 +++++++++++++++++------------------------
+ fs/smb/server/vfs.c     |  2 +-
+ 2 files changed, 20 insertions(+), 28 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 96399b5db071..f876417d3343 100644
+index f876417d3343..a363f5d6e34f 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -7468,7 +7468,8 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		name_len = visible_name_len;
+@@ -3800,28 +3800,16 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
+ 		value = (char *)&eabuf->name + eabuf->EaNameLength + 1;
  
- 		if (req->InputBufferLength &&
--		    strncmp(ea_name, ea_req->name, ea_req->EaNameLength))
-+		    (name_len != ea_req->EaNameLength ||
-+		     memcmp(ea_name, ea_req->name, name_len)))
+ 		if (!eabuf->EaValueLength) {
+-			rc = ksmbd_vfs_casexattr_len(idmap,
+-						     path->dentry,
+-						     attr_name,
+-						     attr_name_len, NULL);
+-
+-			/* delete the EA only when it exits */
+-			if (rc > 0) {
+-				rc = ksmbd_vfs_remove_xattr(idmap,
+-							    path,
+-							    attr_name,
++			rc = ksmbd_vfs_casexattr_len(idmap, path->dentry,
++						    attr_name, attr_name_len + 1,
++						    attr_name);
++			if (rc >= 0)
++				rc = ksmbd_vfs_remove_xattr(idmap, path, attr_name,
+ 							    get_write);
+-
+-				if (rc < 0) {
+-					ksmbd_debug(SMB,
+-						    "remove xattr failed(%d)\n",
+-						    rc);
+-					break;
+-				}
+-			}
+-
+-			/* if the EA doesn't exist, just do nothing. */
+-			rc = 0;
++			if (rc == -ENOENT || rc == -ENODATA)
++				rc = 0;
++			if (rc < 0)
++				break;
+ 		} else {
+ 			rc = ksmbd_vfs_setxattr(idmap, path, attr_name, value,
+ 						le16_to_cpu(eabuf->EaValueLength),
+@@ -7473,24 +7461,28 @@ static int smb2_get_ea(struct ksmbd_work *work, struct ksmbd_file *fp,
  			continue;
  
  		ptr = eainfo->name + name_len + 1;
+-		buf_free_len -= (offsetof(struct smb2_ea_info, name) +
+-				name_len + 1);
+-		/* bailout if xattr can't fit in buf_free_len */
+ 		value_len = ksmbd_vfs_getxattr(idmap, path->dentry,
+ 					       name, &buf);
+-		if (value_len <= 0) {
+-			rc = -ENOENT;
++		if (value_len == -ENODATA)
++			continue;
++		if (value_len < 0) {
++			rc = value_len;
+ 			rsp->hdr.Status = STATUS_INVALID_HANDLE;
+ 			goto out;
+ 		}
++		if (!value_len && !fp->is_posix_ctxt)
++			continue;
+ 
++		buf_free_len -= (offsetof(struct smb2_ea_info, name) +
++				name_len + 1);
+ 		buf_free_len -= value_len;
+ 		if (buf_free_len < 0) {
+ 			kfree(buf);
+ 			break;
+ 		}
+ 
+-		memcpy(ptr, buf, value_len);
++		if (value_len)
++			memcpy(ptr, buf, value_len);
+ 		kfree(buf);
+ 
+ 		ptr += value_len;
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 47681d3f3be2..a619d4349b09 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -2072,7 +2072,7 @@ ssize_t ksmbd_vfs_casexattr_len(const struct mnt_idmap *idmap,
+ 		ksmbd_debug(VFS, "%s, len %zd\n", name, strlen(name));
+ 		if (strncasecmp(attr_name, name, attr_name_len))
+ 			continue;
+-		if (actual_name && strlen(name) + 1 != attr_name_len)
++		if (strlen(name) + 1 != attr_name_len)
+ 			continue;
+ 
+ 		value_len = ksmbd_vfs_xattr_len(idmap, dentry, name);
 -- 
 2.43.0
 
