@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417262;
-	b=JeFI6EUQ1ZuQ1R3yekDl5PEF/nUgv50utwDXovZ0Id/I+ri8b+AKFH7NXPQCgUGJ4tgC
-	 wgr0YEoGaOjq8RL+UkfsioNg1FZh5A3HXtmVIVgnvFiikLsHTXDiLyX8moIyk9soeWNNN
-	 ON53pA/K0tFMnMkNfgiTHs87COXA4y3EHYGwufxf+iFOh4BM5vMmcLD6urDAJul/iCnG8
-	 P+UW5LJYoJzRK2/W5HAUrYjIrZXcZJ5A3Yv6jwmHoCCAiQ9mzkJuk98AuzuF+CFpHOihN
-	 zNUtzUUQf7NBawbioLf8tdn1YbO8I2KNePzupUAU5RAXBuZBrGC5V/LYz2ISo1VOXJw==
+	t=1797417261;
+	b=N+wMTVfFnflrIqrO2w3Db8HU8CW0yPJwwaTiWYYjkAE+lPZs1iihO+pjiIriJKNRFi5S
+	 RAGu7E6GTPOtAEk/azPgI2VK8kT5GIVxgYUN19D4WExhCu/GbPAmdqOveV2m1TJrPJ/tj
+	 R/4q6U0I2fc77l2mahhmwZtdJ7SEzaThZtDK759zIQXG96b9FJxorXuUaP5zjpDLwafcG
+	 CuPGcMmdVTO1Tv+IqEYuQUZ8UF2+KEN7Zl/07jo85O3LvaDq7sgTZj26C7Pf3tN4wNqf+
+	 y6bKAKBpKtQ7hSa1+CNj0wFUic8KDz5wEVUjh6/hE4GuqXMZFiP7uFr6MZcZrVRLnEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417261;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O5m28cCxkn775QCmguZrvHwCctSE344nyBsXH8GWN+A=;
-	b=h3JMajPgNU60lXTJYnj5k5RaisJGx28B0mOOti6C+jIFQE+yHX3lyATjgYGJmRiSnMR1
-	 J2oDZQqTUPguzq3XvMZY1EqSgKfeT6BV3WYZZEQ9mnD7+nl45a8Ipt4IB1CsMo6yf9y/E
-	 7yKl1CvPZO43+/oXJzPNhQ34k8FTA7t7wfckTR6hp4Fq0z8YzPtJ9EGxgP+1wBSTIyp0d
-	 u15fJduyjQWA5emPGzf02SfE9A7QYFbaTaMBLAr3ZPBYTgqbo7ozpnr7MWq1Et8e7yxOy
-	 7DEQ8zHB2/mVTgQup1Z23JfUoCGKo2u4Eq9scQG7pzkXsI7HYbAHLoMCBY7rf85HU1A==
+	bh=tSie38ST8hxdTgifltL7Z6d/aWg2XvhQ9G6j8/FqP1w=;
+	b=zsu2Oii8ABSDV+nMtyPjJlaPQnqXg5nbDz7tiRW7Yzm2V03LUii/QrJ/atLKbQKUaI0V
+	 AVetUs0jutXZqwUiMQrMy1sASSsL80ZBxLH4reuy7ZKtzzlTQRQYw9sKF8+67LaQ7uaaB
+	 HWSirL5hztXxR+KeVYM0dUpeboXvMRrdJ8yXhggfoPUrlvrR+72gdo1Se7hNXpw2tqVId
+	 gRw7ESpLKmCm5CvioMpwRuQyASYy8ZhNeeiQawgXu4djf6ViD3wDI2ThlZAq8PP6oL4Gt
+	 9nJjIpKFYQ+DSibL8UtxPr0uLSDalIUdv3sbqQ3YskQntZmdmUWwg0A+ZboPMemrJUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=lg7sS0jB;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=mjfSIT0v;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2522B606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25270606A32E;
 	Wed, 16 Dec 2026 10:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2522B606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25270606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=lg7sS0jB
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=mjfSIT0v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=O5m28cCxkn775QCmguZrvHwCctSE344nyBsXH8GWN+A=; b=lg7sS0jBebF2oqL4UaTDpbKzeE
-	EjFvWXgH+l1e5ugLanbiMD5R2nQV5QadRdJelaWH2DBLrk4oRupdSV8RW34CL7UodyATpZO3Eoegz
-	GNQ7sQ2eSoogAMUPr/5fmPUPmb1pzX4dpqQ//LjouJPrs1DvDmhppaSQraqJt/SgRGIsA+bbM93bz
-	uBeGPBY6c8fYkoaiPV8z3C0OdYdjVfeKFuXNxzl8dWCV2UWj9loEsBL4JeZoTWNZcC+vgBEbgxvkr
-	258FfSkgi4U0op7EPg9dIz7QPzWBlVGBuNY023Y14tPB8vjKYMGNCF1CJtfR7SWQ62DE/u+ozbsxb
-	vCihXF9M2XdDMMdgajW0QlsKaG+69awJmEJUnry+fUqCaGgEpY2DBxi/Z72HrmkD/n5KFthIs6dgW
-	+9HIGeK1oVVsrRK5ipdXxuAQ1fQbJBcdTA0eef7irf/KkUz2Szpc0JVcyeFlpvRJn3iLEFepSd/c+
-	ftvVIAWvYZP7hbdmvndH0Kth;
+	bh=tSie38ST8hxdTgifltL7Z6d/aWg2XvhQ9G6j8/FqP1w=; b=mjfSIT0vUZPG3IF6RABWznkxAn
+	n4PJNbqeYVn0foFg01x8poO+MEZeJGcLgU0qWedRsIR9zynLLkm9I5uffq1BdsNTV++w0msImJIUb
+	6CMRTUD/U8X4TGORjVVfD0CQiUkZhpG2GGa1XOR2QYiyVnOkbRDr9oBp8kZ2uc5j7UWS7mmzVk75Y
+	a4z8rS0R7KEb9y1SRuQnGHY1+rmQlmvM1SYZsSsqFZvh+qtz3qTJuTc39MUKQ5JZjt5z30G2ZStqr
+	7N5IEewucnX/CexPAkZpYgpMOW0PI1QFHmMZAiOmdNoD3qoiDjLZ1Q/FgX7rTcT4h4YcQF/4zwigO
+	O1N/X+wEz4E9JcI/EaCF7HrY/uEtZe7v90OKzwz19+LWx7au41QnsCodbwAlK1tl/U6nL0SE9w0mU
+	nb9sNbeTYplR449HvbZH18+bpiexsbfVlHF4FiI/8ligqFJyTgQc4f4D29AsQ8e5ynLzJ/Dmj+i94
+	YvPYn2yoKzVFvIcqHTeTd3BX;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdmJV-00000003Wvd-15KM;
-	Wed, 16 Dec 2026 10:32:50 +0000
+	id 1xdmJG-00000003Wu9-2qE9;
+	Wed, 16 Dec 2026 10:32:36 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
-	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
@@ -60,11 +59,10 @@ Cc: metze@samba.org,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
-	Aaditya Kansal <aadityakansal390@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 19/23] smb: client: don't release the transport under a sending request on exit
-Date: Wed, 16 Dec 2026 11:29:38 +0100
-Message-ID: <0ae52b2b5669ac6386a58025423b9947ec251006.1797416283.git.metze@samba.org>
+Subject: [PATCH v8 18/23] smb: client: don't sleep between server close retries while reconnecting
+Date: Wed, 16 Dec 2026 11:29:37 +0100
+Message-ID: <88921f1e1aa8cb1faf50335f71d2e161857b6205.1797416283.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
@@ -79,93 +77,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-clean_demultiplex_info() releases server->ssocket and destroys the
-SMB Direct connection without cifs_server_lock(), after just giving the
-requests 125 ms to exit. But the senders use the transport under that
-lock: __smb_send_rqst() and cond_sock_shutdown() use server->ssocket,
-smbd_send() relies on server->smbd_conn not being destroyed while the
-lock is held. A request that already passed the status checks can still
-be sending, e.g. blocked in sock_sendmsg() for up to the send timeout,
-when the server goes away, e.g. on umount or when a channel is removed:
+serverclose_work() retries a server close that failed with -EBUSY or
+-EAGAIN up to 4 times with msleep(250) in between, also after the last
+attempt, and the umount flushes serverclose_wq, so it waits for these
+sleeps as well. A close that is already in flight fails with -EAGAIN
+e.g. when the connection breaks and the session is reconnected, then a
+soft mount slept about one second in total, although the close can't
+succeed anymore: the handle being closed can't be used after the
+reconnect, the server closes it with the old tcon or session or, for a
+durable or persistent handle, after its timeout. __SMB2_close() also
+replays such a close itself: on a hard mount smb2_should_replay()
+doesn't count the retries, so there's no back-off at all and each
+replay gets -EAGAIN from smb2_reconnect() at once, the close spins a CPU
+for the whole reconnect, indefinitely while the server is down. With
+retrans it sleeps in the replay back-off through the reconnect instead.
+Either way it may then reconnect the session inside the close, only to
+fail with the stale handle.
 
-CPU0                              cifsd
-compound_send_recv()
-  cifs_server_lock(server)
-  __smb_send_rqst()
-    smb_send_kvec()
-      sock_sendmsg(ssocket)
-                                  clean_demultiplex_info()
-                                    msleep(125)
-                                    sock_release(server->ssocket)
-                                    server->ssocket = NULL
-    tcp_sock_set_cork(ssocket->sk)  <-- use-after-free
+So don't try a close again when the tcon or the whole session needs a
+reconnect, i.e. the tcon needs a reconnect or all channels of the
+session do, like SMB2_tdis() and CIFSSMBTDis() check it, the new
+cifs_tcon_opens_dropped(). smb2_reconnect() already fails a CLOSE with
+-EAGAIN during the reconnect, as it's implicitly done when the session
+drops, it now also does that when the tcon or the whole session needs a
+reconnect, before and after waiting for the TCP reconnect and after
+getting the session_mutex, so a close that starts after the TCP
+reconnect, but before the session and the tcon are set up again,
+doesn't set them up for a stale handle. With retrans __SMB2_close()
+checks it again right before sending a replay, after the back-off, so a
+replay doesn't send the stale handle with the old session. Such a close
+counts as failed, isn't replayed and isn't handed to the cancelled
+close worker when it was interrupted. It isn't offloaded to
+serverclose_work() either, and _cifsFileInfo_put() doesn't try the
+first close then. serverclose_work() checks it before each attempt and
+after a failed one, in case the session broke during the wait. A single
+broken channel of a multichannel session doesn't count, the session is
+still valid on the other channels, which the next attempt or the replay
+uses. If the session is set up again between the check and the close,
+the stale handle is still sent once and the close fails, as before.
 
-The same happens with smbd_send() and smbd_destroy().
+Otherwise serverclose_work() waits on server->response_q for up to
+250 ms like before, a dying tcon only ends the wait early, it doesn't
+stop the attempts, as the tcon may be shared with a superblock that
+stays mounted and still needs the handle closed. It doesn't wait after
+the last attempt anymore and doesn't warn about giving up when the tcon
+or the whole session needs a reconnect. The number of attempts stays
+the same.
 
-Release the transport under cifs_server_lock(), like
-cifs_abort_connection() does, which waits for a request that is still
-sending. But such a request may wait until the connection breaks: an
-SMB Direct send for send credits, which can take minutes, as cifsd no
-longer processes the received messages that would grant them, a TCP
-send for up to the send timeout, again after each partial progress.
-So disconnect the transport first with the new
-cifs_shutdown_transport(), which wakes up such a sender, before waiting
-for the lock.
-
-For SMB Direct it uses the new smbd_shutdown(), which holds the
-smbdirect socket via a reference. For TCP it calls
-kernel_sock_shutdown() on server->ssocket, which is safe, as only cifsd
-changes it once the server is visible (see below), under
-cifs_server_lock(), and the other callers hold that lock.
-
-The reconnect has the same problem: cifs_abort_connection() took
-cifs_server_lock() before the transport was shut down or destroyed, so
-it shuts it down first now as well, the extra shutdown in
-cifs_tcp_ses_needs_reconnect() right before isn't needed anymore.
-cond_sock_shutdown() only shut down a TCP socket, so a failed
-smbd_send() that left the connection up didn't trigger the reconnect,
-it uses cifs_shutdown_transport() now as well.
-
-A send that fails as the transport was shut down on purpose isn't
-logged as an error anymore, if the reconnect or the exit was started by
-the time the send failed. smb_send_kvec() also gives up on an error
-once the server is exiting, like during a reconnect, instead of retrying
-the send, which can wait for the send timeout again, while cifsd waits
-for the server mutex.
-
-SMB1 reconnected from cifs_check_receive() after a failed signature
-check, mostly in the context of a request, which could replace or
-release server->ssocket while cifsd still used it without a lock, or
-create a new socket after clean_demultiplex_info() released the old one,
-which nobody would release. Let cifsd do the reconnect instead, like for
-all other errors, by marking the server for a reconnect and shutting the
-transport down with cond_sock_shutdown(), which doesn't shut down a new
-socket, if cifsd already reconnected meanwhile, so that only cifsd
-changes the transport.
-
-The 125 ms sleep, which only gave the requests time to stop using the
-transport, is not needed anymore. cifsd now waits for every holder of
-cifs_server_lock() before it releases the transport, also e.g. for a
-DNS upcall of the DFS target matching, which is bounded by its timeout.
-
-An iWARP connection is only disconnected gracefully, so a send that
-already waits for its send completions still waits until the
-connection breaks, e.g. the provider timeout if the peer is gone. An
-abortive disconnect needs support in smbdirect, that's left for a later
-change.
-
-With multichannel the channel server of a request can also go away
-while it's still sending, when the channel is removed. Together with
-"smb: client: let in-flight requests hold a TCP_Server_Info reference"
-and "smb: client: let cifs_pick_channel() return the channel server
-with a reference", which keep the struct of the server alive, the
-request no longer uses freed memory then.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 050b8c374019 ("smbd: Make upper layer decide when to destroy the transport")
-Fixes: dc96f01d54cc ("smb: client: terminate session upon failed client required signing")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-b2a5f33e-1077-4269-bc27-c519be418784
+Fixes: 173217bd7336 ("smb3: retrying on failed server close")
+Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
+Fixes: 16d480ed4990 ("cifs: on replayable errors back-off before replay, not after")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -173,336 +134,250 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Aaditya Kansal <aadityakansal390@gmail.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/cifsproto.h     |  2 ++
- fs/smb/client/connect.c       | 61 ++++++++++++++++++-----------------
- fs/smb/client/smb1transport.c | 12 ++++++-
- fs/smb/client/smbdirect.c     | 15 +++++++++
- fs/smb/client/smbdirect.h     |  2 ++
- fs/smb/client/transport.c     | 42 +++++++++++++++++-------
- 6 files changed, 92 insertions(+), 42 deletions(-)
+ fs/smb/client/cifsglob.h | 26 +++++++++++++++++
+ fs/smb/client/file.c     | 60 ++++++++++++++++++++++++++++++++--------
+ fs/smb/client/smb2pdu.c  | 52 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 125 insertions(+), 13 deletions(-)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 61c6514f50f3..dc0db83c30bf 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -86,6 +86,8 @@ void delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid);
- bool cifs_mid_handle_status_pending(struct TCP_Server_Info *server,
- 				    struct mid_q_entry *mid, char *buf);
- void cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server);
-+void cifs_shutdown_transport(struct TCP_Server_Info *server);
-+void cond_sock_shutdown(struct TCP_Server_Info *server);
- void __release_mid(struct TCP_Server_Info *server,
- 		   struct mid_q_entry *midEntry);
- void cifs_wake_up_task(struct TCP_Server_Info *server,
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 8fae41ee0c08..204c94880a91 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -305,6 +305,22 @@ cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
- 	spin_unlock(&cifs_tcp_ses_lock);
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index cdc531e64d47..2ad4f58aa520 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -2431,6 +2431,32 @@ static inline bool cifs_tcon_dying(struct cifs_tcon *tcon)
+ 	       (!tcon->ipc && !tcon->dummy && !READ_ONCE(tcon->mnt_refs));
  }
  
 +/*
-+ * Disconnect the transport without releasing it, which wakes up a
-+ * request that is still sending on it under cifs_server_lock().
++ * Whether the tcon or the whole session needs a reconnect, so a handle
++ * of the tcon that is being closed can't be used anymore: the tcon
++ * needs a reconnect, e.g. the network name was deleted, or the client
++ * lost all transports of the session, i.e. all channels need a
++ * reconnect. The client doesn't reclaim a handle it's closing, the
++ * server closes it with the old tcon or session, durable or persistent
++ * ones after their timeout. Durable or persistent handles of files that
++ * stay open are reclaimed after the reconnect, this is only about
++ * closing. With multichannel a single broken channel doesn't count, the
++ * session is still valid on the others.
++ *
++ * The result is only advisory, it may change right after the check, so
++ * it's read without ses->chan_lock, data_race() as the writers update
++ * the bitmap and the channel count under the lock.
 + */
-+void cifs_shutdown_transport(struct TCP_Server_Info *server)
++static inline bool cifs_tcon_opens_dropped(struct cifs_tcon *tcon)
 +{
-+	smbd_shutdown(server);
++	struct cifs_ses *ses = tcon->ses;
 +
-+	/*
-+	 * Once the server is visible, only cifsd changes server->ssocket,
-+	 * under cifs_server_lock(), which the other callers hold.
-+	 */
-+	if (server->ssocket)
-+		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
++	return tcon->need_reconnect ||
++	       /* advisory, written under chan_lock, see above */
++	       data_race((ses->chans_need_reconnect & CIFS_ALL_CHANNELS_SET(ses)) ==
++			 CIFS_ALL_CHANNELS_SET(ses));
 +}
 +
- static void
- cifs_abort_connection(struct TCP_Server_Info *server)
+ static inline bool cifs_tcon_retry(struct cifs_tcon *tcon, int aborts)
  {
-@@ -316,13 +332,10 @@ cifs_abort_connection(struct TCP_Server_Info *server)
- 
- 	/* do not want to be sending data on a socket we are freeing */
- 	cifs_dbg(FYI, "%s: tearing down socket\n", __func__);
-+	/* wake up a request that is still sending, see clean_demultiplex_info() */
-+	cifs_shutdown_transport(server);
- 	cifs_server_lock(server);
- 	if (server->ssocket) {
--		cifs_dbg(FYI, "State: 0x%x Flags: 0x%lx\n", server->ssocket->state,
--			 server->ssocket->flags);
--		kernel_sock_shutdown(server->ssocket, SHUT_WR);
--		cifs_dbg(FYI, "Post shutdown state: 0x%x Flags: 0x%lx\n", server->ssocket->state,
--			 server->ssocket->flags);
- 		sock_release(server->ssocket);
- 		server->ssocket = NULL;
- 	} else if (cifs_rdma_enabled(server)) {
-@@ -360,8 +373,6 @@ cifs_abort_connection(struct TCP_Server_Info *server)
- 
- static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num_targets)
- {
--	bool shutdown;
--
- 	spin_lock(&server->srv_lock);
- 	server->nr_targets = num_targets;
- 	if (server->tcpStatus == CifsExiting) {
-@@ -375,24 +386,11 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
- 	trace_smb3_reconnect(server->current_mid, server->conn_id,
- 			     server->hostname);
- 
--	/*
--	 * Cover cases where sender tasks didn't manage to shutdown the socket
--	 * for some reason.
--	 */
--	shutdown = server->tcpStatus != CifsNeedReconnect ||
--		   server->need_sock_shutdown;
-+	/* cifs_abort_connection() shuts the transport down right after */
- 	server->need_sock_shutdown = false;
- 	server->tcpStatus = CifsNeedReconnect;
- 	spin_unlock(&server->srv_lock);
- 
--	if (shutdown) {
--		cifs_server_lock(server);
--		if (server->ssocket)
--			/* Don't release it here/yet! */
--			kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
--		cifs_server_unlock(server);
--	}
--
- 	return true;
+ 	return tcon->retry && atomic_read(&tcon->umount_aborts) == aborts &&
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 16d0e4726eb0..4004c3d80ec9 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1266,6 +1266,20 @@ static void cifsFileInfo_put_work(struct work_struct *work)
+ 	cifsFileInfo_put_final(cifs_file);
  }
  
-@@ -401,9 +399,8 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
-  * server is exiting, cifs_put_tcp_session() wakes up response_q after
-  * setting CifsExiting.
-  *
-- * It's not interruptible on purpose, as cifs_reconnect() is also called
-- * from user processes and a pending signal would remove the delay
-- * between the attempts.
-+ * It's not interruptible, only cifsd reconnects and its wait ends
-+ * once the server is exiting, see above.
-  */
- static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
- {
-@@ -649,10 +646,6 @@ static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool local)
- 	if (!local)
- 		return;
- 
--	/*
--	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
--	 * in the context of a request.
--	 */
- 	atomic_inc(&server->reconnect_local_failures);
- 	wake_up_all(&server->response_q);
- }
-@@ -1435,14 +1428,22 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
- 	 * out of SendReceive.
- 	 */
- 	wake_up_all(&server->request_q);
--	/* give those requests time to exit */
--	msleep(125);
-+	/*
-+	 * The senders use the transport under cifs_server_lock(), so
-+	 * wait for a request that is still sending before releasing it,
-+	 * like cifs_abort_connection() does. It may wait until the
-+	 * connection breaks, e.g. an SMB Direct send for send credits,
-+	 * so disconnect it first.
-+	 */
-+	cifs_shutdown_transport(server);
-+	cifs_server_lock(server);
- 	if (cifs_rdma_enabled(server))
- 		smbd_destroy(server);
- 	if (server->ssocket) {
- 		sock_release(server->ssocket);
- 		server->ssocket = NULL;
- 	}
-+	cifs_server_unlock(server);
- 
- 	if (!list_empty(&server->pending_mid_q)) {
- 		struct mid_q_entry *mid_entry;
-diff --git a/fs/smb/client/smb1transport.c b/fs/smb/client/smb1transport.c
-index 4ba3a3316288..ded475ab8fd7 100644
---- a/fs/smb/client/smb1transport.c
-+++ b/fs/smb/client/smb1transport.c
-@@ -179,7 +179,17 @@ cifs_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 				 rc);
- 
- 			if (!(server->sec_mode & SECMODE_SIGN_REQUIRED)) {
--				cifs_reconnect(server, true);
-+				/*
-+				 * Let cifsd reconnect, it's the only one that
-+				 * changes the transport.
-+				 * cond_sock_shutdown() only shuts it down, if
-+				 * cifsd didn't start the reconnect meanwhile,
-+				 * which may already use a new socket.
-+				 */
-+				cifs_signal_cifsd_for_reconnect(server, false);
-+				cifs_server_lock(server);
-+				cond_sock_shutdown(server);
-+				cifs_server_unlock(server);
- 				return rc;
- 			}
- 		}
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index df49788d5d65..34f9db96ad78 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -411,6 +411,21 @@ static void smbd_put_socket(struct smbdirect_socket *sc)
- }
- 
- /*
-+ * Disconnect the connection without destroying it, this wakes up a
-+ * sender that waits in smbd_send(), e.g. for send credits.
-+ */
-+void smbd_shutdown(struct TCP_Server_Info *server)
-+{
-+	struct smbdirect_socket *sc = smbd_get_socket(server);
-+
-+	if (!sc)
-+		return;
-+
-+	smbdirect_socket_shutdown(sc);
-+	smbd_put_socket(sc);
-+}
-+
 +/*
-  * Copy the current smbdirect socket parameters into *sp, so each caller
-  * gets its own stable snapshot. server->smbd_conn and its socket can be
-  * destroyed at any time, so we can't return a pointer into the socket,
-diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
-index ba67bddf5907..ae8ac65fb32c 100644
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -40,6 +40,7 @@ int smbd_get_parameters(struct TCP_Server_Info *server,
- int smbd_reconnect(struct TCP_Server_Info *server);
- /* Destroy SMBDirect session */
- void smbd_destroy(struct TCP_Server_Info *server);
-+void smbd_shutdown(struct TCP_Server_Info *server);
- 
- /* Interface for carrying upper layer I/O through send/recv */
- int smbd_recv(struct smbd_connection *info, struct msghdr *msg);
-@@ -65,6 +66,7 @@ static inline void smbd_set_connection(struct TCP_Server_Info *server,
- 				       struct smbd_connection *info) {}
- static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
- static inline void smbd_destroy(struct TCP_Server_Info *server) {}
-+static inline void smbd_shutdown(struct TCP_Server_Info *server) {}
- static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
- static inline int smbd_send(struct TCP_Server_Info *server, int num_rqst, struct smb_rqst *rqst) {return -1; }
- #endif
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index ab8788ab4542..157b8caa4696 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -223,6 +223,7 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 	int rc = 0;
++ * Wait 250 ms before trying a failed server close again, a dying tcon
++ * ends the wait early, set_tcons_dying() wakes up response_q via the
++ * session waiters. It doesn't stop the attempts, the tcon may be shared
++ * with a superblock that stays mounted, which still needs the handle
++ * closed, and they're bounded anyway.
++ */
++static void cifs_serverclose_wait(struct TCP_Server_Info *server,
++				  struct cifs_tcon *tcon)
++{
++	wait_event_timeout(server->response_q, cifs_tcon_dying(tcon),
++			   msecs_to_jiffies(250));
++}
++
+ void serverclose_work(struct work_struct *work)
+ {
+ 	struct cifsFileInfo *cifs_file = container_of(work,
+@@ -1278,21 +1292,36 @@ void serverclose_work(struct work_struct *work)
  	int retries = 0;
- 	struct socket *ssocket = server->ssocket;
-+	enum statusEnum status;
+ 	int MAX_RETRIES = 4;
  
- 	*sent = 0;
+-	do {
++	for (;;) {
++		/*
++		 * If the tcon or the whole session needs a reconnect, the
++		 * handle being closed can't be used anymore, the server
++		 * closes it with the old tcon or session or, for a durable
++		 * or persistent handle, after its timeout. So don't try
++		 * it again, also not after a reconnect that started during
++		 * the wait, which the next attempt would run first.
++		 */
++		if (cifs_tcon_opens_dropped(tcon))
++			break;
++
+ 		if (server->ops->close_getattr)
+ 			rc = server->ops->close_getattr(0, tcon, cifs_file);
+ 		else if (server->ops->close)
+ 			rc = server->ops->close(0, tcon, &cifs_file->fid);
  
-@@ -252,13 +253,21 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 			rc = sock_sendmsg(ssocket, smb_msg);
+-		if (rc == -EBUSY || rc == -EAGAIN) {
+-			retries++;
+-			msleep(250);
++		if (rc != -EBUSY && rc != -EAGAIN)
++			break;
++		/* no wait and no warning then */
++		if (cifs_tcon_opens_dropped(tcon))
++			break;
++		retries++;
++		if (retries >= MAX_RETRIES) {
++			pr_warn("Serverclose failed %d times, giving up\n",
++				MAX_RETRIES);
++			break;
+ 		}
+-	} while ((rc == -EBUSY || rc == -EAGAIN) && (retries < MAX_RETRIES)
+-	);
+-
+-	if (retries == MAX_RETRIES)
+-		pr_warn("Serverclose failed %d times, giving up\n", MAX_RETRIES);
++		cifs_serverclose_wait(server, tcon);
++	}
  
+ 	if (cifs_file->offload)
+ 		queue_work(fileinfo_put_wq, &cifs_file->put);
+@@ -1393,7 +1422,11 @@ void _cifsFileInfo_put(struct cifsFileInfo *cifs_file,
+ 	oplock_break_cancelled = wait_oplock_handler ?
+ 		cancel_work_sync(&cifs_file->oplock_break) : false;
+ 
+-	if (!tcon->need_reconnect && !cifs_file->invalidHandle) {
++	/*
++	 * If the tcon or the whole session needs a reconnect, the handle
++	 * being closed can't be used anymore, see serverclose_work().
++	 */
++	if (!cifs_tcon_opens_dropped(tcon) && !cifs_file->invalidHandle) {
+ 		struct TCP_Server_Info *server = tcon->ses->server;
+ 		unsigned int xid;
+ 		int rc = 0;
+@@ -1405,7 +1438,12 @@ void _cifsFileInfo_put(struct cifsFileInfo *cifs_file,
+ 			rc = server->ops->close(xid, tcon, &cifs_file->fid);
+ 		_free_xid(xid);
+ 
+-		if (rc == -EBUSY || rc == -EAGAIN) {
++		/*
++		 * Also if that happened during the close, see
++		 * serverclose_work().
++		 */
++		if ((rc == -EBUSY || rc == -EAGAIN) &&
++		    !cifs_tcon_opens_dropped(tcon)) {
+ 			// Server close failed, hence offloading it as an async op
+ 			queue_work(serverclose_wq, &cifs_file->serverclose);
+ 			serverclose_offloaded = true;
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 1f6b9c69c08b..16913813a3fb 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -296,6 +296,13 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	if (!ses->server || !server)
+ 		return smb_EIO(smb_eio_trace_null_pointers);
+ 
++	/*
++	 * A CLOSE for the tcon or the whole session that needs a reconnect
++	 * fails at once, see below.
++	 */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon))
++		return -EAGAIN;
++
+ 	spin_lock(&server->srv_lock);
+ 	if (server->tcpStatus == CifsNeedReconnect) {
  		/*
--		 * If need to reconnect, blame it for any non-interrupt error
--		 * and bail out early, even if -EAGAIN;  reconnect will never
--		 * happen in parallel as cifs_reconnect() needs server mutex
--		 * (which we're already holding), so it's pointless to retry.
-+		 * If need to reconnect or the server is exiting, blame it
-+		 * for any non-interrupt error and bail out early, even if
-+		 * -EAGAIN; the transport may have been shut down for the
-+		 * reconnect or the exit on purpose, which doesn't need the
-+		 * server mutex, while releasing and replacing it does, which
-+		 * we're holding, so it's pointless to retry, cifsd may wait
-+		 * for the mutex. The exception is ip_rfc1001_connect(), which
-+		 * cifsd calls during the reconnect on a new socket, which
-+		 * isn't shut down, there an -EAGAIN after the send timeout
-+		 * isn't retried either.
- 		 */
-+		status = READ_ONCE(server->tcpStatus);
- 		if (unlikely(rc <= 0 && !is_interrupt_error(rc) &&
--			     READ_ONCE(server->tcpStatus) == CifsNeedReconnect))
-+			     (status == CifsNeedReconnect ||
-+			      status == CifsExiting)))
- 			return -ECONNRESET;
+@@ -331,6 +338,18 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	if (rc)
+ 		return rc;
  
- 		if (rc == -EAGAIN) {
-@@ -327,6 +336,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	struct socket *ssocket = server->ssocket;
- 	struct msghdr smb_msg = {};
- 	__be32 rfc1002_marker;
-+	enum statusEnum status;
++	/*
++	 * Also return for a CLOSE when the tcon or the whole session needs
++	 * a reconnect, before and after waiting for the TCP reconnect and
++	 * after getting the session_mutex: the handle being closed can't be
++	 * used anymore, the server closes it with the old tcon or session
++	 * or, for a durable or persistent handle, after its timeout.
++	 * Reconnecting the session and the tcon for it would only fail with
++	 * the stale handle.
++	 */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon))
++		return -EAGAIN;
++
+ 	spin_lock(&ses->chan_lock);
+ 	if (!cifs_chan_needs_reconnect(ses, server) && !tcon->need_reconnect) {
+ 		spin_unlock(&ses->chan_lock);
+@@ -342,6 +361,11 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 		      tcon->need_reconnect);
  
- 	cifs_in_send_inc(server);
- 	if (cifs_rdma_enabled(server)) {
-@@ -334,6 +344,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 		rc = -EAGAIN;
- 		if (server->smbd_conn)
- 			rc = smbd_send(server, num_rqst, rqst);
-+		status = READ_ONCE(server->tcpStatus);
- 		goto smbd_done;
+ 	mutex_lock(&ses->session_mutex);
++	/* see above */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon)) {
++		mutex_unlock(&ses->session_mutex);
++		return -EAGAIN;
++	}
+ 	/*
+ 	 * Handle the case where a concurrent thread failed to negotiate or
+ 	 * killed a channel.
+@@ -3891,6 +3915,21 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 		smb2_set_replay(server, &rqst);
  	}
  
-@@ -431,6 +442,9 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	/* uncork it */
- 	tcp_sock_set_cork(ssocket->sk, false);
- 
-+	/* after the send, before the partial send below signals cifsd */
-+	status = READ_ONCE(server->tcpStatus);
++	/*
++	 * smb2_reconnect() fails a close when the tcon or the whole
++	 * session needs a reconnect, but for a replay with retrans that may
++	 * have happened since then, during the back-off. Then the handle
++	 * being closed can't be used anymore and the request would use the
++	 * old session or tree, don't send it.
++	 */
++	if (retries && cifs_tcon_opens_dropped(tcon)) {
++		rc = -EAGAIN;
++		cifs_stats_fail_inc(tcon, SMB2_CLOSE_HE);
++		trace_smb3_close_err(xid, persistent_fid, tcon->tid, ses->Suid,
++				     rc);
++		goto close_exit;
++	}
 +
- 	if ((total_len > 0) && (total_len != send_length)) {
- 		cifs_dbg(FYI, "partial send (wanted=%u sent=%zu): terminating session\n",
- 			 send_length, total_len);
-@@ -450,8 +464,14 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	 * to retry the connection and hope it goes away.
- 	 */
- 	if (rc < 0 && rc != -EINTR && rc != -EAGAIN) {
--		cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
--			 rc);
-+		/*
-+		 * If a reconnect or the exit was started by the time the
-+		 * send failed, the transport was most likely shut down on
-+		 * purpose, that's not worth an error message.
-+		 */
-+		if (status != CifsNeedReconnect && status != CifsExiting)
-+			cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
-+					rc);
- 		rc = -ECONNABORTED;
- 		cifs_signal_cifsd_for_reconnect(server, false);
- 	} else if (rc > 0)
-@@ -748,7 +768,7 @@ int wait_for_response(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 	return 0;
- }
+ 	rc = cifs_send_recv(xid, ses, server,
+ 			    &rqst, &resp_buftype, flags, &rsp_iov);
+ 	rsp = (struct smb2_close_rsp *)rsp_iov.iov_base;
+@@ -3914,8 +3953,11 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 	SMB2_close_free(&rqst);
+ 	free_rsp_buf(resp_buftype, rsp);
  
--static void cond_sock_shutdown(struct TCP_Server_Info *server)
-+void cond_sock_shutdown(struct TCP_Server_Info *server)
- {
- 	bool shutdown;
+-	/* retry close in a worker thread if this one is interrupted */
+-	if (is_interrupt_error(rc)) {
++	/*
++	 * Retry close in a worker thread if this one is interrupted,
++	 * unless the handle can't be used anymore, see above.
++	 */
++	if (is_interrupt_error(rc) && !cifs_tcon_opens_dropped(tcon)) {
+ 		int tmp_rc;
  
-@@ -759,13 +779,13 @@ static void cond_sock_shutdown(struct TCP_Server_Info *server)
- 	 * No need to check status, ->need_sock_shutdown is only set when it's
- 	 * CifsNeedReconnect.
- 	 */
--	shutdown = server->need_sock_shutdown && server->ssocket;
-+	shutdown = server->need_sock_shutdown;
- 	server->need_sock_shutdown = false;
- 	spin_unlock(&server->srv_lock);
+ 		tmp_rc = smb2_handle_cancelled_close(tcon, persistent_fid,
+@@ -3925,7 +3967,13 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 				 persistent_fid, tmp_rc);
+ 	}
  
-+	/* Don't release it here/yet! */
- 	if (shutdown)
--		/* Don't release it here/yet! */
--		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
-+		cifs_shutdown_transport(server);
- }
++	/*
++	 * Don't replay a close when the tcon or the whole session needs a
++	 * reconnect, the handle being closed can't be used anymore, see
++	 * smb2_reconnect().
++	 */
+ 	if (is_replayable_error(rc) &&
++	    !cifs_tcon_opens_dropped(tcon) &&
+ 	    smb2_should_replay(tcon, &retries, &cur_sleep))
+ 		goto replay_again;
  
- static int
 -- 
 2.43.0
 
