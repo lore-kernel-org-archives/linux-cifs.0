@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397065;
-	b=vPXGw6R2AHLJ8/x9PUoer98jvX4hW7BieFd9NXDWz+GVwFKVjuyEwq3QC8Tzqk0Vm/sm
-	 e7BuHUEQTxTr4U2ogLCyfP5v6V15MLexR6u7xL2A4ZwZ7Vnty9BdSpxuFGzKRaN1erYNi
-	 hrx/dreuM/7lFe5WQCygceHkeRa0aSlCyODtYKMxC/WKxhCkcYPalBCQS3qJgjx5OirPw
-	 3Z25b8GiW2p81Us5upWJUcPcqPIjxPbn5tdod2LISXTa/j62KgjfVRpawLpt7Hfz8a4Qy
-	 B8I3F/ce03zNr2ZlxXVN/F4GhXAOWoZaN0F+xHrNu3d/jP8xfiE3HwjubfPbl3QJ9yQ==
+	t=1797397085;
+	b=1NICm5Kiwn7kqgVCgPvAO9x3imAjfgsBBIS9IUnbnID/oeamG09CWhKX3nlENt+qBisf
+	 UeylC0BdCV/CkHdvIuUJepTExJlXg2in8waezh15rs4XjtKGg88hzRMxY9eZmHB7C4zBi
+	 NbzOlxOCPpZ704xt6apFuOnpd6gY2vo0qWYPzuEAl6NjcrL6kbtorjICT4VU3rG/K0q8D
+	 Scm6u+Bv+eyqxfdzIidYWqdZQrLOTEi6JgGvXRm53IXEyC92Bz/ZgcQacwytWFWpb4fVq
+	 N2zQXbYC3aTpZQj/AaH0fXuya+gs+mQeQlbGhG+9LdBmAkYu7V3p2gXETvQnyJWKNPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397085;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HX6bYaH8/6Eg5C+NWN8BOa8BCpxRlKtc9urNFSQdZUQ=;
-	b=f9jFwP5zvunFXvlcEFOn+ak9pNn4NxCIL636oRPOfw6MuRMQV5kBBCdxYB7BQRvrABg4
-	 4hO6hM6ZgjKX4wx6UmpUMTVAxogrZmcEISlgCB8HS7mhPQdz/MFg1weDTyMQY2YcSZlOA
-	 Sds1rm86e5R+QnQCE6Raqfac5xNSeQwI5/m46v2RF2tsH+n8FIo+5gGqzpjA/PMWcTn8p
-	 e2op127+goPo+Z78bl9TZhgHd7gQWXCL8GEkSwSLUxqS2Rq84UhDdHvKiBcMRlfB7Pueu
-	 SRpuNMBOYEy353qy4T+UYh976i4kxgPGWMaS2c/OvBc/HeKsReXLTamJEajMuVCFnJw==
+	bh=ESb2Bb0qjL4qMDOw3mFV7MMuFIV36kc75PL+EYQQpQA=;
+	b=BxAPQrN4H8z+GO/II7PO1VDqQCiIdSQx3jP0Oa+JF8Hgh8OUx3Lkkp3Cc5scoFIqyM4G
+	 7rwVaQz2z6OV02YB95OvDAd/gfKwPw8iZzeeWquw42HP/3V4GMpyUK11s9E037dTB75vn
+	 Ku2JwGqyEil07MjYRedxH/0mMKQCDpjsIAscGpLLZP5koK2sxyn6Ildv8Ep8fkl722sCF
+	 bFdHtESVwXr3NuLs2tCxNMyVZUPGUnftErwJ8shtOB4vB4PV3l3f29293jbZqjqHj0SJc
+	 EzQda8o6j7jPnynadONN8HfLDrBE175D6vHJTGzXCkAviUt1t6pFnuMdS8VSYHDeuIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxh2Abbx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bu/X6kje";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ED0606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86C7606A33A
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxh2Abbx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6151F01570;
-	Wed, 16 Dec 2026 04:57:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bu/X6kje
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8061B1F01569;
+	Wed, 16 Dec 2026 04:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397065;
-	bh=HX6bYaH8/6Eg5C+NWN8BOa8BCpxRlKtc9urNFSQdZUQ=;
+	s=k20260515; t=1797397085;
+	bh=ESb2Bb0qjL4qMDOw3mFV7MMuFIV36kc75PL+EYQQpQA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pxh2Abbx3m2FvuM2lLGx6ehxWDlE45YRhacbog35kNQCkn42GkYax2gfsmnDVI0Wv
-	 y9zF106bfSbsn+W+cxNXnEJ48R9ka+WG5mnylTAcbYaC78rBAUkGAzGkk9KKf1soiR
-	 YElDdg8TjNsq4kdzSV/vJXZ3jHu0lOH9ysGy/LsvYLDpKBE+lLJEDNlcZtDxTzOG4l
-	 A5vlH0Z4bytu/vDmvtZF6n4Y+9jC6h7r9z8YP1O5iLPnGFNqnEg+DmmNaAggtwWQ4H
-	 bDL0Fuj94Y98VQ4/FJ/y7zZ+UlSt92pSz1vnvGOX2fsJllVub8iFxrtLcLuatP3D8J
-	 tg29DCDgY518A==
-Message-ID: <sashiko-outbox-272116@kernel.org>
+	b=Bu/X6kjeOLPHlLib4srw/InqoK0VGHmhuxsLz60cAuauWcTeh84utDNsOf7/ySIPl
+	 PwN/eEjOXTUqbtLtrRfWpp+SzvHcsyzHK3spiDOjSTFjKF20uRqkUwZsxyuXQWqzWb
+	 SiBZPu175jmi+zTt8bQzSVqCiSr3SF2EXMzR+DThcMHsb9gpbWAdjQwY4ZtzcuyCfN
+	 B//7IX9L6Q9RC5pUSRMMjmhoYCYaOh+M3gAczKyXXdJ9iwnJ/32UpNgmkC1bs5JHpO
+	 DlFZDkjkM61LL3/e7vbky84VFLbEwBQM21YUQnjc2Hkdosy6r2+aOmsPRyyN41Qmks
+	 xIAr2GBT5YvzQ==
+Message-ID: <sashiko-outbox-272117@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 17/29] ksmbd: advertise POSIX extension v2
+Subject: Re: [RFC PATCH RESEND 19/29] ksmbd: support Unix well-known SIDs in
+ sid_to_id()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044022.F8BcjlmDKEBWRlw-62Phqsf1xpH2cDdM0pZE9qc3kvE@z>
+In-Reply-To: <20261216044024.WVrVf69Skpp4lbCrH5bxviMX7tued89unqkTUxSTGgM@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044022.F8BcjlmDKEBWRlw-62Phqsf1xpH2cDdM0pZE9qc3kvE@z>
+ <20261216044024.WVrVf69Skpp4lbCrH5bxviMX7tued89unqkTUxSTGgM@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,112 +61,153 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:57:44 +0000
+Date: Wed, 16 Dec 2026 04:58:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Critical] ksmbd: unprivileged remote SELinux and Smack xattr bypass
-  via POSIX v2 EAs
-- [Medium] ksmbd: smb2_open() maps -EPERM from smb2_set_ea() to
-  STATUS_SHARING_VIOLATION
-- [Medium] ksmbd: smb2_open() swallows -EOPNOTSUPP from smb2_set_ea() on
-  POSIX v2 CREATE
-- [Medium] ksmbd: inconsistent conn->posix_ext_version across
-  multichannel and reconnect
+- [High] ksmbd: smb_check_perm_dacl() ignores newly supported Unix SIDs
+- [High] ksmbd: set_info_sec() strips security.NTACL on non-DACL
+  SET_INFO
+- [Medium] ksmbd: ace_is_for_entry() misses Unix SIDs, causing duplicate
+  ACEs
+- [Low] ksmbd: missing Fixes trailer for commit fbe0bb2b75eb
 --
 
-commit 1fb249daa2d1d8e877f933848a20122c6e7dbac8
+commit d328b27f97b05f63bc9d37a8aabf024e96789a16
 Author: Ze Tan <tanze@kylinos.cn>
 
-ksmbd: advertise POSIX extension v2
+> ksmbd: support Unix well-known SIDs in sid_to_id()
+>
+> Commit fbe0bb2b75eb ("ksmbd: validate SID namespace before mapping IDs")
+> restricted sid_to_id() owner lookups to server_conf.domain_sid and group
+> lookups to S-1-22-2-<gid>. This rejects MS NFS/Apple well-known Unix SIDs
+> sent by clients using idsfromsid (S-1-5-88-1-<uid>, S-1-5-88-2-<gid>) as
+> well as S-1-22-1-<uid> emitted by ksmbd itself, silently dropping
+> ownership updates.
+>
+> Add sid_has_prefix() to accept server_conf.domain_sid, S-1-22-1-<uid>,
+> and S-1-5-88-1-<uid> for owner SIDs, and S-1-22-2-<gid> and
+> S-1-5-88-2-<gid> for group SIDs while preserving strict prefix and
+> subauthority count validation.
+>
+> With the full series, use a root SMB account on a share mounted
+> with vers=3D3.1.1,posix,idsfromsid. Run as local root.
+>
+>   $ touch ea-test
+>   $ chown 1001:1002 ea-test
+>
+> Run stat -c '%u:%g' ea-test on the server and expect 1001:1002.
+>
+> Signed-off-by: Ze Tan <tanze@kylinos.cn>
 
-This patch updates decode_posix_ctxt() to negotiate SMB2_POSIX_VERSION_2
-when offered by the client and updates build_posix_ctxt() to return the
-negotiated POSIX tag.
+[Severity: Low]
+This fixes a regression introduced by commit fbe0bb2b75eb ("ksmbd: validate
+SID namespace before mapping IDs").  Should this include:
 
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 8ba7359f06880..e9f2fe7efe136 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
+  Fixes: fbe0bb2b75eb ("ksmbd: validate SID namespace before mapping IDs")
+
+> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+> index 58a72e72b2655..2d06cafbc878b 100644
+> --- a/fs/smb/server/smbacl.c
+> +++ b/fs/smb/server/smbacl.c
 
 [ ... ]
 
-> @@ -1988,10 +1993,14 @@ static __le32 decode_posix_ctxt(struct ksmbd_conn=
- *conn,
->  	for (i =3D 0; i < len; i +=3D SMB2_POSIX_TAG_LEN) {
->  		const u8 *tag =3D (const u8 *)pctx + sizeof(*pctx) + i;
+> @@ -276,10 +282,13 @@ static int sid_to_id(const struct mnt_idmap *idmap,
+>  		kuid_t uid;
+>  		uid_t id;
 > =20
-> -		if (!memcmp(tag, SMB2_POSIX_TAG_V1, SMB2_POSIX_TAG_LEN)) {
-> -			conn->posix_ext_version =3D SMB2_POSIX_VERSION_1;
-> +		if (!memcmp(tag, SMB2_POSIX_TAG_V2, SMB2_POSIX_TAG_LEN)) {
-> +			conn->posix_ext_version =3D SMB2_POSIX_VERSION_2;
->  			break;
->  		}
+> -		/* Only the server domain RID has a local uid representation. */
+> -		sid_prefix =3D &server_conf.domain_sid;
+> -		if (psid->num_subauth !=3D sid_prefix->num_subauth + 1 ||
+> -		    compare_sids(psid, sid_prefix))
+> +		/*
+> +		 * Local uids are represented by the server domain RID,
+> +		 * S-1-22-1-<uid>, or MS NFS/Apple style S-1-5-88-1-<uid>.
+> +		 */
+> +		if (!sid_has_prefix(psid, &server_conf.domain_sid) &&
+> +		    !sid_has_prefix(psid, &sid_unix_users) &&
+> +		    !sid_has_prefix(psid, &sid_unix_NFS_users))
+>  			return -EINVAL;
+> =20
+>  		id =3D le32_to_cpu(psid->sub_auth[psid->num_subauth - 1]);
+> @@ -293,10 +302,12 @@ static int sid_to_id(const struct mnt_idmap *idmap,
+>  		kgid_t gid;
+>  		gid_t id;
+> =20
+> -		/* Local gids are represented by S-1-22-2-<gid>. */
+> -		sid_prefix =3D &sid_unix_groups;
+> -		if (psid->num_subauth !=3D sid_prefix->num_subauth + 1 ||
+> -		    compare_sids(psid, sid_prefix))
+> +		/*
+> +		 * Local gids are represented by S-1-22-2-<gid> or
+> +		 * MS NFS/Apple style S-1-5-88-2-<gid>.
+> +		 */
+> +		if (!sid_has_prefix(psid, &sid_unix_groups) &&
+> +		    !sid_has_prefix(psid, &sid_unix_NFS_groups))
+>  			return -EINVAL;
+> =20
+>  		id =3D le32_to_cpu(psid->sub_auth[psid->num_subauth - 1]);
 
-[Severity: Critical]
-Does enabling SMB2_POSIX_VERSION_2 allow an unprivileged remote SMB user
-to bypass SELinux and Smack xattr restrictions?
+[Severity: High]
+Does smb_check_perm_dacl() still ignore the Unix SIDs newly accepted here?
 
-With namespaced EAs reachable in smb2_set_ea(), security.selinux and
-security.SMACK64* pass the private and ACL xattr filters.  For non-root
-users, ksmbd_ea_override_creds() only clears cred->cap_effective, keeping
-init_task's LSM security blob from __ksmbd_override_fsids() while running
-on PF_KTHREAD workqueue threads.
+smb_check_perm_dacl() only compares ace->sid against a single canonical user
+SID (server_conf.domain_sid + uid, or S-1-22-1-0 for root), and
+smb_sid_in_group() only matches S-1-22-2-<gid>.  Both skip S-1-5-88-1-<uid>,
+S-1-5-88-2-<gid>, and non-root S-1-22-1-<uid>.
 
-Because security_inode_setxattr() and security_inode_removexattr() skip
-the capability check whenever inode_xattr_skipcap returns 1,
-CAP_EMPTY_SET is bypassed for both LSMs:
+When a client mounted with idsfromsid runs chown 1001:1002, it writes
+S-1-5-88-1-1001 and S-1-5-88-2-1002 ACEs alongside Everyone (S-1-1-0) into
+security.NTACL.  On a later open, smb_check_perm_dacl() skips the owner and
+group ACEs, matches only Everyone (suppressing the POSIX ACL fallback), and
+denies the owner write access with -EACCES.
 
-- Under SELinux, selinux_inode_setxattr() authorizes relabeling against
-  current_sid() (init_task's kernel_t), allowing a remote user to relabel
-  files they own to contexts permitted for kernel_t.
-
-- Under Smack, smack_privileged(CAP_MAC_ADMIN) returns true for any
-  PF_KTHREAD task, allowing a remote user on a writable share to set or
-  remove security.SMACK64* xattrs such as security.SMACK64EXEC.
-
-Should smb2_set_ea() reject security.* xattrs for unprivileged users, or
-restrict namespaced EA writes to allowed namespaces?
-
-[Severity: Medium]
-Can smb2_open() report STATUS_SHARING_VIOLATION instead of
-STATUS_ACCESS_DENIED when a non-root POSIX v2 client creates a file with
-a privileged xattr namespace such as trusted.* in SMB2_CREATE_EA_BUFFER?
-
-After smb2_creat() creates the file on disk, smb2_set_ea() drops
-capabilities via ksmbd_ea_override_creds() and gets -EPERM from
-xattr_permission().  Unlike smb2_set_stream_name_xattr(), which translates
--EPERM to -EACCES, smb2_open() propagates -EPERM to err_out where it is
-mapped to STATUS_SHARING_VIOLATION, leaving the newly created file behind.
-
-[Severity: Medium]
-Why does smb2_open() turn -EOPNOTSUPP from smb2_set_ea() into 0 once
-namespaced POSIX v2 EAs are enabled?
-
-An unknown namespace such as foo.bar passes pre-create validation and
-fails in xattr_resolve_name() with -EOPNOTSUPP, causing smb2_set_ea() to
-break out of its EA loop immediately.
-
-Swallowing -EOPNOTSUPP makes smb2_open() return STATUS_SUCCESS while
-silently dropping the unsupported attribute and every subsequent valid EA
-in SMB2_CREATE_EA_BUFFER, unlike smb2_set_info() which returns
-STATUS_NOT_SUPPORTED.
+This also allows bypassing ACCESS_DENIED ACEs for those SIDs.  Because
+parse_dacl() now maps them via sid_to_id(), an ACCESS_DENIED ACE for
+S-1-5-88-1-<uid> or non-root S-1-22-1-<uid> causes parse_dacl() to create a
+POSIX ACL_USER entry granting at least read permission, which
+smb_check_perm_dacl() then grants via its POSIX ACL fallback or an Everyone
+allow ACE.
 
 [Severity: Medium]
-Should SMB3 multichannel binding and durable handle reconnect require
-conn->posix_ext_version to match across connections?
+Can ace_is_for_entry() miss these Unix SIDs and cause duplicate ACEs on
+security descriptor queries?
 
-smb2_sess_setup() checks that bound channels match cipher_type, and
-ksmbd_reopen_durable_fd() rebinds durable handles to a new connection, but
-neither checks conn->posix_ext_version.
+After parse_dacl() translates S-1-5-88-1-<uid>, S-1-5-88-2-<gid>, or
+non-root S-1-22-1-<uid> ACEs into POSIX ACL entries and set_info_sec()
+stores the original DACL in security.NTACL, set_posix_acl_entries_dacl()
+checks stored ACEs against a single canonical SID via ace_is_for_entry().
 
-Because smb2_open(), smb2_get_ea(), and smb2_set_info_file() derive
-namespaced EA mode from work->conn->posix_ext_version while tree connects
-and files only store boolean POSIX flags, EA wire-format semantics can
-flip mid-session or after reconnect (for example, writing user.user.foo on
-a v1 channel or rejecting v1 EA names with STATUS_INVALID_EA_NAME on a v2
-channel).
+Because ace_is_for_entry() does not recognize those Unix SID aliases, it
+returns false and set_posix_acl_entries_dacl() appends duplicate
+ACCESS_ALLOWED ACEs (including FILE_DELETE_LE | FILE_DELETE_CHILD_LE for
+ACL_USER entries) on every SMB2_O_INFO_SECURITY query.
+
+[Severity: High]
+Can a non-owner holding only FILE_WRITE_OWNER_LE strip security.NTACL on a
+non-DACL SET_INFO request?
+
+In smb2_set_info_sec(), FILE_WRITE_DAC_LE is only checked when DACL_SECINFO
+is set, and set_info_sec() is called with type_check =3D false.  If a client
+sends a non-DACL SET_INFO with a DACL-absent security descriptor,
+parse_sec_desc() leaves fattr.cf_uid and fattr.cf_gid invalid.
+
+Because commit "ksmbd: enforce SD permissions before modifying ACLs" only
+sets ATTR_MODE when dacl_requested is true, newattrs.ia_valid has only
+ATTR_CTIME, so may_setattr(), setattr_prepare(), and notify_change() pass
+for a non-owner.
+
+set_info_sec() still sets store_sd =3D true because type_check is false, th=
+en
+removes security.NTACL and writes the DACL-absent SD; this succeeds for
+non-root SMB users because __ksmbd_override_fsids() keeps CAP_SYS_ADMIN.
+Later opens then hit sd->dacl !=3D KSMBD_ACL_PRESENT in smb_check_perm_dacl=
+()
+and bypass Windows DACL enforcement.  Should store_sd require
+dacl_requested (or skip updating security.NTACL when DACL_SECINFO is not
+set)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D17
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D19
