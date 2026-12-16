@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418350;
-	b=VwWbm4o/3Aikn+Zm9VW7kWIjO++hoSC6JwlBF6GMKEFJTScLclsaTstCeaeTTXa5v3c+
-	 5Oha98rhyhyAXOvrIQzY59z/BfgfCXEFjXPrjOWb4CbOa1x6FKbkO0qE8QRNCcjgfI0qg
-	 YR7eLSH/43HztJe88++PGT9Snc1nUyfq1jmBrHTqqbBTrmAWsNDlnkoaLIhT4iuFE/HVZ
-	 OQfaLqpf/7I8nBg9ar42u1g+W8LaEhr/oliSczqLxO4EZQK2WwnFv/yWl1OIMh0k5YuxI
-	 FkCt6QTvtNJZC97LC5q2g+Ef/zreDF8RUqFyhhQ0FCzy91IRybWyNhQiCpryBo7eYDQ==
+	t=1797418722;
+	b=kj4gFi5bNQkbLb/XvOBDOxZcF7RMtde0RgayaHotjqBYOBpzPX+AW7A42Q9we9IjLaQn
+	 DyjJfpiZciErD+T3X26QY/0Hf3V+UtN4XEoSgRKatYZOE0Pk4jL5hiUQ5hnu3xLYRSWZu
+	 IFocWtiUcAdeFV0u/O6kuKy6tK+W98orQ/7hILHaAqn55/QCMR0TbjG4hp7vRhAomY8Zz
+	 Kd4eFGF1FAzxX6uMb0IL49cyB32vE6SaCLyXcziophWXU4J7hN7vfbM4IIDS801eGij8X
+	 7M90ZAMV34z7O2brhODRElCdlNYzcDRQML8Ms0B8N56pWAvqIEuX6kW3g86ComRmOIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418722;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FQlqVC1n0y6J/S5idlbbYTyffC/69OKMBDxAfae3zTo=;
-	b=T+VHX5LhNyEOff9HK8Asa9QBmatJzDIOh/PqTTqzb4swsfxmwy3mo3gbrL2hr4mOHSDx
-	 JMK0y6nW9wVGVs5wkJW6n+QlBA1V/WYprcLewUViYaQF78yLWpr4vLv74EkKDYuqHPFNL
-	 RPexQnHawdwGlEl2G9ujtnXPa0/E8mRWAE6O3219BI4fp61foA5w6a/L7pAFPx2vcjcBI
-	 4XMBSHbLQ+xBOvkToG0EVEd605CR99pdX7DNgqxDWOJcSoHvU0U+5l+K/dA4joVrW0JgH
-	 QrrfX9C34X6Foz2ryayMIMBUvcXJ+Dq+8vHLB800eyViSnJVuMzirboSbiXQ4U5HTOg==
+	bh=WVJ6orNynwNENleem8NAa7OPD1VD6vLG5v/Sd2XrLLs=;
+	b=emaNIth4qGlex8u6eFNhMEc0Yd2mStpY+tiiryaUfyjoqhTMHqAPcl62avOgG65PI7N9
+	 UBQBHtoIy2rX2GMMGCuJLtdms59eHH/ZG1RGIt/w0Xt2izXYizax29N+Uj6qfP5SBjck7
+	 XN9LyIYQlUMZspU3wBoRtTF7CleLPVjkULIjE+VYUdN+m0rObNa5BHARmi/ZIqVifC1dE
+	 kmG4TL31bx7SH93VS6/KIn9ujJnRrjdXGq9GZfygvuD11W3mTIFCKA/5Exa3VaRTDEBe6
+	 7XCv7N51nPZuFhwuh0biBOyR7VK3IO/iX2zT5B2ZfEHoDstrw5XtMPforEU4kK46CDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbAZOgLj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMI8Yes7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9173C606A321
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 10:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3638606A322
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 10:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbAZOgLj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F1E1F0156A;
-	Wed, 16 Dec 2026 10:52:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMI8Yes7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3AD1F01569;
+	Wed, 16 Dec 2026 10:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418350;
-	bh=FQlqVC1n0y6J/S5idlbbYTyffC/69OKMBDxAfae3zTo=;
+	s=k20260515; t=1797418722;
+	bh=WVJ6orNynwNENleem8NAa7OPD1VD6vLG5v/Sd2XrLLs=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=MbAZOgLjKrCk2TB0gI/CE/0YZV2sBvBf8yiyT9s28PrHtPG+XcfzJBvWpQPT4oAxA
-	 jtEGpJESgzyfUP62o7+SIKJXvkyfn5qirY1RAdXmNLhleMNzRNBq47IWy9Sf7wVMxP
-	 RIfwZ4dpUpheGvRiAEfapR1Wtmj45FuKHLh8iFCuNCQ4Ag3LqisqgT410Wifvsa7Vz
-	 iWeWitsEnQzNfmBeHPvza5MM1bV+1HQvs3Jjin6cxVDI1NDOPaNq3SWjxeXRVBcw6F
-	 HgZH8ApKcRRNLXOcYv8iDpCrlNwAvDgI/bpWJkoqdiWtRj9K3lXpTS2hzaQe/GKj4Q
-	 iVmhrtnFqPgug==
-Message-ID: <sashiko-outbox-272804@kernel.org>
+	b=oMI8Yes7F5GbCJlJRh4H74s5iSvwCWMBmPrzJGq8vklLlrpuRzX7ObPhLtFnsfAdm
+	 BCaSxV5vltPTNORSQqPWtc6FJeDSyvfrfIpIuhpBuKGg1CpVOZ31MYte1I68lPERzX
+	 5EqUYlhF7RiC7BcWdWDEscLd5J9Sr7XHDwfkzGGdwtRP7NJN9pWO/pCj3d9b7jWBMn
+	 XN+cRYzJdIn5vmARmmlvAKS6v8IXnIS3+8OfK+S9qGH8PqnxabkPoZ2hrAV54WWRB6
+	 NzQEkluR+RQqdmc5ZGQW52wBYxZj8YjsEvFCSFQGGu6RfBlRh91xVsU1O8oL/p5yGb
+	 6qB+vTDNUscyA==
+Message-ID: <sashiko-outbox-272816@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/23] smb: client: add
- cifs_server_wait_for_exit_ms()
+Subject: Re: [PATCH v8 12/23] smb: smbdirect: don't let the initial rdma_cm
+ handler free the cm_id
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <5242719aa551d3fdda6b54e30717905aa0f25931.1797416283.git.metze@samba.org>
+In-Reply-To: <9b6c8485da6c5bebf4baf9d9e492ec9b686e865e.1797416283.git.metze@samba.org>
 References: <cover.1797416283.git.metze@samba.org>
- <5242719aa551d3fdda6b54e30717905aa0f25931.1797416283.git.metze@samba.org>
+ <9b6c8485da6c5bebf4baf9d9e492ec9b686e865e.1797416283.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,61 +60,131 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:52:29 +0000
+Date: Wed, 16 Dec 2026 10:58:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: KCSAN race on server->tcpStatus in
-  cifs_server_wait_for_exit_ms()
+- [Low] smb: smbdirect: unmarked lockless accesses to sc->status and
+  sc->first_error
 --
 
-commit 051b33532f35ee77af3abb890613ddc30f03ce87
+commit 0fb37a8be9d5ca99c5f287504e15bd5bab29537d
 Author: Stefan Metzmacher <metze@samba.org>
 
-smb: client: add cifs_server_wait_for_exit_ms()
+smb: smbdirect: don't let the initial rdma_cm handler free the cm_id
 
-This commit adds cifs_server_wait_for_exit_ms() to sleep for up to the
-given timeout while waking early when server->tcpStatus becomes
-CifsExiting, and uses it to replace msleep() calls in the demultiplex
-thread.
+This commit changes the initial rdma_cm event handler to keep the cm_id
+and schedule socket cleanup instead of returning -ESTALE, and updates
+connect, listen, and parameter setup paths to handle errors recorded by
+concurrent rdma_cm events on bound sockets.
 
-> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-> index a0e7818d3c8d0..197f39c231198 100644
-> --- a/fs/smb/client/misc.c
-> +++ b/fs/smb/client/misc.c
-> @@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned =
-int xid,
->  }
->  #endif
+[ ... ]
+
+> diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+> index 98ee25c0c3341..e7db80587e8d1 100644
+> --- a/fs/smb/smbdirect/connect.c
+> +++ b/fs/smb/smbdirect/connect.c
+> @@ -29,11 +29,14 @@ int smbdirect_connect(struct smbdirect_socket *sc, co=
+nst struct sockaddr *dst)
+>  	};
+>  	int ret;
 > =20
-> +/*
-> + * Sleep for at most @msecs, but stop early once the server is exiting,
-> + * cifs_put_tcp_session() and clean_demultiplex_info() wake up
-> + * server->response_q after setting CifsExiting.
-> + *
-> + * Returns true if the server is exiting.
-> + */
-> +bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
-> +				  unsigned int msecs)
-> +{
-> +	wait_event_timeout(server->response_q,
-> +			   READ_ONCE(server->tcpStatus) =3D=3D CifsExiting,
-> +			   msecs_to_jiffies(msecs));
-> +
-> +	return READ_ONCE(server->tcpStatus) =3D=3D CifsExiting;
-> +}
+> +	/*
+> +	 * E.g. the initial rdma_cm handler recorded a device removal
+> +	 * after smbdirect_socket_bind(). The status is only checked by
+> +	 * smbdirect_connect_setup_connection() under the handler lock,
+> +	 * as the initial handler may change it at any time before.
+> +	 */
+>  	if (sc->first_error)
+> -		return -ENOTCONN;
+> -
+> -	if (sc->status !=3D SMBDIRECT_SOCKET_CREATED)
+> -		return -EALREADY;
+> +		return sc->first_error;
+
+[ ... ]
+
+> diff --git a/fs/smb/smbdirect/listen.c b/fs/smb/smbdirect/listen.c
+> index 30b730540e5f8..435ba09d8f544 100644
+> --- a/fs/smb/smbdirect/listen.c
+> +++ b/fs/smb/smbdirect/listen.c
+
+[ ... ]
+
+> @@ -181,6 +194,14 @@ int smbdirect_socket_listen(struct smbdirect_socket =
+*sc, int backlog)
+>  			"listening on addr: %pISpsfc\n",
+>  			&sc->rdma.cm_id->route.addr.src_addr);
+> =20
+> +	/*
+> +	 * An event after the handler was replaced, e.g. an address
+> +	 * change of a bound listener, may already have torn it down,
+> +	 * while rdma_listen() still succeeded.
+> +	 */
+> +	if (READ_ONCE(sc->first_error))
+> +		return sc->first_error;
+
+[ ... ]
+
+> diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
+> index 2a21eeebe466f..cf893436579dd 100644
+> --- a/fs/smb/smbdirect/socket.c
+> +++ b/fs/smb/smbdirect/socket.c
+
+[ ... ]
+
+> @@ -154,14 +190,19 @@ int smbdirect_socket_set_initial_parameters(struct =
+smbdirect_socket *sc,
+>  					    const struct smbdirect_socket_parameters *sp)
+>  {
+>  	/*
+> -	 * This is only allowed before connect or accept
+> +	 * This is only allowed before connect or accept, it's not a
+> +	 * warning, as the initial rdma_cm handler changes the status of
+> +	 * a bound socket, e.g. for a device removal, then return the
+> +	 * error it recorded.
+>  	 */
+> -	WARN_ONCE(sc->status !=3D SMBDIRECT_SOCKET_CREATED,
+> -		  "status=3D%s first_error=3D%1pe",
+> -		  smbdirect_socket_status_string(sc->status),
+> -		  SMBDIRECT_DEBUG_ERR_PTR(sc->first_error));
+> -	if (sc->status !=3D SMBDIRECT_SOCKET_CREATED)
+> -		return -EINVAL;
+> +	if (sc->status !=3D SMBDIRECT_SOCKET_CREATED) {
+> +		/*
+> +		 * first_error is set before the status, pairs with the
+> +		 * smp_wmb() in __smbdirect_socket_schedule_cleanup().
+> +		 */
+> +		smp_rmb();
+> +		return READ_ONCE(sc->first_error) ?: -EINVAL;
+> +	}
 
 [Severity: Low]
-Can this trigger a KCSAN data race on server->tcpStatus?
+Should these lockless accesses to sc->status and sc->first_error use
+READ_ONCE() and WRITE_ONCE()?
 
-cifs_server_wait_for_exit_ms() reads server->tcpStatus locklessly with
-READ_ONCE(), while writers like cifs_put_tcp_session() and
-clean_demultiplex_info() use plain assignments under server->srv_lock.
+After smbdirect_socket_bind(), a device removal or address change runs
+smbdirect_socket_rdma_event_handler() ->
+__smbdirect_socket_schedule_cleanup(), which updates sc->first_error
+with WRITE_ONCE() and sc->status after smp_wmb().
 
-Under CONFIG_KCSAN_STRICT=3Dy, KCSAN flags a data race when this runs
-concurrently with cifs_put_tcp_session() setting CifsExiting.  Using
-WRITE_ONCE() for server->tcpStatus updates would pair the accesses.
+Without matching annotations, these concurrent accesses trigger KCSAN
+data-race reports and allow the compiler to reload or reorder loads
+across the barrier pair:
+
+- smbdirect_socket_set_initial_parameters() and
+  smbdirect_socket_set_kernel_settings() read sc->status without
+  READ_ONCE() before smp_rmb(), while
+  __smbdirect_socket_schedule_cleanup() writes sc->status with plain
+  stores instead of WRITE_ONCE().
+
+- smbdirect_connect() reads sc->first_error without READ_ONCE() on both
+  the check and the return.
+
+- smbdirect_socket_listen() checks READ_ONCE(sc->first_error) but reloads
+  sc->first_error with a plain read on the return instead of caching it
+  in a local variable.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797416283.gi=
-t.metze@samba.org?part=3D11
+t.metze@samba.org?part=3D12
