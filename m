@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.248
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797394948;
-	b=01ISt91o0h5PghNUI4sTjL7bnLlZrDQNEYGJ/31hVSS2VKKorhveU0MdomPCieWZUsYm
-	 rCUjkwzYeV5fAN8cjfqRtfHL/C7xOe3uOQLcBM2CkD3wOmOjhhYzbtoNF2M4w4OHmZP4U
-	 rUyqJqnDeHEK4JbuGAAzDrCwu/5p1BmVTjVtbfMgmsYCk3FPfKlLN7vHH3PTwVMjgj2KK
-	 XwrmF4uDC6CPv0H7tqci2XZQt8fhVoXgYa315DvDwLjYtLyzvU9G6N3JR+vsao1yhQkMA
-	 sIgXTOAabJkHQe+kGcLsG+VOb68Hey/x/ecl9lZQKzf/QqJdGCUDxTZG+KDO2E1Luqg==
+	t=1797394952;
+	b=ZkinYVB/UYQiq7nTQt+NVVZuS2LDOYTWTy3OtoNWduZq9i0j7pwBIRlG1ifZx3+wPHnQ
+	 4Lb+6xDqNdjFomIFFsASS7ukYuFA9QPR95pDl+zbqpP+OFt4iu6ndy8qrUXkqSpM53fd3
+	 f/1DBgpdei1aEh+vMfeeDGn5/h0CsZ2acRfN2wzJ9lBAV08ETnFK4cDTZjswO/Uym0y1N
+	 +30WnPSUBty31DJsXOYEdqhIb/skgRAgqs0GsVP9aOTWuaOIG9KypZnryHlTeCFwukQWo
+	 Q833wOTcNNbfYR+rviKVAOPzA1Cx4N1W9di3uqLAypiqEmDEihCFFQAAxy750xqksPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797394948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394952;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ltRi1sjtRl09r4EeLIxbjq6wJlkL5YSo8LRwSpwLQTw=;
-	b=aUXd+sMv92z4RJtDDx31fgvoNYmP7NqOdFHWDevuMyn7P2Y8fsVJtCp8ILTD6YuTZz7Y
-	 TAkuLyeIHdzvZkTwaRm31uPQRJk5wL/cip3UD2GOP+KGBvSoBdkH/w3YqI2jJKvfLPQDt
-	 Y/YIDw7sYKHzddVtDpRs4RJxTjiHvwzpvTNMS+4Iol/NGBi6iI7TG++s5tq9yCtJni9DF
-	 8CJRpQzXFBpiQyvxhV34mOE3ftE3CQTH8rMjgmgNwda5kkJSDRj5riUYtKCJ6hZbtS5fJ
-	 zuQ/A5BSwnbJIWzpkftX7GkxODlySXrdpPwKL++Wb8iN5++w3nzvlFLz6mLsHl2VSqw==
+	bh=YqGzodtG65Qc33iATuBjUqqg0saxGVwX4S276EgpE5I=;
+	b=vL8DLjs1U/vrfqS89dukEVed2vZeV8LJ3+3m/CWu4lcx3NyMImmYFJkllhYybTYtBwSr
+	 DB+0SzVcWD2ZHmWkOcEZ7tsSTrWP0aDTF611Qak3JCLyBs5sWUQ/9wCbv5LM67utgcqz4
+	 lOn4I7NDXYiJG+ffH0bSUC6H3bb9zMz8yiQSZz3vwASzIhpMhHzrpflI4h71BNXdzXGaB
+	 juf5YamOzCx5wOhU8+n6S6qVXLFLBHEmClztsLNhgNlowFP90uQg0v3N+4LrwUnK+SW4A
+	 2kSmUgevZ+SCL8k0rOwwHMM1/B9+dokj6r8T/6cHyfG0vKTnPg97KFPSOJsOulTPN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chenxiaosong.com;
 	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b="XUzTn41/";
-	arc=none smtp.remote-ip=91.218.175.246
-Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=WnQUS6lq;
+	arc=none smtp.remote-ip=91.218.175.248
+Received: from mta0.migadu.com (out-248.mta0.migadu.com [91.218.175.248])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04C4606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04C4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8DB606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8DB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=XUzTn41/
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=WnQUS6lq
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xfZzJaGlIFzClvJ5fmB64eHjLOOSGW2Xe+/mJLnPcdM=;
+DKIM-Signature: a=rsa-sha256; bh=PrWwfsiTfDQdK0A/YY9ytQ/sfosi3UHI6Kdb/G32yQU=;
  c=simple/simple; d=chenxiaosong.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797394945; v=1; x=1797999745;
- b=XUzTn41/9/U0LC9Rn1MtO0+JGQr/phoeG/QtXg4mdM3o6qY7locokV12axOpqj4y+R+i7ZdC
- 7UiRkacM+F3ou3FhOLKqXqvxx+t3y8E0AOwW/MrFkUt6jQQV2HZISlk6u158m2OgxIvUVEv7Ttv
- zB+fiOavJRENbzqbNt7wkfIsv8rcEfXG462+NF7MMiaWOOoCpVPbE2CcSLydMhprdWJ5HuQ+JdR
- DqPZv4d5EXX4lWmMB1UCRSDvLzJ4DQAm0MHu4vB6NtBmWMZYtXO3HKOZnIj3za3v5s4unryt02k
- KaS0KDJ+3kkliciZud1QhBLvnO7y0PdZhTDNQaUgnyV5A==
+ t=1797394949; v=1; x=1797999749;
+ b=WnQUS6lqPsT532XCS8vk0CQt4Fs5u3YU53YQCw4bVy8OrAtsQXrt7QfvSEDzLmSUfcOah+t2
+ e5ylhvEOjei8ZQEmKlgxGwYILYDFHXhR0oG/PgJ27KqOyUS3ohkm4rnY4gqJqYDE/Jk6neOUU/G
+ 9k4ji/HgmaztUbb2dWv/zb+prajk6OkQlAmQJKGdRjBLR1TYX9mryfdPhU06Pk121mCExBwnwdx
+ XCz4ldelmxzZu9J7pv38N8eS5paWI4NddH75Qpw8o4P/vn+lZ0TfM5XNZqteHK79KKhFHqty8KG
+ JYR74XEMmMHiL2jEDflK7hxzi24EIUnoVM8IjRJXmjzdg==
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ad592791b9157196;
-	Wed, 16 Dec 2026 04:22:25 +0000
-X-Mizu-Trace-ID: ad592791b9157196
+Received: by smtp.migadu.com with ESMTPS id 1fb4d5dd8bbb7c0e;
+	Wed, 16 Dec 2026 04:22:29 +0000
+X-Mizu-Trace-ID: 1fb4d5dd8bbb7c0e
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 To: linkinjeon@kernel.org,
@@ -62,9 +62,9 @@ Cc: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	chenxiaosong@chenxiaosong.com,
 	Ze Tan <tanze@kylinos.cn>
-Subject: [RFC PATCH 25/29] smb: client: send namespace-qualified EAs
-Date: Wed, 16 Dec 2026 04:21:53 +0000
-Message-ID: <91a7265f950dbc0de18db10488830213f3d00ddb.1797337087.git.tanze@kylinos.cn>
+Subject: [RFC PATCH 26/29] smb: client: reject EA values that cannot be sent
+Date: Wed, 16 Dec 2026 04:21:54 +0000
+Message-ID: <d93effdbd81ba1df13834ab48a332df281dc5994.1797337087.git.tanze@kylinos.cn>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797337087.git.tanze@kylinos.cn>
 References: <cover.1797337087.git.tanze@kylinos.cn>
@@ -81,198 +81,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Ze Tan <tanze@kylinos.cn>
 
-Send complete Linux xattr names on POSIX v2 mounts and accept any
-valid namespace. Preserve legacy user namespace encoding otherwise.
+Reject oversized values before converting to the 16-bit wire length
+and keep empty setxattr requests from turning into deletions. Preserve
+the DOS attribute and creation time aliases when handling OS/2 names.
 
-With the full series, run as root on a POSIX v2 mount using an
-SMB account mapped to root on the server.
+On a writable POSIX v2 mount with the full series, run
 
   $ touch ea-test
-  $ setfattr -n user.review -v one ea-test
-  $ setfattr -n trusted.review -v two ea-test
+  $ setfattr -n user.review -v keep ea-test
+  $ setfattr -n user.review -v "" ea-test
+  $ getfattr -n user.review ea-test
+  $ setfattr -x user.review ea-test
 
-Run getfattr -m - -d ea-test as root in the backing directory.
-Expect user.review="one" and trusted.review="two".
+Expect the empty set to fail with EOPNOTSUPP, the read to return
+keep and the explicit removal to succeed.
 
 Signed-off-by: Ze Tan <tanze@kylinos.cn>
 ---
- fs/smb/client/xattr.c | 105 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 98 insertions(+), 7 deletions(-)
+ fs/smb/client/xattr.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/fs/smb/client/xattr.c b/fs/smb/client/xattr.c
-index 77028cca11de..a893fb6d292f 100644
+index a893fb6d292f..daacc90ce5b0 100644
 --- a/fs/smb/client/xattr.c
 +++ b/fs/smb/client/xattr.c
-@@ -36,11 +36,68 @@
- #define SMB3_XATTR_CIFS_NTSD_FULL "system.smb3_ntsd_full" /* owner/DACL/SACL */
- #define SMB3_XATTR_ATTRIB "smb3.dosattrib"  /* full name: user.smb3.dosattrib */
- #define SMB3_XATTR_CREATETIME "smb3.creationtime"  /* user.smb3.creationtime */
--/* BB need to add server (Samba e.g) support for security and trusted prefix */
+@@ -183,13 +183,8 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
+ 	/* if proc/fs/cifs/streamstoxattr is set then
+ 		search server for EAs or streams to
+ 		returns as xattrs */
+-	if (size > MAX_EA_VALUE_SIZE) {
+-		cifs_dbg(FYI, "size of EA value too large\n");
+-		rc = -EOPNOTSUPP;
+-		goto out;
+-	}
 -
- enum { XATTR_USER, XATTR_CIFS_ACL, XATTR_ACL_ACCESS, XATTR_ACL_DEFAULT,
- 	XATTR_CIFS_NTSD_SACL, XATTR_CIFS_NTSD_OWNER,
--	XATTR_CIFS_NTSD, XATTR_CIFS_NTSD_FULL };
-+	XATTR_CIFS_NTSD, XATTR_CIFS_NTSD_FULL, XATTR_OS2, XATTR_POSIX };
-+
-+static bool cifs_valid_posix_ea_name(const char *name, size_t name_len)
-+{
-+	const char *separator;
-+	size_t offset = 0;
-+	unicode_t codepoint;
-+	int char_len;
-+
-+	if (!name_len || name_len > XATTR_NAME_MAX ||
-+	    memchr(name, '\0', name_len))
-+		return false;
-+
-+	separator = memchr(name, '.', name_len);
-+	if (!separator || separator == name || separator == name + name_len - 1)
-+		return false;
-+
-+	while (offset < name_len) {
-+		char_len = utf8_to_utf32(name + offset, name_len - offset,
-+					 &codepoint);
-+		if (char_len < 0)
-+			return false;
-+		offset += char_len;
-+	}
-+
-+	return true;
-+}
-+
-+static const char *
-+cifs_xattr_wire_name(const struct xattr_handler *handler, const char *name,
-+		     struct cifs_tcon *tcon, char **allocated_name)
-+{
-+	const char *wire_name;
-+
-+	*allocated_name = NULL;
-+	if (!tcon->posix_extensions ||
-+	    tcon->ses->server->posix_ext_version < SMB2_POSIX_VERSION_2) {
-+		if (handler->flags == XATTR_POSIX)
-+			return ERR_PTR(-EOPNOTSUPP);
-+		return name;
-+	}
-+
-+	if (handler->flags == XATTR_OS2) {
-+		*allocated_name = kasprintf(GFP_KERNEL, "%s%s",
-+					 XATTR_USER_PREFIX, name);
-+		if (!*allocated_name)
-+			return ERR_PTR(-ENOMEM);
-+		wire_name = *allocated_name;
-+	} else {
-+		wire_name = xattr_full_name(handler, name);
-+	}
-+
-+	if (!cifs_valid_posix_ea_name(wire_name, strlen(wire_name))) {
-+		kfree(*allocated_name);
-+		*allocated_name = NULL;
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	return wire_name;
-+}
- 
- static int cifs_attrib_set(unsigned int xid, struct cifs_tcon *pTcon,
- 			   struct inode *inode, const char *full_path,
-@@ -103,6 +160,8 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
- 	struct tcon_link *tlink;
- 	struct cifs_tcon *pTcon;
- 	const char *full_path;
-+	const char *ea_name;
-+	char *allocated_name;
- 	void *page;
- 
- 	tlink = cifs_sb_tlink(cifs_sb);
-@@ -148,17 +207,28 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
- 				CIFS_I(inode)->time = 0;
+ 	switch (handler->flags) {
++	case XATTR_OS2:
+ 	case XATTR_USER:
+ 		cifs_dbg(FYI, "%s:setting user xattr %s\n", __func__, name);
+ 		if ((strcmp(name, CIFS_XATTR_ATTRIB) == 0) ||
+@@ -208,12 +203,18 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
  			break;
  		}
-+		fallthrough;
-+	case XATTR_OS2:
-+	case XATTR_POSIX:
+ 		fallthrough;
+-	case XATTR_OS2:
+ 	case XATTR_POSIX:
  
  		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NO_XATTR)
  			goto out;
  
-+		ea_name = cifs_xattr_wire_name(handler, name, pTcon,
-+					       &allocated_name);
-+		if (IS_ERR(ea_name)) {
-+			rc = PTR_ERR(ea_name);
++		if (size > U16_MAX) {
++			rc = -E2BIG;
 +			break;
 +		}
++		if (size > MAX_EA_VALUE_SIZE || (value && !size))
++			break;
 +
- 		if (pTcon->ses->server->ops->set_EA) {
- 			rc = pTcon->ses->server->ops->set_EA(xid, pTcon,
--				full_path, name, value, (__u16)size,
--				cifs_sb, NULL);
-+				full_path, ea_name, value, (__u16)size,
-+				cifs_sb, inode);
- 			if (rc == 0)
- 				inode_set_ctime_current(inode);
- 		}
-+		kfree(allocated_name);
- 		break;
+ 		ea_name = cifs_xattr_wire_name(handler, name, pTcon,
+ 					       &allocated_name);
+ 		if (IS_ERR(ea_name)) {
+@@ -238,7 +239,7 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
+ 	case XATTR_CIFS_NTSD_FULL: {
+ 		struct smb_ntsd *pacl;
  
- 	case XATTR_CIFS_ACL:
-@@ -279,6 +349,8 @@ static int cifs_xattr_get(const struct xattr_handler *handler,
- 	struct tcon_link *tlink;
- 	struct cifs_tcon *pTcon;
- 	const char *full_path;
-+	const char *ea_name;
-+	char *allocated_name;
- 	void *page;
+-		if (!value)
++		if (!value || size > MAX_EA_VALUE_SIZE)
+ 			goto out;
+ 		pacl = kmalloc(size, GFP_KERNEL);
+ 		if (!pacl) {
+@@ -369,6 +370,7 @@ static int cifs_xattr_get(const struct xattr_handler *handler,
  
- 	tlink = cifs_sb_tlink(cifs_sb);
-@@ -308,13 +380,24 @@ static int cifs_xattr_get(const struct xattr_handler *handler,
- 			rc = cifs_creation_time_get(dentry, inode, value, size);
+ 	/* return alt name if available as pseudo attr */
+ 	switch (handler->flags) {
++	case XATTR_OS2:
+ 	case XATTR_USER:
+ 		cifs_dbg(FYI, "%s:querying user xattr %s\n", __func__, name);
+ 		if ((strcmp(name, CIFS_XATTR_ATTRIB) == 0) ||
+@@ -381,7 +383,6 @@ static int cifs_xattr_get(const struct xattr_handler *handler,
  			break;
  		}
-+		fallthrough;
-+	case XATTR_OS2:
-+	case XATTR_POSIX:
+ 		fallthrough;
+-	case XATTR_OS2:
+ 	case XATTR_POSIX:
  
  		if (cifs_sb_flags(cifs_sb) & CIFS_MOUNT_NO_XATTR)
- 			goto out;
- 
-+		ea_name = cifs_xattr_wire_name(handler, name, pTcon,
-+					       &allocated_name);
-+		if (IS_ERR(ea_name)) {
-+			rc = PTR_ERR(ea_name);
-+			break;
-+		}
-+
- 		if (pTcon->ses->server->ops->query_all_EAs)
- 			rc = pTcon->ses->server->ops->query_all_EAs(xid, pTcon,
--				full_path, name, value, size, cifs_sb, NULL);
-+				full_path, ea_name, value, size, cifs_sb, inode);
-+		kfree(allocated_name);
- 		break;
- 
- 	case XATTR_CIFS_ACL:
-@@ -442,7 +525,14 @@ static const struct xattr_handler cifs_user_xattr_handler = {
- /* os2.* attributes are treated like user.* attributes */
- static const struct xattr_handler cifs_os2_xattr_handler = {
- 	.prefix = XATTR_OS2_PREFIX,
--	.flags = XATTR_USER,
-+	.flags = XATTR_OS2,
-+	.get = cifs_xattr_get,
-+	.set = cifs_xattr_set,
-+};
-+
-+static const struct xattr_handler cifs_posix_xattr_handler = {
-+	.prefix = "",
-+	.flags = XATTR_POSIX,
- 	.get = cifs_xattr_get,
- 	.set = cifs_xattr_set,
- };
-@@ -532,5 +622,6 @@ const struct xattr_handler * const cifs_xattr_handlers[] = {
- 	&smb3_ntsd_xattr_handler, /* alias for above since avoiding "cifs" */
- 	&cifs_cifs_ntsd_full_xattr_handler,
- 	&smb3_ntsd_full_xattr_handler, /* alias for above since avoiding "cifs" */
-+	&cifs_posix_xattr_handler,
- 	NULL
- };
 -- 
 2.43.0
 
