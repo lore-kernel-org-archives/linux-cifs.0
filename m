@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396486;
-	b=crrWB1pL1jBkfCi0n6W4TO4qNRzDbha5De4OIvIcLxF5iPc7uLsULVtHIqFjY72hccDQ
-	 RthUvIJ4JL3dlJXz03RbenkVHagrTKt0Meq9hUmVp/y0jt/0CtMdcCyvTsdeXOoi413qc
-	 ZAaMcIOy0ExicMFvo/12v4jVEXs/634ikBotUxPTmvWAWUCxYkE3JXfVqDmCXJWQu2Piu
-	 jhoWmyxBZyVc+c9pPouyPmfc7U+Ia5Scl6S/PZEqsAgBT9r+wqIajxf/NF0ij1dY9kwup
-	 bOWWrwM7BesZdHDV4fFV2nxoRCgvxNr7M5d8AFyGz6DD2kE7PNxR7Qx3IQmTTsNV4Zw==
+	t=1797396637;
+	b=lr40Pm+x5TrTHo1B/qbZc92olPePtDy5ak1k1yZBa6hoZDcw1c9SAyW24OdY4P7cE1kL
+	 ZU6Ou3gVhRnfw5ieoPU+krBBAwFNRphZXtrpwWY/j7y9E6rvIk0eXX3Emin2WT9Fqd8ZZ
+	 WNm/P4FDEMzDUeGU7Zz4ugHOMtfUkRNhj/V1cMYgdGWtK2gw8dX3U5i/u8vNHcZdha0Q3
+	 WPg465RgQagSP/UHogXVallyxb/A6YHhm521a0s2Bp8vulaRywNyoyi7DvegU6uUcof6c
+	 JaRqg0Eoo6GMB2x9Ywfbx6fUt7m/JWOFUEYli+cgsaB1HH2i5SRteCPcGMCRmYQH1Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396637;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=u8Y5MsGzQsksTXxiTGWTcaXivtI2LefmaqcdFsny4qM=;
-	b=Wrnr9zSkNqxODeAvsDiDT/cQN6MeDPGUGm5DNsVcTKNRWIsKC492VwMbfOrGb3YvuPT0
-	 zqq9dfBuqO+HdQ+xs63rCWDXvAazPMuvjv8xT/dktwlBMxtvDIpjfRNSPLWDXPmBcN74F
-	 JGs54M4J+fOzIJRipszvpmXxtrHmoVVzu9YdfP2c1yhcph4ngFp0kQBhZuQuZkfdeIiNf
-	 oUwarzDZm19W3rl8rUcMeqw9Qrhb2BWP9CXXehMlOjza3dIone3D76FZmqmAvMWSrs4fR
-	 w3CcWpfnljuq+5hmoklH4mY1hNa7GnG4w2HyMVNii+AKp5P3sR1+55NW+s4326po7Fw==
+	bh=mEfr13OkgWlFMXLKt7yDqC45JAmcJPp1y91Hg/1RWyM=;
+	b=LXTjQn4sOXQ8TtH8DNlGVffTW3X4lbVuGSI34EW422KmrjDfYJ0vXPnGRuA5rn3nOgar
+	 uBy8940R83JtauvCQkeizsqlb9fRSqSR5LYJeCeQeBk/Z2zdSp4s8DOlokF2m++oBefEB
+	 taGuZKBPEhqst2GeoTkTsgEeKYN/r8gAz1mIexvTCvx304IgmTuZQC8UEeCZ4fgC79msE
+	 aDT25+QH63QGSGf1o20vindF+ewWHyxWTouWkFU4bOa4fjhplPTZJR3RIaUUitFNNb42j
+	 HZ9WZIRmW2cXj04r8Mb7I6+HwB98W0ydcktyRyDfy/sPj+qrAfxzWqHJ6yBNbg1f/Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jE+mAfmr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX4m5iUT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF6A606A31D
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF28606A31D
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 04:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jE+mAfmr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C356B1F00936;
-	Wed, 16 Dec 2026 04:48:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX4m5iUT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F8C1F00936;
+	Wed, 16 Dec 2026 04:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797396485;
-	bh=u8Y5MsGzQsksTXxiTGWTcaXivtI2LefmaqcdFsny4qM=;
+	s=k20260515; t=1797396637;
+	bh=mEfr13OkgWlFMXLKt7yDqC45JAmcJPp1y91Hg/1RWyM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jE+mAfmr6kWpoN6djEAtocWiv09AVgorUCQ5ghnzHt8aFjf1FWjaC6+6TMZ/PLmdb
-	 parOvehm9IwP30Dldyvz/op8ky414+1kVHFGLdpNKmQ9JMK2Ve21+2GrG0+9AvQTbJ
-	 9BMyMcOKC6nFZ6L3IbE6kDzL+xH+NKTZO/7o0yFGTlPBcq4eJduuNPhVuPVoj6uLlC
-	 /E/lO4ObIcDh6h6V8yMKVKrYFOAR/bjJHq52I7U4ZlS6HzRpBUtrFMcJkhguOlXMY1
-	 LuM5ucvcma0Emx+9kNHM4tFYVEeA2yA5+8Yq/laHNU/9c61g7BB0Pg14N6V7/RFVrR
-	 bimioBhCrJGJw==
-Message-ID: <sashiko-outbox-272098@kernel.org>
+	b=CX4m5iUT21J8VQz/3I6XenyGCBJGihN/jJVOIv/oxt7OO3l8sIVmqCHG4maYaT/76
+	 W97YA/RDRnfTESYf+USDf+Yf7rVSstsN0ZEsuesyMC7G1LwTW3izzJS4/YVy+YOPkl
+	 eMRSRh751w6/K3V17QCBcicUbVTa7mDEa4ZxxYenEEgrj79Xv4sXOeRb8M3NcYsqHx
+	 LVBpU9pJ7R4p+FtXPr3o6LYdDsnQ7UcCkoRyfCalcLiaQ41GR3Qg8uwcGQuDG4eDeZ
+	 KlL81Sb541ujKoVfnfaqwnd+6vrm44KSu2CnMk+6IIF4uHY7mHO/W+ipr+t59KlqdE
+	 QkSwK78Y446UQ==
+Message-ID: <sashiko-outbox-272100@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH RESEND 06/29] ksmbd: bound SMB2 EA name debug output
+Subject: Re: [RFC PATCH RESEND 11/29] ksmbd: fetch xattr data after a
+ zero-length size probe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: ChenXiaoSong <chen.xiaosong@linux.dev>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261216044011.8ZKozQvravdiWm3ZpHozYVzpaFwY81xCJj2piT53v9U@z>
+In-Reply-To: <20261216044016.zwEMjke07KF6rNMNCO8Zj_-XQST20l-b11VknfYkvk8@z>
 References: <cover.1797337087.git.tanze@kylinos.cn>
- <20261216044011.8ZKozQvravdiWm3ZpHozYVzpaFwY81xCJj2piT53v9U@z>
+ <20261216044016.zwEMjke07KF6rNMNCO8Zj_-XQST20l-b11VknfYkvk8@z>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,48 +61,67 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:48:05 +0000
+Date: Wed, 16 Dec 2026 04:50:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ksmbd: commit message misstates OOB risk and printk precision in
-  smb2_set_ea()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ksmbd: return early on zero-length probe in ksmbd_vfs_getxattr()
+- [Low] ksmbd: missing Fixes trailer for ksmbd_vfs_getxattr()
+  zero-length probe fix
 --
 
-commit 51bb768acfb8502a4a2f395b5549d5b9783215a1
+commit 066b7fa89408c72b959e54f43455cebcb50530b5
 Author: Ze Tan <tanze@kylinos.cn>
 
-> ksmbd: bound SMB2 EA name debug output
+> ksmbd: fetch xattr data after a zero-length size probe
 >
-> SMB2 EA names carry an explicit length, but the debug print uses %s and
-> therefore trusts the client-provided terminator. A malformed entry can
-> make it read into the value or past the request buffer.
+> Pass a nonzero buffer length to the second getxattr call. A value that
+> grows from zero bytes must be copied or return an error.
 >
-> Use EaNameLength as the printk field width.
->
-> Enable the smb debug category on ksmbd. On a non-POSIX mount, run
+> In the backing directory, alternate between empty and nonempty
+> values while a POSIX client reads user.flip on the same file.
 >
 >   $ touch ea-test
->   $ setfattr -n user.short -v payload ea-test
+>   $ for i in $(seq 1000); do
+>   >   setfattr -n user.flip -v "" ea-test
+>   >   setfattr -n user.flip -v abc ea-test
+>   > done
 >
-> Check the server log for name : &lt;short&gt;, name_len : 5. The value
-> should not appear in the name field. Restore the debug setting.
+> Successful reads should return either zero bytes or exactly abc.
+> A growth race may also cause the read to fail.
 >
 > Signed-off-by: Ze Tan <tanze@kylinos.cn>
 
 [Severity: Low]
-Does the commit message overstate the out-of-bounds risk here?
+This fixes a bug in ksmbd_vfs_getxattr() introduced by f44158485826
+("cifsd: add file operations").  Should this include:
 
-Before ksmbd_debug(), smb2_set_ea() already checks buf_len and rejects
-any entry where eabuf->name[eabuf->EaNameLength] is non-zero or
-strnlen() differs from EaNameLength.  Describing this hardening cleanup
-as an active out-of-bounds read fix could mislead stable backport triage.
+  Fixes: f44158485826 ("cifsd: add file operations")
 
-Two smaller inaccuracies remain: %.*s sets the precision rather than the
-field width (%*s would not bound the read), and the log example uses
-HTML entities (&lt;short&gt;) instead of literal angle brackets
-(<short>).
+> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+> index a619d4349b094..eb9358082b92a 100644
+> --- a/fs/smb/server/vfs.c
+> +++ b/fs/smb/server/vfs.c
+> @@ -975,7 +975,7 @@ ssize_t ksmbd_vfs_getxattr(const struct mnt_idmap *id=
+map,
+>  		return -ENOMEM;
+> =20
+>  	xattr_len =3D vfs_getxattr(idmap, dentry, xattr_name,
+> -				 (void *)buf, xattr_len);
+> +				 buf, max_t(ssize_t, xattr_len, 1));
+>  	if (xattr_len > 0)
+>  		*xattr_buf =3D buf;
+>  	else
+
+[Severity: Low]
+Can ksmbd_vfs_getxattr() return early when xattr_len <=3D 0 instead of
+passing max_t(ssize_t, xattr_len, 1) to the second vfs_getxattr() call?
+
+When ksmbd_vfs_xattr_len() returns 0, *xattr_buf is already NULL and there
+is no payload to copy.  Returning early matches ksmbd_vfs_listxattr(),
+avoids a 1-byte kmalloc() and second vfs_getxattr() on empty xattrs, and
+avoids failing with -ERANGE if the value grows past 1 byte between calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044006.VPVQ=
-LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D6
+LxpsST65r7VJlvhaIw2EBxgopvfRtiy2MboG_CI@z?part=3D11
