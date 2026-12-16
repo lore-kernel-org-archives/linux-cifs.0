@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426707;
-	b=Nw/xIpM/QCFuVw/tYId8zH8uVWsVVQWWQ6hs9VD+NWUmkoInA5wa4CymY7LhjB4xQvY4
-	 YvEfnEe80fHJ3DWYyqztHVowGrQF3mTRUtp0sHATTdbkfAflxWlyneYt5yI5QbzGYWvqd
-	 azJBXQog1NYFOWYTmO5d2zjo5tIZYe9Hu/qkrY6qVpKJ+N7jdf2/X1ijK/sCIRVS5EQ56
-	 g4wmdkk+eOa9aoYqsQN2ybBJR//i5GJ6ERrzbmjoEw7rydn84BrMKdKpa2SHUBoElQTu/
-	 iaUujg+fezgj+YO0GWndGFswlC0JJpU2qwlISjhoa9vNgfBWoCoFAsCJxWCwLnDH/ug==
+	t=1797427325;
+	b=shucUqUatywVnGoSPLVFhiDrEV5gd7Bv9Nvsu06wwjNNtu9e+c5F2iscC+hkdhCtcq9a
+	 IdmJ90+5IONnCNuOax3lVnP4mQ/xyiNHNT2XPdVuNrjhqfAG7rjKIrbqyGin471Pjo6e6
+	 9RtewUZR3W1c5BsPQEiDOBsvsPiRzSg7XZo6vht9/pHeEz5v7ihlKrFJ6QmEXp8zMfebA
+	 L7qYBRA+xuuWt8h0ffF8UA5aGyrFwF/Dtotr1Zwq3VEwWyVOGSoD4l5tvXr7N+G8lwOVk
+	 PRXodXLBQFnKuvEMXfnu3N9aZyaP4KjlTaZ+XBJWklszdtCirrV6ZcfkJlIzvVGncYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426707;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LH00NqIA5M7pdKgLTl4eg0C7gaQ3XrXnNJ4GbvOqR7M=;
-	b=NvWf5Zk8HfBAdltX+e+0Bvd4YN8HpfbXuWi1UsOgkB/gbtfcVh22jv2ZMiPzCPwEIXID
-	 088yQsTkUB/W2utZHP2Xz625ytCLeiroXrP7ysCsGgGkhdnrmWH1Or+G+DSO0RSXEhRxT
-	 xfLxLQrL/mdYp7dRZoYLeBH9gMuh4GrtIRo5/Qh50hGTZytTB9+NZuaw4Xw8nQB/i+X2E
-	 R2bmZbJaCbQ8um5oWOcKkGgO1Wx7sXPQU+oLjyqBd4DDFDQ4MZ2hyfaQkwIEULmHeACFe
-	 kmegAltf3XMnlD1O3YUGS8NR3CRHnlf/0qEiEBk45KimGJOwBaFqLa9SsbcEBj3Qs/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427325;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GER3jxkguHAwXstJbI7z/yLF1GxfUQFPXDd17CbtkG0=;
+	b=j1tZMEsfVcSDDSa4qnXF/xrIY9VdytEoT8kj0EtyvGSZOR3IJDHhGasmpXD/m3fa/OKR
+	 SQAXmEcgkcZViSXYmlVkUZt7zH1Aq/A/uAamNTCofwwxV92e5w+Yk4F+aX1862CXpR1v0
+	 UuBzPBnGV9zcEgKEhXciJNj62W6NYHu4D3YYPZRhiXTf7c8JFlwda+99vOTG2dom4HZpn
+	 uwrJmnUSsOejyKF9SRvycAoSw7CBT+YUT3GqO5IFS7P3Lg1C4ht8Z890jhHJhCgeqc4wq
+	 IPxMn0OaWHY1R6kUAiy3yffHuyItPmKYBD3rckrAY32xyy7LdaXqik6KKzr/cmxp32A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkrWZQzd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqNmyFku;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6930F606A336
-	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 13:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6B2606A322
+	for <linux-cifs@vger.kernel.org>; Wed, 16 Dec 2026 13:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkrWZQzd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F291F01562;
-	Wed, 16 Dec 2026 13:11:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqNmyFku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656CA1F00936;
+	Wed, 16 Dec 2026 13:22:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426707;
-	bh=LH00NqIA5M7pdKgLTl4eg0C7gaQ3XrXnNJ4GbvOqR7M=;
-	h=From:To:Cc:Subject:Date;
-	b=VkrWZQzdOvyCTieHQDEasLtgJl1Jq5QDohWSl65xiYVg0EPDHCe7zpZtuvpRFk7f+
-	 laH04dAbHSECLjq4r2TPWcJVaaGSl+NR5BP//J6rr/KWPY12FWgZAMWIxcCP/G9K1I
-	 eQCyxoftsH0SQeiGofxOupBTF5FszbfY0JbuD2469Oe25Au1R/5mPTtwHM93q+C7tq
-	 b2NYKPRgxQAMf2Xe/cjMq5Tj570uPUhGt4etB2PGO4IQ3sZhCg6f4d+XiVBcdVFrDG
-	 o0pv/54ZA0g4l+7pA0QnJo+ahzDI20vAl8S913zOh7QRLfUSeqnPFG+O/6ZRBrvlh9
-	 d0RhUlrAhW+WA==
-From: Namjae Jeon <linkinjeon@kernel.org>
-To: linux-cifs@vger.kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	atteh.mailbox@gmail.com,
-	chenxiaosong@chenxiaosong.com,
-	chenxiaosong@kylinos.cn,
-	icb@fastmail.org,
-	mike.michalo@gmail.com,
-	wangzhaolong633@gmail.com,
-	Namjae Jeon <linkinjeon@kernel.org>
-Subject: [PATCH] ksmbd: statically initialize ipc_timer_work
-Date: Wed, 16 Dec 2026 22:11:26 +0900
-Message-Id: <20261216131126.53330-1-linkinjeon@kernel.org>
-X-Mailer: git-send-email 2.25.1
+	s=k20260515; t=1797427325;
+	bh=GER3jxkguHAwXstJbI7z/yLF1GxfUQFPXDd17CbtkG0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=cqNmyFkuKVLUUV2jAEUN/T2yNYVHrYv9dxVLF1TQ768vUFm6t9oNz/wXu8vqRj92d
+	 /HesluSMLV3iVI1si2TI4fUwvpcRKa/DFyKnbxHobErdstwb1nq8HHKCUIRfW+XaCO
+	 0ZaD1xqV1hipGABeGwl5Fv19WUwO5wJtswx3X9Bp2RExnkHcaMGvJWdznYk+oElw2L
+	 V8feKx0vuuu8H+NXgx6aLnZnSg3a9IPEX8smhaC8HUkHkEsV2EYI1IVFjtudbgVBZD
+	 dKSAOyk6atRxnZ34LtQv6S5OPwqEqeDeNm8qS53V/iWX5Z462ebdB3RIT5e7dvpDP2
+	 XWctn58WpA1ZA==
+Message-ID: <sashiko-outbox-273064@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: statically initialize ipc_timer_work
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Namjae Jeon" <linkinjeon@kernel.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261216131126.53330-1-linkinjeon@kernel.org>
+References: <20261216131126.53330-1-linkinjeon@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -63,45 +58,23 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 13:22:04 +0000
 
-ksmbd_server_init() registers the ksmbd-control class before calling
-ksmbd_ipc_init(). Write of "hard" to the kill_server attribute can
-therefore reach ksmbd_ipc_soft_reset() before ipc_timer_work has been
-initialized. Calling cancel_delayed_work_sync() on it then triggers
-a warning in __flush_work() because the work function is NULL.
+> ksmbd_server_init() registers the ksmbd-control class before calling
+> ksmbd_ipc_init(). Write of "hard" to the kill_server attribute can
+> therefore reach ksmbd_ipc_soft_reset() before ipc_timer_work has been
+> initialized. Calling cancel_delayed_work_sync() on it then triggers
+> a warning in __flush_work() because the work function is NULL.
+>=20
+> Use DECLARE_DELAYED_WORK() to initialize ipc_timer_work before the
+> kill_server attribute becomes visible.
+>=20
+> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
+d tranport layers")
+> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 
-Use DECLARE_DELAYED_WORK() to initialize ipc_timer_work before the
-kill_server attribute becomes visible.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
----
- fs/smb/server/transport_ipc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index f2335145edaf..aac93cd8158f 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -69,7 +69,8 @@ struct ipc_msg_table_entry {
- 	unsigned int		msg_sz;
- };
- 
--static struct delayed_work ipc_timer_work;
-+static void ipc_timer_heartbeat(struct work_struct *work);
-+static DECLARE_DELAYED_WORK(ipc_timer_work, ipc_timer_heartbeat);
- 
- static int handle_startup_event(struct sk_buff *skb, struct genl_info *info);
- static int handle_unsupported_event(struct sk_buff *skb, struct genl_info *info);
-@@ -1056,7 +1057,6 @@ int ksmbd_ipc_init(void)
- 	int ret = 0;
- 
- 	ksmbd_nl_init_fixup();
--	INIT_DELAYED_WORK(&ipc_timer_work, ipc_timer_heartbeat);
- 
- 	ret = genl_register_family(&ksmbd_genl_family);
- 	if (ret) {
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216131126.5333=
+0-1-linkinjeon@kernel.org?part=3D1
