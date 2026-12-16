@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436403;
-	b=MJv3uuD2ES4P6zlOgC0Abms0DCYsrgMgx8Iqr5FnBoYX6w6pvGXT5tUQwkkrxRnIo5qG
-	 sf4ppEOLuK/3N4BPIvYlfub1+9eZ+uddRW1vAQNp+U4aB+NnYrCDtl6k/oHvp9QpSPWr/
-	 qPJwJfp48YpIXgycN31gKI0TwNlNrxI9eTp9WcewMFZeLMd8oU8jU+imViTivsRM7VInj
-	 QMIw0ErSk02vjD1s9MbP+87KaibW8PKJVU5KS6O1O4UFJ44i11cO921cf8R6goEeDvBR8
-	 pkYW4Mp0vnEUSNgyFPctbsxVXMJtGqwD/00Z4USTFaNLLcI3nVkQLCXapklUp+lEjqQ==
+	t=1797436411;
+	b=eU8v7jfUqWkyydv9DNHKxrqwp/jUWeEa0/8DmSLtCwk3TF+3u7kok7UNZZwwxUjX+2PW
+	 1GKCbfjZ0OAsE6/I4woX7lPj3JdIt+8TofJ/De4MDd4xOHbZr8BJ7VgD5UyPK03bQjrXk
+	 rgDomDBHjAw5v5nGpx1gEpUrFtR57nYSL58QnqsRentXwe/OAwZZOACbG50f1lWNX11Zu
+	 HGpVS9HO4ZyD9EVwQSVAWnZyYFw95OYMkEZYFpmwk8qkvDrkD7Hx9WeKzVF+9hE3suBWX
+	 /15t2iuSPuwtF1+PcuapQnQWbOo6RuX5htlNthst8hIu4VmtN3UKz4N6+mUox1GKCBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8OZFZofa0gfsW9YMtIcrqloSPKv2wcWJ+4svZDqM9ms=;
-	b=ZpEl1cIV7ET6pSNjLGmz5L3j2DV6Q19YOF/83OesDA3cWOHT5w14RQ1WOU+DGpdr6Ge8
-	 SiRvs7q5H5YarWeXgDTPI9BsZL8Z0r35ZJXqNRBXu4vg+IFvR/UWJ4q24a6ieH5Fh7Xzc
-	 OJTJD6RXpguTBkfDFYYSpEDceJ32sim2ougRFMUGEj8aMegZeDZ7kTypIzvqk+tnBkFrt
-	 A6YidCS8VBIW+d8vQdOE72hdsJ8ON+eLuZJb88uE/ONAwlh2on40QEOQPnAopKmCL50hj
-	 wg+vqP1xeiOvT/r9oj6CjdxxtZGMF0TM94VYyK0zaSVJ3hotMCcwCqlU7SeIVRiTfwg==
+	bh=xP8alaO4Z9wraFDORO4YxRT0LIJ5BofGpjDU7quhwVs=;
+	b=yM9qBhB0E+B5MNqihfWr6au9P4wp9Zy/jmyIn2+19cqKwByif6YYY9SVrwny2rz495BC
+	 iHZUT7P46FW1SGyy8NWq+nZCueXp6km9J3E/hc7GOYnOuD3w+pG7PvM35a+F5qhg3Xe5h
+	 KDlWS01mJZniiw7aIpU6QSf+HbE38zziTxNUoCuAU5gHPzGPak3ugz8HbIZ0Odb/axz8G
+	 ATrNQusa9VNlSdSVGMZIxREB/HXmHPzhEFunzM8i9iFpoeWie/+uyO8chSMLvUD7Jwk1P
+	 b3aN0ny9H+Fpazar/ivZmOzjga6dDGE6EVQ4BZvNXFgkqNYn5Xn6eCXHHEoSIrCOsbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pw7gYRc4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpvQEVMJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D775606A336;
-	Wed, 16 Dec 2026 15:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC1D606A339;
+	Wed, 16 Dec 2026 15:53:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pw7gYRc4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D481F01562;
-	Wed, 16 Dec 2026 15:53:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpvQEVMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5DCE1F01562;
+	Wed, 16 Dec 2026 15:53:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436403;
-	bh=8OZFZofa0gfsW9YMtIcrqloSPKv2wcWJ+4svZDqM9ms=;
+	s=korg; t=1797436411;
+	bh=xP8alaO4Z9wraFDORO4YxRT0LIJ5BofGpjDU7quhwVs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pw7gYRc4rRY4kzt7O7zDeNLro2b6dmKf0ohmfS/J6DJwYkdEn1vDtv1TnmZGB865y
-	 rm1q4XbWMKHaKgRMRSA8gsCgwzg+2Jy3O3i1cm1VVJ86TgqB7LWS92jHFo/HTRQ3bA
-	 I9a+Yhu55iJvdNacBGMMJPmNbuhxKUCsRvs+DcrM=
+	b=cpvQEVMJv31BkyN+OKHyS/Z53aIC1MgM8CkQ2cJepMvMQWnut4UKlVvjZ2pddYzmT
+	 m1JTjmU38ciHVqdczOggRM4IF41yyj1Rsb2VIfGdIxdGl+9U94PIUzU7Yysh/Bmmsg
+	 7TS11J1xyrLKXowrMoiEbPyKYkdDgY4WFgWLkGQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot+sashiko@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Tom Talpey <tom@talpey.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Bharath SM <bharathsm@microsoft.com>,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1043/1124] smb: client: dont use zero RDMA limits without a connection
-Date: Wed, 16 Dec 2026 15:53:04 +0100
-Message-ID: <20261216145408.897158988@linuxfoundation.org>
+Subject: [PATCH 7.3 1046/1124] smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()
+Date: Wed, 16 Dec 2026 15:53:07 +0100
+Message-ID: <20261216145408.974579002@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -77,169 +73,87 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit 854aacaa2b294d940ec3aadd348c9d8d4e2f7fcd upstream.
+commit 9b1e32cdc7acff17d09e30bc1b238d389d309c07 upstream.
 
-smbd_get_parameters() fills the parameters with zeros if there's no
-connection (anymore), e.g. during a reconnect. With signing
-smb3_negotiate_wsize() and smb3_negotiate_rsize() subtracted the
-header sizes from the zero max_fragmented_send_size and
-max_fragmented_recv_size, which underflows, so the RDMA limit was
-lost, without signing they used the zero max_read_write_size.
-cifs_prepare_write() and cifs_prepare_read() used the zero
-max_frmr_depth for sreq_max_segs.
+These take and drop a reference on sc->refs.destroy, which only keeps
+the memory of the socket alive. smbdirect_socket_release() still
+disconnects and destroys the socket, after that it is no longer
+connected and all functions fail gracefully.
 
-Let smbd_get_parameters() return -ENOTCONN in that case and only
-apply the RDMA limits if it succeeded. cifs_negotiate_wsize() and
-cifs_negotiate_rsize() only lower an already negotiated size, so the
-limits of the last connection stay in place until
-cifs_renegotiate_iosize() applies the ones of the new connection
-after the reconnect.
+This will be used by the smb client in order to use the socket,
+e.g. for smbdirect_connection_register_mr_io(), while
+cifs_abort_connection() may release it at the same time.
 
 Fixes: b8aef8c8808c ("smb: client: make use of smbdirect_socket_create_kern()/smbdirect_socket_release()")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d40006cd-d7c3-4ea8-8ebb-1bf2b55b0db0
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/file.c      |    8 ++++----
- fs/smb/client/smb2ops.c   |   28 ++++++++++++++++++++--------
- fs/smb/client/smbdirect.c |   17 ++++++++++++-----
- fs/smb/client/smbdirect.h |    4 ++--
- 4 files changed, 38 insertions(+), 19 deletions(-)
+ fs/smb/smbdirect/socket.c | 27 +++++++++++++++++++++++++++
+ include/linux/smbdirect.h |  3 +++
+ 2 files changed, 30 insertions(+)
 
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -307,8 +307,8 @@ out:
- 	if (server->smbd_conn) {
- 		struct smbdirect_socket_parameters sp;
- 
--		smbd_get_parameters(server, &sp);
--		stream->sreq_max_segs = sp.max_frmr_depth;
-+		if (smbd_get_parameters(server, &sp) == 0)
-+			stream->sreq_max_segs = sp.max_frmr_depth;
- 	}
- #endif
+diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
+index e270e36b3145..13cf50b96bc9 100644
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -851,6 +851,33 @@ void smbdirect_socket_release(struct smbdirect_socket *sc)
  }
-@@ -456,8 +456,8 @@ static int cifs_prepare_read(struct netf
- 	if (server->smbd_conn) {
- 		struct smbdirect_socket_parameters sp;
+ EXPORT_SYMBOL_GPL(smbdirect_socket_release);
  
--		smbd_get_parameters(server, &sp);
--		rreq->io_streams[0].sreq_max_segs = sp.max_frmr_depth;
-+		if (smbd_get_parameters(server, &sp) == 0)
-+			rreq->io_streams[0].sreq_max_segs = sp.max_frmr_depth;
- 	}
- #endif
- 	return 0;
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -510,15 +510,21 @@ smb3_negotiate_wsize(struct cifs_tcon *t
- {
- 	struct TCP_Server_Info *server = tcon->ses->server;
- 	unsigned int wsize;
-+#ifdef CONFIG_CIFS_SMB_DIRECT
-+	struct smbdirect_socket_parameters sp;
-+#endif
- 
- 	/* start with specified wsize, or default */
- 	wsize = ctx->got_wsize ? ctx->vol_wsize : SMB3_DEFAULT_IOSIZE;
- 	wsize = min_t(unsigned int, wsize, server->max_write);
- #ifdef CONFIG_CIFS_SMB_DIRECT
--	if (server->rdma) {
--		struct smbdirect_socket_parameters sp;
--
--		smbd_get_parameters(server, &sp);
-+	/*
-+	 * Without a connection there are no RDMA limits, the zeros would
-+	 * underflow below. The caller keeps the limits of the last
-+	 * connection, see cifs_negotiate_wsize(), and
-+	 * cifs_renegotiate_iosize() applies the ones of the next one.
-+	 */
-+	if (server->rdma && smbd_get_parameters(server, &sp) == 0) {
- 		if (server->sign)
- 			/*
- 			 * Account for SMB2 data transfer packet header and
-@@ -561,15 +567,21 @@ smb3_negotiate_rsize(struct cifs_tcon *t
- {
- 	struct TCP_Server_Info *server = tcon->ses->server;
- 	unsigned int rsize;
-+#ifdef CONFIG_CIFS_SMB_DIRECT
-+	struct smbdirect_socket_parameters sp;
-+#endif
- 
- 	/* start with specified rsize, or default */
- 	rsize = ctx->got_rsize ? ctx->vol_rsize : SMB3_DEFAULT_IOSIZE;
- 	rsize = min_t(unsigned int, rsize, server->max_read);
- #ifdef CONFIG_CIFS_SMB_DIRECT
--	if (server->rdma) {
--		struct smbdirect_socket_parameters sp;
--
--		smbd_get_parameters(server, &sp);
-+	/*
-+	 * Without a connection there are no RDMA limits, the zeros would
-+	 * underflow below. The caller keeps the limits of the last
-+	 * connection, see cifs_negotiate_rsize(), and
-+	 * cifs_renegotiate_iosize() applies the ones of the next one.
-+	 */
-+	if (server->rdma && smbd_get_parameters(server, &sp) == 0) {
- 		if (server->sign)
- 			/*
- 			 * Account for SMB2 data transfer packet header and
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -403,17 +403,24 @@ static void smbd_put_socket(struct smbdi
-  * The copy is done under server->srv_lock, which also prevents
-  * server->smbd_conn from being destroyed, see smbd_destroy().
-  *
-- * If there's no connection (anymore), *sp is filled with zeros.
-+ * If there's no connection (anymore), *sp is filled with zeros and
-+ * -ENOTCONN is returned, the callers must not use the zeros as limits.
-  */
--void smbd_get_parameters(struct TCP_Server_Info *server,
--			 struct smbdirect_socket_parameters *sp)
-+int smbd_get_parameters(struct TCP_Server_Info *server,
-+			struct smbdirect_socket_parameters *sp)
- {
-+	int ret = 0;
++/*
++ * smbdirect_socket_get() and smbdirect_socket_put() only keep
++ * the memory of the socket alive, they don't prevent
++ * smbdirect_socket_release() from disconnecting and destroying
++ * it, after that the socket is no longer connected and
++ * all functions fail gracefully.
++ *
++ * This allows a caller to use the socket, e.g. for
++ * smbdirect_connection_register_mr_io(), while another
++ * thread may call smbdirect_socket_release() at the same time.
++ *
++ * smbdirect_socket_put() may free the socket,
++ * so it must be called from process context.
++ */
++void smbdirect_socket_get(struct smbdirect_socket *sc)
++{
++	kref_get(&sc->refs.destroy);
++}
++EXPORT_SYMBOL_GPL(smbdirect_socket_get);
 +
- 	spin_lock(&server->srv_lock);
--	if (server->smbd_conn && server->smbd_conn->socket)
-+	if (server->smbd_conn && server->smbd_conn->socket) {
- 		*sp = *smbdirect_socket_get_current_parameters(server->smbd_conn->socket);
--	else
-+	} else {
- 		memset(sp, 0, sizeof(*sp));
-+		ret = -ENOTCONN;
-+	}
- 	spin_unlock(&server->srv_lock);
++void smbdirect_socket_put(struct smbdirect_socket *sc)
++{
++	might_sleep();
++	kref_put(&sc->refs.destroy, smbdirect_socket_release_destroy);
++}
++EXPORT_SYMBOL_GPL(smbdirect_socket_put);
 +
-+	return ret;
- }
+ int smbdirect_socket_wait_for_credits(struct smbdirect_socket *sc,
+ 				      enum smbdirect_socket_status expected_status,
+ 				      int unexpected_errno,
+diff --git a/include/linux/smbdirect.h b/include/linux/smbdirect.h
+index 97f5ba730fa7..7f0b1ed6cf16 100644
+--- a/include/linux/smbdirect.h
++++ b/include/linux/smbdirect.h
+@@ -111,6 +111,9 @@ void smbdirect_socket_shutdown(struct smbdirect_socket *sc);
  
- struct smbd_connection *smbd_get_connection(
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -33,8 +33,8 @@ struct smbd_connection *smbd_get_connect
- void smbd_set_connection(struct TCP_Server_Info *server,
- 			 struct smbd_connection *info);
+ void smbdirect_socket_release(struct smbdirect_socket *sc);
  
--void smbd_get_parameters(struct TCP_Server_Info *server,
--			 struct smbdirect_socket_parameters *sp);
-+int smbd_get_parameters(struct TCP_Server_Info *server,
-+			struct smbdirect_socket_parameters *sp);
- 
- /* Reconnect SMBDirect session */
- int smbd_reconnect(struct TCP_Server_Info *server);
++void smbdirect_socket_get(struct smbdirect_socket *sc);
++void smbdirect_socket_put(struct smbdirect_socket *sc);
++
+ int smbdirect_connection_send_batch_flush(struct smbdirect_socket *sc,
+ 					  struct smbdirect_send_batch *batch,
+ 					  bool is_last);
+-- 
+2.56.1
+
 
 
