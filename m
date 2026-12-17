@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512641;
-	b=zzvxKuyArac5nat13jZwErKz3K6gW7A6YcY+vonOtUk6JyOnpw2f7trkSo4w+eZAVWbh
-	 8trHrx+e4ES312iAO8nDZDAdlWzm/DfKIosgX4is4fJTC5/tInaHQOBNE7LyZy8ZuysH9
-	 PqL4Jgiv32SWACmnno1ow8OK3EF3eqqdZnRBeIhTJSdCm/97OCPJxSuqYq0ZXBuFU75sR
-	 iwAIUgjS/x2cpjcjUvCtx6XHK3+EEzyyCfOOanvLYeEeV4qUAt42F/NTSBs/mgtH3Atgs
-	 ODccWWHxxvmYvBCUvadBcHqlO54pAZrPkwyofD0Gc1rp/JFIgPrAQQNItCsFj/Le9Hw==
+	t=1797514525;
+	b=lDfL0ewM3IQDUt19f3mQVzemcSiL4bL6Kchk3TIUAoO4c72cJJzrIdTBuwb8MNgGPyJc
+	 ea68awC1zXcIcOJRfEKnVpoCIM9LSdvq2joeW+uT3SLiSOQIvH208JybftJTNeIjg3lca
+	 tr33SORIdUJydC04Xudnpkx8CAmb7YQEkwLOZL1r0/LNWyXsPTDMqj/5NYFUXmvKNWNU+
+	 6+IU1+9TG5bTrnSOe3kGsYSTC/084U3PRq5POYLDrIWJHZnGAepRHDkoq+qriSXawLe0C
+	 GCb+JJj4w9Uzdnv1VlDu4JAEf/3CBAytlmkZ/eVIWgm3GFt+KcLbfaZnTiWyFP1wKtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512641;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1i9Yt6ZnvxLPCPUiciidnvHclD0gZGsdbDgFr+FQX9w=;
-	b=i5eG4C+qQcT1Xrsz6S9W0ok2W+XZk+jmBLvPwT9i0Ftpqb8NCUVxrQ+BybDdGooMEo9L
-	 n87c7zbTlf77wng10gHL43Ujear8V07rfeyakW0jOFEIH3GWeg6nS2GYSS1fVEJWGlo1k
-	 fBAJ+Gl9JcfR0wNJKYThCgtSY22wizdzJuai8c9bm6qLeHAmhR8FCX4MHYwF5Du5TDBQj
-	 iz9JDGWDd+98jMvimxuVkp6WPNAyLxIKvwvslLeX0pM7Kb+xa5FynRbp++R2rFKsdie6K
-	 D7QmtUcOxIW5n4Q77nUfuTBMkwx4AHwZrbVU8dWJLxe344+W4Y1PdzC71SGbZogI89w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514525;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=11dGrubHh5HoDAD11YwSLjoiKkJvaFElLsaDimt3juo=;
+	b=1luxFIkKWAastb+gpFBVMBgTH8KeL4MfMARZOybm4dBR3u6faiDbzTttCnloFJGltciJ
+	 Do7XMrcR+Nhe2gvFm94LykYhYjLg8U+rvyt2DDuWMvBE8vhqpjuv9CEyfiQue8FZZPOkJ
+	 d5RQPoKR0X3rlsYdPbGbs7ILUwemjSpB1a43It1zUicuf3eNgoUeY8Le+nTQFzd2GgYZq
+	 iK94EGEv43V9IaHtfAsfZg3gCW9XNzBtz58MQRV8kZHDGcrJUnjUlcK8hgkT3XTPtso1J
+	 aFlqDIyRE2GspYTqqyURedBh44oFk0vvPkhlruYTPxItiALEiTUwXBUeR7BPOVvztTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlS43YGM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzHd5S1f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7233F606A31D
-	for <linux-cifs@vger.kernel.org>; Thu, 17 Dec 2026 13:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35BB606A323
+	for <linux-cifs@vger.kernel.org>; Thu, 17 Dec 2026 13:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlS43YGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF541F01566;
-	Thu, 17 Dec 2026 13:04:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzHd5S1f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C82A1F00936;
+	Thu, 17 Dec 2026 13:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512641;
-	bh=1i9Yt6ZnvxLPCPUiciidnvHclD0gZGsdbDgFr+FQX9w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UlS43YGMaHaLcWV5jylDlth9GmtHxBqP1odWqh4Dxmqy5Lk3ucQKI/mqJnrrIkyyc
-	 epY0Ru42OuHQsW4t+mPhwB9A+dKnKN+RpiI/SCUpJyopIe/Ri1Yp9cQQWG3GQvEJYD
-	 A/qxgapbFQT6IGGDOC1GbxgqH3WZ6N1lYgwURu7e06K0Yo8/2ny0vNPBLW0SwpOvGy
-	 fW2iH4J3yGnczfMpwQWROgoPZBG+9J84QaRPfzolO+3jOpGzjFQcAFXcRvbvYIa243
-	 muchunL38Q+6L0lOYHVWNEz4nb02QkcWw2xgye9IEjS27g2qJAAiBlsv5PoeGyKt90
-	 VX1ebqMm9d8NA==
-From: Sasha Levin <sashal@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	linux-cifs@vger.kernel.org
-Subject: [PATCH v2 3/3] ksmbd: keep the server state at shutting down for the rest of the unload
-Date: Thu, 17 Dec 2026 08:03:57 -0500
-Message-ID: <20261217130357.2740874-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217130357.2740874-1-sashal@kernel.org>
+	s=k20260515; t=1797514525;
+	bh=11dGrubHh5HoDAD11YwSLjoiKkJvaFElLsaDimt3juo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lzHd5S1fX8fkptmnwMw5JipCXaP8ZSFlo2tD+agoTdSjuCkYLXLdF+KJHpYphQ6Qa
+	 jzCAZ8hGoEMvHK66w/KPfYyzaIQlFIu35Wk/c3KsqNqtdKA/6zA06M24l7vm39pycP
+	 5Ds5+QNBjAuEg2p5kRVPUv6wzkD8VRRrxs19q1DpMEdxXhv5PynchSoK9KViudQy0J
+	 0+G1eNVpoN9JBbRBeKZ/xbHbanaJAyLaVvhBOKE16tTH8joCK/AKcE+e1gOgsc1PTo
+	 JJDH7PlK5M3aPpr78+jpIctjDepw5a3OcVI9xusDsDw4giDdjSt9+yrMx7R9jntY3j
+	 s4LRweqtkXxvQ==
+Message-ID: <sashiko-outbox-275369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] ksmbd: drain the control work before tearing
+ down the server at unload
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261217130357.2740874-2-sashal@kernel.org>
 References: <20261217130357.2740874-1-sashal@kernel.org>
+ <20261217130357.2740874-2-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,51 +61,85 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 13:35:24 +0000
 
-ksmbd_server_shutdown() stores SERVER_STATE_SHUTTING_DOWN without a lock
-when it starts, and control work can change the state after that store
-until the control workqueue has been drained. An INIT work whose state
-check ran before the store sets SERVER_STATE_RUNNING once it has started
-the listeners; this is the race with a daemon startup that the drain was
-added for. A RESET, queued by the heartbeat or run by a "hard" write to
-kill_server, sets SERVER_STATE_STARTING_UP.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ksmbd: draining ksmbd_ctrl_wq at unload can still spawn
+  detached conn kthreads
+--
 
-The rest of the unload then runs with that state. With
-SERVER_STATE_RUNNING, ksmbd_conn_alive() keeps the connection threads
-serving requests until stop_sessions() shuts their sockets down, and the
-session expiration work keeps scanning the sessions and connections
-until ksmbd_conn_wq_destroy() stops it, where it would only reschedule
-itself while the server is shutting down.
+commit c575e32df7c2a4e96cc97cf668b1cf011f31487f
+Author: Sasha Levin <sashal@kernel.org>
 
-Once the control workqueue is destroyed nothing writes the state any
-more: the control class is unregistered, the netlink family is gone and
-the heartbeat is cancelled. Store SERVER_STATE_SHUTTING_DOWN again
-there.
+ksmbd: drain the control work before tearing down the server at unload
 
-Found while reading the code around a lockdep report from slockdep.
+This commit moves ksmbd control work onto a dedicated ordered workqueue,
+unregisters the netlink family before cancelling the IPC heartbeat timer,
+and drains the control workqueue before stopping transports during module
+unload.
 
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-New in v2 (review feedback).
+> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+> index 2c4936f4a9d8f..33ab8bab18cb5 100644
+> --- a/fs/smb/server/server.c
+> +++ b/fs/smb/server/server.c
 
- fs/smb/server/server.c | 2 ++
- 1 file changed, 2 insertions(+)
+[ ... ]
 
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 33ab8bab18cb5..f1e15ce803462 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -803,6 +803,8 @@ static int ksmbd_server_shutdown(void)
- 	ksmbd_ipc_release();
- 	/* Run the control work queued before the heartbeat was cancelled. */
- 	destroy_workqueue(ksmbd_ctrl_wq);
-+	/* That work can have changed the state; nothing else can any more. */
-+	WRITE_ONCE(server_conf.state, SERVER_STATE_SHUTTING_DOWN);
- 	ksmbd_conn_transport_destroy();
- 	/*
- 	 * ksmbd_conn_transport_destroy() calls delete_proc_clients() and destroys
--- 
-2.53.0
+> @@ -800,6 +801,8 @@ static int ksmbd_server_shutdown(void)
+> =20
+>  	class_unregister(&ksmbd_control_class);
+>  	ksmbd_ipc_release();
+> +	/* Run the control work queued before the heartbeat was cancelled. */
+> +	destroy_workqueue(ksmbd_ctrl_wq);
+>  	ksmbd_conn_transport_destroy();
+>  	/*
+>  	 * ksmbd_conn_transport_destroy() calls delete_proc_clients() and destr=
+oys
 
+[Severity: Medium]
+Can draining ksmbd_ctrl_wq here still leave a detached
+ksmbd_conn_handler_loop() kthread running past module unload?
+
+If an INIT work passed its server_conf.state check before
+ksmbd_server_shutdown() set SERVER_STATE_SHUTTING_DOWN,
+server_ctrl_handle_init() brings up the TCP listener while
+destroy_workqueue(ksmbd_ctrl_wq) drains.
+
+If a client connects before ksmbd_conn_transport_destroy() runs,
+ksmbd_tcp_new_connection() spawns a detached ksmbd_conn_handler_loop()
+kthread whose __module_get(THIS_MODULE) no longer blocks unload after
+try_stop_module().
+
+rmmod (ksmbd_server_exit)         ksmbd_conn_handler_loop
+...
+ksmbd_conn_transport_destroy()
+  stop_sessions()
+    /* waits for conn_list */
+                                  t->ops->disconnect(t)
+                                    ...
+                                    ksmbd_conn_free()
+                                      hash_del(&conn->hlist)
+  /* conn_list is now empty */
+ksmbd_conn_wq_destroy()
+  ksmbd_conn_wq =3D NULL
+free_module()
+                                      ksmbd_conn_put(conn)
+                                        queue_work(ksmbd_conn_wq, ...)
+                                          <-- NULL pointer dereference
+
+stop_sessions() only waits for conn_list to empty, which happens at
+hash_del(&conn->hlist) before ksmbd_conn_put() queues release_work and
+before the kthread returns.
+
+Once ksmbd_conn_wq_destroy() clears ksmbd_conn_wq and free_module()
+unmaps the module, resuming the kthread hits a NULL pointer dereference
+in queue_work() or executes freed module text.
+
+Waiting for ksmbd_conn_handler_loop() threads to exit in stop_sessions(),
+or preventing server_ctrl_handle_init() from starting listeners during
+unload, would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217130357.2740=
+874-1-sashal@kernel.org?part=3D2
