@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516131;
-	b=VukINceeuK93oOKk6WhMgCBvhzATL/SLl/cywxhfitoGighWcHVmEvs3fJFjZLaB+dkL
-	 K38Yw3PvFDR/7mqvnghVee7Wf+cHWSFh4+zrliN1IrxKSUmPePj3UNQEGXaS01lQ9TnxG
-	 N0iC4wThyDSpEt8e0ttx7Wbe0hesUEYjLBfpGSNnk3AinCbhcpwamtkPHrYzWtAOn0X8J
-	 dy7QY2gfzB22Q95B4WQyZN82uUVwUAVQvnv+qtaHHszbtG6gP+5OLaq+ii61ZPRL0uP2j
-	 UerRR8Ik73fwk2JhCIBYSZU8aF9liY9KrQTPeOo2nzYPMsskJnqGDOIGcsk/l14TFQg==
+	t=1797516147;
+	b=u3apP7RYvQMyKRcaVIGtjvDIK5POUWskDrFWekpHdO6OuvUgYfwB/MwppsGUSJ5oAlUo
+	 ErcmN0MIkzpl6BtW7DefocksBfM9rlVdYSD7KaKGJlBwQ6PYELFHR+hk6pZPFjz3XeU7z
+	 EJhRDtujk76iHnNWlwl3dCRFnQVBTo+E5seaswmPUB1/NA+xkms1bQtieAIjz5sPrtiSu
+	 +lQr3ffykWrrumFUZ+sYZPtMDPM2NIJ0X6DXrlwfBNid0rWUziZH7D3AVKGjAgZDcQ3CX
+	 BUaLXn6ijJw2KFYb/VJiVakRd8cHeG2psXyFS7x1Aa7vOicvF0YEbs/6AUlDh+IThzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
 	bh=Xp4e+/JjB0XSvUyhQQmsIucg5yYEnjFe1MYfp1W0HzA=;
-	b=mXQdYft8/O22aOl50ms+ESvtdtIrW19X8TRb88OfwAPvG5z4zAat8XMaEYoWonn5hIyl
-	 2uxBF/MOjpqrEPyw8UKFO5a+ekOOIklDAqGOl5Ew5ieoUf46PYqLzQDjzP++QL73lx63w
-	 f0EFYOed5N4UhEG+59xED228I2IToEuYfjWUKLvJZQmgWhMPSu8kJH3pjnCkeZWsHJlOw
-	 IrsgD2uXCWv5KK4ZyTEXIQdS3LWpD6b3LF9ffxUfJbeYCwVVPUGqHo5pRHjCKnoH93rSK
-	 VS8Xi0Q48je5O3q3OZdRTVfR1JsOR8mwju7mbDospNyaRBJ852RXSOoUbKxOVzkzMeA==
+	b=jOBBvv0AjzmvktaaRZy1Uy3wvvP4VfEYZoOS1PAXR3h5Pk15dWoXrIm3xHABsXYi55Tl
+	 hNfz1SviN/s1fvgQIpqiTOTri8g00BAqLcRPaqdAnY3APgxGoHqTGkzrG3v2I6PBA8+QU
+	 +VyuEUtqmwcFe5Mav/P9lftD8SImFOVeGTqmp86Fv3CYqHZfS19DykMCgB/AxO3Cz9G+Z
+	 RtVDmkVGyJSj9ev0WINoMpxmbXbtHuMzBkSyxSPoKyDvcWX0rGY/+Baw7dMSoQ5tbTv0j
+	 GTuIAKkfHFHeFTiKBSIVY6dglLHg8xWT8P4QTjAChPZX1VYkFcfXDDN+py/esA+DJWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBY+anxa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuMYPqy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC7F606A31D
-	for <linux-cifs@vger.kernel.org>; Thu, 17 Dec 2026 14:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A2C606A338
+	for <linux-cifs@vger.kernel.org>; Thu, 17 Dec 2026 14:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBY+anxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7CFD1F00936;
-	Thu, 17 Dec 2026 14:02:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuMYPqy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8548B1F00936;
+	Thu, 17 Dec 2026 14:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516131;
+	s=k20260515; t=1797516147;
 	bh=Xp4e+/JjB0XSvUyhQQmsIucg5yYEnjFe1MYfp1W0HzA=;
 	h=From:To:Cc:Subject:Date;
-	b=cBY+anxa1IIpmMvs06y23VOy4mU9iN3/ldMYCjR/Tcqe6WuO+w7ZwQtonajf4k65Q
-	 iYhqwF4v9D24f3Ij2wX3he5waM2cRlpKDM3Ysah8CQcwRuZCsOYBSn3RplALCAGbFb
-	 aYUJTBV8rMfIN+YMzZUV7wKdeW4K6N5ezSANPLwWCe7NylLLqcWCUFj/VC/BzA03Mq
-	 DLg+3JtyIGOTOPBC171ae4jcjy/FC2Da7tXHKS2Ic3yuTNhATMGjMjWN0ZdXERBspk
-	 7QP8bmW/baUZL6LNZ/+5xRP/qYBDT8212/3FowZ8lDEfbqq7q7UghqNBGmQKCP2KNF
-	 gUV1WBAwkKAFQ==
+	b=EGuMYPqyxr1L8br1lsHjB+GPAFuEx79MIkHJjrHKizXslQBoCW0srB+q4mgwQ4wEM
+	 19Wh66cEUlkzZ3czhBDp6zg0rb34gwp9MuhsfYZXS89AdS5+PkYSGV78zimSlEw4sh
+	 nB61sAEORSCjQy1l0OlLe7bKZPi4Q9K9bewMMP2JydBuneVfVDlAA32GWPUwDEM5fA
+	 KLCkarll8isC0Re7rGS1P0VjpgLMnxjFQTRsSG5gqZzj/SWrjqgIX8oF7mxFKJpF7c
+	 u62RhaOey5bGmcnQXc8SH/8e07sLuv1fKKtqauzT+tcl8jDIzId7c16i1w1jzWoFxx
+	 wOv+y/dlKg1cg==
 From: Namjae Jeon <linkinjeon@kernel.org>
 To: linux-cifs@vger.kernel.org
 Cc: senozhatsky@chromium.org,
@@ -51,8 +51,8 @@ Cc: senozhatsky@chromium.org,
 	wangzhaolong633@gmail.com,
 	Namjae Jeon <linkinjeon@kernel.org>
 Subject: [PATCH v7 1/3] ksmbd: use file credentials for writes and copy operations
-Date: Thu, 17 Dec 2026 23:02:01 +0900
-Message-Id: <20261217140203.337625-1-linkinjeon@kernel.org>
+Date: Thu, 17 Dec 2026 23:02:21 +0900
+Message-Id: <20261217140223.337686-1-linkinjeon@kernel.org>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
