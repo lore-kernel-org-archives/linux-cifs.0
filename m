@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547586;
-	b=WN567rdQi1Ds4DYct7iu+rxgWSPa0Z5gmqB5ngNDqyO2updB4eGPAJI0ZWEbVu13MTAO
-	 1dM52YKoBDNIGrS2RIS4Yr7JfowQe1Q7e1K7qoJ3QM0k6PMyn6GY3rEkt5erhVunCGboH
-	 FSL7UnQNV5kVdDhskYcR6m9ROIqoF9IaMjiAOiNZeqcMjIbCRd5KWfoqFZ+Hlu2qF9iFJ
-	 TBDs1Qs8gE6LYgU7RJc7Lf44kveDTHM/CdjkTLlb+4pVvOHbsQgMsq1phHE8FTfuWGXNf
-	 YOa9SDDVGtdaEeOjCpUxXgnRTWlzCSTRvoDSy8wevDkMJvM9IUNanU/LZShxWPn12FQ==
+	t=1797547865;
+	b=aPwhEw7hLzn5/HmTyqTIxwiXh/01hk1BrL7jsqDD29mW2PNOruCnh6vPkofzHvs08u+V
+	 xnyfguHyPHzDgtLUW9+M2aiemvceyf09eFTC4kloESUVslHMO/LFWUqQkcQjUTKZ9dRaL
+	 vBiskxRQ80Pj4DWQi+Iw4kLczHjEpvkib4ghHcmyQyGjIK6BEG9AsTJCfNSk357SPZn6c
+	 sxpYP/ssLIrZKl2CESTbcAHxBojvMARV8Aicyr9eMoou2tkQXZ/w8L/+0wJqidRB/R2lw
+	 jqdBfLi6XRS5FBIB/zDa9QrFUhNPC0uK7LPc34uQPtBuWo8QCipSHdWuSsCtv3Sv4GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547865;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
 	bh=Zq7ORGWhTTkr6NC2wOAj5tqvwNRiNrhWEyAMaQLzNho=;
-	b=J069LTqtbiX173tvP1DtmPLEFIhMzxH3SBsbeVV1gHv4WPkXn6u3b0iZUNDJtlbtoWIA
-	 110p8Gielmd6HUeaFqnhwMYyT18eVXwAs7sfDRHU+3eeWXhNkGCqgYFaySwUWmUQLDskD
-	 JHrOpthhgN87PIDC6xdQIJMJt2nlY7gqInEEa/KxpHAJKi2bxK+yGeiGJ/3+5CoIzicJ7
-	 ILjo4kjw7X28iCrfz9MI7SqJSC2zrvFaRj29CSyVyrcf+mq9Zm+mvTEcVa6OYmelA3KGx
-	 YZkPWkKEKV5q6lVgL4mady1aryuIEiiJQ6nxe1RS9yRpkycsNOJswT9Qn6enhuo+EYg==
+	b=nfatcFY1iGcxCO5fPCt/IJyYfhzgOkR8OxNUX3FffSOGkOc3VxnWfNg0tiJ/dXhOeK3j
+	 RNKeMhnuaU4jSZUKePOOUPkKojvqK9X40BfKGISi7aQaJMdEOFQxtx7ObUR0FgZUtZzbj
+	 JsFORTSMnFDBL3EW3s+jVTGqGb02D9Uy+N7va7WrqoMZIiO0XNXSPzyxGWiIHcI4SonBK
+	 mXktwhZPmzKdtjPIRzdHc7BFULmo+3Vb5UFLBSyUKfzMPMxQrEZLlr6G7GoMFa6PW+u/s
+	 G8khnFz9akks79gio6Z0QqIvP/oZVnlSLaCWvdehpIG65aNpkeMFE4OIhueWemBNWpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MShWpnzl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gwXun/44";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248E9606A331;
-	Thu, 17 Dec 2026 22:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70A9606A31D;
+	Thu, 17 Dec 2026 22:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MShWpnzl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2B6C1F000D9;
-	Thu, 17 Dec 2026 22:46:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwXun/44
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768D11F000D9;
+	Thu, 17 Dec 2026 22:51:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547585;
+	s=k20260515; t=1797547865;
 	bh=Zq7ORGWhTTkr6NC2wOAj5tqvwNRiNrhWEyAMaQLzNho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MShWpnzlWdTx3UrLiTjW9hH8mG0YgrkLi/J3VIT3+1GSz55mzfoqG5I72KxL3E+wa
-	 HkEluJj4fE5+gUcDz1/J5O5/+Cx/d80gkL2VuySmSVKEdNG25LiTnuhXu53yuxEPiu
-	 NsKHVn68TJvYzUSdBtwl0SX8MHdgIffQN6cXirRO3R6E7bh7oyvRTyu7D8/joMI1gz
-	 x4REiegQOACNh/pPbjRCvveB010niLc6WVx3iSEQaiEifnipkLX8ZRH1wrL6wRNwnD
-	 YSEwUmzOqS2Cu2s72GzhksBUKynK8bACoqvkuAl9YEMMjEJqNGWyR13kvLjqQ+gT9Z
-	 ILKugSFZpHt0A==
+	b=gwXun/44Wyf0AHtV38uKvFVFal1Ipt4/Q8L6JYqiWZhdNcReesQRVOAjrF89cHjab
+	 Lw72aeucWDj7pAz9NoEdnKJe0Ku0Nmxq+uxeq1S8ZhdtWBFGqzNHaatb3UhZvpeWDu
+	 gB3DLZgoGAdd64cxRX22hbFG/tOoRITWL3FRL5qR+jcrPkQkI8zXfQm1mxz/ZmglkE
+	 /ZoWpgK6SxLNvwC6S9i6+TX8AZnycvhHPhn1UOxkz9M/4pzdWBY9F6DpVcber1NO8I
+	 7raEYHeuWM8TlTKuY28zlWnK6M/gMM8cQUSQworxzrnt9GjtSeHFFmo+/kJcdiMYr/
+	 X6lfBqw79Ygqw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: David Howells <dhowells@redhat.com>,
@@ -50,12 +50,12 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] cifs: Scripted clean up fs/smb/client/dfs_cache.h
-Date: Thu, 17 Dec 2026 17:46:22 -0500
-Message-ID: <20261217224548.1008818-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] cifs: Scripted clean up fs/smb/client/dfs_cache.h
+Date: Thu, 17 Dec 2026 17:51:02 -0500
+Message-ID: <20261217225029.1011296-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121643-bleach-matcher-af8d@gregkh>
-References: <2026121643-bleach-matcher-af8d@gregkh>
+In-Reply-To: <2026121643-virus-snowbird-20cf@gregkh>
+References: <2026121643-virus-snowbird-20cf@gregkh>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
