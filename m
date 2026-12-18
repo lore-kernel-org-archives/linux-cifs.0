@@ -1,88 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596611;
-	b=4mkidlC/00REAEYrhF3Ki0MzRpeBVufdpfWAkG90QfsJcRA8ybHp46FeLCAWFn16xbc+
-	 05SEhhaFfhKAKQjdFVhJfYKOiXqCy/ijNgAdHTmartLTlhkXvDlNK9O2BK5Kr95gmoN0s
-	 GKyoalF6YIHEN4lFY90Yn+X9f8n+17qPG25HoTPCvnyxjFuxYUL8SZItybpUvZcMmu2TE
-	 AK5EINMp5dLS9IdpkSaN2L7McUw3uu7+7XYrJC2ziXdyQp8zSopYDkbSE2rodbMHX0qjG
-	 WU8ldSQvI77aBTKH+RSp6g3ffNT3o2KTcrV+NrkUKkDnJa914HjxoBvzhMRxpIDhtNw==
+	t=1797596672;
+	b=mE7sFNNLbL6m6K6TNgc/23Bn9Yleb/tbT9dRxbay5gEeSZUclFpR2sTE+3raNUJ1CyzE
+	 YuPZq/AYuj43As4V0S4YcgvZZvLiQL1pML/D8+5vH1Y11FTJe6JCBk4vI1rpRtF/gsOUJ
+	 hFAuwoEVT5Qi1LH5ryvpC/dFqzNdFlO+dZM1/+4mVpFXu6CrNLUv7uFSDS91atFYJlCAn
+	 XnvfnEGJ2QyjaqrXCW+ncKsrCbvqdQ99bGMDkqkd0pbpr1LmxXGkI92zsarKRPt//HyYS
+	 jz48TtkvnKu4m0c6i1Or4a+zh9Yk9fCMKiKrB8zWxQR6AGTR/zN5AEGx7Y052X7abpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596611;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/Qg4FkUxTCnNd3rmjtO7k8kTkPnBa7Dolpcc6oxssf8=;
-	b=hcttv8KNcVVM6rA8rLQbIK8X0ia3zMRg9KVMaN4JkHz59tpj5mKrudMVgJHLa4INxQOt
-	 paDN2vmDH9slGfKJvtwvlGkqeDMU5HMcq4BohiRfreMC8QnR2818nw89+FRHTQHJI0u1n
-	 E7hmpVRZMOLm8biOsa8LLtrooN3RDo7L/GGnXVkbgmNZyoVWfwtWxnrDGn9jOJexQqBSp
-	 pnh0Q6yAGU3jxaHyAr3RxZEn5Otu55+j3c2hn/sZGn7kedI1uFB1sCNhwJxZWqcMBcZPb
-	 Tp1PqiHDIt4T4YUB7tMqUY8M3crikfcYiYORyQgjekbMKGcOAvhTMrUzqR+gpkIBEqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596672;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
+	b=sd+gneSFAVfHWheG43qZK/zm+6u/HeYwcFmgtbd2wN23qVSTNGy27hUnBpNmmkcnl9ao
+	 hNlD9M0Wr3HevqXQGsDwV37ePcRGJCrUqcmJKZnkqWSRSvQMCHCRYY740e3+UDXwswLrQ
+	 nTMjbAyUoLWpQzsptjqfByC9jNij5zzdc/otAHoXqYMOWXKEo5kcJcNHd6H0+QTQdqwAi
+	 N6EDwsSiBMsbCO51WpM7bU3/a25giBuA3aXeA7+8ykaHAAZCVY5TWt5EnKdDXiOi8+/+b
+	 xd7e3kpC0LOa89AdmHsYyCsCBYz4I8HvQbrUV0mIW0pFM3V8PKpDm8n7jdoN7nv4wEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=au7Wa4GI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1F654606A32D;
-	Fri, 18 Dec 2026 12:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3AA606A32D;
+	Fri, 18 Dec 2026 12:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=au7Wa4GI
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 161431F000D9;
-	Fri, 18 Dec 2026 12:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C531F000D9;
+	Fri, 18 Dec 2026 12:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596610;
-	bh=/Qg4FkUxTCnNd3rmjtO7k8kTkPnBa7Dolpcc6oxssf8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=au7Wa4GIgLu39GEEBeW/GeAshzmU0ss1Kf4f0LHNyz85O32UIBeU9cSmMfeZ5WZwo
-	 Xpt/4PaSPwoFhHiZwkIZ9tFKkbDcapIcg4MrDO43xc5BV03svHwROjxVrDlK91ucUa
-	 ryUl9cD81FmziAJqhR7ZovY9Ow8u1yEQbNofJpaw6+0eKWFr31ns3OvAiTYqeS7l2u
-	 d3CfUkds/WlUutwmpPuoRqXfWH8NgNtsXR6B3pjphbBUyPJvx9O9hpKh3Sf2DucxT+
-	 TLV+pfhKqg1cNGaQj5rKA1jG+3ebbZQgozdoUbtg1Zg6qeLV9U1KQeL1oi9G3XZRSM
-	 rwYzQGImsGU5Q==
-Date: Fri, 18 Dec 2026 14:23:27 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Sumit Garg <sumit.garg@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
+	s=k20260515; t=1797596672;
+	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eDgHQcpIpKCRXSYgHOCinBILt/b+Hbv4cQ72JPCLaMMuj3wJfT47i7mixU8TOAvK3
+	 noKo4r16UJrtINYef5TaX5fM6xu8Xo7+PeGKB8rG1BFxU/yRZ5DyRpYNlZFZyhhdqa
+	 /i3gkIcIUmzvx5+Zynr8OTx5S40vhOHDun6kYap7KbpI5F3gFYCKDWgvMNuQXm9xFH
+	 0TVh1mgrLwPEWP8GokeqKttj3yZo9kgnE6WEHNsWOOJLzdvwflJ13ulZLUiGCGVK4h
+	 ZWDaTdkJMlSeET9atn1vMTEMXs1/i2Ie23yC/Vn0IVGVkMYWmyug379EoP4icbvHE5
+	 FcJ/koQGJWHug==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Stefan Metzmacher <metze@samba.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
 	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 12/14] KEYS: trusted: Unregister key type on module
- exit in TEE backend
-Message-ID: <ayUlv1_uthZAr9yI@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <20261212225653.4053928-13-jarkko@kernel.org>
- <179759039768.13118.2126938916442317488.b4-review@b4>
+	Tom Talpey <tom@talpey.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-rdma@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] smb: smbdirect: don't expose DMA addresses as iova of our MRs
+Date: Fri, 18 Dec 2026 07:24:30 -0500
+Message-ID: <20261218122319.2751859-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121617-faction-unvisited-bee0@gregkh>
+References: <2026121617-faction-unvisited-bee0@gregkh>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -92,33 +66,107 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179759039768.13118.2126938916442317488.b4-review@b4>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:09:57PM +0530, Sumit Garg wrote:
-> > trusted_key_remove() is a TEE client bus .remove() callback that runs
-> > when the underlying TEE device unbinds, whereas key_type_trusted is
-> > owned by trusted.ko.
-> > 
-> > Once keys pin trusted.ko and unregister_key_type() no longer reaps
-> > extant keys via key_type_dead, unregistering key_type_trusted from
-> > trusted_key_remove() can run while trusted keys still exist.
-> > 
-> > Keep key_type_trusted registered until trusted_tee_exit(), matching the
-> > other trusted-key backends, while trusted_key_remove() tears down the
-> > TEE session so subsequent TEE operations return -ENODEV.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-Thank you for the reviews.
+[ Upstream commit bb1a167d17eba1a77efe02e128424500bd956081 ]
 
-> 
-> -Sumit
-> 
-> -- 
-> Sumit Garg <sumit.garg@kernel.org>
+ib_map_mr_sg() uses the DMA address of the first page as iova of the
+MR and smbdirect sends that iova to the peer as offset of the buffer
+descriptor, so the peer learns our DMA addresses, without an IOMMU
+these are the physical addresses of the buffers.
 
-Br, Jarkko
+The peer just uses the offset as base address of its RDMA READs and
+WRITEs, so the value is up to us, the hardware only needs the offset
+within the first page in the low bits of the iova. So keep these bits,
+leave the rest of the low 24 bits zero (more for a page size above
+16 MiB), so that the addresses the peer uses show the position within
+the MR in traces, and put random bits above them up to bit 55, which
+also makes it harder to reuse an old offset with a token whose key
+wrapped around.
+
+The top byte is always 0, so iova + length stays far below 2^64 even
+for a length of U32_MAX. This also avoids a problem with irdma: with
+an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
+a device ends exactly at 2^64. If that is the buffer of an MR,
+iova + length is 0 and irdma rejects the RDMA READ of the peer with
+IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
+at 2^64 - 1, so the connection is torn down.
+
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
+Cc: Jacob Moroni <jmoroni@google.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-rdma@vger.kernel.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Applied the changes to the client's smbd_register_mr() because the shared SMB Direct implementation is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/smbdirect.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index e2b20219ba2c7..cdb64f1ac65c0 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/highmem.h>
+ #include <linux/folio_queue.h>
++#include <linux/random.h>
+ #define __SMBDIRECT_SOCKET_DISCONNECT(__sc) smbd_disconnect_rdma_connection(__sc)
+ #include "../common/smbdirect/smbdirect_pdu.h"
+ #include "smbdirect.h"
+@@ -2897,6 +2898,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
+ 	struct smbdirect_mr_io *mr;
+ 	int rc, num_pages, num_mapped;
+ 	struct ib_reg_wr *reg_wr;
++	u64 random_bits, page_offset;
++	unsigned int shift;
+ 
+ 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
+ 	if (num_pages > sp->max_frmr_depth) {
+@@ -2941,6 +2944,32 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
+ 		goto map_mr_error;
+ 	}
+ 
++	/*
++	 * ib_map_mr_sg() uses the DMA address of the first page as
++	 * iova, which goes to the peer as offset of the buffer
++	 * descriptor. Don't expose DMA addresses (without an IOMMU
++	 * physical addresses) to the peer, the hardware only needs
++	 * the offset within the first page in the low bits, all
++	 * other bits are up to us.
++	 *
++	 * The low 24 bits (or more for a page size above 16 MiB) are
++	 * only that page offset, so in traces they show the position
++	 * within the MR plus that offset (an SMB3 READ/WRITE is at
++	 * most 16 MiB). The bits above up to bit 55 are random, which
++	 * makes it harder to reuse an old offset with a token whose
++	 * key wrapped around.
++	 *
++	 * The top byte is always 0, so iova + length stays far below
++	 * 2^64 even for a length of U32_MAX. irdma rejects the access
++	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
++	 * which happened with an IOMMU that allocates the first
++	 * 64-bit IOVA range at the very top.
++	 */
++	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
++	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
++	mr->mr->iova = random_bits | page_offset;
++
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	reg_wr = &mr->wr;
+ 	reg_wr->wr.opcode = IB_WR_REG_MR;
+-- 
+2.53.0
+
