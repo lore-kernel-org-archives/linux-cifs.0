@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612443;
-	b=snhkdMy6K5AsFMhRm7dxwNBcV2DWcuX5eZ5qNKbQvfbqPQY/EfHlkmN5RJI+rVJazmZp
-	 6cn+m1tfHV/vnz6zqNDXr7tHKRLyd6GJIFBhsLOWfWAM0hjCn5VpUpvnXaRxYsMjtPsRi
-	 m7s1kRQm7kp9EfYFXc8o4fqrsCrLYtYr9iifD3zUm1JDVT2QdejnBxoKAH9zgfljuZWjw
-	 w/iUnV+OHjYXi9OdRagkILx3G+m7cwXUhSbhemRV8ogG7PJoR2Pbs2DaBmpnbha1aWUUp
-	 nQ8sJys1CQB3L46r2InNsga/NpMqm9VsvoTzoOloqYaPUqrQpreO4vNH5Fq64fkt97g==
+	t=1797612444;
+	b=dzyRjReXdvlh1zU2xNWw49xy82mZbmPXy08xDD9z/LAsI01uMe9jSZ6eP5DuPIcHfFKu
+	 zuJBkb4mNLef2fZLmlPyNPAd80nItzzwoDLtWjiThNi46xqVQ+KjRuNgNcb7dE3HDTL/f
+	 Vuga0PQw/XQS0bElnK8Vi0ectTI08NqJ/A8CLDEDPYJ1DANF2h3GZRepBDM2ETV14afjZ
+	 5VjmMwaTRVEqyhrmAJmm9N1tiDGVc/ST/c8aXTU9yvoGomM6JrdPx+SC2jBMIddg0Y1Sz
+	 DXAMHcPzQ+SN10npdgyPkGJ0L8ud2YowQE+3sn5gDIocNsI6ldQDzCwKw8W2XP3krqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D2W4Fh7uCA4CeX0SQH5KDCxS3ChJ32nDU8x/D3VRd5g=;
-	b=OgzSayggzUGLdNcVrftbmQKR3IeI1JUr0EC+LvCzryXb/hskomKLot0FU5+45JnZOlj0
-	 FOPWB3MxCYa5bWXfa92sE0KJtYkD3yRdd/AtJcCYnquSHGRYTxbauCork+kMJm91owB+p
-	 iEYynaB22CpEBzAMnR9ZxiC7wJ3BYVMsD4qZHjEqj6gX1CS9dDh0yoto0we/0po7h7X5F
-	 dlMoTb2Wst1WxMX73CTk3MXj0v2+O8SHZsNhx/Kjc9KYTyYWsT8a/8xk6g9vY7qC5z+Td
-	 e68N1owfd7nxGCwyRYlDABvBquGcZZs5dfXRNosliN7jN+wKzBLOM7p0cSdztSD2skw==
+	bh=/nv0hJNJLLwxuIlFWmGd4QLv2U9cJoAoKLZlfSX/KmE=;
+	b=w6IpAXRn1ewZcqEaTYlPw2tr8vSVTJsjOq3+El61ZOa5+aNZmz8xJ4arE1a27GsaLHNS
+	 xlVNuCBaXBWIL4IjIFQl5ry9DTxaxVuSLN6EbvJCl/kAPO24RNPWcDGNkho39DuWC+ZYN
+	 109wK/Pkdsd/OIK9LroOhdycdeNNl/mvtcBK+sWnQncsXo5g/0SLAzjhQ07IMg8EKSdWO
+	 yNbyy00jmCebqnKUWBYxi+u5kPU7PsleBU9cUW2H6g55wiom3kGxq5iIh5ve9z8eFZKSn
+	 +YCcbs6q3jXFpKlZtIvLZ3Z8LZ+6E/n9fRCB1Co7Uh4eUeR9ElkQpi8E87C0lQoQD8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJMnsuyA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8zTVaFb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCA9606A33A
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED6A606A69A
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJMnsuyA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCDE1F008B0;
-	Fri, 18 Dec 2026 16:47:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8zTVaFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8D31F000DB;
+	Fri, 18 Dec 2026 16:47:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612443;
-	bh=D2W4Fh7uCA4CeX0SQH5KDCxS3ChJ32nDU8x/D3VRd5g=;
+	s=k20260515; t=1797612444;
+	bh=/nv0hJNJLLwxuIlFWmGd4QLv2U9cJoAoKLZlfSX/KmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZJMnsuyAtB6luSHBpMuSYIwCPrHSWpj1QMlBFC7dBPWP1FB3dIqGseroSBiPC7byG
-	 QMsDIvMiZGkYVC1HdgF8odSZvkjqzZaN2DZKrS2qiVdpIWOsNRYF+iSupkDONzC104
-	 tJRnYDt2gnkpXa2Oni5SuHX9LfC9Q+mkWDCOV7LXz6V4VHyJdzyLjqw9/v2E/9H6PC
-	 UZ8jkCFFIKOKo7toXKyffUHWecE/0b0HjOngnYUH3dXN9US9FU/ijy40pVfPnzIdX0
-	 kVhkRBy4FUe/qIdfJ6V4UHg8/bVeaAH9ggNY2/jOV79jmiJO4snJjcjylj35GRheay
-	 EOIVMyNqQPg8Q==
+	b=N8zTVaFbo/i3/MGZRZc7A5byV54OnFAA7FuixpI2dsny77CZz0hO4X/jRRue0s2Xy
+	 slGTQoe/ip67vMjIAc5m9ceoVoQjkgC4Ia1pacMkFgeLe7ZIz8h3ZKKM2OrrVmcoNS
+	 iU1p91/h+t6rYF+j2h05JFc8efl1VKRu4TeThqU9wvl6u8pC3qPRkcBwna1U5Rlksi
+	 Dc7pwQd7Me9+Ug6bNmy4jTraAc425N0/lWzCIx5lJvji4+6+ofHycJtfqVERA5aEbC
+	 pCIouKzDtkKBwB6r+32FOEEAqzyiyFAlTSqwLPG4DXK/3i9f2KrR+dqlGwga7aHcm9
+	 la3LmS5vnqfnA==
 From: Sasha Levin <sashal@kernel.org>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -46,9 +46,9 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH v3 2/3] ksmbd: drain the control work before tearing down the server at unload
-Date: Fri, 18 Dec 2026 11:47:19 -0500
-Message-ID: <20261218164720.3543720-2-sashal@kernel.org>
+Subject: [PATCH v3 3/3] ksmbd: keep the server state at shutting down for the rest of the unload
+Date: Fri, 18 Dec 2026 11:47:20 -0500
+Message-ID: <20261218164720.3543720-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218164720.3543720-1-sashal@kernel.org>
 References: <20261218164720.3543720-1-sashal@kernel.org>
@@ -63,25 +63,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A startup request from ksmbd.mountd that passed its state check just
-before rmmod set SERVER_STATE_SHUTTING_DOWN goes on after
-ksmbd_ipc_release() has cancelled the heartbeat. It can arm
-ipc_timer_work again, whose heartbeat can queue RESET control work, and
-it queues INIT control work on system_long_wq. Nothing at unload waits
-for any of them, so the timer or the work can run after the module is
-freed:
+ksmbd_server_shutdown() stores SERVER_STATE_SHUTTING_DOWN when it
+starts, but control work can change the state until the control
+workqueue is drained: an INIT work that passed its check sets
+SERVER_STATE_RUNNING, and a RESET sets SERVER_STATE_STARTING_UP. The
+rest of the unload then runs with that state. With
+SERVER_STATE_RUNNING, connection threads keep serving requests until
+stop_sessions() shuts their sockets down.
 
-  BUG: unable to handle page fault for address: fffffbfff802b626
-  RIP: 0010:__run_timer_base.part.0+0x353/0xa50
-  Call Trace:
-   run_timer_softirq+0x127/0x270
-   handle_softirqs+0x1fa/0x840
-  Modules linked in: nls_ucs2_utils smb_compress [last unloaded: ksmbd]
-
-Queue the control work on an ordered workqueue owned by ksmbd, cancel
-the heartbeat after the netlink family is unregistered, as
-genl_unregister_family() waits for a running startup handler, and
-destroy the control workqueue before the transports are stopped.
+Nothing writes the state once the control workqueue is destroyed, so
+store SERVER_STATE_SHUTTING_DOWN again there.
 
 Found while reading the code around a lockdep report from slockdep.
 
@@ -89,83 +80,25 @@ Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranp
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 v3: shorter message, no code change
-v2: rebase on ksmbd-for-next and over 1/3; correct the message (review)
-v2: https://lore.kernel.org/all/20261217130357.2740874-2-sashal@kernel.org/
+v2: new (review)
+v2: https://lore.kernel.org/all/20261217130357.2740874-3-sashal@kernel.org/
 
- fs/smb/server/server.c        | 15 +++++++++++++--
- fs/smb/server/transport_ipc.c |  3 ++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+ fs/smb/server/server.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 2c4936f4a9d8f..33ab8bab18cb5 100644
+index 33ab8bab18cb5..f1e15ce803462 100644
 --- a/fs/smb/server/server.c
 +++ b/fs/smb/server/server.c
-@@ -42,6 +42,7 @@ struct server_ctrl_struct {
- };
- 
- static DEFINE_MUTEX(ctrl_lock);
-+static struct workqueue_struct *ksmbd_ctrl_wq;
- /* Protects the strings in server_conf.conf[] */
- DEFINE_MUTEX(server_conf_lock);
- 
-@@ -680,7 +681,7 @@ static int __queue_ctrl_work(int type)
- 	__module_get(THIS_MODULE);
- 	ctrl->type = type;
- 	INIT_WORK(&ctrl->ctrl_work, server_ctrl_handle_work);
--	queue_work(system_long_wq, &ctrl->ctrl_work);
-+	queue_work(ksmbd_ctrl_wq, &ctrl->ctrl_work);
- 	return 0;
- }
- 
-@@ -800,6 +801,8 @@ static int ksmbd_server_shutdown(void)
- 
- 	class_unregister(&ksmbd_control_class);
+@@ -803,6 +803,8 @@ static int ksmbd_server_shutdown(void)
  	ksmbd_ipc_release();
-+	/* Run the control work queued before the heartbeat was cancelled. */
-+	destroy_workqueue(ksmbd_ctrl_wq);
+ 	/* Run the control work queued before the heartbeat was cancelled. */
+ 	destroy_workqueue(ksmbd_ctrl_wq);
++	/* That work can have changed the state; nothing else can any more. */
++	WRITE_ONCE(server_conf.state, SERVER_STATE_SHUTTING_DOWN);
  	ksmbd_conn_transport_destroy();
  	/*
  	 * ksmbd_conn_transport_destroy() calls delete_proc_clients() and destroys
-@@ -871,15 +874,23 @@ static int __init ksmbd_server_init(void)
- 	if (ret)
- 		goto err_workqueue_destroy;
- 
-+	ksmbd_ctrl_wq = alloc_ordered_workqueue("ksmbd-ctrl", 0);
-+	if (!ksmbd_ctrl_wq) {
-+		ret = -ENOMEM;
-+		goto err_conn_wq_destroy;
-+	}
-+
- 	ret = ksmbd_ipc_init();
- 	if (ret)
--		goto err_conn_wq_destroy;
-+		goto err_ctrl_wq_destroy;
- 
- 	if (create_proc_files())
- 		pr_warn("Unable to create files procfs entry\n");
- 
- 	return 0;
- 
-+err_ctrl_wq_destroy:
-+	destroy_workqueue(ksmbd_ctrl_wq);
- err_conn_wq_destroy:
- 	ksmbd_conn_wq_destroy();
- err_workqueue_destroy:
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index 0000cd4892653..88eef462db16a 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -1053,8 +1053,9 @@ void ksmbd_ipc_release(void)
- 	struct ipc_msg_table_entry *entry;
- 	int bkt;
- 
--	cancel_delayed_work_sync(&ipc_timer_work);
-+	/* A startup request can arm the heartbeat until the family is gone. */
- 	genl_unregister_family(&ksmbd_genl_family);
-+	cancel_delayed_work_sync(&ipc_timer_work);
- 
- 	/* No response can arrive any more; fail the pending requests. */
- 	guard(rwsem_write)(&ipc_msg_table_lock);
 -- 
 2.53.0
 
