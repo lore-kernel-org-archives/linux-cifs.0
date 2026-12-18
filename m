@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595415;
-	b=WeRu1oC23FjGtKFYYRQXIMT2NZ7j7H4zO6wXJCYPQb7WBKEphfxq3tl6zWsLemOnQ09h
-	 rUKBV0fWoCJNz/m93QJAdFl/dELG9f0lqc3i9E5VbMzmKl7Js/v6zBnMfpRmIHz+1AMIE
-	 7Vh7YhK86S0JzDapsZQWTO6gsuNUAvKqdmeHGhxeWnkQKjKPJOA17/BwyO8B+jmUToJE2
-	 uIIRiKGKGIPklMFVXn8o6rVNVo2cWBKUJyAjDGldxlyS07OPuw0UsK0FP/iP2YOznbBza
-	 suJhCrw5j6qlFYJB8Hl8XOZAyd2ekiUHQqsFFEvsyFd+QNazliSt+bEBPYppdSEqdww==
+	t=1797595860;
+	b=OQHq8vF0qOAFOvakg/UkBjnoaJ7XDn9FhoRFFK0KXzkWbnCzR+2D6lxqu4ZyTj5y58Te
+	 P9P8ZHoCqIMClwGvoWGNi8MgbdBQdS13cJQZ0dsCbDmp3rpZgFrN5mOUds1M56Z6euvbF
+	 F9A5DUst5uUnVigAaceCJDvWeBMEnLrCA92f/ZDMe6ohZMmvvxdL+nROUffP46TcL4QN4
+	 A/WDPNopx34ZV26J8+Ecd1UeIMm3Mt+kn1x0ic2WI5cTH+m+ND/TyhSuHIEWXbsr4+Y2a
+	 UmEQMGBjB4n6Z3OdGet8nUdF6H9PektIUlFZzUJUEDRYHMUogqsfpNvMljt9boVDt4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595860;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
-	b=eSEmusthoy4KpYJpUrmrtKeTeSm9yHVjX1P4s4E6HDiUupBk6Bh/M/7i5tES9PrkXQ2F
-	 DghCu5csgf6XNRwJ6qf5fRJZ06OJ/G877ytcllaOazeeecmApryvqMzJOWQkLXqq+m0ZE
-	 bmyKYLtx//FMtSaVFvbr2h1g6g06kzZgXyXNbAUtUTLvPBQBJIdwKg6aLF9hf/qoh73r2
-	 67rB/aWGL5tNueDXTmG1lmxwt9vNpCkw4JTH/+wXXni2e1/lLQtM1gwxCLCTN9r2sKxrU
-	 0/G/OExMQcN0DgCiKXJFtxlaZegEyJcCSKyMoKbm4GfAseZeus3mxj0qEV9qW70BU8g==
+	bh=9kMTnou8h9KPcMgnaCJfrMF9Y9zkJfv8JTwAgNrS/zs=;
+	b=Fg7sTAD3Mtt6V3AJjAxQDYxNrK9a3kOhtIRx4hQxK6xiv48/Xq89MPT4hE+hfLD8JJBw
+	 RutH3CxlpT3BeiFHuNOhYNzt0O68Dhx+nyUbO2yjSNyH0+PdXfaj6xPIMqmX4oOj4/Fp/
+	 SJvz6cKP82fkGIhU5i7C+o5qvnDb1wCGBIZkbdX+Ye0HURgEfR6/pSh0SVQKv6LXcHExg
+	 vOlZzcSwumi/mTtR+Be/D1LG5QKW2sB41hKsInt8ZnnzK8gaS711mwN9G/RoGZDcKZ7i1
+	 N0K7AgJmE1wlTBHJ5Jn7u5SDHqLhAY4DnymMiDpqUGbUeL1m4i5JS60t8g9ssKEP+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7qHtbm9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4213606A32D;
-	Fri, 18 Dec 2026 12:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5795C606A32D;
+	Fri, 18 Dec 2026 12:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9211F000D9;
-	Fri, 18 Dec 2026 12:03:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7qHtbm9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07EE1F000D9;
+	Fri, 18 Dec 2026 12:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595415;
-	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
+	s=k20260515; t=1797595859;
+	bh=9kMTnou8h9KPcMgnaCJfrMF9Y9zkJfv8JTwAgNrS/zs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yy7oRrQMrJ3kukRSvMFc0zcZhuRyfiSfD4yhgoeY0sceAVEVA/RhIFG2KYK3Awedj
-	 uQhMKIkHnvNNFbvi7xEkMkhkWkG+9csTTw20dOYXYNxDEFE8jqSCjDYirViTjL/QA8
-	 rkQIJbcvs6IP+CuohMjhrD5AirOW8rUdISl2ngJGp+Ce/es4qD058jSHrP9Hr0GQ+g
-	 XxCcz0rCRnZhit8xCr1a8Egd2Dm4I4MExrKTAF7HXdB3fnLazAnkYlZR/rA+FhGeMh
-	 lGpDAKITCORhYdcSZ78YAcSU6SOqv1FmSmR6zE+5s34uThYYbAVXjV6LJIwnF4U1Hr
-	 gNbrfecj8L1Sg==
+	b=H7qHtbm9+QPD1npnqWNoj1YF/XpXCEl94PqBl5I6tgkjXpyZsIYbcHddLhlZpo9Xq
+	 8TyWlj0JmfTgNf7kO/i8pWoWtQEd6b7BjVNYAKx1jF7aP2FnknOxYkcwD3/jH+3Xh4
+	 hKG5C3wQh9mQWj4XqYPdShHYfc5NMQ8kKWcioLJR4Cvfc84SVpOx+YQ9xYxyizd8u5
+	 fZRVHS72If4H1TNL6Yly1lYk+6D1V27hl3dlVY8/XCiLnDwjIrmiR0NMzoCOJU/dhF
+	 /odCO/VMvLb6QF3PswqOO60Ujw+/MzulUh71WgM/bLpSi3HQWDMaMsZly4TT+8vzE1
+	 P89/2Xe7eCcDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Stefan Metzmacher <metze@samba.org>,
@@ -49,12 +49,12 @@ Cc: Stefan Metzmacher <metze@samba.org>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] smb: smbdirect: use separate cqes for MR registration and invalidation
-Date: Fri, 18 Dec 2026 07:03:33 -0500
-Message-ID: <20261218120252.2646281-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] smb: smbdirect: use separate cqes for MR registration and invalidation
+Date: Fri, 18 Dec 2026 07:10:57 -0500
+Message-ID: <20261218121017.2684311-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121647-darwinism-cavalier-8b80@gregkh>
-References: <2026121647-darwinism-cavalier-8b80@gregkh>
+In-Reply-To: <2026121647-very-overlaid-1217@gregkh>
+References: <2026121647-very-overlaid-1217@gregkh>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -99,77 +99,77 @@ Cc: samba-technical@lists.samba.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: adapted the patch to the pre-refactor SMB Direct code layout ]
+[ sashal: Adapted the patch from the shared SMB Direct implementation to the CIFS client's memory registration code. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smbdirect.c                  | 12 ++++++------
- fs/smb/common/smbdirect/smbdirect_socket.h |  9 ++++++++-
+ fs/smb/client/smbdirect.c | 12 ++++++------
+ fs/smb/client/smbdirect.h |  9 ++++++++-
  2 files changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index e2b20219ba2c7..634443dc8564c 100644
+index c4c1435e8114f..8f61d9a3f74a9 100644
 --- a/fs/smb/client/smbdirect.c
 +++ b/fs/smb/client/smbdirect.c
-@@ -2599,7 +2599,7 @@ int smbd_send(struct TCP_Server_Info *server,
- static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct smbdirect_mr_io *mr =
--		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
-+		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
- 	struct smbdirect_socket *sc = mr->socket;
- 
+@@ -2015,7 +2015,7 @@ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
  	if (wc->status) {
-@@ -2944,8 +2944,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
- 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
- 	reg_wr = &mr->wr;
+ 		log_rdma_mr(ERR, "status=%d\n", wc->status);
+ 		cqe = wc->wr_cqe;
+-		mr = container_of(cqe, struct smbd_mr, cqe);
++		mr = container_of(cqe, struct smbd_mr, reg_cqe);
+ 		smbd_disconnect_rdma_connection(mr->conn);
+ 	}
+ }
+@@ -2281,8 +2281,8 @@ struct smbd_mr *smbd_register_mr(struct smbd_connection *info,
+ 		ib_inc_rkey(smbdirect_mr->mr->rkey));
+ 	reg_wr = &smbdirect_mr->wr;
  	reg_wr->wr.opcode = IB_WR_REG_MR;
--	mr->cqe.done = register_mr_done;
--	reg_wr->wr.wr_cqe = &mr->cqe;
-+	mr->reg_cqe.done = register_mr_done;
-+	reg_wr->wr.wr_cqe = &mr->reg_cqe;
+-	smbdirect_mr->cqe.done = register_mr_done;
+-	reg_wr->wr.wr_cqe = &smbdirect_mr->cqe;
++	smbdirect_mr->reg_cqe.done = register_mr_done;
++	reg_wr->wr.wr_cqe = &smbdirect_mr->reg_cqe;
  	reg_wr->wr.num_sge = 0;
  	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
- 	reg_wr->mr = mr->mr;
-@@ -3014,7 +3014,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	reg_wr->mr = smbdirect_mr->mr;
+@@ -2324,7 +2324,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
  	struct ib_cqe *cqe;
  
  	cqe = wc->wr_cqe;
--	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, cqe);
-+	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, inv_cqe);
- 	smbdirect_mr->state = SMBDIRECT_MR_INVALIDATED;
+-	smbdirect_mr = container_of(cqe, struct smbd_mr, cqe);
++	smbdirect_mr = container_of(cqe, struct smbd_mr, inv_cqe);
+ 	smbdirect_mr->state = MR_INVALIDATED;
  	if (wc->status != IB_WC_SUCCESS) {
  		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
-@@ -3048,8 +3048,8 @@ void smbd_deregister_mr(struct smbdirect_mr_io *mr)
- 
+@@ -2350,8 +2350,8 @@ int smbd_deregister_mr(struct smbd_mr *smbdirect_mr)
  		/* Need to finish local invalidation before returning */
+ 		wr = &smbdirect_mr->inv_wr;
  		wr->opcode = IB_WR_LOCAL_INV;
--		mr->cqe.done = local_inv_done;
--		wr->wr_cqe = &mr->cqe;
-+		mr->inv_cqe.done = local_inv_done;
-+		wr->wr_cqe = &mr->inv_cqe;
+-		smbdirect_mr->cqe.done = local_inv_done;
+-		wr->wr_cqe = &smbdirect_mr->cqe;
++		smbdirect_mr->inv_cqe.done = local_inv_done;
++		wr->wr_cqe = &smbdirect_mr->inv_cqe;
  		wr->num_sge = 0;
- 		wr->ex.invalidate_rkey = mr->mr->rkey;
+ 		wr->ex.invalidate_rkey = smbdirect_mr->mr->rkey;
  		wr->send_flags = IB_SEND_SIGNALED;
-diff --git a/fs/smb/common/smbdirect/smbdirect_socket.h b/fs/smb/common/smbdirect/smbdirect_socket.h
-index ca22b7c2d3a7f..50ac2327b927a 100644
---- a/fs/smb/common/smbdirect/smbdirect_socket.h
-+++ b/fs/smb/common/smbdirect/smbdirect_socket.h
-@@ -523,7 +523,14 @@ enum smbdirect_mr_state {
- 
- struct smbdirect_mr_io {
- 	struct smbdirect_socket *socket;
--	struct ib_cqe cqe;
+diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
+index fb8db71735f32..84cbd9d6007af 100644
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -238,7 +238,14 @@ struct smbd_mr {
+ 		struct ib_reg_wr	wr;
+ 		struct ib_send_wr	inv_wr;
+ 	};
+-	struct ib_cqe		cqe;
 +	/*
 +	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
 +	 * smbd_deregister_mr() can post the LOCAL_INV
 +	 * before the REG_MR completion was polled, and with a shared entry
 +	 * that completion would then already run the LOCAL_INV handler.
 +	 */
-+	struct ib_cqe reg_cqe;
-+	struct ib_cqe inv_cqe;
- 
- 	/*
- 	 * We can have up to two references:
++	struct ib_cqe		reg_cqe;
++	struct ib_cqe		inv_cqe;
+ 	bool			need_invalidate;
+ 	struct completion	invalidate_done;
+ };
 -- 
 2.53.0
 
