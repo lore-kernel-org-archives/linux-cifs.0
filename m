@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602731;
-	b=i43VYH5FUrDPN6ObJ5OQZXXSpjOSn7BnGNh8/qv4szUBttOwn4KQ+1aIUpcBfPEuOYgR
-	 BkkIR1wTcg/S+dYVTgj8KATChGN8jSH7VaVkm2yJtOFQrgT5jTSzfNQJ/0YrrCZwi4fQj
-	 HlgsKNHW+QPZtwGdow016opX8dhnsiYAM49DSyL7BKH/rLgSil/Vq3wUOS3EO/X5BVT3/
-	 Ghovhr68U6pTp/JT41V8ZW9Vou+Yxhv439KTVCm9k7KXUQ1maunnI76oan1BTvwcnKbhQ
-	 pusAL8I+EBTZXIVrbxjb2qjk9ber9SH13P2bhUAh1JtMyC51R9WzNOzegTEi+n0/K5g==
+	t=1797612443;
+	b=wM2f+dlbnxF09uAv0LxS4l7Kub6swEA7wVyz3haOiDJYLNNEq6lSL4kDylP6GJk9x4W2
+	 4WujLfihREy11AfgWiNUJRX+woPHoVFnYwXsDur42jz7s4UZbNQzLLSvbHW6rwfn7ziVA
+	 uzC+iuiBqaXmibGNQVeETM8Xp/OUAufq66X2fa5xGMKJczNiP9RzCF5GJ9KEMyXqVb+A7
+	 jV3HxL25GCAF0etvDvuQ9nLsAQPdztHb9Yln+elBnGIBHnhiilLxl3x2xW/jcSByQ0eIU
+	 U8OjsQR83iNcXimItHFnVLCVD18WWTVsMChPzTu6DSO/KhY5eR62m3pmT2iT5s3omjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602731;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ezxj6IodbhNvulKHX1wwb5CefHHtmQmGOr2yrQr5KLc=;
-	b=KhMEfhvb7jrXnE9BKEXe/ANa8abR6Jm0Te1OZdG0YhneG/nUErD7ORVKHAtH/I0jl7Va
-	 fJ3mBhVtNja7okw835PEoPuID5hwQnDxDFZT58cNinP7qXAhHeNNmRZt9SiCvHVSjBS62
-	 M5U2wBSCUaYjH0N3Tj764zt6aehtELLcBDyoYIFdpgdF4bYp7w9ez7DfPCoqkq5lpqGLG
-	 j6MvTAp9zXfB+ZGGNutv6pzKQR/sFbJ0QbhtkvprXVV4K65FykeFyKIaGvKhBmCVX9con
-	 WU9zkVoZ/0h/wXTSvtPFulPk+yj/1gw7UtAX6QsQ62xdgKuG8HaOSVRxiEIuC2+02gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612443;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=biY127TtRrA/HJV6kWWPEm/x5QR2QTlIMMZkh+y+drg=;
+	b=ldZhylAGnHKpORVLg3BT/SE/vqWIydJidUMGTVOgBMrDVTOtkExHKw7z3MVnCIY0k1CP
+	 zkArFxFMP2QTgYVzsXF+99ddyn/AfzUw6JRcznisN/6VKGGqKaAVPPY3Rs1MEieq+Tlo9
+	 kSziSChp285sIVgSA+WliUag6oilSU4WvV8Y29LejeaXX2SgMtN1kHWkq0R/INcw8WLeo
+	 7fJ5vhu0LQpNrteuwGa5ZSQc9hRnWN1z1S8Bv8BOxruvvbsHAoEEcbBP2nu+U0KtAPiuZ
+	 5mFPUNY5oc0fITvayONm3KmrvjZ8uDPgPCSKAyCtx05LafskXnLqAXinSZoR4x4n3HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=sv+nheqf;
-	arc=none smtp.remote-ip=91.218.175.195
-Received: from mta0.migadu.com (out-195.mta0.migadu.com [91.218.175.195])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKG7EBON;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FA6606A33E
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 14:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FA6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145BB606A699
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=sv+nheqf
-X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=69g+uXHSNQGKflklYbO+5Y/7ZE1Y4jazGa5kRa5UXLQ=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797602727; v=1; x=1798207527;
- b=sv+nheqfh3gn6nZQUOO7NvuLnwiHK+gMNx83gDxWXQG5Ud0XkB0xfkTXBAEzrV0eFGg/ANQz
- b7QfTwyHVqJiyUPtQH3+YVwjShQi5bMlGBI/vayJtvISKzsYXf46AbUstH8E77g3VetY7H5OuDK
- UsHpZjOqjTV6xv6+m2KTs6CQk7mV91lZh+Kn0aQF8TaGVwAxnaoLH8hLgrIrCiwoZlTor3JZI/+
- 2dHPM8tQ3bUOThjkYQgopJvO0+W8XG5cnsntdxwUkhQyjCIduJ3V0JqVaF9f99e44/c9zb45Sa9
- XLHn7hjb3YQjm+zrlv5mcD6vxRXReir/K3iTHhheqXnSw==
-X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id df52d3e9cec12ea4;
-	Fri, 18 Dec 2026 14:05:26 +0000
-X-Mizu-Trace-ID: df52d3e9cec12ea4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fad025bd-d391-4654-bde4-b9cbfc38f232@chenxiaosong.com>
-Date: Fri, 18 Dec 2026 22:05:18 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKG7EBON
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075AD1F000E7;
+	Fri, 18 Dec 2026 16:47:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612442;
+	bh=biY127TtRrA/HJV6kWWPEm/x5QR2QTlIMMZkh+y+drg=;
+	h=From:To:Cc:Subject:Date;
+	b=fKG7EBONXgf1f3M2B+ZLQx4e8NzpOClvFjb+oDtMW+wr04H7MryAhPAZ/vB498pYI
+	 LBUT7DlGQJGeL4tauN4Ke3vjSWXopsfL/IuNU9F4os+VxO4NF3t072Cwq01YTzGzL8
+	 AYBSB7ppaLdjyv38VwssXgV+PJQZ7F9jy8fsnTvibueJLGDEgq+ybTjDZneUDSWpDx
+	 b/C3J9mGrvVfjJ40oER4lwkt2pUP0d4+jxI1aYrE/FTnXwOayvWrkXpo9F9NhXe59E
+	 gN5ZoBbpOpWEdPP7cle2RvG6X3De23mO6XrQypwU48xWgtHlpDtPPdTcz180MJuID+
+	 5xQ5WWKosn+LQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH v3 1/3] ksmbd: destroy the request workqueues after the transports are stopped
+Date: Fri, 18 Dec 2026 11:47:18 -0500
+Message-ID: <20261218164720.3543720-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,98 +59,120 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 5/5] smb/server: bound compound reply space for short
- reads
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: tom@talpey.com, senozhatsky@chromium.org, linux-cifs@vger.kernel.org,
- ChenXiaoSong <chenxiaosong@kylinos.cn>
-References: <20261213083424.422715-1-chenxiaosong@chenxiaosong.com>
- <20261213083424.422715-6-chenxiaosong@chenxiaosong.com>
- <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <CAKYAXd-CHfa-oiWNzRdCZr4RRKg270_u6kLAAkHSJuUGi_nbuA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 09:47, Namjae Jeon wrote:
->> @@ -1051,6 +1051,17 @@ static size_t smb2_rsp_bound(const struct smb_version_values *vals,
->>          case SMB2_CLOSE:
->>                  *req_size = sizeof(struct smb2_close_req);
->>                  break;
->> +       case SMB2_READ: {
->> +               const struct smb2_read_req *req = (const void *)hdr;
->> +
->> +               *req_size = sizeof(*req);
->> +               if (len < *req_size || req->Channel != SMB2_CHANNEL_NONE ||
->> +                   le32_to_cpu(req->Length) > vals->max_read_size)
->> +                       return 0;
->> +               /* The next header offset includes the separate data iov. */
->> +               bound = offsetof(struct smb2_read_rsp, Buffer) + le32_to_cpu(req->Length);
-> The READ payload is carried in a separate iov...
+ksmbd_server_shutdown() destroys the request workqueues before
+ksmbd_conn_transport_destroy() stops the connection threads. A request
+read in that window is queued on the NULL ksmbd_req_wq, and rmmod then
+waits forever in stop_sessions(). With an msleep() added at the start of
+ksmbd_server_shutdown(), so that clients can connect after the unload
+has started:
 
-Sorry for the late reply. I did not notice this email earlier. Are you 
-asking why we need to add req->Length?
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000038: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x00000000000001c0-0x00000000000001c7]
+  RIP: 0010:__queue_work+0x50/0xe10
+  Call Trace:
+   queue_work_on+0xc4/0x100
+   ksmbd_server_process_request+0x216/0x3b0 [ksmbd]
+   ksmbd_conn_handler_loop+0x6b6/0xe70 [ksmbd]
+   kthread+0x316/0x3e0
 
-For example, READ (4096 bytes) + CLOSE compound request:
+Destroy the request workqueues after the transports are stopped. Request
+work can then run after the netlink family is unregistered, when no
+response can arrive, so mark the IPC as stopped there: waiting requests
+are woken, new ones fail at once, and an RPC_CLOSE is still sent to the
+daemon without waiting for a response.
 
-  iov[1]        iov[2]          iov[3]
-+-------------+---------------+-------------+
-| READ rsp    | READ data     | CLOSE rsp   |
-| 80 bytes    | 4096 bytes    |             |
-+-------------+---------------+-------------+
-0             80              4176
+Found while reading the code around a lockdep report from slockdep.
 
-ksmbd_iov_pin_rsp_read() includes the READ payload length in the
-RFC1002 message length:
-```
-ksmbd_iov_pin_rsp_read()
-{
-         ...
-         __ksmbd_iov_pin(work, ib, len);
-         inc_rfc1001_len(work->iov[0].iov_base, len);
+Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+v3: send RPC_CLOSE without waiting once IPC is stopped; shorter message
+v2: fail IPC requests once the netlink family is gone; quote the oops
+v2: https://lore.kernel.org/all/20261217130357.2740874-1-sashal@kernel.org/
 
-         if (aux_size) {
-                 __ksmbd_iov_pin(work, aux_buf, aux_size);
-                 inc_rfc1001_len(work->iov[0].iov_base, aux_size);
-                 ...
-         }
-         ...
-}
-```
+ fs/smb/server/server.c        |  2 +-
+ fs/smb/server/transport_ipc.c | 23 ++++++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 2 deletions(-)
 
-init_chained_smb2_rsp() then advances next_smb2_rsp_hdr_off by
-4176 bytes (80 + 4096):
-```
-init_chained_smb2_rsp()
-{
-         ...
-         len = get_rfc1002_len(work->response_buf) -
-               work->next_smb2_rsp_hdr_off;
-         ...
-         new_len = ALIGN(len, 8);
-         ...
-         rsp->NextCommand = cpu_to_le32(new_len);
-         ...
-         work->next_smb2_rsp_hdr_off += new_len;
-         ...
-         rsp_hdr = ksmbd_resp_buf_next(work);
-         ...
-}
-```
-
-This offset is also used to locate the CLOSE response header in
-response_buf:
-```
-ksmbd_resp_buf_next()
-{
-         return work->response_buf + work->next_smb2_rsp_hdr_off + 4;
-}
-```
-
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index b2108aecbafaf..2c4936f4a9d8f 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -799,7 +799,6 @@ static int ksmbd_server_shutdown(void)
+ 	WRITE_ONCE(server_conf.state, SERVER_STATE_SHUTTING_DOWN);
+ 
+ 	class_unregister(&ksmbd_control_class);
+-	ksmbd_workqueue_destroy();
+ 	ksmbd_ipc_release();
+ 	ksmbd_conn_transport_destroy();
+ 	/*
+@@ -808,6 +807,7 @@ static int ksmbd_server_shutdown(void)
+ 	 * Keep the procfs tree alive until these entries have been removed.
+ 	 */
+ 	ksmbd_proc_cleanup();
++	ksmbd_workqueue_destroy();
+ 	ksmbd_crypto_destroy();
+ 	ksmbd_free_global_file_table();
+ 	destroy_lease_table();
+diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+index c108828262381..0000cd4892653 100644
+--- a/fs/smb/server/transport_ipc.c
++++ b/fs/smb/server/transport_ipc.c
+@@ -34,6 +34,8 @@
+ #define IPC_MSG_HASH_BITS	3
+ static DEFINE_HASHTABLE(ipc_msg_table, IPC_MSG_HASH_BITS);
+ static DECLARE_RWSEM(ipc_msg_table_lock);
++/* Set under ipc_msg_table_lock once the netlink family is unregistered */
++static bool ipc_msg_stopped;
+ static DEFINE_MUTEX(startup_lock);
+ 
+ static DEFINE_IDA(ipc_ida);
+@@ -619,6 +621,15 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_msg *msg, unsigned int handle
+ 	init_waitqueue_head(&entry.wait);
+ 
+ 	down_write(&ipc_msg_table_lock);
++	if (ipc_msg_stopped) {
++		up_write(&ipc_msg_table_lock);
++		/* The daemon still has to free the pipe; no reply can arrive. */
++		if (msg->type == KSMBD_EVENT_RPC_REQUEST &&
++		    (((struct ksmbd_rpc_command *)msg->payload)->flags &
++		     KSMBD_RPC_CLOSE_METHOD))
++			ipc_msg_send(msg);
++		return NULL;
++	}
+ 	entry.handle = handle;
+ 	hash_add(ipc_msg_table, &entry.ipc_table_hlist, entry.handle);
+ 	up_write(&ipc_msg_table_lock);
+@@ -630,7 +641,8 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_msg *msg, unsigned int handle
+ 	}
+ 
+ 	ret = wait_event_interruptible_timeout(entry.wait,
+-					       entry.response != NULL,
++					       entry.response ||
++					       READ_ONCE(ipc_msg_stopped),
+ 					       IPC_WAIT_TIMEOUT);
+ 
+ 	down_write(&ipc_msg_table_lock);
+@@ -1038,8 +1050,17 @@ void ksmbd_rpc_id_free(int handle)
+ 
+ void ksmbd_ipc_release(void)
+ {
++	struct ipc_msg_table_entry *entry;
++	int bkt;
++
+ 	cancel_delayed_work_sync(&ipc_timer_work);
+ 	genl_unregister_family(&ksmbd_genl_family);
++
++	/* No response can arrive any more; fail the pending requests. */
++	guard(rwsem_write)(&ipc_msg_table_lock);
++	WRITE_ONCE(ipc_msg_stopped, true);
++	hash_for_each(ipc_msg_table, bkt, entry, ipc_table_hlist)
++		wake_up_interruptible(&entry->wait);
+ }
+ 
+ void ksmbd_ipc_soft_reset(void)
 -- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+2.53.0
 
