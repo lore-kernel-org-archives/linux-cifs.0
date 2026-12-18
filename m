@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596110;
-	b=B0VvDoq3Kh25Mc5YupzH9MoEc9Ikr2fuukga6MVBPVfYUCRqHX9x6amdAfO7L7spb44H
-	 ImG1QAW4UaHcEvSzQajXcd3BZC+/XniR5sXihpUxqLYed3E1aEMpEueixBQlviCOkhRt5
-	 gc2CGuqxmciyHBLlOUg1D22LLWkPqRetsmqk5HX4fusF36lMMJsXR/sugrfxHp8zPWDgR
-	 icMOJNyDOTBNOKzsV72XijrHoi/dck832FoBRp4pxA3RGMVm7xtTP4TfXF/Y3win6jn4v
-	 zGDVcN3EllbqsBQTTwti6ZiYKBEPFK6B4sRAZB4e6A8Cht7hNWXeEY477z4Cd9Qbhng==
+	t=1797596318;
+	b=li4xm1h0+1PSAQk8MgMABT7VnPnNirEudzjqnTc6kJvqq+6XS84EPTUTBhLKiDphRoLI
+	 AwOI70qlaci2rco5dEBuDWY1jRc6MEyKdidtJPIITkyPmm7aFoD8H9LSvzy+3jFnlB4wm
+	 uds2HUKXGlzAVGSkEbmLFiCYs0bBWhjaEgbpGevWAG6c2NZKNSw3IBAkIUHsYTuhj0tpF
+	 vnHF0WooKGQKCvr2U7R9sg3JtYMwMS7uzOfSFkft0YEvmRjU6hdHgRWuLHR2+nPqxM00f
+	 izWVUQSb9FUWxftW/zsII1H2jHCrsb7HpPUyXfWCM9fhKWNzcX8fgYPxbsauhmAVdZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fVNDF5SO56bgwtMNdW51UUkDnEO+AhxfNKDWQdDpwVE=;
-	b=Sk3id+fEFNxnSo5DNSFL4GBUDTzer/9KUwiHAWwNsR8fQqYIv5jEytJozvTdUbuzDVFA
-	 M9WwDhkwyVcmmKZYKE3xSrE9SOAl0iZpuLiJ+apYmjmyi/oZGgSvggAtq9pBEkv+ShbU+
-	 Fd3tZXhAPkIPLQHL7f5JWPk4p5bcYtmGm5dPmutJg0KlgwlhOGf8FMizU+MGZjQWHa1A8
-	 ZXHKIHOi51mt55eY8tkP2oHUDxnG0iqp6YFxFfaaFbFUXuXrxSt7VDRbYpTVdL+g83hh1
-	 R6jdhhbjD1O0OMbpXSxmmEWqn+2iyIanJhzET/HUAoiJPrZUHnCBZ9l5TWtuUIxC6Zw==
+	bh=xkTzNKkADE23KxRjD3a0lReBwseWEBqaHsFl2fYZqNE=;
+	b=EofpxnJZ4QDmwQ9yxQxsuEzWwEludrB+egWW+ngRtEcLDJtm15iIuya/SKHKNsIEzEij
+	 7M1/ugoL/iau8xkPgsP8KJW7o6qhXhgQWk7IimX+IihSqwvHDwBrb3Uujb9Lmbfs4cp/E
+	 +AJOjMdXt1EHUkK5vNsdX0Wa1hpfgatdpWif9XUl+rt4DyOXmR0d0bzrLtxhbMZ/JJ5hg
+	 zwWIW5B441rwFxOcm8Bv7p13isGEgc9C2uu7nqNoLciHvZLWTo9n2RG91ETgrWltLE4lt
+	 URNtqQlRqE5VNjC8BksLKZw56Cv+rvVM0UsLzOJ91PLnbZi+rzLFNJUD3TlA8oDJ5rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mh/Mnh/M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9NSsu7o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD01606A32E;
-	Fri, 18 Dec 2026 12:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E32B606A32D;
+	Fri, 18 Dec 2026 12:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mh/Mnh/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BC961F000D9;
-	Fri, 18 Dec 2026 12:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9NSsu7o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260851F000D9;
+	Fri, 18 Dec 2026 12:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596109;
-	bh=fVNDF5SO56bgwtMNdW51UUkDnEO+AhxfNKDWQdDpwVE=;
+	s=k20260515; t=1797596318;
+	bh=xkTzNKkADE23KxRjD3a0lReBwseWEBqaHsFl2fYZqNE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mh/Mnh/Mi6epRPGijDQXsCxWUd78S8gZ6QaedoWUTEoLMMqlX271L840k3h+4DSUq
-	 E04nwYWIZIiSDxKlDScdAS0Sl1aUMU08qtEPmZRFE3HnYPjx38tapHevDB+24MOku/
-	 IyGHOgV6UojdHCgmu9xdYeCIMoSMD4pZMrkd84a7dDiSrKjUu5v0Ahox4jpHTCsbUR
-	 lGYs1WtD+g6WWGml4wkPzF3tw3uYLlp4MPisF1d7R1povwXIjLn+4oSqA/WC7bIef7
-	 XAwXg/f98JDOxQNgTvmzjlSv9oXc0RJ9kLaOPeH+cul7SXo9N4Bqn0vt9wPsVWFY7N
-	 GSHvoJ4/fUcGw==
+	b=g9NSsu7opil30ZXt3QbjZ4PBVl2gCyZHq2OJ6wjfLXO6hKbEcPHyuHT2do1Y0CWge
+	 Yon+BBrL4AJcKZCXadD00SlIIruIyeZsFxWKDutH1cCFXou8Z1bQZQcndf0O+GkhfN
+	 +cWnw+bbiNU+Dq+7x9ANABSW6eJsqDLZeLx3bqVqrMgdIOVlqVzj48HiaXtKgM/Ynz
+	 zVyk/fOSwoSCGgTnlsN2J6SxdxkuXA38zNhmu+RFG3D+mCqQ0UytlI/lZb7OHgNE/K
+	 qUTQXeE9tToy7A7rUaSqZ5iLDSCTDcGeVraZFk9ptH6NNR+/zK6sbsXBOKjXV98XB3
+	 G9f5dEKGYpKag==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Stefan Metzmacher <metze@samba.org>,
@@ -49,12 +49,12 @@ Cc: Stefan Metzmacher <metze@samba.org>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] smb: smbdirect: use separate cqes for MR registration and invalidation
-Date: Fri, 18 Dec 2026 07:15:07 -0500
-Message-ID: <20261218121424.2720708-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] smb: smbdirect: use separate cqes for MR registration and invalidation
+Date: Fri, 18 Dec 2026 07:18:35 -0500
+Message-ID: <20261218121753.2739663-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121648-quintuple-finance-d7a5@gregkh>
-References: <2026121648-quintuple-finance-d7a5@gregkh>
+In-Reply-To: <2026121649-slouchy-dynamic-5298@gregkh>
+References: <2026121649-slouchy-dynamic-5298@gregkh>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -99,7 +99,7 @@ Cc: samba-technical@lists.samba.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted the smbdirect_mr_io changes to the SMB client's older smbd_mr structure and callbacks. ]
+[ sashal: adapted the changes from struct smbdirect_mr_io to the SMB client's older struct smbd_mr ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  fs/smb/client/smbdirect.c | 12 ++++++------
@@ -107,10 +107,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  2 files changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index 5b99ea2f5728f..f666a288fb7c3 100644
+index 894f5ffca909f..32332def99127 100644
 --- a/fs/smb/client/smbdirect.c
 +++ b/fs/smb/client/smbdirect.c
-@@ -2100,7 +2100,7 @@ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
+@@ -2162,7 +2162,7 @@ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
  	if (wc->status) {
  		log_rdma_mr(ERR, "status=%d\n", wc->status);
  		cqe = wc->wr_cqe;
@@ -119,7 +119,7 @@ index 5b99ea2f5728f..f666a288fb7c3 100644
  		smbd_disconnect_rdma_connection(mr->conn);
  	}
  }
-@@ -2366,8 +2366,8 @@ struct smbd_mr *smbd_register_mr(struct smbd_connection *info,
+@@ -2420,8 +2420,8 @@ struct smbd_mr *smbd_register_mr(
  		ib_inc_rkey(smbdirect_mr->mr->rkey));
  	reg_wr = &smbdirect_mr->wr;
  	reg_wr->wr.opcode = IB_WR_REG_MR;
@@ -130,7 +130,7 @@ index 5b99ea2f5728f..f666a288fb7c3 100644
  	reg_wr->wr.num_sge = 0;
  	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
  	reg_wr->mr = smbdirect_mr->mr;
-@@ -2409,7 +2409,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+@@ -2463,7 +2463,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
  	struct ib_cqe *cqe;
  
  	cqe = wc->wr_cqe;
@@ -139,7 +139,7 @@ index 5b99ea2f5728f..f666a288fb7c3 100644
  	smbdirect_mr->state = MR_INVALIDATED;
  	if (wc->status != IB_WC_SUCCESS) {
  		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
-@@ -2435,8 +2435,8 @@ int smbd_deregister_mr(struct smbd_mr *smbdirect_mr)
+@@ -2488,8 +2488,8 @@ int smbd_deregister_mr(struct smbd_mr *smbdirect_mr)
  		/* Need to finish local invalidation before returning */
  		wr = &smbdirect_mr->inv_wr;
  		wr->opcode = IB_WR_LOCAL_INV;
@@ -151,10 +151,10 @@ index 5b99ea2f5728f..f666a288fb7c3 100644
  		wr->ex.invalidate_rkey = smbdirect_mr->mr->rkey;
  		wr->send_flags = IB_SEND_SIGNALED;
 diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
-index c881e58c639de..44adbe1cfa9e5 100644
+index 207ef979cd51c..682bb2d5637c0 100644
 --- a/fs/smb/client/smbdirect.h
 +++ b/fs/smb/client/smbdirect.h
-@@ -290,7 +290,14 @@ struct smbd_mr {
+@@ -295,7 +295,14 @@ struct smbd_mr {
  		struct ib_reg_wr	wr;
  		struct ib_send_wr	inv_wr;
  	};
