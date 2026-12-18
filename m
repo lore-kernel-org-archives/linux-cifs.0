@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613375;
-	b=vfyBrI2f6G2heFEU0NAsaeVSTOVmGi8lMmi5ZNSyNM+HwfoE8f8BkE3bZKNILykDtueO
-	 AGUfJYvHIMRaXaudgIiHxVkb/pm4WSNOkpMEJCKobzKwhkzzRwjw4HH3oHAxalcwOOm6f
-	 pZq352g8VW8QrZgV2jlN6xVNBnFB/DZSbZRBcmMr0ZNPbyp5JmGhDI9QMGYxTNkGJH4mQ
-	 qpMeqs1U+7m2rvZrFWSLPRf1cAj1ZqLoPvAL1fP3WdoPuWJVRw1PPgpQESYjRZhV7wItQ
-	 Y93RVrBb74x6Fmr/rLppcG6d+GlRHE+ckyabTFiL+Kfhgg2WoNYrunRHZuSGQjfW0kw==
+	t=1797613443;
+	b=3zg3uSuWCvjtJselQPdT8sF8ko63E0WzJW2UglNVZ962kqGnJuGyRDDH5idROTJ4WssU
+	 ivjA12jdMoFACh7oovodSgpFeBwCfZqTGM9usZObDQySb40wYbVSYuNR6fUibJBdmpZCY
+	 MakqIfPWpGKcXhP3xVoEGi3zsQy/IPMffzCrLBp0Bxrsa7OZjJxQPH+g+Ip8i3eXe2YTW
+	 Gx20tR7834crT/HM9W5aWT4+bDE8MEAu30VyiYVDoR26g1CuqVLPfekwkDxpGsgTv6Nd/
+	 G4lxDqJ/PKVczu2E6KAismLkOte3s4+Efw3/HJS/213IFtIB41t5iYGLkl2KC4i0rYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613443;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5uBytTrXn7vTeWxTl1SXtkhVE1xr5HLo+3P3KwdFoMM=;
-	b=tPc0bX9OJp4ikXF8sMbFav49kzAy/0tV11YHWn6XcC8ztGyfVT4a/Otyf2PwZyrudrb1
-	 NTRDDVvqPvllDHA9lbCEMrDLJcC+h+3VH1B5p40Nq0GCinGEjyJERImGCy/Q6LsK6ahv2
-	 v+aO5bjPuZ6zADrUSTRaFomNITvn7E7gAvkWCfOvY1jmtLFhP8XDzfU67VkIC5S11AWTr
-	 pdQuZx53Zuhk72iAN5pxQUtbkYbcCmzgdZSPA9dSTXzbb4lpyWN1m99uPzUejMO1Qay6C
-	 hq3f9k69/wMaFtaFIxdky68tVIpYh4LvCceCiIhyUYAV1UgfrR6JvrLV1AXeKdZBZfQ==
+	bh=DEnbhtIuccuJAzFx3nNIHoQlIuHNnmUhahG7/06JAfc=;
+	b=r7ng3qrOQGqUMMI7qm6FHShrDbopcMv7vN6qRU1YvwqiwIiSOpooZv7r73lSboip1s4K
+	 X5p7fDN9CWcCD1+/eeAQiIiTXjwh3AwiUN+fWNd75pYWxNL2B2KaWCW4f5AiGFrF0RJkz
+	 +mAaZN8MsBiOPfof4UU2T1Em08Ic0r0wiRtk8Pf9rQsVwOZK4/cZ4XyWu+tx/Ea9bEj+J
+	 CW2U3re+dLayp8pAf7F5Xrmivl/nPUDp3VxOyaJOM5+o1nv44vuw47o/9sedNgDoQjOYc
+	 V13uqSaBZ1nVGSppDIw3kmUrbqz+OTxsF5NjxGjX/XnJM+9r+uZ2VcHbaz8I4a3UZMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mchbIlr6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFiv3mDP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8969E606A32E
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 17:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02E7606A32F
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 17:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mchbIlr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536271F000DB;
-	Fri, 18 Dec 2026 17:02:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFiv3mDP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A951C1F000DB;
+	Fri, 18 Dec 2026 17:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797613375;
-	bh=5uBytTrXn7vTeWxTl1SXtkhVE1xr5HLo+3P3KwdFoMM=;
+	s=k20260515; t=1797613442;
+	bh=DEnbhtIuccuJAzFx3nNIHoQlIuHNnmUhahG7/06JAfc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mchbIlr6O1RIZpdlv6xoVZaCg9swVqF+st019G3bxFrGxJ41XvKnR8nmND7IfyH/X
-	 dgMvcBNtVodKat5qbsUroaVJ6MUKicQfqe3BRCb5gcJttR4qM0rB39WbFuoRbv3cMG
-	 31yWnRh5KX0FolIIUxf/5B7E16xjsyYPcopiKSE2kZwqogyZaL2dr7B+tQKd8S1riy
-	 eW22NI6NTY+9LKvmM4QmkZYffaSsVW33Li5CP0DFryg94P5jbTnrBJq7VAXJFk61Zm
-	 giMbKsWa36Bl4mu+ZKc5aB4+ozlnVSzoOQjEakF6L5e1YwtEcpvGqiec3d4y+Z251v
-	 zpsDJp/By9TBw==
-Message-ID: <sashiko-outbox-278248@kernel.org>
+	b=GFiv3mDPaCN1zK6GtambwRrcWWC87fA3vRhTtWRX8Zzba86/dnx+ZH2MiR6aTBomF
+	 +Oe3A2w6wm0Tu61MBEAGulXTEOTFSFIYu5T4V7UrIRGLaelTwxGiY7+KDah+IMfIpK
+	 f9fQaPuYJTZEW76kBYSj90TBorrfRG1siKLsU8Oukgxz+TnVWNWQtJzTCJaeqZp0uo
+	 Z2n/Lfk72tuXLNtMgwrmMA/pfpnIXagrrbvjm20Vqapp9WRfr1V+pdRa4MQ1tvGv3p
+	 HdTyjvS6BtPOmSyV4qIOLGPMFPiz4PkA35AJ9aBR7hZsqFhEpVzNTTisWV2gpAscd6
+	 uHZ9OzVV6i8GA==
+Message-ID: <sashiko-outbox-278255@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] ksmbd: destroy the request workqueues after the
- transports are stopped
+Subject: Re: [PATCH 1/3] ksmbd: end connection and scavenger threads with
+ module_put_and_kthread_exit()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261218164720.3543720-1-sashal@kernel.org>
-References: <20261218164720.3543720-1-sashal@kernel.org>
+In-Reply-To: <20261218164724.3543767-1-sashal@kernel.org>
+References: <20261218164724.3543767-1-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,72 +60,10 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 17:02:54 +0000
+Date: Fri, 18 Dec 2026 17:04:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: ipc_msg_send_request() sends RPC_CLOSE after
-  genl_unregister_family()
---
-
-commit 69b015a7025fd4626cda491eadaad230527e1efe
-Author: Sasha Levin <sashal@kernel.org>
-
-ksmbd: destroy the request workqueues after the transports are stopped
-
-This commit moves ksmbd_workqueue_destroy() after
-ksmbd_conn_transport_destroy() during shutdown and adds an ipc_msg_stopped
-flag so IPC requests fail once the generic netlink family is unregistered,
-while still sending RPC_CLOSE messages without waiting for a reply.
-
-> diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-> index c108828262381..0000cd4892653 100644
-> --- a/fs/smb/server/transport_ipc.c
-> +++ b/fs/smb/server/transport_ipc.c
-
-[ ... ]
-
-> @@ -619,6 +621,15 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_m=
-sg *msg, unsigned int handle
->  	init_waitqueue_head(&entry.wait);
-> =20
->  	down_write(&ipc_msg_table_lock);
-> +	if (ipc_msg_stopped) {
-> +		up_write(&ipc_msg_table_lock);
-> +		/* The daemon still has to free the pipe; no reply can arrive. */
-> +		if (msg->type =3D=3D KSMBD_EVENT_RPC_REQUEST &&
-> +		    (((struct ksmbd_rpc_command *)msg->payload)->flags &
-> +		     KSMBD_RPC_CLOSE_METHOD))
-> +			ipc_msg_send(msg);
-> +		return NULL;
-> +	}
->  	entry.handle =3D handle;
->  	hash_add(ipc_msg_table, &entry.ipc_table_hlist, entry.handle);
->  	up_write(&ipc_msg_table_lock);
-
-[Severity: Medium]
-Is it valid to call ipc_msg_send() here after genl_unregister_family() has
-already removed ksmbd_genl_family.id from genl_fam_idr?
-
-ksmbd_ipc_release() sets ipc_msg_stopped only after
-genl_unregister_family() frees the family ID while leaving it populated in
-ksmbd_genl_family.id.  If the freed ID is reused by another family, the
-message or ksmbd.mountd's reply can be misrouted.
-
-Returning NULL here also makes __session_rpc_close() log a spurious
-"Unable to close RPC pipe" error for every open pipe during shutdown.
-An in-flight KSMBD_RPC_OPEN_METHOD woken with NULL in
-ksmbd_session_rpc_open() can also leak the pipe handle in ksmbd.mountd.
-
-Because ksmbd_ipc_release() leaves ksmbd_tools_pid set, if ksmbd.mountd
-exited before module unload, an unprivileged local user in init_net can
-bind that portid via netlink_bind() and receive teardown IPC metadata.
-
-Tearing down the transports and request workqueues before unregistering
-ksmbd_genl_family (after blocking new startups and cancelling heartbeats)
-would avoid sending netlink messages on an unregistered family and remove
-the KSMBD_RPC_CLOSE_METHOD special case.
+Sashiko has reviewed this 3-patch series and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218164720.3543=
-720-1-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218164724.3543=
+767-1-sashal@kernel.org
