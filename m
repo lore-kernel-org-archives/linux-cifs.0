@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596460;
-	b=ZQcbdPcmTghz83sVdcDKNiP95z0RjO9JfuY+v34ph6W6eDjm1NhK7J3Ot6/T55ecvVII
-	 6dt5JN0DzhK6ijH8slfbhIq3Lcj10Mny9oGO1i+cP65kUye/cuksl3SXDssZTq6zXpIE7
-	 kODPJJxYz4IsKsR9MraT5tFSLwypMSVvDIVX2yg0dc+4A1rSxRHTedJE5u5qTduM3QCNi
-	 IKQ/m8Iw5mH7/r+c/4SJJofaQbu2f7zm2Md+l6OaXBAb8zLtgabWL6nrl612AW1BJZrJl
-	 qb1fCFQEz3dc1IsDCP+1SsNhzdmfFvDhZNyRZsrgrFIXaSrfHBL+RpH9ZDk4T0Bzr2g==
+	t=1797596554;
+	b=4XPGrfvVWgIAR5qsPMWn6j5JfS4KCnAGzar6fTeyM/zy/HyUtCYSih5Eds9YTsJ5vKEa
+	 bI6Ah1GPLXt5fnGhmXf7jageGmGp9F+NG2lalYtB5bCcnaqklW0KkuU7Mv5sc8rSTmjIQ
+	 dKDUPbpM8QaEOkULOUEnr/bnNytVjzWCIJT5oPBV1BCJB+hyNZhOGIv3giyyxsAJlvxZl
+	 9MdeCNIvW8gXIVfMOYvlf1YCbM5o2amHTyrLF/qFukPuLYE/RnlG7xjAWkbGDy4C8JFXa
+	 OsF7w16RSE318avOgdTnssTwjqynUkbRMJxFtR60pSxLvL5AiibV/50+pg+rFwqhnHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596554;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eXoQDyCe/0ZeoP3dOZVTEdWTyG3iiLQ/jM0gU+8L9Eo=;
-	b=dDG5s6+2TGfF1Ka0zndVIGMQrgrpKfF0m0btgD2t/MMMbCO//EVCva4BJwksH7Yqqfsi
-	 U6BgXnKqezqcaNOmy3rVmmDCT3R6BtKxbc0dyJModrgSzHj3T3EPkrg4ddp5YIAGND2Bz
-	 u2vLW9/96GvjYcC3U5j+P1PCqR+JH6dSS+Bi9nU3na29VemKWvJmWSYzTTnN0wCCYk5ZU
-	 A2pSBn1pGwetyAm27bKJjo25EUUmQ0M6tl+iHeDwFF1+TeIJdzGmNu9ZtYhXGj8jkrlww
-	 lxV+fxFcy7EoCcopUDqMO+fW5+TfH4AeIjcUBVLbZy0ZuIFnG7IurY2vJNMxGgaFjTg==
+	bh=J3G9Yky4KFXmFPem00Wtp2ajCqVVScQ/+sH2RCn40n4=;
+	b=MAUAM09gg9G3MNwXHm0r1ek3EfMsSBmdz0+yUovNlKRUmEBPDFA94qMI8M8PUcLg4AV4
+	 C7zWtmrk3cKU+mFoIV+Y5voT+cL165vAGx0Ty7DXS3iXaoCgPZtAXjys5Amrql8Bbxfpa
+	 G9Kp41sHtm/YuhPGSLZ2sOKW5g7cqQQOk2ONsZtx7BGlATCdw4ZRVQppCgemBcxU4tjMJ
+	 Fw/QT6rp3mZjl0ymckUMf3iPht+/7tHrFklQAw/xxjvrzgTt6vnw5g/K+xaTn3E+D8fXU
+	 nZ9c9UCZOhPkvZmVqANeWrqjhJMLxjFUM0uSpBk7BhqHqL3Z5jJEImNKPvS3yiWRJdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEnK307v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYkSbIkT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95BB606A32D
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 12:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAE3606A32D
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 12:22:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEnK307v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E2291F000D9;
-	Fri, 18 Dec 2026 12:20:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYkSbIkT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC381F000D9;
+	Fri, 18 Dec 2026 12:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596459;
-	bh=eXoQDyCe/0ZeoP3dOZVTEdWTyG3iiLQ/jM0gU+8L9Eo=;
+	s=k20260515; t=1797596553;
+	bh=J3G9Yky4KFXmFPem00Wtp2ajCqVVScQ/+sH2RCn40n4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TEnK307vtzUQwbJRdPWg3azos5M3rEXSAiYGI6hGHwfLZNfna20CHDQiV1+099Toh
-	 OCw1poQ8jiLD5gdpmkT34/RWTHLizs0pNecaCOX71W9mUhRKAGNRBrJjULkSwoHiO5
-	 QkYS1/su+qfozjmuyHqAtm3QAVddtU/jRYWrTyif+Hfpo1UfKTE/rO9nwX3OAz7rld
-	 gDjqE8C5Nl/Dt8DLq5/F/we0iqT94ZgCMjhv7Ee19U6oGxYVmsfdPqq/xvhh22smFt
-	 4t416QQIjy4Og7XBcnAaElRTYcgwz+sCXKQNIhFMdT/gsPfrGUITrO8QbxwT30V9sC
-	 Ii+wtJynEVYLQ==
-Message-ID: <sashiko-outbox-277585@kernel.org>
+	b=XYkSbIkTG1NOecon7PNS/DQckKWGEl0zAsHh+2IZ30Pm7q3F0Oj0QixNyFX1uSnom
+	 0gb70Zluq76IACMiMlUlWkiR3fF8Kk8MK1utGVZpyDBY8sTFtDJN89ldECNSGkU3vt
+	 1f3JdewUm8Y93nV1OK2nwtkzwSEdf/EfnIxHCXIt8VeFOux4I2dOsp5MrdWXtaOQeP
+	 9UcRKEKlyFY6XyvCf90kX77Z5wC413h8z69Oa5MDjiEa8WPunlO5rhsJF1nsuKAa9E
+	 3VnruEJhMRb11UoKU2LsqtLlVDzN3y+tjqX6gH5XeCBBeqULqVH+X9eUGt8vHHezN5
+	 6OuJnEsas6DrA==
+Message-ID: <sashiko-outbox-277590@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.12.y] smb: smbdirect: use separate cqes for MR
+Subject: Re: [PATCH 6.6.y] smb: smbdirect: use separate cqes for MR
  registration and invalidation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261218121017.2684311-1-sashal@kernel.org>
-References: <2026121647-very-overlaid-1217@gregkh>
- <20261218121017.2684311-1-sashal@kernel.org>
+In-Reply-To: <20261218121424.2720708-1-sashal@kernel.org>
+References: <2026121648-quintuple-finance-d7a5@gregkh>
+ <20261218121424.2720708-1-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,7 +61,7 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:20:59 +0000
+Date: Fri, 18 Dec 2026 12:22:33 +0000
 
 > From: Stefan Metzmacher <metze@samba.org>
 >=20
@@ -82,12 +82,12 @@ Date: Fri, 18 Dec 2026 12:20:59 +0000
 > Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 > Signed-off-by: Stefan Metzmacher <metze@samba.org>
 > Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-> [ sashal: Adapted the patch from the shared SMB Direct implementation to =
-the CIFS client's memory registration code. ]
+> [ sashal: Adapted the smbdirect_mr_io changes to the SMB client's older s=
+mbd_mr structure and callbacks. ]
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218121017.2684=
-311-1-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218121424.2720=
+708-1-sashal@kernel.org?part=3D1
