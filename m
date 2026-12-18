@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797612443;
-	b=wM2f+dlbnxF09uAv0LxS4l7Kub6swEA7wVyz3haOiDJYLNNEq6lSL4kDylP6GJk9x4W2
-	 4WujLfihREy11AfgWiNUJRX+woPHoVFnYwXsDur42jz7s4UZbNQzLLSvbHW6rwfn7ziVA
-	 uzC+iuiBqaXmibGNQVeETM8Xp/OUAufq66X2fa5xGMKJczNiP9RzCF5GJ9KEMyXqVb+A7
-	 jV3HxL25GCAF0etvDvuQ9nLsAQPdztHb9Yln+elBnGIBHnhiilLxl3x2xW/jcSByQ0eIU
-	 U8OjsQR83iNcXimItHFnVLCVD18WWTVsMChPzTu6DSO/KhY5eR62m3pmT2iT5s3omjw==
+	b=snhkdMy6K5AsFMhRm7dxwNBcV2DWcuX5eZ5qNKbQvfbqPQY/EfHlkmN5RJI+rVJazmZp
+	 6cn+m1tfHV/vnz6zqNDXr7tHKRLyd6GJIFBhsLOWfWAM0hjCn5VpUpvnXaRxYsMjtPsRi
+	 m7s1kRQm7kp9EfYFXc8o4fqrsCrLYtYr9iifD3zUm1JDVT2QdejnBxoKAH9zgfljuZWjw
+	 w/iUnV+OHjYXi9OdRagkILx3G+m7cwXUhSbhemRV8ogG7PJoR2Pbs2DaBmpnbha1aWUUp
+	 nQ8sJys1CQB3L46r2InNsga/NpMqm9VsvoTzoOloqYaPUqrQpreO4vNH5Fq64fkt97g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797612443;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=biY127TtRrA/HJV6kWWPEm/x5QR2QTlIMMZkh+y+drg=;
-	b=ldZhylAGnHKpORVLg3BT/SE/vqWIydJidUMGTVOgBMrDVTOtkExHKw7z3MVnCIY0k1CP
-	 zkArFxFMP2QTgYVzsXF+99ddyn/AfzUw6JRcznisN/6VKGGqKaAVPPY3Rs1MEieq+Tlo9
-	 kSziSChp285sIVgSA+WliUag6oilSU4WvV8Y29LejeaXX2SgMtN1kHWkq0R/INcw8WLeo
-	 7fJ5vhu0LQpNrteuwGa5ZSQc9hRnWN1z1S8Bv8BOxruvvbsHAoEEcbBP2nu+U0KtAPiuZ
-	 5mFPUNY5oc0fITvayONm3KmrvjZ8uDPgPCSKAyCtx05LafskXnLqAXinSZoR4x4n3HA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=D2W4Fh7uCA4CeX0SQH5KDCxS3ChJ32nDU8x/D3VRd5g=;
+	b=OgzSayggzUGLdNcVrftbmQKR3IeI1JUr0EC+LvCzryXb/hskomKLot0FU5+45JnZOlj0
+	 FOPWB3MxCYa5bWXfa92sE0KJtYkD3yRdd/AtJcCYnquSHGRYTxbauCork+kMJm91owB+p
+	 iEYynaB22CpEBzAMnR9ZxiC7wJ3BYVMsD4qZHjEqj6gX1CS9dDh0yoto0we/0po7h7X5F
+	 dlMoTb2Wst1WxMX73CTk3MXj0v2+O8SHZsNhx/Kjc9KYTyYWsT8a/8xk6g9vY7qC5z+Td
+	 e68N1owfd7nxGCwyRYlDABvBquGcZZs5dfXRNosliN7jN+wKzBLOM7p0cSdztSD2skw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKG7EBON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJMnsuyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145BB606A699
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCA9606A33A
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKG7EBON
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075AD1F000E7;
-	Fri, 18 Dec 2026 16:47:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJMnsuyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCDE1F008B0;
+	Fri, 18 Dec 2026 16:47:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612442;
-	bh=biY127TtRrA/HJV6kWWPEm/x5QR2QTlIMMZkh+y+drg=;
-	h=From:To:Cc:Subject:Date;
-	b=fKG7EBONXgf1f3M2B+ZLQx4e8NzpOClvFjb+oDtMW+wr04H7MryAhPAZ/vB498pYI
-	 LBUT7DlGQJGeL4tauN4Ke3vjSWXopsfL/IuNU9F4os+VxO4NF3t072Cwq01YTzGzL8
-	 AYBSB7ppaLdjyv38VwssXgV+PJQZ7F9jy8fsnTvibueJLGDEgq+ybTjDZneUDSWpDx
-	 b/C3J9mGrvVfjJ40oER4lwkt2pUP0d4+jxI1aYrE/FTnXwOayvWrkXpo9F9NhXe59E
-	 gN5ZoBbpOpWEdPP7cle2RvG6X3De23mO6XrQypwU48xWgtHlpDtPPdTcz180MJuID+
-	 5xQ5WWKosn+LQ==
+	s=k20260515; t=1797612443;
+	bh=D2W4Fh7uCA4CeX0SQH5KDCxS3ChJ32nDU8x/D3VRd5g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZJMnsuyAtB6luSHBpMuSYIwCPrHSWpj1QMlBFC7dBPWP1FB3dIqGseroSBiPC7byG
+	 QMsDIvMiZGkYVC1HdgF8odSZvkjqzZaN2DZKrS2qiVdpIWOsNRYF+iSupkDONzC104
+	 tJRnYDt2gnkpXa2Oni5SuHX9LfC9Q+mkWDCOV7LXz6V4VHyJdzyLjqw9/v2E/9H6PC
+	 UZ8jkCFFIKOKo7toXKyffUHWecE/0b0HjOngnYUH3dXN9US9FU/ijy40pVfPnzIdX0
+	 kVhkRBy4FUe/qIdfJ6V4UHg8/bVeaAH9ggNY2/jOV79jmiJO4snJjcjylj35GRheay
+	 EOIVMyNqQPg8Q==
 From: Sasha Levin <sashal@kernel.org>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -46,10 +46,12 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH v3 1/3] ksmbd: destroy the request workqueues after the transports are stopped
-Date: Fri, 18 Dec 2026 11:47:18 -0500
-Message-ID: <20261218164720.3543720-1-sashal@kernel.org>
+Subject: [PATCH v3 2/3] ksmbd: drain the control work before tearing down the server at unload
+Date: Fri, 18 Dec 2026 11:47:19 -0500
+Message-ID: <20261218164720.3543720-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218164720.3543720-1-sashal@kernel.org>
+References: <20261218164720.3543720-1-sashal@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,118 +63,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ksmbd_server_shutdown() destroys the request workqueues before
-ksmbd_conn_transport_destroy() stops the connection threads. A request
-read in that window is queued on the NULL ksmbd_req_wq, and rmmod then
-waits forever in stop_sessions(). With an msleep() added at the start of
-ksmbd_server_shutdown(), so that clients can connect after the unload
-has started:
+A startup request from ksmbd.mountd that passed its state check just
+before rmmod set SERVER_STATE_SHUTTING_DOWN goes on after
+ksmbd_ipc_release() has cancelled the heartbeat. It can arm
+ipc_timer_work again, whose heartbeat can queue RESET control work, and
+it queues INIT control work on system_long_wq. Nothing at unload waits
+for any of them, so the timer or the work can run after the module is
+freed:
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000038: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x00000000000001c0-0x00000000000001c7]
-  RIP: 0010:__queue_work+0x50/0xe10
+  BUG: unable to handle page fault for address: fffffbfff802b626
+  RIP: 0010:__run_timer_base.part.0+0x353/0xa50
   Call Trace:
-   queue_work_on+0xc4/0x100
-   ksmbd_server_process_request+0x216/0x3b0 [ksmbd]
-   ksmbd_conn_handler_loop+0x6b6/0xe70 [ksmbd]
-   kthread+0x316/0x3e0
+   run_timer_softirq+0x127/0x270
+   handle_softirqs+0x1fa/0x840
+  Modules linked in: nls_ucs2_utils smb_compress [last unloaded: ksmbd]
 
-Destroy the request workqueues after the transports are stopped. Request
-work can then run after the netlink family is unregistered, when no
-response can arrive, so mark the IPC as stopped there: waiting requests
-are woken, new ones fail at once, and an RPC_CLOSE is still sent to the
-daemon without waiting for a response.
+Queue the control work on an ordered workqueue owned by ksmbd, cancel
+the heartbeat after the netlink family is unregistered, as
+genl_unregister_family() waits for a running startup handler, and
+destroy the control workqueue before the transports are stopped.
 
 Found while reading the code around a lockdep report from slockdep.
 
 Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v3: send RPC_CLOSE without waiting once IPC is stopped; shorter message
-v2: fail IPC requests once the netlink family is gone; quote the oops
-v2: https://lore.kernel.org/all/20261217130357.2740874-1-sashal@kernel.org/
+v3: shorter message, no code change
+v2: rebase on ksmbd-for-next and over 1/3; correct the message (review)
+v2: https://lore.kernel.org/all/20261217130357.2740874-2-sashal@kernel.org/
 
- fs/smb/server/server.c        |  2 +-
- fs/smb/server/transport_ipc.c | 23 ++++++++++++++++++++++-
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ fs/smb/server/server.c        | 15 +++++++++++++--
+ fs/smb/server/transport_ipc.c |  3 ++-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index b2108aecbafaf..2c4936f4a9d8f 100644
+index 2c4936f4a9d8f..33ab8bab18cb5 100644
 --- a/fs/smb/server/server.c
 +++ b/fs/smb/server/server.c
-@@ -799,7 +799,6 @@ static int ksmbd_server_shutdown(void)
- 	WRITE_ONCE(server_conf.state, SERVER_STATE_SHUTTING_DOWN);
+@@ -42,6 +42,7 @@ struct server_ctrl_struct {
+ };
  
- 	class_unregister(&ksmbd_control_class);
--	ksmbd_workqueue_destroy();
- 	ksmbd_ipc_release();
- 	ksmbd_conn_transport_destroy();
- 	/*
-@@ -808,6 +807,7 @@ static int ksmbd_server_shutdown(void)
- 	 * Keep the procfs tree alive until these entries have been removed.
- 	 */
- 	ksmbd_proc_cleanup();
-+	ksmbd_workqueue_destroy();
- 	ksmbd_crypto_destroy();
- 	ksmbd_free_global_file_table();
- 	destroy_lease_table();
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index c108828262381..0000cd4892653 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -34,6 +34,8 @@
- #define IPC_MSG_HASH_BITS	3
- static DEFINE_HASHTABLE(ipc_msg_table, IPC_MSG_HASH_BITS);
- static DECLARE_RWSEM(ipc_msg_table_lock);
-+/* Set under ipc_msg_table_lock once the netlink family is unregistered */
-+static bool ipc_msg_stopped;
- static DEFINE_MUTEX(startup_lock);
+ static DEFINE_MUTEX(ctrl_lock);
++static struct workqueue_struct *ksmbd_ctrl_wq;
+ /* Protects the strings in server_conf.conf[] */
+ DEFINE_MUTEX(server_conf_lock);
  
- static DEFINE_IDA(ipc_ida);
-@@ -619,6 +621,15 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_msg *msg, unsigned int handle
- 	init_waitqueue_head(&entry.wait);
- 
- 	down_write(&ipc_msg_table_lock);
-+	if (ipc_msg_stopped) {
-+		up_write(&ipc_msg_table_lock);
-+		/* The daemon still has to free the pipe; no reply can arrive. */
-+		if (msg->type == KSMBD_EVENT_RPC_REQUEST &&
-+		    (((struct ksmbd_rpc_command *)msg->payload)->flags &
-+		     KSMBD_RPC_CLOSE_METHOD))
-+			ipc_msg_send(msg);
-+		return NULL;
-+	}
- 	entry.handle = handle;
- 	hash_add(ipc_msg_table, &entry.ipc_table_hlist, entry.handle);
- 	up_write(&ipc_msg_table_lock);
-@@ -630,7 +641,8 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_msg *msg, unsigned int handle
- 	}
- 
- 	ret = wait_event_interruptible_timeout(entry.wait,
--					       entry.response != NULL,
-+					       entry.response ||
-+					       READ_ONCE(ipc_msg_stopped),
- 					       IPC_WAIT_TIMEOUT);
- 
- 	down_write(&ipc_msg_table_lock);
-@@ -1038,8 +1050,17 @@ void ksmbd_rpc_id_free(int handle)
- 
- void ksmbd_ipc_release(void)
- {
-+	struct ipc_msg_table_entry *entry;
-+	int bkt;
-+
- 	cancel_delayed_work_sync(&ipc_timer_work);
- 	genl_unregister_family(&ksmbd_genl_family);
-+
-+	/* No response can arrive any more; fail the pending requests. */
-+	guard(rwsem_write)(&ipc_msg_table_lock);
-+	WRITE_ONCE(ipc_msg_stopped, true);
-+	hash_for_each(ipc_msg_table, bkt, entry, ipc_table_hlist)
-+		wake_up_interruptible(&entry->wait);
+@@ -680,7 +681,7 @@ static int __queue_ctrl_work(int type)
+ 	__module_get(THIS_MODULE);
+ 	ctrl->type = type;
+ 	INIT_WORK(&ctrl->ctrl_work, server_ctrl_handle_work);
+-	queue_work(system_long_wq, &ctrl->ctrl_work);
++	queue_work(ksmbd_ctrl_wq, &ctrl->ctrl_work);
+ 	return 0;
  }
  
- void ksmbd_ipc_soft_reset(void)
+@@ -800,6 +801,8 @@ static int ksmbd_server_shutdown(void)
+ 
+ 	class_unregister(&ksmbd_control_class);
+ 	ksmbd_ipc_release();
++	/* Run the control work queued before the heartbeat was cancelled. */
++	destroy_workqueue(ksmbd_ctrl_wq);
+ 	ksmbd_conn_transport_destroy();
+ 	/*
+ 	 * ksmbd_conn_transport_destroy() calls delete_proc_clients() and destroys
+@@ -871,15 +874,23 @@ static int __init ksmbd_server_init(void)
+ 	if (ret)
+ 		goto err_workqueue_destroy;
+ 
++	ksmbd_ctrl_wq = alloc_ordered_workqueue("ksmbd-ctrl", 0);
++	if (!ksmbd_ctrl_wq) {
++		ret = -ENOMEM;
++		goto err_conn_wq_destroy;
++	}
++
+ 	ret = ksmbd_ipc_init();
+ 	if (ret)
+-		goto err_conn_wq_destroy;
++		goto err_ctrl_wq_destroy;
+ 
+ 	if (create_proc_files())
+ 		pr_warn("Unable to create files procfs entry\n");
+ 
+ 	return 0;
+ 
++err_ctrl_wq_destroy:
++	destroy_workqueue(ksmbd_ctrl_wq);
+ err_conn_wq_destroy:
+ 	ksmbd_conn_wq_destroy();
+ err_workqueue_destroy:
+diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+index 0000cd4892653..88eef462db16a 100644
+--- a/fs/smb/server/transport_ipc.c
++++ b/fs/smb/server/transport_ipc.c
+@@ -1053,8 +1053,9 @@ void ksmbd_ipc_release(void)
+ 	struct ipc_msg_table_entry *entry;
+ 	int bkt;
+ 
+-	cancel_delayed_work_sync(&ipc_timer_work);
++	/* A startup request can arm the heartbeat until the family is gone. */
+ 	genl_unregister_family(&ksmbd_genl_family);
++	cancel_delayed_work_sync(&ipc_timer_work);
+ 
+ 	/* No response can arrive any more; fail the pending requests. */
+ 	guard(rwsem_write)(&ipc_msg_table_lock);
 -- 
 2.53.0
 
