@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612449;
-	b=LZ+Ht65Sk2CAK8XbiY11KDGbszXdlm0AinMi/YEj0bbqPLvqnJy9o3d3/1NsOCsQcI02
-	 XD4wcDUtFPghe6ziFwUAmbw5hXyz8gRiiIMBhHRO54bMhmTWVpTpq/fVli150THYUySeS
-	 eXwAlid1pzHrjy4PNHCTkLRBkLknUKhw6/arHtHYF2V0d3wMTSvYl/u/NBJpfZ3niWYe3
-	 FXpdfd9oRJ8WxW6pvDTLYpCLhMF9R8S5U8eyBj89S+Un4An6H1+06I6jbRAe2xCOXUZKJ
-	 i4n0kTWz403kLWVoadD1R+6JvcHUglY25NwWrE7ztetNBj+vwLGx8pFqwXTsco5crIw==
+	t=1797613375;
+	b=vfyBrI2f6G2heFEU0NAsaeVSTOVmGi8lMmi5ZNSyNM+HwfoE8f8BkE3bZKNILykDtueO
+	 AGUfJYvHIMRaXaudgIiHxVkb/pm4WSNOkpMEJCKobzKwhkzzRwjw4HH3oHAxalcwOOm6f
+	 pZq352g8VW8QrZgV2jlN6xVNBnFB/DZSbZRBcmMr0ZNPbyp5JmGhDI9QMGYxTNkGJH4mQ
+	 qpMeqs1U+7m2rvZrFWSLPRf1cAj1ZqLoPvAL1fP3WdoPuWJVRw1PPgpQESYjRZhV7wItQ
+	 Y93RVrBb74x6Fmr/rLppcG6d+GlRHE+ckyabTFiL+Kfhgg2WoNYrunRHZuSGQjfW0kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E29PImKCsfvkAFkQNPbU0uEUjXbhzdwTl0LrLAninjs=;
-	b=PzzIkQh1wXZIZS18c7ewDeSzGLrdAZVRYzBK2RX0hxyUQmXMXC1h7WLe/yja2qk0n1v2
-	 V+Lm0wpvI3ArKj0IsImgvG9NYNpuR/Px7AOeBxWK0k6GxUV+cYg9DlGDxZjF1BHFXNXaa
-	 6vzWZXkmBdWY7/xEaM0p0Drrzt9aac2suRZ0n/J5QOlgQsrBLm8erIdACBi0SY2FeGjN+
-	 aYZtWauXMGRToZSp9tubtgi/EYBgnq9TTemR2A3uMO79uTbzVWCOHIck2OHR+iKlVNy+r
-	 IBIDoWvrqQn7jnouVEQRH8tD1x6KgjYqKpdrdoC7F9gLjJRkU90I68A846x6x9Qar3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613375;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5uBytTrXn7vTeWxTl1SXtkhVE1xr5HLo+3P3KwdFoMM=;
+	b=tPc0bX9OJp4ikXF8sMbFav49kzAy/0tV11YHWn6XcC8ztGyfVT4a/Otyf2PwZyrudrb1
+	 NTRDDVvqPvllDHA9lbCEMrDLJcC+h+3VH1B5p40Nq0GCinGEjyJERImGCy/Q6LsK6ahv2
+	 v+aO5bjPuZ6zADrUSTRaFomNITvn7E7gAvkWCfOvY1jmtLFhP8XDzfU67VkIC5S11AWTr
+	 pdQuZx53Zuhk72iAN5pxQUtbkYbcCmzgdZSPA9dSTXzbb4lpyWN1m99uPzUejMO1Qay6C
+	 hq3f9k69/wMaFtaFIxdky68tVIpYh4LvCceCiIhyUYAV1UgfrR6JvrLV1AXeKdZBZfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpqS7zeJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mchbIlr6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A74A606A32F
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8969E606A32E
+	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpqS7zeJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE111F000DD;
-	Fri, 18 Dec 2026 16:47:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mchbIlr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536271F000DB;
+	Fri, 18 Dec 2026 17:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612448;
-	bh=E29PImKCsfvkAFkQNPbU0uEUjXbhzdwTl0LrLAninjs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MpqS7zeJcQoEeuEY0cLDzeObN649LDJoJPDuuKgqeJqEgAW5hICXa0/qA4yFKOD92
-	 9Tj7vT5Um9U5hTc4X675mtBvvTbzfxnY9NvZ9QYq7htH1avDAsMQ/VQ/iKDdZpPbZk
-	 Q6XmwUdO2nwBdMtkj3zeXOz/VlDW0miZglmoaBMz353pzZJOP6Vy3w40w/SZEl5NAR
-	 PjqpBNjBwuRZpX4ZUU2oAuOOeGeeWryC5bW8JXSOCkGv1TV36cXAvz6HOMbe3e6wSG
-	 d3DYeVQiDpV1YsZM1FGwFYyqxsq7MH3ZJVAZJckHYQ8j19H7f38P2htrazNbQlBCwr
-	 Zx6iGtgB0WBOQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	linux-cifs@vger.kernel.org
-Subject: [PATCH 3/3] ksmbd: take the durable scavenger's module reference before starting it
-Date: Fri, 18 Dec 2026 11:47:24 -0500
-Message-ID: <20261218164724.3543767-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218164724.3543767-1-sashal@kernel.org>
-References: <20261218164724.3543767-1-sashal@kernel.org>
+	s=k20260515; t=1797613375;
+	bh=5uBytTrXn7vTeWxTl1SXtkhVE1xr5HLo+3P3KwdFoMM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mchbIlr6O1RIZpdlv6xoVZaCg9swVqF+st019G3bxFrGxJ41XvKnR8nmND7IfyH/X
+	 dgMvcBNtVodKat5qbsUroaVJ6MUKicQfqe3BRCb5gcJttR4qM0rB39WbFuoRbv3cMG
+	 31yWnRh5KX0FolIIUxf/5B7E16xjsyYPcopiKSE2kZwqogyZaL2dr7B+tQKd8S1riy
+	 eW22NI6NTY+9LKvmM4QmkZYffaSsVW33Li5CP0DFryg94P5jbTnrBJq7VAXJFk61Zm
+	 giMbKsWa36Bl4mu+ZKc5aB4+ozlnVSzoOQjEakF6L5e1YwtEcpvGqiec3d4y+Z251v
+	 zpsDJp/By9TBw==
+Message-ID: <sashiko-outbox-278248@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/3] ksmbd: destroy the request workqueues after the
+ transports are stopped
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261218164720.3543720-1-sashal@kernel.org>
+References: <20261218164720.3543720-1-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,77 +60,72 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 17:02:54 +0000
 
-The durable handle scavenger thread takes its reference on the ksmbd
-module with __module_get() from inside the new thread. It is started
-from session teardown, for example by a connection thread whose client
-has disconnected, and that thread drops its own module reference soon
-after. If rmmod runs in between, before the scavenger has taken its
-reference, the unload goes ahead. ksmbd_server_shutdown() does not stop
-the scavenger, so it can still be running: it reads global_ft.idr, which
-the unload frees, and it runs module text that the unload frees.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ksmbd: ipc_msg_send_request() sends RPC_CLOSE after
+  genl_unregister_family()
+--
 
-Take the reference with try_module_get() before the scavenger is
-started, and do not start it when that fails. The reference then keeps
-the module loaded for as long as the scavenger runs. A reset can stop
-the scavenger before its thread function has run; kthread_stop()
-returns -EINTR then, and ksmbd_stop_durable_scavenger() drops the
-reference itself.
+commit 69b015a7025fd4626cda491eadaad230527e1efe
+Author: Sasha Levin <sashal@kernel.org>
 
-Found while reviewing a fix for a report from slockdep.
+ksmbd: destroy the request workqueues after the transports are stopped
 
-Fixes: d484d621d40f ("ksmbd: add durable scavenger timer")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/smb/server/vfs_cache.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+This commit moves ksmbd_workqueue_destroy() after
+ksmbd_conn_transport_destroy() during shutdown and adds an ipc_msg_stopped
+flag so IPC requests fail once the generic netlink family is unregistered,
+while still sending RPC_CLOSE messages without waiting for a reply.
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 18ef8bdc2272e..72ef420de8e8d 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -1966,8 +1966,6 @@ static int ksmbd_durable_scavenger(void *dummy)
- 	bool found_fp_timeout;
- 	unsigned long remaining_jiffies;
- 
--	__module_get(THIS_MODULE);
--
- 	set_freezable();
- again:
- 	while (ksmbd_durable_scavenger_alive()) {
-@@ -2080,6 +2078,12 @@ void ksmbd_launch_ksmbd_durable_scavenger(void)
- 		return;
- 	}
- 
-+	/* The scavenger drops this reference when it exits. */
-+	if (!try_module_get(THIS_MODULE)) {
-+		mutex_unlock(&durable_scavenger_lock);
-+		return;
-+	}
-+
- 	durable_scavenger_running = true;
- 
- 	server_conf.dh_task = kthread_run(ksmbd_durable_scavenger,
-@@ -2089,6 +2093,7 @@ void ksmbd_launch_ksmbd_durable_scavenger(void)
- 		       PTR_ERR(server_conf.dh_task));
- 		server_conf.dh_task = NULL;
- 		durable_scavenger_running = false;
-+		module_put(THIS_MODULE);
- 	}
- 	mutex_unlock(&durable_scavenger_lock);
- }
-@@ -2108,7 +2113,9 @@ void ksmbd_stop_durable_scavenger(void)
- 	if (waitqueue_active(&dh_wq))
- 		wake_up(&dh_wq);
- 	mutex_unlock(&durable_scavenger_lock);
--	kthread_stop(server_conf.dh_task);
-+	/* A scavenger that never ran has not dropped its reference. */
-+	if (kthread_stop(server_conf.dh_task) == -EINTR)
-+		module_put(THIS_MODULE);
- }
- 
- /*
--- 
-2.53.0
+> diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+> index c108828262381..0000cd4892653 100644
+> --- a/fs/smb/server/transport_ipc.c
+> +++ b/fs/smb/server/transport_ipc.c
 
+[ ... ]
+
+> @@ -619,6 +621,15 @@ static void *ipc_msg_send_request(struct ksmbd_ipc_m=
+sg *msg, unsigned int handle
+>  	init_waitqueue_head(&entry.wait);
+> =20
+>  	down_write(&ipc_msg_table_lock);
+> +	if (ipc_msg_stopped) {
+> +		up_write(&ipc_msg_table_lock);
+> +		/* The daemon still has to free the pipe; no reply can arrive. */
+> +		if (msg->type =3D=3D KSMBD_EVENT_RPC_REQUEST &&
+> +		    (((struct ksmbd_rpc_command *)msg->payload)->flags &
+> +		     KSMBD_RPC_CLOSE_METHOD))
+> +			ipc_msg_send(msg);
+> +		return NULL;
+> +	}
+>  	entry.handle =3D handle;
+>  	hash_add(ipc_msg_table, &entry.ipc_table_hlist, entry.handle);
+>  	up_write(&ipc_msg_table_lock);
+
+[Severity: Medium]
+Is it valid to call ipc_msg_send() here after genl_unregister_family() has
+already removed ksmbd_genl_family.id from genl_fam_idr?
+
+ksmbd_ipc_release() sets ipc_msg_stopped only after
+genl_unregister_family() frees the family ID while leaving it populated in
+ksmbd_genl_family.id.  If the freed ID is reused by another family, the
+message or ksmbd.mountd's reply can be misrouted.
+
+Returning NULL here also makes __session_rpc_close() log a spurious
+"Unable to close RPC pipe" error for every open pipe during shutdown.
+An in-flight KSMBD_RPC_OPEN_METHOD woken with NULL in
+ksmbd_session_rpc_open() can also leak the pipe handle in ksmbd.mountd.
+
+Because ksmbd_ipc_release() leaves ksmbd_tools_pid set, if ksmbd.mountd
+exited before module unload, an unprivileged local user in init_net can
+bind that portid via netlink_bind() and receive teardown IPC metadata.
+
+Tearing down the transports and request workqueues before unregistering
+ksmbd_genl_family (after blocking new startups and cancelling heartbeats)
+would avoid sending netlink messages on an unregistered family and remove
+the KSMBD_RPC_CLOSE_METHOD special case.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218164720.3543=
+720-1-sashal@kernel.org?part=3D1
