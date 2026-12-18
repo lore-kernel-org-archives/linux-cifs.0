@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595294;
-	b=GWH5Oo8YEixKmWdnam/OAwx1t2sS6VCVdfLW1pz2umwNq9Ee2B+qGqbr8Wl1Ggf0LQEF
-	 7TSrIxpHVR65adE1v779OO1tYusJtxndpquL+B2EwyLGA6Fbw7v16XXegdBfuU2JvmyLl
-	 g9AvEVbOoDcLPme5+ffUsoU3nSiG/6vF4R3Yj1urSYN2dch4u20rN20f0qzCTtfLb73by
-	 Kl0t/W5F/4Auz+TB3c5+MGph38ZQ5FE2yXl5gzq1v2B0iXxkoLmZrtuTIEoo2uoPUvbVa
-	 8yaxM5tU80KhL3xSL3PIC3FcTJvaq3y5xi7d4x2gf2hw7JCd74qvzCMlurp5c0KwBVw==
+	t=1797595415;
+	b=WeRu1oC23FjGtKFYYRQXIMT2NZ7j7H4zO6wXJCYPQb7WBKEphfxq3tl6zWsLemOnQ09h
+	 rUKBV0fWoCJNz/m93QJAdFl/dELG9f0lqc3i9E5VbMzmKl7Js/v6zBnMfpRmIHz+1AMIE
+	 7Vh7YhK86S0JzDapsZQWTO6gsuNUAvKqdmeHGhxeWnkQKjKPJOA17/BwyO8B+jmUToJE2
+	 uIIRiKGKGIPklMFVXn8o6rVNVo2cWBKUJyAjDGldxlyS07OPuw0UsK0FP/iP2YOznbBza
+	 suJhCrw5j6qlFYJB8Hl8XOZAyd2ekiUHQqsFFEvsyFd+QNazliSt+bEBPYppdSEqdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595294;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=r9H1qFH1ehh8OtffYkHJZ2/5mH4tS5qphtNUwO/Sogc=;
-	b=CGiDAsvry7X0y6Rmajot+k1cmBJMZwGPUNNYz8OcPUyxz4UWtjsMVmbEGwjAzw9CW5CM
-	 bsLZz4sn79+jO41Li9wZOSUYTB3npEUI5ZZZKrnjeGDRvHhgUzG7VM6W7q509jwD8fWHy
-	 BScMmVpT5ZFREz4cp+ju+huIqbB1fyI6uZsqTScRBTQ+EmjUz5rGlWdSFI9nUfGOn4R5x
-	 77hDnPuLdSdqn6WFK7hmCrKcdT+eb+Yjf1KKDvq8TVGUFsLO5IbvC6OCh/QywxViIb43n
-	 8J1t8D6uGUEvWON0HYDsdtbgudfUFPik97mFG/56+oYOqqeO4KQYsRVgIFE17BJOcfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595415;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
+	b=eSEmusthoy4KpYJpUrmrtKeTeSm9yHVjX1P4s4E6HDiUupBk6Bh/M/7i5tES9PrkXQ2F
+	 DghCu5csgf6XNRwJ6qf5fRJZ06OJ/G877ytcllaOazeeecmApryvqMzJOWQkLXqq+m0ZE
+	 bmyKYLtx//FMtSaVFvbr2h1g6g06kzZgXyXNbAUtUTLvPBQBJIdwKg6aLF9hf/qoh73r2
+	 67rB/aWGL5tNueDXTmG1lmxwt9vNpCkw4JTH/+wXXni2e1/lLQtM1gwxCLCTN9r2sKxrU
+	 0/G/OExMQcN0DgCiKXJFtxlaZegEyJcCSKyMoKbm4GfAseZeus3mxj0qEV9qW70BU8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA4hKaS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CBE606A32D
-	for <linux-cifs@vger.kernel.org>; Fri, 18 Dec 2026 12:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4213606A32D;
+	Fri, 18 Dec 2026 12:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA4hKaS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9751F000DD;
-	Fri, 18 Dec 2026 12:01:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9211F000D9;
+	Fri, 18 Dec 2026 12:03:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595294;
-	bh=r9H1qFH1ehh8OtffYkHJZ2/5mH4tS5qphtNUwO/Sogc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PA4hKaS3wB8/+8oPva57bRRYsmAYbx6LmBQlDR+bpkMlOG2x0faoPMq/v0eMMzcQq
-	 6ez22TZ2xhoodwHvbhs9XCEf/e5oOFcXYOEMcuwEeUh6ZQud1f0ebqhvhenxIxIqVC
-	 SR/WbpDcuCT+ESrodLjhc/mYEiVA1gWFTnpuK3RzdIf8D7Vy2D5GTjuyYbvRmTiBYR
-	 6mtZ8MW9Ig7l3847YPsXQyJNGtE9FF0sYXHO62LZL2EcMerVygr11nnu+AsmWbpif2
-	 8Y3Qa8SswFoQBJdwMOgO0er005XUK4nKXFjfr3DHjB5d2HqVCRyW9s1vIYp1NUnhn1
-	 OjCQc7BqTteIg==
-Message-ID: <sashiko-outbox-277532@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y] smb: smbdirect: give back the send credit if
- waiting for a recv credit fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261218115558.2621618-1-sashal@kernel.org>
-References: <2026121623-worried-hertz-2dc1@gregkh>
- <20261218115558.2621618-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797595415;
+	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Yy7oRrQMrJ3kukRSvMFc0zcZhuRyfiSfD4yhgoeY0sceAVEVA/RhIFG2KYK3Awedj
+	 uQhMKIkHnvNNFbvi7xEkMkhkWkG+9csTTw20dOYXYNxDEFE8jqSCjDYirViTjL/QA8
+	 rkQIJbcvs6IP+CuohMjhrD5AirOW8rUdISl2ngJGp+Ce/es4qD058jSHrP9Hr0GQ+g
+	 XxCcz0rCRnZhit8xCr1a8Egd2Dm4I4MExrKTAF7HXdB3fnLazAnkYlZR/rA+FhGeMh
+	 lGpDAKITCORhYdcSZ78YAcSU6SOqv1FmSmR6zE+5s34uThYYbAVXjV6LJIwnF4U1Hr
+	 gNbrfecj8L1Sg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Stefan Metzmacher <metze@samba.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] smb: smbdirect: use separate cqes for MR registration and invalidation
+Date: Fri, 18 Dec 2026 07:03:33 -0500
+Message-ID: <20261218120252.2646281-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121647-darwinism-cavalier-8b80@gregkh>
+References: <2026121647-darwinism-cavalier-8b80@gregkh>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,33 +64,112 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:01:33 +0000
+Content-Transfer-Encoding: 8bit
 
-> From: Stefan Metzmacher <metze@samba.org>
->=20
-> [ Upstream commit c432ba0c7cfc60f36d26cb1740158b309b73ce0a ]
->=20
-> If smbdirect_connection_send_single_iter() got the last send credit
-> and has no recv credits to grant, it waits for the refill work or for
-> the peer to grant new credits. If that wait failed, it jumped to
-> credit_failed, which only gives back the local credit, so the send
-> credit it already took was lost.
->=20
-> As it was the last send credit, sc->send_io.credits.count stays at 0,
-> so every following send waits until the connection is torn down,
-> e.g. by the keepalive timeout.
->=20
-> Jump to alloc_failed instead, which also gives back the send credit.
-> [ ... ]
-> Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-> Signed-off-by: Stefan Metzmacher <metze@samba.org>
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-> [ sashal: Adapted the shared SMB Direct change to separate client and ser=
-ver implementations using their existing cleanup labels. ]
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+From: Stefan Metzmacher <metze@samba.org>
 
-Sashiko has reviewed this patch and found no issues.
+[ Upstream commit 108fabae9ab2430f29bc0510b158c92506f6331f ]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218115558.2621=
-618-1-sashal@kernel.org?part=3D1
+smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
+with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
+smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
+IB_WR_LOCAL_INV, overwriting cqe.done with
+smbdirect_connection_mr_io_local_inv_done.
+
+If the deregistration happens before the REG_MR completion was
+polled, that completion already ran local_inv_done(): it set the mr
+to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
+so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
+the LOCAL_INV was still outstanding. Its real completion later set the
+already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
+ready.count counting mrs that are no longer READY, which can make
+smbdirect_connection_get_mr_io() spin forever.
+
+Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
+LOCAL_INV.
+
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: adapted the patch to the pre-refactor SMB Direct code layout ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/smbdirect.c                  | 12 ++++++------
+ fs/smb/common/smbdirect/smbdirect_socket.h |  9 ++++++++-
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index e2b20219ba2c7..634443dc8564c 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -2599,7 +2599,7 @@ int smbd_send(struct TCP_Server_Info *server,
+ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
+ {
+ 	struct smbdirect_mr_io *mr =
+-		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
++		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
+ 	struct smbdirect_socket *sc = mr->socket;
+ 
+ 	if (wc->status) {
+@@ -2944,8 +2944,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	reg_wr = &mr->wr;
+ 	reg_wr->wr.opcode = IB_WR_REG_MR;
+-	mr->cqe.done = register_mr_done;
+-	reg_wr->wr.wr_cqe = &mr->cqe;
++	mr->reg_cqe.done = register_mr_done;
++	reg_wr->wr.wr_cqe = &mr->reg_cqe;
+ 	reg_wr->wr.num_sge = 0;
+ 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
+ 	reg_wr->mr = mr->mr;
+@@ -3014,7 +3014,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	struct ib_cqe *cqe;
+ 
+ 	cqe = wc->wr_cqe;
+-	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, cqe);
++	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, inv_cqe);
+ 	smbdirect_mr->state = SMBDIRECT_MR_INVALIDATED;
+ 	if (wc->status != IB_WC_SUCCESS) {
+ 		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
+@@ -3048,8 +3048,8 @@ void smbd_deregister_mr(struct smbdirect_mr_io *mr)
+ 
+ 		/* Need to finish local invalidation before returning */
+ 		wr->opcode = IB_WR_LOCAL_INV;
+-		mr->cqe.done = local_inv_done;
+-		wr->wr_cqe = &mr->cqe;
++		mr->inv_cqe.done = local_inv_done;
++		wr->wr_cqe = &mr->inv_cqe;
+ 		wr->num_sge = 0;
+ 		wr->ex.invalidate_rkey = mr->mr->rkey;
+ 		wr->send_flags = IB_SEND_SIGNALED;
+diff --git a/fs/smb/common/smbdirect/smbdirect_socket.h b/fs/smb/common/smbdirect/smbdirect_socket.h
+index ca22b7c2d3a7f..50ac2327b927a 100644
+--- a/fs/smb/common/smbdirect/smbdirect_socket.h
++++ b/fs/smb/common/smbdirect/smbdirect_socket.h
+@@ -523,7 +523,14 @@ enum smbdirect_mr_state {
+ 
+ struct smbdirect_mr_io {
+ 	struct smbdirect_socket *socket;
+-	struct ib_cqe cqe;
++	/*
++	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
++	 * smbd_deregister_mr() can post the LOCAL_INV
++	 * before the REG_MR completion was polled, and with a shared entry
++	 * that completion would then already run the LOCAL_INV handler.
++	 */
++	struct ib_cqe reg_cqe;
++	struct ib_cqe inv_cqe;
+ 
+ 	/*
+ 	 * We can have up to two references:
+-- 
+2.53.0
+
