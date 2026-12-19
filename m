@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662152;
-	b=O6CO1WTOTuUCOhug9eNDfRr+Od73cvRMzA3NmneJh00isWmBNFTFWOAnlJsgYXXXuKDS
-	 EcyX+t9Q0mGztmkUXaEeLGo4G7vMnqzq/yNowZxVXZh5I6mXlHlRKf5mJOOXrDDCatxqa
-	 wxUj7JW/t4t4F/r2Noo1wPxeHaZ9I0x621V0Cr/EQwZcY0xQFHXixwft/d7yiOh0cR6+E
-	 wug4LWLptwLzu0iHROvEIJjm/oATSZzu2/tuFYE4FVdtlyhDKiyfBK5d0n+rjbcGmykGF
-	 tYRmeajmtuaPYc5zwNVyJWpqAPeGgEg7uoGXbfgoDvUqkW8X8jA/FyoNpvP7LuHiKtw==
+	t=1797662158;
+	b=jPtFvaOz2aB/9wymbrunP1N6KjHxtHkj0iHEBpEcevihsQiB7S674MU6W40gDEVg6zus
+	 5mJc3NKQMD7Orvw+0eF3TAEgTSdS7hdpXfgaKk1+E1cIEXnq1ZYZvuWZjoiG85fnCnZUu
+	 h2kTsyFR5yVh01jNcwxbShvb059qnL/AGLfpGY39MKa0tvLzQAPwUbfyNj907uFIuwdMD
+	 DoHZXk6dpgZkT9FzlK0vHx+ce0PeJahUVynMeMptHtMUxPwBR34ElUBiL+WuuH7/Csgnf
+	 2bD79zvWhCpNBaduJqgwj4k+ZW4CscPZqBZvkw0YhuxM3JgD/Uip6xAYlvxByqaDL6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662158;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6+3f+52KO9yxT6L+92UaDZXYontHSkB9f+ilKQbriOc=;
-	b=a+VSZf7pnAfOs63Mo5uWP3PsF6MHzAz/0Jos87s9WuQHqCAbH8vbZFv/ozYhwVuzvEWh
-	 yOnVtlpQV0dIBgqhXRqQ5Cc88xzL4UJ1wjcu2b0Cb0lkhVYba1ehVF8Ah2FX3bk8J1piJ
-	 Ei52m4CspgcMZRVIbtrj7vzUJVh6oBv7sZeqYWEj/kUpIpKB5XNBo/77GddNrNc8sQpzi
-	 oer4pJMIZO/7wwJHuEsCv6eHRX4LDGGAdrmFLZyrhyy3x71FSvXtFFEkaRELQCXegsyhK
-	 lWXZRKxULzMx6m0dFSNZ/unA5DN344PHSzJkU/PHOgdZO8OMFBSu97jVOeVF8CswMoA==
+	bh=HTwvlzX7DvC3SjvHN4ByoWJx/cf5hkgppmYyLKI811w=;
+	b=160FT4yr16Dhi0BVTprGV1j9Gm8WkKPcKy7kTMsU3z6B1NfydB9zE0YzJHiD44ovX1Nc
+	 CkVYbByZgkX3U1y4UOT6UCIMcAH2+ATqD13OhY65rNr9h3qKaIHqpFgIveq+xkwYytBGM
+	 ZrvuCqU3m9a0UKrP2yYGg/CaddUardyljDwlyXVNF1TYY9VhAqi1vMY7kR5o322v0B9X6
+	 5mndBuCRYqE7qaZoXBXM+zuVSVNreXGAIqBgPmU0/WznOYIYTnvi2locrAH/UowHiTRr6
+	 QLR1OyKdHiXRESEtHbhPozrlqny2pAIx5ILyt/6zjlU9XH+C/3nI7+p8vE2PssRLBGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chenxiaosong.com;
 	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IMWbbOfb;
-	arc=none smtp.remote-ip=95.215.58.241
-Received: from mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=mNj1AAnl;
+	arc=none smtp.remote-ip=91.218.175.110
+Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D766606A32D
-	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 06:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D766606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B254606A333
+	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 06:35:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B254606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=IMWbbOfb
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=mNj1AAnl
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=t6vrQBG7Sl9ZLySEbJk5ANEQQuZ4KPivtKRD7R5G6fo=;
+DKIM-Signature: a=rsa-sha256; bh=nxZGAubYCxbN9MZjUOFE+35lfiNqOP7Ln6ydR/EICKw=;
  c=simple/simple; d=chenxiaosong.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797662149; v=1; x=1798266949;
- b=IMWbbOfb45HfKz8eo3vDc2rcRstdGiS7Tr0WNeoPcSSpicKR8wpkEWJc6qj3TLwzF5VtOrEO
- MxdUhkd24nPwdFMdxSDzBFHtjm3Cwm8pwZdv1jtOqjH9wOzgLvptu7mfboochEpnpyYEkF93FLY
- KYCE1XOQXHHQndbw81CiROdYO09Bg3Hg2sbdUY2fhEui2yVDWWm4ZDMIN6gkQHQmFKnMhO3Uau0
- uQIJoFOzyz9FUzvedKs2KsOM/DWSTafTR1k9XvG7AkERKTiqxb2SyZCB573/2rhnYlY57ffrYgK
- 8eH/FNZ6AcuiAix9I3GW9VOAwLSvSc7wsA46AD8UjcEog==
+ t=1797662155; v=1; x=1798266955;
+ b=mNj1AAnlTuZuM/+ykl1d5OI1Q+HfskakxZLxKws3GbQJCPJRH2hSptf+ktPEEajYXi0feUEI
+ wxnz9Sz1URDsaprE3zk+LU00jo/N0ReYSB7o1NZ/V5PZelG+wIg7tjyjWFeN2jsig3Jmzx7UqQ7
+ Lh2hN1i4P3Y+nG1SfTS7gxkurNcSkAK7QRw8NCzJmuNZDpI66bDBBPlWQfXTvg7s4x5lscrVmm/
+ Kj8Uu/AjsrEv+ixd4qFC8TFx4fQnAEbGNNBta09FuOEgTCPEFWbhLtJlxv3nAbr1x/aIHAuHfXC
+ mMgpGlHO4c4O0C4tPwD7mmFb1TH6KE1VczZ+yKiQoMOXA==
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a1ed9fbd9219a18e;
-	Sat, 19 Dec 2026 06:35:42 +0000
-X-Mizu-Trace-ID: a1ed9fbd9219a18e
+Received: by smtp.migadu.com with ESMTPS id 415cff85a6c787f1;
+	Sat, 19 Dec 2026 06:35:55 +0000
+X-Mizu-Trace-ID: 415cff85a6c787f1
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 To: linkinjeon@kernel.org,
@@ -55,10 +55,11 @@ To: linkinjeon@kernel.org,
 	senozhatsky@chromium.org,
 	chenxiaosong@chenxiaosong.com
 Cc: linux-cifs@vger.kernel.org,
+	ZhangGuoDong <zhangguodong@kylinos.cn>,
 	ChenXiaoSong <chenxiaosong@kylinos.cn>
-Subject: [RFC PATCH v2 15/17] smb/server: use small error replies for unsupported FSCTLs
-Date: Sat, 19 Dec 2026 06:34:06 +0000
-Message-ID: <20261219063408.660226-16-chenxiaosong@chenxiaosong.com>
+Subject: [RFC PATCH v2 16/17] smb/server: size five-command compounds for reparse point queries
+Date: Sat, 19 Dec 2026 06:34:07 +0000
+Message-ID: <20261219063408.660226-17-chenxiaosong@chenxiaosong.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219063408.660226-1-chenxiaosong@chenxiaosong.com>
 References: <20261219063408.660226-1-chenxiaosong@chenxiaosong.com>
@@ -73,66 +74,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: ZhangGuoDong <zhangguodong@kylinos.cn>
 
 Memory Savings:
 
-  Request                 Before (B)  After (B)  Reduction
-  CREATE + IOCTL + CLOSE  4,194,756   1,468      99.97%
-  IOCTL                   4,194,752   448        99.99%
+  Request                       Before (B)  After (B)  Reduction
+  Reparse point chain (16 KiB)  4,194,756   26,332     99.37%
+  5 x FILE_BASIC_INFORMATION    4,194,756   2,244      99.95%
 
 Key Test Steps:
 
   # Server (/tmp/s_test exported as "test" by ksmbd)
-  f=/tmp/s_test/sba
+  f=/tmp/s_test/smb-compound-bench
   head -c 4096 /dev/zero | tr '\0' A | dd of="$f" conv=excl,fsync
 
-  # Client (CPU 1, time CREATE + IOCTL + CLOSE)
+  # Client (CPU 1, cifs.ko with compound-client.diff)
   opts=vers=3.1.1,username=root,actimeo=3600
   opts+=,nohandlecache,closetimeo=0,nosharesock
   for mode in nounix posix; do
       mount -t cifs "//$server_ip/test" /mnt -o "$opts,$mode"
-      # 165,000 calls (expect EOPNOTSUPP)
-      # req.data holds two little-endian u32s (30,000 ms, 0).
-      C program: int fd = open("/mnt/sba", O_RDONLY);
-                 req.q.flags = PASSTHRU_FSCTL;
-                 req.q.info_type = FSCTL_LMR_REQUEST_RESILIENCY;
-                 req.q.output_buffer_length = 8;
-                 req.q.input_buffer_length = 16384;
-                 ioctl(fd, CIFS_QUERY_INFO, &req);
+      # 180,000 compounds of five FILE_BASIC_INFORMATION queries
+      # 40-byte output limit per query
+      C program: int fd = open("/mnt/smb-compound-bench", O_RDWR);
+                 qi.flags = 0x4b534d40;
+                 qi.info_type = 3;
+                 ioctl(fd, CIFS_QUERY_INFO, &qi);
       umount /mnt
   done
 
 Test Results (two 4-vCPU VMs):
 
   Mount   Before (s)  After (s)  Reduction
-  nounix  47.208      14.644     68.98%
-  posix   49.029      15.099     69.20%
+  nounix  49.556      16.377     66.95%
+  posix   48.306      16.828     65.16%
 
+Signed-off-by: ZhangGuoDong <zhangguodong@kylinos.cn>
 Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
 ---
- fs/smb/server/smb2pdu.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/smb/server/smb2pdu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 0de7b5ff156b..303f2f27f34b 100644
+index 303f2f27f34b..df1ae45155ee 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -1010,6 +1010,14 @@ static size_t smb2_ioctl_rsp_bound(const struct smb_version_values *vals,
- 	size_t hdr_len = offsetof(struct smb2_ioctl_rsp, Buffer);
+@@ -1001,8 +1001,8 @@ static void smb2_update_lock_sequence(struct ksmbd_work *work,
+ #define SMB311_POSIX_QINFO_FIXED_SIZE \
+ 	(sizeof(struct smb311_posix_qinfo) + 32 + sizeof(__le32))
  
- 	switch (le32_to_cpu(req->CtlCode)) {
-+	case FSCTL_DFS_GET_REFERRALS:
-+	case FSCTL_DFS_GET_REFERRALS_EX:
-+	case FSCTL_PIPE_WAIT:
-+	case FSCTL_LMR_REQUEST_RESILIENCY:
-+	case FSCTL_SET_INTEGRITY_INFORMATION:
-+	case FSCTL_SET_REPARSE_POINT:
-+		/* These requests currently return only an SMB2 error. */
-+		return hdr_len;
- 	case FSCTL_GET_COMPRESSION:
- 	case FSCTL_SET_COMPRESSION:
- 	case FSCTL_CREATE_OR_GET_OBJECT_ID:
+-/* Bound the sizing pass since dispatch also walks the compound. */
+-#define KSMBD_COMPOUND_SCAN_LIMIT	4
++/* Cover CREATE, QUERY_INFO, GET_REPARSE_POINT, WSL EA query and CLOSE. */
++#define KSMBD_COMPOUND_SCAN_LIMIT	5
+ 
+ static size_t smb2_ioctl_rsp_bound(const struct smb_version_values *vals,
+ 				   const struct smb2_ioctl_req *req)
 -- 
 2.54.0
 
