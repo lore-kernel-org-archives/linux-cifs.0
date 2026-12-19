@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797691284;
-	b=AJ611zp1FsJHXvTyn7N6/wPpxxxcT5hqQ2PwEd4zcUK92vttIlFwmHaz6nInOpOB/ImW
-	 fb8py+rIeZ7UiJCg10jaCtuxRIgZs4eTAumXmDZaDrzDw2f0Zler8tFPL2dALwOYi8ho+
-	 stD0UHDXI5+ea3FniXmMtCIvi1KBlbG9XT88JtPKtp6NgSPtqqHGKBR0VE8dqTY46df+C
-	 9pJiswI0Mam7FPaqqoPkjWxGudxuWbOqkkHN7iy0J4NuF/clnIsbkjvax0A8x7MC8BCNQ
-	 pJHb9tHxnPa8tobaYQ8gSOV4eiD+bARp8fl6Zhx/F+wds3WQtqyrpI9hM+uhPWzVigA==
+	t=1797691287;
+	b=4Zygjs5IlcdSU77krI35ELZ4hAmWlNdafPp9R/PtRpV/3EMjSOiZbzv8J21Juu+QvSgL
+	 acfTh7RWwMlRZZ1mY/oibvyZiLHa52HIGII19izFFMgkvJ0x8SPm6g03uJpUnzOu5H1SC
+	 zSiDEtYH5L/DC27VmwkjiXuDswWEztH38nnteynKjoGlCTQjvPnR0RahFVF7omOFrPgeM
+	 i6OuvHhRd+rYwTgPx1iVQh1lE9fBrnUMJ1Dzcu/eEXIN1vv18ok46O8MGzOXP1PcPCY5o
+	 H38eqvoLOLf3rWF4HCNC0Z+AidmLCFYCoytfWb+5mcuN17BMlLnb3k7JW1oI2aScAWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797691284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RM5DBNXt/2esGtgkWlV/v34qVH0D2BWw8HE+/K5W7CQ=;
-	b=IWq+i6+pfxwE9oY0mWAjTANP1OXFfaWnzLtvU9uaF4Y/HoFEcWGXdjAQR2kmdIXOfjYc
-	 fP9H1Z+FncgumY/+6OtjQZHv/C6WfKV+3l0X12Qo1Ee9GTBFPB8lvNX9xbakX5kKi4scx
-	 eCFn7RxmMAKBpWKuzatsOE5vCXdoR8/cSJa2wz74omhNS6pvJGyWl8JHDlAyL3NA69TcS
-	 l7bd2nd7i4woh0llj8emKIxXxan9qK4NAjUhrjk2oDCC+r45ZNR4tU9FVKoFitkCNh6A/
-	 ekhZS0M9mGxvBhUOS8wii8KReTAEoPqGqzgyikQegNebulOMHoqznM8xE1p5gxTflLw==
+	bh=0x/zSEVcN1tLvMjdBZgTgqbXYrkzrD/fqEHKPcRz4zU=;
+	b=eGfxzF8mhY8xnq4IWep29K2WgyLLEnF+RN0hEmRmy6+Rws4VPKi/rJPsFN9Et06B8uFt
+	 IIvjyqyWuYDnhcUOr3RmrMvrezJWZz5pZt7FZVEfgYQ53jLFIBoErwcfHO24Cpylaos9S
+	 knQeMZeBvw99yI8GfquppIE3dXUYPjXzVhdaWtcWnf6H02FD8cZpHgjshGh/day93v1At
+	 WhXLf4+yHceXFwihGrx2noYL05GK+hmhB42E3XhYWOQigI+JDot8CEdgdmUTtAA6eIefp
+	 T+Ewtg8OYBaQmX+rISfIQZ8aK46ysm6r8W29wwneg0Xm3ewhg/XJMVQBmuovY6W5hzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RWUw/Ky7";
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwSrT8pk;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0C3606A332
-	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 14:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A0C3606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FAE606A681
+	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 14:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FAE606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RWUw/Ky7
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so1642279a12.1
-        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 06:41:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwSrT8pk
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1292934a12.3
+        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 06:41:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797691283; x=1798296083; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797691286; x=1798296086; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RM5DBNXt/2esGtgkWlV/v34qVH0D2BWw8HE+/K5W7CQ=;
-        b=RWUw/Ky7eeHN53YYsI8zz3r67+VhFi0w8d43ek+4s4a47KCftck4i3LPlkaI30HKMD
-         DmPQ6KRKeD2qqNIqhBXkIJZdkICKHrtd4EzM6T2rdoKxNDZhShDBX+A4lnQzathIrxz1
-         l1D/nNaGBqZfq37OMGOgKmDuf+5cA8A6XFxdzSzJqq0nf8XTEUw39al3o+lMywPYuSnF
-         gaOgRoOR8xBARht6LTn1D00EMWdNYfwUvKW0+14Ks4zc9tYpUuWsM4L4ljJuR/LA75Au
-         Yyi2qC50ftHT+qzTaCAZw0Y9Lk4P/0S73eRc3Ft3z917SKHGC2O4iGnWR2Ko7ljMMlrI
-         /u0A==
+        bh=0x/zSEVcN1tLvMjdBZgTgqbXYrkzrD/fqEHKPcRz4zU=;
+        b=dwSrT8pkUpadPm1X5ulDg8SoWyxuh8zv6GAkEJwNRW+YidMyViorErXp+txWW7Rwii
+         ynE2QvjkH07PPno6BP6jT36pUkKMW+ffVXA5xmltEB6U51x56SZ0V5QVB8bCvBeoRE+t
+         3oD4f0xwHXjVpLudhbyJMU6Koxrn4LWcbmIi5oOKyyF1GVmaU6NMYrJ5nOA0X0K/ueEA
+         77FrsECPRj8WRrvJG74gODtc7Cbj4YZDxZBwlSzGzD79zZ7OIo98pksYdHiYeObbfU4X
+         QmeTN24CGCEa3QPz6Sfi8YO1vPcqi+LeqgBpZFSGqVtGo2FeahPmDf2WQqn8x8FRYWSP
+         1qoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797691283; x=1798296083;
+        d=1e100.net; s=20260707; t=1797691286; x=1798296086;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RM5DBNXt/2esGtgkWlV/v34qVH0D2BWw8HE+/K5W7CQ=;
-        b=S3aXAxpqZEiuJe1fTpIKugLoyr/HZBDmbYqKKIqGt2BOiMaoL3o4lZaofmcS8X/j/i
-         mNLzu8ntWBL/lz2kM2KfWuG1sw6eJK5n+FislDzWb+icZO6xZJCRJ0guOBBIzSN6a1sK
-         drXV8EPyeONf06GuRmX9ZLxP9iHD/n8CqhcdE/zbzpLyb6stRXvo6XebA9c6d5zgNh1f
-         B4AQQxyPnYp8gHNN9LShAkgqXs+lC8wv4Py3Txc/VdpUN4sGGw5dWVAiUzBGY0RQIGFT
-         D9g+esYQhxO3Ad4AMBmWlaVGzAkHbBPf/kYjkWVhacrJ+hAyCmmYK7NeeZWVqQSq3+kG
-         Aa3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHHQ3gmknJUMOfI6SwOhBILxIIPohk0s0yYGug9ORNefnwCAcddEhz7UtxD6r0MT/xMZt64+j8b292G@vger.kernel.org
-X-Gm-Message-State: AB4q+uE75LT94jl6rcFisRfZ3fSXS28JvzoKckCoj5BXfgO+7Omp/Bf3
-	tuP7QBKL0Sez6Qw1yg/ndLgpfRtCjbj3d/RMFQM8xh4i90ZCG5dMuZ2lTPrBHBn3
-X-Gm-Gg: AZFdTZcHDU3j7X/+SzhOLuiVszDrFKfyLc5qZROQAv/WmFp/XFpyfm97byaJdELogI3
-	Uos7LmUbFsxTZ6E9cPeRRGv3Nof1jS7xTI9EYGnUFJU0RFNWaRd1rXuke+F+SNu20k3uh7Lz9K/
-	+PvdTNqsbjT1pecGMMh/ctNQfXQj3KR5NFxBYOxEk5a2+zRK3SWs7ZRGY1ycBm6zRo3v8ISpJKk
-	K7ydgWUrb1cXr4SHAfbEzMzTFOkJsfYWkyGorOME6ld0sDBajzAXLaCqKXNS+qxawJUMG/2Qy+P
-	ec8WYZBYUPxnES5Zq8JIfYrkWd+7q8A0YLeiN3g9eTjeO8AGT6qMz+SnwC3QD2C7Y3AANsWrd31
-	lJMspdpnZmskaju98b4vo2BDhDfNddxQa+Y2K9eVqplqX63bKamuOxcOjg3s5pAMusvkb/6UGJq
-	NKOPwkWALS2r/RpHazrRIizIH8lLuLFlVjTe/7/oSgAkOQI8HNi39DqMj7cvJYm89X4O7KnBHw9
-	xnHYYbZWnGMnUYNpmdZFvkmihRxPkQe/OiysU56RTvBTWSumsMXAgw0lZ6rO2j/JJoyaBdCyMSQ
-	IoHpZXyrj8i4mjPP0JlGclT9NCg91V7Ovyg/eIXk2+Olo4JfvHjrpp1M8oHmCmOBfbo7ZTD5Ckk
+        bh=0x/zSEVcN1tLvMjdBZgTgqbXYrkzrD/fqEHKPcRz4zU=;
+        b=rTZdaP3M85NNyW091tQtUBqQw2V8pHcayUmbl+svNngt7Bw/I4Zi7K3ubBXJF7UUuX
+         +YjwLzpDP8wsR7YLtRE9Rw/JLD8ZTAvMMFNzew4qilMxpwxTIqYXeFKMFPH+lu/T+crF
+         SePVfjG+7xGw/dzdJFnaZaA6EJ4/+wrV51fZqjm1DHpXchRHctvoFoZuLpjUdx36nii7
+         x38b4Ll7F9B413vxL3yFYNGtIISfD+1t1ZHlgbykhavDHErpntzmaoo/lto3JrE7W+uj
+         wRXOF0kJQsuAqOE/IMZfTQNe9ftkV+11eJy+CHqrPfJoJgo7d9WBaKWlCKcJADDGSc0w
+         TDPg==
+X-Forwarded-Encrypted: i=1; AL+hErH/mjpEu2UFau/IIJN/GLc1JMaZ7oewmtSK6QdNUAwJyS5XIIy8VLNlI/A1O5NF+7UM0PMNhRjB4XsG@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2dHn0cbD2AkQR9Y34KRpN2ZSfxW+n24BBd/wFFEUbkD2//ejH
+	/ukKe34DiJc3tEUuLC3tVr5akD3wHBHV9kO/bx6Skd3JFbVKVMs5IJV/
+X-Gm-Gg: AZFdTZfN0s7sAwTXDC5LShBvUJozLGIgYIRl9ORcZZ8aukh3hnZAEIVOdOh8PADv4zI
+	8HytGA+3xs3wJMIX17XpJiFrtAQCuJdlS0ltw7se+SaDiRaI9LuUE/gfVG1tHejJODRXOuM7ylK
+	QK7AXPQluyD4diXJiQP/sqYCBTQiDr1Xrqd+EwoC1gaI4TrW9hDCqRqm6QTKDE3kIS8/qmXl6TX
+	k+MfigcLyXx1zeEzlpta5eXmx8qN1MVbx+24P/Z/LD/Nm4nuyWKitrcI/zx3rXTImAPPvc/Uc08
+	MO3+OI+1FAYJ/Nt73BlXy0NwlE/K/dAFOWvGM3MyOR2fkGPb9sGEYBQrMERRoFQmYBMnVZA3M+t
+	gn1qiQEpkL9bPOIci681lJ0Y6AZUQxoNqHnU/Tjvr49ey2CZZYJ7BQCvWVZwfuMhijO28JSOBRp
+	eddKw2P9JCazwc75QlAmC1QzEDG3Qie3wmxqyzk9jYTZBUAKhwlvOVRc809HzL4IGIP7Ff+Myah
+	jD1sHv+tpOHn+rtbZezqCiCY06IYZIxEEVfFYfyIgoo0Wk35ouMJT0wVDLk9RO6N+z2eU7WNOMv
+	UxpJKTh/T//zwEkGuME2U/+5vAJV9KHG0wMOBW3o0e5NVfERY8lii02qPEXxT5P1nm+OhJ+peqM
 	=
-X-Received: by 2002:a05:6a20:1f1f:b0:414:1167:e1b6 with SMTP id adf61e73a8af0-42cb6ba86d5mr1163123637.35.1797691283195;
-        Sat, 19 Dec 2026 06:41:23 -0800 (PST)
+X-Received: by 2002:a05:6300:2795:20b0:428:2012:4ce with SMTP id adf61e73a8af0-42cb6ea4a79mr1162843637.44.1797691285487;
+        Sat, 19 Dec 2026 06:41:25 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm1654957a12.17.2026.12.19.06.41.21
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm1654957a12.17.2026.12.19.06.41.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 06:41:22 -0800 (PST)
+        Sat, 19 Dec 2026 06:41:25 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>
@@ -88,9 +88,9 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-cifs@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 1/2] smb: client: advance list cursor in cifs_push_posix_locks()
-Date: Sat, 19 Dec 2026 22:41:15 +0800
-Message-ID: <20261219144116.3996871-2-zong.carry@gmail.com>
+Subject: [PATCH 2/2] smb: client: discard unfilled entries in cifs_push_posix_locks()
+Date: Sat, 19 Dec 2026 22:41:16 +0800
+Message-ID: <20261219144116.3996871-3-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261219144116.3996871-1-zong.carry@gmail.com>
 References: <20261219144116.3996871-1-zong.carry@gmail.com>
@@ -105,51 +105,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit bd61e0a9c852 ("locks: convert posix locks to file_lock_context")
-accidentally dropped el = el->next; from the fill loop in
-cifs_push_posix_locks().
+cifs_push_posix_locks() counts the entries on flctx->flc_posix, drops
+flc_lock to allocate that many struct lock_to_push nodes with
+kmalloc_obj(), and then retakes flc_lock to populate them.  The
+comment assumes flc_posix cannot change while cinode->lock_sem is
+held, but that does not hold in the non-cached state: an uncached lock
+or unlock in cifs_setlk() drops lock_sem in cifs_posix_lock_set()
+before it sends the request and updates flc_posix through
+locks_lock_file_wait(), so it can race with cifs_relock_file()
+re-sending the file's locks after a reopen.
 
-When pushing more than one cached POSIX lock on an SMB1 mount with Unix
-extensions (either on oplock break or on reopen relock), every lock
-overwrites the first struct lock_to_push entry on locks_to_send.  The
-remaining count - 1 kmalloc_obj() entries are never written, yet the
-send loop still transmits every entry on locks_to_send via
-CIFSSMBPosixLock(), leaking uninitialized kernel heap bytes (netfid,
-pid, offset, length, type) to the server and dropping all but the last
-lock.
+If a concurrent unlock shrinks flc_posix during the allocation loop,
+the trailing struct lock_to_push entries on locks_to_send are never
+populated, and the send loop transmits those uninitialized kernel heap
+entries to the server via CIFSSMBPosixLock().
 
-Found with AI-assisted code review and reproduced against an unpatched
-v7.4-rc5+ (d14d00a5fea1) on an SMB1 mount with Unix extensions: taking
-three cached POSIX write locks and breaking the oplock from a second
-session sent only the last locked range in request 1, followed by two
-requests carrying uninitialized kernel heap bytes on the wire.
+Found with AI-assisted code review and reproduced on v7.4-rc5+
+(d14d00a5fea1) with patch 1 applied, by triggering file reopen and
+relock of 2000 POSIX locks while another thread concurrently unlocked
+ranges: trailing unwritten entries carrying uninitialized heap bytes
+were sent on the wire.
 
-Restore el = el->next; at the end of the fill loop.
+Unlink and free any entries remaining from el to &locks_to_send after
+the fill loop so only populated lock records are transmitted.
 
-Tested against the reproducer on v7.4-rc5+ (d14d00a5fea1): all three
-locked ranges were pushed with no unwritten requests on the wire;
-compile-tested on cifs-next (c1a388a3cbab) with KASAN and -Werror.
+Tested against the reproducer on v7.4-rc5+ (d14d00a5fea1): no
+unwritten requests were sent on the wire; compile-tested on cifs-next
+(c1a388a3cbab) with KASAN and -Werror.
 
 An AI assistant was used to help draft this patch and changelog.
 
-Fixes: bd61e0a9c852 ("locks: convert posix locks to file_lock_context")
+Fixes: d5751469f210 ("CIFS: Do not kmalloc under the flocks spinlock")
+Fixes: f152fd5fffa7 ("CIFS: Implement cifs_relock_file")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- fs/smb/client/file.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/smb/client/file.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index d32f14b6c579..6c5c4939b7a0 100644
+index 6c5c4939b7a0..4bbf64cc053d 100644
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -2550,6 +2550,7 @@ cifs_push_posix_locks(struct cifsFileInfo *cfile)
- 		lck->length = length;
- 		lck->type = type;
- 		lck->offset = flock->fl_start;
-+		el = el->next;
+@@ -2513,9 +2513,10 @@ cifs_push_posix_locks(struct cifsFileInfo *cfile)
+ 	INIT_LIST_HEAD(&locks_to_send);
+ 
+ 	/*
+-	 * Allocating count locks is enough because no FL_POSIX locks can be
+-	 * added to the list while we are holding cinode->lock_sem that
+-	 * protects locking operations of this inode.
++	 * Allocate slots for the snapshot count.  When called from
++	 * cifs_relock_file() (uncached state, where unlocks update flc_posix
++	 * without lock_sem), a concurrent unlock can still shrink flc_posix
++	 * before the fill loop; any unused trailing entries are freed below.
+ 	 */
+ 	for (i = 0; i < count; i++) {
+ 		lck = kmalloc_obj(struct lock_to_push);
+@@ -2554,6 +2555,14 @@ cifs_push_posix_locks(struct cifsFileInfo *cfile)
  	}
  	spin_unlock(&flctx->flc_lock);
+ 
++	while (el != &locks_to_send) {
++		struct list_head *next = el->next;
++
++		list_del(el);
++		kfree(list_entry(el, struct lock_to_push, llist));
++		el = next;
++	}
++
+ 	list_for_each_entry_safe(lck, tmp, &locks_to_send, llist) {
+ 		int stored_rc;
  
 -- 
 2.49.0
