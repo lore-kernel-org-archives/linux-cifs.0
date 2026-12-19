@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679707;
-	b=cqqmjf6Pony5vZB7nAoNodWFwskYBD5wlRyC414UZYW/4PcvR2vlUVsV/babPp+PE/xj
-	 GxwtLVUoWsVKOizxO9nwiQMyIuGnsTzD/wLHVC4MbJze5kMbbgUNIo+LVa6gL3lGJfeIv
-	 wMWxXYyNwBU5WotJSaJZx7OKK6FEILwEz+N1TL/0rQJQCI/Lj6V7Ar0QJv9znVLJcX/Z6
-	 oG+WPX6CNc6uw7jbC94NUWarbfU/e3chlqZ+kh33VoV1FGivL5VgPDfVAu0oorKV1D+mE
-	 YU2tYC+7S4VBPFy6rOk/LY6TXwQlYNbzcWKxi5WWA7oz0bKWQ4KajFzcER4JMUmTi4w==
+	t=1797679733;
+	b=4oPhf0IWH/1tumENyQu8gZaY9KJrs+0CH4etVHrMMDwlzRQPcBYUdb3lnIX3UHs40U6O
+	 wFy2ZBboYrKqCJwJ2gx8sBrE/iiqG3pzpaB2beg6/HpS//BAGes5NKqtcNliYVjMOymzD
+	 E6t8p2FySrlifDtvw1ABt8rO79NB0w4abVBMjMCIC4Jopa1IVanrJdwRFuPb4RKvJdMw+
+	 6BXA0j/N5P3pIrlu7E7JYpxoyi0AOWyJHpzk5hhYbSfYkxx2jD2S6WcZWLvYHtxWk30di
+	 v47BZDAcLshdFmTSjG0BY2psvb6EP2fplGJyeU4QEMkRTRrCxrJr8EtALsG9uiC7Fsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679733;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fqXTpd4PNbWlrp/yFORCG5gzFNWXFzSbKC5vxYYpz+M=;
-	b=BlwGFzA+W48jAnRDKnSJJGGM24rFbamd29a+8Q2fYx4/6KdiTBHF+3b5SyQQD239o0X9
-	 Zu4nwUGf0H/CsGs26ZEvQlRhUTfFt45e0RXxdqd83fSkH4aINkf3AhwfGsmBWuhXA2YCr
-	 qowety7p0Bwo3CWVxWecKJnIJNbdt4xznlGGr0PeDbynADwVGyRcc55F+zrrFP3Uxf8uU
-	 qfXCM9RGw//YgzMWe0kUEcxofHDVx/8bm5yClNo4tjjDLlBtqWfd796e5XjJqCHK7MziP
-	 +DF74udhnW7mS21x7FnCxFP/h9LTc8Ki5CHYNUWaSMzwGgA1qeOO4RCmiT5YzzfvZ9A==
+	bh=fpUxB4a//tygj5bC24wBuqwnBT6AYkeKO9LXKo0Y2XE=;
+	b=Rgv25drqTA1pI265QuiZav8yQpzrYM0rpd51IlGlEde71e8IA+zcVwuxj3i0e9WOSRf0
+	 0CDQylRiGh3IRq0YcByWO3mKg8WSCYp8mc6wpi8Ur7E3Fy8QvpTL7QyJT0g/Nr4EtYodn
+	 w6V9HPK28inSSoWNyM95Fm7If6nARg1kBbnoxC+iIrEUu/EcZTT6URM5aj8HfiLKK2nM8
+	 kIYW4T+oFIDzGbUIwVyksYvVIHHrm1vcPDDmuvYU90ua2gmlR3FytPSYR3KY5QHBEEzFC
+	 6gn0kFNRVcq7M0LIVSYTnWP1VGPtF+6Ys+sbC9Xu4beUOKVGjCBD4qktAKhVslyVtMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnUsGegA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuGSAeIc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114D9606A339
-	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 11:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5BE606A32F
+	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 11:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnUsGegA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7C21F000DD
-	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 11:28:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuGSAeIc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4481F000DD
+	for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 11:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797679706;
-	bh=fqXTpd4PNbWlrp/yFORCG5gzFNWXFzSbKC5vxYYpz+M=;
+	s=k20260515; t=1797679732;
+	bh=fpUxB4a//tygj5bC24wBuqwnBT6AYkeKO9LXKo0Y2XE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MnUsGegAi2DAzg5XJA2g7odVP8hydF5TJt+ysoRBkPLgDJntFbVMMTVHNJ3t+1U9r
-	 1KCuK8ag6+R1PRAanRHiee/A3Pm3WoJVvMQXoq9QPqaj51vmUwOH5HCMPVzQWYjBVD
-	 fiZQ6VlcYyiHx0UCEezMef/420daclQYwuHC2UDVOt3OQYhEHJgiM2gn3AzCHSri5S
-	 XmOSpA7jQySgU9AE1nOWwQ62dRB5FFGh9wrvm7u0VzXUdq9HuV5YNNEUEvIcHl6hgE
-	 /qtZ5OFlG2SdUEWbAUgiEsJcWP3coT2KuFpiCx6s2CqVtl1oT+7mcDqHTpJeSBqDkG
-	 DYJ+zRh1J63Cg==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c566b9e2899so486797866b.0
-        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 03:28:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFeDJKxa+AJm5GPvIOElDYL9uSXU3WZK57CcbWsOh5ybWs4D4CvtCquu5d2LsxrFTCiyS3Tqot4ENjL@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY/a9548qxHOseiVU0vVOlxqWg5pIa9o/xBcqCk6KV7NDG7QHG
-	cYTpX/YQp38rTTtlSvV0sPtaXc5egI354RlU6egs0BIQass7yeEUpiwcjzBIoda1RzG8t2ksDi8
-	QuJ1Mhe6T6TAEnLSjk1vV/zJs3ALPf78=
-X-Received: by 2002:a17:907:7293:b0:c55:c7ee:93a2 with SMTP id
- a640c23a62f3a-c599c6835e0mr74862066b.24.1797679705391; Sat, 19 Dec 2026
- 03:28:25 -0800 (PST)
+	b=OuGSAeIcoo5Lht0rLJojqDzt7vHWofjJ+ZF8PpcIDWgC2dS8isHEyWrnadKv7f0x2
+	 nHmMl0fJjSsIm8if8khzj6R+PCZhdLVpOmGG3I3eSEeNrdpBlIX6yxX+anEbBhXlzD
+	 lvGRAmv5BCHOJxvxCEV+72uFbF/5uAxALSaPaHd+gGjiancEzAs0fQKurMsZrstGkS
+	 q/e8Ub+2o6NrBGC4tjYHXd0Qy7UtPUTsxfWNVPkF1wdXgnPjKItjXzpGG7L8obN388
+	 UIKMdefmD1MPAORnrVNi7rYXBd+tSki7zV1Uzm/wLBAIeTVWzG/BGB5Pi0aWtvQ4Vk
+	 bfhPRn5XHBSaQ==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2952673a12.0
+        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 03:28:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE0bqGanFJIEnVeTyYQhfqGFG5KOCTiAKV1xBc6WDM8SOJtOgm5zu9U08dJ+KPyL0HQ1Nl/AHVvuNmw@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhsZPJHZenKtOrKlZlNuQ6XNvBM31xUWBBsstV6ZMewoMT494v
+	u82xEAF7C1Bc3ikaCvfNgGDw6g93SObYYo5Fu33MZqnx+RE/wT0gBl4284GU0Vo32ykTAl5DaCz
+	14l0ubL4Mjm7mhW7hG20jbecLy9RwL7o=
+X-Received: by 2002:a05:6402:1f09:b0:6ba:144f:ae43 with SMTP id
+ 4fb4d7f45d1cf-6ce613e2e5cmr573351a12.6.1797679731493; Sat, 19 Dec 2026
+ 03:28:51 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218164720.3543720-1-sashal@kernel.org> <20261218164720.3543720-2-sashal@kernel.org>
-In-Reply-To: <20261218164720.3543720-2-sashal@kernel.org>
+References: <20261218164720.3543720-1-sashal@kernel.org> <20261218164720.3543720-3-sashal@kernel.org>
+In-Reply-To: <20261218164720.3543720-3-sashal@kernel.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 19 Dec 2026 20:28:12 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9O0oVtPe_xO+0_RsLgjZF2DeLsiABgL8XZvtRVt7UAFQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oZCFBnvWGk4R3cFdbFargrFBCNJVV1JT9Jb-mi9you9LF9ukSvM0fJBL0
-Message-ID: <CAKYAXd9O0oVtPe_xO+0_RsLgjZF2DeLsiABgL8XZvtRVt7UAFQ@mail.gmail.com>
-Subject: Re: [PATCH v3 2/3] ksmbd: drain the control work before tearing down
- the server at unload
+Date: Sat, 19 Dec 2026 20:28:37 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_q8_ut=ofWxyGM9LFH4E11_YF-YCBAN5X151JDJtY1ng@mail.gmail.com>
+X-Gm-Features: Aa3M54peNPHbNh4lP3kYmdjiWfixNdT-IDYXjUec87M6Q8w7c0V1vPsPdqNvTmY
+Message-ID: <CAKYAXd_q8_ut=ofWxyGM9LFH4E11_YF-YCBAN5X151JDJtY1ng@mail.gmail.com>
+Subject: Re: [PATCH v3 3/3] ksmbd: keep the server state at shutting down for
+ the rest of the unload
 To: Sasha Levin <sashal@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -78,25 +78,16 @@ Content-Transfer-Encoding: quoted-printable
 On Sat, Dec 19, 2026 at 1:47=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
 te:
 >
-> A startup request from ksmbd.mountd that passed its state check just
-> before rmmod set SERVER_STATE_SHUTTING_DOWN goes on after
-> ksmbd_ipc_release() has cancelled the heartbeat. It can arm
-> ipc_timer_work again, whose heartbeat can queue RESET control work, and
-> it queues INIT control work on system_long_wq. Nothing at unload waits
-> for any of them, so the timer or the work can run after the module is
-> freed:
+> ksmbd_server_shutdown() stores SERVER_STATE_SHUTTING_DOWN when it
+> starts, but control work can change the state until the control
+> workqueue is drained: an INIT work that passed its check sets
+> SERVER_STATE_RUNNING, and a RESET sets SERVER_STATE_STARTING_UP. The
+> rest of the unload then runs with that state. With
+> SERVER_STATE_RUNNING, connection threads keep serving requests until
+> stop_sessions() shuts their sockets down.
 >
->   BUG: unable to handle page fault for address: fffffbfff802b626
->   RIP: 0010:__run_timer_base.part.0+0x353/0xa50
->   Call Trace:
->    run_timer_softirq+0x127/0x270
->    handle_softirqs+0x1fa/0x840
->   Modules linked in: nls_ucs2_utils smb_compress [last unloaded: ksmbd]
->
-> Queue the control work on an ordered workqueue owned by ksmbd, cancel
-> the heartbeat after the netlink family is unregistered, as
-> genl_unregister_family() waits for a running startup handler, and
-> destroy the control workqueue before the transports are stopped.
+> Nothing writes the state once the control workqueue is destroyed, so
+> store SERVER_STATE_SHUTTING_DOWN again there.
 >
 > Found while reading the code around a lockdep report from slockdep.
 >
