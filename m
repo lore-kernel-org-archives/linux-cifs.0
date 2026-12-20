@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797725127;
-	b=X2KfkGRDB9wIkwQSMrRbYLbVL/ymvHirodpYWmpDgiLdvc+GdXO93dNm/RnbR0+4lm8H
-	 qfG0EcUL9XvJ+nClohOBgt9kL510DQ70eHfC7BHdFd1H3ZFRA9Bg4QTTvXK6kBWm1QU8B
-	 WnS5JdUPT4k5mObllwg91JHJrQrPBPiHhp9TBFspr7xr8O9nLwcSTAbnH7QKHPusFPfpL
-	 3rlQ9KgXtpFD6K3D3ovzmYpOgfM4dgN8G9Fp5YuO30joc6OipvOb7aRx2Y01qYFz4WXSo
-	 9ROx+oT+mHk8yjtT5h7V1A5Mlvb6I37lNxSVi8rAWA0XsIUYOaGwnw6R2M38Z9A4zEQ==
+	t=1797726025;
+	b=ybXfgx4NvHQvRLyUHA5pzs+RTwT7ynJfZAos3vKHkredMrKWh32hCcXQTY2M/qG+RnO4
+	 tmRTxcwfiShwAtTG4E29Rtebz+6eZ0RWzSpvdCk9A9L62afhQpd6uu0p1utP+3LGFqoUP
+	 Dq9zUbVemOYr1iZVzuOqS2CraCDjLIO6lYzZYVAHldaT7ip5V6P/Qaocbsivcntgx0B7j
+	 Ahk9Ckip3BgbFa/zbedtqcoxvT3ays5s+E+EO74H51SfvPNtHZhBr1z3TZR+lQluTWGv9
+	 Zusqy0KTxIgaHNzjy8au8sSud4zcvF48Kzcl6weg33RlL3KgUYOcfVjfQnv4aH74aIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797725127;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=d0L4EWbYRmS4uvD24FHMKoyaF15wNuOrIndjZyvAiF0=;
-	b=5G0t3+clnGQvbpZN6OvB0OBa5gk65fOSywtSmSEZLrUsl9HOsnQDrIxzL+yBuhsP2vwU
-	 LkG8NMdoKQ31iw3oodCWvqCAxTAmVNXhxqWD7NMYGz3RnFiPMhZDRV7uMk/R6ASmkj09u
-	 pImnYmTXzMniAdG3Z2sQ6qnycK4YA2bsBvMA03c1gkkyG7sLMHbb6iAPm5nzpkfNuuU5S
-	 TqMP99e+lOCan698QonmFUEpFEYJ0rd0HTpoAtcVKsaD44d8vZmBkdDV5fD/mqNi7Alhg
-	 /nw2mGd4v6zdaOTCamcbGVcb7wBM30JssSXge9EwIvYKD3TYiJFPDWdea4FzazSVeHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726025;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bx7Sb7YfmgfekICwrIJSsGz7yx5i+Ike7W34YbgQ2G8=;
+	b=WBSWD9oWVoQt8Z4gtkfSsAj5Yv6gxXX9SVbM6W9VTpDoVmWMJ5clIoV7bAe1LKsBz/Jj
+	 RQp6H6jpX+xUuQsgpy8jgEs4ykedH547HalupcQwaOiBdQptqozNhw2bGXKRBHAlxb+n4
+	 ygTDaen2G87Wj0Fd6I4/hbCLhbzupc7lNcdsW200t3Nav7uIWbBURZpMXMjMoFju/50NC
+	 OpC3OnRLgvm0VADtX14bTco2RiiydbCX+hB1I4in2P2eK+fA5HQ3CsLyeSVq3X74ntLw/
+	 M/VQkU7IEjwGgjOEb2Pori16RRP8QLG5bbuVyebz2tiygIaDwVbISyBI8biuhrfs7mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkwWEkRy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnQ32+2F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86692606A32F
-	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 00:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6FB606A32F
+	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 00:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkwWEkRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B801F000D9;
-	Sun, 20 Dec 2026 00:05:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnQ32+2F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D6C1F000DA
+	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 00:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797725127;
-	bh=d0L4EWbYRmS4uvD24FHMKoyaF15wNuOrIndjZyvAiF0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mkwWEkRyw2AfBGK9Mdaw18/18L7O8OJ3u1nHBJAsZBPSgilBv9fW75fKv0/WmL4A/
-	 4pxLWbC5AR6LpMJPpcPoyRyVhVXnQGA4dhpyroaGLkIRanM7+fIIIOmTsBj/b6rHyE
-	 KttNfpWvOygbeGJzrj7e462mVylbGS0gK2fxx2OboYUVoz6K3BPXLC+qq8KHudxntR
-	 wx2rgVf7b3SLPVN++dL70lnjzajoRE6M6MmQ0mjmo8iNL59+WHMcXhritNU5gnR+kT
-	 u3RYrNzvZbEworGltTI4Q+o8ObVpNi35KzP7OPDeuPguKCIFb3/d3301CEERsgeTtz
-	 olBhlj4h0nkuw==
-Message-ID: <sashiko-outbox-279947@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: use WRITE_ONCE() for the remaining sess->state
- stores
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261219235044.3709461-1-sashal@kernel.org>
-References: <20261219235044.3709461-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797726025;
+	bh=bx7Sb7YfmgfekICwrIJSsGz7yx5i+Ike7W34YbgQ2G8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GnQ32+2FNkh5RkhyTRbW9as1Vo12uAqdmMk3NN0RNHWSPJEKoPxp5BE/3ZlVKdVAk
+	 kRctbXlZZvzrmjhezEvNFD0H42MQoTzcE55KIaYeWYhmYGsSQVF8yEfWTKwdIY8Grq
+	 ZYPZaXlcPk9MqHyZ4xLxYhX40B074GEAQuUq2wqA6GOjduLfWc5ruAIkbuRidL0vgl
+	 gRaLjGhVjM5Nv9WMX+tTLt5Su5ejsWqsuler4UBrkRr6f3T9cZbF8vMkeFgMMz/mJy
+	 R/cI/12L5tsek8Jway1p09ugytQ3ECPLNbexatrNWzk+qZtOLJJ3mezbHQp07N8UFx
+	 6Y8FaFWlPBy0w==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55e785b41fso455571766b.2
+        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 16:20:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFKhx7LyErIk10k3Q0iGwE1Gz4RACwsGiQPQ7bGIEgfMoTyml1ExTlBU8XYlSgzZEbMy7lWUh5PxA4q@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYGZK3UfDa2WNlUa7mnCtr3b/LuxG8+HVkmkHpjC3jR339H8Wj
+	g74is7VEuPT9xzci5ReE+TxzxJl0FOVmvL0xmDKu9z7qPAK+nR8MxsEcctNLwh+YPR+KGuJy4e0
+	wpyG8K0U1Jf7yGOk/7IxjVvl6JMif/HI=
+X-Received: by 2002:a17:907:3d56:b0:c3f:d8f2:f08e with SMTP id
+ a640c23a62f3a-c599c6e204dmr129672866b.44.1797726024358; Sat, 19 Dec 2026
+ 16:20:24 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,8 +59,23 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 00:05:26 +0000
+References: <20261219235044.3709461-1-sashal@kernel.org>
+In-Reply-To: <20261219235044.3709461-1-sashal@kernel.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 20 Dec 2026 09:20:10 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8LCgVVrPMP-=xEqG1+TmDzALOU=NAfxxv--jSBh3JKbA@mail.gmail.com>
+X-Gm-Features: Aa3M54pOylpYu_Sjblorn9txkujlEh9PHiwmHkkhH8mdGpQw4Anfwh2G9cAUOtE
+Message-ID: <CAKYAXd8LCgVVrPMP-=xEqG1+TmDzALOU=NAfxxv--jSBh3JKbA@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: use WRITE_ONCE() for the remaining sess->state stores
+To: Sasha Levin <sashal@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Sun, Dec 20, 2026 at 8:50=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
+te:
+>
 > smb2_session_logoff(), the error path of smb2_sess_setup() and
 > destroy_previous_session() store SMB2_SESSION_EXPIRED to sess->state with
 > plain stores. The procfs files read it with READ_ONCE():
@@ -71,23 +85,19 @@ Date: Sun, 20 Dec 2026 00:05:26 +0000
 > or smp_store_release(). KCSAN with KCSAN_ASSUME_PLAIN_WRITES_ATOMIC and
 > KCSAN_REPORT_VALUE_CHANGE_ONLY off reports show_proc_sessions() racing
 > smb2_session_logoff() and smb2_sess_setup():
->=20
+>
 >   read (marked) to 0xff364fa6ca1e683c of 4 bytes by task 520 on cpu 5:
 >    show_proc_sessions+0x201/0x2d0 [ksmbd]
 >    seq_read_iter+0x187/0x410
->=20
+>
 >   write to 0xff364fa6ca1e683c of 4 bytes by task 93 on cpu 0:
 >    smb2_session_logoff+0x44e/0x530 [ksmbd]
 >    handle_ksmbd_work+0x66a/0xc20 [ksmbd]
->=20
+>
 > Use WRITE_ONCE() for the three stores.
->=20
+>
 > Found while reviewing a fix for a report from slockdep.
->=20
+>
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219235044.3709=
-461-1-sashal@kernel.org?part=3D1
+Applied it to #ksmbd-for-next.
+Thanks!
