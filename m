@@ -1,52 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756171;
-	b=dBZjwTn3gWkB74jYPKvQ7EMx44n2yum/baprKbYJkCnrcnyJ8UtB1GPqNg+K2chFUulM
-	 s6OGauKkOT/9d51KYDhNucpVfOZkLCbgemp1cbBTl2gYOpaqpxhqsFA2VVQ5OkG/RhE7/
-	 9nHjWFAZIY/Xe8O2qJ3jDkus+IInt9A3Je/2yrictMMnDhRk/Uadi//FnHySXLmTkm30L
-	 fyNfVJyFM/2P8BdRtwUlge9qLWS+5FD5JJL8eTyyCr6zJXDk3Y4SJ1BWCW0a3VH19f/DB
-	 pRjZyO/xpBvvtigYzCDOlo/MXrhpUHq0yjLGZNj/SJngwz0xA1om0P6mG/U9FNMp56g==
+	t=1797756174;
+	b=Ptjfr+zViB4nQg3buW1eaA2o7a/Gey1Vzf7gsVHZaJAQJGvHTQrAzSDZDq4KiZofBReE
+	 WDWxNCvIqrYeyswOR1Zv8lnt8cNNgkFPEYlCNenOZCK0taP/WTH8pDq2HGr/Lyb/sL1Cf
+	 Q9LxRNfyhjnq/DibZCTInVY99kho6s3zSR0W3PN+PFoTsNy4hCzqK/gqjbpkSo0pqx+qe
+	 QYHOW20+BU9CkuUi5PGyFs0gJ8RWyIeIRJx5ijN01oFTJk9g9je6Ehf2CdspsxuN+Ci/f
+	 icJgDgB6WUyDKNSgNEKQLnUEOLv9p+gPYK+bBVyiojjD6a1V7xmaBX3qQrj2uC5Kgew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756174;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fr8TbAhyXPlSVxr5Luzy0X0C4G7cTDRyux7Za3dU/8I=;
-	b=xiZED/2GpcVkD3OtehE4NAK17xTjH3ryqvlWvGIYXEbyRzowcUa0V5NTo1Kf9XJD0gi8
-	 RoUF6fbI/7xV4dXc+Vf8Tx7/1qCiF81oZ9EvzL8gxn//4De+6tojUr7KSaJCKjxvZtHEI
-	 K4tWX08zKBtL+NhLt2U25rWQQ+UTFVWLPcMKgadtB2DJXB7HyvfiqbGY2qVR+FdX9vecf
-	 PAnikMIaTnvQ53K/bn10abF+sSl0aId5OBcW+zH3PWXUUcePL9tpmz6LM0OkbMGHSRvYT
-	 zw/Qd/CDnw9rGYU5IHKVF+oKRVFG5cgq4vvLsv4x8obpLEEOOnmkc9BC8c3/gUCInPQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=otTdcI5ovvHudN/Btj48BJVuzVdhwbglZbw4Dj75tr0=;
+	b=vq3zhuqrMVHnx859jMFm08MiXsWgzE29MaGhDzRmSbZMZV8nHMssfiqBf5VnG33DwAMv
+	 xgLRDp0wZ9NlJ9uwbZB6ssFNTrbOOQPVkcEK26MmCo02BOa3a71yb3vkC401XPNr3+m8U
+	 eHpbg+dh7zhmPxALxOhocP4EpqcYVokolk4XjXf6Rpyy2FjNZP1RH1Dk0aJLh1VhM2y/2
+	 NQRxL1CKj7Ax2YCPWBNtjwsC5y/wZypf+9qGum814BVCVYoyhJ5SzJMz3yj0xMPk+i/6c
+	 d+MvEROQlU5cjhUWKhmBH5IO2xLNAtrUn3QuLtV2UqT/xPwiI+oXoPJXlRcertYZY2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chenxiaosong.com;
 	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lRl+K9hx;
-	arc=none smtp.remote-ip=91.218.175.162
-Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=LehfB9Z9;
+	arc=none smtp.remote-ip=95.215.58.116
+Received: from mta1.migadu.com (out-116.mta1.migadu.com [95.215.58.116])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CAB606A31A
-	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 08:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CAB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49457606A31A
+	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 08:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49457606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lRl+K9hx
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=LehfB9Z9
 X-Envelope-To: linux-cifs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Y8l7Gz3zNlwQIOpnBeJC6/OCfWM2smt5HheLWJjlB5k=;
+DKIM-Signature: a=rsa-sha256; bh=iuujE91CXhhMclYCBGEVec7wGoqNDBERnnm6y2YCuF0=;
  c=simple/simple; d=chenxiaosong.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797756167; v=1; x=1798360967;
- b=lRl+K9hxzU555YIBnD1lUyJ/8mzcIKgVhQCfd8HHNcGqOHaoTpVZZkNtVd/G0FABtt9Le1kA
- JxZ4RQ71YlTeOiDt5x4qrH/5N5EQChv9DLjXawSlYZRHyC7MqQ0nUITr2+hYzQGZSjVVLut0qjo
- Eg2oJX77/2lbzjXLHzg80MG4/17ijw+pUL+OQPUl2sTRNpFeEXzYlOnKmOcha8/+UlfmIq8oDE7
- 7wu8wdPPO33s0XtL6EQcnkldmU8InHNtE+9NZShFtpOzOMt6KtHsZGgv5SxE2Pm8GSGN2zLrelH
- 6+XGKgC7pK50cq6Cxcts7IXOvRwH/cT5qtQS1uqwIxZLA==
+ t=1797756171; v=1; x=1798360971;
+ b=LehfB9Z9ZP6vCY9h12YPKmEz1vRVlSWpxByChOibQvEwMuL5uardabI385oX8FKbgUsuc1uZ
+ hQYj+WSxUdzRdoVu6AArKZZuqkIGeTQm6HqLb14wcXJeXgOmO+fNa1CGr7CMSWnvfWcbLaaoZDr
+ NCh5IUIWDbzYQG5EJ6dOQsfIr0LprQ7BkimT7uQG4zex8S0ZAZm4DfYW/wYRy3d8eNrlW3uSD5p
+ 3Lz7I8At0KTZn9uOFF6bZHsLR3P1JYhFthnhSzgDFxhgMz7V9OIY3VzKyZGWUVoR4liHW0UNRXg
+ QeXOYHjqW+H7jjPS3C58wz5/iWKjBeOyk4GK+XraUZUCA==
 X-Envelope-To: linux-cifs@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e89e38f0f63809a1;
-	Sun, 20 Dec 2026 08:42:47 +0000
-X-Mizu-Trace-ID: e89e38f0f63809a1
+Received: by smtp.migadu.com with ESMTPS id 8c3fc9823b87917e;
+	Sun, 20 Dec 2026 08:42:50 +0000
+X-Mizu-Trace-ID: 8c3fc9823b87917e
 X-Migadu-Flow: FLOW_OUT
 From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
 To: linkinjeon@kernel.org,
@@ -59,10 +60,12 @@ To: linkinjeon@kernel.org,
 	chenxiaosong@chenxiaosong.com
 Cc: linux-cifs@vger.kernel.org,
 	ChenXiaoSong <chenxiaosong@kylinos.cn>
-Subject: [RFC PATCH v2 0/2] smb/client: fix tcon lifetime and speed up cached readdir
-Date: Sun, 20 Dec 2026 08:42:39 +0000
-Message-ID: <20261220084241.817091-1-chenxiaosong@chenxiaosong.com>
+Subject: [RFC PATCH v2 1/2] smb/client: keep the tcon alive in cifs_readdir()
+Date: Sun, 20 Dec 2026 08:42:40 +0000
+Message-ID: <20261220084241.817091-2-chenxiaosong@chenxiaosong.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220084241.817091-1-chenxiaosong@chenxiaosong.com>
+References: <20261220084241.817091-1-chenxiaosong@chenxiaosong.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -76,20 +79,36 @@ Content-Transfer-Encoding: 8bit
 
 From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-RFCv1 -> RFCv2:
-  - Patch #01: split the tlink lifetime fix into a separate patch.
-  - Patch #02: replace the shared resume pointer with a read-only sparse index to avoid interference between readers at different directory offsets.
-RFCv1: https://lore.kernel.org/linux-cifs/20261219174903.707986-1-chenxiaosong@chenxiaosong.com/
+The cached fid does not hold a reference to the tcon, but
+close_cached_dir() may still need it. Call cifs_put_tlink() after
+close_cached_dir().
 
-ChenXiaoSong (2):
-  smb/client: keep the tcon alive in cifs_readdir()
-  smb/client: resume cached directory scans without serializing readers
+Fixes: d87c48ce4d89 ("cifs: cache the dirents for entries in a cached directory")
+Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+---
+ fs/smb/client/readdir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- fs/smb/client/cached_dir.c |   4 +-
- fs/smb/client/cached_dir.h |   1 +
- fs/smb/client/readdir.c    | 110 ++++++++++++++++++++++++++++++-------
- 3 files changed, 93 insertions(+), 22 deletions(-)
-
+diff --git a/fs/smb/client/readdir.c b/fs/smb/client/readdir.c
+index 5d335f12eb24..91b977131e82 100644
+--- a/fs/smb/client/readdir.c
++++ b/fs/smb/client/readdir.c
+@@ -1133,7 +1133,6 @@ int cifs_readdir(struct file *file, struct dir_context *ctx)
+ 	}
+ 
+ 	rc = open_cached_dir(xid, tcon, full_path, cifs_sb, false, &cfid);
+-	cifs_put_tlink(tlink);
+ 	if (rc)
+ 		goto cache_not_found;
+ 
+@@ -1273,6 +1272,7 @@ int cifs_readdir(struct file *file, struct dir_context *ctx)
+ rddir2_exit:
+ 	if (cfid)
+ 		close_cached_dir(cfid);
++	cifs_put_tlink(tlink);
+ 	free_dentry_path(page);
+ 	free_xid(xid);
+ 	return rc;
 -- 
 2.56.1
 
