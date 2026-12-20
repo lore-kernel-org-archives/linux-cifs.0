@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797055;
-	b=es8vhCnY0+GbXyMvCKy1F9lfp3y6HQnmRZ/aqJQE4NHstwyb94xEl2k5ZsSQuZxJ/ssX
-	 JvfhAHyiVPwuHLOfQQz5CML8Ex0jzLbqAr2oF0FMz0KySaw6FtGiBGqFddYFto8FcqSbL
-	 KdxDA9bgngqGq12LysXUsiBYe1BuamBmulSY+yJod6O/7HCktwA/hrjAWTfxRFgCzCMQN
-	 sx7FWmhlpo4YJu/yQmhgIKZ7K3px72ztLRwrKSIdkLcVYUCuukh4fk2EftdQF5wUwUeTt
-	 D+zadfkbQdYC4VN1Kb7AYIYU7J+EQ9SsHvMLWrWnZmuukneDuhAFkeDShgBYVdjLehA==
+	t=1797797051;
+	b=lDImOFUR4g2r5jCXAsk0dCp3rJD9ijjXzhy1J26eGaH2ALtTdBfHzRnvOz9HH240pVVk
+	 hckyVKJv+yI/QjoT+YqiCIdoVBeVhNvI41e9zuskML5L3CLhe3EADvIofl8CoXE75SIY6
+	 jTnHAKuOdXpSWHuRInYfmNpNitw5PGPEF8FZHUmDpz8MskvC6flMtoVEiOJbJL6+LYQZe
+	 1mstAOz3b1wWnMUoVMfK17NeVUYRL/jkv21YdEwn3j/50kxs3bkshMyMGCmo5ffWrI01L
+	 dcywh/ojC5TgkmHML/0/8o2lNC8ktFaNK8E1MsBTV1jmxY9wD72tJuivtuZjkwuGNWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dDHlQkZXj9SOMK105zMudGLoCQxdoKWL5anTqiv7lxw=;
-	b=uyxAuV0YvJ8laMF+0Oxmcy28mN7p0Km6BDHQssTL5AvQHIyFYANQ/n3z730zRNQDojfV
-	 RncUKjWHXhMIKOSOD8jwCx1i9xV6G1nZTI1+0d4o1Cm6Atr7pQpQoLH6Tr8hgt8vmdCYs
-	 Ee/iZImnl5Gyta54rpDoJZ65s76GKt/Ln4P51a0dMWkLq+bBe1jUDDm46VuKWE4zuwzTS
-	 HKGQtLFqDKoCSeQnUuyDIwnq0Oy3JIoqn/S1pyk3GITH9Kzt1JXmF1Qbd3H+O+BaZX1QF
-	 ekXbQj2VGRLFUqJk7rU3z96yqtJFTIcG0XGcSdCMRwZgV7wOEzBQ5GUaHJW4PclMjJQ==
+	bh=pmBO5R0Kq85OIvQ/YXvuMHCTlz7emp1kuqB11wZ+4cs=;
+	b=uES/9y/GLpRjdQSgNBb1U5JT8+Iiv8HyqAEGEgaDA7nPHiLHiGUxw2xQX9PClTCi3zMd
+	 4Zv9vCBo1igEkaanibyxxeKgxUizwrUTwoyi1e3F3bmuV6aPNptYYIUXDISyt/B9VcO37
+	 eYud75orc7zB+2w6bsplYgIzdineH/sAy6HzuqOzF1Qd1k6iCM5CZso9xWNBp9nwJDA2k
+	 uio8HF9d45NvovemheQQ5QZlf5rijoGrw8LlXY8Q1MexyMxoAUfa/ci2uViNndNTTJWY9
+	 nGtIs3gdXyeHrqV9tt5BczwnAiX2yT4A6nxpzdWeA0reuIeQRXMnkuNgbtrm1Z57HAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1J8Ac17;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVf1Tp9H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 80D4E60A3816;
-	Sun, 20 Dec 2026 20:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4832C606A69B;
+	Sun, 20 Dec 2026 20:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1J8Ac17
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 608DE1F000DC;
-	Sun, 20 Dec 2026 20:04:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVf1Tp9H
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7706D1F000DB;
+	Sun, 20 Dec 2026 20:04:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797055;
-	bh=dDHlQkZXj9SOMK105zMudGLoCQxdoKWL5anTqiv7lxw=;
+	s=k20260515; t=1797797051;
+	bh=pmBO5R0Kq85OIvQ/YXvuMHCTlz7emp1kuqB11wZ+4cs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X1J8Ac17RqbboA/MoEC3FJY2zSm3idubPGrOo21WtkV//HIPi9WtL2xoXk3VTEKXs
-	 Tu7q7quBwCw+9Fmg9Bj9wKfyQv7+M9LM+wmeZ1MgCA4EAmrYFCH+5sfa40h6tReTys
-	 Dx54XcHzauH3Ub/ZJsuO/O42EaazHzWhHmFyQLBJL5udqN//f4Eibll5boDo/9VJVy
-	 nf+K35xu5KhhyCBLtIMxNgg8UyewzxwKlA7AWFKXjTQSTFfB29zBmLZyS1a/KCdDA/
-	 YaLOvR8vNH/Kvuv757udoezTrmm6/bX18WiSdKQwN7Fhc6VGiujZdgIm6M5NWhxfcH
-	 8IGP+b4r9UejQ==
+	b=jVf1Tp9H5xLVPGttoFYLlkuzJUR1fDmYLfwPpBfFER4iia9JZqZu42LGhNBIPfXV5
+	 bhxY7+waMqBDm/jmo6Nz4f73Yug9XM4czbC0eHMB1MJAoy6aKNWYrCqds+TQoSxuUA
+	 lZcTwtVHjD4qTPIwPbB3mavIKJjj3qmx48FpB0RSLJ1TYoVd8jTQahVhAYuySKHCpj
+	 Fgg9n4AVgElABPapBc95eNO4rDk0Ly4ftxCnY/8Rj8+a3yghfLLDuprS9fpJxq3drj
+	 qkV41FKOauTvoWgZXxzRPI61BfdoDAeYWXq8CHrU4mq2QPCTgH2+hVhPya0nW322yd
+	 1r+bijtxzaKHw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v9 15/15] KEYS: Remove key_type_dead
-Date: Sun, 20 Dec 2026 22:03:08 +0200
-Message-ID: <20261220200308.2963925-16-jarkko@kernel.org>
+Subject: [PATCH v9 14/15] KEYS: Pin the backing kernel module for a key type
+Date: Sun, 20 Dec 2026 22:03:07 +0200
+Message-ID: <20261220200308.2963925-15-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
@@ -103,843 +103,389 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-unregister_key_type() no longer needs to retype live keys as keys and
-restrictions pin the module while they reference it.
+Add the owner field (populated with THIS_MODULE) to struct key_type.
 
-Remove key_type_dead, KEY_FLAG_DEAD, and associated dead-keytype
-reaping code and documentation from the keyring GC, and warn if
-unregister_key_type() is called with extant keys. Keep the former 'D'
-column of /proc/keys reserved.
+Pin the module in key_alloc() and keyring_restrict(), and release both
+key and restriction module references in key_gc_unused_keys() under RCU
+read lock after freeing the key.
 
-A key type can still have unreferenced keys pending collection when it
-is unregistered, for instance on a module init failure path. Remove the
-type from the list first so that it cannot be looked up again, then
-flush its pending keys with key_gc_flush(). GC drops the module
-reference before decrementing nr_keys, so wait for the RCU readers to
-finish before checking the count.
+Keep the restriction type under RCU protection on keyring allocation
+failure too, until its key count reflects the dropped module reference.
+
+Do not hand out key types of modules whose initialization is still in
+progress, as a failing init frees the module without unregistering keys
+created against it. Return -ENODEV when the owning module is going
+away or still initializing.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/security/keys/core.rst |  36 +++---
- include/linux/key.h                  |   1 -
- security/keys/gc.c                   | 174 ++------------------------
- security/keys/internal.h             |  10 +-
- security/keys/key.c                  | 175 +++++++++------------------
- security/keys/keyring.c              |  53 --------
- security/keys/permission.c           |   7 +-
- security/keys/proc.c                 |   2 +-
- 8 files changed, 85 insertions(+), 373 deletions(-)
+ include/linux/key-type.h |  6 ++++-
+ security/keys/gc.c       | 23 ++++++++++++++---
+ security/keys/internal.h |  8 ++++++
+ security/keys/key.c      | 54 +++++++++++++++++++++++++++++-----------
+ security/keys/keyring.c  | 35 ++++++++++++++++++++------
+ 5 files changed, 100 insertions(+), 26 deletions(-)
 
-diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-index a60b2f725a0b..afa921ee171c 100644
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -48,10 +48,8 @@ Each key has a number of attributes:
-      can be added or used. Userspace programs cannot define new types directly.
+diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+index ad49fffb7351..ee4b86f6ff22 100644
+--- a/include/linux/key-type.h
++++ b/include/linux/key-type.h
+@@ -10,10 +10,12 @@
  
-      Key types are represented in the kernel by struct key_type. This defines a
--     number of operations that can be performed on a key of that type.
--
--     Should a type be removed from the system, all the keys of that type will
--     be invalidated.
-+     number of operations that can be performed on a key of that type. Live keys
-+     and keyring restrictions pin the module implementing their key type.
+ #include <linux/key.h>
+ #include <linux/errno.h>
++#include <linux/init.h>
+ #include <linux/cache.h>
  
-   *  Each key has a description. This should be a printable string. The key
-      type provides an operation to perform a match between the description on a
-@@ -100,9 +98,7 @@ Each key has a number of attributes:
-       *  Revoked. A key is put in this state by userspace action. It can't be
- 	 found or operated upon (apart from by unlinking it).
+ #ifdef CONFIG_KEYS
  
--      *  Dead. The key's type was unregistered, and so the key is now useless.
--
--Keys in the last three states are subject to garbage collection.  See the
-+Keys in the last two states are subject to garbage collection.  See the
- section on "Garbage collection".
++struct module;
+ struct kernel_pkey_query;
+ struct kernel_pkey_params;
  
+@@ -162,6 +164,7 @@ struct key_type {
+ 				     const void *in, const void *in2);
  
-@@ -306,7 +302,7 @@ about the status of the key service:
+ 	/* internal fields */
++	struct module		*owner;
+ 	struct list_head	link;		/* link in types list */
+ 	struct lock_class_key	lock_class;	/* key->sem lock class */
+ 	struct {
+@@ -173,7 +176,8 @@ struct key_type {
  
- 	I	Instantiated
- 	R	Revoked
--	D	Dead
-+	-	Reserved (formerly D for dead keys)
- 	Q	Contributes to user's quota
- 	U	Under construction by callback to userspace
- 	N	Negative key
-@@ -919,9 +915,8 @@ The keyctl syscall functions are:
-      The format varies depending on the key type, and the string is passed to
-      the lookup_restriction() function for the requested type.  It may specify
-      a method and relevant data for the restriction such as signature
--     verification or constraints on key payload. If the requested key type is
--     later unregistered, no keys may be added to the keyring after the key type
--     is removed.
-+     verification or constraints on key payload.  A restriction that refers
-+     to a key type pins its owning module for the lifetime of the restriction.
+ extern struct key_type key_type_keyring;
  
-      To apply a keyring restriction the process must have Set Attribute
-      permission and the keyring must not be previously restricted.
-@@ -1289,9 +1284,9 @@ payload contents" for more information.
-     the function that will be called each time an attempt is made to link a
-     key into the new keyring.  The structure may also contain a key pointer
-     and an associated key type.  The function is called to check whether a key
--    may be added into the keyring or not.  The key type is used by the garbage
--    collector to clean up function or data pointers in this structure if the
--    given key type is unregistered.  Callers of key_create_or_update() within
-+    may be added into the keyring or not.  If an associated key type is set, its
-+    owning module is pinned for the lifetime of the restriction.  Callers of
-+    key_create_or_update() within
-     the kernel can pass KEY_ALLOC_BYPASS_RESTRICTION to suppress the check.
-     An example of using this is to manage rings of cryptographic keys that are
-     set up when the kernel boots where userspace is also permitted to add keys
-@@ -1606,8 +1601,7 @@ The structure has a number of fields, some of which are mandatory:
-      when it is being destroyed.
+-extern int register_key_type(struct key_type *ktype);
++int __register_key_type(struct key_type *ktype, struct module *owner);
++#define register_key_type(ktype) __register_key_type(ktype, THIS_MODULE)
+ extern void unregister_key_type(struct key_type *ktype);
  
-      This method does not need to lock the key to access the payload; it can
--     consider the key as being inaccessible at this time. Note that the key's
--     type may have been changed before this function is called.
-+     consider the key as being inaccessible at this time.
- 
-      It is not safe to sleep in this method; the caller may hold spinlocks.
- 
-@@ -1855,11 +1849,9 @@ the rings are provided for reference.
- Garbage Collection
- ==================
- 
--Dead keys (for which the type has been removed) will be automatically unlinked
--from those keyrings that point to them and deleted as soon as possible by a
--background garbage collector.
--
--Similarly, revoked and expired keys will be garbage collected, but only after a
--certain amount of time has passed.  This time is set as a number of seconds in::
-+Unreferenced keys are destroyed asynchronously by a background garbage
-+collector.  Revoked and expired keys are unlinked from keyrings and garbage
-+collected after a certain amount of time has passed.  This time is set as a
-+number of seconds in::
- 
- 	/proc/sys/kernel/keys/gc_delay
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 0a796c8802f7..f9dd6ecb92eb 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -219,7 +219,6 @@ struct key {
- #endif
- 
- 	unsigned long		flags;		/* status flags (change with bitops) */
--#define KEY_FLAG_DEAD		0	/* set if key type has been deleted */
- #define KEY_FLAG_REVOKED	1	/* set if key had been revoked */
- #define KEY_FLAG_IN_QUOTA	2	/* set if key consumes quota */
- #define KEY_FLAG_USER_CONSTRUCT	3	/* set if key is being constructed in userspace */
+ extern int key_payload_reserve(struct key *key, size_t datalen);
 diff --git a/security/keys/gc.c b/security/keys/gc.c
-index 308cf6bcc1d6..2ced6a75b638 100644
+index 48638a55f8d2..308cf6bcc1d6 100644
 --- a/security/keys/gc.c
 +++ b/security/keys/gc.c
-@@ -46,24 +46,9 @@ static void key_gc_timer_func(struct timer_list *);
- static DEFINE_TIMER(key_gc_timer, key_gc_timer_func);
+@@ -7,6 +7,7 @@
  
- static time64_t key_gc_next_run = TIME64_MAX;
--static struct key_type *key_gc_dead_keytype;
--
- static unsigned long key_gc_flags;
- #define KEY_GC_KEY_EXPIRED	0	/* A key expired and needs unlinking */
--#define KEY_GC_REAP_KEYTYPE	1	/* A keytype is being unregistered */
--#define KEY_GC_REAPING_KEYTYPE	2	/* Cleared when keytype reaped */
--#define KEY_GC_REAP_REQUESTED	3	/* Another complete pass was requested */
--
--DEFINE_SRCU(key_type_srcu);
--
--
--/*
-- * Any key whose type gets unregistered will be re-typed to this if it can't be
-- * immediately unlinked.
-- */
--struct key_type key_type_dead = {
--	.name = ".dead",
--};
-+#define KEY_GC_REAP_REQUESTED	1	/* Another complete pass was requested */
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
++#include <linux/module.h>
+ #include <linux/security.h>
+ #include <keys/keyring-type.h>
+ #include "internal.h"
+@@ -170,8 +171,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ 		struct key *key =
+ 			list_entry(keys->next, struct key, graveyard_link);
+ 		struct key_type *type = key->type;
++		struct module *owner = type->owner;
+ 		struct key_type *restrict_type =
+ 			key->restrict_link ? key->restrict_link->keytype : NULL;
++		struct module *restrict_owner =
++			restrict_type ? restrict_type->owner : NULL;
+ 		short state = key->state;
  
- /*
-  * Schedule a new GC pass or re-schedule an ongoing GC pass.
-@@ -93,7 +78,7 @@ void key_schedule_gc(time64_t gc_at)
- 
- 	kenter("%lld", gc_at - now);
- 
--	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
-+	if (gc_at <= now) {
- 		kdebug("IMMEDIATE");
- 		/* Catch expirations that became due during the scan. */
- 		key_schedule_gc_work(true);
-@@ -129,37 +114,6 @@ static void key_gc_timer_func(struct timer_list *unused)
- 	key_schedule_gc_work(true);
- }
- 
--/*
-- * Reap keys of dead type.
-- *
-- * We use three flags to make sure we see three complete cycles of the garbage
-- * collector: the first to mark keys of that type as being dead, the second to
-- * collect dead links and the third to clean up the dead keys.  We have to be
-- * careful as there may already be a cycle in progress.
-- *
-- * The caller must be holding key_types_sem.
-- */
--void key_gc_keytype(struct key_type *ktype)
--{
--	kenter("%s", ktype->name);
--
--	key_gc_dead_keytype = ktype;
--	set_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
--	smp_mb();
--	set_mask_bits(&key_gc_flags, 0,
--		      BIT(KEY_GC_REAP_KEYTYPE) | BIT(KEY_GC_REAP_REQUESTED));
--
--	kdebug("schedule");
--	queue_work(key_gc_wq, &key_gc_work.work);
--
--	kdebug("sleep");
--	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
--		    TASK_UNINTERRUPTIBLE);
--
--	key_gc_dead_keytype = NULL;
--	kleave("");
--}
--
- /*
-  * Garbage collect a list of unreferenced, detached keys
-  */
-@@ -337,10 +291,6 @@ static void key_garbage_collector(struct work_struct *work)
- #define KEY_GC_REAPING_LINKS	0x02	/* - We need to reap links */
- #define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
- #define KEY_GC_SCANNING		0x08	/* - Scan in progress */
--#define KEY_GC_REAPING_DEAD_1	0x10	/* - We need to mark dead keys */
--#define KEY_GC_REAPING_DEAD_2	0x20	/* - We need to reap dead key links */
--#define KEY_GC_REAPING_DEAD_3	0x40	/* - We need to reap dead keys */
--#define KEY_GC_FOUND_DEAD_KEY	0x80	/* - We found at least one dead key */
- 
- 	unsigned int chunk = KEY_GC_CHUNK_SIZE;
- 	unsigned long flags;
-@@ -358,19 +308,11 @@ static void key_garbage_collector(struct work_struct *work)
- 		goto continue_scanning;
- 	}
- 
--	flags = set_mask_bits(&key_gc_flags,
--			      BIT(KEY_GC_KEY_EXPIRED) |
--			      BIT(KEY_GC_REAP_KEYTYPE) |
--			      BIT(KEY_GC_REAP_REQUESTED), 0);
-+	flags = xchg(&key_gc_flags, 0);
- 	gc->start = ktime_get_real_seconds();
--
--	/* Work out what we're going to be doing in this pass */
--	gc->state &= KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2;
--	gc->state <<= 1;
-+	gc->state = 0;
- 	if (flags & BIT(KEY_GC_KEY_EXPIRED))
- 		gc->state |= KEY_GC_REAPING_LINKS;
--	if (flags & BIT(KEY_GC_REAP_KEYTYPE))
--		gc->state |= KEY_GC_REAPING_DEAD_1;
- 	kdebug("new pass %x", gc->state);
- 
- 	gc->end = TIME64_MAX;
-@@ -396,20 +338,6 @@ static void key_garbage_collector(struct work_struct *work)
- 			goto found_unreferenced_key;
- 		}
- 
--		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_1)) {
--			if (key->type == key_gc_dead_keytype) {
--				gc->state |= KEY_GC_FOUND_DEAD_KEY;
--				set_bit(KEY_FLAG_DEAD, &key->flags);
--				key->perm = 0;
--				goto skip_dead_key;
--			} else if (key->type == &key_type_keyring &&
--				   key->restrict_link) {
--				if (refcount_inc_not_zero(&key->usage))
--					goto found_restricted_keyring;
--				goto wait_unreferenced_key;
--			}
--		}
--
- 		expiry = key->expiry;
- 		if (expiry != TIME64_MAX) {
- 			if (!(key->type->flags & KEY_TYPE_INSTANT_REAP))
-@@ -421,25 +349,10 @@ static void key_garbage_collector(struct work_struct *work)
- 			}
- 		}
- 
--		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2))
--			if (key->type == key_gc_dead_keytype)
--				gc->state |= KEY_GC_FOUND_DEAD_KEY;
--
--		if ((gc->state & KEY_GC_REAPING_LINKS) ||
--		    unlikely(gc->state & KEY_GC_REAPING_DEAD_2)) {
--			if (key->type == &key_type_keyring)
--				goto found_keyring;
--		}
-+		if ((gc->state & KEY_GC_REAPING_LINKS) &&
-+		    key->type == &key_type_keyring)
-+			goto found_keyring;
- 
--		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
--			if (key->type == key_gc_dead_keytype) {
--				if (refcount_inc_not_zero(&key->usage))
--					goto destroy_dead_key;
--				goto wait_unreferenced_key;
--			}
--		}
--
--	skip_dead_key:
- 		if (spin_is_contended(&key_serial_lock) || need_resched())
- 			goto contended;
- 	}
-@@ -469,19 +382,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	if (gc->end != TIME64_MAX)
- 		key_schedule_gc(gc->end);
- 
--	if (unlikely((gc->state & KEY_GC_REAPING_DEAD_1) &&
--		     (gc->state & KEY_GC_FOUND_DEAD_KEY))) {
--		/* Wait for any in-flight key_instantiate_and_link() or
--		 * key_reject_and_link() calls that did not observe
--		 * KEY_FLAG_DEAD before pass 2 unlinks dead keys from keyrings
--		 * and pass 3 retypes them to key_type_dead.
--		 */
--		kdebug("gc dead type sync");
--		synchronize_srcu(&key_type_srcu);
--	}
--
--	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
--	    !list_empty(&key_gc_graveyard)) {
-+	if (!list_empty(&key_gc_graveyard)) {
- 		/* Make sure that all pending keyring payload destructions are
- 		 * fulfilled and that people aren't now looking at dead or
- 		 * dying keys that they don't have a reference upon or a link
-@@ -506,25 +407,6 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 	gc->state &= ~KEY_GC_DESTROYING;
- 
--	if (unlikely(gc->state & (KEY_GC_REAPING_DEAD_1 |
--				  KEY_GC_REAPING_DEAD_2))) {
--		if (!(gc->state & KEY_GC_FOUND_DEAD_KEY)) {
--			/* No remaining dead keys: short circuit the remaining
--			 * keytype reap cycles.
--			 */
--			kdebug("dead short");
--			gc->state &= ~(KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2);
--			gc->state |= KEY_GC_REAPING_DEAD_3;
--		} else {
--			gc->state |= KEY_GC_REAP_AGAIN;
--		}
--	}
--
--	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
--		kdebug("dead wake");
--		clear_and_wake_up_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
--	}
--
- 	if ((gc->state & KEY_GC_REAP_AGAIN) ||
- 	    test_bit(KEY_GC_REAP_REQUESTED, &key_gc_flags))
- 		queue_work(key_gc_wq, &key_gc_work.work);
-@@ -533,13 +415,6 @@ static void key_garbage_collector(struct work_struct *work)
- 	kleave(" [end %x]", gc->state);
- 	return;
- 
--	/* Wait for an in-flight final key_put() to finish clearing USER_ALIVE. */
--wait_unreferenced_key:
--	spin_unlock(&key_serial_lock);
--	while (test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags))
--		cpu_relax();
--	spin_lock(&key_serial_lock);
--
- 	/* We found an unreferenced key - once we've removed it from the tree,
- 	 * we can safely drop the lock.
- 	 */
-@@ -552,40 +427,13 @@ static void key_garbage_collector(struct work_struct *work)
- 	gc->state |= KEY_GC_REAP_AGAIN;
- 	goto maybe_resched;
- 
--	/* We found a restricted keyring and need to update the restriction if
--	 * it is associated with the dead key type.
--	 */
--found_restricted_keyring:
--	spin_unlock(&key_serial_lock);
--	keyring_restriction_gc(key, key_gc_dead_keytype);
--	key_put(key);
--	goto maybe_resched;
--
- 	/* We found a keyring and we need to check the payload for links to
--	 * dead or expired keys.  We don't flag another reap immediately as we
--	 * have to wait for the old payload to be destroyed by RCU before we
--	 * can reap the keys to which it refers.
-+	 * expired or invalidated keys.  We don't flag another reap immediately
-+	 * as we have to wait for the old payload to be destroyed by RCU before
-+	 * we can reap the keys to which it refers.
- 	 */
- found_keyring:
- 	spin_unlock(&key_serial_lock);
- 	keyring_gc(key, gc->start);
- 	goto maybe_resched;
--
--	/* We found a dead key that is still referenced.  Reset its type and
--	 * destroy its payload with its semaphore held.
--	 */
--destroy_dead_key:
--	spin_unlock(&key_serial_lock);
--	kdebug("destroy key %d", key->serial);
--	down_write(&key->sem);
--	atomic_inc(&key_type_dead.nr_keys);
--	module_put(key_gc_dead_keytype->owner);
--	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
--	key->type = &key_type_dead;
--	if (key_gc_dead_keytype->destroy)
--		key_gc_dead_keytype->destroy(key);
--	memset(&key->payload, KEY_DESTROY, sizeof(key->payload));
--	up_write(&key->sem);
--	key_put(key);
--	goto maybe_resched;
- }
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 5d0131f7b9a2..e093bd1a8266 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -20,7 +20,6 @@
- #include <linux/compat.h>
- #include <linux/mm.h>
- #include <linux/vmalloc.h>
--#include <linux/srcu.h>
- 
- struct iovec;
- struct keyring_link;
-@@ -46,7 +45,6 @@ struct keyring_edit {
- 	no_printk(KERN_DEBUG FMT"\n", ##__VA_ARGS__)
+ 		list_del(&key->graveyard_link);
+@@ -185,8 +189,13 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
  #endif
  
--extern struct key_type key_type_dead;
- extern struct key_type key_type_user;
- extern struct key_type key_type_logon;
+ 		/* Throw away the key data if the key is instantiated */
+-		if (state == KEY_IS_POSITIVE && type->destroy)
+-			type->destroy(key);
++		if (state == KEY_IS_POSITIVE) {
++			if (type->destroy)
++				type->destroy(key);
++		} else if (key->restrict_link) {
++			key_put(key->restrict_link->key);
++			kfree(key->restrict_link);
++		}
  
-@@ -94,7 +92,6 @@ extern struct kmem_cache *key_jar;
- extern struct rb_root key_serial_tree;
- extern spinlock_t key_serial_lock;
- extern struct mutex key_construction_mutex;
--extern struct srcu_struct key_type_srcu;
- extern wait_queue_head_t request_key_conswq;
+ 		security_key_free(key);
  
- extern void key_set_index_key(struct keyring_index_key *index_key);
-@@ -181,12 +178,9 @@ extern void key_change_session_keyring(struct callback_head *twork);
- extern unsigned key_gc_delay;
- extern struct workqueue_struct *key_gc_wq;
- extern void keyring_gc(struct key *keyring, time64_t limit);
--extern void keyring_restriction_gc(struct key *keyring,
--				   struct key_type *dead_type);
- void key_set_expiry(struct key *key, time64_t expiry);
- extern void key_schedule_gc(time64_t gc_at);
- void key_schedule_gc_work(bool expired);
--extern void key_gc_keytype(struct key_type *ktype);
+@@ -200,10 +209,17 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
  
- extern int key_task_permission(const key_ref_t key_ref,
- 			       const struct cred *cred,
-@@ -243,9 +237,7 @@ static inline bool key_is_dead(const struct key *key, time64_t limit)
- 			return true;
+ 		memzero_explicit(key, sizeof(*key));
+ 		kmem_cache_free(key_jar, key);
+-		if (restrict_type)
++
++		/* Keep types mapped across free_module()'s synchronize_rcu(). */
++		rcu_read_lock();
++		if (restrict_type) {
++			module_put(restrict_owner);
+ 			atomic_dec_return_release(&restrict_type->nr_keys);
++		}
++		module_put(owner);
+ 		atomic_dec_return_release(&type->nr_keys);
+ 		atomic_dec_return_release(&type->gc_pending);
++		rcu_read_unlock();
  	}
- 
--	return
--		key->flags & ((1 << KEY_FLAG_DEAD) |
--			      (1 << KEY_FLAG_INVALIDATED)) ||
-+	return (key->flags & (1 << KEY_FLAG_INVALIDATED)) ||
- 		key->domain_tag->removed;
  }
  
+@@ -563,6 +579,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	kdebug("destroy key %d", key->serial);
+ 	down_write(&key->sem);
+ 	atomic_inc(&key_type_dead.nr_keys);
++	module_put(key_gc_dead_keytype->owner);
+ 	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
+ 	key->type = &key_type_dead;
+ 	if (key_gc_dead_keytype->destroy)
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 1e2a96c3fcf6..5d0131f7b9a2 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -12,6 +12,7 @@
+ #include <linux/wait_bit.h>
+ #include <linux/cred.h>
+ #include <linux/key-type.h>
++#include <linux/module.h>
+ #include <linux/task_work.h>
+ #include <linux/keyctl.h>
+ #include <linux/refcount.h>
+@@ -100,6 +101,13 @@ extern void key_set_index_key(struct keyring_index_key *index_key);
+ extern struct key_type *key_type_lookup(const char *type);
+ extern void key_type_put(struct key_type *ktype);
+ 
++static inline bool key_type_try_get(struct key_type *type)
++{
++	struct module *owner = type->owner;
++
++	return !owner || (!module_is_coming(owner) && try_module_get(owner));
++}
++
+ extern int __key_link_lock(struct key *keyring,
+ 			   const struct keyring_index_key *index_key);
+ extern int __key_move_lock(struct key *l_keyring, struct key *u_keyring,
 diff --git a/security/keys/key.c b/security/keys/key.c
-index 53a7003f3a92..a8877745ab5e 100644
+index 94cc041f509a..53a7003f3a92 100644
 --- a/security/keys/key.c
 +++ b/security/keys/key.c
-@@ -446,10 +446,7 @@ static void mark_key_instantiated(struct key *key, int reject_error)
+@@ -7,6 +7,7 @@
  
- /*
-  * Instantiate a key and link it into the target keyring atomically.  Must be
-- * called with the target keyring's semaphore writelocked.  The caller must
-- * hold key_type_srcu (after checking !KEY_FLAG_DEAD) or key_types_sem for
-- * reading via key_type_lookup(), so the type cannot be retyped to
-- * key_type_dead or its module unloaded while its methods run.
-+ * called with the target keyring's semaphore writelocked.
-  */
- static int __key_instantiate_and_link(struct key *key,
- 				      struct key_preparsed_payload *prep,
-@@ -523,9 +520,8 @@ static int __key_instantiate_and_link(struct key *key,
-  *
-  * If successful, 0 is returned, the authorisation token is revoked and anyone
-  * waiting for the key is woken up.  If the key was already instantiated,
-- * -EBUSY will be returned.  If the key's type has been removed, -EKEYREVOKED
-- * will be returned.  If the key type does not provide an instantiate method,
-- * -EOPNOTSUPP will be returned.
-+ * -EBUSY will be returned.  If the key type does not provide an instantiate
-+ * method, -EOPNOTSUPP will be returned.
-  */
- int key_instantiate_and_link(struct key *key,
- 			     const void *data,
-@@ -535,25 +531,10 @@ int key_instantiate_and_link(struct key *key,
- {
- 	struct key_preparsed_payload prep;
- 	struct keyring_edit edit = {};
--	int ret, srcu_idx;
--
--	/*
--	 * Hold key_type_srcu across key->type accesses and linking into
--	 * @keyring.  Pass 1 of key_garbage_collector() sets KEY_FLAG_DEAD
--	 * and runs synchronize_srcu(&key_type_srcu) before pass 2 unlinks
--	 * dead keys and pass 3 retypes them to key_type_dead.
--	 */
--	srcu_idx = srcu_read_lock(&key_type_srcu);
--
--	if (test_bit(KEY_FLAG_DEAD, &key->flags)) {
--		ret = -EKEYREVOKED;
--		goto out;
--	}
-+	int ret;
+ #include <linux/export.h>
+ #include <linux/init.h>
++#include <linux/module.h>
+ #include <linux/poison.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+@@ -234,21 +235,32 @@ struct key *key_alloc(struct key_type *type, const char *desc,
  
--	if (!key->type->instantiate) {
--		ret = -EOPNOTSUPP;
--		goto out;
--	}
-+	if (!key->type->instantiate)
-+		return -EOPNOTSUPP;
+ 	key = ERR_PTR(-EINVAL);
+ 	if (!desc || !*desc)
+-		goto error;
++		goto out;
+ 	if (restrict_link && type != &key_type_keyring)
+-		goto error;
++		goto out;
++
++	if (!key_type_try_get(type)) {
++		key = ERR_PTR(-ENODEV);
++		goto out;
++	}
++
++	if (restrict_link && restrict_link->keytype &&
++	    !key_type_try_get(restrict_link->keytype)) {
++		key = ERR_PTR(-ENODEV);
++		goto out_put_module;
++	}
  
- 	memset(&prep, 0, sizeof(prep));
- 	prep.orig_description = key->description;
-@@ -564,17 +545,17 @@ int key_instantiate_and_link(struct key *key,
- 	if (key->type->preparse) {
- 		ret = key->type->preparse(&prep);
- 		if (ret < 0)
--			goto out_free_preparse;
-+			goto error;
- 	}
- 
- 	if (keyring) {
- 		ret = __key_link_lock(keyring, &key->index_key);
- 		if (ret < 0)
--			goto out_free_preparse;
-+			goto error;
- 
- 		ret = __key_link_begin(keyring, &key->index_key, &edit);
- 		if (ret < 0)
--			goto out_link_end;
-+			goto error_link_end;
- 
- 		if (keyring->restrict_link && keyring->restrict_link->check) {
- 			struct key_restriction *keyres = keyring->restrict_link;
-@@ -582,22 +563,19 @@ int key_instantiate_and_link(struct key *key,
- 			ret = keyres->check(keyring, key->type, &prep.payload,
- 					    keyres->key);
- 			if (ret < 0)
--				goto out_link_end;
-+				goto error_link_end;
+ 	if (type->vet_description) {
+ 		ret = type->vet_description(desc);
+ 		if (ret < 0) {
+ 			key = ERR_PTR(ret);
+-			goto error;
++			goto out_put_restrict_module;
  		}
  	}
  
- 	ret = __key_instantiate_and_link(key, &prep, keyring, authkey, &edit);
+ 	desclen = strlen(desc);
+ 	if (desclen >= KEY_MAX_DESC_SIZE)
+-		goto error;
++		goto out_put_restrict_module;
+ 	quotalen = desclen + 1 + type->def_datalen;
  
--out_link_end:
-+error_link_end:
- 	if (keyring)
- 		__key_link_end(keyring, &key->index_key, &edit);
- 
--out_free_preparse:
-+error:
- 	if (key->type->preparse)
- 		key->type->free_preparse(&prep);
+ 	/* get hold of the key tracking for this user */
+@@ -328,8 +340,6 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	if (restrict_link && restrict_link->keytype)
+ 		atomic_inc(&restrict_link->keytype->nr_keys);
+ 	key_alloc_serial(key);
 -
--out:
--	srcu_read_unlock(&key_type_srcu, srcu_idx);
+-error:
+ 	return key;
+ 
+ security_error:
+@@ -343,7 +353,7 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	}
+ 	key_user_put(user);
+ 	key = ERR_PTR(ret);
+-	goto error;
++	goto out_put_restrict_module;
+ 
+ no_memory_3:
+ 	kmem_cache_free(key_jar, key);
+@@ -357,13 +367,22 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	key_user_put(user);
+ no_memory_1:
+ 	key = ERR_PTR(-ENOMEM);
+-	goto error;
++	goto out_put_restrict_module;
+ 
+ no_quota:
+ 	spin_unlock_irqrestore(&user->lock, irqflags);
+ 	key_user_put(user);
+ 	key = ERR_PTR(-EDQUOT);
+-	goto error;
++
++out_put_restrict_module:
++	if (restrict_link && restrict_link->keytype)
++		module_put(restrict_link->keytype->owner);
++
++out_put_module:
++	module_put(type->owner);
++
++out:
++	return key;
+ }
+ EXPORT_SYMBOL(key_alloc);
+ 
+@@ -809,8 +828,11 @@ struct key_type *key_type_lookup(const char *type)
+ 	/* look up the key type to see if it's one of the registered kernel
+ 	 * types */
+ 	list_for_each_entry(ktype, &key_types_list, link) {
+-		if (strcmp(ktype->name, type) == 0)
++		if (strcmp(ktype->name, type) == 0) {
++			if (ktype->owner && module_is_coming(ktype->owner))
++				break;
+ 			goto found_kernel_type;
++		}
+ 	}
+ 
+ 	up_read(&key_types_sem);
+@@ -1309,20 +1331,19 @@ int generic_key_instantiate(struct key *key, struct key_preparsed_payload *prep)
+ EXPORT_SYMBOL(generic_key_instantiate);
+ 
+ /**
+- * register_key_type - Register a type of key.
++ * __register_key_type - Register a type of key.
+  * @ktype: The new key type.
++ * @owner: Module owning the key type.
+  *
+  * Register a new key type.
+  *
+  * Returns 0 on success or -EEXIST if a type of this name already exists.
+  */
+-int register_key_type(struct key_type *ktype)
++int __register_key_type(struct key_type *ktype, struct module *owner)
+ {
+ 	struct key_type *p;
+ 	int ret;
+ 
+-	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
+-
+ 	ret = -EEXIST;
+ 	down_write(&key_types_sem);
+ 
+@@ -1332,6 +1353,9 @@ int register_key_type(struct key_type *ktype)
+ 			goto out;
+ 	}
+ 
++	memset(&ktype->lock_class, 0, sizeof(ktype->lock_class));
++	ktype->owner = owner;
++
+ 	/* store the type */
+ 	list_add(&ktype->link, &key_types_list);
+ 
+@@ -1342,7 +1366,7 @@ int register_key_type(struct key_type *ktype)
+ 	up_write(&key_types_sem);
  	return ret;
  }
+-EXPORT_SYMBOL(register_key_type);
++EXPORT_SYMBOL(__register_key_type);
  
-@@ -622,10 +600,7 @@ EXPORT_SYMBOL(key_instantiate_and_link);
-  *
-  * If successful, 0 is returned, the authorisation token is revoked and anyone
-  * waiting for the key is woken up.  If the key was already instantiated,
-- * -EBUSY will be returned.  If the key's type has been removed, the key is
-- * left uninstantiated, the authorisation token is revoked, anyone waiting
-- * for the key is woken up, and -EKEYREVOKED is returned if @keyring was
-- * given.
-+ * -EBUSY will be returned.
-  */
- int key_reject_and_link(struct key *key,
- 			unsigned timeout,
-@@ -634,8 +609,7 @@ int key_reject_and_link(struct key *key,
- 			struct key *authkey)
- {
- 	struct keyring_edit edit = {};
--	int ret, awaken, link_ret = 0, srcu_idx;
--	bool dead;
-+	int ret, awaken, link_ret = 0;
- 
- 	key_check(key);
- 	key_check(keyring);
-@@ -643,88 +617,51 @@ int key_reject_and_link(struct key *key,
- 	awaken = 0;
- 	ret = -EBUSY;
- 
--	/*
--	 * Hold key_type_srcu across linking into @keyring and
--	 * key_set_expiry() (which reads key->type->flags).  If the key is
--	 * already marked dead, skip linking, key->sem, and negative
--	 * instantiation so wait_for_key_construction() wakes up and returns
--	 * -EKEYREVOKED via key_validate().
--	 */
--	srcu_idx = srcu_read_lock(&key_type_srcu);
--	dead = test_bit(KEY_FLAG_DEAD, &key->flags);
--
- 	if (keyring) {
--		if (dead) {
--			link_ret = -EKEYREVOKED;
--		} else {
--			link_ret = __key_link_lock(keyring, &key->index_key);
--			if (link_ret == 0) {
--				/*
--				 * Check the restriction under the keyring
--				 * semaphore. keyring_restrict() installs it
--				 * while holding the semaphore, so testing it
--				 * beforehand races with a concurrent
--				 * restriction install.
--				 */
--				if (keyring->restrict_link) {
--					__key_link_end(keyring, &key->index_key,
--						       &edit);
--					ret = -EPERM;
--					goto out;
--				}
--				link_ret = __key_link_begin(keyring,
--							    &key->index_key,
--							    &edit);
--				if (link_ret < 0)
--					__key_link_end(keyring, &key->index_key,
--						       &edit);
-+		link_ret = __key_link_lock(keyring, &key->index_key);
-+		if (link_ret == 0) {
-+			/*
-+			 * Check the restriction under the keyring semaphore.
-+			 * keyring_restrict() installs it while holding the
-+			 * semaphore, so testing it beforehand races with a
-+			 * concurrent restriction install.
-+			 */
-+			if (keyring->restrict_link) {
-+				__key_link_end(keyring, &key->index_key, &edit);
-+				return -EPERM;
- 			}
-+			link_ret = __key_link_begin(keyring, &key->index_key, &edit);
-+			if (link_ret < 0)
-+				__key_link_end(keyring, &key->index_key, &edit);
- 		}
- 	}
- 
- 	mutex_lock(&key_construction_mutex);
-+	down_write_nested(&key->sem, 2);
- 
--	if (dead) {
--		if (key->state == KEY_IS_UNINSTANTIATED) {
--			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
--					       &key->flags))
--				awaken = 1;
--
--			ret = 0;
--
--			/* disable the authorisation key */
--			if (authkey)
--				key_invalidate(authkey);
--		}
--	} else {
--		down_write_nested(&key->sem, 2);
--
--		/* can't instantiate twice */
--		if (key->state == KEY_IS_UNINSTANTIATED) {
--			/* mark the key as being negatively instantiated */
--			atomic_inc(&key->user->nikeys);
--			mark_key_instantiated(key, -error);
--			notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
--			key_set_expiry(key, ktime_get_real_seconds() + timeout);
-+	/* can't instantiate twice */
-+	if (key->state == KEY_IS_UNINSTANTIATED) {
-+		/* mark the key as being negatively instantiated */
-+		atomic_inc(&key->user->nikeys);
-+		mark_key_instantiated(key, -error);
-+		notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
-+		key_set_expiry(key, ktime_get_real_seconds() + timeout);
- 
--			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
--					       &key->flags))
--				awaken = 1;
-+		if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT, &key->flags))
-+			awaken = 1;
- 
--			ret = 0;
-+		ret = 0;
- 
--			/* and link it into the destination keyring */
--			if (keyring && link_ret == 0)
--				__key_link(keyring, key, &edit);
-+		/* and link it into the destination keyring */
-+		if (keyring && link_ret == 0)
-+			__key_link(keyring, key, &edit);
- 
--			/* disable the authorisation key */
--			if (authkey)
--				key_invalidate(authkey);
--		}
--
--		up_write(&key->sem);
-+		/* disable the authorisation key */
-+		if (authkey)
-+			key_invalidate(authkey);
- 	}
- 
-+	up_write(&key->sem);
- 	mutex_unlock(&key_construction_mutex);
- 
- 	if (keyring && link_ret == 0)
-@@ -734,10 +671,7 @@ int key_reject_and_link(struct key *key,
- 	if (awaken)
- 		wake_up_bit(&key->flags, KEY_FLAG_USER_CONSTRUCT);
- 
--	ret = ret == 0 ? link_ret : ret;
--out:
--	srcu_read_unlock(&key_type_srcu, srcu_idx);
--	return ret;
-+	return ret == 0 ? link_ret : ret;
- }
- EXPORT_SYMBOL(key_reject_and_link);
- 
-@@ -1372,18 +1306,20 @@ EXPORT_SYMBOL(__register_key_type);
+ /**
   * unregister_key_type - Unregister a type of key.
-  * @ktype: The key type.
-  *
-- * Unregister a key type and mark all the extant keys of this type as dead.
-- * Those keys of this type are then destroyed to get rid of their payloads and
-- * they and their links will be garbage collected as soon as possible.
-+ * Unregister a key type.
-  */
- void unregister_key_type(struct key_type *ktype)
- {
- 	down_write(&key_types_sem);
- 	list_del_init(&ktype->link);
--	downgrade_write(&key_types_sem);
--	key_gc_keytype(ktype);
-+	up_write(&key_types_sem);
-+
-+	if (atomic_read_acquire(&ktype->nr_keys)) {
-+		key_gc_flush(ktype);
-+		synchronize_rcu();
-+		WARN_ON_ONCE(atomic_read(&ktype->nr_keys));
-+	}
- 	pr_notice("Key type %s unregistered\n", ktype->name);
--	up_read(&key_types_sem);
- }
- EXPORT_SYMBOL(unregister_key_type);
- 
-@@ -1402,7 +1338,6 @@ void __init key_init(void)
- 
- 	/* add the special key types */
- 	list_add_tail(&key_type_keyring.link, &key_types_list);
--	list_add_tail(&key_type_dead.link, &key_types_list);
- 	list_add_tail(&key_type_user.link, &key_types_list);
- 	list_add_tail(&key_type_logon.link, &key_types_list);
- 
 diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 2217e415e378..4499d93c25b2 100644
+index 519666e009d5..2217e415e378 100644
 --- a/security/keys/keyring.c
 +++ b/security/keys/keyring.c
-@@ -1701,56 +1701,3 @@ void keyring_gc(struct key *keyring, time64_t limit)
- 	key_put(keyring);
- 	kleave(" [gc]");
- }
--
--/*
-- * Garbage collect restriction pointers from a keyring.
-- *
-- * Keyring restrictions are associated with a key type, and must be cleaned
-- * up if the key type is unregistered. The restriction is altered to always
-- * reject additional keys so a keyring cannot be opened up by unregistering
-- * a key type.
-- *
-- * Not called with any keyring locks held. The keyring's key struct will not
-- * be deallocated under us as only our caller may deallocate it.
-- *
-- * The caller is required to hold key_types_sem and dead_type->sem. This is
-- * fulfilled by key_gc_keytype() holding the locks on behalf of
-- * key_garbage_collector(), which it invokes on a workqueue.
-- */
--void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
--{
--	struct key_restriction *keyres;
--
--	kenter("%x{%s}", keyring->serial, keyring->description ?: "");
--
--	/*
--	 * keyring->restrict_link is only assigned at key allocation time
--	 * or with the key type locked, so the only values that could be
--	 * concurrently assigned to keyring->restrict_link are for key
--	 * types other than dead_type. Given this, it's ok to check
--	 * the key type before acquiring keyring->sem.
--	 */
--	if (!dead_type || !keyring->restrict_link ||
--	    keyring->restrict_link->keytype != dead_type) {
--		kleave(" [no restriction gc]");
--		return;
--	}
--
--	/* Lock the keyring to ensure that a link is not in progress */
--	down_write(&keyring->sem);
--
--	keyres = keyring->restrict_link;
--	if (keyres->keytype == dead_type) {
--		keyres->check = restrict_link_reject;
--
--		key_put(keyres->key);
--		keyres->key = NULL;
--		module_put(dead_type->owner);
--		atomic_dec_return_release(&dead_type->nr_keys);
--		keyres->keytype = NULL;
--	}
--
--	up_write(&keyring->sem);
--
--	kleave(" [restriction gc]");
--}
-diff --git a/security/keys/permission.c b/security/keys/permission.c
-index 4a61f804e80f..ba29f9b60477 100644
---- a/security/keys/permission.c
-+++ b/security/keys/permission.c
-@@ -96,8 +96,8 @@ EXPORT_SYMBOL(key_task_permission);
-  * @key: The key to be validated.
-  *
-  * Check that a key is valid, returning 0 if the key is okay, -ENOKEY if the
-- * key is invalidated, -EKEYREVOKED if the key's type has been removed or if
-- * the key has been revoked or -EKEYEXPIRED if the key has expired.
-+ * key is invalidated, -EKEYREVOKED if the key has been revoked or
-+ * -EKEYEXPIRED if the key has expired.
-  */
- int key_validate(const struct key *key)
- {
-@@ -108,8 +108,7 @@ int key_validate(const struct key *key)
- 		return -ENOKEY;
+@@ -7,6 +7,7 @@
  
- 	/* check it's still accessible */
--	if (flags & ((1 << KEY_FLAG_REVOKED) |
--		     (1 << KEY_FLAG_DEAD)))
-+	if (flags & (1 << KEY_FLAG_REVOKED))
- 		return -EKEYREVOKED;
+ #include <linux/export.h>
+ #include <linux/init.h>
++#include <linux/module.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/security.h>
+@@ -493,8 +494,12 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
+ 	if (!IS_ERR(keyring)) {
+ 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
+ 		if (ret < 0) {
+-			if (restrict_link && restrict_link->keytype)
++			if (restrict_link && restrict_link->keytype) {
++				rcu_read_lock();
++				module_put(restrict_link->keytype->owner);
+ 				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
++				rcu_read_unlock();
++			}
+ 			keyring->restrict_link = NULL;
+ 			key_put(keyring);
+ 			keyring = ERR_PTR(ret);
+@@ -923,7 +928,7 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
  
- 	/* check it hasn't expired */
-diff --git a/security/keys/proc.c b/security/keys/proc.c
-index aea06a74d0fe..ce5325daaa4e 100644
---- a/security/keys/proc.c
-+++ b/security/keys/proc.c
-@@ -227,7 +227,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 		   key->serial,
- 		   state != KEY_IS_UNINSTANTIATED ? 'I' : '-',
- 		   showflag(flags, 'R', KEY_FLAG_REVOKED),
--		   showflag(flags, 'D', KEY_FLAG_DEAD),
-+		   '-',
- 		   showflag(flags, 'Q', KEY_FLAG_IN_QUOTA),
- 		   showflag(flags, 'U', KEY_FLAG_USER_CONSTRUCT),
- 		   state < 0 ? 'N' : '-',
+ 		if (!restrict_type->lookup_restriction) {
+ 			ret = -ENOENT;
+-			goto error;
++			goto out;
+ 		}
+ 
+ 		restrict_link = restrict_type->lookup_restriction(restriction);
+@@ -931,7 +936,13 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 
+ 	if (IS_ERR(restrict_link)) {
+ 		ret = PTR_ERR(restrict_link);
+-		goto error;
++		goto out;
++	}
++
++	if (restrict_link && restrict_link->keytype &&
++	    !key_type_try_get(restrict_link->keytype)) {
++		ret = -ENODEV;
++		goto out_free_restriction;
+ 	}
+ 
+ 	down_write(&keyring->sem);
+@@ -951,12 +962,21 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 	up_write(&keyring_serialise_restrict_sem);
+ 	up_write(&keyring->sem);
+ 
+-	if (ret < 0) {
++	if (ret < 0)
++		goto out_put_module;
++
++	goto out;
++
++out_put_module:
++	if (restrict_link && restrict_link->keytype)
++		module_put(restrict_link->keytype->owner);
++
++out_free_restriction:
++	if (restrict_link)
+ 		key_put(restrict_link->key);
+-		kfree(restrict_link);
+-	}
++	kfree(restrict_link);
+ 
+-error:
++out:
+ 	if (restrict_type)
+ 		key_type_put(restrict_type);
+ 
+@@ -1725,6 +1745,7 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
+ 
+ 		key_put(keyres->key);
+ 		keyres->key = NULL;
++		module_put(dead_type->owner);
+ 		atomic_dec_return_release(&dead_type->nr_keys);
+ 		keyres->keytype = NULL;
+ 	}
 -- 
 2.47.3
 
