@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726025;
-	b=ybXfgx4NvHQvRLyUHA5pzs+RTwT7ynJfZAos3vKHkredMrKWh32hCcXQTY2M/qG+RnO4
-	 tmRTxcwfiShwAtTG4E29Rtebz+6eZ0RWzSpvdCk9A9L62afhQpd6uu0p1utP+3LGFqoUP
-	 Dq9zUbVemOYr1iZVzuOqS2CraCDjLIO6lYzZYVAHldaT7ip5V6P/Qaocbsivcntgx0B7j
-	 Ahk9Ckip3BgbFa/zbedtqcoxvT3ays5s+E+EO74H51SfvPNtHZhBr1z3TZR+lQluTWGv9
-	 Zusqy0KTxIgaHNzjy8au8sSud4zcvF48Kzcl6weg33RlL3KgUYOcfVjfQnv4aH74aIQ==
+	t=1797756171;
+	b=dBZjwTn3gWkB74jYPKvQ7EMx44n2yum/baprKbYJkCnrcnyJ8UtB1GPqNg+K2chFUulM
+	 s6OGauKkOT/9d51KYDhNucpVfOZkLCbgemp1cbBTl2gYOpaqpxhqsFA2VVQ5OkG/RhE7/
+	 9nHjWFAZIY/Xe8O2qJ3jDkus+IInt9A3Je/2yrictMMnDhRk/Uadi//FnHySXLmTkm30L
+	 fyNfVJyFM/2P8BdRtwUlge9qLWS+5FD5JJL8eTyyCr6zJXDk3Y4SJ1BWCW0a3VH19f/DB
+	 pRjZyO/xpBvvtigYzCDOlo/MXrhpUHq0yjLGZNj/SJngwz0xA1om0P6mG/U9FNMp56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726025;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bx7Sb7YfmgfekICwrIJSsGz7yx5i+Ike7W34YbgQ2G8=;
-	b=WBSWD9oWVoQt8Z4gtkfSsAj5Yv6gxXX9SVbM6W9VTpDoVmWMJ5clIoV7bAe1LKsBz/Jj
-	 RQp6H6jpX+xUuQsgpy8jgEs4ykedH547HalupcQwaOiBdQptqozNhw2bGXKRBHAlxb+n4
-	 ygTDaen2G87Wj0Fd6I4/hbCLhbzupc7lNcdsW200t3Nav7uIWbBURZpMXMjMoFju/50NC
-	 OpC3OnRLgvm0VADtX14bTco2RiiydbCX+hB1I4in2P2eK+fA5HQ3CsLyeSVq3X74ntLw/
-	 M/VQkU7IEjwGgjOEb2Pori16RRP8QLG5bbuVyebz2tiygIaDwVbISyBI8biuhrfs7mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756171;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fr8TbAhyXPlSVxr5Luzy0X0C4G7cTDRyux7Za3dU/8I=;
+	b=xiZED/2GpcVkD3OtehE4NAK17xTjH3ryqvlWvGIYXEbyRzowcUa0V5NTo1Kf9XJD0gi8
+	 RoUF6fbI/7xV4dXc+Vf8Tx7/1qCiF81oZ9EvzL8gxn//4De+6tojUr7KSaJCKjxvZtHEI
+	 K4tWX08zKBtL+NhLt2U25rWQQ+UTFVWLPcMKgadtB2DJXB7HyvfiqbGY2qVR+FdX9vecf
+	 PAnikMIaTnvQ53K/bn10abF+sSl0aId5OBcW+zH3PWXUUcePL9tpmz6LM0OkbMGHSRvYT
+	 zw/Qd/CDnw9rGYU5IHKVF+oKRVFG5cgq4vvLsv4x8obpLEEOOnmkc9BC8c3/gUCInPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnQ32+2F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lRl+K9hx;
+	arc=none smtp.remote-ip=91.218.175.162
+Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6FB606A32F
-	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 00:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CAB606A31A
+	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 08:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnQ32+2F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D6C1F000DA
-	for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 00:20:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797726025;
-	bh=bx7Sb7YfmgfekICwrIJSsGz7yx5i+Ike7W34YbgQ2G8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GnQ32+2FNkh5RkhyTRbW9as1Vo12uAqdmMk3NN0RNHWSPJEKoPxp5BE/3ZlVKdVAk
-	 kRctbXlZZvzrmjhezEvNFD0H42MQoTzcE55KIaYeWYhmYGsSQVF8yEfWTKwdIY8Grq
-	 ZYPZaXlcPk9MqHyZ4xLxYhX40B074GEAQuUq2wqA6GOjduLfWc5ruAIkbuRidL0vgl
-	 gRaLjGhVjM5Nv9WMX+tTLt5Su5ejsWqsuler4UBrkRr6f3T9cZbF8vMkeFgMMz/mJy
-	 R/cI/12L5tsek8Jway1p09ugytQ3ECPLNbexatrNWzk+qZtOLJJ3mezbHQp07N8UFx
-	 6Y8FaFWlPBy0w==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55e785b41fso455571766b.2
-        for <linux-cifs@vger.kernel.org>; Sat, 19 Dec 2026 16:20:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFKhx7LyErIk10k3Q0iGwE1Gz4RACwsGiQPQ7bGIEgfMoTyml1ExTlBU8XYlSgzZEbMy7lWUh5PxA4q@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYGZK3UfDa2WNlUa7mnCtr3b/LuxG8+HVkmkHpjC3jR339H8Wj
-	g74is7VEuPT9xzci5ReE+TxzxJl0FOVmvL0xmDKu9z7qPAK+nR8MxsEcctNLwh+YPR+KGuJy4e0
-	wpyG8K0U1Jf7yGOk/7IxjVvl6JMif/HI=
-X-Received: by 2002:a17:907:3d56:b0:c3f:d8f2:f08e with SMTP id
- a640c23a62f3a-c599c6e204dmr129672866b.44.1797726024358; Sat, 19 Dec 2026
- 16:20:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=lRl+K9hx
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Y8l7Gz3zNlwQIOpnBeJC6/OCfWM2smt5HheLWJjlB5k=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797756167; v=1; x=1798360967;
+ b=lRl+K9hxzU555YIBnD1lUyJ/8mzcIKgVhQCfd8HHNcGqOHaoTpVZZkNtVd/G0FABtt9Le1kA
+ JxZ4RQ71YlTeOiDt5x4qrH/5N5EQChv9DLjXawSlYZRHyC7MqQ0nUITr2+hYzQGZSjVVLut0qjo
+ Eg2oJX77/2lbzjXLHzg80MG4/17ijw+pUL+OQPUl2sTRNpFeEXzYlOnKmOcha8/+UlfmIq8oDE7
+ 7wu8wdPPO33s0XtL6EQcnkldmU8InHNtE+9NZShFtpOzOMt6KtHsZGgv5SxE2Pm8GSGN2zLrelH
+ 6+XGKgC7pK50cq6Cxcts7IXOvRwH/cT5qtQS1uqwIxZLA==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e89e38f0f63809a1;
+	Sun, 20 Dec 2026 08:42:47 +0000
+X-Mizu-Trace-ID: e89e38f0f63809a1
+X-Migadu-Flow: FLOW_OUT
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+To: linkinjeon@kernel.org,
+	pc@manguebit.org,
+	ronniesahlberg@gmail.com,
+	sprasad@microsoft.com,
+	tom@talpey.com,
+	bharathsm@microsoft.com,
+	metze@samba.org,
+	chenxiaosong@chenxiaosong.com
+Cc: linux-cifs@vger.kernel.org,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>
+Subject: [RFC PATCH v2 0/2] smb/client: fix tcon lifetime and speed up cached readdir
+Date: Sun, 20 Dec 2026 08:42:39 +0000
+Message-ID: <20261220084241.817091-1-chenxiaosong@chenxiaosong.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,45 +72,24 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219235044.3709461-1-sashal@kernel.org>
-In-Reply-To: <20261219235044.3709461-1-sashal@kernel.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 20 Dec 2026 09:20:10 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8LCgVVrPMP-=xEqG1+TmDzALOU=NAfxxv--jSBh3JKbA@mail.gmail.com>
-X-Gm-Features: Aa3M54pOylpYu_Sjblorn9txkujlEh9PHiwmHkkhH8mdGpQw4Anfwh2G9cAUOtE
-Message-ID: <CAKYAXd8LCgVVrPMP-=xEqG1+TmDzALOU=NAfxxv--jSBh3JKbA@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: use WRITE_ONCE() for the remaining sess->state stores
-To: Sasha Levin <sashal@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 8:50=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
-te:
->
-> smb2_session_logoff(), the error path of smb2_sess_setup() and
-> destroy_previous_session() store SMB2_SESSION_EXPIRED to sess->state with
-> plain stores. The procfs files read it with READ_ONCE():
-> show_proc_session() reads it without a lock, and show_proc_sessions()
-> holds none of the locks taken at the logoff and session setup stores. The
-> other writers of a published session already use WRITE_ONCE(), cmpxchg()
-> or smp_store_release(). KCSAN with KCSAN_ASSUME_PLAIN_WRITES_ATOMIC and
-> KCSAN_REPORT_VALUE_CHANGE_ONLY off reports show_proc_sessions() racing
-> smb2_session_logoff() and smb2_sess_setup():
->
->   read (marked) to 0xff364fa6ca1e683c of 4 bytes by task 520 on cpu 5:
->    show_proc_sessions+0x201/0x2d0 [ksmbd]
->    seq_read_iter+0x187/0x410
->
->   write to 0xff364fa6ca1e683c of 4 bytes by task 93 on cpu 0:
->    smb2_session_logoff+0x44e/0x530 [ksmbd]
->    handle_ksmbd_work+0x66a/0xc20 [ksmbd]
->
-> Use WRITE_ONCE() for the three stores.
->
-> Found while reviewing a fix for a report from slockdep.
->
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-Applied it to #ksmbd-for-next.
-Thanks!
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+
+RFCv1 -> RFCv2:
+  - Patch #01: split the tlink lifetime fix into a separate patch.
+  - Patch #02: replace the shared resume pointer with a read-only sparse index to avoid interference between readers at different directory offsets.
+RFCv1: https://lore.kernel.org/linux-cifs/20261219174903.707986-1-chenxiaosong@chenxiaosong.com/
+
+ChenXiaoSong (2):
+  smb/client: keep the tcon alive in cifs_readdir()
+  smb/client: resume cached directory scans without serializing readers
+
+ fs/smb/client/cached_dir.c |   4 +-
+ fs/smb/client/cached_dir.h |   1 +
+ fs/smb/client/readdir.c    | 110 ++++++++++++++++++++++++++++++-------
+ 3 files changed, 93 insertions(+), 22 deletions(-)
+
+-- 
+2.56.1
+
