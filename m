@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874751;
-	b=Hz4wOBNVOhCbnabUQ01w2WXwUi6WBD2soL4pgW3HQkmFBX5a4bdGi0ahFGYcZNle681z
-	 iybkV6L1N28edkT9AvgySqdVAPIqaFtVHa5lqn+m8KrXDqZMr5cfcvhB7HO2OKl/AiyQ0
-	 7idrWh7wtgXDdE3QzSttOc/BZAHAvDmlGDunngxuikPbDIzHVoweAWbyWbBYI9lLsnM+J
-	 KLBvbsUVyjJBw19LYGsSMKcIdChSWyT+KaVmKurCNvqUXyISoqIVl4o8hMAL+ZQESftzD
-	 EIln4B+AsR3AIc5I6rRoBL2ew+/vzQLLHQPSxO0RnJzXc5JUdLvAUpuO02EkZCsYIpQ==
+	t=1797874851;
+	b=1++zoa6Hcv7FbxMIe/ITqBNQ1VBUI05F+24BDGlilR/rUocm5/q6Tpw2iG0MRp30Xmd8
+	 ryyrgSZ/QrS/+AmjirUjoL+Y98H54qjgHlH1iYEWZVFZY96xav+EiKUlvJxoF0G8p8G/5
+	 /pTbqZZb+vJ00K2n8HKdkSFnlcVLB0SXb8t53N7xWCPPk5WHe2ZtUMYbh4UjoQPKk6nbM
+	 x5/8fBe/tm3QHxidGSMFYZex3tc3LtuqZ44U126CT/am0Yjs48ttF9nGaqpQZnd8ESxgD
+	 dawFBMQSe66N5sBISQtY45yB6HF0bpQzTL7vcmy9LW5v5tj3aDMERdwolrX3g26RmSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BLLhNZrdU23ZBCZdgoWVOIElrv5wl4IOk3ZRrseUZwo=;
-	b=D5Poc0negHM1GqXsoc9PJLJvUvplt+LVw5d3Y0Cdj6tR9sk71eXRVmwrqEryquO5zOPC
-	 nDyDZmI5JYfOx1iBajVTd7z7iFj7fcF/BW+C6MrZUt5Q/Zr2eRV6g+ARx6HX1RQBFGeRO
-	 CstCNvRbz+R5Bjc81+3mil2Q9Lnw4kneoo2Ftv8wxjmW7vUrcElkzbI0+KVnyJ6lb1OfB
-	 50Y9/7cpIog6CqHJG+6OITDrMi8ODUW5JFVrWMg2bQE1lq0FvRlPm3H/xV/bPKmbA3zFR
-	 +EiDKxhAxLVxcmS4vuhgDaGYSUA9hE/aNyQOTk/facchMPx5YqTDwMIDUlG1/gXjCTA==
+	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
+	b=KTr6epGEnM1MEEqvpmuVSbHizyoA9zPRCs6fpyQoQlPSdydaxqAJ4yt29Ja9aietVt/h
+	 /bDAf7w70l/G2q7jByBAxqY7NbAfD/4LptDdFue/nn5qNDXJaRYT5+iKF92uAcG962FU2
+	 UMrh8TWsZJD/QVkd8hMKNbjkZaQKGQ2IRf8sWM8WOfGoUk77cXuDJox9Mf4yhWYaAu9dV
+	 YvCIvkJXitCKBQXpBUGlRpz+eI0E4KCTHijRAkMGls/th6kp6jg3DBAENQ/Z5yqNOH5bS
+	 znUDOx/q20DY0FNu7xvojEG5L7XTpH3hnnsaECdyOwFPZ0RyzksdnIhIetQwLhF/08g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWUBiXAc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16528614492E;
-	Mon, 21 Dec 2026 17:39:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F5F60BE728;
+	Mon, 21 Dec 2026 17:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWUBiXAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36DB1F008B3;
-	Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CE41F000DB;
+	Mon, 21 Dec 2026 17:40:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874750;
-	bh=BLLhNZrdU23ZBCZdgoWVOIElrv5wl4IOk3ZRrseUZwo=;
+	s=k20260515; t=1797874851;
+	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FWUBiXAc8N80Zzio687btARGtIWyMM1Ybps2QnbaGD13v6APUKv+JGKA4ptrv6/hr
-	 RXaPtftt0VAqjhUzJ1Hr6Y1y42PL3IFzZnIzC7lG/50DkpsYFjSS58pJo4Sh6ljXQd
-	 QzkJmqtWALwHh/mcpWpKYTPGF4KK8LsRlqeQguQVZreConxH7Oqd/rL2QQTEdUyy1w
-	 YfTcrHfMOLwTcPlLACGhCNYPUlSvZ7ercoG0MZJGUgWLHbRb20VjOGZ7VvOoRdyOh+
-	 YazVKbugmE/sEAD9vFz0Bodsw6tkWqQsf0k9e+Eizrw1ewG1t2tRJQ+AIeeO+LKKIU
-	 SZ02mDOiQxJ9Q==
+	b=H9ovc64kvun9CvKz74GkcuRzQDrMpQSdZtIKQF1chSmZbz0/z6cB4+gIkn5SQzk8d
+	 mU6sq5O9IGUnazmZ1ou+3S9qvMu5yh456QdYouviMcE5fnXNbPJzNwo4VgL63VEtrl
+	 T6Yc/iaeyW9yXQQ9PRaUTMZrJBqs5/3s5uD+gqKj47BfbfDIrMt1m04yS0ECt+kaXe
+	 UGfz57mUe0ex4iyeS8eCoEt3fKNUj5PG3nkcHyxSY8oXtJpp8u9TWY2yY2Q/2mMMkA
+	 UE+9CFo9Or1L8GprRMxl9OC3KQazDJu0bbPW1doMDj22pvQfjXTlFP2faiyYJfAc/z
+	 9s61iZ+vPEZ8g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Christian Brauner <brauner@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Oleg Nesterov <oleg@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	sfrench@samba.org,
 	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: use requested mode in POSIX creates
-Date: Mon, 21 Dec 2026 12:02:35 -0500
-Message-ID: <20261221171316.1184659-840-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb: prevent TIF_NOTIFY_SIGNAL from interrupting
+Date: Mon, 21 Dec 2026 12:03:33 -0500
+Message-ID: <20261221171316.1184659-898-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,243 +72,388 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 2cddef9fab171a76ab14dce7a05e95a9735213d6 ]
+[ Upstream commit d0ae35565f5d588b5912e0a5355ada4ca72d2c02 ]
 
-The share mode helpers treat a requested POSIX mode of zero as an
-unspecified mode, replacing it with the share's default permissions.
+smb blocks every signal during some sends:
 
-Use the requested mode, including zero, before applying the share masks
-and forced modes. Pass an explicit default-mode sentinel for non-POSIX
-creates to keep their existing mode selection.
+	sigfillset(&mask);
+	sigprocmask(SIG_BLOCK, &mask, &oldmask);
 
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+An incomplete or partial send would cause the connection to become out
+of sync. That in turn would cause the session to be torn down and
+reconnected.
+
+In commit 00be6f26a2a7 ("smb: client: transport: avoid reconnects
+triggered by pending task work") smb hand-rolled its own solution. Have
+it use the new no_notify_signal_save() critical section instead.
+
+This stops io_uring from cancelling a send in flight but that's just
+like it is today and it is bounded by sk_sndtimeo at around 15s.
+
+Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-4-6609e42b3157@kernel.org
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ksmbd: use requested mode in POSIX creates — backport analysis for
-v7.3.6
+The SMB send path in this 7.3.6 tree still aborts a blocking send when
+`TIF_NOTIFY_SIGNAL` is set. The new critical section stops that abort,
+and the helper it needs is already present.
 
-Upstream commit is 2cddef9fab171, merged in the v7.4 cycle. The local
-tree is v7.3.6. My recommendation is YES, with low confidence: the fix
-is small and correct, but the bug is mild, the trigger is uncommon, and
-I couldn't read the lore thread.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1**
+Record: [smb] [prevent] `TIF_NOTIFY_SIGNAL` from interrupting an SMB
+send that has already blocked every real signal.
 
-- **1.1** Subsystem is `ksmbd` (fs/smb/server). The verb is "use",
-  meaning "use the requested mode". Intent: stop treating a requested
-  POSIX mode of 0 as "unspecified".
-- **1.2** The only tag is the author's Signed-off-by: (Namjae Jeon, the
-  ksmbd maintainer). There is no Fixes:, Reported-by:, Link:, Reviewed-
-  by: or Tested-by:.
-- **1.3** The bug: when an SMB3.1.1 POSIX client asks to create a file
-  or directory with mode 0, ksmbd uses the share's default
-  `create_mask`/`directory_mask` instead. The new object ends up with
-  wider permissions than the client asked for. Non-POSIX creates are
-  meant to keep their current behavior.
-- **1.4** This is a semantic fix for a permission-widening bug, though
-  the message doesn't say "fix".
+**Step 1.2**
+Record: Link `https://patch.msgid.link/20260824-work-
+tif_notify_signal-v2-4-6609e42b3157@kernel.org` (series v2, patch 4/5).
+Acked-by Paulo Alcantara. Reviewed-by Oleg Nesterov. Signed-off-by
+Christian Brauner. No Fixes:, no Reported-by, no Tested-by, no Cc:
+stable on this patch. Sibling patches 1, 2, and 5 in the same series do
+carry Cc: stable. Absence of that tag is not treated as a reason to
+reject.
 
-## Phase 2: Diff
+**Step 1.3**
+Record: SMB fills the signal mask around `smb_send_kvec()` because a
+partial send desynchronizes the framing and the client tears the session
+down and reconnects. Commit `00be6f26a2a7` papered over
+`TIF_NOTIFY_SIGNAL` by retrying `-EINTR` when task work was pending.
+This patch replaces that with `no_notify_signal_save()`. The author says
+io_uring still cannot cancel the in-flight send, and the wait stays
+bounded by the socket send timeout (the in-tree comment says about 15s;
+this tree sets `sk_sndtimeo` to `5 * HZ`, and a blocking send retries 3
+times).
 
-- **2.1** 3 lines added and 3 removed across 2 files.
-  `share_config_create_mode()` and `share_config_directory_mode()` drop
-  `posix_mode ?: (umode_t)-1`. In `smb2_open()`, the `smb2_creat()` call
-  now passes `posix_ctxt ? posix_mode : (umode_t)-1`. It is a surgical
-  change.
-- **2.2** Before, mode 0 from either path became -1, so the share mask
-  decided the mode. After:
-  - POSIX creates use the requested mode, including 0, then the mask and
-    forced bits are applied.
-  - Non-POSIX creates pass -1. Since -1 & mask = mask, they behave
-    exactly as before.
-  - POSIX creates with a non-zero mode are unchanged.
-- **2.3** This is a logic fix: a "0 means unset" sentinel collides with
-  a valid POSIX mode value. The only behavior that changes is a POSIX
-  create context with Mode == 0.
-- **2.4** The fix is obviously correct. One narrow regression path,
-  covered in 5.4, comes from the Linux client sending Mode 0 when it
-  means "don't care".
+**Step 1.4**
+Record: Yes, this is a real fix written as a conversion. The hand-rolled
+retry does not stop `signal_pending()` inside the TCP wait, so the send
+still fails and the session is still dropped.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: One file, `fs/smb/client/transport.c`, +4/−9. Function modified:
+`smb_send_kvec()`. Drops `#include <linux/task_work.h>`. Single-file
+surgical change. `git apply --check` of upstream `d0ae35565f5d` succeeds
+(hunk offset −1).
+
+**Step 2.2**
+Record: Before, `sock_sendmsg()` runs with only
+`sigprocmask(SIG_BLOCK)`, and `-EINTR` is retried only when
+`task_work_pending(current)` is true, at most 3 times on a blocking
+socket with `msleep(2)` then `msleep(4)`. After,
+`scoped_guard(no_notify_signal)` wraps `sock_sendmsg()`, and only
+`-EAGAIN` is retried. Real `-EINTR` returns immediately.
+
+**Step 2.3**
+Record: Logic / signal-correctness fix. `signal_pending()` in this tree
+already ignores `TIF_NOTIFY_SIGNAL` while `PF_NO_NOTIFY_SIGNAL` is set.
+`sk_stream_wait_memory()` returns `-EINTR` immediately when
+`signal_pending()` is true, before it sleeps. `sock_intr_errno()`
+returns `-EINTR` because the CIFS send timeout is `5 * HZ`, not
+`MAX_SCHEDULE_TIMEOUT`. The old check therefore sees that `-EINTR`, but:
+
+- `klp_send_signals()` calls `set_notify_signal()` without queueing task
+  work, so `task_work_pending()` is false and the retry does not run.
+- When task work is pending, each retry still returns at once because
+  the flag stays set. The 5-second wait never happens.
+- `__smb_send_rqst()` then does `if (signal_pending(current) &&
+  total_len != send_length) rc = -ERESTARTSYS`. `-ERESTARTSYS` is −512,
+  which is neither `-EINTR` nor `-EAGAIN`, so the function logs `Error
+  -512` and calls `cifs_signal_cifsd_for_reconnect()`. That is the
+  failure `00be6f26a2a7` described.
+
+The guard makes the wait actually sleep until buffer space appears or
+`sk_sndtimeo` expires. A completed send leaves `total_len ==
+send_length`, so that reconnect check does not fire. `TIF_SIGPENDING` is
+unchanged, so a real signal still interrupts.
+
+**Step 2.4**
+Record: Obviously correct, same pattern as the coredump and pid-
+namespace guards already in this tree. No new lock. The flag is restored
+by the guard destructor. Worst case, io_uring task work on this task
+waits out the existing send timeout instead of killing the SMB session.
+Low regression risk.
 
 ## Phase 3: Git history
 
-- **3.1** The `?: -1` form came from 65656f5242e50 ("fix force create
-  mode", v6.6, in this tree). The older code also treated `!posix_mode`
-  as unspecified, back to the original cifsd import (e2f34481b24db). So
-  the bug has existed since ksmbd was merged. The `posix_mode` parsing
-  in smb2_open was last touched by dc3e0f17f7455 (2025).
-- **3.2** There is no Fixes: tag. The relevant origin, 65656f5242e50, is
-  in the tree.
-- **3.3** Namjae sent this alongside other POSIX-extension fixes:
-  47fadce958a6f "validate POSIX create contexts" and 1b77c97c74beb
-  "enforce POSIX append-only writes". Neither is in this tree, and
-  neither is a prerequisite. In the local tree `posix_ctxt` is set under
-  the same `tcon->posix_extensions` condition the fix relies on.
-- **3.4** The author is the ksmbd maintainer.
-- **3.5** No dependencies. `git apply --check` of the upstream patch
-  succeeds on v7.3.6 (hunk at offset +162). The missing O_APPEND lines
-  from 1b77c97c74beb sit outside the hunk's context.
+**Step 3.1**
+Record: The retry was added by `00be6f26a2a7` (Fiona Ebner, 2025-09-15,
+committed in this tree 2025-10-01). `signal_pending()` has treated
+`TIF_NOTIFY_SIGNAL` as a pending signal since `12db8b690010` (2020).
+`sk_sndtimeo = 5 * HZ` is set in `fs/smb/client/connect.c`.
+
+**Step 3.2**
+Record: No Fixes: tag. The commit it names, `00be6f26a2a7`, is an
+ancestor of HEAD. Its message reports QEMU on CIFS with io_uring: `CIFS:
+VFS: ... Error -512 sending data on socket to server`, because
+`sk_stream_wait_memory()` returns `-EINTR` while signals are masked.
+
+**Step 3.3**
+Record: Recent `transport.c` history is unrelated SMB client fixes. No
+later local fix replaces this one. Upstream order on top of 7.3-rc1 is
+signal helper `22b7f491be8f`, coredump `a58d647acfdc`, selftest
+`7ac8d57a436c`, this patch `d0ae35565f5d`, pid namespace `5c0985dd3c32`.
+`d0ae35565f5d` is not an ancestor of HEAD.
+
+**Step 3.4**
+Record: Christian Brauner wrote the series. Paulo Alcantara acked the
+SMB patch. Steve French was on the original recipients. Oleg Nesterov
+reviewed it. Not part of a multi-patch SMB bug series; the only
+prerequisite is the signal helper.
+
+**Step 3.5**
+Record: Depends on `no_notify_signal_save()` /
+`scoped_guard(no_notify_signal)` / `PF_NO_NOTIFY_SIGNAL`. Those landed
+here as `f750c60b24ee` (upstream `22b7f491be8f`, 2026-10-30). The
+selftest patch is not required. Applies on its own.
 
 ## Phase 4: Mailing list
 
-- `b4 dig -c` failed because lore returned server errors. A direct lore
-  query returned 403, and a `lei q` attempt timed out with a bogus
-  result.
-- **UNVERIFIED:** review discussion, other revisions, and any stable
-  nomination.
+**Step 4.1**
+Record: `b4 dig` matched `[PATCH v2 4/5]` at
+`https://patch.msgid.link/20260824-work-
+tif_notify_signal-v2-4-6609e42b3157@kernel.org`. v1 (2026-08-18) was the
+signal helper only; v2 (2026-08-24) added this SMB patch and is what was
+committed. Oleg’s only remark was an offtopic note that `sigprocmask()`
+in `__smb_send_rqst()` does not clear `TIF_SIGPENDING`. No NAK. No
+reviewer added Cc: stable on this patch. Cover letter subject: stop
+`TIF_NOTIFY_SIGNAL` from interrupting work that cannot be restarted. It
+names io_uring, livepatch, bpf task work, and landlock as sources of the
+bit.
 
-## Phase 5: Code semantics
+**Step 4.2**
+Record: Recipients included Oleg Nesterov, Jens Axboe, Steve French,
+Paulo Alcantara, linux-cifs, linux-fsdevel. Signal and SMB maintainers
+were on the thread. Oleg reviewed; Paulo acked.
 
-- **5.1/5.2** The helpers have one caller, `smb2_creat()`, which is
-  called only from `smb2_open()` (smb2pdu.c:4915). That runs on every
-  SMB2 CREATE that creates a new object.
-- **5.3** `ksmbd_vfs_create()` and `ksmbd_vfs_mkdir()` OR in S_IFREG or
-  S_IFDIR and call `vfs_create()` or `vfs_mkdir()`.
-- **5.4** Reachability and interop with the Linux client (fs/smb/client,
-  same tree):
-  - Creates through `cifs_do_create`, mkdir and symlink send the real
-    mode or ACL_NO_MODE (0xFFFF), so they are unaffected.
-  - `cifs_nt_open()` (file.c:603) leaves `.mode` at 0 but may use
-    FILE_OPEN_IF, FILE_CREATE or FILE_OVERWRITE_IF. Under POSIX
-    extensions it therefore sends Mode 0 for an O_CREAT open on a
-    positive dentry.
-  - That only creates a file if the file was deleted on the server
-    between client revalidation and the open, which is a narrow race.
-    After the fix, that file would get mode 0 plus any forced bits
-    instead of create_mask. That is a narrow new risk.
-- **5.5** No sibling instances. Only these two helpers have the
-  sentinel.
+**Step 4.3**
+Record: No new bug tracker link. The user-visible failure is the one in
+`00be6f26a2a7`: CIFS `Error -512` and a reconnect when the same task
+uses io_uring. Proxmox/QEMU was the reported case.
 
-## Phase 6: Local tree
+**Step 4.4**
+Record: Patches 1, 2, and 5 are already backported here (`f750c60b24ee`,
+`2f22342b9f4c`, `f46cd8241d9b`). Patch 3 is a selftest and is not
+needed. This patch is the missing functional piece for SMB.
 
-- **6.1** The buggy code is present (share_config.h:48 and :57,
-  smb2pdu.c:4916). The tree is v7.3.6.
-- **6.2** Applies cleanly.
-- **6.3** No equivalent fix is in the tree (`git log --grep` on
-  fs/smb/server is empty). No upstream commit cites 2cddef9fab17 as a
-  Fixes: target.
+**Step 4.5**
+Record: The patch itself was not sent to stable. Lore stable search from
+this environment returned HTTP 403, so a separate stable-list thread was
+not read. Nothing in the v2 thread says to keep it out of stable.
+
+## Phase 5: Code paths
+
+**Step 5.1**
+Record: `smb_send_kvec()` only.
+
+**Step 5.2**
+Record: Callers are `__smb_send_rqst()` (three sites: RFC1002 marker,
+SMB iov, and the extra iterator) and the RFC1002 session setup in
+`fs/smb/client/connect.c`. `__smb_send_rqst()` is reached from
+`smb_send_rqst()` for ordinary and encrypted compounds, and from SMB1
+via `smb1ops.c`. Those are normal CIFS write/request paths, not init-
+only code.
+
+**Step 5.3**
+Record: `sock_sendmsg()` → TCP `sk_stream_wait_memory()` →
+`signal_pending()`. The guard only sets and restores
+`PF_NO_NOTIFY_SIGNAL`.
+
+**Step 5.4**
+Record: Reachable from any task issuing SMB I/O. The reported trigger is
+that same task also having `TIF_NOTIFY_SIGNAL` raised (io_uring
+completions, or livepatch’s fake signal). Unprivileged users who can do
+both can hit it. Not a privilege boundary bug.
+
+**Step 5.5**
+Record: The same guard is already used in `fs/coredump.c` and
+`kernel/pid_namespace.c` in this tree. No other SMB send loop still has
+the `task_work_pending()` special case; `transport.c` is the only hit.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`,
+2026-11-23). The buggy `smb_send_kvec()` loop and the
+`__smb_send_rqst()` `signal_pending()` check are both present. The
+helper they need is present. The bug predates this branch.
+
+**Step 6.2**
+Record: Clean apply. `git apply --check` succeeded with a one-line
+context offset. `scoped_guard(no_notify_signal)` is supported by
+`DEFINE_LOCK_GUARD_0(no_notify_signal)` already in
+`include/linux/sched/signal.h`.
+
+**Step 6.3**
+Record: `00be6f26a2a7` is the earlier, incomplete workaround and is
+already in this tree. No commit here switches SMB to `no_notify_signal`.
 
 ## Phase 7: Subsystem
 
-- **7.1** fs/smb/server (ksmbd), an in-kernel SMB server. Importance:
-  IMPORTANT.
-- **7.2** Very active, with a stream of hardening fixes going to stable.
+**Step 7.1**
+Record: `fs/smb/client`, CIFS/SMB filesystem client. Important for
+anyone mounting SMB, not core VM/scheduler code.
+
+**Step 7.2**
+Record: Actively fixed (several client transport fixes on top of the
+2025 workaround). The signal behavior itself is long-standing.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Affects ksmbd servers whose shares have POSIX extensions
-  enabled, accessed by SMB3.1.1 POSIX clients.
-- **8.2** Trigger: a client creates a file or directory with mode 0, for
-  example `open(O_CREAT, 0)`-style lock files or `mkdir(p, 0)`. An
-  authenticated client can trigger it; it is uncommon but legitimate.
-- **8.3** The created object gets the share default mask instead of 000.
-  A file the creator meant to be inaccessible can end up readable by
-  group or others on the server. I recall ksmbd-tools' default create
-  mask is 0744, but I didn't verify it. Severity: LOW to MEDIUM. This is
-  permission correctness with a mild information-exposure angle, not a
-  crash or corruption.
-- **8.4** Benefit is low to moderate. Risk is very low: 3 lines, non-
-  POSIX behavior provably identical, and only the client race above
-  changes outcome.
+**Step 8.1**
+Record: Users of the in-tree CIFS client whose I/O task also gets
+`TIF_NOTIFY_SIGNAL`. Demonstrated with QEMU plus io_uring. Also
+livepatch’s `set_notify_signal()` with no task work queued, which the
+current `task_work_pending()` check never matches.
+
+**Step 8.2**
+Record: Trigger is a blocking SMB send that has to wait for socket
+memory while the bit is set. io_uring completions raise it from
+interrupt context and it stays set until the task returns toward
+userspace, so the wait loop sees it on every attempt. Common for that
+workload, not a boot-time path.
+
+**Step 8.3**
+Record: Failure is not an oops. It is a failed send, `Error -512`, and
+an SMB session reconnect (lost in-flight RPC, extra latency, extra load
+on the server). Severity HIGH.
+
+**Step 8.4**
+Record: Benefit is high for that workload: the send can finish instead
+of resetting the session. Risk is low: four lines, no API change, no new
+lock, timeout unchanged. io_uring task work on that task can be delayed
+for the existing send timeout; that is the behavior the signal mask was
+already trying to get.
 
 ## Phase 9: Synthesis
 
-**For:**
-- Real permission-semantics bug present since ksmbd was merged.
-- Written by the maintainer.
-- Tiny and obviously correct; non-POSIX behavior is preserved exactly.
-- Applies cleanly with no dependencies.
+**Step 9.1**
+For: user-visible session teardown that the 2025 workaround does not
+stop; the wait returns immediately; the caller still turns a leftover
+`TIF_NOTIFY_SIGNAL` into `-ERESTARTSYS` and reconnects; livepatch’s
+signal has no task work so the workaround ignores it; fix is tiny;
+helper and reviewers are already in place; patch applies.
+Against: author did not Cc stable and described the io_uring policy as
+unchanged; no new SMB selftest; a task can sit in the send for the
+existing timeout while notify-signal work is deferred.
+Unresolved: a direct stable-list archive search was blocked (HTTP 403).
 
-**Against:**
-- No report, no Fixes: tag, uncommon trigger, modest severity.
-- The narrow Linux-client race described in 5.4.
-- The lore review couldn't be checked.
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same helper as the two backports
+   already in 7.3.6, reviewed by Oleg and acked by Paulo. No dedicated
+   SMB test.
+2. Fixes a real bug that affects users? PASS. `Error -512` and
+   reconnect, still reachable with the in-tree workaround.
+3. Important? PASS. Session teardown and failed SMB I/O, not a cosmetic
+   errno.
+4. Small and contained? PASS. One function, net −5 lines.
+5. No new features or APIs? PASS. Uses an existing flag.
+6. Applies to this tree? PASS. Prerequisite `f750c60b24ee` is present;
+   `git apply --check` succeeded.
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS (requested mode not honored).
-3. Important: borderline PASS. Wider permissions than requested on a
-   network file server have security relevance.
-4. Small: PASS (3 lines).
-5. No new features: PASS.
-6. Applies: PASS (verified).
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
 
-No exception category applies. On balance it is a net-positive
-correctness and permission fix at very low regression risk.
+**Step 9.4**
+Backport it to this 7.3.6 tree. The session is still torn down today
+when a blocking SMB send meets `TIF_NOTIFY_SIGNAL`. This makes
+`signal_pending()` ignore that bit for the duration of `sock_sendmsg()`,
+which is what lets the send finish.
 
-## Verification
-- [Phase 1] `git show 2cddef9fab171`: only the author's Signed-off-by:,
-  dated 2026-09-26, merged in the v7.4 cycle (`git describe
-  --contains`).
-- [Phase 2] Read the diff and the local `smb2_creat()`
-  (smb2pdu.c:3735-3771) and `smb2_open()` POSIX context parsing
-  (4440-4447). Confirmed -1 & mask == mask for the non-POSIX path.
-- [Phase 3] `git log -L` on share_config.h: the sentinel came from
-  65656f5242e50 (in tree, v6.6), with zero treated as unset back to
-  cifsd. `git blame` on smb2pdu.c lines 4915-4918 and 4445-4446 done.
-- [Phase 3] `git merge-base --is-ancestor`: 47fadce958a6f and
-  1b77c97c74beb are not in the tree and not required.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6:
-  success, offset 162.
-- [Phase 4] `b4 dig`: lore server errors. lore HTTP query: 403.
-  Discussion UNVERIFIED.
-- [Phase 5] `git grep`: the helpers' only caller is `smb2_creat()`,
-  whose only caller is `smb2_open()`.
-- [Phase 5] Read the client code (smb2pdu.c:3247-3270, file.c:553-612
-  and 1290-1375). `cifs_nt_open` sends Mode 0 with O_CREAT dispositions,
-  and `cifs_reopen_file` uses FILE_OPEN.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The buggy lines are
-  present. `git log --grep="requested mode in POSIX"` on fs/smb/server
-  is empty. No upstream follow-up cites the commit as a Fixes: target
-  (an/linus-next).
-- UNVERIFIED: ksmbd-tools' default create_mask value, Samba's handling
-  of a mode-0 POSIX context, and any real-world report of the bug.
+Verification:
+- [Phase 1] Parsed subject and tags from upstream `d0ae35565f5d`: Acked-
+  by Paulo Alcantara, Reviewed-by Oleg Nesterov, Link to v2 patch 4/5;
+  no Fixes, Reported-by, Tested-by, or Cc: stable.
+- [Phase 1] Body describes partial-send reconnect and replacement of
+  `00be6f26a2a7`.
+- [Phase 2] Diff is `fs/smb/client/transport.c` only, `smb_send_kvec()`,
+  +4/−9; drops `linux/task_work.h`.
+- [Phase 2] `git apply --check` of `d0ae35565f5d` succeeded, hunk at
+  line 170, offset −1.
+- [Phase 2] Read `signal_pending()` (`include/linux/sched/signal.h`):
+  `TIF_NOTIFY_SIGNAL` is ignored when `PF_NO_NOTIFY_SIGNAL` is set;
+  `TIF_SIGPENDING` is not.
+- [Phase 2] Read `sk_stream_wait_memory()`: `signal_pending()` returns
+  `-EINTR` via `sock_intr_errno()` before sleeping. `sock_intr_errno()`
+  yields `-EINTR` unless the timeout is `MAX_SCHEDULE_TIMEOUT`.
+- [Phase 2] Read `__smb_send_rqst()`: incomplete send plus
+  `signal_pending()` forces `-ERESTARTSYS`, then `rc < 0 && rc != -EINTR
+  && rc != -EAGAIN` logs and calls `cifs_signal_cifsd_for_reconnect()`.
+- [Phase 3] `git merge-base --is-ancestor 00be6f26a2a7 HEAD` is true.
+  Blame of the retry lines is that commit. Its message quotes `Error
+  -512` with QEMU/io_uring.
+- [Phase 3] `git merge-base --is-ancestor d0ae35565f5d HEAD` is false.
+  Upstream parents: `22b7f491be8f` → `a58d647acfdc` → `7ac8d57a436c` →
+  `d0ae35565f5d` → `5c0985dd3c32`, on top of 7.3-rc1.
+- [Phase 3] Helper in this tree is `f750c60b24ee`
+  (`PF_NO_NOTIFY_SIGNAL`, `no_notify_signal_save()`,
+  `DEFINE_LOCK_GUARD_0(no_notify_signal)`). `git describe HEAD` is
+  `v7.3.6`.
+- [Phase 4] `b4 dig -c d0ae35565f5d` found the v2 thread. `b4 dig -a`:
+  v1 was the helper only; v2 is the committed series. `b4 dig -w`: Oleg,
+  Jens Axboe, Steve French, Paulo, linux-cifs. Mbox: Oleg Reviewed-by
+  for patches 1–2 and 4–5, no NAK. Patches 1, 2, and 5 have Cc: stable;
+  patch 4 does not.
+- [Phase 4] UNVERIFIED: lore stable archive fetch returned HTTP 403, so
+  no separate stable-list discussion was read.
+- [Phase 5] Callers of `smb_send_kvec()`: three in `__smb_send_rqst()`,
+  one in `connect.c`. `task_work.h` is used only for the check this
+  patch removes.
+- [Phase 5] `klp_send_signals()` calls `set_notify_signal()` without
+  `task_work_add()`. `kthread_stop()` sets `TIF_NOTIFY_SIGNAL` directly.
+  `task_work_add(TWA_SIGNAL)` both queues work and sets the bit.
+- [Phase 6] `connect.c` sets `sk_sndtimeo = 5 * HZ`. Coredump and pid-
+  namespace already use `guard(no_notify_signal)`.
+- [Phase 8] Failure mode verified in code as `-ERESTARTSYS` (−512) plus
+  `cifs_signal_cifsd_for_reconnect()`, matching the 2025 report. Not an
+  oops.
 
 **YES**
 
- fs/smb/server/mgmt/share_config.h | 4 ++--
- fs/smb/server/smb2pdu.c           | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ fs/smb/client/transport.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/fs/smb/server/mgmt/share_config.h b/fs/smb/server/mgmt/share_config.h
-index 91691b525907d..390c966726f4e 100644
---- a/fs/smb/server/mgmt/share_config.h
-+++ b/fs/smb/server/mgmt/share_config.h
-@@ -45,7 +45,7 @@ static inline umode_t
- share_config_create_mode(struct ksmbd_share_config *share,
- 			 umode_t posix_mode)
- {
--	umode_t mode = (posix_mode ?: (umode_t)-1) & share->create_mask;
-+	umode_t mode = posix_mode & share->create_mask;
- 
- 	return mode | share->force_create_mode;
- }
-@@ -54,7 +54,7 @@ static inline umode_t
- share_config_directory_mode(struct ksmbd_share_config *share,
- 			    umode_t posix_mode)
- {
--	umode_t mode = (posix_mode ?: (umode_t)-1) & share->directory_mask;
-+	umode_t mode = posix_mode & share->directory_mask;
- 
- 	return mode | share->force_directory_mode;
- }
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index d8ad2b3514795..5c71093971fda 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -4927,7 +4927,7 @@ int smb2_open(struct ksmbd_work *work)
- 	/*create file if not present */
- 	if (!file_present) {
- 		rc = smb2_creat(work, &path, name, open_flags,
--				posix_mode,
-+				posix_ctxt ? posix_mode : (umode_t)-1,
- 				req->CreateOptions & FILE_DIRECTORY_FILE_LE);
- 		if (rc) {
- 			if (rc == -ENOENT) {
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index a94b672a7a91d..91e960ef057a2 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -22,7 +22,6 @@
+ #include <linux/mempool.h>
+ #include <linux/sched/signal.h>
+ #include <linux/task_io_accounting_ops.h>
+-#include <linux/task_work.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
+ #include "cifs_debug.h"
+@@ -171,15 +170,11 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
+ 		 * after the retries we will kill the socket and
+ 		 * reconnect which may clear the network problem.
+ 		 *
+-		 * Even if regular signals are masked, EINTR might be
+-		 * propagated from sk_stream_wait_memory() to here when
+-		 * TIF_NOTIFY_SIGNAL is used for task work. For example,
+-		 * certain io_uring completions will use that. Treat
+-		 * having EINTR with pending task work the same as EAGAIN
+-		 * to avoid unnecessary reconnects.
++		 * Task work must not abort the send, see signal_pending().
+ 		 */
+-		rc = sock_sendmsg(ssocket, smb_msg);
+-		if (rc == -EAGAIN || unlikely(rc == -EINTR && task_work_pending(current))) {
++		scoped_guard(no_notify_signal)
++			rc = sock_sendmsg(ssocket, smb_msg);
++		if (rc == -EAGAIN) {
+ 			retries++;
+ 			if (retries >= 14 ||
+ 			    (!server->noblocksnd && (retries > 2))) {
 -- 
 2.53.0
 
