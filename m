@@ -1,55 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883573;
-	b=5KKTwxL1RYUmRbpHt4jdWn+HBPji7rQAwqdbsUtYPmu8bHpN3WZ1uBY8EPo40ZpdFd6p
-	 NmD8hiMkeUk4t3mxPXG2kNCYLRKWWIokD354m6MZL1fxTPteHegh0bUoFkZFZ933ko3nr
-	 G38biWuINuc+t+c1XaESI7D7BHL2EnCGZnICPD7e8ItY96p8sDypEZAHg3YIEQoGGnGED
-	 k3sqb+6Zi1X5UTR3uMTAseDf6C2WDX9X1HzIZ/XwUVCmUkfokAEVX6o7oJN+8S1rBwMRQ
-	 z3LcG7ftiDrlcIOK80U/7fOptUHjDR7jLgh6lIUJWVQL7plNj/O4lDDP5KBXqhD1U6Q==
+	t=1797883572;
+	b=3tBreYvkNH0eNt5n7oZ169n5/A8KyMrqAKtdMcIpTvcdmQSYpy0w08/Tf1vIpapbwsWt
+	 ZVa24uR+LN5dDMHCM0OzMK7nvU1p4CXUXr7RrihXaIvmqXz1RBGdCoFiK07Gw7zjcA+AP
+	 9kTMx+k+PQGqkWD6nuppGr9fOuZE1i/ru3e5h6lwpYSZHmfS+eAhNSaEvPUVERY7GodYI
+	 B89T4r6wRIZ+0JrPtjEAWDn9G/HmQngKY8Al0HNI7xJMeA04uqOPKmrYAb/L95saZUqyK
+	 VNXBykOGoJlKLHHZrlNZtXj9XyhPBTVnzfZAPgW9/Duh0n4IwXXu/NxchrxUOthSEcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883572;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PYRLx7DStxBviEKnkbdeAmEL2/zfDG0YwBHMcGKp5Q0=;
-	b=Uw+g6W6jvJFqM1pVlQvpWJP5O7VZJi2KXODI0FZx8q7/FDSwDxgyQqO99Q6s91QqYRTA
-	 nccWMvla9+7Us0gu3T3smJ2VLVeJzL+7eQAv1UFWebFqF+AEjDN5GuFW6M26dz6dh0q1O
-	 zk0v+KzjvhqlAhTAJQUlSNH+9bXVtuGghXl7OIfp64VsDow8VbPJLdAVYIwqqYftSy+Yr
-	 QqFy+Ai/feNu4mmcWA4k/WfL1l+u53Y1mL4i4gGSdcI9/4sQZFVMjmHlV+JZRGGY0NsD4
-	 ObV5ue2M9i4roCRWwmX9JSapAgNNqIhA8tds5dXVpuookEJzFrXo84DnBHZQDheKbiQ==
+	bh=wAcJIWj8ZfHHJlSeQDVRNbihoVMwYVVndnAwb3VGUrs=;
+	b=iOvbu/M3ONlxfoqiOy7hMZSrKEmXCbGW+eU7kxuIPyBrbGoA2t40mycarIJ8Te3Ha342
+	 r0SxBpOxvmdasmPgPyJzCz7Vd6kU15mjYnhQ4E5foSi6Y3r0gYv4Reap6FSW8rL7GKo2n
+	 GAgpU71+AL2CCnj2fdltfbLchB5Tz2YwqSTcd4qxWEyY0A0WhukBjmNWp457Tnib7+sEn
+	 z18rs2q+U2rl+RFh8cnt3+9F5Onl1rg5PQ/37uU1enlu2RbGHi3VNNgQhycK+NJA30pw/
+	 tr17ss98vXp6nefHLOYIknuFQqQgVeE5q2wAOkVStEcfoCdxax699DunvV1rEvvq4AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyUR5ufy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwSMZt9z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35048606A33A;
-	Mon, 21 Dec 2026 20:06:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyUR5ufy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51401F000D9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1B6606A31A;
 	Mon, 21 Dec 2026 20:06:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwSMZt9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2531F000DD;
+	Mon, 21 Dec 2026 20:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883573;
-	bh=PYRLx7DStxBviEKnkbdeAmEL2/zfDG0YwBHMcGKp5Q0=;
+	s=k20260515; t=1797883572;
+	bh=wAcJIWj8ZfHHJlSeQDVRNbihoVMwYVVndnAwb3VGUrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dyUR5ufy7vSpCgiI4lRjmIyWDwEL+pB9hodXTmuQWfMISRHBw42ZLhBp211VJp4DC
-	 AJ5yyBDrEexVdybmIhV5ZTiylMbS2Oh6ZYt1Y4WEogKNR6Rn/KQpXJe9SrkouvD6JJ
-	 K6ggOzTsQYSVEx1x7wfv9eIcJqSpM3Uz0mcXYj/72Po/zfD8w8aVOONj4jeRiVABrz
-	 eUlcYo+xKU9Or87+iSINp85k6khBKaSM3A2IikoWItc9T+L1ijgZyJx5LaRe3Wp0yV
-	 GtdjYQmFThBafYtG9AAbNyt9anLmax8be1ok1BxhSMX1mjMWTCcV41MloaKcRYIOAw
-	 163MLEkwQkYLA==
-Message-ID: <sashiko-outbox-283174@kernel.org>
+	b=hwSMZt9zvHYebnTXpV8/wmKL7ufzPHfeg2qg7xxkM8NS/IdsSShXfz7+4BT04B8Bm
+	 ZFoEnf+ea8bFu0WEK+C7w089odxNKUbqgUHw12jlVWV87ff6i7MMLkre/AQLQt0nLV
+	 YZUEpsG80gD2qOeqBjQjEZnK3EqYsU2vuTG11AGkludiPsegP14QMiiauHn+kDs8dA
+	 DGJhgafvn8irVoZnN6CSpsME1YMV0A4SNHJemgeYqtnqCvVhZAfB5BOWy3c72d4XR6
+	 IM2zM0KfVLISjRgbdG+w4k1w9O59Rasp5Kn+eGCBFzIBnJEymJo4cv9okzFL/8EiN5
+	 oitzsSIxkm2lQ==
+Message-ID: <sashiko-outbox-283172@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 00/15] KEYS: Drop key_type_dead
+Subject: Re: [PATCH v9 14/15] KEYS: Pin the backing kernel module for a key
+ type
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
+ Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
+ Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Paulo
+ Alcantara" <pc@manguebit.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Ronnie
+ Sahlberg" <ronniesahlberg@gmail.com>, "Sagi Grimberg" <sagi@grimberg.me>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Shyam
+ Prasad N" <sprasad@microsoft.com>, "Simon Horman" <horms@kernel.org>, "Sumit
+ Garg" <sumit.garg@kernel.org>, "Sven Schnelle" <svens@linux.ibm.com>, "Tom
+ Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+In-Reply-To: <20261220200308.2963925-15-jarkko@kernel.org>
 References: <20261220200308.2963925-1-jarkko@kernel.org>
+ <20261220200308.2963925-15-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,27 +79,74 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:06:12 +0000
+Date: Mon, 21 Dec 2026 20:06:09 +0000
 
-Sashiko has finished reviewing this 15-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] keys: key_type_lookup() misses MODULE_STATE_GOING pinning and
+  returns -ENOKEY
+--
 
-- Patches 1-3, 9-13, and 15: no issues found.
-- Patch 4 ("KEYS: key_garbage_collector(): process in chunks"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 5 ("KEYS: Add key_gc_flush() for draining RCU callbacks"): 6
-  potential issues (5 Medium, 1 Low)
-- Patch 6 ("dns_resolver: Move the key type into a separate module"): 1
-  potential issue (1 Medium)
-- Patch 7 ("NFSv4: Clear idmap keyring cache when the last clien..."): 4
-  potential issues (2 Medium, 2 Low)
-- Patch 8 ("smb: client: Clear idmap/SPNEGO caches when the last..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 14 ("KEYS: Pin the backing kernel module for a key type"): 1
-  potential issue (1 Medium)
+commit 4cbade69cfd43054faa94e7d6a93fb09263894e7
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 4-8 and
-14.
+KEYS: Pin the backing kernel module for a key type
+
+This commit adds an owner module pointer to struct key_type, pins the
+module when allocating keys or setting keyring restrictions, and
+releases the reference during key garbage collection.
+
+> diff --git a/security/keys/key.c b/security/keys/key.c
+> index 94cc041f509a2..53a7003f3a92c 100644
+> --- a/security/keys/key.c
+> +++ b/security/keys/key.c
+
+[ ... ]
+
+> @@ -809,8 +828,11 @@ struct key_type *key_type_lookup(const char *type)
+>  	/* look up the key type to see if it's one of the registered kernel
+>  	 * types */
+>  	list_for_each_entry(ktype, &key_types_list, link) {
+> -		if (strcmp(ktype->name, type) =3D=3D 0)
+> +		if (strcmp(ktype->name, type) =3D=3D 0) {
+> +			if (ktype->owner && module_is_coming(ktype->owner))
+> +				break;
+>  			goto found_kernel_type;
+> +		}
+>  	}
+> =20
+>  	up_read(&key_types_sem);
+
+[Severity: Medium]
+Should key_type_lookup() pin ktype->owner with key_type_try_get() rather
+than only checking module_is_coming()?
+
+When no keys of a modular type exist, delete_module() can enter
+MODULE_STATE_GOING and run mod->exit() while key_type_lookup() still
+returns the unpinned ktype.  Callers such as __key_create_or_update()
+then invoke module callbacks before reaching key_type_try_get():
+
+CPU0                              CPU1
+delete_module()
+  try_stop_module()
+    state =3D MODULE_STATE_GOING
+  mod->exit()
+    /* teardown before unreg */   __key_create_or_update()
+                                    key_type_lookup()
+                                    index_key.type->preparse()
+                                      <-- runs during mod->exit()
+    unregister_key_type()
+
+Separately, breaking out of the loop when module_is_coming() is true
+returns ERR_PTR(-ENOKEY).  Callers like keyring_restrict() and
+request_key() propagate -ENOKEY directly, contradicting the commit
+message statement that -ENODEV is returned during module initialization.
+
+Pinning ktype->owner with key_type_try_get() in key_type_lookup()
+(returning ERR_PTR(-ENODEV) on failure) and calling module_put() in
+key_type_put() would close both the MODULE_STATE_GOING window and the
+errno mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220200308.2963=
-925-1-jarkko@kernel.org
+925-1-jarkko@kernel.org?part=3D14
