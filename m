@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881031;
-	b=4PFjWVfrUiwMedMFseGGZ73RV9uftfAbt6WvcvwyiRMJUYz+ahx02+J5tNTDL908Z+ou
-	 +y+dTaa8IAIye5E58N0RdO72uwyKYdO2zJPH0M1vjJI/DSAAQUA9XJrfu1gn9y3BMMur8
-	 7uRHPbog3vBx2AgPbZPPE4KlOMKMJE6C0Lp0nwFKKfH1NN3ECPRmhZxTP22zqB2Gwgzbr
-	 +eKFsGYeyz7CMHjvB+NNMR9+k9VaGsTTA3TulRqwJta0i9Q9wr9ADZrX/qRA3IYepatLk
-	 jl6HqMKFfZEwxbQh0dCApnSPczaUGtlkAmGiCksM3rkF71Bad3qX43ASlWSOTmC5rXQ==
+	t=1797881218;
+	b=gYfzrpRVonMMOOx8/wY4y89CkChVIJAchxapFiz+N/SY6bwFQ3RKwRZkGpODfwEb3Gcb
+	 Tl3cAyVYlTpVw5P9ORxdUri7AVJAjuA93eP4v9vgX+ecwZl359cskYnuZ0m1/rCkGm6tw
+	 92NKvPi1r+vQGkqnR+aGcTUGklaaZahjehE1zIiag1QomYhiztYHpjJpAc/7/ONKEUFWD
+	 2mlgy5eH38XcIX9w62jpaFU148Iz6H85ymze12xb80basUQu0I808F1FTJItGhOLumnsq
+	 QaLRgw5ZXKKk8Hj+gDQaGDuQiR4S/7qUf5JMQeozplsFaGKKxWoiJmffAaIqAsJHSSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881218;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DgBX9y7GgPawhLMfWqVAinDXF6Gdd9aLFhz2BA9CBCM=;
-	b=WeJJBgzDMOEUztQlBpO/Mf9nIsD56g8uT4biuX/vbr1znysKMjX7G3UD0KZDmKe0DYfn
-	 o5Lo725qpM1HUloRdvW3DVEb27xKEgcf4yEh+xcb6gMpDNvODMo0XB8X/Zmf3hBJTz9Ih
-	 JPUQN2dbzOljshcTNb3Za84uJphFQUQLez715mEx6KQ1+eGpxsA0iOEUS+n4s/NqsSHek
-	 IfLaPgxInG6yh1an3Sq3gBweJbtfE5QWZbboqmQyhrtKbChbGsCokCAl+rhrULmRydYPq
-	 oJl2k3sNsj78UklYK+R6NcsXbj8OlziSqSgO+ZpZtL3PZhvScArWWuDfosf5LEOEnnQ==
+	bh=B+OtklThgYKs9PMQDFUOFhQPZAMk4/tvbzF316NFMHE=;
+	b=k7X2jzQ3d6l6loZNLX8qLwcbLIakImh47xDQ9BzY9WECu16HOWCYjZVNwXR2oY3ftR0a
+	 c2d0WoWp+C7Bjphfgc0iy68PDR265R/gHUAo16hGrvHpnkJFzWiLE6p+LMGp14OFBcjZq
+	 5toRKvdKKCJ1atUOc3TqvWZAYerwSJzYSjdd2RlPs2YLDcKRWdArTCzbgEAo/k6Qie0Ih
+	 BAFSiW371RX+kJ1skICR6eSKuPRpShgzUVs8RrdjxQrGtTqmSh2PvjEjsgNlbQGl5VheF
+	 0T3b9fDwA306bpuPD8soD1hH3wGKo4KsoA7ymLTa9NM1R1O9EoodOWs9jnqaUIq0LAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1MKY2zj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mo+UbQVD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6824F606A334
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 19:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5EA606A31A
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 19:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1MKY2zj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107391F000DA;
-	Mon, 21 Dec 2026 19:23:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mo+UbQVD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8631F000D9;
+	Mon, 21 Dec 2026 19:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881031;
-	bh=DgBX9y7GgPawhLMfWqVAinDXF6Gdd9aLFhz2BA9CBCM=;
+	s=k20260515; t=1797881217;
+	bh=B+OtklThgYKs9PMQDFUOFhQPZAMk4/tvbzF316NFMHE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H1MKY2zjFvfr+yeA4zldyZqIaALUZcNH8jl1bGjWqQFSQ7icCu67/L+JumbBZ8pBC
-	 Lu6UN3NP8f7otpndByS11aOhxW/bf0wiuSrE6dqngYLI738AlB9VQfAeqtXr7EBZFp
-	 1WW/ogrgCU/nBEVEAeJuITDRwzXWvNhbHWELowxWe/+U5fZPUi1FNuO7lL3U9eHt6T
-	 lZo4YyqELyZQT+oe/ibl7BbSaXQKpGmjKDE9gOGGMzb2dWwlpNhX75gMUYYzuEtRsq
-	 QhRccOQNUDfyoT3mLgs8NRgiFYJ8tEszuE4xTW1iCsayTZFZrQljuvE2NIxQ8+vrAp
-	 5M9x+lvWBKCRQ==
-Message-ID: <sashiko-outbox-282839@kernel.org>
+	b=mo+UbQVDFXFH+Sz3LQBgl2TmkWEs81EORiN5GcIfopuRua8gFFJqd0LBDigLMITp9
+	 Vsi/kRpxar0JqsFDlgkJbehZbEr2I0MLxGJa8ByTAfYdo723mf7oequSjhFAljrz/t
+	 obbAMiJkZWk9BmGnSTT7BEmsrVH7eqZkjTzIPFZiUXD9TyS7Zk0JDPMvkVcyKkfImE
+	 vYtX/FngtZyjmi1hKbnCgVHdqInmpGD2XQXvz4QbHDcsnXMQcwTW9OBmAE3dbtEElY
+	 ZPJMxz87zToRSWL8cfb/7P/NZolS10MsJ1CV1u96gyYkJcDOWF3dqLvQDdv2nISdPP
+	 Sb7+h/aqkKpBA==
+Message-ID: <sashiko-outbox-282858@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.18] ksmbd: use requested mode in POSIX
- creates
+Subject: Re: [PATCH AUTOSEL 7.3] smb: prevent TIF_NOTIFY_SIGNAL from
+ interrupting
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-840-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-898-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-840-sashal@kernel.org>
+ <20261221171316.1184659-898-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,24 +61,37 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:23:50 +0000
+Date: Mon, 21 Dec 2026 19:26:57 +0000
 
-> From: Namjae Jeon <linkinjeon@kernel.org>
+> From: Christian Brauner <brauner@kernel.org>
 >=20
-> [ Upstream commit 2cddef9fab171a76ab14dce7a05e95a9735213d6 ]
+> [ Upstream commit d0ae35565f5d588b5912e0a5355ada4ca72d2c02 ]
 >=20
-> The share mode helpers treat a requested POSIX mode of zero as an
-> unspecified mode, replacing it with the share's default permissions.
+> smb blocks every signal during some sends:
 >=20
-> Use the requested mode, including zero, before applying the share masks
-> and forced modes. Pass an explicit default-mode sentinel for non-POSIX
-> creates to keep their existing mode selection.
+> 	sigfillset(&mask);
+> 	sigprocmask(SIG_BLOCK, &mask, &oldmask);
 >=20
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+> An incomplete or partial send would cause the connection to become out
+> of sync. That in turn would cause the session to be torn down and
+> reconnected.
+>=20
+> In commit 00be6f26a2a7 ("smb: client: transport: avoid reconnects
+> triggered by pending task work") smb hand-rolled its own solution. Have
+> it use the new no_notify_signal_save() critical section instead.
+>=20
+> This stops io_uring from cancelling a send in flight but that's just
+> like it is today and it is bounded by sk_sndtimeo at around 15s.
+>=20
+> Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-4-6609e=
+42b3157@kernel.org
+> Acked-by: Paulo Alcantara <pc@manguebit.org>
+> Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-840-sashal@kernel.org?part=3D1
+659-898-sashal@kernel.org?part=3D1
