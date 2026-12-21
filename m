@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869615;
-	b=tuc4LXNv6ZJ9i7ZJPxh/wsgVmtq7L5E1+kHU4vnCKcajMlPOp3x4sfTYtCCPeGbm6XPy
-	 1IKBUg+G86FKpC+Gk4CFFM2h2tCiuTcxZhMEqgjldRAn96zrumVTvXxjN06+vrl/4ISDP
-	 j8lPDip7j3r3svkeE0+w1vx3WDw3P+7akOEjhYG0U46FB0TYjbwB5/je8KNelf2JWrpdM
-	 WBFKumPV04HwHyceg8L9QEK0svxbW1Ro6W8eJi8Aw4wAQfibKzaXK4pRafZl/BZ7SYHGW
-	 tLM+4jW23eo4BvVLrVCKfZ/Ao3XgsdL5hhNtnbV6p4X3dthjUBKFCt/2O6lZwuFtE2Q==
+	t=1797869795;
+	b=VLbVnpvSoR09ERsMjB+znFUdDWQy7fE9MM58fGHtQEJ7pVsbowWQEmvCS3tCI4jrn5QB
+	 SO0m3B2+nSekpVnCVvjoqXw4D9tuG2YV92lX7o6QNE7R6u3mBSjd/6Enaypba02alykUh
+	 YK3NsNEYfRTTdjqtD7+Mq1/VIeRypsIkXqdBlCrYSEem2hhLBHw0pdZwT5SSstbFzL+Lt
+	 i1BaR7mflT2Rio4vf1uPUp+8s6Z7HakWPbQIjAlqhfaJXZeeVLsqzgz8wandjDMJnkmv6
+	 UYEkHXh/W0JT4T8+YqjXyl46+meopXTXvTKK/x8FcFFwTzkIlKKntZ/I/rqugIsgvmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SDO9KZcqYNXCUcFxLIs2ltfaHbkwPlfeKIGtphOa/l4=;
-	b=x1LJIJNjbWRVYaWc53z/mVCFLV3NktULUSVmeEkAtROpqOVj4XLM1LgwhOFacf1QnLiC
-	 uBYdYOFdzB1ur4wup24VzyznyQuLDu6vMdBCEARaE/91rfqjjX5TqvTSa6WSOheCpVyZw
-	 5yRFJuBd7hKe8RDvrcNOzVm8rGw2V3eu/46A2V+1j0H7k0abBP5BZyrx9Cs2JKR6KJii/
-	 1H/EX8U+FKiFEg+7ecmXBeZXHixvHx5HC6KQm+PHhq6dSBKVg63LtD2MIgfBHqkymP9sV
-	 SZ52nfj9AXzjtg6hB/a9eRzCioRsNpMzS9B8Wb255MXTZHLpCgIMqE+9eq4z4zU/HVQ==
+	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
+	b=GpQmM78ZJ9SzUlGX+lPcPUX98SB6VW0ysMVAWGE0ZKj6w0IFvFIKqXtpdoQwxk7i735+
+	 C3ujFCWhKVIcjzwO0CmRvgxpDDtclSHF2BQKDlaasPJsjL69EjF7PhlRwFZrXn09URnVL
+	 w+0xJJsQITNyrphy4DSQqTB5PLx2CHP9mLtdVwur9zI8HEa4z5/OowdX2ATtbv2GdRmiG
+	 8RFu/uX/teIHXCluWglGkJVEB2IWM4v2XSnHnqRJtHh4ad7yMKftyxO0vFlOwgd08QM46
+	 GgxuCMpGM55u3RCd75v5R9fRVtGwRXqCZ9nGKM/4aQxkD3jVjbgZed30YX9xwjxrB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mafe9A3+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE5606A31A;
-	Mon, 21 Dec 2026 16:13:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB6606A31A;
+	Mon, 21 Dec 2026 16:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mafe9A3+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208361F000D9;
-	Mon, 21 Dec 2026 16:13:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9EF81F000D9;
+	Mon, 21 Dec 2026 16:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869615;
-	bh=SDO9KZcqYNXCUcFxLIs2ltfaHbkwPlfeKIGtphOa/l4=;
+	s=korg; t=1797869795;
+	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mafe9A3+8yCGiEs57N5WA8COAJSdVq4g5jVk8eJg0NOITdDm+SqvVsySmJsatjm7X
-	 p6bN2HkqIgzk8uEVKfxiJaQsYiTNedh2seyV21NkvVzbW+eJDJ7pkDR93lJzKPudwK
-	 nC2N7ke4YRMK12rNBBXnW1XEmXBtKGNYKtfTtyQ0=
+	b=JL7UwHpUPyDiK4MnjR7/f6jRxY5CItBFpmN5lN3IW1vHCP8R+QH967ta5I7EtdiVH
+	 NK4hcznh7U4/YEqLaM2airwvF0L4WAWrme6R5jQMhtVlYYg8etOAZsN3VUC4XpwY4E
+	 +XC40IU05jli3LtuLQynJcuc/1TY9an/TsBIir+Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Steve French <sfrench@samba.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
-	Enzo Matsumiya <ematsumiya@suse.de>,
+	Tom Talpey <tom@talpey.com>,
 	linux-cifs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Steve French <stfrench@microsoft.com>,
+	samba-technical@lists.samba.org,
+	Stefan Metzmacher <metze@samba.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 106/336] cifs: Scripted clean up fs/smb/client/dfs_cache.h
-Date: Mon, 21 Dec 2026 16:50:47 +0100
-Message-ID: <20261221155105.797235268@linuxfoundation.org>
+Subject: [PATCH 6.18 124/336] smb: smbdirect: give back the send credit if waiting for a recv credit fails
+Date: Mon, 21 Dec 2026 16:51:05 +0100
+Message-ID: <20261221155106.217146764@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -74,61 +72,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Howells <dhowells@redhat.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-[ Upstream commit fcc9f8cc812db02ab9c9fd41143c66d659dfc40c ]
+[ Upstream commit c432ba0c7cfc60f36d26cb1740158b309b73ce0a ]
 
-Remove externs, correct argument names and reformat declarations.
+If smbdirect_connection_send_single_iter() got the last send credit
+and has no recv credits to grant, it waits for the refill work or for
+the peer to grant new credits. If that wait failed, it jumped to
+credit_failed, which only gives back the local credit, so the send
+credit it already took was lost.
 
-Signed-off-by: David Howells <dhowells@redhat.com>
-cc: Steve French <sfrench@samba.org>
-cc: Paulo Alcantara <pc@manguebit.org>
-cc: Enzo Matsumiya <ematsumiya@suse.de>
-cc: linux-cifs@vger.kernel.org
-cc: linux-fsdevel@vger.kernel.org
-cc: linux-kernel@vger.kernel.org
-Acked-by: Enzo Matsumiya <ematsumiya@suse.de>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: eaf10afc0cb3 ("smb: client: convert DFS prefix from cache charset on reconnect")
+As it was the last send credit, sc->send_io.credits.count stays at 0,
+so every following send waits until the connection is torn down,
+e.g. by the keepalive timeout.
+
+Jump to alloc_failed instead, which also gives back the send credit.
+
+The error paths of smbdirect_connection_send_single_iter() also don't
+wake up the credit waiters and don't give back granted receive
+credits, that is fixed by "smb: smbdirect: wake up the credit waiters
+after a failed send" and "smb: smbdirect: give back granted receive
+credits if a send fails".
+
+Fixes: 8cf2bbac6281 ("smb: server: fix last send credit problem causing disconnects")
+Fixes: 54abc694ebb8 ("smb: smbdirect: introduce smbdirect_connection_send_iter() and related functions")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Adapted the shared SMB Direct change to separate client and server implementations using their existing cleanup labels. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/dfs_cache.h | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ fs/smb/client/smbdirect.c      | 3 ++-
+ fs/smb/server/transport_rdma.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/dfs_cache.h b/fs/smb/client/dfs_cache.h
-index 18a08a2ca93ba..c99dc3546c700 100644
---- a/fs/smb/client/dfs_cache.h
-+++ b/fs/smb/client/dfs_cache.h
-@@ -37,17 +37,22 @@ int dfs_cache_init(void);
- void dfs_cache_destroy(void);
- extern const struct proc_ops dfscache_proc_ops;
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index e2b20219ba2c7..5acbf17157545 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -1438,10 +1438,11 @@ static int smbd_post_send_iter(struct smbdirect_socket *sc,
+ 					      sc->status != SMBDIRECT_SOCKET_CONNECTED);
+ 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
+ 			rc = -ENOTCONN;
++		/* we already have a send credit to give back */
+ 		if (rc < 0) {
+ 			log_outgoing(ERR, "disconnected not sending on last credit\n");
+ 			rc = -EAGAIN;
+-			goto err_wait_credit;
++			goto err_alloc;
+ 		}
  
--int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses, const struct nls_table *cp,
--		   int remap, const char *path, struct dfs_info3_param *ref,
-+int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses,
-+		   const struct nls_table *cp, int remap, const char *path,
-+		   struct dfs_info3_param *ref,
- 		   struct dfs_cache_tgt_list *tgt_list);
- int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
- 			 struct dfs_cache_tgt_list *tgt_list);
--void dfs_cache_noreq_update_tgthint(const char *path, const struct dfs_cache_tgt_iterator *it);
--int dfs_cache_get_tgt_referral(const char *path, const struct dfs_cache_tgt_iterator *it,
-+void dfs_cache_noreq_update_tgthint(const char *path,
-+				    const struct dfs_cache_tgt_iterator *it);
-+int dfs_cache_get_tgt_referral(const char *path,
-+			       const struct dfs_cache_tgt_iterator *it,
- 			       struct dfs_info3_param *ref);
--int dfs_cache_get_tgt_share(char *path, const struct dfs_cache_tgt_iterator *it, char **share,
--			    char **prefix);
--char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp, int remap);
-+int dfs_cache_get_tgt_share(char *path,
-+			    const struct dfs_cache_tgt_iterator *it,
-+			    char **share, char **prefix);
-+char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp,
-+			       int remap);
- int dfs_cache_remount_fs(struct cifs_sb_info *cifs_sb);
- void dfs_cache_refresh(struct work_struct *work);
+ 		new_credits = manage_credits_prior_sending(sc);
+diff --git a/fs/smb/server/transport_rdma.c b/fs/smb/server/transport_rdma.c
+index fed0c7db224f1..9875bc9cdbda2 100644
+--- a/fs/smb/server/transport_rdma.c
++++ b/fs/smb/server/transport_rdma.c
+@@ -1423,8 +1423,9 @@ static int smb_direct_post_send_data(struct smbdirect_socket *sc,
+ 					       sc->status != SMBDIRECT_SOCKET_CONNECTED);
+ 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
+ 			ret = -ENOTCONN;
++		/* we already have a send credit to give back */
+ 		if (ret < 0)
+-			goto credit_failed;
++			goto header_failed;
  
+ 		new_credits = manage_credits_prior_sending(sc);
+ 	}
 -- 
 2.53.0
 
