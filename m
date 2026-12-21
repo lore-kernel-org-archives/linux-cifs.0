@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869795;
-	b=VLbVnpvSoR09ERsMjB+znFUdDWQy7fE9MM58fGHtQEJ7pVsbowWQEmvCS3tCI4jrn5QB
-	 SO0m3B2+nSekpVnCVvjoqXw4D9tuG2YV92lX7o6QNE7R6u3mBSjd/6Enaypba02alykUh
-	 YK3NsNEYfRTTdjqtD7+Mq1/VIeRypsIkXqdBlCrYSEem2hhLBHw0pdZwT5SSstbFzL+Lt
-	 i1BaR7mflT2Rio4vf1uPUp+8s6Z7HakWPbQIjAlqhfaJXZeeVLsqzgz8wandjDMJnkmv6
-	 UYEkHXh/W0JT4T8+YqjXyl46+meopXTXvTKK/x8FcFFwTzkIlKKntZ/I/rqugIsgvmA==
+	t=1797870102;
+	b=DBXq1B/d+CWftIrtBBlIHPyM6kr4D8YzTKJb7zTPu18ywb/9bp8CV9jVvIeiRCmIifRI
+	 1tjw+ssRUS+x3cmwe2273gpjHGkO3QJQS5fZ/ynwEKMa+0rJvskYCkYvd4jNaVzKSmx84
+	 ewYWgNaqKzFkOJpsh86SmxEey1406CYPOG7IOVQsZET0TQXGDhUeBbw19G8Xuxe+w8nqA
+	 JDVE17BQ4cdcv4goTF5DXbOI7BffDC7Uwn8k6/D2nGHPPyoQAfE5J5S2D88mQqMRPSeVu
+	 cHMaLieDJ6BmL3fAGjA1MhjoxA7+NQOgKAg4uL6EuG86DOVHeAkR9a4Y/RU8qTiD8wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870102;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
-	b=GpQmM78ZJ9SzUlGX+lPcPUX98SB6VW0ysMVAWGE0ZKj6w0IFvFIKqXtpdoQwxk7i735+
-	 C3ujFCWhKVIcjzwO0CmRvgxpDDtclSHF2BQKDlaasPJsjL69EjF7PhlRwFZrXn09URnVL
-	 w+0xJJsQITNyrphy4DSQqTB5PLx2CHP9mLtdVwur9zI8HEa4z5/OowdX2ATtbv2GdRmiG
-	 8RFu/uX/teIHXCluWglGkJVEB2IWM4v2XSnHnqRJtHh4ad7yMKftyxO0vFlOwgd08QM46
-	 GgxuCMpGM55u3RCd75v5R9fRVtGwRXqCZ9nGKM/4aQxkD3jVjbgZed30YX9xwjxrB1A==
+	bh=ub84IwiHJbpAfpCUZneKL/ok9rRSFmLpa8VonFY/7ts=;
+	b=HoXSPRzBTn3PJSVrByLoJZ9Wh12B14WT3dAnTSmbj67XZ7D5FqMg7iCT1psaCtL60FFQ
+	 KpBt4T0yJIoc8LWfPmK3dhbXBZVRX7HPrEp6kEUNiO6EpISTLhmDBKISn4fXSG/YGTOnl
+	 gvkybiW7DGA82wvtpRFQ7QVzzaYx48HgVaQgL3MXzYA1EjywgG0izlRMxJZqM8x4tk0v8
+	 UXu1VKZIqgvz/GtMNG0aqDKgR450irlSabbxwilhaCIkJuBqjHsBI6z7Ip50yh+0S2s8e
+	 gsffu1MiPCS09m35am7defOxGoOCl7/iJNaeTmLaUGfZwlGDvMgb5l1xpNrjr4X9CEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoUXwGi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB6606A31A;
-	Mon, 21 Dec 2026 16:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE921606A31A;
+	Mon, 21 Dec 2026 16:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JL7UwHpU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9EF81F000D9;
-	Mon, 21 Dec 2026 16:16:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoUXwGi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305421F000D9;
+	Mon, 21 Dec 2026 16:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869795;
-	bh=qiKPOI9Pk049Ey7sgjnS+pWRZ+fN6vXXJ3M0g5B3IB0=;
+	s=korg; t=1797870102;
+	bh=ub84IwiHJbpAfpCUZneKL/ok9rRSFmLpa8VonFY/7ts=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JL7UwHpUPyDiK4MnjR7/f6jRxY5CItBFpmN5lN3IW1vHCP8R+QH967ta5I7EtdiVH
-	 NK4hcznh7U4/YEqLaM2airwvF0L4WAWrme6R5jQMhtVlYYg8etOAZsN3VUC4XpwY4E
-	 +XC40IU05jli3LtuLQynJcuc/1TY9an/TsBIir+Q=
+	b=KoUXwGi5Ji8UfszRLrUWXeiinwtqJIK+KivyEeeCQCzm3RJU86SrUjsAmAyeSiDPM
+	 WG9GqNpNDeTM18VijDB5nmLh8VzI+MnbcyadEEHNX7N3M6drU0MSDzhtMIaTEnpSbT
+	 AJrl9gIncgpDcihQx38r/MFkoDIPLN225cYraMrI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,11 +46,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tom Talpey <tom@talpey.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
+	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
 	Stefan Metzmacher <metze@samba.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 124/336] smb: smbdirect: give back the send credit if waiting for a recv credit fails
-Date: Mon, 21 Dec 2026 16:51:05 +0100
-Message-ID: <20261221155106.217146764@linuxfoundation.org>
+Subject: [PATCH 6.18 301/336] smb: smbdirect: dont warn about a status changed by a concurrent teardown
+Date: Mon, 21 Dec 2026 16:54:02 +0100
+Message-ID: <20261221155110.368058484@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -74,78 +75,177 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-[ Upstream commit c432ba0c7cfc60f36d26cb1740158b309b73ce0a ]
+[ Upstream commit c6173c363f6cf1d61a2182593d7d02aeac5968bf ]
 
-If smbdirect_connection_send_single_iter() got the last send credit
-and has no recv credits to grant, it waits for the refill work or for
-the peer to grant new credits. If that wait failed, it jumped to
-credit_failed, which only gives back the local credit, so the send
-credit it already took was lost.
+syzbot reported this warning:
 
-As it was the last send credit, sc->send_io.credits.count stays at 0,
-so every following send waits until the connection is torn down,
-e.g. by the keepalive timeout.
+  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
+  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
+  Workqueue: rdma_cm cma_work_handler
+  Call Trace:
+   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
+   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
 
-Jump to alloc_failed instead, which also gives back the send credit.
+The waiter in smbdirect_connection_wait_for_connected() was interrupted
+by a signal, so it called smbdirect_socket_schedule_cleanup(), which
+sets first_error and changes the status, without the handler lock of
+the rdma cm id, while smbdirect_connect_rdma_event_handler() was
+running.
 
-The error paths of smbdirect_connection_send_single_iter() also don't
-wake up the credit waiters and don't give back granted receive
-credits, that is fixed by "smb: smbdirect: wake up the credit waiters
-after a failed send" and "smb: smbdirect: give back granted receive
-credits if a send fails".
+SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
+the status, but there was nothing that made sure the first_error
+written before the status is also seen before it, the compiler could
+even reuse the value of the first_error check at the start of the
+event handler. So the handler saw first_error == 0 and the status
+changed by the teardown, which is not unexpected.
 
-Fixes: 8cf2bbac6281 ("smb: server: fix last send credit problem causing disconnects")
-Fixes: 54abc694ebb8 ("smb: smbdirect: introduce smbdirect_connection_send_iter() and related functions")
+Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
+itself, smbdirect_socket_cleanup_work() write first_error with
+WRITE_ONCE() and order it before the status changes with smp_wmb() and
+__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
+checks first_error again, after smp_rmb(), if the status is not the
+expected one, so such a status change is handled like an error
+without a warning.
+
+Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
+Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted the shared SMB Direct change to separate client and server implementations using their existing cleanup labels. ]
+[ sashal: Adapted shared SMB Direct teardown to separate client and server routines using READ_ONCE() for error checks because the cleanup lock is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/smbdirect.c      | 3 ++-
- fs/smb/server/transport_rdma.c | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ fs/smb/client/smbdirect.c                  |   14 ++++++++++----
+ fs/smb/common/smbdirect/smbdirect_socket.h |   16 +++++++++++++---
+ fs/smb/server/transport_rdma.c             |   14 ++++++++++----
+ 3 files changed, 33 insertions(+), 11 deletions(-)
 
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index e2b20219ba2c7..5acbf17157545 100644
 --- a/fs/smb/client/smbdirect.c
 +++ b/fs/smb/client/smbdirect.c
-@@ -1438,10 +1438,11 @@ static int smbd_post_send_iter(struct smbdirect_socket *sc,
- 					      sc->status != SMBDIRECT_SOCKET_CONNECTED);
- 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
- 			rc = -ENOTCONN;
-+		/* we already have a send credit to give back */
- 		if (rc < 0) {
- 			log_outgoing(ERR, "disconnected not sending on last credit\n");
- 			rc = -EAGAIN;
--			goto err_wait_credit;
-+			goto err_alloc;
- 		}
+@@ -206,8 +206,8 @@ static void smbd_disconnect_rdma_work(st
+ 	struct smbdirect_socket *sc =
+ 		container_of(work, struct smbdirect_socket, disconnect_work);
  
- 		new_credits = manage_credits_prior_sending(sc);
-diff --git a/fs/smb/server/transport_rdma.c b/fs/smb/server/transport_rdma.c
-index fed0c7db224f1..9875bc9cdbda2 100644
+-	if (sc->first_error == 0)
+-		sc->first_error = -ECONNABORTED;
++	if (READ_ONCE(sc->first_error) == 0)
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 
+ 	/*
+ 	 * make sure this and other work is not queued again
+@@ -220,6 +220,9 @@ static void smbd_disconnect_rdma_work(st
+ 	disable_work(&sc->idle.immediate_work);
+ 	disable_delayed_work(&sc->idle.timer_work);
+ 
++	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
++	smp_wmb();
++
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
+@@ -262,8 +265,8 @@ static void smbd_disconnect_rdma_work(st
+ 
+ static void smbd_disconnect_rdma_connection(struct smbdirect_socket *sc)
+ {
+-	if (sc->first_error == 0)
+-		sc->first_error = -ECONNABORTED;
++	if (READ_ONCE(sc->first_error) == 0)
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 
+ 	/*
+ 	 * make sure other work (than disconnect_work) is
+@@ -275,6 +278,9 @@ static void smbd_disconnect_rdma_connect
+ 	disable_work(&sc->idle.immediate_work);
+ 	disable_delayed_work(&sc->idle.timer_work);
+ 
++	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
++	smp_wmb();
++
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
+ 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
+--- a/fs/smb/common/smbdirect/smbdirect_socket.h
++++ b/fs/smb/common/smbdirect/smbdirect_socket.h
+@@ -410,14 +410,24 @@ static __always_inline void smbdirect_so
+ 	init_waitqueue_head(&sc->mr_io.cleanup.wait_queue);
+ }
+ 
++/*
++ * A concurrent disconnect sets first_error before changing the status.
++ * If the status is unexpected, check first_error again after smp_rmb()
++ * so we don't warn about a status change caused by teardown.
++ */
+ #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
+ 	bool __failed = false; \
+-	if (unlikely((__sc)->first_error)) { \
++	if (unlikely(READ_ONCE((__sc)->first_error))) { \
+ 		__failed = true; \
+ 		__error_cmd \
+-	} else if (unlikely((__sc)->status != (__expected_status))) { \
++	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
+ 		__failed = true; \
+-		__unexpected_cmd \
++		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
++		if (READ_ONCE((__sc)->first_error)) { \
++			__error_cmd \
++		} else { \
++			__unexpected_cmd \
++		} \
+ 	} \
+ 	__failed; \
+ })
 --- a/fs/smb/server/transport_rdma.c
 +++ b/fs/smb/server/transport_rdma.c
-@@ -1423,8 +1423,9 @@ static int smb_direct_post_send_data(struct smbdirect_socket *sc,
- 					       sc->status != SMBDIRECT_SOCKET_CONNECTED);
- 		if (sc->status != SMBDIRECT_SOCKET_CONNECTED)
- 			ret = -ENOTCONN;
-+		/* we already have a send credit to give back */
- 		if (ret < 0)
--			goto credit_failed;
-+			goto header_failed;
+@@ -234,8 +234,8 @@ static void smb_direct_disconnect_rdma_w
+ 	struct smbdirect_socket *sc =
+ 		container_of(work, struct smbdirect_socket, disconnect_work);
  
- 		new_credits = manage_credits_prior_sending(sc);
- 	}
--- 
-2.53.0
-
+-	if (sc->first_error == 0)
+-		sc->first_error = -ECONNABORTED;
++	if (READ_ONCE(sc->first_error) == 0)
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 
+ 	/*
+ 	 * make sure this and other work is not queued again
+@@ -247,6 +247,9 @@ static void smb_direct_disconnect_rdma_w
+ 	disable_delayed_work(&sc->idle.timer_work);
+ 	disable_work(&sc->idle.immediate_work);
+ 
++	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
++	smp_wmb();
++
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
+@@ -290,8 +293,8 @@ static void smb_direct_disconnect_rdma_w
+ static void
+ smb_direct_disconnect_rdma_connection(struct smbdirect_socket *sc)
+ {
+-	if (sc->first_error == 0)
+-		sc->first_error = -ECONNABORTED;
++	if (READ_ONCE(sc->first_error) == 0)
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 
+ 	/*
+ 	 * make sure other work (than disconnect_work) is
+@@ -302,6 +305,9 @@ smb_direct_disconnect_rdma_connection(st
+ 	disable_work(&sc->idle.immediate_work);
+ 	disable_delayed_work(&sc->idle.timer_work);
+ 
++	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
++	smp_wmb();
++
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
+ 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
 
 
