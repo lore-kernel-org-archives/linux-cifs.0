@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874851;
-	b=1++zoa6Hcv7FbxMIe/ITqBNQ1VBUI05F+24BDGlilR/rUocm5/q6Tpw2iG0MRp30Xmd8
-	 ryyrgSZ/QrS/+AmjirUjoL+Y98H54qjgHlH1iYEWZVFZY96xav+EiKUlvJxoF0G8p8G/5
-	 /pTbqZZb+vJ00K2n8HKdkSFnlcVLB0SXb8t53N7xWCPPk5WHe2ZtUMYbh4UjoQPKk6nbM
-	 x5/8fBe/tm3QHxidGSMFYZex3tc3LtuqZ44U126CT/am0Yjs48ttF9nGaqpQZnd8ESxgD
-	 dawFBMQSe66N5sBISQtY45yB6HF0bpQzTL7vcmy9LW5v5tj3aDMERdwolrX3g26RmSQ==
+	t=1797875051;
+	b=tv0lUwTVk7egNfX4nKgAgs+0lZmmJ9+S4H15HT8KwqALlU2pc1w1edDNY8nxnQn3tI9/
+	 B9TuGRQJE3UCebAiJM10ydP7mx59DiJrs5w+KAu01fufW4xJ4FwP85ecezgoXMsbTYw2Y
+	 +1dQQ8qb61Uc+xPPoI30WwkLUYhMdvuDNn6PDcrOaU2nQT72n6sCvEG74pjU0apIWi4nb
+	 P8vs1Y6wHibslKzc6eCv8ysQDHtEiQU8OnJL0Qpbz/aTAwbFoFQb7R1eWIRZOFuCZcznQ
+	 MC6jmj0QDI87G3SRRG4j5IG39zrWNTwh7boaz423B4iR6n4O/EdB65FoS+cNEVPcrVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
-	b=KTr6epGEnM1MEEqvpmuVSbHizyoA9zPRCs6fpyQoQlPSdydaxqAJ4yt29Ja9aietVt/h
-	 /bDAf7w70l/G2q7jByBAxqY7NbAfD/4LptDdFue/nn5qNDXJaRYT5+iKF92uAcG962FU2
-	 UMrh8TWsZJD/QVkd8hMKNbjkZaQKGQ2IRf8sWM8WOfGoUk77cXuDJox9Mf4yhWYaAu9dV
-	 YvCIvkJXitCKBQXpBUGlRpz+eI0E4KCTHijRAkMGls/th6kp6jg3DBAENQ/Z5yqNOH5bS
-	 znUDOx/q20DY0FNu7xvojEG5L7XTpH3hnnsaECdyOwFPZ0RyzksdnIhIetQwLhF/08g==
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
+	b=XpPPVdwtty2GF/ikMkRyNoXtgN1MpybktC1juGgN65T5vDN0SKMT5q4efsGi5gEfxajv
+	 3Cv8bBphQdFU1IQX78xGt/BGXPq31D/BILkhzJiEFC+GM6FVbv5i96XiM+sMqDTLl1cYg
+	 CdZd2Kq0/Sqb6yVX45QOsBoqwp/YPvAQ1JdQDcejXQqJjKEoyOm7sf85EXggTUbAL/3Nn
+	 3aI4ep1o8Y/Dv2Eh6L42E1aW/szsXxOxXJilXfq5iOClHgVccYsID/LBjcmWbVMKG8kuT
+	 p0oZ1g/MtD4DsBoXN2QYHvWv0mluoJWmm15q0NCleAJ/CBoXmT1QxIG5aC57BWOwMdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F5F60BE728;
-	Mon, 21 Dec 2026 17:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D151560C9C6D;
+	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CE41F000DB;
-	Mon, 21 Dec 2026 17:40:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959A51F000DE;
+	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874851;
-	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
+	s=k20260515; t=1797875051;
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H9ovc64kvun9CvKz74GkcuRzQDrMpQSdZtIKQF1chSmZbz0/z6cB4+gIkn5SQzk8d
-	 mU6sq5O9IGUnazmZ1ou+3S9qvMu5yh456QdYouviMcE5fnXNbPJzNwo4VgL63VEtrl
-	 T6Yc/iaeyW9yXQQ9PRaUTMZrJBqs5/3s5uD+gqKj47BfbfDIrMt1m04yS0ECt+kaXe
-	 UGfz57mUe0ex4iyeS8eCoEt3fKNUj5PG3nkcHyxSY8oXtJpp8u9TWY2yY2Q/2mMMkA
-	 UE+9CFo9Or1L8GprRMxl9OC3KQazDJu0bbPW1doMDj22pvQfjXTlFP2faiyYJfAc/z
-	 9s61iZ+vPEZ8g==
+	b=D3SZO0iyEwMN0CiWLVjL+SRuMc83JMlF0TnbGP20IY0O2VBgxSDB/48/lWqaZ5SNH
+	 E3xWWSQSrZ5aJBk5aEzvPZKgAQJgV0dv7daBEWEXaVInxwUjcg65JMG+c+QAxMeWaS
+	 dZWJjxEmHdG3exAAsxBuC4+d/5bJKQjlcv5owutvjCqTC5Gy1VgYmX1aDkIdao+64U
+	 jm81rNeiRtE5DQHZl6f0/asjQg9oI22DLh1KTup3WR5M9/dvY21B0ac1qcfbk8Zrug
+	 eVr+ngbmKEebkFVqOO1k0a5UCrbghBNy+TLRLRrEZSNhNwyvt8LWGpzCEmx6Gip1p4
+	 pWcgWbh/TUiWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Oleg Nesterov <oleg@redhat.com>,
+Cc: ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	sfrench@samba.org,
 	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: prevent TIF_NOTIFY_SIGNAL from interrupting
-Date: Mon, 21 Dec 2026 12:03:33 -0500
-Message-ID: <20261221171316.1184659-898-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb/server: support compound fid in notify requests
+Date: Mon, 21 Dec 2026 12:05:28 -0500
+Message-ID: <20261221171316.1184659-1013-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,388 +70,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Brauner <brauner@kernel.org>
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-[ Upstream commit d0ae35565f5d588b5912e0a5355ada4ca72d2c02 ]
+[ Upstream commit 6a382d59995175136639bf502fd53050e45d5400 ]
 
-smb blocks every signal during some sends:
+A Windows client can send a compound request containing:
 
-	sigfillset(&mask);
-	sigprocmask(SIG_BLOCK, &mask, &oldmask);
+  Create Request, File: <share>; Notify Request
 
-An incomplete or partial send would cause the connection to become out
-of sync. That in turn would cause the session to be torn down and
-reconnected.
+The Notify Request uses FFFF...FFFF as the compound FID.
 
-In commit 00be6f26a2a7 ("smb: client: transport: avoid reconnects
-triggered by pending task work") smb hand-rolled its own solution. Have
-it use the new no_notify_signal_save() critical section instead.
-
-This stops io_uring from cancelling a send in flight but that's just
-like it is today and it is bounded by sk_sndtimeo at around 15s.
-
-Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-4-6609e42b3157@kernel.org
-Acked-by: Paulo Alcantara <pc@manguebit.org>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The SMB send path in this 7.3.6 tree still aborts a blocking send when
-`TIF_NOTIFY_SIGNAL` is set. The new critical section stops that abort,
-and the helper it needs is already present.
+# Analysis: 6a382d599951 "smb/server: support compound fid in notify
+requests" for 7.3.y
 
-## Phase 1: Commit message forensics
+**Recommendation: backport (YES).** The commit removes a wrong special
+case that 152036e875e8 added in v7.3-rc1. That code is in this v7.3.6
+tree. It mishandles the normal way Windows clients ask for change
+notifications, and the person who wrote it later said on the list that
+it was a mistake. The patch only deletes code and applies cleanly here.
 
-**Step 1.1**
-Record: [smb] [prevent] `TIF_NOTIFY_SIGNAL` from interrupting an SMB
-send that has already blocked every real signal.
+## Phase 1: Commit message
+- **1.1** Subsystem `smb/server` (ksmbd). The verb is "support", but the
+  change removes code that intercepts all-ones (FFFF) FileIds. Record:
+  ksmbd; "support"; honor the compound FileId in CHANGE_NOTIFY.
+- **1.2** Tags: only author and maintainer sign-offs (ChenXiaoSong,
+  Namjae Jeon). There is no Fixes:, Reported-by:, Link: or Cc: stable.
+  The patch is 1/3 of the series "ksmbd: refactor smb2_notify() to a
+  blocking wait".
+- **1.3** Windows sends the related compound `CREATE <share>;
+  CHANGE_NOTIFY`, and the Notify carries FFFF...FFFF, meaning "use the
+  FileId the Create just produced". The message does not describe a
+  symptom.
+- **1.4** Record: this is a hidden fix. The removed block treats every
+  FFFF Notify as a "macOS share-root sentinel" and completes it at once
+  with STATUS_NOTIFY_CLEANUP, even when FFFF stands for the handle the
+  Create just opened.
 
-**Step 1.2**
-Record: Link `https://patch.msgid.link/20260824-work-
-tif_notify_signal-v2-4-6609e42b3157@kernel.org` (series v2, patch 4/5).
-Acked-by Paulo Alcantara. Reviewed-by Oleg Nesterov. Signed-off-by
-Christian Brauner. No Fixes:, no Reported-by, no Tested-by, no Cc:
-stable on this patch. Sibling patches 1, 2, and 5 in the same series do
-carry Cc: stable. Absence of that tag is not treated as a reason to
-reject.
-
-**Step 1.3**
-Record: SMB fills the signal mask around `smb_send_kvec()` because a
-partial send desynchronizes the framing and the client tears the session
-down and reconnects. Commit `00be6f26a2a7` papered over
-`TIF_NOTIFY_SIGNAL` by retrying `-EINTR` when task work was pending.
-This patch replaces that with `no_notify_signal_save()`. The author says
-io_uring still cannot cancel the in-flight send, and the wait stays
-bounded by the socket send timeout (the in-tree comment says about 15s;
-this tree sets `sk_sndtimeo` to `5 * HZ`, and a blocking send retries 3
-times).
-
-**Step 1.4**
-Record: Yes, this is a real fix written as a conversion. The hand-rolled
-retry does not stop `signal_pending()` inside the TCP wait, so the send
-still fails and the session is still dropped.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: One file, `fs/smb/client/transport.c`, +4/−9. Function modified:
-`smb_send_kvec()`. Drops `#include <linux/task_work.h>`. Single-file
-surgical change. `git apply --check` of upstream `d0ae35565f5d` succeeds
-(hunk offset −1).
-
-**Step 2.2**
-Record: Before, `sock_sendmsg()` runs with only
-`sigprocmask(SIG_BLOCK)`, and `-EINTR` is retried only when
-`task_work_pending(current)` is true, at most 3 times on a blocking
-socket with `msleep(2)` then `msleep(4)`. After,
-`scoped_guard(no_notify_signal)` wraps `sock_sendmsg()`, and only
-`-EAGAIN` is retried. Real `-EINTR` returns immediately.
-
-**Step 2.3**
-Record: Logic / signal-correctness fix. `signal_pending()` in this tree
-already ignores `TIF_NOTIFY_SIGNAL` while `PF_NO_NOTIFY_SIGNAL` is set.
-`sk_stream_wait_memory()` returns `-EINTR` immediately when
-`signal_pending()` is true, before it sleeps. `sock_intr_errno()`
-returns `-EINTR` because the CIFS send timeout is `5 * HZ`, not
-`MAX_SCHEDULE_TIMEOUT`. The old check therefore sees that `-EINTR`, but:
-
-- `klp_send_signals()` calls `set_notify_signal()` without queueing task
-  work, so `task_work_pending()` is false and the retry does not run.
-- When task work is pending, each retry still returns at once because
-  the flag stays set. The 5-second wait never happens.
-- `__smb_send_rqst()` then does `if (signal_pending(current) &&
-  total_len != send_length) rc = -ERESTARTSYS`. `-ERESTARTSYS` is −512,
-  which is neither `-EINTR` nor `-EAGAIN`, so the function logs `Error
-  -512` and calls `cifs_signal_cifsd_for_reconnect()`. That is the
-  failure `00be6f26a2a7` described.
-
-The guard makes the wait actually sleep until buffer space appears or
-`sk_sndtimeo` expires. A completed send leaves `total_len ==
-send_length`, so that reconnect check does not fire. `TIF_SIGPENDING` is
-unchanged, so a real signal still interrupts.
-
-**Step 2.4**
-Record: Obviously correct, same pattern as the coredump and pid-
-namespace guards already in this tree. No new lock. The flag is restored
-by the guard destructor. Worst case, io_uring task work on this task
-waits out the existing send timeout instead of killing the SMB session.
-Low regression risk.
+## Phase 2: The diff
+- **2.1** One file, `fs/smb/server/smb2pdu.c`: 41 lines removed, none
+  added, all in `smb2_notify()`.
+- **2.2** Before: any Notify with FFFF in both FileId fields got
+  STATUS_PENDING and then an immediate STATUS_NOTIFY_CLEANUP, and was
+  never attached to a handle. After: it goes through
+  `ksmbd_lookup_fd_slow()`, which maps FFFF to `work->compound_fid`. A
+  compound Notify is then parked on the Create's handle like any other
+  watch. A standalone FFFF Notify now gets STATUS_FILE_CLOSED.
+- **2.3** Record: logic/protocol correctness. A spurious special case
+  cut off the MS-SMB2 related-operation FileId inheritance.
+- **2.4** Record: the remaining path is the generic one this tree
+  already uses for every normal Notify. `in_work` and `in_hdr` are still
+  used further down, so no variable becomes unused. Regression risk is
+  very low.
 
 ## Phase 3: Git history
-
-**Step 3.1**
-Record: The retry was added by `00be6f26a2a7` (Fiona Ebner, 2025-09-15,
-committed in this tree 2025-10-01). `signal_pending()` has treated
-`TIF_NOTIFY_SIGNAL` as a pending signal since `12db8b690010` (2020).
-`sk_sndtimeo = 5 * HZ` is set in `fs/smb/client/connect.c`.
-
-**Step 3.2**
-Record: No Fixes: tag. The commit it names, `00be6f26a2a7`, is an
-ancestor of HEAD. Its message reports QEMU on CIFS with io_uring: `CIFS:
-VFS: ... Error -512 sending data on socket to server`, because
-`sk_stream_wait_memory()` returns `-EINTR` while signals are masked.
-
-**Step 3.3**
-Record: Recent `transport.c` history is unrelated SMB client fixes. No
-later local fix replaces this one. Upstream order on top of 7.3-rc1 is
-signal helper `22b7f491be8f`, coredump `a58d647acfdc`, selftest
-`7ac8d57a436c`, this patch `d0ae35565f5d`, pid namespace `5c0985dd3c32`.
-`d0ae35565f5d` is not an ancestor of HEAD.
-
-**Step 3.4**
-Record: Christian Brauner wrote the series. Paulo Alcantara acked the
-SMB patch. Steve French was on the original recipients. Oleg Nesterov
-reviewed it. Not part of a multi-patch SMB bug series; the only
-prerequisite is the signal helper.
-
-**Step 3.5**
-Record: Depends on `no_notify_signal_save()` /
-`scoped_guard(no_notify_signal)` / `PF_NO_NOTIFY_SIGNAL`. Those landed
-here as `f750c60b24ee` (upstream `22b7f491be8f`, 2026-10-30). The
-selftest patch is not required. Applies on its own.
+- **3.1** Blame: the block comes from 152036e875e8 ("ksmbd: defer
+  CHANGE_NOTIFY completion instead of STATUS_NOT_IMPLEMENTED"), which is
+  in v7.3-rc1 and not in v7.2. Line 12417 was later touched by
+  2a0e037648da (encrypted interim responses). Record: introduced in
+  v7.3-rc1 and present in this tree.
+- **3.2** No Fixes: tag. The effective target is 152036e875e8, which is
+  in this tree.
+- **3.3** Upstream the series is 6a382d599951 → fe16b8f4ce34 (blocking-
+  wait refactor) → 74e609fed57f. This patch stands alone: it needs
+  nothing from the refactor. Related prerequisites are already here:
+  477cb2b01949e (FileId inheritance for related requests, with
+  CHANGE_NOTIFY in `smb2_get_file_ids`) and
+  `smb2_send_interim_compound_prefix()`.
+- **3.4** ChenXiaoSong is actively working on ksmbd change notification
+  and Windows compound handling. Namjae Jeon, the ksmbd maintainer,
+  applied it.
+- **3.5** Record: no missing dependencies.
 
 ## Phase 4: Mailing list
+- **4.1** `b4 dig` shows revisions v3 (2026-08-08), v4 (2026-08-09) and
+  v5 (2026-08-25). The v5 thread is at patch.msgid.link/20260825135108.7
+  16663-2-chenxiaosong@chenxiaosong.com. The key exchange is in the
+  earlier v2 thread of Gael's blocking-wait patch:
+  - 2026-07-25, ChenXiaoSong: "When Windows is used as the client, this
+    check must be removed because Windows sends a compound request:
+    CREATE dir; CHANGE_NOTIFY, fid = compound fid."
+  - 2026-07-26, ChenXiaoSong tested a macOS client: "this check is not
+    needed either."
+  - 2026-07-26, Gael Blivet, who wrote the sentinel: "I also confirmed
+    after testing that it is not needed. The initial analysis was based
+    on packet capture and I mistook it as a macOS requirement."
+- **4.2** Recipients were Namjae Jeon, Tom Talpey, Sergey Senozhatsky
+  and linux-cifs. Namjae applied the series.
+- **4.3** No bug report link. ChenXiaoSong's earlier compound-prefix
+  series says Windows Explorer can stall when this Create+Notify
+  compound is mishandled.
+- **4.4** The smbtorture failures Namjae reported on v4 (session expire
+  tests) were traced to patch 2/3's signing path, not this patch.
+- **4.5** No stable-specific discussion found.
 
-**Step 4.1**
-Record: `b4 dig` matched `[PATCH v2 4/5]` at
-`https://patch.msgid.link/20260824-work-
-tif_notify_signal-v2-4-6609e42b3157@kernel.org`. v1 (2026-08-18) was the
-signal helper only; v2 (2026-08-24) added this SMB patch and is what was
-committed. Oleg’s only remark was an offtopic note that `sigprocmask()`
-in `__smb_send_rqst()` does not clear `TIF_SIGPENDING`. No NAK. No
-reviewer added Cc: stable on this patch. Cover letter subject: stop
-`TIF_NOTIFY_SIGNAL` from interrupting work that cannot be restarted. It
-names io_uring, livepatch, bpf task work, and landlock as sources of the
-bit.
-
-**Step 4.2**
-Record: Recipients included Oleg Nesterov, Jens Axboe, Steve French,
-Paulo Alcantara, linux-cifs, linux-fsdevel. Signal and SMB maintainers
-were on the thread. Oleg reviewed; Paulo acked.
-
-**Step 4.3**
-Record: No new bug tracker link. The user-visible failure is the one in
-`00be6f26a2a7`: CIFS `Error -512` and a reconnect when the same task
-uses io_uring. Proxmox/QEMU was the reported case.
-
-**Step 4.4**
-Record: Patches 1, 2, and 5 are already backported here (`f750c60b24ee`,
-`2f22342b9f4c`, `f46cd8241d9b`). Patch 3 is a selftest and is not
-needed. This patch is the missing functional piece for SMB.
-
-**Step 4.5**
-Record: The patch itself was not sent to stable. Lore stable search from
-this environment returned HTTP 403, so a separate stable-list thread was
-not read. Nothing in the v2 thread says to keep it out of stable.
-
-## Phase 5: Code paths
-
-**Step 5.1**
-Record: `smb_send_kvec()` only.
-
-**Step 5.2**
-Record: Callers are `__smb_send_rqst()` (three sites: RFC1002 marker,
-SMB iov, and the extra iterator) and the RFC1002 session setup in
-`fs/smb/client/connect.c`. `__smb_send_rqst()` is reached from
-`smb_send_rqst()` for ordinary and encrypted compounds, and from SMB1
-via `smb1ops.c`. Those are normal CIFS write/request paths, not init-
-only code.
-
-**Step 5.3**
-Record: `sock_sendmsg()` → TCP `sk_stream_wait_memory()` →
-`signal_pending()`. The guard only sets and restores
-`PF_NO_NOTIFY_SIGNAL`.
-
-**Step 5.4**
-Record: Reachable from any task issuing SMB I/O. The reported trigger is
-that same task also having `TIF_NOTIFY_SIGNAL` raised (io_uring
-completions, or livepatch’s fake signal). Unprivileged users who can do
-both can hit it. Not a privilege boundary bug.
-
-**Step 5.5**
-Record: The same guard is already used in `fs/coredump.c` and
-`kernel/pid_namespace.c` in this tree. No other SMB send loop still has
-the `task_work_pending()` special case; `transport.c` is the only hit.
+## Phase 5: Code semantics
+- **5.1** Modified function: `smb2_notify()`.
+- **5.2** It is called through `smb2ops.c:231` for every SMB2
+  CHANGE_NOTIFY, so any authenticated client can reach it.
+- **5.3** Callees involved: `ksmbd_lookup_fd_slow()` (`vfs_cache.c:954`,
+  maps FFFF to `compound_fid`), `setup_async_work`,
+  `smb2_send_interim_resp` and the deferred `notify_pendings` path.
+- **5.4** Record: Windows Explorer watching a share sends this compound
+  in normal use.
+- **5.5** `init_chained_smb2_rsp()` sets `compound_fid` from a
+  successful CREATE response, so the generic lookup resolves the
+  compound case correctly.
 
 ## Phase 6: This tree
-
-**Step 6.1**
-Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`,
-2026-11-23). The buggy `smb_send_kvec()` loop and the
-`__smb_send_rqst()` `signal_pending()` check are both present. The
-helper they need is present. The bug predates this branch.
-
-**Step 6.2**
-Record: Clean apply. `git apply --check` succeeded with a one-line
-context offset. `scoped_guard(no_notify_signal)` is supported by
-`DEFINE_LOCK_GUARD_0(no_notify_signal)` already in
-`include/linux/sched/signal.h`.
-
-**Step 6.3**
-Record: `00be6f26a2a7` is the earlier, incomplete workaround and is
-already in this tree. No commit here switches SMB to `no_notify_signal`.
+- **6.1** The tree is v7.3.6, and the sentinel block is at
+  `fs/smb/server/smb2pdu.c:12383-12421`.
+- **6.2** `git apply --check` succeeds, hunk 1 at offset 446.
+- **6.3** No equivalent fix is already here. This tree has the companion
+  compound fixes (prefix send, FileId inheritance), and 73 ksmbd commits
+  have landed since v7.3.
 
 ## Phase 7: Subsystem
-
-**Step 7.1**
-Record: `fs/smb/client`, CIFS/SMB filesystem client. Important for
-anyone mounting SMB, not core VM/scheduler code.
-
-**Step 7.2**
-Record: Actively fixed (several client transport fixes on top of the
-2025 workaround). The signal behavior itself is long-standing.
+- **7.1** ksmbd, the in-kernel SMB server. Record: IMPORTANT for anyone
+  serving Windows or macOS clients.
+- **7.2** Very active; 7.3.y tracks ksmbd fixes closely.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Users of the in-tree CIFS client whose I/O task also gets
-`TIF_NOTIFY_SIGNAL`. Demonstrated with QEMU plus io_uring. Also
-livepatch’s `set_notify_signal()` with no task work queued, which the
-current `task_work_pending()` check never matches.
-
-**Step 8.2**
-Record: Trigger is a blocking SMB send that has to wait for socket
-memory while the bit is set. io_uring completions raise it from
-interrupt context and it stays set until the task returns toward
-userspace, so the wait loop sees it on every attempt. Common for that
-workload, not a boot-time path.
-
-**Step 8.3**
-Record: Failure is not an oops. It is a failed send, `Error -512`, and
-an SMB session reconnect (lost in-flight RPC, extra latency, extra load
-on the server). Severity HIGH.
-
-**Step 8.4**
-Record: Benefit is high for that workload: the send can finish instead
-of resetting the session. Risk is low: four lines, no API change, no new
-lock, timeout unchanged. io_uring task work on that task can be delayed
-for the existing send timeout; that is the behavior the signal mask was
-already trying to get.
+- **8.1** Affected: ksmbd users with Windows clients.
+- **8.2** Triggered by the standard Windows Create+Notify compound when
+  a client watches a directory.
+- **8.3** The watch is completed with STATUS_NOTIFY_CLEANUP while its
+  handle is still open, which is wrong protocol behavior. The in-tree
+  comment says early completion makes macOS Finder re-enumerate the
+  directory forever. A similar loop or stall on Windows is plausible but
+  I could not verify it. Severity: MEDIUM interop bug, a regression from
+  v7.3-rc1.
+- **8.4** Benefit is moderate. Risk is very low: a pure removal that
+  falls back to an existing, already-used path. The one behavior change,
+  a standalone FFFF Notify now getting STATUS_FILE_CLOSED, was checked
+  against macOS by both developers.
 
 ## Phase 9: Synthesis
+- **For:**
+  - Fixes behavior added in v7.3-rc1 that is present in this tree.
+  - The removed code's own author said it was based on a misread packet
+    capture.
+  - Deletion only, with the fallback path already in use.
+  - Applies cleanly and needs no other commits.
+- **Against:**
+  - The commit message gives no concrete symptom.
+  - It is part of a larger refactor series, though it does not depend on
+    the rest of it.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS. Tested against Windows and
+     macOS clients per the thread; the maintainer applied it.
+  2. Fixes a real bug: PASS. Windows' related-compound Notify is wrongly
+     completed at once.
+  3. Important issue: PASS, but marginal. This is client interop, not a
+     crash.
+  4. Small and contained: PASS. 41 lines removed.
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** none applies.
 
-**Step 9.1**
-For: user-visible session teardown that the 2025 workaround does not
-stop; the wait returns immediately; the caller still turns a leftover
-`TIF_NOTIFY_SIGNAL` into `-ERESTARTSYS` and reconnects; livepatch’s
-signal has no task work so the workaround ignores it; fix is tiny;
-helper and reviewers are already in place; patch applies.
-Against: author did not Cc stable and described the io_uring policy as
-unchanged; no new SMB selftest; a task can sit in the send for the
-existing timeout while notify-signal work is deferred.
-Unresolved: a direct stable-list archive search was blocked (HTTP 403).
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same helper as the two backports
-   already in 7.3.6, reviewed by Oleg and acked by Paulo. No dedicated
-   SMB test.
-2. Fixes a real bug that affects users? PASS. `Error -512` and
-   reconnect, still reachable with the in-tree workaround.
-3. Important? PASS. Session teardown and failed SMB I/O, not a cosmetic
-   errno.
-4. Small and contained? PASS. One function, net −5 lines.
-5. No new features or APIs? PASS. Uses an existing flag.
-6. Applies to this tree? PASS. Prerequisite `f750c60b24ee` is present;
-   `git apply --check` succeeded.
-
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-Backport it to this 7.3.6 tree. The session is still torn down today
-when a blocking SMB send meets `TIF_NOTIFY_SIGNAL`. This makes
-`signal_pending()` ignore that bit for the duration of `sock_sendmsg()`,
-which is what lets the send finish.
-
-Verification:
-- [Phase 1] Parsed subject and tags from upstream `d0ae35565f5d`: Acked-
-  by Paulo Alcantara, Reviewed-by Oleg Nesterov, Link to v2 patch 4/5;
-  no Fixes, Reported-by, Tested-by, or Cc: stable.
-- [Phase 1] Body describes partial-send reconnect and replacement of
-  `00be6f26a2a7`.
-- [Phase 2] Diff is `fs/smb/client/transport.c` only, `smb_send_kvec()`,
-  +4/−9; drops `linux/task_work.h`.
-- [Phase 2] `git apply --check` of `d0ae35565f5d` succeeded, hunk at
-  line 170, offset −1.
-- [Phase 2] Read `signal_pending()` (`include/linux/sched/signal.h`):
-  `TIF_NOTIFY_SIGNAL` is ignored when `PF_NO_NOTIFY_SIGNAL` is set;
-  `TIF_SIGPENDING` is not.
-- [Phase 2] Read `sk_stream_wait_memory()`: `signal_pending()` returns
-  `-EINTR` via `sock_intr_errno()` before sleeping. `sock_intr_errno()`
-  yields `-EINTR` unless the timeout is `MAX_SCHEDULE_TIMEOUT`.
-- [Phase 2] Read `__smb_send_rqst()`: incomplete send plus
-  `signal_pending()` forces `-ERESTARTSYS`, then `rc < 0 && rc != -EINTR
-  && rc != -EAGAIN` logs and calls `cifs_signal_cifsd_for_reconnect()`.
-- [Phase 3] `git merge-base --is-ancestor 00be6f26a2a7 HEAD` is true.
-  Blame of the retry lines is that commit. Its message quotes `Error
-  -512` with QEMU/io_uring.
-- [Phase 3] `git merge-base --is-ancestor d0ae35565f5d HEAD` is false.
-  Upstream parents: `22b7f491be8f` → `a58d647acfdc` → `7ac8d57a436c` →
-  `d0ae35565f5d` → `5c0985dd3c32`, on top of 7.3-rc1.
-- [Phase 3] Helper in this tree is `f750c60b24ee`
-  (`PF_NO_NOTIFY_SIGNAL`, `no_notify_signal_save()`,
-  `DEFINE_LOCK_GUARD_0(no_notify_signal)`). `git describe HEAD` is
-  `v7.3.6`.
-- [Phase 4] `b4 dig -c d0ae35565f5d` found the v2 thread. `b4 dig -a`:
-  v1 was the helper only; v2 is the committed series. `b4 dig -w`: Oleg,
-  Jens Axboe, Steve French, Paulo, linux-cifs. Mbox: Oleg Reviewed-by
-  for patches 1–2 and 4–5, no NAK. Patches 1, 2, and 5 have Cc: stable;
-  patch 4 does not.
-- [Phase 4] UNVERIFIED: lore stable archive fetch returned HTTP 403, so
-  no separate stable-list discussion was read.
-- [Phase 5] Callers of `smb_send_kvec()`: three in `__smb_send_rqst()`,
-  one in `connect.c`. `task_work.h` is used only for the check this
-  patch removes.
-- [Phase 5] `klp_send_signals()` calls `set_notify_signal()` without
-  `task_work_add()`. `kthread_stop()` sets `TIF_NOTIFY_SIGNAL` directly.
-  `task_work_add(TWA_SIGNAL)` both queues work and sets the bit.
-- [Phase 6] `connect.c` sets `sk_sndtimeo = 5 * HZ`. Coredump and pid-
-  namespace already use `guard(no_notify_signal)`.
-- [Phase 8] Failure mode verified in code as `-ERESTARTSYS` (−512) plus
-  `cifs_signal_cifsd_for_reconnect()`, matching the 2025 report. Not an
-  oops.
+## Verification
+- [Phase 1] Read the full message of 6a382d599951 in fs-next: only two
+  sign-offs.
+- [Phase 2] Compared the diff with the local `smb2_notify()` (lines
+  12362-12530). `in_work` and `in_hdr` are still used after the removal.
+- [Phase 3] Blamed the block to 152036e875e8. It is an ancestor of v7.3
+  but not v7.2 (describe: v7.3-rc1~77^2~94). The candidate describes as
+  v7.4-rc1~91^2~86.
+- [Phase 3] `git show 477cb2b01949e`: it adds `SMB2_CHANGE_NOTIFY` to
+  the FileId-bearing commands and is in this tree.
+- [Phase 3] No commit in fs-next after the candidate references
+  6a382d599951 or 152036e875e8.
+- [Phase 4] Ran `b4 dig -a` and `-m`, and fetched the v3, v4 and July
+  threads with lei. The quotes from Gael and ChenXiaoSong above are
+  taken from those mails.
+- [Phase 5] `vfs_cache.c:954` maps FFFF to `compound_fid`.
+  `ksmbd_work.c:56` sets it to KSMBD_NO_FID for standalone requests.
+  `smb2pdu.c:584-587` sets it from the CREATE response.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset 446.
+- UNVERIFIED: what Windows clients actually do when the early
+  NOTIFY_CLEANUP arrives (loop, stall or silent stop). The commit does
+  not say.
+- UNVERIFIED: not compile-tested here. The change is a pure removal and
+  every remaining use of its variables is still in place.
 
 **YES**
 
- fs/smb/client/transport.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ fs/smb/server/smb2pdu.c | 41 -----------------------------------------
+ 1 file changed, 41 deletions(-)
 
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index a94b672a7a91d..91e960ef057a2 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -22,7 +22,6 @@
- #include <linux/mempool.h>
- #include <linux/sched/signal.h>
- #include <linux/task_io_accounting_ops.h>
--#include <linux/task_work.h>
- #include "cifsglob.h"
- #include "cifsproto.h"
- #include "cifs_debug.h"
-@@ -171,15 +170,11 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 		 * after the retries we will kill the socket and
- 		 * reconnect which may clear the network problem.
- 		 *
--		 * Even if regular signals are masked, EINTR might be
--		 * propagated from sk_stream_wait_memory() to here when
--		 * TIF_NOTIFY_SIGNAL is used for task work. For example,
--		 * certain io_uring completions will use that. Treat
--		 * having EINTR with pending task work the same as EAGAIN
--		 * to avoid unnecessary reconnects.
-+		 * Task work must not abort the send, see signal_pending().
- 		 */
--		rc = sock_sendmsg(ssocket, smb_msg);
--		if (rc == -EAGAIN || unlikely(rc == -EINTR && task_work_pending(current))) {
-+		scoped_guard(no_notify_signal)
-+			rc = sock_sendmsg(ssocket, smb_msg);
-+		if (rc == -EAGAIN) {
- 			retries++;
- 			if (retries >= 14 ||
- 			    (!server->noblocksnd && (retries > 2))) {
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index ef64567ea0f57..74fc9e610fe55 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -12442,47 +12442,6 @@ int smb2_notify(struct ksmbd_work *work)
+ 		return -EIO;
+ 	}
+ 
+-	/*
+-	 * macOS backupd sends CHANGE_NOTIFY with FileId=FFFF...FFFF (share-root
+-	 * sentinel) to watch for changes on the share root without holding an
+-	 * open handle. Respond STATUS_PENDING + STATUS_NOTIFY_CLEANUP immediately;
+-	 * without this, backupd aborts Time Machine setup on STATUS_FILE_CLOSED.
+-	 */
+-	if (req->VolatileFileId == SMB2_NO_FID &&
+-	    req->PersistentFileId == SMB2_NO_FID) {
+-		in_work = ksmbd_alloc_work_struct();
+-		if (!in_work || allocate_interim_rsp_buf(in_work)) {
+-			if (in_work)
+-				ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		if (setup_async_work(work, NULL, NULL)) {
+-			ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		smb2_send_interim_resp(work, STATUS_PENDING);
+-		in_work->conn = work->conn;
+-		in_hdr = smb_get_msg(in_work->response_buf);
+-		memcpy(in_hdr, ksmbd_resp_buf_next(work),
+-		       __SMB2_HEADER_STRUCTURE_SIZE);
+-		in_hdr->Flags |= SMB2_FLAGS_ASYNC_COMMAND;
+-		in_hdr->Id.AsyncId = cpu_to_le64(work->async_id);
+-		smb2_set_err_rsp(in_work);
+-		in_hdr->Status = STATUS_NOTIFY_CLEANUP;
+-		in_work->async_id = work->async_id;
+-		work->async_id = 0;
+-		release_async_work(work);
+-		if (smb2_send_interim_work(in_work, work, false))
+-			ksmbd_debug(SMB, "failed to send notify cleanup\n");
+-		ksmbd_free_work_struct(in_work);
+-		work->send_no_response = 1;
+-		return 0;
+-	}
+-
+ 	/*
+ 	 * KSMBD does not implement a real change-notification backend.
+ 	 * Genuine SMB2 servers (and macOS smbfs) never complete a
 -- 
 2.53.0
 
