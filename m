@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829936;
-	b=ZbnHbmvR8+ybbs29oVIiNiPx1Mu+FevikbHyYMMPfAY5p5FQVwa4g7L0DKwdvbkTx5WW
-	 ugBNCAfvBmhmjkpS67/a15smjoa/cxO4U3kaG1XdA+/gFDlBfryae8QVNqhO9otPv7Ncq
-	 z6jjGnfFHtGPYR8HvylWw5cV6zZQZyh8Vv68BmNewbra+ik1/DDTd+NDqBcbu3mGqfi0f
-	 hsctDPZ5+6anhOo0xB930jh2wfGg53bDC9o4hozMgmYx1tyY7gmGl4kEEEpIxjYNTZZpT
-	 8P8w0aKg36beAArHIdfoFrOLL2mMRTqX1F+82sZ48iynDHpjI7sOEqKA7c6GXNIcY4g==
+	t=1797829978;
+	b=GBUGEV5x1/3JnKyRaBoU4wN5pXZKXgHWuXilYjvyJs0/HNue1qiVFv+vxODheqQ9HGu/
+	 coJ3k+dTCP7R7K21DXMRbM+77ra3QUFLdXwtTbbz27+P8CnnlVazbu3HILR7nTycYpaIs
+	 LWDYOMPr7UBbS8rzeHs5N3S42dpjo/o83gn03YL2vGZGc+rV+e8B0mnu4fd7KDzhJmGcA
+	 ij777uar7gH2Zkv42sTZ82xijBVwk2J/XshUMiazkr41hH7CaiHbOVpUFyVEFfGUkIDcJ
+	 CbijfotCoZ9UnTtGWSM9eFIKcYUjLp9hrMIeTXRszeq0ql1VzDvpXWKBRoNww1ciezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829978;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=QR4dxxWOJ+wEt4IcAMMjfcV4nTv77HWLG2CMCbmfs3w=;
-	b=bhk4aB43hon/AoyaSezod1d4dHEnqa1ZoYSq7BboRgI0pZ85bKG3v6ssRL3X4txXBNow
-	 1Y5tbmccOgVHl93JIYcHFDTiPMpIWjOWM8xlWOEa/nIgi5di1JF6GjKYSAaqMp0E1XfPv
-	 V7qPNtF0PGreUrw4o19d/6FxLo+CyjnC7slXq3AdA5lCgBnj1374F2N9OQ6akrL3W2Fax
-	 63iiergr8NGxnrW3EXqLF/BdKdQPXsAroDJ8zcuUza2GtLoyoDjlexECvu4zjM2269UvB
-	 R59+aJMP7I1bvMifjqAqCm6oOYT9lwRyLxM8tIc2F+NBCkJmCKp+IcGwosp6q+oeZTA==
+	bh=GdQB4Z0ui1CMmbL2Mja7b1REWitD0tWEYpyPdYomlWE=;
+	b=iBCaHfTyUlPWL+4s1Q0ZgCTZEsErQTlMMIZPc2dAZtmWOGaS2/n247kdr1Vlst17DAKR
+	 dDNdJiAYOcZSpggIXGl7rE/cOuJtZbjn1m0cyP2GwwFxmB5mENZ2IyBZnLFLGj8rKe6SS
+	 76bhyoXNEhWyroIH4pjpvSZLPvJoKYBrSv7PlDiOrQ/MeRFFD6wuHJtbCKDSwjhJvSv5g
+	 mQrtpJkC49U85pWnKQxz1nWE5AnNb+g4Yw3VAMou5En9F7PKYjVqHXpmW8Hh3u1P5Ubuh
+	 qaogm9589UiKWBal6PNc9SWje4hYJ+LiyFaATPgrm1BcXyhLmLGZbJBx+cPtPwDY2jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,21 +25,21 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C84606A31A
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 05:12:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C84606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1BF606A31A
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 05:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1BF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S3;
-	Mon, 21 Dec 2026 13:12:09 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S20;
+	Mon, 21 Dec 2026 13:12:52 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: Namjae Jeon <linkinjeon@kernel.org>, Paulo Alcantara <pc@manguebit.org>
 Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org
-Subject:
- [PATCH] smb: client: use clear_and_wake_up_bit() for TCON_LINK_PENDING
+Subject: [PATCH] smb: smbdirect: add smp_mb__after_atomic() before checking
+ recv credits wakeup
 Date: Mon, 21 Dec 2026 05:12:06 -0000
-Message-ID: <179782992656.3852368.12546161113008787167@otcaix.iscas.ac.cn>
+Message-ID: <179782992660.3852368.8174383745939519888@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -51,51 +51,65 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S3
-X-Coremail-Antispam: 1UD129KBjvdXoWrurWrJFW5GF4fCF1xCFW7Arb_yoWkWFb_GF
-	yfZrZ5AryxWa4rKwsrXr1Syws7Ary3Gr4xGr47Aw48JayDZrs7Z397Xw13Ka1DWa15Gr45
-	Jr1IkFyDAF10yjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbg8YjsxI4VWkCwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7
-	IE14v26r18M28IrcIa0xkI8VCY1x0267AKxVWUCVW8JwA2ocxC64kIII0Yj41l84x0c7CE
-	w4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6x
-	kF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0E
-	x4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4
-	AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtw
-	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY1x02
-	67AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F
-	4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7I
-	U83Ef5UUUUU==
+X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S20
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr18Zr18ZrWUZry7Ww48Zwb_yoW8WrW8pr
+	Wj9w1IgF90qrW7WwsxAF17Can2yFZ8Cw45Gw4Fvry7J3yI93sIvFWkKFsrKa4UC3ZxCr4a
+	vF4UCay7CF1YyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52
+	x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
+	AwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
+	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
+	126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
+	6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU5-vKUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Replace `clear_bit(TCON_LINK_PENDING, ...)` + `wake_up_bit(...)` in
-`cifs_get_tlink()` (`fs/smb/client/connect.c:4546-4547`) with
-`clear_and_wake_up_bit(TCON_LINK_PENDING, &tlink->tl_flags)`, matching
-`fs/smb/client/misc.c`.
+Insert `smp_mb__after_atomic()` after `atomic_add(posted, &sc->recv_io.credits.available)` in `smbdirect_connection_recv_io_refill()` (`fs/smb/smbdirect/connection.c`).
 
-`clear_bit()` provides no release ordering for `tlink->tl_tcon` and
-`wake_up_bit()` performs a lockless `waitqueue_active()` check with no
-implicit full barrier, so weak-memory architectures (AArch64/RISC-V)
-can suffer a lost wakeup or stale `tlink->tl_tcon` read.
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `fs/smb/smbdirect/connection.c:1754`
 
-Rebased against `torvalds/linux` master (lines 4546-4547). Full kernel
-build and SMB runtime tests were not run.
+```c
+	atomic_add(posted, &sc->recv_io.credits.available);
+
+	/*
+	 * If the last send credit is waiting for credits
+	 * it can grant we need to wake it up
+	 */
+	if (atomic_read(&sc->send_io.bcredits.count) == 0 &&
+	    atomic_read(&sc->send_io.credits.count) == 0)
+		wake_up(&sc->send_io.credits.wait_queue);
+
+	/*
+	 * If we posted at least one smbdirect_recv_io buffer,
+	 * we need to inform the peer about it and grant
+```
+
+Analysis:
+Dekker missed-wakeup defect in `fs/smb/smbdirect/connection.c:1748-1756` (`smbdirect_connection_recv_io_refill`).
+
+Verification:
+`herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -4543,8 +4543,7 @@
- 				drop_mnt_ref(tcon);
- 		}
- 	}
--	clear_bit(TCON_LINK_PENDING, &tlink->tl_flags);
--	wake_up_bit(&tlink->tl_flags, TCON_LINK_PENDING);
-+	clear_and_wake_up_bit(TCON_LINK_PENDING, &tlink->tl_flags);
+diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
+--- a/fs/smb/smbdirect/connection.c
++++ b/fs/smb/smbdirect/connection.c
+@@ -1746,6 +1746,7 @@
+ 		return 0;
  
- 	if (IS_ERR(tlink->tl_tcon)) {
+ 	atomic_add(posted, &sc->recv_io.credits.available);
++	smp_mb__after_atomic();
+ 
+ 	/*
+ 	 * If the last send credit is waiting for credits
 
