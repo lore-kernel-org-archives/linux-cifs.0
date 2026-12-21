@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873739;
-	b=xTIg5ONtpcTuztzFyT/8bnNWJGvXjNxJrmdRmX6/G6mCaT/hGl8rD9SNlIgocP/leQNN
-	 dudUGV7NiKiu2vIACt1GwuQCglGuOCgmLw577FdwwWHOxO9d5B0eSvhYSIgcr1A5Y2e5N
-	 WPWLT5IyQ5EGkSA/5C756vFr2tcNQR3Jj46EI0+2NMKqgCjU2hjuomKiJPYswyU4Tap3R
-	 cE8T/7GIb6yuqZ60mjt93PF+Q74FgMJ73ZdEsQQifbPswa3lOwBtZH/Iq7Umh1nc4Cc51
-	 8BnD+0i2ndtmfoH14Bw4ajWS8c/zoOto5GIyoWRbvwsWiGGUP1omPka+gQU4wfayTrg==
+	t=1797873779;
+	b=tMvc4oE/YdcP4Vf3gAc/1hzdItHjBWomVnDT3p3uCO5aMvJjtZkgDUjWG2PpwLtHqog+
+	 BBs+5F9WBbvqB7imA8j6DXIAQlfzDgQDeiG9ZAV8OyT/P7al7W0HCphE36+2ITt5SU6PE
+	 CRC3ieNQxHVmppxpF+QsZ9n/PJy9JcXZiqg/fvaxauh6VmVaVL/ojH/VDZ7jItSmdTTrX
+	 K999TYjvaCGY+ftxlJ/4R5ARwRTuDlyawOFnUjikJamIGTXtYoxXB8TGr5bCwAp9Ytbi+
+	 /2SQEi06t3B8F3+vdM0uJ/u24r6xpXd7xOrJY15LXPJECfsWgtghf6FRIc9exRWadaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
-	b=0SaoM7OAyowD+b5gutzzm9s+Obk/lRWgPILvW1iUbqrKrfuj6E5kWgoJyeNfh0LJVrMK
-	 rGC7VUNAteb3rQYyFs42K4vY5kD7Wqco1E0jdaKy80bQVZbh3yzm21IrdpOdpC3akfD70
-	 cttk/izswL5sO8tJU+FhT4SjsiP+zuD23hGBbfSk1GccgA5mJr2VURyWM3enlwbZIp7j6
-	 huUZHHZHGVNfSSGvWGzo3C/KxBLmJpizkE8Q1FAWjOvv6aumqgisMwACLcDJgHsuLv881
-	 E5LU5WmZH5QB3Q7F2Tp6OYB57lfYmpDSui4W4BKB1JAh5sGj5Uztu2omUIpCCY3E0ag==
+	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
+	b=32AiENVQLzsnIrRfLIfq9V4aABgIP9UKHL5BV8Lq9WWgd5R1pQZXnbCEZcZaQV0Ro6sD
+	 MR98SGE74z/MpWANhCPAcR2vAVNfgi2E+N62nx9+f5nyN8HYOUf4mt/FX+zK8RLJREDx3
+	 o0asVrlH2DGbCRsLYzpD5yTtYipkXHjkUtTeFDN49RrsvG3d70Z9HLdzrSbGXFITSazJe
+	 PUq6Y0ucrUdsKXilB7bV14xZmwuIjpW/9DvX4OMhTfXI/IWUjTUNSxBHaiFDhtquHnPsC
+	 kMNQxjnWxvrI0jrYAb/aKRuIAsA7NowqoMXSkjKJlx8LaTufIEoJEJ1F9rHdwyWSJCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488E5607FD6B;
-	Mon, 21 Dec 2026 17:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484CD6071CA7;
+	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213FD1F000DB;
-	Mon, 21 Dec 2026 17:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B1B1F000DE;
+	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873739;
-	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
+	s=k20260515; t=1797873779;
+	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TuRQswzhkRZykopqw0hO8SFjLUTH48UEse67ukkxRwKp2nyve9c8YtGgbHCHek1XA
-	 erbte+WSovVnBEuGKNMaFZLTc372FJfdhuwkab0yVn3at1UIIAWudv+7djbz8y8I5P
-	 2VdweLOHOrtmttCuqwkKQQm3CEXbF/ajrmY8uALeZlGcjWF+tYabOlj+vkrK5GTtFB
-	 ZvhZTZa03oiMyljUHKM5y0qRKsTRC51hqPlFhSpsOQ+7mVs7+qjz6a3NdH2lsVkZoO
-	 hG0elmSKljGqdeoLm3j+RA4qyRzg2dQ+ip5PRgafjlXTU5CMwWSXRe/93LwXgp1aQf
-	 CnT7kyPqjm+Og==
+	b=GDnL1uyGORgQUYOcrieAJHygqqPyxaVzihJR5Bp/6ZO/tOKzwzgg2/53tfx6lT7Pl
+	 V8BjMghroxbFeZYaTmnY9kL8/ST+E2mQ/Nx5Gb/40LaneeViS6XSkKzKHjAYcedQlJ
+	 GfLtWsfQrqDy1Q2B5mA1ignwgxdKb5WjHdysbEu01W+SzcXt63QSupx5UsI7CnVeFJ
+	 TbAyh9Qo080kLoaficsPvnlYg2yHwWTtCd35I46ZkRZ97b6aoT3O1H0LvwAmugwsWH
+	 tFGW+uD1Omjon+7mzOmGLOGXgh36VM8XkqRvK5/mloA5t3KCUvle+wKw6M4vaiaY08
+	 k3crqcAgdj74g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omkar Chandorkar <gotenksIN@aospa.co>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Pan Guihua <pan.guihua@datatom.com>,
 	Sasha Levin <sashal@kernel.org>,
 	sfrench@samba.org,
 	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: compress: relax trailing flags in chained decompression
-Date: Mon, 21 Dec 2026 11:53:31 -0500
-Message-ID: <20261221171316.1184659-296-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ksmbd: serialize oplock break ACK state updates
+Date: Mon, 21 Dec 2026 11:53:52 -0500
+Message-ID: <20261221171316.1184659-317-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,300 +70,379 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Omkar Chandorkar <gotenksIN@aospa.co>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit ee495de59cd738892acfd13b4898c205465068e5 ]
+[ Upstream commit 6c483449b84990cb06f5071cf2067f794e558187 ]
 
-In SMB 3.1.1, clients such as Windows 11 send chained compressed
-write requests containing multiple payload segments (for example,
-None + Pattern_V1) when transferring zero-heavy or compressible
-files.
+ACK handling updates lease or oplock levels and wakes break waiters.
+Without state_lock across validation and publication, timeout or break
+completion can observe a partially updated state.
 
-According to MS-SMB2 section 2.2.42.2.1, the first payload header in
-a chained compression transform MUST have SMB2_COMPRESSION_FLAG_CHAINED
-(0x0001) set. Trailing payload headers in the chain correspond to
-subsequent payloads, where the specification defines
-SMB2_COMPRESSION_FLAG_NONE (0x0000).
+Serialize ACK validation and state changes under state_lock. Publish NONE
+after lease levels are updated, then wake waiters after unlocking.
 
-However, Windows clients do not always explicitly zero the 16-bit
-Flags field on subsequent payload headers during chunk construction
-(as described in MS-SMB2 section 3.1.4.4 step 2), leaving residual
-bits in the Flags field.
-
-smb_decompress_chained() currently enforces:
-    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE))
-returning -EINVAL if any trailing payload has non-zero flags. When
-this occurs during large file writes (such as copying VHDX files),
-ksmbd breaks the connection receive loop and abruptly terminates
-the TCP connection with ECONNRESET (-104), causing Windows clients to
-fail with error 0x8007003B (ERROR_UNEXP_NET_ERR).
-
-Fix this by relaxing the flags requirement on trailing payloads in
-smb_decompress_chained(). Conforming chains still strictly require
-SMB2_COMPRESSION_FLAG_CHAINED on the first payload header, but for
-subsequent payloads, only reject headers that attempt to initiate an
-invalid nested chain (SMB2_COMPRESSION_FLAG_CHAINED). All payload
-lengths, decompression algorithms, and total uncompressed output sizes
-continue to be strictly validated against the transform's
-OriginalCompressedSegmentSize.
-
-Assisted-by: OpenCode:gpt-6-astra
-Signed-off-by: Omkar Chandorkar <gotenksIN@aospa.co>
+Reported-by: Pan Guihua <pan.guihua@datatom.com>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "smb: compress: relax trailing flags in chained decompression"
-go into v7.3.6? Yes.
-
-**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6). The
-mainline commit is `ee495de59cd73`, which went in during the v7.4 merge
-window.
+**Recommendation: YES.** This should go into 7.3.y. Local 7.3.6 already
+carries the two later patches of this three-patch series, but not this
+first one. The later patches assume the ACK handlers already work the
+way this commit makes them work.
 
 ## Phase 1: Commit message
+- **1.1** Subsystem `ksmbd` (fs/smb/server). The verb is "serialize",
+  which is a race fix. Intent: hold `state_lock` across oplock/lease
+  break ACK validation and state publication.
+- **1.2** Tags: `Reported-by: Pan Guihua`, `Signed-off-by: Namjae Jeon`
+  (ksmbd maintainer). No Fixes:, Cc: stable, Link:, Tested-by or
+  Reviewed-by.
+- **1.3** The bug: ACK handling updates lease/oplock levels and wakes
+  break waiters without `state_lock`. The timeout path or the break-
+  completion path can therefore see a half-updated state. No stack
+  trace.
+- **1.4** This is an outright race fix, not a disguised one.
 
-- **1.1** The subsystem is `smb: compress:` (common SMB2 compression,
-  used by ksmbd). The verb is "relax". The commit stops rejecting
-  chained compressed requests whose later payload headers have nonzero
-  Flags.
-  Record: [smb/compress] [relax] [accept stray Flags bits on trailing
-  chained payloads].
-- **1.2** Tags:
-  - Assisted-by: OpenCode:gpt-6-astra
-  - SoB: Omkar Chandorkar (author)
-  - SoB: Namjae Jeon (ksmbd maintainer, who applied it)
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-  Record: author plus maintainer SoB only.
-- **1.3** The bug report and symptom:
-  - Windows 11 sends chained compressed WRITEs (for example None +
-    Pattern_V1) when copying zero-heavy or compressible files such as
-    VHDX.
-  - It leaves stray bits in the Flags field of the second and later
-    payload headers.
-  - `smb_decompress_chained()` requires Flags == NONE on those headers
-    and returns -EINVAL.
-  - ksmbd then drops the TCP connection (ECONNRESET), and the Windows
-    copy fails with 0x8007003B.
-  Record: interop failure that aborts file copies; reproduced on live
-Windows 11 clients, according to the cover letter.
-- **1.4** Record: this is a bug fix (a too-strict check rejects real
-  client traffic and kills the connection), not a feature.
-
-## Phase 2: Diff
-
-- **2.1** One file, `fs/smb/common/compress/compress.c`, +11/-5, all
-  inside `smb_decompress_chained()`. Record: single-function surgical
-  change.
-- **2.2** Before and after:
-  - Before: the first payload had to be exactly CHAINED, and every later
-    payload exactly NONE.
-  - After: the first payload must still be exactly CHAINED; later
-    payloads are rejected only if Flags == CHAINED.
-  - Record: only the check on trailing payloads changes.
-- **2.3** Record: logic/correctness bug. The validation is stricter than
-  the main client's real behaviour.
-- **2.4** Fix quality:
-  - The trailing payload's Flags value is not used anywhere after the
-    check.
-  - Algorithm selection, the length and bounds checks in
-    `smb_decompress_none/pattern/lz77_payload`, and the final
-    `out_remaining` and `orig_size == dlen` checks are unchanged.
-  - So loosening the check cannot widen any memory-safety surface.
-  - Record: obviously safe, minimal regression risk.
+## Phase 2: Diff analysis
+- **2.1** One file, `fs/smb/server/smb2pdu.c`, +29/−35. It changes
+  `smb20_oplock_break_ack()` and `smb21_lease_break_ack()`. Surgical,
+  single file.
+- **2.2 `smb20_oplock_break_ack`:**
+  - Before: the `op_state != OPLOCK_ACK_WAIT` check and the
+    `opinfo->level` writes ran unlocked. `op_state = NONE` was set later
+    under the lock.
+  - After: the check, the level update and `op_state = NONE` all happen
+    in one `state_lock` section. Waiters are woken after unlock. The
+    response is built after that.
+- **2.2 `smb21_lease_break_ack`:**
+  - Before: it only rejected `op_state == NONE`, so ACKs in
+    `OPLOCK_CLOSING` state were accepted. `lease->state` and
+    `lease_update_oplock_levels()` ran unlocked.
+  - After: it requires `ACK_WAIT` under the lock. Lease state, levels,
+    `op_state = NONE` and the `breaking_cnt` decrement all happen in one
+    critical section. Wakeups come after unlock. The replay response
+    reads `lease->state` under the lock.
+- **2.3** Race-condition fix (category b). The losing side is
+  `smb2_break_failed()` in `oplock.c:839`. Under `state_lock`, if the op
+  is still `ACK_WAIT`, it forces `lease->state`/`level` to NONE, sets
+  `op_state = NONE` and invalidates the durable fd.
+  - Concrete interleaving: the ACK handler passes its unlocked
+    `ACK_WAIT` check. The deadline expires and `smb2_break_failed()`
+    sets everything to NONE. The ACK handler then writes `level = II`
+    (or a lease R state) and answers success.
+  - The opposite ordering also breaks: the server records NONE while the
+    client was told it holds II/R.
+  - Either way, the server's and client's caching state disagree. The
+    client can keep cached data that the server will never break, which
+    is a cache-coherency hazard.
+- **2.4** The lock balance is correct:
+  - Every `err_unlock`/`err_out` path is reached either inside the
+    locked region or after an explicit unlock.
+  - On the success path, `op_state` is set to NONE unconditionally. That
+    is safe because the locked check already proved `ACK_WAIT`, so the
+    state cannot be `CLOSING`.
+  - `lease_update_oplock_levels()` only takes the spinlock
+    `lease->lock`. The nesting state_lock → lease->lock is already used
+    by `smb2_break_failed()`, and nothing in the tree takes them in the
+    reverse order.
+  - Small behaviour change: lease ACKs in `CLOSING` state now get
+    STATUS_UNSUCCESSFUL. A remotely triggerable `pr_err` is also
+    removed.
 
 ## Phase 3: Git history
+- **3.1** Most of the ACK handler code comes from e2f34481b24db ("cifsd:
+  add server-side procedures for SMB3", v5.15). The racing counterparts,
+  `smb2_break_failed()` and `smb2_break_complete()`, arrived with the
+  multi-channel break rework.
+- **3.2** No Fixes: tag to follow.
+- **3.3** Mainline series order, same author and reporter, all on
+  2026-10-09:
+  1. 6c483449b8499 (this commit)
+  2. c0632d2010ffc "track delivery of queued TCP writes"
+  3. 14ad1f21fbf05 "retry break notifications on another connection"
 
-- **3.1** Record: `smb_decompress_chained()` came from `6234f50105fbb`
-  ("smb: add common SMB2 compression transform helpers"), first in
-  v7.2-rc1. Ksmbd decompression has had this strict check since it was
-  introduced.
-- **3.2** Record: no Fixes: tag. In effect the bug comes from
-  `6234f50105fbb`, which is in this tree.
-- **3.3** Mainline history after the helpers:
-  - `0710dd08824a6`, `ba3afa8ccd154`, `ab88cb66cb002` and
-    `6639b6928ba22` are all ancestors of v7.3.6.
-  - `bc0e0f5ac1d7b` is not, and it is unrelated (WRITE stale data).
-  - `git diff ee495de59cd73^ HEAD -- fs/smb/common/compress/` is empty,
-    so the file here is identical to the patch's parent.
-  - Record: no prerequisites; the patch is standalone.
-- **3.4** Record: the author is an outside contributor (only these two
-  ksmbd commits). The maintainer applied the patch.
-- **3.5** Record: `git apply --check` succeeds on v7.3.6, so it applies
-  cleanly.
+  Local 7.3.6 already has #2 as c814ae191f8ec and #3 as 06b9fb5c9cee9,
+but not #1. The commit message of #3 says it publishes NONE early "so an
+unsolicited ACK observes the completed level", which assumes the ACK
+handlers read and update state under `state_lock`. That is what this
+commit provides.
+- **3.4** The author is the ksmbd maintainer.
+- **3.5** Later mainline defe50d42de81 ("expire unacknowledged oplock
+  breaks") changes the exact lines this commit creates
+  (`opinfo->oplock_timeout_set = false;` inside the new locked section).
+  So this commit is also a prerequisite for further ksmbd oplock fixes.
 
 ## Phase 4: Mailing list
+- `b4 dig` failed ("Server returned an error" on every lore query). `lei
+  q` timed out. I could not check review discussion, revisions or stable
+  nominations.
 
-- **4.1** `b4 dig` traces the patch to v1 [PATCH v1 1/3] on 2026-09-19
-  and v2 [PATCH v2 1/2] on 2026-09-20
-  (`20260920053126.28654-2-gotenksIN@aospa.co`).
-  - The committed version is v2.
-  - The cover letter says the change was "verified against live Windows
-    11 clients".
-  - Namjae Jeon replied "Applied them to #ksmbd-for-next."
-  - Record: no NAKs, concerns or stable discussion.
-- **4.2** Record: Cc list was Namjae Jeon, Steve French, Sergey
-  Senozhatsky, Tom Talpey, linux-cifs and linux-fsdevel; the right
-  maintainers saw it.
-- **4.3** Record: no separate bug report; the cover letter describes the
-  reproduction (copying `.vhdx` files from Windows 11).
-- **4.4** Record: patch 2/2 (FSCTL_PIPE_TRANSCEIVE, mainline
-  `00aee99cf53b0`) touches only `smb2pdu.c` and is independent.
-- **4.5** Record: the lei subject search returned only unrelated release
-  and shortlog mails; I found no stable discussion of this patch.
-
-## Phase 5: Code reach
-
-- **5.1** Record: `smb_decompress_chained()` is the only function
-  modified.
-- **5.2** Call chain:
-  - `smb_compression_decompress()` → `__ksmbd_decompress_request()`
-    (`fs/smb/server/compress.c:69`).
-  - That is reached from `ksmbd_decompress_request()` in the connection
-    receive loop (`connection.c:799`) and from
-    `ksmbd_decompress_work_request()`.
-  - Record: the only caller is ksmbd's receive path.
-- **5.3** Record: the callees are the per-payload decoders, which do all
-  the bounds checking.
-- **5.4** Failure path and trigger:
-  - In `connection.c:799`, `if (ksmbd_decompress_request(conn)) break;`,
-    so the connection is torn down.
-  - Compression is negotiated whenever the client offers LZ77
-    (`decode_compress_ctxt`, `smb2pdu.c:1710`), with no server-side opt-
-    in.
-  - Chained mode and Pattern_V1 are enabled when the client offers them.
-  - Record: any Windows 11 client that negotiates chained compression
-    and sends compressed writes reaches this path.
-- **5.5** Record: no other copies of this check.
+## Phase 5: Code semantics
+- **Callers:** `smb2_oplock_break()` dispatches to both handlers by
+  StructureSize (24 or 36). It is the SMB2_OPLOCK_BREAK command handler,
+  so any authenticated SMB client can reach it remotely.
+- **Racing code paths:**
+  - `smb2_break_wait()` deadline → `smb2_break_failed()`
+  - `smb2_break_notify()` completion
+  - The close path that sets `OPLOCK_CLOSING`
+- **Similar pattern:** every other `op_state` transition in oplock.c
+  (`oplock_break_set_ack_wait`, `smb2_break_complete`,
+  `smb2_break_failed`, close) already takes `state_lock`. The ACK
+  handlers were the one unserialized writer.
 
 ## Phase 6: This tree
-
-- **6.1** Record: the buggy check is present verbatim in v7.3.6 at
-  `compress.c` lines 133–139; the code dates from v7.2.
-- **6.2** Record: applies cleanly.
-- **6.3** Record: no other fix for this is in the tree, and mainline has
-  no follow-up carrying `Fixes: ee495de59cd7`.
+- **6.1** Tree is v7.3.6 (`git describe`, Makefile 7.3.6). The local
+  handlers match the patch's pre-image exactly. The racing
+  `smb2_break_failed()` and `smb2_break_complete()` are present.
+- **6.2** `git apply --check` succeeds: all hunks apply at a 60-line
+  offset with no fuzz. `SMB2_LEASE_KEY_SIZE` is defined in
+  `fs/smb/common/smb2pdu.h:1368`.
+- **6.3** No other fix for this race is in the tree.
 
 ## Phase 7: Subsystem
-
-- **7.1** Record: fs/smb ksmbd (in-kernel SMB server); IMPORTANT for
-  users serving Windows clients.
-- **7.2** Record: very active; SMB2 compression support is new (v7.2)
-  and still settling.
+- In-kernel SMB server; IMPORTANT tier (network-facing). Very active:
+  dozens of ksmbd fixes landed in 7.3.y.
 
 ## Phase 8: Impact and risk
-
-- **8.1** Record: ksmbd servers with Windows 11 clients that negotiate
-  compression.
-- **8.2** Record: triggered by ordinary large or compressible file
-  copies from Windows 11; a normal client is enough.
-- **8.3** Record: the connection is reset and the copy fails. That is a
-  MEDIUM-HIGH functional failure; there is no crash or memory-safety
-  problem.
-- **8.4** Record: benefit is real for an interop feature v7.3 already
-  ships; risk is very low (5 lines changed, the value is otherwise
-  unused, all length checks are kept).
+- **Who is affected:** ksmbd users whose clients use oplocks or leases.
+- **Trigger:** a break ACK arriving at the same time as break timeout,
+  failure or close. The window is narrow, but a remote client can choose
+  when its ACK arrives.
+- **Failure mode:** server and client disagree about oplock/lease state.
+  The server then skips a break the client needs, so the client keeps
+  stale cached data. Severity MEDIUM-HIGH (data coherency). It is not
+  memory corruption.
+- **Risk:** low. About 60 lines in two functions, the lock order is
+  already established, nothing sleeps under the spinlock, and the series
+  is tested upstream (in v7.4-rc1).
 
 ## Phase 9: Synthesis
-
 **For backporting:**
-- The bug is in v7.3.6, and Windows 11 clients hit it in ordinary file
-  copies, which break the connection.
-- The fix is tiny and applies cleanly.
-- The maintainer applied it, and the author says it was tested against
-  live Windows 11 clients.
+- It is a real race in a network-reachable state machine.
+- It is the missing first patch of a series whose later patches are
+  already in 7.3.y.
+- It applies cleanly.
+- The author is the maintainer.
+- Later fixes build on it.
 
 **Against:**
-- No crash or security impact.
-- The claim about Windows leaving stray bits cannot be checked
-  independently.
+- No crash report.
+- The window is narrow.
+- One minor protocol behaviour change: lease ACKs during CLOSING are now
+  rejected.
 
-**Unresolved:** whether Windows 11 compresses writes by default or only
-with compression enabled. This does not change the outcome.
+**Unresolved:** the lore discussion could not be checked.
 
-**Stable rules checklist:**
+**Stable rules:**
+1. Obviously correct and tested: PASS (lock balance checked, in
+   v7.4-rc1).
+2. Real bug: PASS.
+3. Important: PASS (inconsistent caching state on the server; it also
+   completes a partial series).
+4. Small: PASS (+29/−35, one file).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (reads correctly; author tested
-on Windows 11) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS, as a real-world data-transfer failure in a
-shipped feature (borderline on severity) |
-| 4. Small and contained | PASS (+11/-5, one function) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
-
-**Exception category:** none formally; this is effectively an interop
-workaround for a Windows client quirk.
+**Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] Read the full commit message of `ee495de59cd73` on
-  origin/master: no Fixes:/Reported-by:/Cc: stable; it has Assisted-by
-  and the maintainer's SoB.
-- [Phase 2] Read `smb_decompress_chained()` in v7.3.6: the old check is
-  present, and Flags is not used after the check.
-- [Phase 3] `git describe --contains 6234f50105fbb` gives
-  v7.2-rc1~111^2~13, so the code predates v7.3.
-- [Phase 3] `git merge-base --is-ancestor` shows `ba3afa8ccd154`,
-  `ab88cb66cb002`, `6639b6928ba22` and `0710dd08824a6` are all in the
-  tree; the compress diff against the patch's parent is empty.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. `b4
-  dig -m` thread: cover letter claims live Windows 11 testing, and the
-  maintainer replied "Applied them to #ksmbd-for-next." with no
-  objections.
-- [Phase 5] `git grep` shows the only caller is
-  `fs/smb/server/compress.c:69`; `connection.c:799` breaks the receive
-  loop on failure.
-- [Phase 5] `decode_compress_ctxt()` turns compression and chaining on
-  whenever the client offers them; I saw no server-side config gate.
-- [Phase 6] `git log ee495de59cd73..origin/master` shows no follow-up
-  Fixes: for this commit.
-- UNVERIFIED: that Windows 11 actually sets non-NONE, non-CHAINED Flags
-  on trailing payloads. This rests on the author's live testing, which
-  the maintainer accepted.
-- UNVERIFIED: how often Windows 11 compresses writes by default.
-
-This is a small, safe fix for a real failure in a feature v7.3 already
-ships: Windows 11 clients get their connections reset during ordinary
-file copies to ksmbd.
+- [Phase 1] Parsed tags from `git show 6c483449b8499`: Reported-by Pan
+  Guihua and maintainer SoB only.
+- [Phase 2] Read the local `smb20_oplock_break_ack` and
+  `smb21_lease_break_ack` (smb2pdu.c:11939 and 12099). They match the
+  patch pre-image.
+- [Phase 2] Read `smb2_break_failed`, `smb2_break_complete` and
+  `smb2_break_notify` in oplock.c. All change state under `state_lock`,
+  and `smb2_break_failed` overwrites levels/lease state.
+- [Phase 2] `lease_update_oplock_levels` uses spinlock `lease->lock`.
+  The only other `lease->lock` takers (oplock.c:59, 204, 217, 2532)
+  never take `state_lock`, so there is no lock inversion.
+- [Phase 3] `git log 14ad1f21fbf05 -3` gives the series order 6c48 →
+  c0632d20 → 14ad1f21.
+- [Phase 3] Local tree contains c814ae191f8ec (upstream c0632d2010ffc)
+  and 06b9fb5c9cee9 (upstream 14ad1f21fbf05), but not 6c48.
+- [Phase 3] git blame: the handler bodies mostly come from e2f34481b24db
+  (initial ksmbd), with partial updates from b0148dc5625db and others.
+- [Phase 3] `git show defe50d42de81` changes the lines 6c48 creates, so
+  later fixes depend on it.
+- [Phase 4] `b4 dig -c` failed with lore server errors, and `lei q`
+  timed out. UNVERIFIED: review discussion, revisions, stable
+  nomination.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` applies
+  cleanly at a 60-line offset.
+- [Phase 6] `git describe --contains 6c483449b8499` = v7.4-rc1~91^2~41.
+- UNVERIFIED: no runtime reproduction or compile test was done; the
+  clean apply was checked and all identifiers the patch uses exist in
+  this tree.
 
 **YES**
 
- fs/smb/common/compress/compress.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ fs/smb/server/smb2pdu.c | 64 +++++++++++++++++++----------------------
+ 1 file changed, 29 insertions(+), 35 deletions(-)
 
-diff --git a/fs/smb/common/compress/compress.c b/fs/smb/common/compress/compress.c
-index a4123c8f1c0ab..4e5164b6dc333 100644
---- a/fs/smb/common/compress/compress.c
-+++ b/fs/smb/common/compress/compress.c
-@@ -130,12 +130,18 @@ static int smb_decompress_chained(__le16 alg, bool allow_chained,
- 		len = le32_to_cpu(payload->Length);
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index b0f996f630135..8da8ba5e0c32c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -12042,6 +12042,8 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 		return;
+ 	}
  
- 		/*
--		 * CHAINED marks only the first payload. Requiring NONE on every
--		 * later payload rejects ambiguous or independently chained data.
-+		 * Conforming chains must set CHAINED on the first payload.
-+		 * Windows 11 clients leave uninitialized residual bits in
-+		 * Flags on subsequent payload headers. Only reject trailing
-+		 * payloads that attempt to initiate an invalid nested chain.
- 		 */
--		if ((first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED)) ||
--		    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE)))
--			return -EINVAL;
-+		if (first) {
-+			if (flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
-+				return -EINVAL;
-+		} else {
-+			if (flags == cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
-+				return -EINVAL;
-+		}
++	/* Serialize the level update with break completion and timeout. */
++	spin_lock(&opinfo->state_lock);
+ 	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
+ 		ksmbd_debug(SMB, "unexpected oplock state 0x%x\n",
+ 			    opinfo->op_state);
+@@ -12053,6 +12055,7 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 			rsp->Reserved2 = 0;
+ 			rsp->VolatileFid = volatile_id;
+ 			rsp->PersistentFid = persistent_id;
++			spin_unlock(&opinfo->state_lock);
+ 			ret = ksmbd_iov_pin_rsp(work, rsp,
+ 						 sizeof(struct smb2_oplock_break));
+ 			if (ret)
+@@ -12109,6 +12112,9 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 		rsp_oplevel = req_oplevel;
  
- 		src += SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
- 		remaining -= SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
+ 	opinfo->level = rsp_oplevel;
++	opinfo->op_state = OPLOCK_STATE_NONE;
++	spin_unlock(&opinfo->state_lock);
++	wake_up_interruptible_all(&opinfo->oplock_q);
+ 
+ 	rsp->StructureSize = cpu_to_le16(24);
+ 	rsp->OplockLevel = rsp_oplevel;
+@@ -12120,18 +12126,15 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 	if (ret)
+ 		ksmbd_debug(SMB, "failed to pin oplock break response: %d\n",
+ 			    ret);
+-	goto out;
++	goto out_no_state_change;
+ 
+ err_out:
+-	rsp->hdr.Status = status;
+-	smb2_set_err_rsp(work);
+-
+-out:
+-	spin_lock(&opinfo->state_lock);
+ 	if (opinfo->op_state != OPLOCK_CLOSING)
+ 		opinfo->op_state = OPLOCK_STATE_NONE;
+ 	spin_unlock(&opinfo->state_lock);
+ 	wake_up_interruptible_all(&opinfo->oplock_q);
++	rsp->hdr.Status = status;
++	smb2_set_err_rsp(work);
+ out_no_state_change:
+ 	opinfo_put(opinfo);
+ 	ksmbd_fd_put(work, fp);
+@@ -12165,7 +12168,7 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	struct smb2_lease_ack *req;
+ 	struct smb2_lease_ack *rsp;
+ 	struct oplock_info *opinfo;
+-	int ret = 0;
++	int ret;
+ 	__le32 lease_state;
+ 	struct lease *lease;
+ 
+@@ -12176,26 +12179,27 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	opinfo = lookup_lease_in_table(conn, req->LeaseKey);
+ 	if (!opinfo) {
+ 		ksmbd_debug(OPLOCK, "file not opened\n");
+-		smb2_set_err_rsp(work);
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
++		smb2_set_err_rsp(work);
+ 		return;
+ 	}
+ 	lease = opinfo->o_lease;
+ 
+-	if (opinfo->op_state == OPLOCK_STATE_NONE) {
+-		pr_err("unexpected lease break state 0x%x\n",
+-		       opinfo->op_state);
+-		if (smb3_hdr_replay(&req->hdr))
++	/* Publish NONE only after the lease state and all open levels are updated. */
++	spin_lock(&opinfo->state_lock);
++	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
++		if (opinfo->op_state == OPLOCK_STATE_NONE &&
++		    smb3_hdr_replay(&req->hdr))
+ 			goto replay_rsp;
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	if (!atomic_read(&opinfo->breaking_cnt)) {
+ 		if (smb3_hdr_replay(&req->hdr))
+ 			goto replay_rsp;
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	if (check_lease_state(lease, req->LeaseState)) {
+@@ -12203,40 +12207,29 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 		ksmbd_debug(OPLOCK,
+ 			    "req lease state: 0x%x, expected state: 0x%x\n",
+ 			    req->LeaseState, lease->new_state);
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	lease_state = req->LeaseState;
+ 	lease->state = lease_state;
+ 	lease->new_state = SMB2_LEASE_NONE_LE;
+ 	lease_update_oplock_levels(lease);
+-
+-	rsp->StructureSize = cpu_to_le16(36);
+-	rsp->Reserved = 0;
+-	rsp->Flags = 0;
+-	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
+-	rsp->LeaseState = lease_state;
+-	rsp->LeaseDuration = 0;
+-	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
+-	if (ret)
+-		goto err_out;
+-
+-	spin_lock(&opinfo->state_lock);
+-	if (opinfo->op_state != OPLOCK_CLOSING)
+-		opinfo->op_state = OPLOCK_STATE_NONE;
++	opinfo->op_state = OPLOCK_STATE_NONE;
++	atomic_dec_if_positive(&opinfo->breaking_cnt);
+ 	spin_unlock(&opinfo->state_lock);
+ 	wake_up_interruptible_all(&opinfo->oplock_q);
+-	atomic_dec_if_positive(&opinfo->breaking_cnt);
+ 	wake_up_interruptible_all(&opinfo->oplock_brk);
+-	opinfo_put(opinfo);
+-	return;
++	goto response;
+ 
+ replay_rsp:
++	lease_state = lease->state;
++	spin_unlock(&opinfo->state_lock);
++response:
+ 	rsp->StructureSize = cpu_to_le16(36);
+ 	rsp->Reserved = 0;
+ 	rsp->Flags = 0;
+-	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
+-	rsp->LeaseState = lease->state;
++	memcpy(rsp->LeaseKey, req->LeaseKey, SMB2_LEASE_KEY_SIZE);
++	rsp->LeaseState = lease_state;
+ 	rsp->LeaseDuration = 0;
+ 	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
+ 	if (ret)
+@@ -12244,10 +12237,11 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	opinfo_put(opinfo);
+ 	return;
+ 
++err_unlock:
++	spin_unlock(&opinfo->state_lock);
+ err_out:
+ 	smb2_set_err_rsp(work);
+ 	opinfo_put(opinfo);
+-	return;
+ }
+ 
+ /**
 -- 
 2.53.0
 
