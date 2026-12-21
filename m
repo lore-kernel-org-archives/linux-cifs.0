@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814359;
-	b=WQrXMHCTg7vcaU8t50zyMbdhf8bs4gFgQljaIoZOqm/e1JtLev8X4O7OV5SBl8Uy19rV
-	 aRZDGpBnXu7DNYur2+qQh/giNc7cCZ7QV/QTkuRLkHXkFr+CzjSgAx7hoLeLtCEJzGaZR
-	 8aFBBPf8gOic2S3QIRArQA03VTQq77GyG6uAdiU0rWM/iEvKRjr2+Cgsi4KIyHgxVsmMd
-	 ckHIDLhU6u7tSEhkfKr46BMVWqfMhJo7bujnqKwBFm9+kYaNOxD6FVyEkxbwsHY6EfTID
-	 fJh02d7MnhyUs24ZmUByl63+dYwkaYrFuW12iOY+950aKsYNXkhi7Vc780Ptg+m553g==
+	t=1797817637;
+	b=dbrEnXYm3Tgkwe3EPsEmwgqWOsgHQ3VXaf7vtT2B+EUJ7X0Dfv4EaWms9sn/WfrYZB9h
+	 7W+6D6TANwNMgnJy/RNC4ZYnXIZc9y59zeQ4B+t1leJFRh7amikxx7ZmgCGo2DCklqEcl
+	 /m6bAJupFhN8EzK4TsFpTWzLXmU0B4VHXcjGaW++jIGWshCdl6CRaGfIi6ag7QsAzrkWa
+	 3HsgyzOmEl2VpR5zhNlB8V36vHa7IYN5WYWAE4JglhJfUNFmbEk4T04uucIenLQhWhW9Z
+	 76VNSbO1mfVEb+9LYB6Hyswcl8PjEWgUhwaTKD8bnJnoStX98u4t0CpuGtKqbSou5Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817637;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
-	b=ACC7KZsdJmbMWF21ZUY3a1VxnMRDEYMQQxkXlPQ5SCiBrv3jbSxCCx/+MFUKb43PqgtO
-	 lHOY0irH8vwHB2VDMhvcFESTGYGChvTSHOOpsfJl8KQ2arFGigvqahpmPKlQTKiZXAsqu
-	 Frif13k2XDxp0mS6xCP9hhV9TBp7TMINBYzkt8O+xEB7JBbsZNWRMCn5SdLBbT2N206FC
-	 9uqVM3ID+4foRW2FEAmIlA/RJAuYA9/+03s0ZHUvQZHG7GCz3veqPcQR+hvmQ27FGw9Hd
-	 3qrxLmLATBjYVnq+5al+D7EMaUVjNHVwjpXqtxU0wWG5CLV4+snkTbvXuU5Z2HcvqGQ==
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
+	b=TQlYI+lVsxv4B10v0VRCTAq1fWG77Bwhvy5+zd8+EMtXul4Cq8KtHe8Q7U9ri251fSk7
+	 gQZFkAbXJUaCAPBYX8T8Ma6RyIBqyZivcGHMnrN+/qogIIdNLH3+4vkoWeNyNYhrYJKF0
+	 mxgHIncq2jpkmqOgkd/25xhJNQfk9YJam9tshIkHJLGpiz71HRWlwJhsWgA5eQWEDrY2n
+	 RTXaus7kze/quf7Q6D6jy0Pf61tep3mf22yUMDWAFKzVMJlKLsKL+uGfD64GiRwsEZGBi
+	 X4tF/tZlevOXZlkUYiuvDFpu/8cjsmIkR9gINt/kAqyW8KqgWgTnP4UjFfGs3yPM6ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C28C606A32F
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764E6606A332
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58D6A1F000DD
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214761F000DC
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797814359;
-	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
+	s=k20260515; t=1797817637;
+	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KaKMx5pJuDQT0dxZW6Sx1Pmo0eFvQB5JUr8iKxlmoGQLY8OLODqCGNG4xfeNazF8e
-	 +loaFNENELaMSuDp6812dKPqgCho8Bz7kE+cKKzQ7P8+YhGajL7BAuOhryvirBlCEt
-	 ahw9riHRHxKBp121tUlJsrN4H708Sd1h6YFS+ekEvk4pai9upKAYFCO+vi599Q+0TA
-	 gYNy8nM8lv5xve04nObT37YKQob32a3go/x+WeTK1YFa7eBQLq9Cn0talNUJ46+sHr
-	 6tysLLQJHb1UscQbW9FKt0Ucquncym6d8EuzaY1uy/bKKpfsjk8/nk+ZCSNPuWHxkX
-	 aAi1BJkomRwHw==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c567aacc198so640471166b.3
-        for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 16:52:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHRWzh0fB8CI6Z0Udd24UevdJe0cEWC1MBOaH7R/JxXt5oQToZJW6pCjf/lYIJZ6ughpQfi6cwh5dQx@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrMzSUIfTtmEYwPmNbvkcbS8ZM6chLr0EN8Q8dMzfQ8AvphmLU
-	ozKu9SCcvnybLWJbKUCWHAL5YoF3hwYb6LILHXfbja1tFc8PAluKqhBhpcIqqwj+tFJBno8U1AB
-	3GtaK7LjIX4ragrAL8aKRKHzI3Eq+Nts=
-X-Received: by 2002:a17:907:a0c9:b0:c55:7bd0:6418 with SMTP id
- a640c23a62f3a-c599c6566cfmr307299166b.22.1797814358003; Sun, 20 Dec 2026
- 16:52:38 -0800 (PST)
+	b=Vfh1OMES0KyIf+TpuW1rYOViHPO+0FkhyDSsz0mGWK+rlEZuTRbBp/zOV8YvepmOj
+	 2G7iGzImDtUYj8hT/V6GiaoDnz8hjPcfgu8I/ByRVfh8JH4E0rFmZmBZD/ZhRTPm0y
+	 ZRsKmYn9zgyUAmMK9juJGZZ3IfM63RO5n5kJefRnZu/bmyK9DzCqzxa2thA9TYnLJn
+	 3WNxN0FuB5ldt81+beYtHIRU0RMyCV2VIJPIVlT6fptPxhIMZdAIFsAnMgrYqT2V13
+	 eWOsJtMOuL5uXe8YTmLWsE+C/bAMsnn/SZZOBLbtefGN0xDHNETW4TEzb7zGk+A0Sv
+	 IARGa8XeAJNeA==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso5432131a12.3
+        for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 17:47:17 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGtm5sGvwaiP9KjQhxj3xkveeAHTo84QYI8zdAqi96dPOBnQHzO37efab9d01Ez3Iy8qQqlYu8UiEdd@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuQdK9ExSofK+EBp/Ca6PL1NvVPZS9FJPxhV4mzT4orvgbpnju
+	wyM7QeVRCcQfbPrYF577exMwpMV1vTO7Ns+U7YTL9iIsOnculjdX1BTJDPh+wqz8vh8jafhMx0E
+	ZukPs4B+FLoS9V0veWUFlNGZPF8dtX1c=
+X-Received: by 2002:a05:6402:1d48:b0:6d1:4fda:be9e with SMTP id
+ 4fb4d7f45d1cf-6d14fdac095mr202848a12.37.1797817635761; Sun, 20 Dec 2026
+ 17:47:15 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,100 +59,64 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
-In-Reply-To: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
+References: <20261220092856.917494-1-andrey.misyrov@gmail.com>
+In-Reply-To: <20261220092856.917494-1-andrey.misyrov@gmail.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 21 Dec 2026 09:52:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qsbV9KLEnlFzZ0AU8eOG3TXjnLGCKFpQUXPlcQnlVDLC3hUO9uV2WICIU
-Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
-Subject: Re: [PATCH v7] ksmbd: build a response when the connection state
- stops a request
-To: andreas@aclaesson.com
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, linux-cifs@vger.kernel.org, 
-	Tom Talpey <tom@talpey.com>, Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 10:47:02 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r0MPrmtFi5EnNgd2TmWtE_ON2txL3T7y61pvhMBwo9RAyZmDj3CNmlvHg
+Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: do not overwrite a delivered ipc response
+To: Andrey Misiurov <andrey.misyrov@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Steve French <smfrench@gmail.com>, 
+	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> +/*
-> + * The connection state stops this request before it is validated. Answer
-> + * it with STATUS_CONNECTION_DISCONNECTED.
-> + *
-> + * A request that is signed or encrypted is validated, and a signed one has
-> + * its signature checked, against its session, which must be valid and the
-> + * one named in the request. Then the request has used its MessageId, so it
-> + * is charged and granted credits like any other request, and the response
-> + * is signed, or encrypted by the caller.
-> + *
-> + * Any other request is not validated and not charged, and its response is
-> + * not signed. The response ends the work, so it carries the credits that
-> + * the earlier commands of a compound were granted.
-> + *
-> + * A single request that is signed or encrypted, or whose session requires
-> + * signing or encryption, gets no response if it could not be verified. This includes a
-> + * SESSION_SETUP, which has no session here. A later command of a compound
-> + * is still answered: the previous response already points to a next one,
-> + * and dropping the message would also drop the responses to the commands
-> + * before it.
-> + */
-> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-> +{
-> +       struct ksmbd_conn *conn = work->conn;
-> +       struct ksmbd_session *sess = work->sess;
-> +       bool signed_req = false, charged = false, verified = false;
-> +       struct smb2_hdr *hdr;
-> +
-> +       if (conn->ops->is_sign_req)
-> +               signed_req = conn->ops->is_sign_req(work,
-> +                                                   conn->ops->get_cmd_val(work));
-> +
-> +       /*
-> +        * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-> +        * set before the session becomes valid.
-> +        */
-> +       if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
-> +           (work->encrypted ? sess->enc : signed_req)) {
-> +               u64 sess_id;
-> +
-> +               hdr = ksmbd_req_buf_next(work);
-> +               sess_id = le64_to_cpu(hdr->SessionId);
-> +               if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
-> +                   !ksmbd_verify_smb_message(work)) {
-> +                       charged = true;
-> +                       verified = work->encrypted ||
-> +                                  conn->ops->check_sign_req(work);
-> +               }
-> +       }
-> +
-> +       if (!verified && !work->next_smb2_rcv_hdr_off &&
-> +           (signed_req || work->encrypted ||
-> +            (sess && smb2_sess_needs_protection(sess))))
-> +               work->send_no_response = 1;
-> +       else
-> +               conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-SMB2 CANCEL must not be answered. This path bypasses smb2_cancel() and
-pins a reply. Please suppress the response for a standalone CANCEL
-here.
-> +
-> +       if (verified && !work->send_no_response) {
-> +               if (!ksmbd_set_failed_rsp_credits(work)) {
-> +                       charged = false;
-> +               } else {
-> +                       verified = false;
-> +                       if (!work->next_smb2_rcv_hdr_off)
-> +                               work->send_no_response = 1;
-> +               }
-> +       }
-> +       if (charged)
-> +               ksmbd_charge_req_credits(work);
-> +
-> +       if (work->send_no_response || !conn->ops->set_rsp_credits)
-> +               return;
-> +
-> +       smb2_end_compound_rsp(work);
-> +       hdr = ksmbd_resp_buf_curr(work);
-> +       hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-> +       if (verified && !work->encrypted)
-> +               conn->ops->set_sign_rsp(work);
-> +}
-> +
+On Sun, Dec 20, 2026 at 6:29=E2=80=AFPM Andrey Misiurov
+<andrey.misyrov@gmail.com> wrote:
+>
+> handle_response() sets entry->response to NULL before it checks the
+> response type, and it allocates the new buffer without freeing the old
+> one.
+>
+> The messages of one netlink sendmsg() are handled back to back. If the
+> waiter in ipc_msg_send_request() has not taken ipc_msg_table_lock yet,
+> a second message with the same handle still finds the entry:
+>
+> - a reply of the expected type replaces the first reply, which leaks;
+> - a reply of another type sets the response to NULL and is ignored.
+>   The first reply leaks, and the request fails: the waiter gets NULL,
+>   and may sleep until IPC_WAIT_TIMEOUT first.
+>
+> ksmbd.mountd sends one reply per request, so this needs a buggy or
+> misbehaving daemon with CAP_NET_ADMIN. kmemleak reports the lost reply
+> when a duplicate login reply arrives in this window:
+>
+>   unreferenced object 0xffff888042ed1e00 (size 192):
+>     comm "python3", pid 20399, jiffies 4299988025
+>     backtrace (crc 5dc9dc02):
+>       kmemleak_alloc+0x61/0xd0
+>       __kmalloc_node_noprof+0x4e5/0x750
+>       __kvmalloc_node_noprof+0x15a/0x210
+>       handle_generic_event+0x32c/0x640 [ksmbd]
+>       genl_family_rcv_msg_doit+0x216/0x340
+>       genl_rcv_msg+0x4bc/0x850
+>       netlink_rcv_skb+0x150/0x420
+>       genl_rcv+0x38/0x60
+>       netlink_unicast+0x5b2/0xa80
+>       netlink_sendmsg+0x8b2/0xea0
+>       __sock_sendmsg+0x1ab/0x200
+>       __sys_sendto+0x1eb/0x300
+>
+> Check the type first, and ignore a reply for an entry that already has
+> one.
+>
+> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
+d tranport layers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Applied it to #ksmbd-for-next.
+Thanks!
