@@ -1,55 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817637;
-	b=dbrEnXYm3Tgkwe3EPsEmwgqWOsgHQ3VXaf7vtT2B+EUJ7X0Dfv4EaWms9sn/WfrYZB9h
-	 7W+6D6TANwNMgnJy/RNC4ZYnXIZc9y59zeQ4B+t1leJFRh7amikxx7ZmgCGo2DCklqEcl
-	 /m6bAJupFhN8EzK4TsFpTWzLXmU0B4VHXcjGaW++jIGWshCdl6CRaGfIi6ag7QsAzrkWa
-	 3HsgyzOmEl2VpR5zhNlB8V36vHa7IYN5WYWAE4JglhJfUNFmbEk4T04uucIenLQhWhW9Z
-	 76VNSbO1mfVEb+9LYB6Hyswcl8PjEWgUhwaTKD8bnJnoStX98u4t0CpuGtKqbSou5Sg==
+	t=1797829506;
+	b=vixq9raMYTfEBgxdJBZ3Q6pcH5DPnB/U/jSNWfHDK1DndW4WK3x7N72mjdysktV4YWWM
+	 S9T7yW7v7X5mjUhd4/WMtg3YeY4tFUnDuw5S2IVFJ8+SPmII9SMS77w16kckeXPFwBAtP
+	 FA9SH4+oO8YrZ4T9PSxq7e/jOGKcuvHPpsS7L02/Kiq0PHjwViiptUc+2WZ/eNYCCamKv
+	 3Xbda4L9wpWE406ekhLWQ13c8JOXZpfaNYCbNkeio3Y8cqpZDyK/iSFhit5seszEEe5jv
+	 ehsgPTjetDMs0GIbpPUfkmEI++bT/+eRIuG7wmgn+PojMc2XeRC2hZ9ywBefqPxgRtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817637;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
-	b=TQlYI+lVsxv4B10v0VRCTAq1fWG77Bwhvy5+zd8+EMtXul4Cq8KtHe8Q7U9ri251fSk7
-	 gQZFkAbXJUaCAPBYX8T8Ma6RyIBqyZivcGHMnrN+/qogIIdNLH3+4vkoWeNyNYhrYJKF0
-	 mxgHIncq2jpkmqOgkd/25xhJNQfk9YJam9tshIkHJLGpiz71HRWlwJhsWgA5eQWEDrY2n
-	 RTXaus7kze/quf7Q6D6jy0Pf61tep3mf22yUMDWAFKzVMJlKLsKL+uGfD64GiRwsEZGBi
-	 X4tF/tZlevOXZlkUYiuvDFpu/8cjsmIkR9gINt/kAqyW8KqgWgTnP4UjFfGs3yPM6ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829506;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=hWJYLE0QIringbo0GtU88bpct2E8xWVz69UDdKu33uA=;
+	b=cy6XUgj2C3eY6cgi6irCZQB8yt7ksJyM9YWZP9ojlBiljkPA6Tks8ki5k//buWYbQLk3
+	 hqDavxMoDqn7iDibPAmtNQeOc6uEixoCWA19tup423vkpUfpINJ+7vZoumlOgvL8p0HOV
+	 OJyy50i3QP2gvoPUAll7pia6uWykvdsgA/C1nIn+CGRLOiQkmqYaNV5nxqQmVNQeLbGJo
+	 fODv740NRxjQrg/TqHbSq4oYNaa6TwKPL4SO5aj5NsxyOxWtK4I1sLQydRMEwoMf9wHJK
+	 ZIF3Gn8x73ar2Jz2Oby0vT3tE8zXs9cp7e0sIJA4AaUTy4wUQlTpDSu+B0VA8YWGrOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764E6606A332
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfh1OMES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214761F000DC
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 01:47:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817637;
-	bh=UTjw+VajbGOMBcUCpknC2DPfNF86bhwygxQ+eryLvSE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Vfh1OMES0KyIf+TpuW1rYOViHPO+0FkhyDSsz0mGWK+rlEZuTRbBp/zOV8YvepmOj
-	 2G7iGzImDtUYj8hT/V6GiaoDnz8hjPcfgu8I/ByRVfh8JH4E0rFmZmBZD/ZhRTPm0y
-	 ZRsKmYn9zgyUAmMK9juJGZZ3IfM63RO5n5kJefRnZu/bmyK9DzCqzxa2thA9TYnLJn
-	 3WNxN0FuB5ldt81+beYtHIRU0RMyCV2VIJPIVlT6fptPxhIMZdAIFsAnMgrYqT2V13
-	 eWOsJtMOuL5uXe8YTmLWsE+C/bAMsnn/SZZOBLbtefGN0xDHNETW4TEzb7zGk+A0Sv
-	 IARGa8XeAJNeA==
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso5432131a12.3
-        for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 17:47:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGtm5sGvwaiP9KjQhxj3xkveeAHTo84QYI8zdAqi96dPOBnQHzO37efab9d01Ez3Iy8qQqlYu8UiEdd@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuQdK9ExSofK+EBp/Ca6PL1NvVPZS9FJPxhV4mzT4orvgbpnju
-	wyM7QeVRCcQfbPrYF577exMwpMV1vTO7Ns+U7YTL9iIsOnculjdX1BTJDPh+wqz8vh8jafhMx0E
-	ZukPs4B+FLoS9V0veWUFlNGZPF8dtX1c=
-X-Received: by 2002:a05:6402:1d48:b0:6d1:4fda:be9e with SMTP id
- 4fb4d7f45d1cf-6d14fdac095mr202848a12.37.1797817635761; Sun, 20 Dec 2026
- 17:47:15 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7C5606A332
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 05:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B7C5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S14;
+	Mon, 21 Dec 2026 13:05:00 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Subject: [PATCH] ksmbd: add smp_mb__after_atomic() before waitqueue_active()
+ in connection.c
+Date: Mon, 21 Dec 2026 05:04:29 -0000
+Message-ID: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,64 +52,64 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220092856.917494-1-andrey.misyrov@gmail.com>
-In-Reply-To: <20261220092856.917494-1-andrey.misyrov@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 21 Dec 2026 10:47:02 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r0MPrmtFi5EnNgd2TmWtE_ON2txL3T7y61pvhMBwo9RAyZmDj3CNmlvHg
-Message-ID: <CAKYAXd-_y-=ut0Mt56Gvfd6GjSqZJ76wU+NGQ-rnmntTW2JXYQ@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: do not overwrite a delivered ipc response
-To: Andrey Misiurov <andrey.misyrov@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Steve French <smfrench@gmail.com>, 
-	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S14
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxZw45Kry3Zw1DKFy5CFg_yoW8Xw4rpr
+	45uFW8uFsIq393GrWkZFyUZ3Wj9F4DWr47Gw48C3W7Jws2q3yIy3y8Krn0gF1DCF95Gryj
+	vr4UAa97C3W5ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmlb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07
+	x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15
+	McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
+	CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCa
+	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
+	Wlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj
+	6F1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r
+	1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4U
+	JbIYCTnIWIevJa73UjIFyTuYvjxUgMUqDUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-On Sun, Dec 20, 2026 at 6:29=E2=80=AFPM Andrey Misiurov
-<andrey.misyrov@gmail.com> wrote:
->
-> handle_response() sets entry->response to NULL before it checks the
-> response type, and it allocates the new buffer without freeing the old
-> one.
->
-> The messages of one netlink sendmsg() are handled back to back. If the
-> waiter in ipc_msg_send_request() has not taken ipc_msg_table_lock yet,
-> a second message with the same handle still finds the entry:
->
-> - a reply of the expected type replaces the first reply, which leaks;
-> - a reply of another type sets the response to NULL and is ignored.
->   The first reply leaks, and the request fails: the waiter gets NULL,
->   and may sleep until IPC_WAIT_TIMEOUT first.
->
-> ksmbd.mountd sends one reply per request, so this needs a buggy or
-> misbehaving daemon with CAP_NET_ADMIN. kmemleak reports the lost reply
-> when a duplicate login reply arrives in this window:
->
->   unreferenced object 0xffff888042ed1e00 (size 192):
->     comm "python3", pid 20399, jiffies 4299988025
->     backtrace (crc 5dc9dc02):
->       kmemleak_alloc+0x61/0xd0
->       __kmalloc_node_noprof+0x4e5/0x750
->       __kvmalloc_node_noprof+0x15a/0x210
->       handle_generic_event+0x32c/0x640 [ksmbd]
->       genl_family_rcv_msg_doit+0x216/0x340
->       genl_rcv_msg+0x4bc/0x850
->       netlink_rcv_skb+0x150/0x420
->       genl_rcv+0x38/0x60
->       netlink_unicast+0x5b2/0xa80
->       netlink_sendmsg+0x8b2/0xea0
->       __sock_sendmsg+0x1ab/0x200
->       __sys_sendto+0x1eb/0x300
->
-> Check the type first, and ignore a reply for an entry that already has
-> one.
->
-> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
-d tranport layers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
-Applied it to #ksmbd-for-next.
-Thanks!
+Insert `smp_mb__after_atomic()` between `atomic_dec(&conn->req_running)` and `waitqueue_active(&conn->req_running_q)` in `ksmbd_conn_try_dequeue_request()` (`fs/smb/server/connection.c`).
+
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `fs/smb/server/connection.c:377`
+
+```c
+
+void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work)
+{
+	struct ksmbd_conn *conn = work->conn;
+
+	atomic_dec(&conn->req_running);
+	if (waitqueue_active(&conn->req_running_q))
+		wake_up(&conn->req_running_q);
+
+	if (list_empty(&work->request_entry) &&
+	    list_empty(&work->async_request_entry))
+		return;
+
+```
+
+Analysis:
+missed-wakeup defect in `fs/smb/server/connection.c:376-378` (`ksmbd_conn_try_dequeue_request`).
+
+Verification:
+`herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
+
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
+--- a/fs/smb/server/connection.c
++++ b/fs/smb/server/connection.c
+@@ -374,6 +374,7 @@
+ 	struct ksmbd_conn *conn = work->conn;
+ 
+ 	atomic_dec(&conn->req_running);
++	smp_mb__after_atomic();
+ 	if (waitqueue_active(&conn->req_running_q))
+ 		wake_up(&conn->req_running_q);
+
