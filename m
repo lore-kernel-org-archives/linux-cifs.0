@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864259;
-	b=tH8EF3+D1N4Bs43ku0miGXY4x1GzAUe08hKI7FMxRy0G+0m2bFpyTnIuqsQd/lGc7q87
-	 hS9nvhN1WeC8p4w1nP2Bs0MuZUI675kjPAPvsiQz94obd71WxLgJXV+rHfjvS/Ci0DiNO
-	 iNNgD3+Fp6BgWBSmH2Lm0etzA5ZCx9MkjbABVv7KnUel3X9xV3ahK206o9Tt2M1uGfQXb
-	 /YemEDngUp0fXWZ32QIC2YYa9KQJsRFUEKa/FU5Jo/2XYCDI6n2pbNOLLWaZThYedHezB
-	 /3m3PUZ9aAoD7q/fo1pc1G5urSvNoWmruQnW6JkU29cj+3ibnVmQiZkwJa/Rs2RurAg==
+	t=1797864923;
+	b=DBDoC9clktp/l0pRbE3CADmwXsXlFwjzc67b/Isg0wVnQAdz1k27U0pCH1Pek1k8p2nV
+	 GymD4XA4JqblL/6gWBKnL12OV87N84j+e0gngYIOnqEGFK6Z3xDf/iuvJGKJDKJ0oFT+f
+	 axEjZ6/E5Oc+cbyKrvtPJznLw8jtc3vSqmkbxqpKvq6HJfO0pWQjsB9WdgQnv210oQmvr
+	 N0OJZnZXfhlablZOvD4e6RUIVW3bgxKp0koP2SO8Ae0E8HQNx54CFk07Y3Lf2i12u1ffQ
+	 a/kDn2GeyvRn8d/j2KRFM+Q6ZL4io2hVMMw2UXXEnnO9c6VyN4NU0BHJXTIdnUCehLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864259;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8X937bl7edt5kjfrghnO91r+6FwQpptG5rHIZ/Pf5Q8=;
-	b=5N5mDN4Kl32z1p7fCuil/CZqb/EUzhcXDdKKyGBCYqmvB/zTpdgZmgYOStR9OEUZp3Tq
-	 uGZ27+IXsd+eW3Nj3xpU8yALgAW0k+J+FQbG/MRsgb9sLEs3Fa6N44a7+rkWmPi76h/EP
-	 ojj8pDEd9k3JSvVED7p3+MJiG79EXa52jI4knM8WL4OjA0qkxzRivfQGffko/KapFfPyc
-	 yBfXF7PVgDoTkseD9i7R7NdmwczgL67vqxF3tEfkwt2+1dNfHlm+UQHELwMiVCJlxFtIo
-	 ARs8uAMphPFwv1iT8zZxTLTsYvUhp21b4dcwE8WMyfmIUGrYxqY4YK41WfivRr1xTEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864923;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Om2IPYYjt8313pxFXRCuqgyHjD+nVZ3xXO8a71V7gVc=;
+	b=ylKq6Qjly/jn1JIK0Yw3pmfq/FTzyRiIeeDzN+ZMiS88RnE2+pNhmVcyvC2jHo7uArq6
+	 C8Gv84sMEIZFKoiWbBWOluarhNLtlrI/se6WlwcE0x5OPLyD5wZxoSA9KiWVV3YyMWOSn
+	 W6Tp7xWi9PdjfPCqulbZXAjqJ0z2MUbBq6CDe/1XpjOQs890KnP/HlbnvStvWe018uPLb
+	 YboLvO4bEJVZ00scezDupVdnY5DZlI+1DaaBDb+xgyIaUgyuvZxGynMYos/ZuCQJJQkVQ
+	 OLT0kBNJJreRICqO5PjT8w8mLyaxSj9kDQNN5tU3Fu1fFgZhUNFPs0IT02hyWZQDxLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Bp/1BEEq";
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5467D606A31A;
-	Mon, 21 Dec 2026 14:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5467D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sp3MVRy/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56619606A33F
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 14:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Bp/1BEEq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=8X937bl7edt5kjfrghnO91r+6FwQpptG5rHIZ/Pf5Q8=;
-	b=Bp/1BEEqWl3kP5Seinzp4HlotGO1HXf0yL9RE+9D2ZIL5UaBpYCGuSEyPEyGTe
-	P6Lt1gh/Y18HwXvKJsDTravGtW5QFzrO6VXsgSQy1juovMAQ2bSLq29A5nc5jV3Y
-	U8J9pUNSweQfEy3+m0mHhmmWIwC7ownHSv6sAS6gZybCY=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDXhR09Oylri8m+AA--.35907S2;
-	Mon, 21 Dec 2026 22:44:13 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wBH9Fk6OylrWtYxAQ--.47081S2;
-	Mon, 21 Dec 2026 22:44:11 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] ksmbd: avoid cancelling ipc_timer_work synchronously under
- startup_lock
-Date: Mon, 21 Dec 2026 22:44:10 +0800
-Message-ID: <179786425054.243262.1650776070432167337@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp3MVRy/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20D311F000D9;
+	Mon, 21 Dec 2026 14:55:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797864923;
+	bh=Om2IPYYjt8313pxFXRCuqgyHjD+nVZ3xXO8a71V7gVc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Sp3MVRy/Xx3+m1v3Ceu4LQgqMyBgEBVwnrDFzA0FGtW96GpVLwXAmsE2XRBIYI8IN
+	 md7YLFe2NX1ZhYJOispsvoxcGyWFg3FWwF5Oz7T+oihkQDfQ9ENfDPeh+KjrTX6cf7
+	 HvA2Gp1QNDVYb6Awh9W1/T3201yTl4PS6oELWkF1XdBHeLK3yqqhqFFRBzr92dPYeG
+	 J9XFGrjkPxUWcf1dfxKraI7eKuiChj+NO1SXL1N3teOGcXusas6wzmBk7ZdHRi3GqA
+	 vJm+cG6awTgnmoA/HC2gyDk7bmRXikjLhVq0fLHyQpWbnYmeyhV0pf1BmzsrvJO2Rr
+	 gzrUu5stz3NGw==
+Message-ID: <sashiko-outbox-281839@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: avoid cancelling ipc_timer_work synchronously
+ under startup_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keqin Zhang" <2024302183046@whu.edu.cn>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <179786425054.243262.1650776070432167337@whu.edu.cn>
+References: <179786425054.243262.1650776070432167337@whu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -63,79 +60,88 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDXhR09Oylri8m+AA--.35907S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7WF45Cw18urWxtr15Zr48Xrb_yoW8uFy5pr
-	W3Wry5CFyrXFZaqFyDWFWUZa48uasYg3WUtrW8Jan7ZFs5Jw15tr4xtF4FgFWDJF4DJrya
-	vw40v34S93W8XFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07U7hLnUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGsn9bQ9-AABsI
+Date: Mon, 21 Dec 2026 14:55:22 +0000
 
-ksmbd_ipc_soft_reset() acquires startup_lock and calls
-cancel_delayed_work_sync(&ipc_timer_work) while still holding it.
-Meanwhile, ipc_timer_heartbeat() -> __ipc_heartbeat() acquires
-startup_lock when heartbeat checks fail.  If ipc_timer_heartbeat() is
-running and waiting on startup_lock when ksmbd_ipc_soft_reset() enters
-cancel_delayed_work_sync(&ipc_timer_work), both deadlock.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ksmbd: in-flight __ipc_heartbeat() queues stale reset during
+  soft reset
+--
 
-Ensure server_conf.state is moved to SERVER_STATE_RESETTING (if still
-configurable) and reset ksmbd_tools_pid under startup_lock, then release
-startup_lock before calling cancel_delayed_work_sync(&ipc_timer_work).
-Keeping SERVER_STATE_RESETTING prevents handle_startup_event() from
-re-arming ipc_timer_work until server_ctrl_handle_reset() completes.
+commit 775e8fcf3ce9175b27ff84269228e28e98f41f07
+Author: Keqin Zhang <2024302183046@whu.edu.cn>
 
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+ksmbd: avoid cancelling ipc_timer_work synchronously under startup_lock
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+This commit moves cancel_delayed_work_sync(&ipc_timer_work) outside
+startup_lock in ksmbd_ipc_soft_reset() after transitioning
+server_conf.state to SERVER_STATE_RESETTING and clearing
+ksmbd_tools_pid.
 
-Thank you very much for your time and review.
+> diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+> index e8dfc42a1d081..f7c4851874857 100644
+> --- a/fs/smb/server/transport_ipc.c
+> +++ b/fs/smb/server/transport_ipc.c
+> @@ -1028,9 +1028,12 @@ void ksmbd_ipc_release(void)
+>  void ksmbd_ipc_soft_reset(void)
+>  {
+>  	mutex_lock(&startup_lock);
+> +	if (ksmbd_server_configurable())
+> +		WRITE_ONCE(server_conf.state, SERVER_STATE_RESETTING);
+>  	ksmbd_tools_pid =3D 0;
+> -	cancel_delayed_work_sync(&ipc_timer_work);
+>  	mutex_unlock(&startup_lock);
+> +
+> +	cancel_delayed_work_sync(&ipc_timer_work);
+>  }
 
-Best regards,
-Keqin Zhang
+[Severity: Medium]
+Can releasing startup_lock before cancel_delayed_work_sync(&ipc_timer_work)
+allow an in-flight ipc_timer_heartbeat() to queue a stale
+SERVER_CTRL_TYPE_RESET work item?
 
- fs/smb/server/transport_ipc.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+CPU0                                 CPU1
+                                     ipc_timer_heartbeat()
+                                       __ipc_heartbeat()
+                                         if (!ksmbd_server_running())
+                                           /* false: still running */
+kill_server_store()
+  server_ctrl_handle_reset()
+    ksmbd_ipc_soft_reset()
+      mutex_lock(&startup_lock)
+      state =3D SERVER_STATE_RESETTING
+      ksmbd_tools_pid =3D 0
+      mutex_unlock(&startup_lock)
+                                         ksmbd_ipc_heartbeat_request()
+                                           /* fails: !ksmbd_tools_pid */
+                                         mutex_lock(&startup_lock)
+                                         ...
+                                         mutex_unlock(&startup_lock)
+                                         return -EINVAL
+                                       server_queue_ctrl_reset_work()
+                                         <-- queues stale reset
+      cancel_delayed_work_sync(...)
+  state =3D SERVER_STATE_STARTING_UP
 
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index e8dfc42a1d08..f7c485187485 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -1028,9 +1028,12 @@ void ksmbd_ipc_release(void)
- void ksmbd_ipc_soft_reset(void)
- {
- 	mutex_lock(&startup_lock);
-+	if (ksmbd_server_configurable())
-+		WRITE_ONCE(server_conf.state, SERVER_STATE_RESETTING);
- 	ksmbd_tools_pid = 0;
--	cancel_delayed_work_sync(&ipc_timer_work);
- 	mutex_unlock(&startup_lock);
-+
-+	cancel_delayed_work_sync(&ipc_timer_work);
- }
- 
- int ksmbd_ipc_init(void)
+__ipc_heartbeat() does not re-check ksmbd_server_running() after taking
+startup_lock, so it logs a bogus timeout error and returns -EINVAL even
+when a reset is already underway.  ipc_timer_heartbeat() then queues a
+stale SERVER_CTRL_TYPE_RESET that outlives cancel_delayed_work_sync().
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+If ksmbd.mountd restarts promptly, handle_startup_event() configures
+server_conf and queues SERVER_CTRL_TYPE_INIT behind the stale reset.  The
+stale reset then frees server_conf.conf[] without clearing
+bind_additional_ifaces.
 
+SERVER_CTRL_TYPE_INIT still binds port 445 via ksmbd_netdev_event() and
+enters SERVER_STATE_RUNNING with a NULL ksmbd_netbios_name(), causing a
+NULL pointer dereference in ntlm_negotiate() when a remote client sends
+NtLmNegotiate.
+
+Re-checking ksmbd_server_running() after acquiring startup_lock in
+__ipc_heartbeat() and returning 0 when the server is no longer running
+avoids queueing the stale reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179786425054.243262=
+.1650776070432167337@whu.edu.cn?part=3D1
