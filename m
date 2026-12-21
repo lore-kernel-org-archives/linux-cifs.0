@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830199;
-	b=TdenoRkiFXRvb3YAjgU+sM5YpWtLvWKio6cwhGk4DIgAYtspUWvkGRDGxaxnRaEgMWnt
-	 OChozX8+cnhpHNwJOHmXq02TncD1SzU6PF+G9azpcbCJKVGGM8t0yekZsg3o1+pBVfGw9
-	 KfqVSLfxU4xcTSIndIx89qODZIoniPrMlBW1gxXg4kJMAxE1oQ5JKgyLCABYpQ7aqDF12
-	 DuQF7lhw1DJKWdTR44ptMBTLpuu4xTBcsAk769svawaix5cLSewY9yoroFrVYBbo/zqRt
-	 qDPbBKqIuMCHcwqGVr0SAx0J/7AueyLAGC57yR7fkKoKpYmvnaAcWPUrbiDoJ77zbHw==
+	t=1797831039;
+	b=q4VwE5oIE5lVlDXVd1Dx2FIF4WpdQjbPBO48B/Ksgta7MDL5TDXgRsnvR4jgcoVeBQjo
+	 Jv/TJS7f5/suBLrQSRisW9P0TPeCSCMxsVJVQPfTg3xhQ2WH2Xe0ffvhBegHSfPQvsVAe
+	 9+lZ+pw7ySsRBF21P0FqFgqbRiOD1sBK+GMlYtO5AiEQaR0DV1fJE+IpcLt8tojmHX5AF
+	 pHW7JYkEY7KyRG4/IpCX0MRakfI2XpHha0Oth/ZEZ5n6bUFnxsbn/cae477UVSJVXfQQe
+	 Gx+goxesfBJfl9DPhVXq52sLtgYk/W3Sq6/fzOzSIKSCAjCjOzALj+NKlnJ1HYkVqeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-	b=VcBF8K2MaP6aFnPfmvjYN4ozqJLkkaoD8V7Doa0HFQu7a//wZYRN8sI3CwKWezE/iCTl
-	 2cfRsNY43ns2fwPaU+JB+/UUKDM9A1cPVfr0j5xpOxiuosDBxICe7eQcQ8e/o3EYF2+z0
-	 d9IhBcq+lP1LM4MDL7OGF7yWYwWBQZe5LHINyBAe2ECYO2iS4WJvxL7s7+VHAWfG675EN
-	 5OzxCzfYY6Of8WsSmAbjsjNuAxn/QsxqOvfRz9vC/eaHz69yDsr1hjRZNV5iqcIILxks8
-	 jAvbqqJfJ5MYXAeBSrnKLMDr4uhFcJoJhFNOoA5tfSCySKzkZb9+/W652/K314oywaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831039;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QH02QC6kUFXAlmhWb0O/7HEfu3nn6EsB0sTLnESMqtE=;
+	b=n0GfflYwRuXnacnGkU+BoMbxdXTLHkWOQxhlYyis8Sn31bQYv0FcEu08FT61ay2cb/Ma
+	 cqA782098hRoALCGEHPUr+CNuUO1vKuPmMmtbi2NO1bfbitIpwyT5JOOIUBYju1XlHcZG
+	 Fzmy0Y3HgnGNn5k9NERJmdhs77nbSFCwFnfU4PmU71bZiAuaOk6UUZhh04mUGkFYYhb4a
+	 slhLPKpdh9m5lo1wqzdHws2oy17uCE5hgCsZeasaKCLL3jzF1sXo0wAP17XQSsKWICPfL
+	 fgWSCvHk2Rb4D70lYwhpNJRsdjmP4ZgirJaRNBbRvslOtDwm7l6buuyYO8fJ9XRIpeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XBny/R8F";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvL6QNnW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CF0606A336
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 05:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CF0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0BE606A334
+	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 05:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBny/R8F
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f743644693so1934195ad.3
-        for <linux-cifs@vger.kernel.org>; Sun, 20 Dec 2026 21:16:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797830199; x=1798434999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-        b=XBny/R8FRXrqAquBg0cXNakdiAHTaBblWTPKjP545FPqIyrACoKWJvl3B7DdtjTP3G
-         BkGTnFydCnCeDI1XYjEZw+6t6GYK9zWVCyYYHYZ9Gn4AkpKBqxBc+EfdZdnEbH26AESq
-         d+SytZ1YWY+NOkzFNvV7wrw6plGA/+PEf6ChgTworSsXktbq6sDeVu/qGi/eEGL4K58b
-         iLe7MoVD1Byvwm0plE8QmnQB1crtXLzYwfkcDprvwg9+pTLfEqhU7wvVR2hyp+HVoVyT
-         7CdnvzLTxrSsheu7/wGtYux3HlOdGXzaDytLSRnRZsE+nzXK/1HOI/hPf0yY4886/8ak
-         Fm4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797830199; x=1798434999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-        b=q+dULdyXoL6xj/aZtYi98bUelLWsL5+UVL9w9+FeDu4wTYphSLojacL9OSkfISl4bo
-         GPMZuB8ldFy2hlhp0Rv6Erh+EIOpQkk9jAqpfssBFql0pRZFYZepaIxikVfz1Eq47iLn
-         0Qivd92+TVCfYeLzCZ0KN++uiZlRDWcpGtw/Yngz6alLhNDN0HiNp2xfI7lONs5btvpD
-         9uUHe77Hs/plcBAHBRxmSEbVGNFFSfoLCCnXUybXFVW142MmGrzp59pNeUexhv7Xdx4L
-         D/szVWpC0g6q+pUG0RYhA92Ub1EcMvBB4WX6jBWAQwFvVptusft/LgLqkmsdLeg9KlVT
-         nJ/w==
-X-Forwarded-Encrypted: i=1; AL+hErFzUkY/b6Jod8GGePYslsUsx5tHkB1Bw+50U4bldzq38Z61pM/SrOyt5QiUi0XOVsc6k72Gr4/gFvSJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1TZUO59dg9k2mfEGalSWHlPn2rcSnpHJWSg2Udcl64SI2lIx4
-	gY0JwNt415QAAqVx+Po+YktvuRMdl1Xs+9GKQmY+mFtK41Y3E0l+705B
-X-Gm-Gg: AZFdTZdd0RNqixMPfMBDl3pyOz3WsX35jfZdA7aVkRrrkvUP7fecFOWINpELHYZa8+N
-	yguHMtUNdrCNdMnu/KYrFFf8I4yOY7UPUE120gWJ0opnOYTTwTv1Ybd9sMZIqB6WaWgpINpdOND
-	x3+CFWY833JoyKjLGWm/WFfFY7o82OoQ4UTEnSaqxCFEl62Gl6yhR5pUQBTMGP7Buibe7j/3XDv
-	zUNBQ4Zv0URZU5D1U1XKeEtcLBd+VEiChA/jomdv56TdqdmjXcej3CNS/cUEy+SFZmQkocXIwzS
-	CsZLwB1NBJmDeXZiiOqlW6WE34piA0SrIZn7aJp/xek5ZJeHh0cBfMiHNZNB5Nx4LwPgkkb+wDx
-	5Ya6roUO6NUReZAXFrUSwSVaOTiDV9gHcl/2EOyXJXW6beRTIe0kwV2fe9nCsbMaslMz5rMz84G
-	l8Z72SEFvz1SypS4k5nF5Q07kMcUQTkt5Py/pztq4xsEBZk91CZwKgmy2hs44tw76V9cZiF2nTy
-	79ab16zvZf4KLlc5K3JswYLsLGUwO8Kt7vgswrhGyopgwE24OcRDI4lz7eo8o6DWJHJATr62Be7
-	OOXmNi1sSpmdLbE8i23R5ZV+H2CkVCZrQ4QVKh/NowylqIEFgg0JbgM9pu9kGQ5Jep2tfXCDbnR
-	E2OuNpFla8lGFlEtnZqwLWtY4yYa3LIGEK7hd1hi5kVqGXdKcys9wAeQ=
-X-Received: by 2002:a17:902:ccce:b0:2f0:99b0:c5f1 with SMTP id d9443c01a7336-2f58cccdd51mr43604835ad.47.1797830198731;
-        Sun, 20 Dec 2026 21:16:38 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19dbbfsm35830755ad.3.2026.12.20.21.16.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:16:38 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	security@kernel.org,
-	Hyeonwoo So <sid753855@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] ksmbd: restrict POSIX mode ACEs to actual POSIX open contexts
-Date: Mon, 21 Dec 2026 14:14:09 +0900
-Message-ID: <20261221051409.1009-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221051409.1009-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvL6QNnW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5345F1F000D9;
+	Mon, 21 Dec 2026 05:30:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797831039;
+	bh=QH02QC6kUFXAlmhWb0O/7HEfu3nn6EsB0sTLnESMqtE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VvL6QNnWsiHEoAHFiKOwOQGhzGP3+bokRYbgzvp1act9kIiT5ia3fz9N72JzS6joK
+	 WgU/2Ye7D10HavmwrZ1OEsJBiJ6viiHoWRkKSnNfCcqhMwACdDzhBau023HQ8pOckM
+	 kP94KS/fhZkuA1JOz92s2BLdP1yW11gDZe3i06hm5IvIybaBSPTNbjrczXWgQtj36f
+	 xTWv9388LUtFd/74EXzsqfA4OD8ZATujlUJM1rWTW1be1SUaB8Eq0MAYbacZGdx6KW
+	 lR7i6PwYYTdA7gj7//IWnV9yVJ12W0oyPuqeLtw9FMIe/33dhsT44GUiA6dT2Ruw+a
+	 dw6WfpU7qSCzg==
+Message-ID: <sashiko-outbox-280956@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: add smp_mb__after_atomic() before
+ waitqueue_active() in connection.c
+Reply-To: sashiko-reviews@lists.linux.dev
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
+References: <179782946959.3834726.17245384094853828538@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,80 +60,120 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 05:30:38 +0000
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to set
-SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
-context, even without negotiating POSIX extensions.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ksmbd: redundant wake_up_all() defeats waitqueue_active()
+  barrier
+- [Low] ksmbd: missing Fixes trailer for barrierless waitqueue_active()
+  fix
+- [Low] ksmbd: commit message misdescribes atomic_dec() as release-only
+  clear
+--
 
-When posix_open is true, set_info_sec() applies the full 07777 mask
-(including S_ISUID/S_ISGID/S_ISVTX) from NFS mode ACEs. This should
-only be allowed when POSIX extensions are genuinely active.
+commit 3789f453841cd3a6da965b2e11b7acd98cd851b7
+Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
 
-Plumb the actual posix_ctxt from the POSIX extensions negotiation
-through smb2_create_file_acl() and smb2_create_sd_buffer() to
-set_info_sec(), so the 07777 mask is used only when the client has
-negotiated POSIX extensions.
+> ksmbd: add smp_mb__after_atomic() before waitqueue_active() in connection=
+.c
+>
+> Insert `smp_mb__after_atomic()` between `atomic_dec(&conn->req_running)` =
+and `waitqueue_active(&conn->req_running_q)` in `ksmbd_conn_try_dequeue_req=
+uest()` (`fs/smb/server/connection.c`).
+>
+> Affected Location:
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+> - File: `fs/smb/server/connection.c:377`
+>
+> ```c
+>
+> void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work)
+> {
+>         struct ksmbd_conn *conn =3D work->conn;
+>
+>         atomic_dec(&conn->req_running);
+>         if (waitqueue_active(&conn->req_running_q))
+>                 wake_up(&conn->req_running_q);
+>
+>         if (list_empty(&work->request_entry) &&
+>             list_empty(&work->async_request_entry))
+>                 return;
+>
+> ```
+>
+> Analysis:
+> missed-wakeup defect in `fs/smb/server/connection.c:376-378` (`ksmbd_conn=
+_try_dequeue_request`).
+>
+> Verification:
+> `herd7 7.58` litmus verification: AArch64 release-only clear before `wait=
+queue_active()` load yields `Sometimes 1 3` (`0:X2=3D0 /\ 1:X2=3D0`, missed=
+ wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3=
+` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
 
-Cc: stable@vger.kernel.org
-Fixes: 818336c6e ("ksmbd: apply POSIX mode ACEs in security updates")
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
----
- fs/smb/server/smb2pdu.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+[Severity: Low]
+Does the Verification section accurately describe the operation being
+ordered?
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index bf1f7ff1f..5d8fd3884 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3634,7 +3634,8 @@ static int smb2_creat(struct ksmbd_work *work,
- 
- static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 				 struct smb2_create_req *req,
--				 const struct path *path)
-+				 const struct path *path,
-+				 bool posix_open)
- {
- 	struct create_context *context;
- 	struct create_sd_buf_req *sd_buf;
-@@ -3658,7 +3659,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 		return -EINVAL;
- 	return set_info_sec(work->conn, work->tcon, path, &sd_buf->ntsd,
- 			    le32_to_cpu(sd_buf->ccontext.DataLength), true, false,
--			    true, true);
-+			    posix_open, true);
- }
- 
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -4664,7 +4665,8 @@ static int smb2_init_open_file(struct ksmbd_work *work,
- 
- static int smb2_create_file_acl(struct ksmbd_work *work,
- 				struct smb2_create_req *req,
--				const struct path *path)
-+				const struct path *path,
-+				bool posix_open)
- {
- 	struct ksmbd_conn *conn = work->conn;
- 	struct ksmbd_session *sess = work->sess;
-@@ -4678,7 +4680,7 @@ static int smb2_create_file_acl(struct ksmbd_work *work,
- 	if (posix_acl_rc)
- 		ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
- 
--	rc = smb2_create_sd_buffer(work, req, path);
-+	rc = smb2_create_sd_buffer(work, req, path, posix_open);
- 	if (rc && rc != -ENOENT)
- 		return rc;
- 
-@@ -5598,7 +5600,7 @@ int smb2_open(struct ksmbd_work *work)
- 		goto err_out;
- 
- 	if (created) {
--		rc = smb2_create_file_acl(work, req, &path);
-+		rc = smb2_create_file_acl(work, req, &path, ctx.posix_ctxt);
- 		if (rc)
- 			goto err_out;
- 	}
--- 
-2.53.0
+ksmbd_conn_try_dequeue_request() executes atomic_dec(&conn->req_running),
+which is an unordered atomic decrement (stadd or ldxr/sub/stxr on arm64),
+not a release-only clear.  smp_mb__after_atomic() is still the right
+barrier here, so only the commit message description is inaccurate.
 
+>
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+
+[Severity: Low]
+This fixes the barrierless waitqueue_active() check introduced by commit
+43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simultaneous
+operations").  Should this include:
+
+  Fixes: 43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simu=
+ltaneous operations")
+
+> diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
+> index 0fcf90b877ae4..81e3391e7dd7b 100644
+> --- a/fs/smb/server/connection.c
+> +++ b/fs/smb/server/connection.c
+> @@ -373,6 +373,7 @@ void ksmbd_conn_try_dequeue_request(struct ksmbd_work=
+ *work)
+>  	struct ksmbd_conn *conn =3D work->conn;
+> =20
+>  	atomic_dec(&conn->req_running);
+> +	smp_mb__after_atomic();
+>  	if (waitqueue_active(&conn->req_running_q))
+>  		wake_up(&conn->req_running_q);
+
+[Severity: Medium]
+Does the unconditional wake_up_all(&conn->req_running_q) at the end of
+ksmbd_conn_try_dequeue_request() defeat the waitqueue_active() fast path?
+
+fs/smb/server/connection.c:ksmbd_conn_try_dequeue_request() {
+    ...
+	if (list_empty(&work->request_entry) &&
+	    list_empty(&work->async_request_entry))
+		return;
+
+	spin_lock(&conn->request_lock);
+	list_del_init(&work->request_entry);
+	spin_unlock(&conn->request_lock);
+	if (work->asynchronous)
+		release_async_work(work);
+
+	wake_up_all(&conn->req_running_q);
+}
+
+Every non-cancel SMB request completion in handle_ksmbd_work() falls
+through to wake_up_all(&conn->req_running_q), so it pays both the new
+smp_mb__after_atomic() and the waitqueue spinlock on every request, and
+wakes waiters twice under backpressure.
+
+Since all waiters on conn->req_running_q use non-exclusive wait_event*()
+and none wait on work->request_entry or release_async_work(), removing the
+trailing wake_up_all() or replacing both sites with a single unconditional
+wake_up() would fix the missed wakeup without redundant locking.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782946959.383472=
+6.17245384094853828538@otcaix.iscas.ac.cn?part=3D1
