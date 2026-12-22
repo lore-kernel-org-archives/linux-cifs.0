@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940744;
-	b=hJEWn2MnA9FNJ269Mwz6mUFGssBKA25O+FjmeOXtLwm6Q0h1cutAqhj4CjQOXAEwol0K
-	 yIAYLpsgMCLHQIhBuq7g84kquor8id668cKuTtIsQ/Q6qCPdGjyM2q2fA+yAyzleEl4o/
-	 qYrvW/6lmUJt5vmJiVoxwg1XvBDP/968IXiCiB6+BSJmbxlwrQVm+bDvVvb2MscULUCXu
-	 BJ0/N4L9d1XGz6X8i9sSyK9R9Gp2kug3NRL7O8/dDr4pQZfwgmFCDoUreX2f+Zedop4N/
-	 pjiZ84mZMCrQ09hcxx8c15tkVn/aHQCnMt7YIBIkPVjWRsleNSvFWUZylzNpBv1a0KQ==
+	t=1797941093;
+	b=Fj7Ryl83+DdVr21LEy4Hkr1l/p+DGxlLp6o1H1xxT9FANWeO91K9xQVgHTdGualhm/ZM
+	 aAjdV5C0XFGapQ09gMnQFiphMDUUwNJbAMQveGV5c12LppfpvpEMFDNbSXtNW3yTc+i4L
+	 aeEDmg7lWozO4XkKITsasUHmmSH/+K/zfQvIZ48NmsquE320SJMAvSyjhvlfgQpAubis0
+	 aslPvHIu0R4BdX6FwWLrY6cCHApu0Epj+GOF4gK/pZ6ZT3u/eD7so8yYHasox5ZHkpGrr
+	 hR8qD5sywVysX/1O0ZqyCKjMXZfja+8A1GSRmcnl3Jr3WYREFDk3+h1lbXvGVlQzVIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cyqFolZT982rXko8/F/7EroGXnatDnCetXwK2ebriW8=;
-	b=BTxkqzSSNQaO/PW7RASB/kujvcbIXIwCJBsW4OFKCOBN/MLwstx+99ACL0XnWUrE8QQV
-	 GfgrftGp5ye5ZjDiaRWYDIi7lcwy3JcySIPPyfLYb2Zv5qIzXDXNagOFQGhbFV7Q9msMv
-	 SFjrP/3ZGkfOrq90joEzHKFNfxMTQ8BF9/buPckEseYkWmXuk5PFxx8rOc5rOTUt8dzs8
-	 rYoTlAeK0HKVcvGdmOslE6eh5/kgJLzYRnZNDgPx5yLD1dQMRIqkMJX78MOrFj5e4tFFT
-	 05yYHL9vkgEkjckZeY/pTzUGfbbDHyO77dd9t7Y5nkuaeXS/xQrRdEDnn0mABaJdg+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e/nRO08MIRTOl1yFwjITX3Ny0Z9IDEP+6XWhWdI104o=;
+	b=1cVZC3ArKTLly/0kbhOmXkDVkWf+NQz5ofMdl15nnmIO6lX6V7V+qtL1jnN9xkKiJE01
+	 1NCtq//FOT33Mgw0Y2psArAmGO88vvNJxMxESisIu4dEmDofoYbFL30T3i/7qu1NPQDH2
+	 rWMb2riKgBe3tTuw1XTut09VpTzWfet5BKKvJtBi4Ndh6ojU7wUlA0y6CSfMB/HfugjSV
+	 6NluyTddbTBkr2nX95D2IVMNJRtqIdDLJmN7+eFSvTxBZjTnPbg+jB6o6cetZQMZ1Y/XO
+	 Zo5xVBfJIoxOCC+3D9wCHY2s8rGK4JzklCzL4fBbXGJ/gNpy9jBogyvkAlcaREu6x9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQtk9o04;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HVf6tfl2;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F39606A31A
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 11:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3546606A31A
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 12:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3546606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQtk9o04
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D3F1F000D9;
-	Tue, 22 Dec 2026 11:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940744;
-	bh=cyqFolZT982rXko8/F/7EroGXnatDnCetXwK2ebriW8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WQtk9o04gT5t37G59akPzvl0g4I163Ra65/HP33qTZvADOE4u5I6nVGx7L988nCoo
-	 foaJfaVEdSZ7iJpblHeGmjhTKm4JEEB3ExmEO5quNeg1aYXecQ6Nnd6aspwtc160Dm
-	 Y6vAXQDkCTQWvaytvziyLCtlgp2e8RsgMAGLRgB63QcQnAcBY/uZlaQ0cJ7p85qaJM
-	 ijtpx72oC+lRq9r3F02CHKWOGah99foXXY6iextuKwtt4uyHfaTLNNZ66/SK2yQlo9
-	 0+6PoiEQkk4mMuuuwUo9sK1n7Vrgn/cv7ydVzOxn2ud1opmZFjV7liHihtscJfCdxU
-	 nSoYh6etZtB1w==
-Message-ID: <sashiko-outbox-284235@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: avoid 32-bit overflow in
- smb3_receive_transform()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jingyi Sun" <1045704958@qq.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <tencent_D8E9BD7BB3AE4345B35010BC38DA510BEA06@qq.com>
-References: <tencent_D8E9BD7BB3AE4345B35010BC38DA510BEA06@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HVf6tfl2
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso399876f8f.3
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 04:04:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797941091; x=1798545891; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e/nRO08MIRTOl1yFwjITX3Ny0Z9IDEP+6XWhWdI104o=;
+        b=HVf6tfl20uDYA3RhwgVYS4K7s2WputDVEC+jXv5n1fGWgIybfQn2EJWT8lhn56VMaJ
+         hjtp+XUW4gphn3lzhyyyrmFuPELPTKtKEf9a7+OkOmVUrTd6qBb008Qu45bNCBb2YLWe
+         ayRSK+2bcG5ZzDIU5kOz/oDO3l/OQhSsVLZCwsdnMJQyF2tLHreIfwaEEMrHW2crK/Hl
+         eYTiNTLmnb2NhUkidN/CBkrs0BmeWUA8l2wIyDHcnXE2DNe4wY9Vf9IjDWQ198AKj7Kl
+         5cfqKxOAxMiOa3DFdiHul6gkcBhUmOrxOsIfyAGhXxoLyk/aZR7VMspNNmStHTA3eYfn
+         nUkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941091; x=1798545891;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e/nRO08MIRTOl1yFwjITX3Ny0Z9IDEP+6XWhWdI104o=;
+        b=ktJ/i6nTYQxn74D/SUAOPWc/DFtS4dY8DgN7zONtoSyMYp9Lp/ntRMM7EW1ybgvKg+
+         6x6t9ByqknWKmud0XVoayAr6Tn6lgoWO1gQeQKBjANK3hedDCNRCxx9kgQIV/k0HFiH8
+         uKmQcRy1Xv71XcpDwvPh5PwDnHKmM1w3xQFDJ7ky4NggyUgNktWTAuJSfhJFLLz6n6cR
+         mG5DvhgrLHXQNHXkHTWi61oaBKF0eIW8t1/O4e6wwSYW87/WpxoO9SzWufU2fXF2slau
+         LzZNmxNogOUJaCAbMjKb6M5j0NdChr9lp+/I9SFRfb1dXs8Ox/p1oLPvxxaeIqUson8f
+         UydA==
+X-Forwarded-Encrypted: i=1; AL+hErFAcs0bK2/Eu915/YLykkidA7w7X6WyPcqyI9D63vzXaMoXcjRLaWWTPhPnGiiuTWaknckTFPGophlQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTq0EbtiS4u/7edf+LiX0Rr4KBE0w79RnaPv+1SAFyFMX3Q6SL
+	xHRF6cpUUXBV96kQBKZ4EFldyhArK7nMQTUZjOlHCK1gAU1Hd6oO8PbI
+X-Gm-Gg: AZFdTZeGsiB3/f442rTINjvm7WBzdL+sTs0Jh7iNfbNG+blcYSoYd9KD416FCgKVJcI
+	d4CRSOcNRbJE6TTWzOWvOLhBw9qWL+fUEYyLPTmGSF1BGvadcK4MQeuPpzjhtMduuJIsAG7lkix
+	wJk3S9BcmygmmbJtnd7bWd0ynTmOSsyQJuUT6Mzso0akORFmxQYC5PzHz/747WOZpqoFPXJ+OWM
+	BpZ49z4vnY6Z8Qe1ivbhtKmMSf7GNJeUpN2PShG/epnWgUKFZ9WY+c7bUPTi+EavlS+B4QEmZfd
+	+CIs3cQrh3bE4ZJ2dgFgaJ4id7xTp6izXYaQzAzAtFFxaOZ7jue/lWvGKqSeWWFo00+JRd5r7bl
+	DyC4C77licPGpEfcioBUu0+EJu32sAw9CpSFGY5qyXb3ELn0SsivEiJAWjqB5eHRRAxjeq10lZt
+	Bd8ymvtDGqAf5cYEQZ8Wy9e0lXgSCUsTBDDMo8TpSAWqvHyIgQUJt4cRXzLPFe5RiJ0PPJvvFzJ
+	cOMKn+16dITDkAHIUr7Hm/vLgyEiMU3kFfVOTVdURY/wx9EDztwevZFyqr21gTg2guosebTyfZW
+	I9Sbo3PtgADHxTBbRguXHHseE0w/e3wt3jXrorSsUJwk5lClvj6AQJZ72uL82N8zplZZhN6ErCg
+	vcZub5ttslbNPUN4TtFQ=
+X-Received: by 2002:adf:fc47:0:b0:4ef:b417:8a91 with SMTP id ffacd0b85a97d-4effbcc94b9mr2379440f8f.38.1797941090812;
+        Tue, 22 Dec 2026 04:04:50 -0800 (PST)
+Received: from DESKTOP-PFSHGSH ([5.175.156.110])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm7559221f8f.54.2026.12.22.04.04.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:04:49 -0800 (PST)
+From: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Ian Bridges <icb@fastmail.org>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH v6 1/2] ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED
+Date: Tue, 22 Dec 2026 15:04:37 +0300
+Message-ID: <20261222120441.229-1-fleyah33x@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,77 +99,569 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:59:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] smb: client: smb3_receive_transform() check is dead and leaves
-  wrap crash
---
+For an open that asks for MAXIMUM_ALLOWED, smb_check_perm_dacl() skips
+allow and deny ACEs for the caller's Unix groups. A caller whose access
+comes only from a group ACE is refused, and a deny ACE for its group
+does not limit what the other ACEs grant: with a DACL that denies
+FILE_READ_DATA to the guest's group and then grants Everyone read, the
+guest is refused an explicit read but reads the file with
+MAXIMUM_ALLOWED.
 
-commit 841eed32e0c89c4979e39782b19f52faece4f54b
-Author: Jingyi Sun <1045704958@qq.com>
+Count group ACEs in DACL order for MAXIMUM_ALLOWED too.
 
-smb: client: avoid 32-bit overflow in smb3_receive_transform()
+Commit 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER
+RIGHTS ACEs allow") left them out because smb2_open() turns the result
+into the open's access and checks it with inode_permission(). A group
+ACE that grants write or DELETE on an object the caller cannot write, or
+in a directory it cannot write, would then fail an open that succeeds
+today. In smb2_open(), drop the read, write, execute and DELETE rights
+of a MAXIMUM_ALLOWED result that ksmbd_vfs_query_maximal_access() does
+not give and that the request does not name, so that the
+inode_permission() checks that follow do not fail the open on them. On
+a file, FILE_EXECUTE goes with read access, as ksmbd reads with either
+right and the open does not check MAY_EXEC. When neither a read right
+nor, on a file, a write right is left and the VFS refuses read, keep
+only FILE_READ_ATTRIBUTES and READ_CONTROL besides what was requested
+explicitly. Refuse the open if the result has no right.
 
-This commit rewrites the length validation in smb3_receive_transform() to
-subtract sizeof(struct smb2_transform_hdr) from pdu_length instead of
-adding it to orig_len, aiming to avoid a 32-bit unsigned overflow on
-OriginalMessageSize.
+This applies to the whole result, not only to rights from group ACEs:
+where the DACL grants more than the VFS allows, a MAXIMUM_ALLOWED open
+that was refused may now succeed with the read, write, execute and
+DELETE rights that both allow. Other rights, such as WRITE_DAC, come
+from the DACL as before. A deny ACE for the owner's group now also
+limits the owner's MAXIMUM_ALLOWED result, as deny ACEs for Everyone or
+for the owner already do.
 
-> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-> index b0c8dc1f2e454..26208e59a6d47 100644
-> --- a/fs/smb/client/smb2ops.c
-> +++ b/fs/smb/client/smb2ops.c
-> @@ -5660,7 +5660,7 @@ smb3_receive_transform(struct TCP_Server_Info *serv=
-er,
->  		return -ECONNABORTED;
->  	}
-> =20
-> -	if (pdu_length < orig_len + sizeof(struct smb2_transform_hdr)) {
-> +	if (pdu_length - sizeof(struct smb2_transform_hdr) < orig_len) {
->  		cifs_server_dbg(VFS, "Transform message is broken\n");
->  		cifs_reconnect(server, true);
->  		return -ECONNABORTED;
+smb2_handle_app_instance_id() also counts group ACEs now, and gets the
+rights of the POSIX ACL entry where that entry decides (see below). It
+still requires read access through the VFS.
 
-[Severity: High]
-Does this check actually prevent the wrap in receive_encrypted_read()?
+A group deny ACE can now leave the MxAc result at zero, which
+smb2_open() took as not computed and replaced with what the VFS allows.
+Report the DACL result as it is.
 
-Before cifs_demultiplex_thread() calls smb3_receive_transform(), it calls
-smb2_next_header(), which already rejects OriginalMessageSize >=3D 0xffffff=
-cc
-via check_add_overflow().  For any smaller value, cifs_demultiplex_thread()
-overwrites server->pdu_size without checking next_offset <=3D pdu_length:
+The MxAc query names no right, so smb_check_perm_dacl() does not look at
+the parent directory's DACL, which can be all that grants an explicit
+FILE_READ_ATTRIBUTES or DELETE. When no ACE of the object matches the
+caller, the query fails an open that the check of the request allowed.
+This happens today when the DACL has only the owner's ACE, and the next
+patch would extend it to guests on a file with an Authenticated Users
+ACE. Report the access that the open was granted instead.
 
-fs/smb/client/connect.c:cifs_demultiplex_thread() {
-    ...
-		if (server->ops->next_header) {
-			if (server->ops->next_header(server, buf, &next_offset)) {
-				...
-				continue;
-			}
-			if (next_offset)
-				server->pdu_size =3D next_offset;
-		}
-    ...
-}
+Add FILE_EXECUTE for GENERIC_EXECUTE to what group ACEs grant, as
+for the other ACEs, unless a group ACE denies it, so that a
+MAXIMUM_ALLOWED request with GENERIC_EXECUTE is not refused when
+only group ACEs apply. Do not add it to the result of the other ACEs
+either when a deny ACE denies FILE_EXECUTE. That deny was undone before,
+and with group deny ACEs counted it would undo those too.
 
-Because smb3_receive_transform() reads pdu_length =3D server->pdu_size, the
-patched check reduces to orig_len < orig_len and is always false.
+The POSIX ACL fallback already lets group ACEs decide first for a strict
+MAXIMUM_ALLOWED request. Do the same for a MAXIMUM_ALLOWED request that
+is not strict when group ACEs grant it a right and every right that it
+names. Otherwise the POSIX ACL entry still decides, without the rights
+that group ACEs deny, and a MAXIMUM_ALLOWED request that is not strict
+is granted the rights ksmbd maps the entry to, what group ACEs grant
+unless the DACL has an object deny ACE, and the owner's implied rights.
+An explicit request is checked against the same mapped rights there. For
+a read entry these include WRITE_DAC and WRITE_OWNER
+(SET_FILE_READ_RIGHTS). Before, such a MAXIMUM_ALLOWED request got no
+right from the entry: smb2_open() would now refuse the open and report a
+zero MxAc result.
 
-As a result, a malicious server can send OriginalMessageSize in
-[0xfffff051, 0xffffffcb] (for 4 KiB pages) so receive_encrypted_read()
-wraps round_up(dw->len, PAGE_SIZE) to 0 in unsigned int len on both 32-bit
-and 64-bit kernels.
+With an object deny ACE, which ksmbd does not parse, leave group grants
+out of a MAXIMUM_ALLOWED request that is not strict, as before. Group
+deny ACEs are counted, and a deny ACE that follows such a grant still
+denies.
 
-netfs_alloc_folioq_buffer() then returns 0 with dw->buffer left NULL, and
-crypt_message() passes a ~4 GiB crypt_len over a 128-byte scatterlist,
-causing a NULL pointer dereference in scatterwalk_skip().
+Do not take the MAXIMUM_ALLOWED bit (0x02000000) from an ACE's mask as a
+right. In the result it told smb2_open() that the object has no DACL, so
+that the open got what the VFS allows, whatever the DACL denies. This
+already happens with an ACE for Everyone, and counting group ACEs would
+extend it to them.
 
-Checking next_offset <=3D pdu_length before updating server->pdu_size in
-cifs_demultiplex_thread(), along with preventing the 32-bit wrap in
-receive_encrypted_read(), would fix both the check and the crash.
+Found, and the fix written, with an AI coding assistant (Claude); I
+reviewed and tested it.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_D8E9BD7BB3A=
-E4345B35010BC38DA510BEA06@qq.com?part=3D1
+Fixes: 42ac1f1917ae ("ksmbd: grant a caller what its groups and OWNER RIGHTS ACEs allow")
+Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+---
+Changes in v6 (after Sashiko's review of v5):
+- Drop the MAXIMUM_ALLOWED bit from ACE masks. Reproduced: with a deny
+  ACE for Authenticated Users' FILE_READ_DATA, then an ACE for the
+  caller's group with 0x02000080, then Everyone read, a MAXIMUM_ALLOWED
+  open could not read without the series, read with v5, and cannot now.
+  With the bit in the Everyone ACE instead, it reads without the series
+  too, and cannot now.
+- Compute the granted rights anew when the POSIX ACL entry decides.
+  Reproduced: with <domain>-513 read and a group ACE for 0x01000000
+  (ACCESS_SYSTEM_SECURITY), MAXIMUM_ALLOWED | FILE_READ_DATA reads
+  without the series, was refused with v5, and reads now. The owner
+  keeps its implied rights there.
+- With an object deny ACE, let a later deny ACE deny what a skipped
+  group grant allowed first, as without the series. v5 changed that. From
+  reading only, see v5 below.
+- Do not query the VFS when the result has only FILE_READ_ATTRIBUTES or
+  READ_CONTROL. For other results the inode_permission() checks later in
+  smb2_open() stay, because they also cover the rights that the request
+  names.
+- Stop looking for an object deny ACE at the first one. The scan still
+  runs for every request, since obj_deny is used for all of them after
+  the loop.
+
+Changes in v5 (after Sashiko's review of v4):
+- Do not fail the open when only the MxAc query is refused (found while
+  rechecking v5, not by Sashiko). Reproduced: a file with owner full
+  access and Authenticated Users read, in a directory that Everyone may
+  read. The guest's FILE_READ_ATTRIBUTES open with an MxAc context works
+  without the series, was refused with 2/2 applied, and works now.
+- Let the POSIX ACL entry decide a MAXIMUM_ALLOWED request that names
+  a right which group ACEs do not grant (also found while rechecking).
+  Reproduced: with a group ACE for FILE_READ_ATTRIBUTES only and a
+  POSIX group entry r--, MAXIMUM_ALLOWED | FILE_READ_DATA reads
+  without the series, was refused with an earlier version of this
+  patch, and reads now. A request that names no right still gets only
+  what the group ACE grants there.
+- Do not add FILE_EXECUTE for GENERIC_EXECUTE when a deny ACE denies
+  it. Reproduced: with a deny ACE for the guest's group's FILE_EXECUTE
+  before Everyone read, the guest's MAXIMUM_ALLOWED | GENERIC_EXECUTE
+  open got FILE_EXECUTE without the series and with v4, and is refused
+  now.
+- Let the POSIX ACL entry decide a MAXIMUM_ALLOWED request that is not
+  strict when group ACEs only deny. v4 skipped it, and the MxAc query
+  then failed the open. Reproduced with Sashiko's case: owner full
+  access, a deny ACE for the guest's group's FILE_WRITE_DATA, and that
+  group as the SD group, so the POSIX ACL has a group:65534:r-x entry.
+  The guest's explicit read with an MxAc context opened without the
+  series, was refused with v4, and opens now. My note in v3 that this
+  fallback could not be reached over SMB was wrong: set_info_sec()
+  stores the SD after the POSIX ACL.
+- In the POSIX ACL fallback, grant a MAXIMUM_ALLOWED request that is
+  not strict what the entry gives, without the rights group ACEs deny.
+  It got no right there before, which v4 turned into a refused open and
+  a zero MxAc result. Reproduced on the file above and on one where a
+  <domain>-513 ACE makes the POSIX group entry: the guest's
+  MAXIMUM_ALLOWED open got a handle with no rights without the series,
+  was refused with v4, and reads now. The guest's MxAc on the first
+  file is 0x001f01b9 now (the VFS's 0x001200a9 was reported without
+  the series), and its MAXIMUM_ALLOWED handle is 0x001e00a9: the
+  rights ksmbd maps a POSIX read entry to. On a file with
+  the same DACL, an explicit WRITE_DAC | WRITE_OWNER open already works
+  without the series. Setting a new DACL through either handle was
+  refused to the guest, with and without the series.
+- With an object deny ACE, do not let a later deny ACE deny what a
+  skipped group grant allowed first. From reading only: ksmbd refuses
+  object ACEs in a DACL set over SMB, so I could not store one.
+- Correction to v4: I wrote FILE_GENERIC_EXECUTE for the
+  GENERIC_EXECUTE bit (0x20000000) that ksmbd's FILE_GENERIC_EXECUTE_LE
+  stands for. The v4 tests that I described with FILE_GENERIC_EXECUTE
+  sent 0x001200a0, so they did not reach the FILE_EXECUTE synthesis,
+  and my v4 reason for the group-grant case (the VFS refused read) is
+  probably wrong too. Both syntheses are tested with GENERIC_EXECUTE
+  now, see the rows below.
+
+Changes in v4 (after Ian's and Sashiko's review of v3):
+- Keep FILE_EXECUTE on a file the caller may read (Ian). v3 dropped it
+  when the mode has no execute bit. Reproduced: a guest's
+  MAXIMUM_ALLOWED handle on a 0774 file with Everyone read and a group
+  GENERIC_ALL ACE lacked FILE_EXECUTE with v3 and has it now. An
+  explicit READ_DATA | EXECUTE open keeps it on all builds.
+- Keep the explicitly requested rights instead of skipping the whole
+  limit when the VFS refuses one of them. MAXIMUM_ALLOWED |
+  FILE_GENERIC_EXECUTE on that file was refused with v3 (and without
+  the series) and opens now.
+- Report a zero MxAc result instead of the VFS rights. With a group
+  deny-all ACE before Everyone read, the guest's MxAc was 0x00120089
+  with v3 and is 0 now.
+- Add FILE_EXECUTE for FILE_GENERIC_EXECUTE to group grants. From
+  reading only: in the file I built for it the VFS refused the guest
+  read, so the open was refused on other grounds.
+- Leave group grants out of a non-strict MAXIMUM_ALLOWED request when
+  the DACL has an object deny ACE. From reading only.
+- Also treat FILE_DIRECTORY_FILE as a directory when limiting rights,
+  as smb2_create_open_flags() does. From reading only.
+- Drop grp_allowed, which equals grp_granted now.
+
+Changes in v3 (after Sashiko's review of v2):
+- Limit the rights in smb2_open() for directories too. With v2, a guest
+  whose group ACE grants DELETE on a readable directory in a parent it
+  cannot write was refused the open. Reproduced, and fixed.
+- Refuse the open if no right is left. With v2, a guest whose only
+  right was a group FILE_READ_DATA on a file it cannot read got a
+  handle with no rights. Reproduced, and fixed.
+- Limit FILE_EXECUTE as well, so a MAXIMUM_ALLOWED result keeps it only
+  when the VFS allows it, as ksmbd_vfs_query_maximal_access() does.
+- Drop "strict" from the POSIX ACL fallback guard. From reading only:
+  over SMB the stored SD is dropped when the POSIX ACL or mode changes
+  afterwards, so I could not reach this fallback with a group ACE.
+- When no read or write right is left and the VFS refuses read, keep
+  only FILE_READ_ATTRIBUTES and READ_CONTROL (and what was requested
+  explicitly), so that SYNCHRONIZE or WRITE_DAC from a group ACE does
+  not make the open check MAY_READ (Sashiko's third case). Reproduced
+  with Everyone READ_CONTROL + group GENERIC_READ on a mode 770 file,
+  and fixed. For a directory only read counts, since the open drops
+  write access there; that part is from reading only, as ksmbd gave
+  the group read access too in the directory I built.
+
+Changes in v2:
+- New patch. Namjae pointed out that with v1 a guest whose read access
+  comes from a Unix group ACE is refused when the DACL also has an
+  Authenticated Users ACE, and that the MxAc query fails the CREATE the
+  same way.
+
+v5: https://lore.kernel.org/all/20261222111538.730-1-fleyah33x@gmail.com/
+v4: https://lore.kernel.org/all/20261211161535.1372-1-fleyah33x@gmail.com/
+v3: https://lore.kernel.org/all/20261211120745.1171-1-fleyah33x@gmail.com/
+v2: https://lore.kernel.org/all/20261211075125.151-1-fleyah33x@gmail.com/
+v1: https://lore.kernel.org/all/20261210184233.287-1-fleyah33x@gmail.com/
+
+The AI assistant was Claude (models claude-opus-5-5 and, for the MxAc
+change in v5 and for v6, claude-opus-5-6).
+
+Based on ksmbd-for-next 14be9d75aaad. smbacl.c has not changed there
+since 4f1fc2af62f5, and the smb2pdu.c changes in between are outside
+smb2_open(). The tests below were run with the patched smbacl.c and
+smb2pdu.c of 14be9d75aaad inside 4f1fc2af62f5. I did not build the rest
+of 14be9d75aaad.
+
+Tested with fs/smb from ksmbd-for-next 4f1fc2af62f5 on mainline
+07aa4b02beee, with KASAN in QEMU, ksmbd-tools, a guest mapped to
+nobody:nogroup, a group ACE for S-1-22-2-65534, and /share 0755 owned
+by another user. Guest opens, MAXIMUM_ALLOWED unless noted, without ->
+with this series:
+  group read + Authenticated Users read:         read   -> read
+  same file, explicit read + MxAc context:      opens  -> opens
+  only a group FILE_ALL ACE, mode 774:           denied -> read
+  deny group FILE_READ_DATA, then Everyone read: read   -> opens, READ
+                                                           refused
+  group FILE_READ_DATA only, mode 770:           denied -> denied
+  Everyone FILE_EXECUTE only, mode 771:          denied -> denied
+  Everyone READ_CONTROL + group read, mode 770:  opens  -> opens
+  directory, Everyone read + group FILE_ALL:     opens  -> opens
+  Everyone read + group FILE_ALL, mode 774:      read, no FILE_EXECUTE
+                                                 -> read, FILE_EXECUTE
+  same, MAXIMUM_ALLOWED | 0x001200a0:           denied -> read
+  group deny all, then Everyone read,
+  explicit FILE_READ_ATTRIBUTES + MxAc:          MxAc 0x00120089 -> 0
+  deny group FILE_EXECUTE, then Everyone read,
+  MAXIMUM_ALLOWED | GENERIC_EXECUTE:             read, FILE_EXECUTE
+                                                 -> denied
+  only a group read ACE, SD group = owner's:     denied -> opens, READ
+                                                 refused
+  only a group read ACE, SD group = guest's,
+  MAXIMUM_ALLOWED | GENERIC_EXECUTE:             denied -> read,
+                                                 FILE_EXECUTE
+  Authenticated Users read, parent directory
+  Everyone read, explicit
+  FILE_READ_ATTRIBUTES + MxAc:                   MxAc 0x00120089
+                                                 -> 0x00000080
+  only the owner's ACE, same parent and request: denied
+                                                 -> MxAc 0x00000080
+  owner full, deny group FILE_WRITE_DATA, SD
+  group = guest's group (POSIX group entry r-x),
+  explicit read + MxAc:                          read   -> read
+  same file, MAXIMUM_ALLOWED:                    opens, no rights
+                                                 -> read
+  group FILE_READ_ATTRIBUTES, <domain>-513 read,
+  SD group = guest's group,
+  MAXIMUM_ALLOWED | FILE_READ_DATA:              read   -> read
+  <domain>-513 read, SD group = guest's group:   opens, no rights
+                                                 -> read
+Another authenticated user, group ACE for that user's Unix group:
+  deny Authenticated Users FILE_READ_DATA, group
+  0x02000080, then Everyone read:                READ refused
+                                                 -> READ refused
+  deny Authenticated Users FILE_READ_DATA, then
+  Everyone read | 0x02000000:                    read   -> READ refused
+  <domain>-513 read, group 0x01000000, SD group =
+  the user's, MAXIMUM_ALLOWED | FILE_READ_DATA:  read   -> read
+With v5 the first of these three reads and the last is refused.
+With v1 alone the first two are refused. With v2 the directory is
+refused and the group FILE_READ_DATA file opens with no rights. With v4
+the two rows that deny group FILE_WRITE_DATA and the <domain>-513-only
+row are refused, and the row that denies FILE_EXECUTE reads with
+FILE_EXECUTE. No KASAN reports.
+The ksmbd KUnit tests (ksmbd-smbacl, ksmbd_secdesc) pass on UML with
+the series on 4f1fc2af62f5.
+Not run: smbtorture, anonymous sessions.
+
+ fs/smb/server/smb2pdu.c | 62 ++++++++++++++++++++++++++++-
+ fs/smb/server/smbacl.c  | 87 ++++++++++++++++++++++++++++-------------
+ 2 files changed, 121 insertions(+), 28 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7539955..39f65ee 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4715,6 +4715,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	int rc = 0;
+ 	int contxt_cnt = 0, query_disk_id = 0;
+ 	bool maximal_access_ctxt = false, posix_ctxt = false;
++	bool maximal_set = false;
+ 	bool aapl_ctxt = false;
+ 	bool durable_rsp = true;
+ 	__u64 aapl_req_bitmap = 0, aapl_client_caps = 0;
+@@ -5043,6 +5044,7 @@ int smb2_open(struct ksmbd_work *work)
+ resolve_path:
+ 	file_present = false;
+ 	maximal_access = 0;
++	maximal_set = false;
+ 	rc = ksmbd_vfs_kern_path(work, name, LOOKUP_NO_SYMLINKS,
+ 				 &path, 1);
+ 	/* The share root must never be removed. */
+@@ -5261,12 +5263,68 @@ resolve_path:
+ 		if (rc)
+ 			goto err_out;
+ 
++		/*
++		 * The DACL can give MAXIMUM_ALLOWED read, write, execute or
++		 * DELETE rights that the VFS does not, for example through a
++		 * group ACE. Drop those that were not requested explicitly, so
++		 * that the inode_permission() checks below do not fail the open
++		 * on them. FILE_READ_ATTRIBUTES and READ_CONTROL are not
++		 * checked against the VFS. Refuse the open if the result has
++		 * no right.
++		 */
++		if (req->DesiredAccess & FILE_MAXIMAL_ACCESS_LE &&
++		    !(daccess & FILE_MAXIMAL_ACCESS_LE) &&
++		    (!daccess || daccess & ~(FILE_READ_ATTRIBUTES_LE |
++					     FILE_READ_CONTROL_LE))) {
++			__le32 checked = FILE_READ_DESIRED_ACCESS_LE |
++					 FILE_WRITE_DESIRE_ACCESS_LE |
++					 FILE_EXECUTE_LE | FILE_DELETE_LE;
++			__le32 asked, data, vfs_access;
++			bool dir = S_ISDIR(d_inode(path.dentry)->i_mode) ||
++				   req->CreateOptions & FILE_DIRECTORY_FILE_LE;
++
++			asked = smb_map_generic_desired_access(req->DesiredAccess);
++			ksmbd_vfs_query_maximal_access(idmap, path.dentry,
++						       &vfs_access);
++			/* Reading a file needs FILE_READ_DATA or FILE_EXECUTE */
++			if (!dir && vfs_access & FILE_READ_DATA_LE)
++				vfs_access |= FILE_EXECUTE_LE;
++			daccess &= vfs_access | ~checked | asked;
++			/*
++			 * With neither a read right nor, on a file, a write
++			 * right, any right besides FILE_READ_ATTRIBUTES and
++			 * READ_CONTROL makes the open check MAY_READ. If the
++			 * VFS refuses it, keep only those two and the rights
++			 * requested explicitly.
++			 */
++			data = FILE_READ_DESIRED_ACCESS_LE;
++			if (!dir)
++				data |= FILE_WRITE_DESIRE_ACCESS_LE;
++			if (!(daccess & data) &&
++			    !(vfs_access & FILE_READ_DATA_LE))
++				daccess &= FILE_READ_ATTRIBUTES_LE |
++					   FILE_READ_CONTROL_LE | asked;
++			if (!daccess) {
++				rc = -EACCES;
++				goto err_out;
++			}
++		}
++
+ 		if (maximal_access_ctxt) {
+ 			maximal_access = FILE_MAXIMAL_ACCESS_LE;
+ 			rc = smb_check_perm_dacl(conn, &path, &maximal_access,
+ 						 0, sess->user->uid,
+ 						 ksmbd_user_authenticated(sess->user),
+ 						 false);
++			if (rc == -EACCES) {
++				/*
++				 * The parent may have granted this open's
++				 * rights, which the query does not count.
++				 * Report them, do not fail the open.
++				 */
++				maximal_access = daccess;
++				rc = 0;
++			}
+ 			if (rc)
+ 				goto err_out;
+ 
+@@ -5280,6 +5338,8 @@ resolve_path:
+ 			if (maximal_access == FILE_MAXIMAL_ACCESS_LE)
+ 				ksmbd_vfs_query_maximal_access(idmap, path.dentry,
+ 							       &maximal_access);
++			/* A DACL can deny every right */
++			maximal_set = true;
+ 		}
+ 	}
+ 
+@@ -5900,7 +5960,7 @@ resolve_path:
+ 	if (maximal_access_ctxt) {
+ 		struct create_context *mxac_ccontext;
+ 
+-		if (maximal_access == 0)
++		if (!maximal_set && maximal_access == 0)
+ 			ksmbd_vfs_query_maximal_access(idmap,
+ 						       path.dentry,
+ 						       &maximal_access);
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 25a7e3c..2de44a5 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -1122,7 +1122,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	const struct ksmbd_ace *ace;
+ 	int i, found = 0;
+ 	unsigned int access_bits = 0, denied = 0, grp_granted = 0;
+-	unsigned int grp_allowed = 0, grp_denied = 0, bits;
++	unsigned int grp_denied = 0, implied = 0, bits;
+ 	const struct ksmbd_ace *others_ace = NULL;
+ 	bool or_ace = false, obj_deny = false, au_ace = false, member, counted;
+ 	bool grp_ace = false;
+@@ -1132,8 +1132,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	bool maximal = *pdaccess & FILE_MAXIMAL_ACCESS_LE;
+ 	/*
+ 	 * MAXIMUM_ALLOWED requests that are not strict match every session
+-	 * against Authenticated Users and do not count ACEs for the
+-	 * caller's groups. Strict ones match SIDs as explicit requests do.
++	 * against Authenticated Users. Strict ones match SIDs as explicit
++	 * requests do.
+ 	 */
+ 	bool open_max = maximal && !strict;
+ 	bool authusers = authenticated || open_max;
+@@ -1185,8 +1185,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 
+ 	/*
+ 	 * Evaluate the DACL in order (MS-DTYP 2.5.3.2). access_bits collects
+-	 * the result for the ACEs that apply to the caller, without its groups
+-	 * for a MAXIMUM_ALLOWED request that is not strict. grp_granted
++	 * the result for the ACEs that apply to the caller. grp_granted
+ 	 * collects what ACEs for the caller's groups, or OWNER RIGHTS for the
+ 	 * owner, grant. It is used when the SID lookup and POSIX ACL fallback
+ 	 * below do not decide.
+@@ -1195,8 +1194,14 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		ace = &sd->aces[i];
+ 		if ((ace->type == ACCESS_DENIED_OBJECT_ACE_TYPE ||
+ 		     ace->type == ACCESS_DENIED_CALLBACK_OBJECT_ACE_TYPE) &&
+-		    !(ace->flags & INHERIT_ONLY_ACE))
++		    !(ace->flags & INHERIT_ONLY_ACE)) {
+ 			obj_deny = true;
++			break;
++		}
++	}
++
++	for (i = 0; i < sd->num_aces; i++) {
++		ace = &sd->aces[i];
+ 		/* An object ACE or a SID with no sub-authority matches no one */
+ 		if (ace->obj_len || !ace->sid->num_subauth)
+ 			continue;
+@@ -1228,27 +1233,30 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		    !smb_sid_is_owner_rights(ace->sid))
+ 			continue;
+ 
+-		bits = ace->mask;
++		/*
++		 * MAXIMUM_ALLOWED is not a right. Left in *pdaccess, it tells
++		 * the caller that the object has no DACL.
++		 */
++		bits = ace->mask & ~MAXIMUM_ALLOWED;
+ 		switch (ace->type) {
+ 		case ACCESS_ALLOWED_ACE_TYPE:
+ 			grp_ace |= counted;
+-			if (counted)
+-				grp_allowed |= bits;
+-			/* An open's MAXIMUM_ALLOWED takes no group grants */
+-			if (open_max && member)
+-				break;
+ 			if (counted)
+ 				grp_granted |= bits;
+-			access_bits |= bits;
++			/*
++			 * An object deny ACE, which ksmbd does not parse, could
++			 * deny what a group grants, so MAXIMUM_ALLOWED requests
++			 * that are not strict do not count group grants then.
++			 */
++			if (!(open_max && member && obj_deny))
++				access_bits |= bits;
+ 			break;
+ 		case ACCESS_DENIED_ACE_TYPE:
+ 		case ACCESS_DENIED_CALLBACK_ACE_TYPE:
+ 			grp_ace |= counted;
+ 			if (counted)
+-				grp_denied |= ~grp_allowed & bits;
+-			/* nor group denials */
+-			if (!(open_max && member))
+-				denied |= ~access_bits & bits;
++				grp_denied |= ~grp_granted & bits;
++			denied |= ~access_bits & bits;
+ 			break;
+ 		}
+ 	}
+@@ -1257,16 +1265,22 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	grp_granted &= GENERIC_ALL_FLAGS & ~grp_denied;
+ 	if (maximal) {
+ 		if (is_owner && !owner_rights)
+-			access_bits |= READ_CONTROL | WRITE_DAC |
+-				FILE_READ_ATTRIBUTES | DELETE;
++			implied = (READ_CONTROL | WRITE_DAC |
++				   FILE_READ_ATTRIBUTES | DELETE) & ~denied;
+ 		access_bits &= ~denied;
++		access_bits |= implied;
+ 		/* An object deny ACE could deny the parent's rights */
+ 		if (!open_max && obj_deny)
+ 			access_bits = 0;
+ 		if ((raw_daccess & FILE_GENERIC_EXECUTE_LE) &&
+-		    S_ISREG(d_inode(path->dentry)->i_mode) &&
+-		    (access_bits & GENERIC_READ_FLAGS) == GENERIC_READ_FLAGS)
+-			access_bits |= FILE_EXECUTE;
++		    S_ISREG(d_inode(path->dentry)->i_mode)) {
++			if ((access_bits & GENERIC_READ_FLAGS) ==
++			    GENERIC_READ_FLAGS && !(denied & FILE_EXECUTE))
++				access_bits |= FILE_EXECUTE;
++			if ((grp_granted & GENERIC_READ_FLAGS) ==
++			    GENERIC_READ_FLAGS && !(grp_denied & FILE_EXECUTE))
++				grp_granted |= FILE_EXECUTE;
++		}
+ 		granted = requested | access_bits;
+ 	} else if (!obj_deny) {
+ 		/* An explicit request takes the ordered result */
+@@ -1303,13 +1317,17 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		posix_acls = get_inode_acl(d_inode(path->dentry), ACL_TYPE_ACCESS);
+ 		/*
+ 		 * An Authenticated Users ACE keeps the POSIX ACL from deciding,
+-		 * also for sessions that it does not match. For a strict
++		 * also for sessions that it does not match. For a
+ 		 * MAXIMUM_ALLOWED request, ACEs for the caller's groups or
+ 		 * OWNER RIGHTS decide before the POSIX ACL, unless the DACL has
+-		 * an object deny ACE, which ksmbd does not parse.
++		 * an object deny ACE, which ksmbd does not parse. If the request
++		 * is not strict, they decide only when they grant a right and
++		 * every right that the request names.
+ 		 */
+ 		if (!IS_ERR_OR_NULL(posix_acls) && !found && !others_ace &&
+-		    !au_ace && !(strict && maximal && grp_ace && !obj_deny)) {
++		    !au_ace && !(maximal && grp_ace && !obj_deny &&
++				 (strict ||
++				  (grp_granted && !(requested & ~grp_granted))))) {
+ 			unsigned int id = -1;
+ 
+ 			pa_entry = posix_acls->a_entries;
+@@ -1337,9 +1355,24 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 					 * here. The POSIX ACL entry does not
+ 					 * grant an explicitly requested right
+ 					 * that they deny first in DACL order.
++					 * For a MAXIMUM_ALLOWED request that is
++					 * not strict, it grants no right that
++					 * they deny. Such a request also gets
++					 * the owner's implied rights and,
++					 * without an object deny ACE, what
++					 * those ACEs grant.
+ 					 */
+-					access_bits &= ~(grp_denied &
+-							 requested);
++					if (open_max) {
++						access_bits &= ~(denied |
++								 grp_denied);
++						if (!obj_deny)
++							access_bits |= grp_granted;
++						access_bits |= implied;
++						granted = requested | access_bits;
++					} else {
++						access_bits &= ~(grp_denied &
++								 requested);
++					}
+ 					posix_acl_release(posix_acls);
+ 					goto check_access_bits;
+ 				}
