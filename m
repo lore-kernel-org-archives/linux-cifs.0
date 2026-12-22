@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898106;
-	b=hStBbp+0+o2DmTETrIQ+R+RMNUU26mEd3z2uqgJ0Z7atE/krRnMFEKm6R4YFxJMIgd4U
-	 G+BaUEyAoKV9KoTeotWoIko40ky5pCd9neuqbT73OM8zFpTfH8QlTkjwiT+L4OfA47xfD
-	 PK0xtiESppixdbTrDKrFk5ELcv7p45XIhzsAj66Vsk/Y3VL2/m438uNbjcvsYEkvI818U
-	 TKIP+zVN+qDe5HexdEbCG8yuYGOGf0GsuTIKN9vWdWyI9oGo8LlPtEGieIob64dAtHPRf
-	 0bBgRV2rSJgtYZz1imvHU398l6SfgaJ43Y2Tpt4SOJlgUFDZR69LNOlNePw3Trk6YTA==
+	t=1797898117;
+	b=JXumm/Jwi/jFoBw8VkCsxz86xPInFi+t+RlmwB9qmYWsCFZhffusehgK7Ez3qNAjIGfk
+	 CCICAKbHwHglLQS9iK11Wf7DsUYM55kefuBL8Iu1HEDZI8Xe+L1StSwqVMbCAQyMqMUyE
+	 RBj9mNYUiMt8WeIw3/NGfN8LU+mwQeLWrw11F9zeT/UWGHVCrtYC6x+n8bfIUZHGYZO2b
+	 a4t2zSQZWdhmneWlY4hNrkzQOBSF3RaDi3x6l3oyrEkuiKWrhPRY3mQQ9dsCOXYjXZmfA
+	 cY72S8qVQycp3YGKifBCOVp84FGj3qzPTO197wBLND65P50sBLCXbBsFJGliYR5Q7nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898117;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=r+SfCJHGX037iAHxcbXZ8Dlft7yV+PryZ7+PA7jQDik=;
-	b=MPBDHWEPlEfeKx96HZO6bHFc9/QO4jYTBPCD+m2qkFfmfl7uR5wsUPDfXD4aPRTB9W1/
-	 x72cCF5X1rPwm6sgGlZyParhJtNUtR1vW9KH8k2WXknbXLImH1SFf3PcTNcOivPGej9uy
-	 dBM4PL/IhlqDavZgtC90dEuVVFLpupP+mUEUE0iYTXpXW0lpLvKRrRuWDZ5VvOZ0LHV2P
-	 pQhdc2gxDM7XZ3uYvi1Zoe2G8PQhpr8mVxBVNUVigp2KfrTVmIpfiQ+bHzd3yuRedTsDk
-	 dnUo+rpvCxz91pwF8PLllc5LFnRV/gm8fD2FrB3oWfXsx8FufU+XKdD0IefZlq3G+nw==
+	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
+	b=ySaMYgO8FUFqsjDoBoyAYkGWqCmmbzGfx2bx0eqlx+Xyp9xVAPDKlgL7NPxGoYwkXMjT
+	 1pPXhaY7ET2E41xz2+hJlRBI17mXb1ZDM9e0pB0uwQB1dmmCzEPzcYvZQKsVcLT8bRIlV
+	 9pToyJ5E2rNB2eoJnlIGcdsyMAya57lfPsG8fltlm7i8ntmpuLUnf7odGisu/8IIC9vu7
+	 g8Cpd4E2RIbeCtHQnGP+JvajMQ2ZHos6jaAvi8G/nWgbA+fBIcdQ751nZMub8fSCi48vL
+	 Hl3XZjSFCRw+wwiFktqVRORNTcWu8x6ZLfi42CZNAk/JzKk63m7qZ+8t1xDfg9uZPEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OVMsh+q/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35056606A31A;
-	Tue, 22 Dec 2026 00:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D809606A333;
+	Tue, 22 Dec 2026 00:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVMsh+q/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D85B1F000D9;
-	Tue, 22 Dec 2026 00:08:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144E51F000D9;
+	Tue, 22 Dec 2026 00:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898106;
-	bh=r+SfCJHGX037iAHxcbXZ8Dlft7yV+PryZ7+PA7jQDik=;
+	s=k20260515; t=1797898116;
+	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OVMsh+q/nI6hvD4vOH8A/yp00JThLbwgIG5avNrEZrfQAWhLEOTY8cWjv+xcPGBNQ
-	 /afGuWDQD/1e2JdX9aajKt5BZcc9SxZAP/rndQXdZCegbgSPdadd2MGLyx/jXtWTPC
-	 86JBTyorjJ/ED41RPOPiKFvnTi6nJue9IJEvRs2mTyFxop0Wnz5I7v7JP+JRg5MnyZ
-	 kAs45M7MXCY1eNet5wz3jyzP2xNdxt53+s0ownMWcANTPfztV11v99PEufeD+NwmIk
-	 recD4z1xIurmtkuIbieKWRZjMp18OPkthxPyOt8nigDciiA4wjWIdhYPA5eUuZxAEF
-	 S+ZjD6FHjPKVQ==
-Message-ID: <sashiko-outbox-283516@kernel.org>
+	b=ifrqK4WmzsYvWrZXQiXZQ2E6/pxqtm2Mc75TdDhO6h/nU6RQDGDh9Hy3xhf08p1Iv
+	 QiHpg0Kgqn1Jbe2ADuAM6JUGBiSp5ODNF2UvAqxsOFJKwT6V8dSUJRqlJoO1/tnd4b
+	 p1RgGxdL3+J7f6ujBQEGgt2KHAsNzMV2mHB6GEtU+SxKpXtB4Dmzv9+UwbnD8UnO0j
+	 /hmB4LBvTtu/5Iab2CKjczmJiuJ07U1c4i6vpwr2DZoJLDK6J6dAFeXf4wodnolwM1
+	 ihoM8/rBh9ue5/T+AxK9w6y/vvV/TpLAbNNN5BpIw0rqUm3Xv73c37z2RJ+WG9X2u6
+	 V1zSK3JE28thQ==
+Message-ID: <sashiko-outbox-283519@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 05/15] KEYS: Add key_gc_flush() for draining RCU
- callbacks
+Subject: Re: [PATCH v10 08/15] smb: client: Clear idmap/SPNEGO caches when
+ the last session is unloaded
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -65,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-6-jarkko@kernel.org>
+In-Reply-To: <20261221000657.335245-9-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-6-jarkko@kernel.org>
+ <20261221000657.335245-9-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -79,201 +79,63 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:24 +0000
+Date: Tue, 22 Dec 2026 00:08:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] KEYS: __key_gc_flush() fails to reap authkey after failed
-  request-key upcall
-- [Medium] keys: __key_gc_flush() amplifies barriers and scans when live
-  keys exist
-- [Medium] keys: global key_type atomic RMWs add cacheline contention in
-  key_put()
-- [Low] keys: key_gc_reap() scans key_serial_tree before
-  key_gc_graveyard
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] smb: client: missing key_type_in_use() guard in sesInfoFree()
 --
 
-commit 001ada98d4e47160bffed2e9b976e89352afe90b
+commit e7407c7e48a39152c19ac1ba00481bc312a9651f
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-KEYS: Add key_gc_flush() for draining RCU callbacks
+smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
 
-This commit adds key_gc_flush() and per-key_type counters to drain deferred
-keyring index teardown and synchronously reap unused keys of requested
-types, using a dedicated keyring_index workqueue.
+This commit clears the CIFS idmap and SPNEGO key caches and flushes key
+garbage collection via a workqueue when the last SMB session is freed on
+modular unloadable builds, preventing cached keys from pinning the module.
 
-> diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-> index bb97bd3e5af4f..ad49fffb7351b 100644
-> --- a/include/linux/key-type.h
-> +++ b/include/linux/key-type.h
-[ ... ]
-> @@ -163,6 +164,11 @@ struct key_type {
->  	/* internal fields */
->  	struct list_head	link;		/* link in types list */
->  	struct lock_class_key	lock_class;	/* key->sem lock class */
-> +	struct {
-> +		atomic_t	nr_keys;	/* Keys and restrictions */
-> +		atomic_t	gc_pending;	/* Unreferenced keys pending GC */
-> +		unsigned long	gc_busy;	/* Serialize flushes of this type */
-> +	} ____cacheline_aligned_in_smp;
->  } __randomize_layout;
-
-[Severity: Medium]
-Does co-locating nr_keys, gc_pending, and gc_busy on one shared cacheline
-reintroduce cross-CPU contention in key_alloc() and final key_put()?
-
-Commit "KEYS: key_garbage_collector(): process in chunks" added a lockless
-READ_ONCE(key_gc_work.flags) fast path in key_schedule_gc_work() so final
-key_put() avoids dirtying a global cacheline once GC is already pending.
-
-With this change, every key_alloc() increments type->nr_keys and every
-final key_put() (for example from put_cred_rcu() during task teardown)
-increments key->type->gc_pending on the same shared cacheline for all key
-types, including hot built-in types like key_type_keyring.
-
-This forces cacheline bouncing across CPUs between key_alloc(), final
-key_put(), and key_gc_unused_keys(), undermining the contention reduction
-from that earlier commit.
+> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+> index e0110f2a8a1b7..4976b2e4c32bd 100644
+> --- a/fs/smb/client/misc.c
+> +++ b/fs/smb/client/misc.c
 
 [ ... ]
 
-> diff --git a/security/keys/gc.c b/security/keys/gc.c
-> index 559ec8749b8ed..cf7037d2ddcf1 100644
-> --- a/security/keys/gc.c
-> +++ b/security/keys/gc.c
-[ ... ]
-> +static void key_gc_reap(struct key_type *type)
-> +{
-[ ... ]
-> +	cursor =3D rb_first(&key_serial_tree);
-> +	while (cursor) {
-> +		key =3D rb_entry(cursor, struct key, serial_node);
-> +		cursor =3D rb_next(cursor);
+> @@ -117,6 +150,21 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+>  		kref_put(&iface->refcount, release_iface);
+>  	spin_unlock(&buf_to_free->iface_lock);
+>  	kfree_sensitive(buf_to_free);
 > +
-> +		if (key->type =3D=3D type &&
-> +		    !test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
-> +			if (key_gc_work.cursor =3D=3D &key->serial_node)
-> +				key_gc_work.cursor =3D cursor;
-> +			rb_erase(&key->serial_node, &key_serial_tree);
-> +			list_add_tail(&key->graveyard_link, &graveyard);
-> +			detached++;
-> +			if (detached =3D=3D atomic_read_acquire(&type->gc_pending))
-> +				break;
-> +		}
-[ ... ]
+> +	if (IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
+> +		key_drop_cached_request(&cifs_idmap_key_type);
+> +		if (IS_ENABLED(CONFIG_CIFS_UPCALL))
+> +			key_drop_cached_request(&cifs_spnego_key_type);
 > +	}
-> +	spin_unlock(&key_serial_lock);
 > +
-> +	/* The worker may have detached keys while we dropped the locks. */
-> +	if (detached < atomic_read_acquire(&type->gc_pending)) {
-> +		list_for_each_entry_safe(key, tmp, &key_gc_graveyard, graveyard_link) {
-> +			if (key->type =3D=3D type)
-> +				list_move_tail(&key->graveyard_link, &graveyard);
-> +		}
+> +	if (atomic_dec_and_test(&sesInfoAllocCount) &&
+> +	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
+> +		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
+> +		if (!(current->flags &
+> +		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
+> +		       PF_MEMALLOC_NOIO)))
+> +			flush_work(&cifs_cache_clear_work);
 > +	}
-> +	mutex_unlock(&key_gc_lock);
-> +
-> +	if (!list_empty(&graveyard)) {
-> +		synchronize_rcu();
+>  }
 
 [Severity: Low]
-Can checking key_gc_graveyard only after scanning key_serial_tree defeat
-the early exit here?
+Should sesInfoFree() check key_type_in_use() for cifs_idmap_key_type and
+cifs_spnego_key_type before queueing cifs_cache_clear_work?
 
-Because key_put() schedules key_garbage_collector() immediately and
-__key_gc_flush() sleeps in rcu_barrier() and flush_workqueue() first, the
-worker often moves pending keys of type into key_gc_graveyard before
-key_gc_reap() runs.
+Standard SMB mounts without cifsacl or Kerberos never allocate cifs.idmap
+or cifs.spnego keys.  Without a key_type_in_use() check, every last-session
+teardown still wakes a kworker, blocks in flush_work(), takes
+cifs_session_mutex, and clears both empty keyrings.
 
-Those keys still count toward type->gc_pending until key_gc_unused_keys()
-destroys them, so detached can never reach type->gc_pending during the tree
-walk, forcing a full scan of key_serial_tree even when no keys of type
-remain in it.
-
-Moving keys from key_gc_graveyard into the local graveyard also runs a
-redundant synchronize_rcu() if the worker had already entered
-KEY_GC_DESTROYING.  Draining matching entries from key_gc_graveyard before
-scanning key_serial_tree would preserve the early exit.
-
-[ ... ]
-
-> +static void key_gc_reap_keys(struct key_type * const *types)
-> +{
-> +	struct key_type * const *p;
-> +	unsigned int depth;
-> +
-> +	/* Try the requested types first. Most cache clears need no more.
-> +	 * Then allow one pass per searchable keyring level, plus the root.
-> +	 */
-> +	for (depth =3D 0; ; depth++) {
-> +		bool pending =3D atomic_read_acquire(&key_type_keyring.gc_pending);
-> +
-> +		for (p =3D types; *p; p++)
-> +			key_gc_reap(*p);
-> +		if (!pending || depth > KEYRING_SEARCH_MAX_DEPTH ||
-> +		    !key_gc_needed(types))
-> +			break;
-> +		key_gc_reap(&key_type_keyring);
-> +	}
-> +}
-
-[Severity: Medium]
-Can live keys of a requested type cause __key_gc_flush() to run excessive
-global rcu_barrier() calls and full-tree scans?
-
-key_gc_needed() checks nr_keys, which stays non-zero whenever any live key
-or keyring restriction exists for a flushed type (as expected when another
-mount, session, or task still holds one).  In that case, key_gc_reap_keys()
-reaps unrelated pending keyrings up to KEYRING_SEARCH_MAX_DEPTH + 1 times.
-
-__key_gc_flush() then falls through to two more unconditional rcu_barrier()
-calls and a second key_gc_reap_keys() pass even when
-key_type_request_key_auth has nothing pending, adding up to three global
-rcu_barrier() calls and 14 keyring scans with synchronize_rcu() waits.
-
-Multi-type callers also invoke key_gc_reap() sequentially per type, doing
-separate key_serial_tree scans and synchronize_rcu() grace periods instead
-of batching all requested types into one pass.
-
-> +void __key_gc_flush(struct key_type * const *types)
-> +{
-> +	if (!key_gc_needed(types))
-> +		return;
-> +
-> +	rcu_barrier();
-> +	flush_workqueue(keyring_index_wq);
-> +	key_gc_reap_keys(types);
-> +	if (!key_gc_needed(types))
-> +		return;
-> +
-> +	/* A failed upcall leaves the auth key in its session keyring.
-> +	 * Its RCU callback drops the target and may queue put_cred_rcu(),
-> +	 * which can in turn release the requester's keyrings.
-> +	 */
-> +	key_gc_reap(&key_type_request_key_auth);
-> +	rcu_barrier();
-> +	rcu_barrier();
-> +	key_gc_reap_keys(types);
-> +}
-
-[Severity: Medium]
-Can __key_gc_flush() return without reaping the request_key_auth key or
-its target key after a failed /sbin/request-key upcall?
-
-When the usermodehelper exits, release_task() -> put_task_struct_rcu_user()
-defers exit_creds() to delayed_put_task_struct().  Because
-prepare_kernel_cred() sets cred->non_rcu to 0, exit_creds() queues a second
-RCU callback (put_cred_rcu()) before dropping the _req.<serial> keyring.
-
-On a failed upcall, key_reject_and_link() invalidates authkey without
-revoking it, so authkey keeps rka->target_key pinned until authkey is
-destroyed.
-
-The first rcu_barrier() only drains delayed_put_task_struct(), so
-_req.<serial> and authkey are still live at key_gc_reap().  The next
-rcu_barrier() drops _req.<serial>, and the final key_gc_reap_keys() puts
-authkey, returning with authkey and its target key still uncollected.
+Guarding queue_work() with key_type_in_use() (as nfs_idmap_delete() does in
+commit "NFSv4: Clear idmap keyring cache when the last client unloads")
+would skip this work when neither key type has any keys.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D5
+45-1-jarkko@kernel.org?part=3D8
