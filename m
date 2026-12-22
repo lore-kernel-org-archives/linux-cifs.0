@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941094;
-	b=1tRo/kIKR00rSRmlPlX5LGnQg4iVlr2WDJXaVJHO37q8LhT/gwO6n4778GPDF54r/ztl
-	 V7nDxIfCzMsQIaeeUwIq59/JiQc2PFFwQt1lkXJIk+A2vL/yE1tc+5+KrSWS+TfLGZwhJ
-	 Ykidtz1lSlfeh1H2ZCx6lvAASC+esj1gjhze4/ORfOEugFguMymDM7A86lJ9U0HbZKgxO
-	 8ErA4kMy0qK7Y/Osn3Gb8F4Nh6K7aBFa1sYPOL5iPkYKNCx0dqSyTXE8GuDl0Uz0eJjWd
-	 +QXdXZxRiVcs28i9mHMvZx6oj4/OR7Dsgqylbcm28ArEzsg2fPCOvHTSi0xRQ/F3/ig==
+	t=1797942210;
+	b=hm50kgStk+z9c5xnYTWgUn8Y5NNJpYlbCxhZaljpo3CpixcCIMuCUVB/P7Xj7sznToZS
+	 IoRHr59p0RKW03aibyW5esAMqqLOZ4GEvX1BNNCqcFLkiMDdjfmcy+ic/b+ZJ9XAMaqbe
+	 FDTeOOjCsMlUATTr7B6s6joIedUcT0c2icEezoRCgVMmQGL1kc+xklTCzeBRU6hHoSJxa
+	 Bw/ufGfVKN1X8CQ3/P4iI8AzS6XmoFfYtBOsGplDSrTdzP7tJOa/mehAnNY6djG8h5xLa
+	 wxtMzaVzE7ftERYViM/Te7I3/4z71HIbOJbeCBFRgwUXJahXfTiWL6eFPSuB+4q+8cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NdwiyNswsz1UJ5KKn3gIlHn+LJ0tM15zLwQup54IO9o=;
-	b=CJ3Su3l8hTOTs3lR5dxISoESNGeeyW/HXnywZO0vfkzEOJp30ttclm4kawZjMNdsG3v8
-	 pR4SQetyHXc2D8JUI7gmk4Pu5uY+a/UhHYwgCIEFSx2FJMTLgwdDYFFfP9xhIQYVRLuyy
-	 jLlRBR7zCY7FdWiMquYFZ3LcegEtGf9s0bBBHRxK1xy0wY4vo/NVPZOR5A5+NBVcqM/ny
-	 Vv91IE8rMIkupwWFdRR27327ZEEzAkhTwUAePnUuY/sBk77ezI3TViET1OubihSyKkYrJ
-	 okwNgEAm6RiwG5tULm1NfysO4Dmj1xmkrBZsStIKtJxRIfwKogZ3JNuv1eKLOBOOvYg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QZu/9ituXGFsqcMHTdtCAd4EfWzIuViApwa4SV1OAfA=;
+	b=TZatoOnqZXcB5JEUwef/MuEBfiFx9mPCSeMQTbiChbsMhahQ3ncKkDgxN5DPhgVn+zML
+	 fE/6bso11+F2vbnJBvrOM3t0ZHIbQMI43/wbt4lQXYxqIi2ni+r+3DH77h/Aa8dGR+4y1
+	 aPkFdxI35euQ29MBxghfhY+ns4X646cYFYzQGpgqb6O/7sAwU7011csSFtoSzeW3ZpCfY
+	 CEqkcNqiACXV3ja1g+D0B8sM8xsRdf0gV424292HTH1b1ABj2r7ACf6pc1j0gKgX2Q1I1
+	 4oIhpR9h06GCZy8daXj8X1ilac/nI8hKTIbbvDN7cxyxXfxhV4pzbk+N37nMQzoUAbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+7AhvLs;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ue+yghtY;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CDA606A31A
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 12:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CDA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C744606A334
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 12:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C744606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+7AhvLs
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce28383aso440262f8f.1
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 04:04:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ue+yghtY
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so5222825e9.1
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 04:23:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797941093; x=1798545893; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NdwiyNswsz1UJ5KKn3gIlHn+LJ0tM15zLwQup54IO9o=;
-        b=Q+7AhvLs6Yp0qnD91ODg5rP3y+dR87WJ35nJzQou7sQEVJ8Ycbaz8OYiClw3O6BdK/
-         yc3Vo6qGA4SBaeycD2cWmKsOmAldJtH6ySkCx7gXrIo2Q7FpWT4l6alJnoRxAaOeIetM
-         nUq36eujQoVhQFHAKhXiChErxEi0ydCXxZDKz/JTSnNoMYlYf8vEluCSLXrz6LKtWG8k
-         KMR5xlyJhhplxwthxMdVB50mk72d+dIsDzq84GlCaVzY83nWCxyvTeUeX+S/4wrc2Gzy
-         sWKODR+aE5e0kEo7Bc796JWYgn3WdsMSa0P8HyPL6ZOeDj9HPdemwsLbHrzNWH24JE8u
-         ByPw==
+        d=gmail.com; s=20260707; t=1797942208; x=1798547008; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QZu/9ituXGFsqcMHTdtCAd4EfWzIuViApwa4SV1OAfA=;
+        b=ue+yghtY14EPsX7eiR9T1kLS5yg691JzxMW67jlAQa1hBo58ZslAHh3FtjfWWUHdQw
+         qGCsNxE011AwN/riUfjWr6D37TqqlEDaYxcVhi+/5e+VTdT3FCXNTYqqDjKJDu0GhoSb
+         uj8Twho2imqIiF0mdJ2WZDVxV8KJ1zJB8VCDdCzfwgNNlGT/WC5rDAdCDZZ6BRQcCzi1
+         59UACWZwTeWT2DQV5C4qOHNg6go7gea6bVEX4UXIVwNbWlT90hYokxyPWy/ey2kmBn49
+         /umYkPqRJELARQ9zWzZq7MFKgLWX/ieH8HWOkLnfqRy9BB1Q/ATKaqz+NODYPAsoN8Nm
+         N4iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797941093; x=1798545893;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NdwiyNswsz1UJ5KKn3gIlHn+LJ0tM15zLwQup54IO9o=;
-        b=nGf8qsVf7eAwWrmMhsb/choQ8va1cl3crFNSEVrDoB38qaEf+do52TR/f05o8l8KK4
-         tLPIzKGQsnNmKUtLLewspL13WziFSMpI1DZkiF2T9LJW77fxwozWQKW6Ksy6bbnFP6Et
-         cC6gBp49ipr3ctLS68hYa/D450m9ugaCGG/7eyJJGr0D+SIEvJJC9eg+uJYdB8+Jb1GV
-         Hsj0JYls1APy+2OLkZCJEeKrMZgDYR9qfZDUXxxuyu/WF2IXkLwZHxZD3CI5YXZppvh5
-         cKY1Qj3xfp/WTtUwLqRAMHiPxwQmKNf4RzthCfmSJG6YaO4XdRJeqxu2psSXuG9B/lpY
-         HIhw==
-X-Forwarded-Encrypted: i=1; AL+hErEW2yUWTRs6UPK2MrKhvjFmynvNYoU7Ky1dkBXKqN3WW27W6pGEVvTW+1vunM8NoQuByY14S+qbNtcb@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwQ2ZC2wFb8tjACfpFExEtDnyfd0cl8Rw7QWfMLG1OxbGHXbgO
-	OflB0lKGC2pAUyQ7s55gz0VcPfCb0JdgHiM4OryoVip+IcQjzqiXVxY4
-X-Gm-Gg: AZFdTZcnmxf+OojWRv/iACWCWTFzwQt2IqmwT41HItTBGVB2ATrQdMzUc7T0cJ+1AWt
-	bGcEcvmV1nGf85GHCQ1S77Lc4CQgTlW64DJ9Q7XvnOO0PJkyqwNIl2QvxSpQntbLVM5NBCMswI6
-	H3w/cTyDDBIhUWOkp8A9nHIjG3ezaMYE7VvBcPsYZ7ixR6tlUUkXc7e8JUN0Qwgyu78sA1VSIpw
-	sPQ2P5A44rWJMaTZf4qwmLzawOZTekrxyWyASTX0kAvwdQR0NnY0VApSOLNJMZe8EiHo0LkllWk
-	MOF/0YgwO4w3rk7SY5gOWDFPvJ+F5qiRCgnEwKebbA15FhPcAcwszEL5FuwXStwmRWjiREBSSVW
-	INBuqMm+5qVhJM6zJO0Sgp1fxrG6Gp1e9rRj7Ez+PEzFfZuwVFzFoQn84mBpNdMWK7RocnFuqWb
-	yiFYax0k/6gbkLPi90Vs2USzMTul9OJpzJDM8yi1lsJUERTTS2B4X772QynydNnDAQxL92c3IXb
-	7so9X26p4kZZt1o/fm4V20aCa3jWcOpNFXNZtDtayEcIeelc4OxRQjv7nRvqtgpFrp/3HgvG1EX
-	B7BbKQxDGpn1SbzJ8rzfAm/vtFkK32S7Ct23GeSUqZ6/p6/1S8kII+VbpOa5Pf9JAELceMIAz1O
-	e1NxVSi7swdPaPslk3F0=
-X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr3490411f8f.43.1797941092566;
-        Tue, 22 Dec 2026 04:04:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797942208; x=1798547008;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QZu/9ituXGFsqcMHTdtCAd4EfWzIuViApwa4SV1OAfA=;
+        b=Ik9jk1LV+hPLaiAGp3K+YUeiQXzGoMnl1n9/HjWM7caZbhHCfUMjy/jiE8Ew1lspjI
+         3YUjF16W03dicItHsaTUaWAAaa+z4SWuiYMM69CbLgFLD0ow/82bOBZPA1uVteja6BcV
+         //KBECW6RPctmFMPJYeESAsllhJvw2shXOBdJ+lNJG1XqNy2OMTy9uE6yAnSCXG1nNOS
+         7+1z8AafBkb69p+KCItPCtg3RWCDTEOxpIGcfd8Ey4D3SAfGoFJS01QGpbPh5C7wZcl2
+         vLnIwu3YBpwL7up90fCab+Q7rIMWg0AdOmFSO2CgfEm4wbglczalWxFSS6D3v2EsRLt4
+         5QWw==
+X-Forwarded-Encrypted: i=1; AL+hErFAHGD0bgkDowrCKK6fyoUuchEfkx/sJsr4Xk6htg/zO/y8EXs0Dw0kZ9z2XKtrfVbsXXHD/PySFU8A@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVRJ125i3TwHTUlsZS21ZWxcIku57dXyZHTNJ2WdGIsEgN2hGS
+	akbL0V7HCZdWcMA7cLS/VA6kZLYYura7PmunHPgdJtj/MEv/7NYEmAxp
+X-Gm-Gg: AZFdTZcEQguqFR88TtMmRrsEbaY6MaLhYQdK3hu+A3pnx63zV929MDJiV+ym8RknPXv
+	TBgAZB98sVaBQXGBBel+c+fyNlreW7M/zjuNZw/zqfZ3vuChI3N67zdVIGjAzpJH4dxPy5Tq1/D
+	jwnojdri38fKSgnlkme1sEEs07PuamF3MszDG8dzBXq1LC7xKS7rsZuekVWy4FsDSR3bSOggjhE
+	8r5VhWcJnbWcDU/O9wN9dllr7uIH4GOQ8yubScmCUG8yDxRi1hzWVEW+leKcuhrWthOHM5yIOy1
+	ht/0ikPqVeEJwBL/Tg/e3aj8I0saDW+80OP7P+86jNK9P9LHaZYsjU0Rai608kK3hUOLQ5W+Al5
+	ZpFPrNg60GKOU75upO9QONX7s/FRKZlFsRR1q3mItUeEgqqy5hsVL5fKMX1az8ye7QVFGEdCahO
+	j3WYZuzNOVGhlmDYhzhtEExT7nTY1MAXh3j6P7sHDjaB+zjilROGegxr5/Dvcy47r7e5KlWM0Ti
+	CX2dpm6vy3mVWYkGMZu19K42heeqsbd8sRJTV65/lruiEbaKoy8iBfoqNebkdzyxquL/eVmMobU
+	OCAm9xW4hUVx6ML62rg4PLbSer8SXmR43CV2pHXzWu9E3n2KGgM6WMvxPgdrj63MO+3V4ftlwYI
+	=
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:ca55:7194 with SMTP id 5b1f17b1804b1-4bdcf8e81ecmr34997015e9.33.1797942207808;
+        Tue, 22 Dec 2026 04:23:27 -0800 (PST)
 Received: from DESKTOP-PFSHGSH ([5.175.156.110])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm7559221f8f.54.2026.12.22.04.04.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46fbcbdsm140676435e9.4.2026.12.22.04.23.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:04:52 -0800 (PST)
+        Tue, 22 Dec 2026 04:23:27 -0800 (PST)
 From: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
@@ -87,12 +86,10 @@ Cc: Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
 	Ian Bridges <icb@fastmail.org>,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH v6 2/2] ksmbd: do not match Authenticated Users for guests asking for MAXIMUM_ALLOWED
-Date: Tue, 22 Dec 2026 15:04:38 +0300
-Message-ID: <20261222120441.229-2-fleyah33x@gmail.com>
+Subject: [PATCH v2] ksmbd: check the DACL for the access an overwrite needs
+Date: Tue, 22 Dec 2026 15:23:15 +0300
+Message-ID: <20261222122317.2692-1-fleyah33x@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261222120441.229-1-fleyah33x@gmail.com>
-References: <20261222120441.229-1-fleyah33x@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -104,135 +101,215 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smb_check_perm_dacl() matches the Authenticated Users SID for every
-session when an open asks for MAXIMUM_ALLOWED:
+smb2_open() checks the stored DACL only for the access the client asks
+for. FILE_OVERWRITE, FILE_OVERWRITE_IF and FILE_SUPERSEDE also empty the
+file, but the disposition is not part of that check. The caller's right
+to write is then checked only by vfs_truncate(), which uses the file mode
+and POSIX ACL. They can allow writing where the DACL does not.
 
-	bool authusers = authenticated || open_max;
+For example, the DACL can deny a Unix group FILE_WRITE_DATA and then
+allow Everyone full access. A member of that group is refused an open
+for FILE_WRITE_DATA, but an open for FILE_READ_DATA with FILE_OVERWRITE
+succeeds and empties the file.
 
-Commit 20bed0d6ff62 ("ksmbd: evaluate the DACL in order for explicit
-access requests") stopped guest and anonymous sessions from matching
-Authenticated Users, because guests could read files granted only to
-Authenticated Users. That holds for explicit requests and strict
-MAXIMUM_ALLOWED requests only. A guest that puts MAXIMUM_ALLOWED in
-DesiredAccess still gets the rights of an Authenticated Users ACE.
+MS-FSA 2.1.5.1.2 requires FILE_WRITE_DATA for an overwrite, in addition
+to the requested access. Check both against the same copy of the DACL, so
+that a change of the DACL during the open cannot satisfy one check with
+the old DACL and the other with the new one. Do not add the right to the
+returned handle.
 
-With a share that has "guest ok = yes" and "map to guest = bad user",
-and a file whose DACL is owner full access plus S-1-5-11
-FILE_GENERIC_READ, set by the owner over SMB:
+MS-FSA requires DELETE for a supersede instead. Checking that would not
+help: for an open, smb_check_perm_dacl() adds DELETE for any caller that
+an ACE for its own SID, Everyone or Authenticated Users matches. ksmbd
+implements a supersede by truncating the file, and the sharing checks
+already count it as a write, so require FILE_WRITE_DATA for it too.
 
-  guest, DesiredAccess FILE_READ_DATA -> STATUS_ACCESS_DENIED
-  guest, DesiredAccess MAXIMUM_ALLOWED -> open succeeds, READ returns
-                                          the file content
-  guest, MAXIMUM_ALLOWED on a file with
-  only the owner ACE -> STATUS_ACCESS_DENIED
+Found, and the fix and this changelog written, with an AI coding
+assistant (Claude). Tested in QEMU over SMB3 with and without the patch.
 
-Match Authenticated Users only for authenticated sessions, whatever the
-request, and use authenticated directly. The previous patch keeps a
-guest whose access comes from a group ACE able to open such a file with
-MAXIMUM_ALLOWED.
-
-Found, and the fix written, with an AI coding assistant (Claude); I
-reviewed and tested it.
-
-Fixes: cc2f133e80eb ("ksmbd: fix maximum allowed access checks")
-Reviewed-by: Ian Bridges <icb@fastmail.org>
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
 ---
-Changes in v6:
-- None to this patch; rebased on the new 1/2.
+Changes in v2 (after Sashiko's review of v1):
+- Load the stored DACL once and check FILE_WRITE_DATA and the requested
+  access against that copy, in the new smb_check_open_dacl(). v1 loaded
+  it twice, so another client could change it between the two checks.
+  Reproduced with a 300 ms test delay after each load: a DACL that denies
+  read was replaced with one that denies write during the open. v1
+  emptied the file, although neither DACL allows that open. v2 refuses
+  it. Each check still reads the file's owner and, where no ACE names the
+  caller, Everyone or Authenticated Users, the POSIX ACL.
+- This also removes the second load. In the same test build, an overwrite
+  without a maximal access context loads the DACL once, and loaded it
+  twice with v1.
+- FILE_WRITE_DATA is not just added to the requested access, because
+  without my series below, group ACEs do not count for a
+  MAXIMUM_ALLOWED request.
+- An open with FILE_DELETE_ON_CLOSE skips the existing check, so
+  FILE_WRITE_DATA is checked alone there, as in v1.
 
-Changes in v5:
-- None to this patch. Sashiko's comment on it is about the POSIX ACL
-  fallback, which 1/2 changes; see there. 1/2 also keeps this patch
-  from failing a guest's open on the MxAc query.
+v1: https://lore.kernel.org/all/20261222114810.817-1-fleyah33x@gmail.com/
 
-Changes in v4:
-- None to this patch; rebased on the new 1/2.
+Tested on ksmbd-for-next 4f1fc2af62f5 with smb2pdu.c and smbacl.c from
+14be9d75aaad, alone and on top of v6 of my series that starts with
+"ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED". It applies
+with or without that series. Unpatched mainline 07aa4b02beee has the
+problem too.
 
-Changes in v3:
-- Reword the comment so it does not claim more than the code does.
-- Rebased on the new 1/2.
+An overwrite or supersede that asks only for attributes is now also
+refused without FILE_WRITE_DATA, although ksmbd did not truncate the file
+for it. I have a reproducer and can send it to the maintainers
+off-list.
 
-Changes in v2:
-- Use authenticated directly and drop authusers (Ian).
-- Depends on 1/2, which keeps group ACEs working for MAXIMUM_ALLOWED.
-- Rebased on ksmbd-for-next.
-- Kept Ian's Reviewed-by, since this change is the one he suggested;
-  dropped his Tested-by because the series changed.
+ fs/smb/server/smb2pdu.c | 25 +++++++++++++++---
+ fs/smb/server/smbacl.c  | 58 +++++++++++++++++++++++++++++++----------
+ fs/smb/server/smbacl.h  |  3 +++
+ 3 files changed, 69 insertions(+), 17 deletions(-)
 
-v5: https://lore.kernel.org/all/20261222111538.730-1-fleyah33x@gmail.com/
-v4: https://lore.kernel.org/all/20261211161535.1372-1-fleyah33x@gmail.com/
-v3: https://lore.kernel.org/all/20261211120745.1171-1-fleyah33x@gmail.com/
-v2: https://lore.kernel.org/all/20261211075125.151-1-fleyah33x@gmail.com/
-v1: https://lore.kernel.org/all/20261210184233.287-1-fleyah33x@gmail.com/
-
-The AI assistant was Claude (models claude-opus-5-5, and
-claude-opus-5-6 for the last tests). A reproducer was offered to the
-maintainer separately.
-
-Based on ksmbd-for-next 14be9d75aaad. smbacl.c has not changed there
-since 4f1fc2af62f5, and the smb2pdu.c changes in between are outside
-smb2_open(). The tests below were run with the patched smbacl.c and
-smb2pdu.c of 14be9d75aaad inside 4f1fc2af62f5. I did not build the rest
-of 14be9d75aaad.
-
-Tested together with 1/2, with fs/smb from ksmbd-for-next 4f1fc2af62f5
-on mainline 07aa4b02beee, with KASAN in QEMU: a guest's MAXIMUM_ALLOWED
-open of a file granted only to Authenticated Users is refused (it read
-the file before), the guest's explicit read stays refused, and the
-owner and another authenticated user still read the file both ways.
-No KASAN reports.
-The ksmbd KUnit tests (ksmbd-smbacl, ksmbd_secdesc) pass on UML with
-the series on 4f1fc2af62f5.
-Not run: smbtorture, anonymous sessions.
-
- fs/smb/server/smbacl.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
-
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7539955..4d6eb97 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4728,7 +4728,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	int share_ret, need_truncate = 0;
+ 	u64 time, alloc_size = 0;
+ 	umode_t posix_mode = 0;
+-	__le32 daccess, maximal_access = 0, file_attrs = 0;
++	__le32 daccess, maximal_access = 0, file_attrs = 0, needed = 0;
+ 	u32 dos_attr;
+ 	int iov_len = 0;
+ 
+@@ -5253,9 +5253,28 @@ resolve_path:
+ 		goto err_out;
+ 	}
+ 
++	/*
++	 * An overwrite needs FILE_WRITE_DATA even if the client did not ask
++	 * for it (MS-FSA 2.1.5.1.2). So does a supersede here, which ksmbd
++	 * implements by truncating, although MS-FSA requires DELETE for it.
++	 * The handle does not get the extra right.
++	 */
++	if (!stream_name && file_present && overwrite)
++		needed = FILE_WRITE_DATA_LE;
++
++	/* The check below is skipped for delete-on-close */
++	if (needed && req->CreateOptions & FILE_DELETE_ON_CLOSE_LE) {
++		rc = smb_check_perm_dacl(conn, &path, &needed, needed,
++					 sess->user->uid,
++					 ksmbd_user_authenticated(sess->user),
++					 false);
++		if (rc)
++			goto err_out;
++	}
++
+ 	if (file_present && !(req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+-		rc = smb_check_perm_dacl(conn, &path, &daccess,
+-					 req->DesiredAccess,
++		rc = smb_check_open_dacl(conn, &path, &daccess,
++					 req->DesiredAccess, needed,
+ 					 sess->user->uid,
+ 					 ksmbd_user_authenticated(sess->user), false);
+ 		if (rc)
 diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 2de44a5..fdbc96d 100644
+index 25a7e3c..28a619d 100644
 --- a/fs/smb/server/smbacl.c
 +++ b/fs/smb/server/smbacl.c
-@@ -1131,12 +1131,11 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 	bool is_owner, owner_rights = false;
- 	bool maximal = *pdaccess & FILE_MAXIMAL_ACCESS_LE;
- 	/*
--	 * MAXIMUM_ALLOWED requests that are not strict match every session
--	 * against Authenticated Users. Strict ones match SIDs as explicit
--	 * requests do.
-+	 * Strict MAXIMUM_ALLOWED requests match SIDs exactly, as explicit
-+	 * requests do. Authenticated Users matches only authenticated
-+	 * sessions, also for MAXIMUM_ALLOWED.
- 	 */
- 	bool open_max = maximal && !strict;
--	bool authusers = authenticated || open_max;
+@@ -1108,14 +1108,14 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
+ 					      bool authenticated,
+ 					      unsigned int want);
+ 
+-int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+-			__le32 *pdaccess, __le32 raw_daccess, int uid,
+-			bool authenticated, bool strict)
++static int smb_check_perm_sd(struct ksmbd_conn *conn, const struct path *path,
++			     const struct ksmbd_sd *sd, __le32 *pdaccess,
++			     __le32 raw_daccess, int uid, bool authenticated,
++			     bool strict)
+ {
+ 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+-	struct ksmbd_sd *sd = NULL;
+ 	struct posix_acl *posix_acls;
+-	int rc;
++	int rc = 0;
+ 	struct smb_sid sid;
+ 	int requested = le32_to_cpu(*pdaccess & ~FILE_MAXIMAL_ACCESS_LE);
+ 	int granted = requested;
+@@ -1140,15 +1140,6 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
  	vfsuid_t vfsuid;
  
  	ksmbd_debug(SMB, "check permission using windows acl\n");
-@@ -1220,7 +1219,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 		    (compare_sids(&sid, ace->sid) &&
- 		     compare_sids(&sid_unix_NFS_mode, ace->sid) &&
- 		     compare_sids(&sid_everyone, ace->sid) &&
--		     (!authusers ||
-+		     (!authenticated ||
- 		      compare_sids(&sid_authusers, ace->sid)) &&
- 		     compare_sids(&sid_owner_rights, ace->sid) &&
- 		     !member))
-@@ -1229,7 +1228,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 		if (!open_max && !member &&
- 		    !smb_sid_equal(&sid, ace->sid) &&
- 		    !smb_sid_equal(&sid_everyone, ace->sid) &&
--		    !(authusers && smb_sid_equal(&sid_authusers, ace->sid)) &&
-+		    !(authenticated && smb_sid_equal(&sid_authusers, ace->sid)) &&
- 		    !smb_sid_is_owner_rights(ace->sid))
- 			continue;
+-	rc = ksmbd_vfs_get_sd_xattr(conn, idmap, path->dentry, &sd);
+-	if (rc) {
+-		if (smb_no_stored_sd(rc))
+-			rc = 0;
+-		else if (rc != -ENOMEM)
+-			rc = -EACCES;
+-		goto err_out;
+-	}
+-
+ 	if (sd->dacl != KSMBD_ACL_PRESENT)
+ 		goto err_out;
  
-@@ -1306,7 +1305,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 		    !(ace->flags & INHERIT_ONLY_ACE))
- 			or_ace = true;
- 		if (!compare_sids(&sid_everyone, ace->sid) ||
--		    (authusers &&
-+		    (authenticated &&
- 		     !compare_sids(&sid_authusers, ace->sid)))
- 			others_ace = ace;
- 		if (!compare_sids(&sid_authusers, ace->sid))
+@@ -1415,9 +1406,48 @@ check_access_bits:
+ 
+ 	*pdaccess = cpu_to_le32(granted);
+ err_out:
++	return rc;
++}
++
++/*
++ * Check @needed, if it is not zero, and *@pdaccess against one copy of the
++ * stored DACL. @needed is not added to *@pdaccess.
++ */
++int smb_check_open_dacl(struct ksmbd_conn *conn, const struct path *path,
++			__le32 *pdaccess, __le32 raw_daccess, __le32 needed,
++			int uid, bool authenticated, bool strict)
++{
++	struct ksmbd_sd *sd = NULL;
++	int rc;
++
++	rc = ksmbd_vfs_get_sd_xattr(conn, mnt_idmap(path->mnt), path->dentry,
++				    &sd);
++	if (rc) {
++		if (smb_no_stored_sd(rc))
++			rc = 0;
++		else if (rc != -ENOMEM)
++			rc = -EACCES;
++		goto out;
++	}
++
++	if (needed)
++		rc = smb_check_perm_sd(conn, path, sd, &needed, needed, uid,
++				       authenticated, strict);
++	if (!rc)
++		rc = smb_check_perm_sd(conn, path, sd, pdaccess, raw_daccess,
++				       uid, authenticated, strict);
++out:
+ 	kvfree(sd);
+ 	return rc;
+ }
++
++int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
++			__le32 *pdaccess, __le32 raw_daccess, int uid,
++			bool authenticated, bool strict)
++{
++	return smb_check_open_dacl(conn, path, pdaccess, raw_daccess, 0, uid,
++				   authenticated, strict);
++}
+ EXPORT_SYMBOL_IF_KUNIT(smb_check_perm_dacl);
+ 
+ /*
+diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
+index b14bbae..b530360 100644
+--- a/fs/smb/server/smbacl.h
++++ b/fs/smb/server/smbacl.h
+@@ -102,6 +102,9 @@ static inline bool smb_no_stored_sd(int rc)
+ 	return rc == -ENODATA || rc == -EOPNOTSUPP || rc == -EINVAL;
+ }
+ 
++int smb_check_open_dacl(struct ksmbd_conn *conn, const struct path *path,
++			__le32 *pdaccess, __le32 raw_daccess, __le32 needed,
++			int uid, bool authenticated, bool strict);
+ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 			__le32 *pdaccess, __le32 raw_daccess, int uid,
+ 			bool authenticated, bool strict);
