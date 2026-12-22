@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892563;
-	b=V488QStkibsWAD7Gt6ipSCNRGWGa03rFo5Ec93IbR4l+NZX/OV1rwi6y8fmGL7twyWPl
-	 8gR9gF9p0Qg8mAbxgZDyldONCr79GWwS/TvLKLlYXrxnUt2tG6NAitUnXjGZYVbkOThJl
-	 GpHDknfMg9+4k8/Mb1Ag824vTJ+n0oQJA2Kj3odeAmlh+p6K1atIGbfNLYce+1W+LTmNg
-	 dnEk5UDFSfDKIYexMxrOHqTxcjyBhD+cSxdU6OHzCN8kLe/ACzbzsbDgz/wQLHEPYOHHT
-	 rdgNyrVXwZucmV8ei/M0fNnOUg8+owIP2Rb8APnKQWnO5VW2h6ROVwE+Vso2vHI25qQ==
+	t=1797898008;
+	b=jaWeV5hnxf10IPmxq+Iot9MXc3bSuDpcm4Fj3sSRS3Z2+fBAXNH/kwhi4KWBXabA84F1
+	 V0k/QjdhOJ1Jm6OFoYvFK09w7ACTJxlz+CsSgUQRIAuWQh9bGJ4TNX2tQvDLdb70kzDb2
+	 hBK1tEX1DRPdP0/mTGdN5whAyiJL232rO2MH+w/dV+ILql+HNdFhdELFElMHCaEcZU+ZL
+	 NxXgWBbR1+9UHZRhh5wBDXqUb+ha9I/b27sznGvgf/80GPnNMtLoDYJo7FBa/GAuMO28L
+	 V1J97OBGdG/2FxPPy8JNcIkIUhmgHun9Adm2uUuze8cziHEAAUs5W+WRiD7WlZltLoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898008;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7tjIzp5Tg5CmL3clIqYk2FltG0a5LSriuwcAc4PZ47k=;
-	b=hZsKumhJDLHp0nBbAB5y02cEK79+LzH4VfYOXOvz4aToPGceA9bKKqM9f1OF9jVmyiBd
-	 Emih+eCOpX0qYkvD/1wxigkx6I1FZPG7/zixjApEhj9FxwfsCbQw5ZA2u/Y3c6UwM2OYe
-	 X9RCbPYgSdVtgbmViluC+aieEz5Ad+jkVFxhWkLJXY7ze0QiyuqowWKTI/qOro+7zPnhp
-	 bUP0xFOmnq1yBc59eSuSvXqfhvtsWlZslwcVd4ac/mcIs54FTeMSV5UL/t0bHJQfPvGvm
-	 gGWzqMn0azyron2gwz+CKi2aLe5oRv6zzDtUxMOdISw3mCGT8Z/+I9Ga71LYFMzcFmg==
+	bh=bSHt6quv5LBz7ovBfQsNezcG0AZX0HWEi8KB+rccqlc=;
+	b=e7fo9RYlVKDphRDSv784mThAsidKjXFEhp5UPlu8yQMkNZJsaWKXmSuF+J19lBBR9hjt
+	 PSPwJbsIqvLJkfWZVPtWAPM2g36ZcX0Ou11DLSpI+ey1V1ne2MTKAQSGyFRPr8KGEJIHk
+	 B1ZKmrv2H7kUU+CvmwCrTf7acr6pWz1dFfFvSMdol+sPqeA8g0CpUid41Yt/Fw3651OLQ
+	 IUxMkWxf1Q82SJTl3FAyi0ssewD9VyJZUWa2fLNVUkzFelTvX7jcNH14bfbLEtJj6ZHMa
+	 fu00cKot4sQFkCOCQrRSpgRYBzJGk4sR4aEl9yMipta3srA7WL9S7fYzHgwJHJidfPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFP3OTzw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+IZOFYs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487CA606A31A
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 22:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BE9606A31A
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 00:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFP3OTzw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF5E1F000DA
-	for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 22:36:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+IZOFYs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2C871F000DE
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 00:06:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892562;
-	bh=7tjIzp5Tg5CmL3clIqYk2FltG0a5LSriuwcAc4PZ47k=;
+	s=k20260515; t=1797898007;
+	bh=bSHt6quv5LBz7ovBfQsNezcG0AZX0HWEi8KB+rccqlc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OFP3OTzw56hxorLoHshGAGCRaoVGJcgQ8uX9hw6Kyx8rl1cf7rRzO8zwkbqxil4pK
-	 rIovT9cd7Nu8CwpknB25kgcoGeQ/yBuPp5p0FuCvGOEnZVc4pOei6QXLPyibOM2Z7B
-	 gVGjM+GJ9AVvokX6rPzxprUaWGvYHwkKZBiEqa8Yfqn60h07WZ9jrXZT0pp7eXQMWy
-	 z1Wm/53fjsG6cl8+FKIJJA6wlc+TRS04jl+PybZOyBeher4EMEKIENA/jwlj97DOCP
-	 zYki05hqoInJI/UfcRthrAhwpnMAdlKj3/1s2MVQPGLeTiJzX7lHb7aVsmPLuGfjV+
-	 9IqRBl+gJ1WEA==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so216624a12.2
-        for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 14:36:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHWAc20isxB271t/lJ9B6aebrupCtHv6khJ6X6MpSRXgQWU4G/UXxWP+D06HFRcD6QFxYKvtlfZHoac@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeycD/iLCghguN3xhuvk/9cK6HRIPqj3GMUNlzUOBdU8F2MgwX
-	Opmac8X7p8V7N1hr6arIagH029ypOImYjsJuHyxL2VffernhmDoeB3/YEf259u8Xjg3IoNXMjFe
-	RQUijMY1miXNYcj3bpfuxtjpmQG/cqCU=
-X-Received: by 2002:a05:6402:2343:b0:6d2:99f8:987b with SMTP id
- 4fb4d7f45d1cf-6d2ff8cab53mr29936a12.26.1797892561291; Mon, 21 Dec 2026
- 14:36:01 -0800 (PST)
+	b=X+IZOFYsaZDjPEAW09WXpHM9tpP2BEJNlQapuDwGYAXn8t//udTFUBsc1y478V7yY
+	 hA/ipEtpAYSmL1IUwSnxC1HhRRlJAop9E+ONau8wFddirb4UWoxAbgC8SPs0umsgL3
+	 bKiQCRmydiV0iqkrcq1JrrdcsxexLMR8i3mJ0xLGMeLy3SddyT7+VmKF1geTp9NXuP
+	 rrYnZYIj31THrnao3FIVUwa8wtkwZBLg4vxbskFemUsDi3WUH2Q8xQ0ui60cVo2Phd
+	 Eg4odeOgKt0PcxSw/7ehGoYR3jGunnCEX36rV8MHR8OLl+iTS2clCKxmpn3USIEQs3
+	 VYFK6qB+H0aGg==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c526cd606f0so45890166b.3
+        for <linux-cifs@vger.kernel.org>; Mon, 21 Dec 2026 16:06:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXxrUJiHkLLlDkrsNGqTUyHOqbolgMDOL8Ggsi/b6Si0etfGTeqs8q45ocikZ/QeF1VnJV9FmTkLK4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPcGof1WkTA80heYEevwVGLAhQ23c7g73e/MSFcXemGCx9R7E4
+	gcO7IGOiDyTiNmJU0UVkp1aZdSNt/Te/AMwY8x72SB5FANF6fXcmoZcFvaUNAJVv2t5TuBm3YoL
+	TbsxEFs9sk0vug3/iQ/gbzlcVMQCgkgI=
+X-Received: by 2002:a17:907:b420:b0:c59:920f:a120 with SMTP id
+ a640c23a62f3a-c59ea807dffmr6135566b.18.1797898006313; Mon, 21 Dec 2026
+ 16:06:46 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,43 +59,75 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179786425054.243262.1650776070432167337@whu.edu.cn>
-In-Reply-To: <179786425054.243262.1650776070432167337@whu.edu.cn>
+References: <20261219174946.708051-1-chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261219174946.708051-1-chenxiaosong@chenxiaosong.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 22 Dec 2026 07:35:49 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8RwfFto3Us+9QN2CPMrbHZEC0CVKban2QX4AQfhauJcw@mail.gmail.com>
-X-Gm-Features: Aa3M54oLo1msdZjN1MBRMDl14zCCI7ad7swuO4OVM6Q8QO52-PiLpVioQo60LDo
-Message-ID: <CAKYAXd8RwfFto3Us+9QN2CPMrbHZEC0CVKban2QX4AQfhauJcw@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: avoid cancelling ipc_timer_work synchronously
- under startup_lock
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Date: Tue, 22 Dec 2026 09:06:32 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9pqXE_4BtVNo4DrsjHBeXo4A=qx0Ow2+4DDJy48CyKYQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rkkFsF9-A3ra_I7lq0m24vnWfKWWHT2WkWEgNF1Zg63122mNRKcXMaRts
+Message-ID: <CAKYAXd9pqXE_4BtVNo4DrsjHBeXo4A=qx0Ow2+4DDJy48CyKYQ@mail.gmail.com>
+Subject: Re: [RFC PATCH] smb/server: match literal suffixes directly in
+ directory searches
+To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Cc: tom@talpey.com, senozhatsky@chromium.org, metze@samba.org, 
+	linux-cifs@vger.kernel.org, ChenXiaoSong <chenxiaosong@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 11:44=E2=80=AFPM Keqin Zhang <2024302183046@whu.edu=
-.cn> wrote:
+On Sun, Dec 20, 2026 at 2:50=E2=80=AFAM ChenXiaoSong
+<chenxiaosong@chenxiaosong.com> wrote:
 >
-> ksmbd_ipc_soft_reset() acquires startup_lock and calls
-> cancel_delayed_work_sync(&ipc_timer_work) while still holding it.
-> Meanwhile, ipc_timer_heartbeat() -> __ipc_heartbeat() acquires
-> startup_lock when heartbeat checks fail.  If ipc_timer_heartbeat() is
-> running and waiting on startup_lock when ksmbd_ipc_soft_reset() enters
-> cancel_delayed_work_sync(&ipc_timer_work), both deadlock.
+> From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 >
-> Ensure server_conf.state is moved to SERVER_STATE_RESETTING (if still
-> configurable) and reset ksmbd_tools_pid under startup_lock, then release
-> startup_lock before calling cancel_delayed_work_sync(&ipc_timer_work).
-> Keeping SERVER_STATE_RESETTING prevents handle_startup_event() from
-> re-arming ipc_timer_work until server_ctrl_handle_reset() completes.
+> For patterns like "*.pdf", only the end of each file name can match.
+> Compare the suffix directly to avoid scanning the whole name.
 >
-> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
-d tranport layers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
-This issue has already been fixed in ksmbd-for-next by commit
-bacdcd4d4664 ("ksmbd: fix deadlock between startup_lock and
-ipc_timer_work").
-Thanks for the patch.
+> Across 88 pairs of runs, full directory scans with "*" showed no
+> repeatable slowdown.
+>
+> Key Test Steps:
+>
+>   # Server (ksmbd exports /tmp/s_test as "test")
+>   # Use tmpfs or a warm ext4 directory on a RAM-backed loop device.
+>   python: d =3D Path("/tmp/s_test/dir-bench")
+>           d.mkdir()
+>           for i in range(20000):
+>               ext =3D ("jpg", "csv", "xlsx", "txt")[i % 4]
+>               if i % 100 =3D=3D 0:
+>                   ext =3D "PDF" if i % 200 else "pdf"
+>               name =3D f"project-{i%47:02d}-2026-12-{1+i%28:02d}-"
+>               (d / f"{name}report-revision-{i:06d}.{ext}").touch()
+>
+>   # Client (libsmb2, one connection per batch)
+>   # Each scan opens dir-bench, queries until NO_MORE_FILES and closes.
+>   C program: smb2_set_version(ctx, SMB2_VERSION_0311);
+>              smb2_connect_share(ctx, server, "test", "root");
+>              o.name =3D "dir-bench";
+>              o.create_options =3D SMB2_FILE_DIRECTORY_FILE;
+>              o.desired_access =3D SMB2_GENERIC_READ;
+>              o.create_disposition =3D SMB2_FILE_OPEN;
+>              wait_for(smb2_cmd_create_async(ctx, &o, result,
+>                                             (void *)OPEN));
+>              q.file_information_class =3D
+>                      SMB2_FILE_ID_FULL_DIRECTORY_INFORMATION;
+>              q.name =3D pattern;  /* "*" or "*.pdf" */
+>              q.output_buffer_length =3D 65536;
+>              memcpy(q.file_id, fid, sizeof(fid));
+>              wait_for(smb2_cmd_query_directory_async(ctx, &q,
+>                                                      result,
+>                                                      (void *)QUERY));
+>              memcpy(c.file_id, fid, sizeof(fid));
+>              wait_for(smb2_cmd_close_async(ctx, &c, result,
+>                                            (void *)CLOSE));
+>
+> Test Results (two 4-vCPU VMs):
+>
+>   Mode        Pattern Pairs Scans Before (scans/s) After (scans/s) Gain
+>   tmpfs       *.pdf   8     250   163.85           236.89          +44.58=
+%
+>   ext4        *.pdf   8     250   159.40           216.71          +35.95=
+%
+>
+> Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Applied it to #ksmbd-for-next.
+Thanks!
