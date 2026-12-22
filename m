@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949859;
-	b=qUrnXZGL3WLUTcg0uUiDXM3P4DVhoYQQodbT6322uXoC0Q9m3YFBQV9gCWFtvDwwzDgG
-	 KA7VQfiAKvHH0CgeW/RCwMVcBny2uM2PKl3Esz/cqcycqBbEyu7IqGg4j1rtd9gSm/i74
-	 +4nCMdKAQw1j2PKok5xIKkpHB1Ekfk+R/E+RqtnbMAhv3H+6NQkQ+9Rw2CYFpChwM/bot
-	 5DB/UqyLm0yw5yT/rnp3py1hLCsck1/wRIRVgu+tQQzfkCHav8xLXvSPUbZPc+AKc1PIv
-	 oWvedv+p3YFNFKWy1F47xxkuvalVq79GZuPLGwRC7rX9CyhDXRYathgDp046EI45CGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949859;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797949996;
+	b=Xo1YkUkKQC4pyQU+AgMzo0zpewmKCILbqWnLOzTi9iascXLbYwXzp3JaTCLm4z/YY5IH
+	 A9i7ZEwXQYEQkoYrjuDDAAC5T2bqKz/G9RXY+A34hsFO/RJNZfZL07m8NcncPkors9K2H
+	 88GkBiBm6B7S3RPQIu4PxI/onAc7Tietip34wKsm8oKLzTewk0cybyMfQlJK6B+76a1iF
+	 SRsojbxO2hGwRdVuKEG7AT+UwUrwdMocaxqqhfj7hwEchIRH5UScuW3u+UL0anknXI/Fl
+	 rbh7V/rVy8s+YD0tck138BeSRJWDppgTlbdrWe1ci9yYyO3XbENDrnGkuW5hSiTVogQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+ogHmSbbN83PmB+aQwCzyJpxktbK1qE7G3OF6gFQPbQ=;
-	b=dUZwfxpKzXYD0LeEnv4Bh0JZ0e/KbImCQcl3GMVmO32LnuP7GWK1OFL3q0tdYn3qh768
-	 4xFWQhh3PnwZZsvkXr+OSHrpUvtfSoCSTTTTj/SHnSZqeNSXO1as7CkwgJtlW5MK9Jmfn
-	 MdxLdVxcva6XwxWHOt2jIq94y0LQkH7hGOhAgukD9mG8UjiADTv71MTTTwNsNudAca380
-	 VaTlYPvCuh5Qftv1Coub3YRDjYciUxpjR075VY/1cFrH/6MlxZgygQakbr+QfE/k1vdK9
-	 06Rh3JW3PhRN880/E83+QGkDOl7HosxcRDKcGYcQSetUnCGzKwPu3gEPVTFZ5nJgM+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyxbX5A2;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=pX02NyZf/S0m00+rMxXJ6t+tG2jj/YkWHOKuNzttyBs=;
+	b=24CBC5KjjMH7/NvC1utR9XsNX8el7YaTFYBHfVntNv8nWScKFGUCiWnkIT2zKbzQOTdM
+	 yAKSp4+BeiPwzqkUpa7hfyZ9xOZZDn1vaFrdtdKXV9LP6AafD94tJkAm9hT3YxCAsCD3x
+	 1ymbikcPsW+5eERqMywE79pKAyJC28K4qVGs1ZIK5HTZ9LoG3HBNpNuXYZePHTfh4eM/2
+	 q/CzdXmFggoPzC7pFiDeI7ltDPwOPq9rVw2OjKX0fSCJ6KGZhFVm+nia1p/e40zBMHCHY
+	 hrbICB+nkjkUUJS0b1rh6nsKDeclrHK3AXAPuLoVbtKqz0s8GyJ+O5c9bYb1OVxSwtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=datanyxsoftware.io;
+	spf=pass smtp.mailfrom=datanyxsoftware.io;
+	dkim=pass header.d=datanyxsoftware.io header.i=@datanyxsoftware.io header.a=rsa-sha256 header.s=google header.b=IOPKTR8h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8F2606A338
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 14:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8F2606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47AA606A31A
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 14:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=datanyxsoftware.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datanyxsoftware.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyxbX5A2
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so396649b3a.1
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 06:30:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=datanyxsoftware.io header.i=@datanyxsoftware.io header.a=rsa-sha256 header.s=google header.b=IOPKTR8h
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso305270a12.0
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 06:33:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797949995; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YPlRrWqT4oPxZWTG9pM2fLGdaxpyC6jsin0zbU6q9T+TwpBvOpFozChhGU+NQnlubg
+         OVYeKJ7Y3FbdtqI7mzdAtmVKa59RtpLQKSeqhgIz7HzVbqNSQl4zcwRZ2pPL4/A6Q1x5
+         5E933qYj9RwBh1c6P0ZpLK+sG0Wyn3/eP5WiwHarOJZa4EAY539oPgSscYsk/gJm92No
+         o2CxddMPQYfymLdvcTHAfFZxYnjUlMGg199FFi8zIsp1DpsoTfB7hUaIv/XQTTRqwNst
+         y1P6YVA9j24cfv1+bSSWqt8ZwagQ3NXSMMxs/57/f7lfrUMBe1/Ko3lPf0ByoM0KIjqy
+         v4FQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=pX02NyZf/S0m00+rMxXJ6t+tG2jj/YkWHOKuNzttyBs=;
+        fh=EaQ1x6w+efqBGBS3TDnqR7IQZvxMvNXhnctgRyYs/Lo=;
+        b=T2dHqwjKGdM1Ew8KnQYoni9/KRTzfxCG5HEHoUlMac/ObOgkyXV3roinhMcJnGhKTI
+         3VeySi5fBA18kku21l/kpNeDcpRWAey/guUZbCy1yd8Uxnd1dNC1fusMj/eCIi+xBKdJ
+         3pPvGnvQboaUPIypy0LbqTOXiTQV3wgkUd1GMCjw/zxapRdoyFGMfgo6m3bFd+qMcpmc
+         ufT9psLok074VYIuGJRj64g+J2dVFUMwjp0gJ+fHSwHD8EUvxt2cPSG7kc8hBnZ7jPBU
+         x2N2kwK/Bn+++n7E+ApX+Kv90UcvFbAU8h0hUDdpaGGDRohdfU+aFgD/beHqG+sbKO+h
+         7BYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797949858; x=1798554658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+ogHmSbbN83PmB+aQwCzyJpxktbK1qE7G3OF6gFQPbQ=;
-        b=YyxbX5A2dhbiuxoZ9444bJqn1tDFE9Y3pk4aAJJ0IxBHByJGZrUVicF5xYS80Usr7C
-         KtKG0uujMD8rYGTa8PgY3Wm+2Cvr829sj0KAunYCqO67UIl9jWZpMZWP+KZ+0aDiOiV5
-         1vZfptml0od0FfAD/Dj1BYlFt4iuR3g3//8h2hRKPhGW4Or6oXb4q8UoQUb3VMYp9jGm
-         0s34NbsdEzlCVortx2UWgzVS9/mb2vIL23BmMBUxRN9dAU7xkKO45VPtczbIHVsWeJuk
-         OSxoOrWSkUPc1d9+59vONHpOOOYdxW2zVlfBfK6pAed0g0KE//WZQk5xwc/NtuSfAPbS
-         K70g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797949858; x=1798554658;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=datanyxsoftware.io; s=google; t=1797949995; x=1798554795; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ogHmSbbN83PmB+aQwCzyJpxktbK1qE7G3OF6gFQPbQ=;
-        b=YLgPf1zkKdMXGxZ9cDAECNRFt+nBH/GtuEU+kIcYIXzte3yOH1fRg8JXznmJC761Bj
-         w6hEDpQCYTd167O4/FOKp1eYHzYK4+McTqXY1B76xM6QN60XjSO1DBG0gI51Y0eNfSO+
-         7edcfVqic2MOXDt/ObuNmZb5beQgI9i2PqcDZcEaaycUBuFWft14weU16cQbPWwIygmQ
-         LxgrFgiBToqMAk9KIyyG84fpBHZaMxFmGDW+/AKwRv/xrhLmzyCR7T7SjisKFXoyz+ok
-         HB7aHcGM0WjX6OjOt6DdgoLRs/4KkkmFg8dRB8QjSFN2HWg8apDpoKi40jXq/308IgWP
-         6+Cg==
-X-Forwarded-Encrypted: i=1; AL+hErH7iuUclgfwmzSBW2NbVwH6qKEhTgwibUzMYbB4u1dYewmTatAwZHOxkVGichRCrZBI9/vyhQ7LQeTA@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6niX0OsuwTuyIGbXZ8IsiV8zBJV9IZoy9+Igpt34YCIOJmrLP
-	vs41KTaIuXBEZttmdQi94ICCKkZ/nygD5dUsFxtanrp4Ypx23GjIO69+
-X-Gm-Gg: AZFdTZdF82IKyA/iBaFZVBO4dmcJqx/sMTHTw9FEaAMKb4impWhtlWuKSQuGlleLEkB
-	6bWL9L5TPVJLSz7YPQLKbAnrNk7HMAFMXZ/ajXI+Ta1Fym4FxweuNdcNuUlu0JoNBTVTYWRtVCa
-	D0ojptTGycI1Gi2Id7eNZ3fjIKOioKVXJQO9aC97Uf47KaxniEjxfW13kKDyq7b6j+4qLjgIxA8
-	AxK+2qh1y3qd8zmaGdevhv4xcIXfxyfAJqz6u6dhCWp6B6giCxXJS8kc28VaaLViVMBiFYK3a4D
-	e25WtcLxOgSurK0xTRY7lxMUVSq0jyHzKyqvYeh0gAgEJ7EsIJsSOdAHr4G8hZFIPK+3DROmUCB
-	lKuGCmAufEmomc0/PrQiKenPR9IIJy4f/MB7jzyVSd/AGZroXI3NS1M2mmJdZeL+SpExfgLqRqN
-	hISCvafuHBLmqtJbc8uhqC4uc9BwYw+VZMHi3ttEIRgOgPN0V2C+HoCcmpD5NRjlzWEstLGImO9
-	WB2L62fxxbYup4d92XADktjUo3EKTLAmBeJ2wOZUtnqdVcKXNOULZriXq90IzTgHKFwAYO2wBOc
-	xAlB3+t8Mnw16e1yAvuvcW4uUsa3gxMSsEvKWSi5z1YgS4BMidrmV2Qr/y8QRSnvqMdfSbKvCxc
-	2AjwqyboyLaoOCXirD2BU+PCjnL00VPxzlumOvWKNOs6tru3Rkoan9xM=
-X-Received: by 2002:a17:90a:dfc4:b0:3b9:a4c7:4d4b with SMTP id 98e67ed59e1d1-3bbbbbcae4amr2041192a91.62.1797949857631;
-        Tue, 22 Dec 2026 06:30:57 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm1116229a91.13.2026.12.22.06.30.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:30:57 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH v10 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Tue, 22 Dec 2026 23:30:48 +0900
-Message-ID: <20261222143048.508-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222143048.508-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261222143048.508-1-sid753855@gmail.com>
+        bh=pX02NyZf/S0m00+rMxXJ6t+tG2jj/YkWHOKuNzttyBs=;
+        b=IOPKTR8h1dyIOI6NMnqkbPmytkSjU8o7+36jK3iFZJDo78vQ1Hp008c19h0ZXjbXoS
+         m3bjjBIGBmUJ0t2wgGoRcSk88eMdT1KdF1d4pVo3zT1aCAgO4OEf4M+xir1dM3VUsvaW
+         QGbewYeoxN3DifWMMFLnsfEwCGZGRTN6a8nFKkoi0SrJdLwNBpzKPBMiaRpgQQdpiqy5
+         j/oQsKFyyeW60OUAFm3t78dXPI4yxsW8JaDo/qStZ1C+o7hXrKRj0Ifat870Z8UmQdJy
+         zshoECebTnVo+OlkFPTpRoohsV6PXbsQqWX0zsIlKYNfSWgvsd6yPyL4/j3WAIikIRSU
+         Ejrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797949995; x=1798554795;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pX02NyZf/S0m00+rMxXJ6t+tG2jj/YkWHOKuNzttyBs=;
+        b=p935JB6xUpA0HCRgQpeumbnhP4i7KcRPDi29qPC0PC2ZtKVwDOwv9dm0UQGzIUS+/e
+         h3Gx/x7RoRtg/24YplQe5bBmDMZ/taf9AJSPG96zYU+E2aMbXuKwTZBd9Si/MWFV1jtH
+         b30OHtohpdHUdmGmeKt11KK5qrBtnRikS8cN4vm9a5WMyrqvttUBcB/ioW3pyDbJDPWC
+         BYqeU7XOgq7+++Ef6Y5PIxVura+YrWHvqdaJe3BtVumxFBich1WFwZYZmz/os9uv2UfH
+         kXrmgmoVdXJsdHnhj1mEvOm6iNwuuhfxNOGVCIdKYghm+c4U6XvaCTnEGfJZViaPb1ws
+         4Gmw==
+X-Gm-Message-State: AB4q+uGbApIiAp1YtAW/4qcCxrkwopAy1cCvhvucf5wnyqOs+jCrZGgr
+	UFu1Eni5pAfPkSShC6ViP3PVUgEjkXVRh/PTfp8QnZC53rLjcGylK/PhRE/z41Zd8vRbDMOJILq
+	OBsHMQRaA3J/lGrjWZm/QUQLDMcDBfBAuVJYNoy4ALtKyxmwMVIFCBuM=
+X-Gm-Gg: AZFdTZdjWDxQTr/VUGBN0LEHQSsjm/WkkkSLpZGZmnPwJtmbXssOeYNB7zXCpgur67S
+	OOWWI0yifumGijhXitaQrNI/9qxF0yQs1ApNxfN3wRMX31B2be2qGlM7jq4A7dbTl1cgdidbp4g
+	mAIlxYY4oJOuaPvEliyGFKnGLiaV5S8BpCJcfZf8bXx2YytaNTCjsmNeNEeSBtK2OhrAaqU/+4N
+	kbL13C+2LgDUImV1D+uJRaVOtcGuTEhF9rlQJql7gdg7rezvLQodNjcLpwuFBGR4An9veb3SbGk
+	DZdhP5MhS70M+mf3I6WRuUHeRQKPpcSOFU5Dk4RQXYj3Bbl2wHJY6cZZuCpLc4xNFqzEYyvJ4YO
+	vrld8MIw3BKEt+M0o8/Hi9vUD+S9JDJds2jKos9l6+JlvuhzH2tyJG+QaSF7KqDQLUmq+14LD1p
+	kCZ/jo9NogiQE4riQpoGbxPVJDKHep9vVmwWNi09m6qo2FGj0HLHcMbbXHve3qTfQnyW3+sTib
+X-Received: by 2002:a05:6372:45a8:b0:3f9:a7b4:d09a with SMTP id
+ adf61e73a8af0-430dd91921fmr2469457637.58.1797949995036; Tue, 22 Dec 2026
+ 06:33:15 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,159 +100,308 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Alex Sokolov <alex@datanyxsoftware.io>
+Date: Tue, 22 Dec 2026 09:33:03 -0500
+X-Gm-Features: Aa3M54okzq69KNeoxTeJur9j-TnRyAE9FvDkWPldpWAgPspzCmTr1CEBfWs3GB8
+Message-ID: <CAPR7kgeVObBMO-0jcO_eekD4bTtk=bGAmHUqBcpweYPUG1HNWg@mail.gmail.com>
+Subject: [Security Report] Two Linux ksmbd Vulnerabilities (setup_async_work/release_async_work
+ UAF & NULL Deref, and smb2_lock Uninterruptible kworker Hang)
+To: security@kernel.org
+Cc: linux-cifs@vger.kernel.org
+Content-Type: multipart/mixed; boundary="000000000000c76642066339da40"
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to inject
-SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
-context, even without negotiating POSIX extensions.
+--000000000000c76642066339da40
+Content-Type: text/plain; charset="UTF-8"
 
-When posix_open is true, parse_dacl() honours sid_unix_NFS_mode ACEs
-(ACCESS_ALLOWED, num_subauth == 3), applies the full 07777 mask and
-returns early, leaving the ACE in sd for ksmbd_sd_encode() to persist
-in security.NTACL.  On a non-POSIX create this has four effects:
+Hi Linux kernel security and ksmbd teams,
 
-  1. SUID/SGID/sticky bits reach the inode via notify_change().
-  2. parse_dacl() returns early, skipping all subsequent Windows ACEs
-     and leaving cf_acls/cf_dacls empty.
-  3. Inherited POSIX ACLs are removed by ksmbd_vfs_remove_acl_xattrs()
-     without replacements.
-  4. The NFS mode ACE is stored in security.NTACL, letting
-     build_sec_desc() return it verbatim on SMB2_QUERY_INFO so a cifs
-     client mounted with modefromsid reads back the SUID bits, and
-     smb_inherit_dacl() propagates it to children.
+I was auditing fs/smb/server (ksmbd) on torvalds/linux master
+(verified against live master on 2026-12-22) and found two concurrency
+bugs: a slab/stack use-after-free and NULL dereference between
+setup_async_work and release_async_work, and an uninterruptible
+kworker hang in smb2_lock during close/pre-wait cancellation. Both
+patches are attached.
 
-Thread the actual posix_ctxt from smb2_open() through
-smb2_create_sd_buffer() and set_info_sec() into parse_sec_desc() and
-parse_dacl().  Add a strip_nfs_mode flag, set only when type_check &&
-!posix_open (i.e. non-POSIX CREATE), so the SET_INFO path is not
-affected.
+1. ksmbd slab/stack UAF & NULL deref in
+setup_async_work/release_async_work vs synchronous smb2_cancel (High)
+- Affected files: fs/smb/server/smb2pdu.c:1178-1242,
+fs/smb/server/smb2pdu.c:10554-10628,
+fs/smb/server/smb2pdu.c:11091-11148,
+fs/smb/server/smb2pdu.c:12788-12854
+- Root cause: Requests stay linked on conn->requests until the handler
+returns, where synchronous smb2_cancel matches by MessageId under
+conn->request_lock and calls iter->cancel_fn(iter->cancel_argv).
+setup_async_work publishes cancel_fn/cancel_argv before acquiring
+conn->request_lock (enabling cancel_fn != NULL with cancel_argv ==
+NULL or -ESHUTDOWN cleanup UAF), and release_async_work unlocks
+conn->request_lock before clearing cancel_fn and calling
+kfree(work->cancel_argv), racing smb2_cancel with kfree(cancel_argv),
+locks_free_lock(flock), and smb2_notify stack unwind.
+- Impact: Remote authenticated SMB client (or remote unauthenticated
+if a share enables guest ok = yes); requires winning a concurrency
+race window.
+- Verification: Patch diff proves the lock gap in smb2pdu.c on both
+torvalds/linux and ksmbd-for-next (git apply --check rc=0). Verified
+via synthetic pthread C model harness under ASan/UBSan + TSan +
+Lockdep DAG (3 ASan heap-UAF aborts rc=134 and 1 NULL deref BEFORE;
+26/26 PASS AFTER).
+- Patch attached: linux-ksmbd-async-cancel-lock-uaf.patch
 
-When strip_nfs_mode is set and parse_dacl() sees NFS mode ACEs, it
-skips applying the mode and strips the matching ACEs from sd->aces[].
-When stripping removes every ACE, the DACL is marked absent so
-set_info_sec() skips storing the SD while still applying any
-owner/group the client set.
+2. ksmbd smb2_lock permanent uninterruptible kworker hang via
+close/pre-wait cancel race (+ smb2_virtual_lock_wait AsyncId=0 &
+smb2_notify cmpxchg) (Medium)
+- Affected files: fs/smb/server/smb2pdu.c:10796-10805,
+fs/smb/server/smb2pdu.c:11106-11155, fs/smb/server/smb2pdu.c:12832,
+fs/smb/server/vfs.c:2291-2294
+- Root cause: Unlike smb2_notify and smb2_virtual_lock_wait, smb2_lock
+appends work->fp_entry to fp->blocked_works without holding
+file_table.lock, without checking fp->f_state != FP_INITED, and
+without checking READ_ONCE(work->state) != KSMBD_WORK_ACTIVE before
+calling uninterruptible wait_event in ksmbd_vfs_posix_lock_wait. A
+concurrent SMB2_CLOSE or pre-wait synchronous SMB2_CANCEL permanently
+strands the kworker and pins conn->r_count. Sibling bugs clear
+async_id before STATUS_CANCELLED in smb2_virtual_lock_wait and use
+non-atomic WRITE_ONCE in smb2_notify.
+- Impact: Remote authenticated SMB client (or guest if guest ok =
+yes); race-dependent permanent kernel task hang DoS.
+- Verification: Verified via source audit, git apply --check on both
+torvalds/linux and ksmbd-for-next, and synthetic pthread C harness
+under ASan/UBSan + TSan + lockdep DAG (BEFORE hang rc=1 -> 26/26
+PASS).
+- Patch attached: linux-ksmbd-lock-close-cancel-hang.patch
 
-This was found with AI assistance.
+Full transparency on verification: I verified both code paths against
+live master and modeled the race conditions in standalone harnesses,
+but I have not yet compiled or booted a Linux kernel with KASAN and
+CONFIG_PROVE_LOCKING=y to capture a live kernel splat or check lockdep
+ordering. Sharing early so the ksmbd maintainers can review the
+locking paths directly.
 
-Fixes: cb19d0ef4513 ("ksmbd: apply POSIX mode ACEs in security updates")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
----
- fs/smb/server/smbacl.c | 56 ++++++++++++++++++++++++++++++++++--------
- 1 file changed, 46 insertions(+), 10 deletions(-)
+If your team or program offers a bug bounty or reward for this, I am
+happy to claim it. Just let me know what details you need from me.
 
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 25a7e3c5e66..277bf5a11ac 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
- static int parse_dacl(const struct mnt_idmap *idmap,
- 		      struct ksmbd_sd *sd,
- 		      const struct smb_sid *pownersid,
--		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
-+		      const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
-+		      bool strip_nfs_mode)
- {
- 	int i, ret;
- 	u16 num_aces = 0;
-@@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 		if (ace->type == ACCESS_ALLOWED &&
- 		    ace->sid->num_subauth == 3 &&
- 		    !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
--			fattr->cf_mode =
--				le32_to_cpu(ace->sid->sub_auth[2]);
-+			if (!strip_nfs_mode) {
-+				fattr->cf_mode =
-+					le32_to_cpu(ace->sid->sub_auth[2]);
-+				nfs_mode_found = true;
-+			}
- 			fattr->cf_posix_mode = true;
--			nfs_mode_found = true;
- 		} else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
- 			acl_mode = access_flags_to_mode(fattr,
- 							cpu_to_le32(ace->mask),
-@@ -499,7 +502,34 @@ static int parse_dacl(const struct mnt_idmap *idmap,
- 				((acl_mode & 0700) >> 6) | 0004;
- 		}
- 	}
--	if (fattr->cf_posix_mode) {
-+	/*
-+	 * On non-POSIX creates, strip NFS mode ACEs from sd so
-+	 * ksmbd_sd_encode() does not persist them in security.NTACL.
-+	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-+	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-+	 * clients are left intact.  When stripping removes all ACEs,
-+	 * mark the DACL absent so set_info_sec() skips storing it.
-+	 */
-+	if (strip_nfs_mode && fattr->cf_posix_mode) {
-+		unsigned int j = 0;
-+
-+		for (i = 0; i < sd->num_aces; i++) {
-+			if (sd->aces[i].type == ACCESS_ALLOWED &&
-+			    sd->aces[i].sid->num_subauth == 3 &&
-+			    !compare_sids(sd->aces[i].sid,
-+					  &sid_unix_NFS_mode))
-+				continue;
-+			if (j != i)
-+				sd->aces[j] = sd->aces[i];
-+			j++;
-+		}
-+		sd->num_aces = j;
-+		if (!j) {
-+			fattr->cf_posix_mode = false;
-+			sd->dacl = KSMBD_ACL_ABSENT;
-+		}
-+	}
-+	if (nfs_mode_found) {
- 		ret = 0;
- 		goto out;
- 	}
-@@ -772,7 +802,8 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
- 
- /* Convert CIFS ACL to POSIX form */
- int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
--		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd)
-+		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
-+		   bool strip_nfs_mode)
- {
- 	int rc = 0;
- 	const struct smb_sid *owner_sid_ptr = NULL, *group_sid_ptr = NULL;
-@@ -830,7 +861,8 @@ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
- 	if (pntsd_type & DACL_PROTECTED)
- 		sd->control |= DACL_PROTECTED;
- 
--	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr);
-+	rc = parse_dacl(idmap, sd, owner_sid_ptr, group_sid_ptr, fattr,
-+			strip_nfs_mode);
- 	if (rc)
- 		return rc;
- 
-@@ -1478,7 +1510,8 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 	fattr.cf_gid = INVALID_GID;
- 	fattr.cf_mode = inode->i_mode;
- 
--	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd);
-+	rc = parse_sec_desc(idmap, pntsd, ntsd_len, &fattr, &sd,
-+			    type_check && !posix_open);
- 	if (rc)
- 		goto out;
- 	if (fattr.cf_posix_mode && !dacl_requested) {
-@@ -1486,8 +1519,11 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
- 		fattr.cf_mode = inode->i_mode;
- 	}
- 	if (fattr.cf_posix_mode && !posix_open) {
--		rc = -EOPNOTSUPP;
--		goto out;
-+		if (!type_check) {
-+			rc = -EOPNOTSUPP;
-+			goto out;
-+		}
-+		fattr.cf_posix_mode = false;
- 	}
- 
- 	/*
--- 
-2.53.0
+Best regards,
+Alex Sokolov
+Datanyx Software, Montreal, Quebec, Canada
+Website: https://datanyxsoftware.io
+Email: alex@datanyxsoftware.io
+GitHub: https://github.com/alexandersokolov
+LinkedIn: https://www.linkedin.com/in/alexander-sokolov-a98655114/
 
+--000000000000c76642066339da40
+Content-Type: application/x-patch; 
+	name="linux-ksmbd-async-cancel-lock-uaf.patch"
+Content-Disposition: attachment; 
+	filename="linux-ksmbd-async-cancel-lock-uaf.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <>
+X-Attachment-Id: 
+
+RnJvbSAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBTZWN1cml0eSBBdWRpdCA8YXVkaXRAZXhhbXBsZS5jb20+CkRh
+dGU6IE1vbiwgMjEgRGVjIDIwMjYgMDA6MDA6MDAgKzAwMDAKU3ViamVjdDogW1BBVENIXSBrc21i
+ZDogc2VyaWFsaXplIGFzeW5jIGNhbmNlbF9mbi9jYW5jZWxfYXJndiBsaWZldGltZSB1bmRlciBj
+b25uLT5yZXF1ZXN0X2xvY2sKCldoaWxlIGEgcmVxdWVzdCBpcyBiZWluZyBoYW5kbGVkLCBpdHMg
+a3NtYmRfd29yayByZW1haW5zIGxpbmtlZCBvbgpjb25uLT5yZXF1ZXN0cyB1bnRpbCBrc21iZF9j
+b25uX3RyeV9kZXF1ZXVlX3JlcXVlc3QoKSBydW5zIGFmdGVyIHRoZQpjb21tYW5kIGhhbmRsZXIg
+cmV0dXJucy4gQSBjb25jdXJyZW50IHN5bmNocm9ub3VzIFNNQjJfQ0FOQ0VMICh3aXRob3V0ClNN
+QjJfRkxBR1NfQVNZTkNfQ09NTUFORCkgbWF0Y2hlcyB0aGUgd29yayBvbiBjb25uLT5yZXF1ZXN0
+cyB1bmRlcgpjb25uLT5yZXF1ZXN0X2xvY2sgYW5kIGludm9rZXMgaXRlci0+Y2FuY2VsX2ZuKGl0
+ZXItPmNhbmNlbF9hcmd2KSB3aGlsZQpob2xkaW5nIGNvbm4tPnJlcXVlc3RfbG9jay4KClByZXZp
+b3VzbHk6CjEuIHNldHVwX2FzeW5jX3dvcmsoKSB3cm90ZSB3b3JrLT5hc3luY2hyb25vdXMsIHdv
+cmstPmFzeW5jX2lkLAogICB3b3JrLT5jYW5jZWxfZm4sIGFuZCB3b3JrLT5jYW5jZWxfYXJndiBi
+ZWZvcmUgdGFraW5nCiAgIGNvbm4tPnJlcXVlc3RfbG9jaywgYWxsb3dpbmcgYSBjb25jdXJyZW50
+IHNtYjJfY2FuY2VsKCkgb24KICAgY29ubi0+cmVxdWVzdHMgdG8gb2JzZXJ2ZSBjYW5jZWxfZm4g
+IT0gTlVMTCB3aXRoIGNhbmNlbF9hcmd2ID09IE5VTEwKICAgKE5VTEwgcG9pbnRlciBkZXJlZmVy
+ZW5jZSBpbiBzbWIyX3JlbW92ZV9ibG9ja2VkX2xvY2soKSAvCiAgIHNtYjJfbm90aWZ5X2NhbmNl
+bCgpKSwgb3IgdG8gaW52b2tlIGNhbmNlbF9mbiBvbiB0aGUgLUVTSFVURE9XTgogICBjbGVhbnVw
+IHBhdGggd2hpbGUgdGhlIGNhbGxlciBmcmVlcyBhcmd2L2Zsb2NrIG9yIHVud2luZHMgbm90aWZ5
+X3JlcQogICBvZmYgdGhlIHN0YWNrLgoyLiByZWxlYXNlX2FzeW5jX3dvcmsoKSBkcm9wcGVkIGNv
+bm4tPnJlcXVlc3RfbG9jayBhZnRlciB1bmxpbmtpbmcgb25seQogICBmcm9tIGNvbm4tPmFzeW5j
+X3JlcXVlc3RzLCBhbmQgdGhlbiBjbGVhcmVkIHdvcmstPmNhbmNlbF9mbiBhbmQgZnJlZWQKICAg
+d29yay0+Y2FuY2VsX2FyZ3Ygb3V0c2lkZSBjb25uLT5yZXF1ZXN0X2xvY2sgd2hpbGUgd29yayB3
+YXMgc3RpbGwgb24KICAgY29ubi0+cmVxdWVzdHMuIEEgY29uY3VycmVudCBzeW5jaHJvbm91cyBz
+bWIyX2NhbmNlbCgpIG9uCiAgIGNvbm4tPnJlcXVlc3RzIGNvdWxkIGNsYWltIEtTTUJEX1dPUktf
+QUNUSVZFIC0+IEtTTUJEX1dPUktfQ0FOQ0VMTEVECiAgIGFuZCBpbnZva2UgY2FuY2VsX2ZuKGNh
+bmNlbF9hcmd2KSBjb25jdXJyZW50bHkgd2l0aCBrZnJlZShjYW5jZWxfYXJndiksCiAgIGxvY2tz
+X2ZyZWVfbG9jayhmbG9jaykgaW4gc21iMl9sb2NrKCksIG9yIHN0YWNrIHVud2luZGluZyBvZgog
+ICBub3RpZnlfcmVxIGluIHNtYjJfbm90aWZ5KCkgKHNsYWIgYW5kIGtlcm5lbC1zdGFjayB1c2Ut
+YWZ0ZXItZnJlZSkuCgpQdWJsaXNoIHdvcmstPmFzeW5jaHJvbm91cywgd29yay0+YXN5bmNfaWQs
+IHdvcmstPmNhbmNlbF9hcmd2LCBhbmQKd29yay0+Y2FuY2VsX2ZuIHVuZGVyIGNvbm4tPnJlcXVl
+c3RfbG9jayBvbmx5IHdoZW4gdGhlIGNvbm5lY3Rpb24gaXMgbm90CmV4aXRpbmcvcmVsZWFzaW5n
+LCBhbmQgY2xlYXIgYWxsIGZvdXIgZmllbGRzIHVuZGVyIGNvbm4tPnJlcXVlc3RfbG9jayBpbgpy
+ZWxlYXNlX2FzeW5jX3dvcmsoKSBiZWZvcmUgZnJlZWluZyB0aGUgc2F2ZWQgY2FuY2VsX2FyZ3Yg
+cG9pbnRlciBhbmQKcmVsZWFzaW5nIGFzeW5jX2lkIG91dHNpZGUgdGhlIHNwaW5sb2NrLgoKU2ln
+bmVkLW9mZi1ieTogU2VjdXJpdHkgQXVkaXQgPGF1ZGl0QGV4YW1wbGUuY29tPgotLS0KZGlmZiAt
+LWdpdCBhL2ZzL3NtYi9zZXJ2ZXIvc21iMnBkdS5jIGIvZnMvc21iL3NlcnZlci9zbWIycGR1LmMK
+aW5kZXggYTU2MDFkMTcwLi5kODA3ZmZiY2UgMTAwNjQ0Ci0tLSBhL2ZzL3NtYi9zZXJ2ZXIvc21i
+MnBkdS5jCisrKyBiL2ZzL3NtYi9zZXJ2ZXIvc21iMnBkdS5jCkBAIC0xMTc0LDE0ICsxMTc0LDE5
+IEBAIHNtYjJfZ2V0X25hbWUoY29uc3QgY2hhciAqc3JjLCBjb25zdCBpbnQgbWF4bGVuLCBzdHJ1
+Y3QgbmxzX3RhYmxlICpsb2NhbF9ubHMpCiAJcmV0dXJuIG5hbWU7CiB9CiAKLS8qIExpbmsgYSBm
+dWxseSBpbml0aWFsaXplZCBhc3luYyB3b3JrIGl0ZW0gdW5sZXNzIHRoZSBjb25uZWN0aW9uIGlz
+IGNsb3NpbmcuICovCisvKiBQdWJsaXNoIGFuZCBsaW5rIGFuIGFzeW5jIHdvcmsgaXRlbSB1bmxl
+c3MgdGhlIGNvbm5lY3Rpb24gaXMgY2xvc2luZy4gKi8KIHN0YXRpYyBib29sIGtzbWJkX2Nvbm5f
+bGlua19hc3luY19yZXF1ZXN0KHN0cnVjdCBrc21iZF9jb25uICpjb25uLAotCQkJCQkgIHN0cnVj
+dCBrc21iZF93b3JrICp3b3JrKQorCQkJCQkgIHN0cnVjdCBrc21iZF93b3JrICp3b3JrLCBpbnQg
+aWQsCisJCQkJCSAgdm9pZCAoKmZuKSh2b2lkICoqKSwgdm9pZCAqKmFyZykKIHsKIAlib29sIGxp
+bmtlZCA9IGZhbHNlOwogCiAJc3Bpbl9sb2NrKCZjb25uLT5yZXF1ZXN0X2xvY2spOwogCWlmICgh
+a3NtYmRfY29ubl9leGl0aW5nKGNvbm4pICYmICFrc21iZF9jb25uX3JlbGVhc2luZyhjb25uKSkg
+eworCQl3b3JrLT5hc3luY2hyb25vdXMgPSB0cnVlOworCQl3b3JrLT5hc3luY19pZCA9IGlkOwor
+CQl3b3JrLT5jYW5jZWxfYXJndiA9IGFyZzsKKwkJd29yay0+Y2FuY2VsX2ZuID0gZm47CiAJCWlm
+IChsaXN0X2VtcHR5KCZ3b3JrLT5hc3luY19yZXF1ZXN0X2VudHJ5KSkKIAkJCWxpc3RfYWRkX3Rh
+aWwoJndvcmstPmFzeW5jX3JlcXVlc3RfZW50cnksCiAJCQkJICAgICAgJmNvbm4tPmFzeW5jX3Jl
+cXVlc3RzKTsKQEAgLTEyMDIsMjMgKzEyMDcsMTUgQEAgaW50IHNldHVwX2FzeW5jX3dvcmsoc3Ry
+dWN0IGtzbWJkX3dvcmsgKndvcmssIHZvaWQgKCpmbikodm9pZCAqKiksIHZvaWQgKiphcmcpCiAJ
+CXByX2VycigiRmFpbGVkIHRvIGFsbG9jIGFzeW5jIG1lc3NhZ2UgaWRcbiIpOwogCQlyZXR1cm4g
+aWQ7CiAJfQotCXdvcmstPmFzeW5jaHJvbm91cyA9IHRydWU7Ci0Jd29yay0+YXN5bmNfaWQgPSBp
+ZDsKLQl3b3JrLT5jYW5jZWxfZm4gPSBmbjsKLQl3b3JrLT5jYW5jZWxfYXJndiA9IGFyZzsKIAot
+CWlmICgha3NtYmRfY29ubl9saW5rX2FzeW5jX3JlcXVlc3QoY29ubiwgd29yaykpIHsKLQkJd29y
+ay0+YXN5bmNocm9ub3VzID0gZmFsc2U7Ci0JCXdvcmstPmFzeW5jX2lkID0gMDsKLQkJd29yay0+
+Y2FuY2VsX2ZuID0gTlVMTDsKLQkJd29yay0+Y2FuY2VsX2FyZ3YgPSBOVUxMOworCWlmICgha3Nt
+YmRfY29ubl9saW5rX2FzeW5jX3JlcXVlc3QoY29ubiwgd29yaywgaWQsIGZuLCBhcmcpKSB7CiAJ
+CWtzbWJkX3JlbGVhc2VfaWQoJmNvbm4tPmFzeW5jX2lkYSwgaWQpOwogCQlyZXR1cm4gLUVTSFVU
+RE9XTjsKIAl9CiAKIAlrc21iZF9kZWJ1ZyhTTUIsCiAJCSAgICAiU2VuZCBpbnRlcmltIFJlc3Bv
+bnNlIHRvIGluZm9ybSBhc3luYyByZXF1ZXN0IGlkIDogJWRcbiIsCi0JCSAgICB3b3JrLT5hc3lu
+Y19pZCk7CisJCSAgICBpZCk7CiAKIAlyZXR1cm4gMDsKIH0KQEAgLTEyMjYsMTkgKzEyMjMsMjIg
+QEAgaW50IHNldHVwX2FzeW5jX3dvcmsoc3RydWN0IGtzbWJkX3dvcmsgKndvcmssIHZvaWQgKCpm
+bikodm9pZCAqKiksIHZvaWQgKiphcmcpCiB2b2lkIHJlbGVhc2VfYXN5bmNfd29yayhzdHJ1Y3Qg
+a3NtYmRfd29yayAqd29yaykKIHsKIAlzdHJ1Y3Qga3NtYmRfY29ubiAqY29ubiA9IHdvcmstPmNv
+bm47CisJdm9pZCAqKmNhbmNlbF9hcmd2OworCWludCBhc3luY19pZDsKIAogCXNwaW5fbG9jaygm
+Y29ubi0+cmVxdWVzdF9sb2NrKTsKIAlsaXN0X2RlbF9pbml0KCZ3b3JrLT5hc3luY19yZXF1ZXN0
+X2VudHJ5KTsKLQlzcGluX3VubG9jaygmY29ubi0+cmVxdWVzdF9sb2NrKTsKLQogCXdvcmstPmFz
+eW5jaHJvbm91cyA9IDA7CiAJd29yay0+Y2FuY2VsX2ZuID0gTlVMTDsKLQlrZnJlZSh3b3JrLT5j
+YW5jZWxfYXJndik7CisJY2FuY2VsX2FyZ3YgPSB3b3JrLT5jYW5jZWxfYXJndjsKIAl3b3JrLT5j
+YW5jZWxfYXJndiA9IE5VTEw7Ci0JaWYgKHdvcmstPmFzeW5jX2lkKSB7Ci0JCWtzbWJkX3JlbGVh
+c2VfaWQoJmNvbm4tPmFzeW5jX2lkYSwgd29yay0+YXN5bmNfaWQpOwotCQl3b3JrLT5hc3luY19p
+ZCA9IDA7Ci0JfQorCWFzeW5jX2lkID0gd29yay0+YXN5bmNfaWQ7CisJd29yay0+YXN5bmNfaWQg
+PSAwOworCXNwaW5fdW5sb2NrKCZjb25uLT5yZXF1ZXN0X2xvY2spOworCisJa2ZyZWUoY2FuY2Vs
+X2FyZ3YpOworCWlmIChhc3luY19pZCkKKwkJa3NtYmRfcmVsZWFzZV9pZCgmY29ubi0+YXN5bmNf
+aWRhLCBhc3luY19pZCk7CiB9CiAKIHN0YXRpYyBpbnQgc21iMl9zZW5kX2ludGVyaW1fd29yayhz
+dHJ1Y3Qga3NtYmRfd29yayAqaW5fd29yaywK
+--000000000000c76642066339da40
+Content-Type: application/x-patch; 
+	name="linux-ksmbd-lock-close-cancel-hang.patch"
+Content-Disposition: attachment; 
+	filename="linux-ksmbd-lock-close-cancel-hang.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <>
+X-Attachment-Id: 
+
+RnJvbSAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBTZWN1cml0eSBBdWRpdCA8YXVkaXRAZXhhbXBsZS5jb20+CkRh
+dGU6IE1vbiwgMjEgRGVjIDIwMjYgMDA6MDA6MDAgKzAwMDAKU3ViamVjdDogW1BBVENIXSBrc21i
+ZDogZ3VhcmQgc21iMl9sb2NrIGJsb2NrZWRfd29ya3MgcmVnaXN0cmF0aW9uIGFnYWluc3QgY2xv
+c2UgYW5kIHByZS13YWl0IGNhbmNlbAoKVW5saWtlIHNtYjJfbm90aWZ5KCkgYW5kIHNtYjJfdmly
+dHVhbF9sb2NrX3dhaXQoKSwgdGhlIGJsb2NraW5nIFBPU0lYCmxvY2sgcGF0aCBpbiBzbWIyX2xv
+Y2soKSBhZGRzIHdvcmstPmZwX2VudHJ5IHRvIGZwLT5ibG9ja2VkX3dvcmtzCndpdGhvdXQgaG9s
+ZGluZyB3b3JrLT5zZXNzLT5maWxlX3RhYmxlLmxvY2ssIHdpdGhvdXQgdmVyaWZ5aW5nCmZwLT5m
+X3N0YXRlID09IEZQX0lOSVRFRCwgYW5kIHdpdGhvdXQgY2hlY2tpbmcgd2hldGhlciB3b3JrLT5z
+dGF0ZSBoYXMKYWxyZWFkeSB0cmFuc2l0aW9uZWQgb3V0IG9mIEtTTUJEX1dPUktfQUNUSVZFIGJl
+Zm9yZSBlbnRlcmluZyB0aGUKdW5pbnRlcnJ1cHRpYmxlIGtzbWJkX3Zmc19wb3NpeF9sb2NrX3dh
+aXQoZmxvY2spLgoKVGhpcyBjcmVhdGVzIHR3byBwZXJtYW5lbnQgdW5pbnRlcnJ1cHRpYmxlLXNs
+ZWVwIGhhbmcgcGF0aHM6CjEuIEEgY29uY3VycmVudCBrc21iZF9jbG9zZV9mZCgpIGNhbiBydW4g
+c2V0X2Nsb3NlX3N0YXRlX2Jsb2NrZWRfd29ya3MoKQogICBhbmQgbWFyayBmcC0+Zl9zdGF0ZSA9
+IEZQX0NMT1NFRCBiZWZvcmUgc21iMl9sb2NrKCkgYWRkcyB3b3JrIHRvCiAgIGZwLT5ibG9ja2Vk
+X3dvcmtzLCBsZWF2aW5nIHNtYjJfbG9jaygpIHN0dWNrIGluIHVuaW50ZXJydXB0aWJsZQogICB3
+YWl0X2V2ZW50KCkgd2hpbGUgcGlubmluZyBmcCwgc2VzcywgdGNvbiwgYW5kIGNvbm4uCjIuIEEg
+c3luY2hyb25vdXMgU01CMl9DQU5DRUwgYXJyaXZpbmcgYmVmb3JlIHNldHVwX2FzeW5jX3dvcmso
+KSAob3IKICAgYmV0d2VlbiByZXRyeSBpdGVyYXRpb25zKSB0cmFuc2l0aW9ucyB3b3JrLT5zdGF0
+ZSB0bwogICBLU01CRF9XT1JLX0NBTkNFTExFRCB3aXRoIGNhbmNlbF9mbiA9PSBOVUxMOyBzbWIy
+X2xvY2soKSB0aGVuCiAgIHJlZ2lzdGVycyBjYW5jZWxfZm4gYW5kIHNsZWVwcyBpbiB1bmludGVy
+cnVwdGlibGUKICAga3NtYmRfdmZzX3Bvc2l4X2xvY2tfd2FpdChmbG9jaykgZXZlbiB0aG91Z2gg
+bmVpdGhlciBzdWJzZXF1ZW50CiAgIFNNQjJfQ0FOQ0VMIG5vciBTTUIyX0NMT1NFIG5vciBjb25u
+ZWN0aW9uIGRpc2Nvbm5lY3Qgd2lsbCBpbnZva2UKICAgY2FuY2VsX2ZuIG9uY2Ugd29yay0+c3Rh
+dGUgIT0gS1NNQkRfV09SS19BQ1RJVkUuCgpIb2xkIHdvcmstPnNlc3MtPmZpbGVfdGFibGUubG9j
+ayBhY3Jvc3MgdGhlIGZwLT5mX3N0YXRlIGFuZCB3b3JrLT5zdGF0ZQpjaGVja3MgYW5kIGZwLT5i
+bG9ja2VkX3dvcmtzIGluc2VydGlvbiwgdXNlIGxpc3RfZGVsX2luaXQoKSBvbiByZW1vdmFsLAph
+bmQgZW5zdXJlIGZsb2NrIGlzIHVuYmxvY2tlZCBiZWZvcmUgYmVpbmcgZnJlZWQgb24gY2FuY2Vs
+bGVkL2Nsb3NlZC9lcnJvcgpleGl0cy4gQWxzbyBmaXggdHdvIHNpYmxpbmcgc3RhdGUtbWFjaGlu
+ZSBpc3N1ZXMgaW4gdGhlIHNhbWUgYmxvY2tlZC13b3JrCmZhbWlseToKLSBJbiBzbWIyX3ZpcnR1
+YWxfbG9ja193YWl0KCksIHNlbmQgdGhlIFNUQVRVU19DQU5DRUxMRUQgaW50ZXJpbSByZXNwb25z
+ZQogIGJlZm9yZSByZWxlYXNlX2FzeW5jX3dvcmsoKSBjbGVhcnMgd29yay0+YXN5bmNfaWQuCi0g
+SW4gc21iMl9ub3RpZnkoKSwgdXNlIGNtcHhjaGcoKSBvbiBzaWduYWwgd2FrZXVwIHNvIGl0IGNh
+bm5vdCBvdmVyd3JpdGUKICBhIGNvbmN1cnJlbnQgS1NNQkRfV09SS19DTE9TRUQgdHJhbnNpdGlv
+bi4KClNpZ25lZC1vZmYtYnk6IFNlY3VyaXR5IEF1ZGl0IDxhdWRpdEBleGFtcGxlLmNvbT4KLS0t
+CmRpZmYgLS1naXQgYS9mcy9zbWIvc2VydmVyL3NtYjJwZHUuYyBiL2ZzL3NtYi9zZXJ2ZXIvc21i
+MnBkdS5jCmluZGV4IGE1NjAxZDE3MC4uNzJjMTVkM2ViIDEwMDY0NAotLS0gYS9mcy9zbWIvc2Vy
+dmVyL3NtYjJwZHUuYworKysgYi9mcy9zbWIvc2VydmVyL3NtYjJwZHUuYwpAQCAtMTA3ODcsMjQg
+KzEwNzg3LDI2IEBAIHN0YXRpYyBpbnQgc21iMl92aXJ0dWFsX2xvY2tfd2FpdChzdHJ1Y3Qga3Nt
+YmRfd29yayAqd29yaywKIAl9CiAKIAlpZiAoYXN5bmMpIHsKLQkJYm9vbCBjYW5jZWxsZWQ7CisJ
+CWludCBzdGF0ZTsKIAogCQlzcGluX2xvY2soJmZwLT5mX2xvY2spOwogCQlsaXN0X2RlbF9pbml0
+KCZ3b3JrLT5mcF9lbnRyeSk7Ci0JCWNhbmNlbGxlZCA9IFJFQURfT05DRSh3b3JrLT5zdGF0ZSkg
+IT0gS1NNQkRfV09SS19BQ1RJVkU7CisJCXN0YXRlID0gUkVBRF9PTkNFKHdvcmstPnN0YXRlKTsK
+IAkJc3Bpbl91bmxvY2soJmZwLT5mX2xvY2spOwotCQlyZWxlYXNlX2FzeW5jX3dvcmsod29yayk7
+Ci0JCWlmIChjYW5jZWxsZWQpIHsKKwkJaWYgKHN0YXRlICE9IEtTTUJEX1dPUktfQUNUSVZFKSB7
+CiAJCQlrc21iZF9maWxlX2xvY2tfcmVtb3ZlKHNtYl9sb2NrKTsKLQkJCWlmICh3b3JrLT5zdGF0
+ZSA9PSBLU01CRF9XT1JLX0NBTkNFTExFRCkgeworCQkJaWYgKHN0YXRlID09IEtTTUJEX1dPUktf
+Q0FOQ0VMTEVEKSB7CiAJCQkJcnNwLT5oZHIuU3RhdHVzID0gU1RBVFVTX0NBTkNFTExFRDsKIAkJ
+CQlzbWIyX3NlbmRfaW50ZXJpbV9yZXNwKHdvcmssIFNUQVRVU19DQU5DRUxMRUQpOwogCQkJCXdv
+cmstPnNlbmRfbm9fcmVzcG9uc2UgPSAxOworCQkJCXJlbGVhc2VfYXN5bmNfd29yayh3b3JrKTsK
+IAkJCQlyZXR1cm4gLUVDQU5DRUxFRDsKIAkJCX0KKwkJCXJlbGVhc2VfYXN5bmNfd29yayh3b3Jr
+KTsKIAkJCXJzcC0+aGRyLlN0YXR1cyA9IFNUQVRVU19SQU5HRV9OT1RfTE9DS0VEOwogCQkJcmV0
+dXJuIC1FSU87CiAJCX0KKwkJcmVsZWFzZV9hc3luY193b3JrKHdvcmspOwogCX0KIAogCXJldHVy
+biByZXQ7CkBAIC0xMTEwMywyOSArMTExMDUsNjYgQEAgaW50IHNtYjJfbG9jayhzdHJ1Y3Qga3Nt
+YmRfd29yayAqd29yaykKIAkJCQkJa2ZyZWUoc21iX2xvY2spOwogCQkJCQlnb3RvIG91dDsKIAkJ
+CQl9Ci0JCQkJaWYgKCFzbWJfbG9jay0+dmlydHVhbF9sb2NrKQotCQkJCQlsaXN0X2FkZCgmc21i
+X2xvY2stPmxsaXN0LCAmcm9sbGJhY2tfbGlzdCk7CisJCQkJcmVhZF9sb2NrKCZ3b3JrLT5zZXNz
+LT5maWxlX3RhYmxlLmxvY2spOworCQkJCWlmIChmcC0+Zl9zdGF0ZSAhPSBGUF9JTklURUQpIHsK
+KwkJCQkJcmVhZF91bmxvY2soJndvcmstPnNlc3MtPmZpbGVfdGFibGUubG9jayk7CisJCQkJCXJl
+bGVhc2VfYXN5bmNfd29yayh3b3JrKTsKKwkJCQkJa3NtYmRfdmZzX3Bvc2l4X2xvY2tfdW5ibG9j
+ayhmbG9jayk7CisJCQkJCWxvY2tzX3dha2VfdXAoZmxvY2spOworCQkJCQlyc3AtPmhkci5TdGF0
+dXMgPSBTVEFUVVNfUkFOR0VfTk9UX0xPQ0tFRDsKKwkJCQkJZXJyID0gLUVOT0VOVDsKKwkJCQkJ
+aWYgKCFzbWJfbG9jay0+dmlydHVhbF9sb2NrKSB7CisJCQkJCQlsb2Nrc19mcmVlX2xvY2soZmxv
+Y2spOworCQkJCQkJa2ZyZWUoc21iX2xvY2spOworCQkJCQl9CisJCQkJCWdvdG8gb3V0OworCQkJ
+CX0KIAkJCQlzcGluX2xvY2soJmZwLT5mX2xvY2spOworCQkJCWlmIChSRUFEX09OQ0Uod29yay0+
+c3RhdGUpICE9IEtTTUJEX1dPUktfQUNUSVZFKSB7CisJCQkJCWludCBzdGF0ZSA9IFJFQURfT05D
+RSh3b3JrLT5zdGF0ZSk7CisKKwkJCQkJc3Bpbl91bmxvY2soJmZwLT5mX2xvY2spOworCQkJCQly
+ZWFkX3VubG9jaygmd29yay0+c2Vzcy0+ZmlsZV90YWJsZS5sb2NrKTsKKwkJCQkJcmVsZWFzZV9h
+c3luY193b3JrKHdvcmspOworCQkJCQlrc21iZF92ZnNfcG9zaXhfbG9ja191bmJsb2NrKGZsb2Nr
+KTsKKwkJCQkJbG9ja3Nfd2FrZV91cChmbG9jayk7CisJCQkJCWlmIChzdGF0ZSA9PSBLU01CRF9X
+T1JLX0NBTkNFTExFRCkgeworCQkJCQkJcnNwLT5oZHIuU3RhdHVzID0gU1RBVFVTX0NBTkNFTExF
+RDsKKwkJCQkJCWVyciA9IC1FQ0FOQ0VMRUQ7CisJCQkJCX0gZWxzZSB7CisJCQkJCQlyc3AtPmhk
+ci5TdGF0dXMgPSBTVEFUVVNfUkFOR0VfTk9UX0xPQ0tFRDsKKwkJCQkJCWVyciA9IC1FSU87CisJ
+CQkJCX0KKwkJCQkJaWYgKCFzbWJfbG9jay0+dmlydHVhbF9sb2NrKSB7CisJCQkJCQlsb2Nrc19m
+cmVlX2xvY2soZmxvY2spOworCQkJCQkJa2ZyZWUoc21iX2xvY2spOworCQkJCQl9CisJCQkJCWdv
+dG8gb3V0OworCQkJCX0KIAkJCQlsaXN0X2FkZCgmd29yay0+ZnBfZW50cnksICZmcC0+YmxvY2tl
+ZF93b3Jrcyk7CiAJCQkJc3Bpbl91bmxvY2soJmZwLT5mX2xvY2spOworCQkJCXJlYWRfdW5sb2Nr
+KCZ3b3JrLT5zZXNzLT5maWxlX3RhYmxlLmxvY2spOworCQkJCWlmICghc21iX2xvY2stPnZpcnR1
+YWxfbG9jaykKKwkJCQkJbGlzdF9hZGQoJnNtYl9sb2NrLT5sbGlzdCwgJnJvbGxiYWNrX2xpc3Qp
+OwogCiAJCQkJc21iMl9zZW5kX2ludGVyaW1fcmVzcCh3b3JrLCBTVEFUVVNfUEVORElORyk7CiAK
+IAkJCQlrc21iZF92ZnNfcG9zaXhfbG9ja193YWl0KGZsb2NrKTsKIAogCQkJCXNwaW5fbG9jaygm
+ZnAtPmZfbG9jayk7Ci0JCQkJbGlzdF9kZWwoJndvcmstPmZwX2VudHJ5KTsKKwkJCQlsaXN0X2Rl
+bF9pbml0KCZ3b3JrLT5mcF9lbnRyeSk7CiAJCQkJc3Bpbl91bmxvY2soJmZwLT5mX2xvY2spOwog
+CiAJCQkJaWYgKCFzbWJfbG9jay0+dmlydHVhbF9sb2NrKQogCQkJCQlsaXN0X2RlbCgmc21iX2xv
+Y2stPmxsaXN0KTsKIAotCQkJCWlmICh3b3JrLT5zdGF0ZSA9PSBLU01CRF9XT1JLX0NBTkNFTExF
+RCkgeworCQkJCWlmIChSRUFEX09OQ0Uod29yay0+c3RhdGUpID09IEtTTUJEX1dPUktfQ0FOQ0VM
+TEVEKSB7CiAJCQkJCXJzcC0+aGRyLlN0YXR1cyA9IFNUQVRVU19DQU5DRUxMRUQ7CiAJCQkJCXNt
+YjJfc2VuZF9pbnRlcmltX3Jlc3Aod29yaywKIAkJCQkJCQlTVEFUVVNfQ0FOQ0VMTEVEKTsKIAkJ
+CQkJcmVsZWFzZV9hc3luY193b3JrKHdvcmspOwogCQkJCQl3b3JrLT5zZW5kX25vX3Jlc3BvbnNl
+ID0gMTsKKwkJCQkJa3NtYmRfdmZzX3Bvc2l4X2xvY2tfdW5ibG9jayhmbG9jayk7CiAJCQkJCWlm
+ICghc21iX2xvY2stPnZpcnR1YWxfbG9jaykgewogCQkJCQkJa2ZyZWUoc21iX2xvY2spOwogCQkJ
+CQkJbG9ja3NfZnJlZV9sb2NrKGZsb2NrKTsKQEAgLTExMTM1LDExICsxMTE3NCwxMiBAQCBpbnQg
+c21iMl9sb2NrKHN0cnVjdCBrc21iZF93b3JrICp3b3JrKQogCiAJCQkJcmVsZWFzZV9hc3luY193
+b3JrKHdvcmspOwogCi0JCQkJaWYgKHdvcmstPnN0YXRlID09IEtTTUJEX1dPUktfQUNUSVZFKQor
+CQkJCWlmIChSRUFEX09OQ0Uod29yay0+c3RhdGUpID09IEtTTUJEX1dPUktfQUNUSVZFKQogCQkJ
+CQlnb3RvIHJldHJ5OwogCi0JCQkJcnNwLT5oZHIuU3RhdHVzID0KLQkJCQkJU1RBVFVTX1JBTkdF
+X05PVF9MT0NLRUQ7CisJCQkJcnNwLT5oZHIuU3RhdHVzID0gUkVBRF9PTkNFKHdvcmstPnN0YXRl
+KSA9PSBLU01CRF9XT1JLX0NBTkNFTExFRCA/CisJCQkJCVNUQVRVU19DQU5DRUxMRUQgOiBTVEFU
+VVNfUkFOR0VfTk9UX0xPQ0tFRDsKKwkJCQlrc21iZF92ZnNfcG9zaXhfbG9ja191bmJsb2NrKGZs
+b2NrKTsKIAkJCQlpZiAoIXNtYl9sb2NrLT52aXJ0dWFsX2xvY2spIHsKIAkJCQkJbG9ja3NfZnJl
+ZV9sb2NrKGZsb2NrKTsKIAkJCQkJa2ZyZWUoc21iX2xvY2spOwpAQCAtMTExNTMsNiArMTExOTMs
+NyBAQCBpbnQgc21iMl9sb2NrKHN0cnVjdCBrc21iZF93b3JrICp3b3JrKQogCQkJCWtzbWJkX2Rl
+YnVnKFNNQiwgInN1Y2Nlc3NmdWwgaW4gdGFraW5nIGxvY2tcbiIpOwogCQkJfSBlbHNlIHsKIAkJ
+CQllcnIgPSByYzsKKwkJCQlrc21iZF92ZnNfcG9zaXhfbG9ja191bmJsb2NrKGZsb2NrKTsKIAkJ
+CQlpZiAoIXNtYl9sb2NrLT52aXJ0dWFsX2xvY2spIHsKIAkJCQkJbG9ja3NfZnJlZV9sb2NrKGZs
+b2NrKTsKIAkJCQkJa2ZyZWUoc21iX2xvY2spOwpAQCAtMTI4MjksMTQgKzEyODcwLDE0IEBAIGlu
+dCBzbWIyX25vdGlmeShzdHJ1Y3Qga3NtYmRfd29yayAqd29yaykKIAkJICogbm90aWZpY2F0aW9u
+IGJhY2tlbmQgeWV0IHRvIHJlcG9ydCBhbnl0aGluZyBlbHNlIGFnYWluc3QsCiAJCSAqIHNvIHRy
+ZWF0IHRoaXMgdGhlIHNhbWUgYXMgYSBjbGllbnQtc2lkZSBjYW5jZWwuCiAJCSAqLwotCQlXUklU
+RV9PTkNFKHdvcmstPnN0YXRlLCBLU01CRF9XT1JLX0NBTkNFTExFRCk7CisJCWNtcHhjaGcoJndv
+cmstPnN0YXRlLCBLU01CRF9XT1JLX0FDVElWRSwgS1NNQkRfV09SS19DQU5DRUxMRUQpOwogCX0K
+IAogCXNwaW5fbG9jaygmZnAtPmZfbG9jayk7CiAJbGlzdF9kZWxfaW5pdCgmd29yay0+ZnBfZW50
+cnkpOwogCXNwaW5fdW5sb2NrKCZmcC0+Zl9sb2NrKTsKIAotCXJzcC0+aGRyLlN0YXR1cyA9IHdv
+cmstPnN0YXRlID09IEtTTUJEX1dPUktfQ0xPU0VEID8KKwlyc3AtPmhkci5TdGF0dXMgPSBSRUFE
+X09OQ0Uod29yay0+c3RhdGUpID09IEtTTUJEX1dPUktfQ0xPU0VEID8KIAkJCSAgU1RBVFVTX05P
+VElGWV9DTEVBTlVQIDogU1RBVFVTX0NBTkNFTExFRDsKIAlzbWIyX3NlbmRfaW50ZXJpbV9yZXNw
+KHdvcmssIHJzcC0+aGRyLlN0YXR1cyk7CiAJd29yay0+c2VuZF9ub19yZXNwb25zZSA9IDE7Cg==
+--000000000000c76642066339da40--
