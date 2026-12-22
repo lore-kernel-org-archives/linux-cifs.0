@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946339;
-	b=yQ5PKyIgKxtRV+19pPZkPaK8L/1GQhdWx6oV6+60wlIHdNhJvgph/OprlAuxpHKuvIsC
-	 f/jAKDGC6Wrlzg8t7A/2xETkANqdVqxNEi37vprQToKgtER70confxY1tHEIkPHU5ufC/
-	 XkoIvxSdXV4/pGxXf6fkQrszN6Iduq2F+9+tCfwUUf5NxhF4bDl3/bMaMHYIugLkWlZKU
-	 G4yflrPNu0bH/Qlc0t5oXfeZoGOnXr1dEs1beUlyN6KuVNTb5jeKc64B1/IoKJzyl5wHs
-	 U+xWaS6P3n8pZMU5ot9f/dgat5JI3NncTA5aqNbJuzrdoNIZM/xcqDAQDyQepkxjuxw==
+	t=1797946402;
+	b=BSfdp0ExYNmM7YM83EYk6c+tdH8RxMkbD1cJSkwgVtk9kncAPU+xsBPWNEx03x2pMU3o
+	 IRsCfK15vJAQ6Pzl2ALt1oAueTw1stlMVm2myNOQBYYUJXbImq1oFtz/rof/tsCM4YIXh
+	 LYshLEur7xyjbGTIWZQOzbypTG5SEZkAqxO4QmyOFG5HfIwawvwvV2LIXSNNG127BoQCq
+	 mYebZYtqlCBzrbff+uPDz/RfUf3xBDo+sqr59GNtEptB6FF5Rg8Qflwsh58R0HYkQZRmd
+	 1MLxN1WPBMAgqihfClUOnN91C8C/2WLSYzmonUiAodwYHDGVbAONJ8/CHBX85TWWETw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946339;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=NKBn238VYKh2nsj7h/oPfF7r9dpjw0W3NO8wta8dEVg=;
-	b=2qqFytuSdHIVUqlwhhavatcs/HGBThD0Ov6ImtpR/4ggf1haSxyBzAmU4AVRCeTZtSxC
-	 ANgAPIXwYPpNjWiKJHGRnBfV3B9LAnxOdBTq8Dx7S4PwKus7QtRa5a84UDIc+7MoZ+dQA
-	 18rWmBwxlemyTIQEXtY96tFCDsLRdek304akntEExNnKS7HqLEr4X/UF2nlinbBdzflzD
-	 RtVj7R46rUq5xx74iczREp2wAoPzc60r8kuHIPDXy2xaaEF6ngXJrzPPRuWKypsPcQZYV
-	 Iin1b9vKE3lOuwAah0pw4QA+QO/4Znw981wTC73470JV/qVXHn3ptbY51zgqFMFbNUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946402;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VvIMOnpUM3VxGXFmEl9wDDOzXs67ax1iGMDA0NwpeZA=;
+	b=fMk+XZ1REIKMP/omfnJLE32ZCe6AqKWxAiziXxANItSql0Y16MBQ9mxOc6urX7aPzD/u
+	 3JGaLOd1EBwNFcAs6wXFQW20KO2or+6j6uQG19+tAqKMlcdrWwkTeeHoPQnoN+K/1upH4
+	 wiq3QmnQ0kAg+gT6JlWbX75Iok0oSazHgu4N3Bay13WTMbtiwpObO1AjdlwuAzWT+aCDZ
+	 Qy+cohWsHooYxFNtOwx9Sb5Ryz0/6UKdmV4S8GVrcNTulP8Qe70FlzRHeidLcS/8I1P2g
+	 A1J1PTP5iezrf2tzwvUQ59YTV7f4xaQ+o4jD3YVCKrfLJca4vQu3ZHIkVczGp6BW3YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef8nDKnz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNxajZVj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288B6606A31A
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 13:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3865D606A31A
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 13:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef8nDKnz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F367C1F000DD
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 13:32:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNxajZVj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD901F000D9;
+	Tue, 22 Dec 2026 13:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946339;
-	bh=NKBn238VYKh2nsj7h/oPfF7r9dpjw0W3NO8wta8dEVg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ef8nDKnz5IIThfulLXiwrrFVAHfqFHzdcP2Ok01n6w6U6XlxpMb4XdLS6OQKs8dV0
-	 /NtDnLp6HTkqRBbrLjRABXUlKQ2QWCG8QBP8p8JrcccAgXK+34rO/5m1uOK9021tRA
-	 /NVKdIaiOh0z5N4CFs8V88F9gC8A8aOoOcTZ+/zsCzLHILqbNYRf26E4r51ysW/OIe
-	 Rvl/zTGC3pnmx9XjdegcHaZwR+qsblaRFST8vEGxcMJ4tVkgKC7Cg2UHExZbLSMwgM
-	 2MEy3KzELk/jLC83FfbNPWze2TMORuiyKy779DGAM+txphu7KfgiFpdSAqctFpFXj2
-	 lCrA0vFTNTH7Q==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c599d98db65so108856466b.1
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 05:32:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEYMzefK8KOrzsoInAPfCKjqYIsJUCm34ylhrD4BU4dyvGNDImpDJ9zB+7H0QKthgdh4k1MmoYowrB/@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKxzpaZ/WziHZMTL2lPB5EqLBPKodecVLZQ4vo5B4qMJhPhMZs
-	w1MNBZ9Yr2a/P7dXr6E7lNGQASgLYOX1bTkQbY1TL6UfhjeaokN0g2mZMSH+eOfigNouCMB+1w4
-	4s9v3qHGEOKeGRgnvxZy7FpynpolXR40=
-X-Received: by 2002:a17:906:99c3:b0:c55:cb9a:e7bd with SMTP id
- a640c23a62f3a-c59ea812d4bmr150997166b.21.1797946337586; Tue, 22 Dec 2026
- 05:32:17 -0800 (PST)
+	s=k20260515; t=1797946401;
+	bh=VvIMOnpUM3VxGXFmEl9wDDOzXs67ax1iGMDA0NwpeZA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HNxajZVjmYri6SYapV5vpeBzOd/t1pJfiYEQ8MvBFbFSvxTco4tbvuKUFrNRX2fuB
+	 B9/BonuNoKyZNkditA8kqY7zsd6sCE6P9deVESC33su4AmhecI6U1TS0LLXuEfSgBC
+	 fSnGWQdVir6oZimKlkwxwMAlRe3Wj/IHeVAYNyH9cs/BkfBJmy7iLddflA29TuwNlo
+	 CQkjNV32ZjJVAK7fonhq7NyX/Jo0PGOSAInF453zDBGPMv1hAC/aJ680Wz5iU4UrUq
+	 SfQaIDakYHosQY4MjMYg2YTZ3QYpiZ0R0qFH11gIbOVpnWjvqBIIA7rs8UehmosADD
+	 cN3eXOUa+phzw==
+Message-ID: <sashiko-outbox-284397@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 1/2] ksmbd: count group ACEs in DACL order for
+ MAXIMUM_ALLOWED
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hasan Flayyih Abdullah" <fleyah33x@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261222131647.1441-1-fleyah33x@gmail.com>
+References: <20261222131647.1441-1-fleyah33x@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,99 +60,191 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221051409.1009-1-sid753855@gmail.com> <20261222043850.2458-1-sid753855@gmail.com>
- <20261222043850.2458-2-sid753855@gmail.com>
-In-Reply-To: <20261222043850.2458-2-sid753855@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 22 Dec 2026 22:32:04 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8FOJaw_c6RfYSto444Uj1VXUQ=46TFzM5-iHQn3+iYqQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p37RiasP-xky6gRJGF_ng1eK_52FK8z1uX-C43Iyp6Zu90TVxvlTicwKw
-Message-ID: <CAKYAXd8FOJaw_c6RfYSto444Uj1VXUQ=46TFzM5-iHQn3+iYqQ@mail.gmail.com>
-Subject: Re: [PATCH v8 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to
- block SUID injection
-To: Hyeonwoo So <sid753855@gmail.com>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 22 Dec 2026 13:33:21 +0000
 
-> @@ -385,7 +385,8 @@ static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
->  static int parse_dacl(const struct mnt_idmap *idmap,
->                       struct ksmbd_sd *sd,
->                       const struct smb_sid *pownersid,
-> -                     const struct smb_sid *pgrpsid, struct smb_fattr *fattr)
-> +                     const struct smb_sid *pgrpsid, struct smb_fattr *fattr,
-> +                     bool posix_open)
->  {
->         int i, ret;
->         u16 num_aces = 0;
-> @@ -431,10 +432,12 @@ static int parse_dacl(const struct mnt_idmap *idmap,
->                 if (ace->type == ACCESS_ALLOWED &&
->                     ace->sid->num_subauth == 3 &&
->                     !(compare_sids(ace->sid, &sid_unix_NFS_mode))) {
-I'm fine with keeping this check for modefromsid compatibility.
-However, sid_to_id() maps the owner and group SIDs. The client reads
-the mode in parse_dacl(), which checks num_subauth >= 3 regardless of
-ACE type.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ksmbd: smb_check_perm_dacl() leaves raw generic bits in
+  access_bits
+- [Medium] ksmbd: smb2_open() fails to enforce VFS write on
+  MAXIMUM_ALLOWED overwrites
+- [Medium] ksmbd: smb2_limit_max_access() fails opens on split POSIX ACL
+  group entries
+--
 
-> -                       fattr->cf_mode =
-> -                               le32_to_cpu(ace->sid->sub_auth[2]);
-> +                       if (posix_open) {
-> +                               fattr->cf_mode =
-> +                                       le32_to_cpu(ace->sid->sub_auth[2]);
-> +                               nfs_mode_found = true;
-> +                       }
->                         fattr->cf_posix_mode = true;
-> -                       nfs_mode_found = true;
-I agree that the order of the checks in set_info_sec() hasn't changed.
-But on a non-POSIX SET_INFO, parse_dacl() used to skip building POSIX
-ACLs once it saw a mode ACE. Now it can build them from the remaining
-ACEs even if the client only requested OWNER_SECINFO. When
-DACL_SECINFO is clear, set_info_sec() resets cf_posix_mode and
-cf_mode, but leaves cf_acls and cf_dacls intact. It can still install
-those ACLs.
+commit a9e15c74c58ab8ddd5bc4d0349568893655adeda
+Author: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
 
->                 } else if (pownersid && smb_sid_equal(ace->sid, pownersid)) {
->                         acl_mode = access_flags_to_mode(fattr,
->                                                         cpu_to_le32(ace->mask),
-> @@ -499,7 +502,31 @@ static int parse_dacl(const struct mnt_idmap *idmap,
->                                 ((acl_mode & 0700) >> 6) | 0004;
->                 }
->         }
-> -       if (fattr->cf_posix_mode) {
-> +       /*
-> +        * On non-POSIX creates, strip NFS mode ACEs from sd so
-> +        * ksmbd_sd_encode() does not persist them in security.NTACL.
-> +        * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-> +        * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-> +        * clients are left intact.
-> +        */
-> +       if (!posix_open && fattr->cf_posix_mode) {
-This also changes the SD that SET_INFO can write back to
-security.NTACL. Could you pass a strip_nfs_mode flag down from
-set_info_sec() and set it only for type_check && !posix_open? Using it
-in both places would limit the change to non-POSIX CREATE.
+ksmbd: count group ACEs in DACL order for MAXIMUM_ALLOWED
 
-> +               unsigned int j = 0;
+This patch counts Unix group allow and deny ACEs in DACL order for
+MAXIMUM_ALLOWED requests in smb_check_perm_dacl(), and adds
+smb2_limit_max_access() in smb2_open() to trim unrequested rights that
+the VFS refuses.
+
+> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+> index 7539955cc294c..1803d3282326c 100644
+> --- a/fs/smb/server/smb2pdu.c
+> +++ b/fs/smb/server/smb2pdu.c
+> @@ -3466,6 +3466,108 @@ static int smb2_create_open_flags(bool file_prese=
+nt, __le32 access,
+
+[ ... ]
+
+> +	if (extra & FILE_WRITE_DESIRE_ACCESS_LE) {
+> +		if (inode_permission(idmap, inode, MAY_OPEN | MAY_WRITE))
+> +			access &=3D ~FILE_WRITE_DESIRE_ACCESS_LE | asked;
+> +		else
+> +			ok |=3D MAY_WRITE;
+> +	}
+
+[ ... ]
+
+> +	if (access & ~basic) {
+> +		smb2_create_open_flags(true, access, FILE_OPEN_LE, &may,
+> +				       coptions, inode->i_mode);
+> +		/*
+> +		 * Two POSIX ACL entries can allow read and write separately
+> +		 * but not together.
+> +		 */
+> +		if (!is_power_of_2(may & ~MAY_OPEN) || !(may & ok)) {
+> +			rc =3D inode_permission(idmap, inode, may);
+> +			if (rc)
+> +				return rc;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this final inode_permission() check fail legitimate MAXIMUM_ALLOWED
+opens when split POSIX ACL group entries allow read and write separately?
+
+Consider a file where one of the caller's groups has r-- and another has
+-w- in the POSIX ACL (mask rw-), and the DACL grants Everyone
+FILE_READ_DATA and the second group FILE_WRITE_DATA.  Because the
+separate MAY_WRITE and MAY_READ checks above both succeed, neither
+unrequested right is stripped from access, so the combined
+MAY_READ | MAY_WRITE check here fails with -EACCES.
+
+Before this patch, the open ignored the group write ACE and succeeded
+read-only.  When the combined check fails, dropping an unrequested right
+from extra instead of returning immediately would let the open proceed.
+
+[ ... ]
+
+> @@ -5261,12 +5365,38 @@ int smb2_open(struct ksmbd_work *work)
+>  		if (rc)
+>  			goto err_out;
+> =20
+> +		/* Limit the result to what the VFS allows or was requested */
+> +		if (req->DesiredAccess & FILE_MAXIMAL_ACCESS_LE &&
+> +		    !(daccess & FILE_MAXIMAL_ACCESS_LE)) {
+> +			__le32 asked;
 > +
-> +               for (i = 0; i < sd->num_aces; i++) {
-> +                       if (sd->aces[i].type == ACCESS_ALLOWED &&
-> +                           sd->aces[i].sid->num_subauth == 3 &&
-> +                           !compare_sids(sd->aces[i].sid,
-> +                                         &sid_unix_NFS_mode))
-> +                               continue;
-> +                       if (j != i)
-> +                               sd->aces[j] = sd->aces[i];
-> +                       j++;
-> +               }
-> +               sd->num_aces = j;
-> +               if (!j)
-> +                       sd->dacl = KSMBD_ACL_ABSENT;
-The POSIX ACL removal predates this patch. What changes here is that
-we also skip storing the SD on CREATE.
-ksmbd_vfs_inherit_posix_acl() only checks whether the parent has
-default ACL. set_info_sec() still calls ksmbd_vfs_remove_acl_xattrs()
-and, on success, smb2_open() skips smb_inherit_dacl().
-If the mode ACE was the only information in the SD, could we return
--ENOENT to smb2_open() before removing any ACLs so it takes the usual
-inheritance path? Please keep this case distinct from an explicitly
-empty DACL.
+> +			asked =3D smb_map_generic_desired_access(req->DesiredAccess);
+> +			/* An overwrite writes, so the VFS must allow that */
+> +			if (overwrite)
+> +				asked |=3D FILE_WRITE_DATA_LE;
+> +			rc =3D smb2_limit_max_access(idmap, path.dentry, asked,
+> +						   req->CreateOptions,
+> +						   &daccess);
+> +			if (rc)
+> +				goto err_out;
+> +			already_permitted =3D true;
+> +		}
+
+[Severity: Medium]
+Does setting asked |=3D FILE_WRITE_DATA_LE enforce MAY_WRITE when the DACL
+does not grant FILE_WRITE_DATA_LE?
+
+smb2_limit_max_access() only uses asked to retain bits already present in
+access; it never adds bits from asked or forces a MAY_WRITE check when
+FILE_WRITE_DATA_LE is absent.  If a DACL grants FILE_READ_DATA_LE plus
+another FILE_WRITE_DESIRE_ACCESS_LE bit such as FILE_APPEND_DATA_LE (or
+FILE_DELETE_LE for FILE_SUPERSEDE_LE) without FILE_WRITE_DATA_LE on a
+file the VFS will not let the caller write, smb2_limit_max_access()
+strips the other write bits and returns 0 on MAY_READ alone.
+
+Because already_permitted is then set to true, smb2_open() skips the
+later inode_permission() check, opens the file, and breaks other clients'
+oplocks before vfs_truncate() fails late; for an existing named stream,
+smb2_set_stream_name_xattr() returns 0 and the overwrite open succeeds.
+Checking MAY_OPEN | MAY_WRITE directly when overwrite is true would avoid
+this gap.
+
+[ ... ]
+
+> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+> index 25a7e3c5e664e..2746cf079d8a4 100644
+> --- a/fs/smb/server/smbacl.c
+> +++ b/fs/smb/server/smbacl.c
+
+[ ... ]
+
+> @@ -1228,27 +1233,30 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, =
+const struct path *path,
+>  		    !smb_sid_is_owner_rights(ace->sid))
+>  			continue;
+> =20
+> -		bits =3D ace->mask;
+> +		/*
+> +		 * MAXIMUM_ALLOWED is not a right. Left in *pdaccess, it tells
+> +		 * the caller that the object has no DACL.
+> +		 */
+> +		bits =3D ace->mask & ~MAXIMUM_ALLOWED;
+>  		switch (ace->type) {
+>  		case ACCESS_ALLOWED_ACE_TYPE:
+>  			grp_ace |=3D counted;
+> -			if (counted)
+> -				grp_allowed |=3D bits;
+> -			/* An open's MAXIMUM_ALLOWED takes no group grants */
+> -			if (open_max && member)
+> -				break;
+>  			if (counted)
+>  				grp_granted |=3D bits;
+> -			access_bits |=3D bits;
+> +			/*
+> +			 * An object deny ACE, which ksmbd does not parse, could
+> +			 * deny what a group grants, so MAXIMUM_ALLOWED requests
+> +			 * that are not strict do not count group grants then.
+> +			 */
+> +			if (!(open_max && member && obj_deny))
+> +				access_bits |=3D bits;
+>  			break;
+
+[ ... ]
+
+> @@ -1257,16 +1265,23 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, =
+const struct path *path,
+>  	grp_granted &=3D GENERIC_ALL_FLAGS & ~grp_denied;
+>  	if (maximal) {
+>  		if (is_owner && !owner_rights)
+> -			access_bits |=3D READ_CONTROL | WRITE_DAC |
+> -				FILE_READ_ATTRIBUTES | DELETE;
+> +			/* A deny ACE does not take these two from the owner */
+> +			implied =3D READ_CONTROL | WRITE_DAC |
+> +				  ((FILE_READ_ATTRIBUTES | DELETE) & ~denied);
+>  		access_bits &=3D ~denied;
+> +		access_bits |=3D implied;
+
+[Severity: High]
+Can unmasked generic bits in ace->mask survive specific-right DENY ACEs
+now that group ALLOW ACEs feed into access_bits?
+
+grp_granted is masked with GENERIC_ALL_FLAGS, but access_bits only strips
+MAXIMUM_ALLOWED, and sd_parse_ace() preserves raw generic bits in stored
+ACE masks.  If a DACL denies a group GENERIC_ALL_FLAGS, then allows that
+group FILE_GENERIC_WRITE, and also has a matching Everyone ACE,
+FILE_GENERIC_WRITE survives access_bits &=3D ~denied into *pdaccess.
+
+On a MAXIMUM_ALLOWED open with FILE_OVERWRITE where the VFS allows write,
+smb2_limit_max_access() and smb2_create_open_flags() match
+FILE_GENERIC_WRITE_LE via FILE_WRITE_DESIRE_ACCESS_LE and open the file
+with O_TRUNC, truncating it despite the explicit deny of FILE_WRITE_DATA.
+Surviving FILE_GENERIC_READ_LE also satisfies the FSCTL_SRV_COPYCHUNK
+check in smb2_ioctl().  Masking access_bits to GENERIC_ALL_FLAGS in the
+maximal path, as grp_granted does, would prevent raw generic bits from
+bypassing denials or leaking into MxAc responses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222131647.1441=
+-1-fleyah33x@gmail.com?part=3D1
