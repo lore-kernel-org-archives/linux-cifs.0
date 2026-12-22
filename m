@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939217;
-	b=bKCK4i6KPPcgSe+7ZMd/kg41f85US5V6ZHNX6LQgBM9dMdeyfcmCYxqmwXPIrSuCamLd
-	 8oiAY9nCyNVDeOSKCSM5TqVDFMIOds/gUucY1jTXPVOUrt/Rs/6yT1/pOWtSSw3s+ap7d
-	 mk4D8Ow+N3Tqekdvm3uZrdz0pKNUFgpGGK65Y3db7zeS66PmfFGhaCbCUqbbwsxqZ6YTV
-	 izaNWLfkv+qTydIGG6pxCcCgEoFw7ZjM5UpQy11qoK8hRBCQUn/K/HzGQlEJV9BmIgZoB
-	 lIiPZVpR1OdrHdETL3J48leSN7xrDKLTTC+DtEA5a8gb34OSEwUyfUXFPFJ+uGcC8sQ==
+	t=1797939399;
+	b=rByOOnf8uNKpsGMf2pzuBiu0/vpgRjCbmEmkkwEQOUkdTP+tmIZvE7cPcIZUZ8BTSk+H
+	 bvr6D/bqgVy3GYE1D5vq4sO/GJVOgky/zFXTsya8sdSvzzeEAYqC/CIONNcRCxTGMv/Zy
+	 Y4Hphpqpj2aZWc5U5pVmFXmhTlXt1aaUAtwtr1Hwvw7UIFE1paAH89uGkWT5hhJdSelkI
+	 /xfecccMn7AjfTwgRZOJvVDpng8JXAJfN1e0ATEfh6BOhdqg0javw8z7rxJa3ehdzLSdb
+	 LEd0P5POEQPSNkmmZCDRZ+ciAQgPDLk9cyuVIYTuOhiAeOAY19o/2HhlofXCpw/kW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939217;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wNTZd1AydS0CYGR5AZVD4iXB7ZhHzZpMAyUvsWnTEHE=;
-	b=SX3KdSWFzyXv7zRMPbbb7CcQQO3NnYma0PjXojDogIKM9sCQsnrzn7T3xFmTiQbdA08r
-	 2O0l5pLh4xXG1/qAzoA4Vc/P0kXOM/qc+t0Crb2fY/6wHHHLnPtEBdQXFSmZ/LD+24Sdb
-	 R/pehP9e/q1NUoNIFIjhdxDjenvJ+pFcN0KCETps496rHH2AeQVXTgEiDWD/nJ2lGv3hF
-	 +zrLjs/SNaFyufiWt0eJM9wkLdR6P8Z0iScnLVEbCHzigRl/xi1YohlnGjRZFHU0MgNO6
-	 Is7TpWDFP8O1SltYp6IJO6xMi0Xw/yHiZfvvVjJOYtVYK9EInTYOoYWWmLgn7F+6xNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939399;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IB6Py+Nb3ucB1vsumTSqCO3mMwUE0wc6ggr08PSdztc=;
+	b=sg3f4CpUCvJaFAthK5STT4sfYkPcvBrPpBbWLQuu1zooIqU7R12XKDn4FFfZb2CixmdY
+	 ALRoJtSoUjrq/cIZxP2y4PdqBXtaoFNx3wTXUe7ndn4YGLlceDA+8GzhBAzHwVBdE0H1v
+	 2MFjJOZHf8TaCuFeML7OTlyGMnHLbk+m1Z90nYXX8QY89xEdANnSDxMu9xwGLJdjn6QXa
+	 MRNPWF/Ilc5RfVgEFDSMfrUXONX0DQQ2hTWPE+fW7+z2AtaWmGvmHzyCZo7DJLamzzuyM
+	 Tdhzgu9+Q+BP5P6v7GDkWOtme8z4X745VvSWBjz53QuYhF7Ijx5QjlBAt6FALO2rSzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2ikkmOC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mwVP20/O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B40D606A31A
-	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 11:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF73B606A684
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 11:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2ikkmOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1104B1F000D9;
-	Tue, 22 Dec 2026 11:33:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwVP20/O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCC91F00AC4
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 11:36:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939217;
-	bh=wNTZd1AydS0CYGR5AZVD4iXB7ZhHzZpMAyUvsWnTEHE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M2ikkmOCfetoUfGKnJvloR3zoFz3aSOKyiSTyCTjYueMk1Xb26gX3sIrEHrtymyon
-	 W/k7P3pDPyNEOO4BXyDv5XERJP9WtVb5fZ02tj49Ria5Lhxkozjjt7txj7sJnvQJXp
-	 JTdWzC/M6hx/hs0EGhCm2yD0fM2SvmhMWyoUIF3TZf9TvRFcPgrYZPY8YOvoNuwLRa
-	 KdI3IAVdOjv1YI724ehF1YWYBD7TWrGih/n0sKr1WY+Za+kml3F/LoY1ru9BDrcFEs
-	 nGmrLIO21zUTlcYnkTrGHcwp/l2u1VUtIzSy0r3QoMghW9+qtXd9Ao4R1GXZvAWaIR
-	 /Rg7Vu12sRPZA==
-Message-ID: <sashiko-outbox-284202@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] ksmbd: count group ACEs in DACL order for
- MAXIMUM_ALLOWED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hasan Flayyih Abdullah" <fleyah33x@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261222111538.730-1-fleyah33x@gmail.com>
-References: <20261222111538.730-1-fleyah33x@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797939399;
+	bh=IB6Py+Nb3ucB1vsumTSqCO3mMwUE0wc6ggr08PSdztc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mwVP20/OckiZ5jOm4YEUttftNVHFsCOaqxXE7B8UKMjJ3P8dre7XAibLU00B2N5l2
+	 DYbnaTgoo8hRLJazGKwvMmjNMlCER1ID15y+8p7sWA3c+zGZyCrwqYYPep7Lx5E8TY
+	 azcSmFeirxDTgkEBsCil7jA6i9D9YYeYFA+J9ibTyEJtcp+8mHcBJ7nA4JTfXNvvaB
+	 t93XDxh0DVS+RTzyY/UuALmYkFBDOAQp/KMfqnmKO5XDyna8wR6RFfRx9XY7Ht3WAq
+	 /V0Yb2D3Z7vd/KwoI0n8D8RfTuytqCahTPG3lnIoRMt8wxnoTVQdXpNPrnin0YfX8W
+	 qBi2/6LeOJVkQ==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so642659a12.1
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 03:36:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGiAcNRwiU7CFyQxvcCEGyPxA81B8j62t4X9lTyYwATBP9U3DPwkMH7KmaGx/fZAyamua9yOtVjunlf@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy+Yg7pGVoRveGwSKs1wd/1cPGbRi0FwTXKtdaiN+mw3ei6GBl
+	PA4Lm2hDCFjpSRg0DoIiKpwl1gnT0rEqgr8i5JpHoebQYZ3bcjY2R6tdLZE2hRfI7GQPApaqTEI
+	RlWtBQW7UspUc9+dVlpARsui0N8hBMN4=
+X-Received: by 2002:a17:907:3f1e:b0:c46:b9b0:8e8f with SMTP id
+ a640c23a62f3a-c59ea826490mr117723766b.41.1797939398181; Tue, 22 Dec 2026
+ 03:36:38 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,16 +59,37 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:33:36 +0000
+References: <20261222102030.2001-1-fleyah33x@gmail.com>
+In-Reply-To: <20261222102030.2001-1-fleyah33x@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 22 Dec 2026 20:36:25 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_ViET9vzNJuYM9Ee6AFg7otZ58jEnsDZdJzv4D-3eijw@mail.gmail.com>
+X-Gm-Features: Aa3M54o7myP3WsydzZ77TAww7pTU_5Bywx4XJ0EMK-NWuj51eVHZYHuWPGonsD0
+Message-ID: <CAKYAXd_ViET9vzNJuYM9Ee6AFg7otZ58jEnsDZdJzv4D-3eijw@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: check veto files when creating a hard link
+To: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 2-patch series:
-
-- Patch 2: no issues found.
-- Patch 1 ("ksmbd: count group ACEs in DACL order for MAXIMUM_AL..."): 5
-  potential issues (4 Medium, 1 Low)
-
-A detailed review has been sent as a separate reply to patch 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222111538.730-=
-1-fleyah33x@gmail.com
+On Tue, Dec 22, 2026 at 7:20=E2=80=AFPM Hasan Flayyih Abdullah
+<fleyah33x@gmail.com> wrote:
+>
+> smb2_open() and smb2_rename() refuse a name that matches the share's
+> "veto files" list, but smb2_create_link() does not check the new name.
+>
+> On a share with "veto files" set, a client with write access can
+> therefore create a hard link with a vetoed name, or replace an existing
+> vetoed file where the file system permissions allow it. The returned
+> error can also tell the client whether a vetoed file exists.
+>
+> Refuse a vetoed link name with -ENOENT, as smb2_rename() does.
+>
+> Found, and the fix and this changelog written, with an AI coding
+> assistant (Claude). Tested in QEMU over SMB3 with and without the patch.
+>
+> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+Applied it to #ksmbd-for-next.
+Thanks!
