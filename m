@@ -1,81 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940057;
-	b=U6vwSFq6o9JBHHrswHXSvnG7qUX0Kiv7kY1Atpi/7TDttq27B3YfLlHsgyZxnMIZ3Mt7
-	 gB2CiMEOw06JUHoa+2lJ7oJrhcmpubt+T+ZOFt0RqjstV+RunBBmr+V1T4muuoMfguazG
-	 12T0v4J3owhmA3d61YdBAeUm4ZJG6KICvub8NevjuB4HOi+kkjGWnJFcU+LRXKqgyyy4D
-	 9f9cPlCXZ1p0iGXHIH0y8iyxn7KwTuWe47dewZseGgoT3YHGlWx0MMsyDuN0AQKweMc5P
-	 o2CDNAyGyYwRpkS6BRzuf2a95bqu9eqerBL8fis8wi4OFOaXpQ/FYsaGZ3p/iRmUHtg==
+	t=1797940103;
+	b=dW5IiXAmH2M1vwnX4ZUoW9u+EOmgDREWzB8aoDo3q/QefKkjLRonZ9ZouDBLd8vLL6Jf
+	 fjgiOllo9RHjmtv8oH/UP+qzgMi7iYqQ5Bzqnf2Nk7XrUYM0Oavm1uTMemC9SgagSnjwu
+	 0sSBBUvnPNlCSz6md6QLzotpuPGS6TzqmvWaUxx4GeN4wzuNq8TSlX4PAegJt9dmVsl0/
+	 0AFHSP3Oz5rhgIjGybgGVbypeYhjl+0+kJYyORnVzCLW6XDOzToflZdNPCelENvPc1jV8
+	 Wi/LtWsxhxdCtWXt1/s2VlJDPIi5kWyMGTwuvd0WD9fWXG7Q7wTeMpdvGwD1+QtAbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940057;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=j7HhjXwz3b62CZcrq/+g+SBEKrIa7u2juVUZ/FqcrS4=;
-	b=P+H3I9QLVc9dsEL63F/BOBJoKL4zP/SnS5ncyadzEewx1UpKJp3Evkg7gm17YAzxPlAO
-	 ujEPCeIbiYYl1lMl0xeE+kVOg8ROtocxvG1OO9T+UKE4eN+eKrb++q9DNiz85dFM+Cvhk
-	 q1hdBpTq/QTEcw0LKpnAYwQ9Ei43FSm3vkjvkBBUnbmzBAorSvD54nFDLFIRYcmtRr34G
-	 uJA/IS5UNUw/rHIHPPhyXezZkJmk1q3OawwmarxKm/iRJImjUXpsz7XCwZf/57ujBqWvy
-	 EJ5aOD5RDrVYO2bsSR4DCaONp1OIugQp+BI55c6ENLd0uY/V5pbypKYytsVNKFBNQ5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=z4qD2RjjT75El5qH004lO2F7wqIktrYvu62M8rFhRc4=;
+	b=saeOBpcsOZC3Ydeoi/JXc6SncnL8RAW5ioWCrTeEC6/5Qi0dcVKyZcR2z1yFgxTPLav5
+	 knGlm15emB6KWQq6j6soI8ItCOZzD3le43eY/3oYfgMS8NFPWd3CFtaF/LHORALBqLBrX
+	 HwTEyUdPcGPiGkNAY2EC4lfAnLvcECSgn7gRwtIKqVVnkd+DiU48eYhYWVbLMBffVqk7r
+	 fIGeF+l6d9FNJhxC1BMBQtgSXuSzi7EWRgARxAgK+UNt5Hwg9Tt5BP8rjAtHFtddWiuqn
+	 l1koNJUqltwoJ4ENd5J7pR/7nYF5DT/3QUuC2n0eJ+lJJiYIRH0rTiW74n8nsrXDpgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oRcs6lvt;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CHzcdi/W";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2510606A689;
-	Tue, 22 Dec 2026 11:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2510606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A90606A687
+	for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 11:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A90606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oRcs6lvt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797940046; bh=j7HhjXwz3b62CZcrq/+g+SBEKrIa7u2juVUZ/FqcrS4=;
-	h=From:To:Cc:Subject:Date;
-	b=oRcs6lvtBcgSFcyBQUriAXaCLK5OHB0qFn3BLzRHCwoPE68JMMld2e0MxWx2lArsy
-	 uPiRtz3QblH+FRmYuixw3YybzgNyy0PtSC1DUEbyTcOWgXpNZ93NmlzrlE/oSp8Jvt
-	 mLNHWolzFRga/KTemrU3XRSluhxGEj7ZhTpa3iRY=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id BD3B3CFD; Tue, 22 Dec 2026 19:47:19 +0800
-X-QQ-mid: xmsmtpt1797940039trw5jdzkd
-Message-ID: <tencent_D8E9BD7BB3AE4345B35010BC38DA510BEA06@qq.com>
-X-QQ-XMAILINFO: NuBH63TBO+hChyw4BMnCWwdPgcVUksAWkcGPdCjJGDcBnpSPdY0zaVEq11ZWB1
-	 ND0bcd8Wzd31wvCeCWOB2wsOznlas/BdvA7IuhVkHR85FAE3prRWB5r0Vv9BC+PISyYrmmCOLAKc
-	 41MBN95U8wFbZF9FqdIasqoCXgl7/vAAbh6SikF25Mubg9EW8FONLS5qt/+0esOdF41sYK1/8Caw
-	 nOv1BDN0ChOxwco9wK3n4kBUTretJyW7PoRwmtQKFqfWnE9PU7yZik4PlZQU2KcUht5+e/TiQYZv
-	 IEQbRZrhZkg3DLUzXCZIFiqzUyxBMqtndsSCLo5Rio0PVuCQ4iEZjhvS4OmedDmVdD3NO8EtMg8J
-	 tHNHTZLIUTTR+IP082SXkhaQf2BdNwVUf2UeZF2+3htp1rYSDBegwCcu052t9XmlE+dsNUIuTeHC
-	 3QNGB9oiRlAcwt4spuufaGpBciXGUaL/XGk5cuzOl5xizpTJ7WFKAD07HeA2FXufCmutRtZjqzNS
-	 c/XWC1zgeU9zYwQ9eCqneGWd3nF44xewlXdrJI62CxTr517Ly2+VCD2Wu3Zw96R3L2CFykHP1T3I
-	 QxOE4rT8uLxXu5oGTsMWOtu4J0sHRkYo7ffL/sfDHwVua+fR6u0LH2bw7yo6Yrd0TRdaZiexmzLF
-	 3XLSnwKowIJKotLFJushIE0gPaCBcbwnYKMk4bmwFeNpy/u3EneoAysZ2l10ef8hVFkUy+s3iDKd
-	 2KhTpHhIi0E4VNW6JC4sxiWcnC+5hZ/kviLsFARuDAZY2l8ZndoXPjeAhOZYQ7D/ZXocJexyFruR
-	 EmgUE4jYeUqfxecgo/YZECYM885cLNa1PSlnkHlGIUDWGDRgdypnr8Krgyqla2MC7Ue7f03zzLKU
-	 6JR9Auc3R4joZFySytjitul4ybYjZuwqScAL3mgVJp63FjADBVeWGgG3PRyeSm+AR8P8NKvaFcX7
-	 38/lcI2Ttth9DRlhQaO4efLbxzmAjl9qK2z02Judt7p6PGZzas9YR8l+kipfHzMzRysARUz0eUbX
-	 4hfePwtUQXlQB64BHOnjq8EDleR70D3Ft9WLIYHSAgnu4IHyGGjNKne7RYnyYBkDerWL9dDqfJKg
-	 dk+bG/0JeLK8vDHWRwDEpBcwXFiQ==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Jingyi Sun <1045704958@qq.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CHzcdi/W
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so7519255e9.2
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 03:48:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797940098; x=1798544898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z4qD2RjjT75El5qH004lO2F7wqIktrYvu62M8rFhRc4=;
+        b=CHzcdi/WGHw0HfoIL7nNYyaNkvWxm7JcQ1dBsXXSn5k6qy1gZv92Dj9ILGESsH2Sx9
+         VzsJAoiKJrQ2WLCu1Aq4rJE5JGZOX2u/qZRWTYR9/Iu82MrYq+LaczEBpdp9IJfM1WoB
+         /Hz9ir6zcKnucFaWrhgXkdS0d4pkphDJ3QRwjCQXjX86Wu3V/WX/qpkwerGLwCjXA8of
+         D+z3kMMqOKA2/knih6HcsLBA0bEX3G8OkDTICsFoObDJkfeH2mHSxoMk+67L0cq3ZtaT
+         IDVjNT4/xkU2huQ/ULkWH97df62DRK57SFrOJF7Jc7eQy1wucvvTP5uo74kmpKSu1XDC
+         XtoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797940098; x=1798544898;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z4qD2RjjT75El5qH004lO2F7wqIktrYvu62M8rFhRc4=;
+        b=oK3+N0m7qCnEGaQVMyS3wgsRXlLKpbVvhtc7M2ccWqZRudiJF63yzFs0zVrU1RCbue
+         bba9LA8ay3UfWuIiuXcquGaIAEH/0HDvqyx2xof+5j8tpzJX94zeaHfRngDoHX6fVlyW
+         ud+LVKvlqN9AsVDh4e9Dvm9KEm6vY6GW4jYjj8JmtAiSU0jf6s9ZofcmpHLf8DO5Yh6a
+         r9QiFCoTfkFndB4BxDBLDf7NX5syjfYTjUbTInMKhGyfhQ9tNTAG807jSppo/y4Sbij8
+         EDLPP55TUU82Q7S3c60XNT76OoDCDJ9xY0mn8YWhqZvNv7OC37YUqugLMTyEbNgi9wmF
+         TOuw==
+X-Forwarded-Encrypted: i=1; AL+hErHUolTu5xnN6Wyo9vxuqnmlcuoAFqaOqDtDPNG1KGh/8rhYSNVIuZzRabstbKT9SNVOeuneiIvP6ZG4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYPeYfkBNpyrnfv30alRdRoOjiw3p8CJMwIoaV7qPJyf434RwS
+	y0RNIkLqtqHX6/3OzqOtPphgD4HBOaeX+yhlKVKStkLxCuFPBxhIY3iL
+X-Gm-Gg: AZFdTZdjlLlk5mLy9B8sBJpN5UJHIrCqBR0KOA3nK5kedcBHOye/RabQtGZexyHNSGo
+	9Tp6hUUDv61OaTEwBr0APNKz/nzL2//7sFKWYy3sUJ7wWx943dZRI9zvkVv8A1rlY1rZpfVGqtG
+	W0pfzNCnKSk0kEmPdF+CdDPualVoQTzlUVsxMOQ90JqNgLjd2etuVWjLcITUeXJNBX1RSozFZDN
+	clfilmHqn1wfD4ltfNED5XF2qvvs9YPzaeOjOfQB2HU5D6t7bO16arz2e9SLB4gFeiySzKVjmLT
+	TwkrVvtHS1by4LaUXVT+x1O4Ka0HP9pwdPj4GwE3qAnzAgiQo8Wt5f++sryrb6dsRRllj3C522T
+	IcSjKCKzn8C4EjGyz6NHVCymTPhHPKf59rRffoyXSRFGYS4wnW8ZYGEk89XAD/MXsp9SGImpUWw
+	am8lam8DcJE9lRLkmtAA2myRS03lqwx49isZW/BL3pH2olTKsOJ006MQUHJQ7iibaAxNeLpbi17
+	QwuAvr30VCku+frtlR5LHcWsI70IFeOyj1g+blOQwSYWTNZtJpKb3/4m2MrhQYxycnLTdAFdnLo
+	iJwr1MMA23DUkhtTLg612iI6mH8m8Fek2yAtqVH9XL0xeUBHM9+zF2JWEDfyVuoOiEt65jLB0g=
+	=
+X-Received: by 2002:a05:600c:46c9:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bdcf8c5864mr30236355e9.33.1797940098242;
+        Tue, 22 Dec 2026 03:48:18 -0800 (PST)
+Received: from DESKTOP-PFSHGSH ([5.175.156.110])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm183359215e9.5.2026.12.22.03.48.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 03:48:17 -0800 (PST)
+From: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] smb: client: avoid 32-bit overflow in smb3_receive_transform()
-Date: Tue, 22 Dec 2026 19:47:18 +0800
-X-OQ-MSGID: <20261222114718.47408-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Ian Bridges <icb@fastmail.org>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH] ksmbd: check the DACL for the access an overwrite needs
+Date: Tue, 22 Dec 2026 14:48:08 +0300
+Message-ID: <20261222114810.817-1-fleyah33x@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -87,44 +101,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In smb3_receive_transform(), orig_len is a 32-bit unsigned value read
-directly from tr_hdr->OriginalMessageSize and validated via:
+smb2_open() checks the stored DACL only for the access the client asks
+for. FILE_OVERWRITE, FILE_OVERWRITE_IF and FILE_SUPERSEDE also empty the
+file, but the disposition is not part of that check. The caller's right
+to write is then checked only by vfs_truncate(), which uses the file mode
+and POSIX ACL. They can allow writing where the DACL does not.
 
-    if (pdu_length < orig_len + sizeof(struct smb2_transform_hdr))
+For example, the DACL can deny a Unix group FILE_WRITE_DATA and then
+allow Everyone full access. A member of that group is refused an open
+for FILE_WRITE_DATA, but an open for FILE_READ_DATA with FILE_OVERWRITE
+succeeds and empties the file.
 
-On 32-bit architectures where size_t is 32 bits, adding
-sizeof(struct smb2_transform_hdr) (52 bytes) to orig_len wraps modulo
-2^32 whenever orig_len >= 0xffffffcc.  A malicious server can send an
-OriginalMessageSize near UINT_MAX so that the wrapped sum is smaller
-than pdu_length, bypassing this check and passing the malformed
-OriginalMessageSize into receive_encrypted_read() (where
-round_up(dw->len, PAGE_SIZE) can subsequently wrap to 0).
+MS-FSA 2.1.5.1.2 requires FILE_WRITE_DATA for an overwrite, in addition
+to the requested access. Check the DACL for that right too, and do not
+add it to the returned handle.
 
-Because the immediately preceding check guarantees that pdu_length is at
-least sizeof(struct smb2_transform_hdr) + sizeof(struct smb2_hdr),
-subtract sizeof(struct smb2_transform_hdr) from pdu_length instead of
-adding it to orig_len.
+MS-FSA requires DELETE for a supersede instead. Checking that would not
+help: for an open, smb_check_perm_dacl() adds DELETE for any caller that
+an ACE for its own SID, Everyone or Authenticated Users matches. ksmbd
+implements a supersede by truncating the file, and the sharing checks
+already count it as a write, so require FILE_WRITE_DATA for it too.
 
-Fixes: 4326ed2f6a16 ("CIFS: Decrypt and process small encrypted packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Found, and the fix and this changelog written, with an AI coding
+assistant (Claude). Tested in QEMU over SMB3 with and without the patch.
+
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
 ---
- fs/smb/client/smb2ops.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested on ksmbd-for-next 4f1fc2af62f5 with smb2pdu.c and smbacl.c from
+14be9d75aaad, alone and on top of my v5 series that starts with "ksmbd:
+count group ACEs in DACL order for MAXIMUM_ALLOWED". It applies with or
+without that series. Unpatched mainline 07aa4b02beee has the problem too.
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 298f549bd7ed..34888543dd33 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5578,7 +5578,7 @@ smb3_receive_transform(struct TCP_Server_Info *server,
- 		return -ECONNABORTED;
+An overwrite or supersede that asks only for attributes is now also
+refused without FILE_WRITE_DATA, although ksmbd did not truncate the file
+for it. I have a reproducer and can send it to the maintainers
+off-list.
+
+ fs/smb/server/smb2pdu.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 7539955..a5995fe 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -5253,6 +5253,23 @@ resolve_path:
+ 		goto err_out;
  	}
  
--	if (pdu_length < orig_len + sizeof(struct smb2_transform_hdr)) {
-+	if (pdu_length - sizeof(struct smb2_transform_hdr) < orig_len) {
- 		cifs_server_dbg(VFS, "Transform message is broken\n");
- 		cifs_reconnect(server, true);
- 		return -ECONNABORTED;
--- 
-2.43.0
-
++	/*
++	 * An overwrite needs FILE_WRITE_DATA even if the client did not ask
++	 * for it (MS-FSA 2.1.5.1.2). So does a supersede here, which ksmbd
++	 * implements by truncating, although MS-FSA requires DELETE for it.
++	 * The handle does not get the extra right.
++	 */
++	if (!stream_name && file_present && overwrite) {
++		__le32 needed = FILE_WRITE_DATA_LE;
++
++		rc = smb_check_perm_dacl(conn, &path, &needed, needed,
++					 sess->user->uid,
++					 ksmbd_user_authenticated(sess->user),
++					 false);
++		if (rc)
++			goto err_out;
++	}
++
+ 	if (file_present && !(req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+ 		rc = smb_check_perm_dacl(conn, &path, &daccess,
+ 					 req->DesiredAccess,
