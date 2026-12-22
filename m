@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898117;
-	b=JXumm/Jwi/jFoBw8VkCsxz86xPInFi+t+RlmwB9qmYWsCFZhffusehgK7Ez3qNAjIGfk
-	 CCICAKbHwHglLQS9iK11Wf7DsUYM55kefuBL8Iu1HEDZI8Xe+L1StSwqVMbCAQyMqMUyE
-	 RBj9mNYUiMt8WeIw3/NGfN8LU+mwQeLWrw11F9zeT/UWGHVCrtYC6x+n8bfIUZHGYZO2b
-	 a4t2zSQZWdhmneWlY4hNrkzQOBSF3RaDi3x6l3oyrEkuiKWrhPRY3mQQ9dsCOXYjXZmfA
-	 cY72S8qVQycp3YGKifBCOVp84FGj3qzPTO197wBLND65P50sBLCXbBsFJGliYR5Q7nQ==
+	t=1797898119;
+	b=vHcHYAt38o5ds7nLPTaIfMAEC6xfugq2pvOyW2Hvwgms+B4St4FVmsulFp0/X2B/EiST
+	 ssXFoYA0q/OrlJD3ydUxPLjryZj+TL054a9pfU+rTG59pDB/lN0cA4N4GzWWBgyEXZ4mI
+	 i/8wOK1BgRnuoxH9qTMPz5Qd6KXkxCYieBLLmGlzB//eeZPCTb8IyqhM8w+GQQKKMHezg
+	 aelChXFRug0QOVyCAiRz69d/WgXQY5f7D+sc/MLHMx7DrzVtwr+tQbjL4I3etghLWOwpK
+	 mtiZz8cR3UvWQTnHrBfr13AEQp3zTuyfxrcGXP+IVP/PspEVjim33bVb0/ifCCcqcXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898119;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
-	b=ySaMYgO8FUFqsjDoBoyAYkGWqCmmbzGfx2bx0eqlx+Xyp9xVAPDKlgL7NPxGoYwkXMjT
-	 1pPXhaY7ET2E41xz2+hJlRBI17mXb1ZDM9e0pB0uwQB1dmmCzEPzcYvZQKsVcLT8bRIlV
-	 9pToyJ5E2rNB2eoJnlIGcdsyMAya57lfPsG8fltlm7i8ntmpuLUnf7odGisu/8IIC9vu7
-	 g8Cpd4E2RIbeCtHQnGP+JvajMQ2ZHos6jaAvi8G/nWgbA+fBIcdQ751nZMub8fSCi48vL
-	 Hl3XZjSFCRw+wwiFktqVRORNTcWu8x6ZLfi42CZNAk/JzKk63m7qZ+8t1xDfg9uZPEg==
+	bh=6Z/NvMbAKwdEFE89K5oIf1zI7MwSpUlu+Wjd/flKIVk=;
+	b=LGOv4t6pL424PxogZIowWPtqm7Hwot+Tuy8JxvdxGhZIl3OYI6fP6FRQI1LGawx1GlW3
+	 f35bOdXuZNjpHllIcx77644GRkbiooPjfe2EhBExwENqr50JxJdB77UyuHvCbhTuRoXVO
+	 J/msqQq595xP7HmdQIkemsnxwN7QpbxzNmELUT9QiyLF4zti7j9iwnVKP0WcXMV1giLFW
+	 enTER9HK8E6wWTmNgixLu6Zx5HEQzuPWg3KBZASdcNrzPbfaz58tMGf9/qp+sHgUYtUnM
+	 WxvxTzO1yhI3RtMF57ierdsMueQbpFsFIcfMSNfYnDiAF9baea//Uk0PT2ZnKhQicvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiu8tdW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D809606A333;
-	Tue, 22 Dec 2026 00:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D15C606A333;
+	Tue, 22 Dec 2026 00:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifrqK4Wm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144E51F000D9;
-	Tue, 22 Dec 2026 00:08:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiu8tdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4FD1F000D9;
+	Tue, 22 Dec 2026 00:08:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898116;
-	bh=NGlhg38khgCPDWuuh5B5uhcxJncU0YcGtGvFypAtfHc=;
+	s=k20260515; t=1797898119;
+	bh=6Z/NvMbAKwdEFE89K5oIf1zI7MwSpUlu+Wjd/flKIVk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ifrqK4WmzsYvWrZXQiXZQ2E6/pxqtm2Mc75TdDhO6h/nU6RQDGDh9Hy3xhf08p1Iv
-	 QiHpg0Kgqn1Jbe2ADuAM6JUGBiSp5ODNF2UvAqxsOFJKwT6V8dSUJRqlJoO1/tnd4b
-	 p1RgGxdL3+J7f6ujBQEGgt2KHAsNzMV2mHB6GEtU+SxKpXtB4Dmzv9+UwbnD8UnO0j
-	 /hmB4LBvTtu/5Iab2CKjczmJiuJ07U1c4i6vpwr2DZoJLDK6J6dAFeXf4wodnolwM1
-	 ihoM8/rBh9ue5/T+AxK9w6y/vvV/TpLAbNNN5BpIw0rqUm3Xv73c37z2RJ+WG9X2u6
-	 V1zSK3JE28thQ==
-Message-ID: <sashiko-outbox-283519@kernel.org>
+	b=cJiu8tdWtq4gyz2F/RHDVHYa52dO0DXFfbv/HBgAyAk0eVaBss7l4AGBVlmnS8q5d
+	 mVEsYHcp5AFXx98HQzon7QvJczM6bip6FqMw8NCV8+aV4xNE9bgj9Wmq+6FPqmX32u
+	 gTTaph59fsxBSumrFgFejDsIQvBFg+JGODP8WmdYzUXzEvsRS0suZS4ny8rBYvs4U6
+	 qqEWZJZmHGl19Hzisw04+3Tu6zFzq3ZnfcgUqdj0DGvdnLpDve4pYlkgdpQWDzAdvL
+	 IP84CpXYYSc7nK34xOMdWPc+GVis5FEIVZMrgl4gF0ucCZEaNlsPsvtlm5vdazjGAO
+	 cGrZ1HHEzG0Mw==
+Message-ID: <sashiko-outbox-283520@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 08/15] smb: client: Clear idmap/SPNEGO caches when
- the last session is unloaded
+Subject: Re: [PATCH v10 09/15] s390/cert_store: Start tracking subsystem
+ keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -65,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-9-jarkko@kernel.org>
+In-Reply-To: <20261221000657.335245-10-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-9-jarkko@kernel.org>
+ <20261221000657.335245-10-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -79,63 +79,41 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:34 +0000
+Date: Tue, 22 Dec 2026 00:08:37 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] smb: client: missing key_type_in_use() guard in sesInfoFree()
+- [Low] s390/cert_store: unused linux/rwsem.h header include
 --
 
-commit e7407c7e48a39152c19ac1ba00481bc312a9651f
+commit 71d17934fa8d5d7e332001912fe96a9430542945
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+s390/cert_store: Start tracking subsystem keys
 
-This commit clears the CIFS idmap and SPNEGO key caches and flushes key
-garbage collection via a workqueue when the last SMB session is freed on
-modular unloadable builds, preventing cached keys from pinning the module.
+This commit registers key_type_cert_store_key once during init and
+explicitly tracks cert_store keys and keyrings so refreshes can
+invalidate and unlink them directly.  It also changes the uninitialized
+status value to positive and uses READ_ONCE()/WRITE_ONCE() for status
+accesses.
 
-> diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-> index e0110f2a8a1b7..4976b2e4c32bd 100644
-> --- a/fs/smb/client/misc.c
-> +++ b/fs/smb/client/misc.c
-
-[ ... ]
-
-> @@ -117,6 +150,21 @@ sesInfoFree(struct cifs_ses *buf_to_free)
->  		kref_put(&iface->refcount, release_iface);
->  	spin_unlock(&buf_to_free->iface_lock);
->  	kfree_sensitive(buf_to_free);
-> +
-> +	if (IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-> +		key_drop_cached_request(&cifs_idmap_key_type);
-> +		if (IS_ENABLED(CONFIG_CIFS_UPCALL))
-> +			key_drop_cached_request(&cifs_spnego_key_type);
-> +	}
-> +
-> +	if (atomic_dec_and_test(&sesInfoAllocCount) &&
-> +	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-> +		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
-> +		if (!(current->flags &
-> +		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
-> +		       PF_MEMALLOC_NOIO)))
-> +			flush_work(&cifs_cache_clear_work);
-> +	}
->  }
+> diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+> index 6e518ff383228..bc12d415b0718 100644
+> --- a/arch/s390/kernel/cert_store.c
+> +++ b/arch/s390/kernel/cert_store.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/key.h>
+>  #include <linux/keyctl.h>
+>  #include <linux/kobject.h>
+> +#include <linux/list.h>
+>  #include <linux/module.h>
+>  #include <linux/rwsem.h>
+>  #include <linux/seq_file.h>
 
 [Severity: Low]
-Should sesInfoFree() check key_type_in_use() for cifs_idmap_key_type and
-cifs_spnego_key_type before queueing cifs_cache_clear_work?
-
-Standard SMB mounts without cifsacl or Kerberos never allocate cifs.idmap
-or cifs.spnego keys.  Without a key_type_in_use() check, every last-session
-teardown still wakes a kworker, blocks in flush_work(), takes
-cifs_session_mutex, and clears both empty keyrings.
-
-Guarding queue_work() with key_type_in_use() (as nfs_idmap_delete() does in
-commit "NFSv4: Clear idmap keyring cache when the last client unloads")
-would skip this work when neither key type has any keys.
+Can #include <linux/rwsem.h> be dropped now that invalidate_keyring_keys()
+has been removed?  Nothing else in cert_store.c uses rwsem primitives.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D8
+45-1-jarkko@kernel.org?part=3D9
