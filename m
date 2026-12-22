@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898104;
-	b=vptwKDgNL5RDd+ldwm5/9iy9AM1k+AOssl2PS2/1vCI1tkk1fPSfTFDcptNpeO+QLnpr
-	 7M9ZdHF/IkrZkcm0AEd0wh6GFHyeUBgVg5l80Ystj+V9EgEGzeYOgFawtiIv+E89O3I8r
-	 p0NKYEeSIhisS4ly7ElvDfyq08zzi55bC55vW20HBJDPu5y4cBx5ualfcfJdRVnzMnE96
-	 D+3fcf7P0TnZMm5UuZeutBlQsTL0rI+8OlcnmA4oHl9CxOXDUSQYN/iCezUfF+R5GWpnZ
-	 3m9BqhCyBHktJiJBWnsRESVVR7SC/y+l88zvx5UVILLSiygllt4uTwEXO+nA/l3gZrg==
+	t=1797898108;
+	b=vr6QhMVPWQr+PJDnSdm5jIaWP8wujYVNxzcnPI+gCwgL3b3u6+uWFs310xa2TtDIjQVP
+	 xJfdnWRHf62T+Iu0mXPH+SyOOWOi0rb1QTj+SLzUQEanzenfdT3fWaK3bZPN/t6BH4/RO
+	 j2LKn1ElaQofOGbqX6QKdc7qh/rDby/ESwO71ObUdDU7mkQtFQ9CvGXHDyAn4qAactPGD
+	 qQbSU/8vpBFL/hJ13BV+NExUsKvMoRjGkuo6OQn/Yuz/lj18p527oFAir67rUIRpbPZ2s
+	 1SvzX1c6Z0TgpGk+vbslIPds6dLNv0Q2LkKN1X1xoUVBX4qity7i5j+lw8LQoELs8UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898108;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=V0/lSD6B7M/IP39a10uBQvafblBUKCEkE0f+cEhZJ84=;
-	b=detkesZymSM3iVPoogr2/6oe11KuSHohIgiZN7NrwU/aNAtZYCksuMS0oEerpBPrWWCy
-	 XE/dqQKKCzNi9BaFod6Q7zFiQkxMzinWyYmbaghFb6thJtiy5vOtI7ESWJB7kcWbcu+db
-	 IdWsRWVUNQ2IkO+xLmThIW9YiKO2jdD3OtNbnABs+GVEYrONAcFWpxxkxXgOUqYvU9p4D
-	 FEbiSXPHCT/A56X5Abj/Pewkz600/vka4bRbMNcu1xYBufITRe7FGWXhqumv5WISKL6na
-	 7vr8DlpAqC1HyKa2iaKKVlSBFFzYchltPmmvawob4yqal1WxM5zxt26bTvudVN+gI1Q==
+	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
+	b=lY2CEjjZhpfM5DZGpdeFrxDXrCuLC3rHk4pBrZeBqcgQfoWpCwkTMj63PJygNRx+SzR9
+	 Kvc2ZilX1+RhnQDaRrsn3UdTTrcFaeufmY1SVAiFAlmCzWvuxAg54KXnX/aNOROQPFJkd
+	 Ijod5uhQlD4UMFO7ihwnpMFWif3w3Q0+w6g0R4YAoa0fwANvZMfv3usz+WjlxtykKONAc
+	 CqyMtTB3oYkIpeFxh9S6ueqH282Jnj6cBW0qsgip/5lfRccl+wnI/ZlNyHn1OOFcueZXD
+	 hT0woML8Gh1ryI5+drHSFlHEFE6ErHOmbFUn609ZXIYXSjaOaBtN4NQMnYtYzvcxfvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS0OhBYV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA5F606A31A;
-	Tue, 22 Dec 2026 00:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53636606A337;
+	Tue, 22 Dec 2026 00:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS0OhBYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319461F000D9;
-	Tue, 22 Dec 2026 00:08:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CA01F000D9;
+	Tue, 22 Dec 2026 00:08:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898103;
-	bh=V0/lSD6B7M/IP39a10uBQvafblBUKCEkE0f+cEhZJ84=;
+	s=k20260515; t=1797898108;
+	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YS0OhBYV7HOrf+1ALdQEXwG80XFQSt0xgXLx/nEaGYJ2jI9sD/krCq9299gTleCnL
-	 1/Htfe0Zx5ZbBHh877Px6MsdTFiyuMHYCHpL0ph/d2uy//aNWWBKvzFjvwqjwlWyhr
-	 kxhutADh0/W5gbKkx+57KAvdzS3MMmQhMN7zf1G19hWs9lGNoYFM1Ywgi+sbzfNQCr
-	 WWoq2yAE6oLFmwzrv1LuksdiHWU6KCWA1WO160j7u+trmO5TZth54hxmzCoEfKuSN1
-	 3WvGcNy06b0AhI/xrzBsAe3ZAgHWrhoLePUZdM64K+E2Ovd+cwjDRAhxNhYJx3s2Dv
-	 WfdHXMc1iIwtQ==
-Message-ID: <sashiko-outbox-283514@kernel.org>
+	b=cpsi3FO+3KFOCygeuVDFyAHsg4nGCeQl/n+WHC+zr8Goo3/eCCgfeyXdU17BgwOhX
+	 y+KTXzk2fNL56G7JUJT3dGrdangGRmW9flj9eyXw5VkPYI/dIUwwgha0Jh9FJLa+CQ
+	 M8JELgjBZKCuf2wE0FedjYN+61d0kXyVxJLtjeD1ydczP+GoT5fu64bmARE/oWCnF6
+	 np/qRUlbDsyhzVVqo3QWUtjAvd4d5zI3LgI6lKwi0Ybj7ZWScBjSZvo2PNWMdpbr5s
+	 qFAz96sn95UzOyYZSy6FJvZSLXXDU0qrtsVTcfQvTzT2txker7QDObqaSP2UPrNW8i
+	 p8bU7DWfKA87A==
+Message-ID: <sashiko-outbox-283517@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 03/15] KEYS: Move key garbage collection to a
- dedicated workqueue
+Subject: Re: [PATCH v10 06/15] dns_resolver: Move the key type into a
+ separate module
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -63,11 +63,11 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Prasad N" <sprasad@microsoft.com>, "Simon Horman" <horms@kernel.org>, "Sumit
  Garg" <sumit.garg@kernel.org>, "Sven Schnelle" <svens@linux.ibm.com>, "Tom
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Guicai
- Ma" <maguicai@kylinos.cn>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-4-jarkko@kernel.org>
+ Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
+In-Reply-To: <20261221000657.335245-7-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-4-jarkko@kernel.org>
+ <20261221000657.335245-7-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -79,61 +79,82 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:17 +0000
+Date: Tue, 22 Dec 2026 00:08:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] KEYS: key_init() WQ_PERCPU key_gc_wq shares system_percpu_wq
-  worker pools
+- [Medium] dns_resolver: exit_dns_resolver() leaves failed-upcall keys
+  unreaped
 --
 
-commit 9253424c04ace8e561657d6992ccfd734927d238
+commit c01e8a99f01aa873ee947ee5db3d292a24e57146
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-KEYS: Move key garbage collection to a dedicated workqueue
+dns_resolver: Move the key type into a separate module
 
-This commit allocates a dedicated key_gc workqueue in key_init() with
-WQ_PERCPU and queues key_gc_work on it instead of using schedule_work().
+This commit moves key_type_dns_resolver into a separate dns_resolver_key
+module so that cached DNS keys no longer pin dns_resolver.ko on module
+unload, and calls key_gc_flush() in exit_dns_resolver() to flush
+unreferenced DNS keys.
 
-> diff --git a/security/keys/key.c b/security/keys/key.c
-> index c08082443418e..21a9d67f7f57d 100644
-> --- a/security/keys/key.c
-> +++ b/security/keys/key.c
+> diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
+> index b8fb9a1245bf3..0919178df33ad 100644
+> --- a/net/dns_resolver/dns_query.c
+> +++ b/net/dns_resolver/dns_query.c
 
 [ ... ]
 
-> @@ -1366,6 +1366,10 @@ void __init key_init(void)
->  	key_jar =3D kmem_cache_create("key_jar", sizeof(struct key),
->  			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
-> =20
-> +	key_gc_wq =3D alloc_workqueue("key_gc", WQ_PERCPU, 0);
-> +	if (!key_gc_wq)
-> +		panic("Cannot create key_gc workqueue\n");
+> +static void __exit exit_dns_resolver(void)
+> +{
+> +	key_revoke(dns_resolver_cache->thread_keyring);
+> +	put_cred(dns_resolver_cache);
+> +	key_gc_flush(&key_type_dns_resolver);
+> +}
 
 [Severity: Medium]
-Does allocating key_gc_wq with WQ_PERCPU and max_active 0 actually separate
-execution from system_percpu_wq?
+Can exit_dns_resolver() return while DNS keys from a failed request-key
+upcall are still alive and unreaped?
 
-workqueue_init_early() creates system_percpu_wq with the same WQ_PERCPU flag
-and max_active 0.  In alloc_pwq() -> get_percpu_pool(), any WQ_PERCPU
-workqueue without WQ_HIGHPRI or WQ_BH maps to the same per-CPU normal
-worker_pool, so key_gc_work still shares workers and pool locks with it.
+On a failed upcall, complete_request_key() calls key_negate_and_link()
+instead of key_revoke(authkey), so the auth key is only invalidated and
+still pins the target dns_resolver key and dns_resolver_cache from the
+temporary _req.<serial> session keyring.
 
-key_gc_wq only hosts the single static key_gc_work item and has no
-flush_workqueue() or drain_workqueue() callers in this patch or the rest of
-the series, so the separate flush domain is unused.
+Releasing _req.<serial> from the reaped usermodehelper task takes three
+chained RCU callbacks (delayed_put_task_struct() ->
+__put_task_struct_rcu_cb() -> put_cred_rcu()), while __key_gc_flush() only
+runs one rcu_barrier() before reaping keyrings and auth keys:
 
-Allocating this workqueue permanently reserves a struct pool_workqueue per
-possible CPU and per-node flush structures at boot with no execution or flu=
-sh
-benefit.
+security/keys/gc.c:__key_gc_flush() {
+	...
+	rcu_barrier();
+	flush_workqueue(keyring_index_wq);
+	key_gc_reap_keys(types);
+	if (!key_gc_needed(types))
+		return;
 
-If key_garbage_collector() needs to be decoupled from per-CPU system worker=
-s,
-using system_dfl_wq or system_dfl_long_wq (or an unbound workqueue if a flu=
-sh
-or reclaim domain is needed) avoids per-CPU pool_workqueue duplication.
+	key_gc_reap(&key_type_request_key_auth);
+	rcu_barrier();
+	rcu_barrier();
+	key_gc_reap_keys(types);
+}
+
+If delayed_put_task_struct() or __put_task_struct_rcu_cb() is still pending
+on entry, that first rcu_barrier() does not reach put_cred_rcu(), so
+_req.<serial> still pins the auth key when key_gc_reap() runs on
+key_type_request_key_auth.
+
+The two later rcu_barrier() calls and final key_gc_reap_keys() then reap
+_req.<serial> and drop the auth key's refcount to zero, but
+key_type_request_key_auth is never reaped again and the dns_resolver key
+remains live until background RCU callbacks and key_garbage_collector() run.
+
+With commit "KEYS: Pin the backing kernel module for a key type" pinning
+dns_resolver_key.ko per live key, immediately unloading dns_resolver_key
+after rmmod dns_resolver (such as via modprobe -r dns_resolver) fails
+transiently with -EBUSY.  Draining the task and cred RCU callbacks before
+reaping keyrings and key_type_request_key_auth would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D3
+45-1-jarkko@kernel.org?part=3D6
