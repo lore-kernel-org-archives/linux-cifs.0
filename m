@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013896;
-	b=ButfIE93OzGw09lqCiH4k3HvgyIr5B9D0bwNioLN4lV3VpNqqnuUkq+7w7cwkE+jNkG2
-	 TDlu4an5WLVPW27epGPqDsvElq44nLAk7RpBfgnPZ9329Rlc4cgIX/+yXkSjxsGGuUYOF
-	 /DPAUTpW95P20jsqnZ6XClgGm/cwWSSYNek1ZMcEZPbKHtGJ1vjSi2iLiIPNQFIB1FLAq
-	 1VMKsNhk5qb3cbG1wqSSMplu4j238LU2Hh/QgS6bh4BL89o2U1xb8b6le9vZDR/YwGhHD
-	 qhe9i+nnDFUAUACmBz8k4JMJOY3wtGqz7gUwhKusyp8lWT+6zx4CdwbS1LUinV/frxw==
+	t=1798013958;
+	b=gMY1CeUnhblPJj0KvxJCBcUtXWZhYm2ZZ9TMzL/srD/GBsQ8xsfA1jcQW8UWPPRH6Uth
+	 U7D6vNpVkX2LP7UY/Eyxd2+GqMVGP9rHbQg/t9PPhmPxwUhHHDv8TMt0hX3cTf5UmYzXf
+	 ils2JJhZrAN8EmQE+mFOAc8EAa6t54UKjU5Nnc+lCqvcAblr3Jewni+shTNm6v2SMVZbW
+	 Ns8DYz35HGN3vEahmQKJTQcfv+/gGcAzINZteqVoctgVlynKU3WP/npkCySUXYbQpuEJ9
+	 agHX7Jn88eEeVp2rTL9br/5k/Kn1xAl214tNbcxaHVdDFy1oK+bXRjZyZ6c/pcXVvKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013896;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013958;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fGfxHyImwn+mDAZvNbCmZywO7fQUE4caTdVRefifcRA=;
-	b=VhgriNRdxHNxqIKFxYZ2QHeHkWOUaVqxTZgpk2hFOGROFycVB668o6DqVz2Q16czECQo
-	 loSPknH6yWQ0vtCR7dfGqnBJopc6urMCbRx8lLxYq+TM9Cof2UH0NmEG/ks218NAhldt1
-	 dWPeEJpzK+CfKmuLWpGZI+37Okkg2LC0KHJdi+tnek5/YOce2aOVF5lrFY5dLXBG+EGG4
-	 7F8Tr3k8SOEOpDCqr4BIuvq89pjseVlpf9miCCTQRA3SvaZXVMYJP0UJned8lN8AzYi5s
-	 DQfGk8HRCAuUsQ9/VRRjzC1FXbCKnOW7gu250VO0hEly3l4SEc+P6baIg3uWPo/5FSQ==
+	bh=GzwgqPEqrpJDxqGr3S0YUriAYrVDbW3UoVWKYIl72oo=;
+	b=XeoZNMqqoaAtJuuKBPj5u+s+qEqgPfXAUtDXDMle8IkbT/Xi8yUEdvtWIbH8grX5+6Rd
+	 OY3J0xoLEnqmux/RHFAAX3K+MO4KLeVmJ1qvHAs4/M6HJh874v7sjgaujEmtB4cDSUZIv
+	 meoLPLv+h0/MgEDElSU1l0PDL7e2rNJCWvEKkRiKjbuG9nNShfFGQvDBCypLzmIAHHX6C
+	 p8c78OLgktNIsWfn2ouNLsDsIneY/jaTPO5tUSHJZX8SI07ZUfsnmLWIrsofkGKFGFKA4
+	 astaF7d6DLSkFjpSaRY72ZSyU4r4p3WmHyNgpXVTqz59QsIOU+79DRWisIOVXN3K4AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU8HKKUF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VlaUrxw/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F68606A33A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:18:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E50606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU8HKKUF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AA81F000D9;
-	Wed, 23 Dec 2026 08:18:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlaUrxw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118191F000D9;
+	Wed, 23 Dec 2026 08:19:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013896;
-	bh=fGfxHyImwn+mDAZvNbCmZywO7fQUE4caTdVRefifcRA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=JU8HKKUFFEuCSxGOjpsh1zTs7OBEl+oVmPbgm5zTWovJbzxrMsJBFQWVJdDeiM8st
-	 os5+qqFsm08TV9XgdWa5twQ0oolkXiXkq3MafOgK+YuhAyPah7JGHz+VfokI3gR3P7
-	 Piie6Rix60tIHTH9K5Op8hSe97mbcVmUFhGscYN6cSXznmBhwwr1YNK7Cljt4I1m/e
-	 bw0Jy/iE7H/WVShhCgoSLHnO4iPinDXMUoLwohWDHBmKQN9w84AZ5XVm3I9ZmJA0vh
-	 Ry2GTIffnf8RewHiG1nisZ680GoUbNl9DypKL2d3GKt1C9/MNo9NoeOhNzvHLrcw/Y
-	 nl2RJYDfE3I4Q==
-Message-ID: <sashiko-outbox-285790@kernel.org>
+	s=k20260515; t=1798013958;
+	bh=GzwgqPEqrpJDxqGr3S0YUriAYrVDbW3UoVWKYIl72oo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VlaUrxw/gLlB+0mSASbLBGNrn9H/Qu9UiRr2GehNyBu94cUS/Hvpis+Ize2HnG8ch
+	 fZ2DcpixvGR7r4zDAOL7LqsnED7Pp5gNnuVSnsiGPFJJZe4Vvu5BqlVcLx3MYxsyOV
+	 aoALVeiq0Di4Dh5fN3CDZigKEwlDu8V8SCr13Dg5dpy+AWHaw/+ZT0N8tfslCOx/s2
+	 uux6bawH4eksyVyJFGlFHbE7aSsTOUA1yJqFAB/uRLYSRaPTPofgCiyfkGJIfgsYrb
+	 3dr+GJ6Vh1CvTxjaYYrlESt88SHTCNTP8qz11dUrZ8gpXKCTov7NZ9x74Igy1Jcvv/
+	 1CIx8RaR7jUzg==
+Message-ID: <sashiko-outbox-285793@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: only reuse our own handles in
- cifs_get_readable_path()
+Subject: Re: [PATCH v2 2/2] ksmbd: require FILE_WRITE_DATA to fill holes
+ when clearing sparse
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261223080857.345660-1-zhenwenliang@google.com>
-References: <20261223080857.345660-1-zhenwenliang@google.com>
+To: "Yonghun Shin" <choam2426@78researchlab.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261223080136.18925-3-choam2426@78researchlab.com>
+References: <20261223080136.18925-1-choam2426@78researchlab.com>
+ <20261223080136.18925-3-choam2426@78researchlab.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,33 +61,93 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:18:15 +0000
+Date: Wed, 23 Dec 2026 08:19:17 +0000
 
-> cifs_get_readable_path() walks tcon->openFileList, which holds the open
-> files of every superblock using the tcon, matches by path, drops the
-> lock and only then takes a reference with find_readable_file(). A stat
-> on one mount can thus pick a file of another mount of the same share,
-> use a cinode that may already be freed, and keep a reference that the
-> other mount's cifs_kill_sb() does not wait for.
->=20
-> Skip files of other superblocks, and take the reference before
-> dropping tcon->open_file_lock.
->=20
-> Reproduced on next-20261217 with two mounts of a loopback samba share
-> (same user, different actimeo): unmounting one while stat runs on the
-> other left busy inodes on 97 of 8442 unmounts, and once oopsed in
-> _cifsFileInfo_put(); with this patch, none in 12443 unmounts.
->=20
-> This problem was found with AI-assisted search for siblings of recent
-> fixes; I have reviewed the analysis and the patch.
->=20
-> Fixes: 496902dc173d ("cifs: add a helper to find an existing readable han=
-dle to a file")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ksmbd: unlocked f_pos save/restore race in
+  ksmbd_vfs_zero_holes()
+- [Low] ksmbd: SEEK_HOLE before FILE_WRITE_DATA check creates
+  hole-presence oracle
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 0572b368008f8aa68ed4be052923e17c826c348d
+Author: Yonghun Shin <choam2426@78researchlab.com>
+
+ksmbd: require FILE_WRITE_DATA to fill holes when clearing sparse
+
+This commit checks for FILE_WRITE_DATA_LE in ksmbd_vfs_zero_holes() after
+SEEK_HOLE finds a hole, returning -EACCES otherwise, and defers allocating
+the zero buffer until a hole is about to be filled.
+
+Link: https://lore.kernel.org/linux-cifs/20261207224833.16631-1-dennylin070=
+7@gmail.com/
+
+> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+> index 36363aa3dbb00..5fd626b6c3a9b 100644
+> --- a/fs/smb/server/vfs.c
+> +++ b/fs/smb/server/vfs.c
+
+[ ... ]
+
+> @@ -1161,6 +1157,16 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
+>  			goto out;
+>  		}
+> =20
+> +		/*
+> +		 * Filling a hole writes file data. FSCTL_SET_SPARSE also takes
+> +		 * a handle that may only write attributes or append, so check
+> +		 * for FILE_WRITE_DATA here as for the other data writes.
+> +		 */
+> +		if (!(fp->daccess & FILE_WRITE_DATA_LE)) {
+> +			err =3D -EACCES;
+> +			goto out;
+> +		}
+
+[Severity: Medium]
+Can concurrent requests on the same handle race on f->f_pos when
+ksmbd_vfs_zero_holes() saves and restores it without locking?
+
+queue_ksmbd_work() runs pipelined requests on the same handle concurrently.
+ksmbd_vfs_zero_holes() saves and restores f->f_pos without f->f_pos_lock,
+while vfs_llseek(f, pos, SEEK_HOLE) updates f->f_pos before the
+FILE_WRITE_DATA_LE check rejects the handle:
+
+CPU0                                CPU1
+ksmbd_vfs_zero_holes()
+  saved_pos =3D f->f_pos (0)
+  vfs_llseek(f, 0, SEEK_HOLE)
+    f->f_pos =3D hole
+                                    ksmbd_vfs_zero_holes()
+                                      saved_pos =3D f->f_pos (hole)
+                                      vfs_llseek(f, 0, SEEK_HOLE)
+  !(daccess & FILE_WRITE_DATA_LE)
+  f->f_pos =3D 0
+                                      !(daccess & FILE_WRITE_DATA_LE)
+                                      f->f_pos =3D hole  <-- leaks hole off=
+set
+
+A refused attribute-only handle is left with f->f_pos at the hole offset,
+so a later FilePositionInformation query can read it without
+FILE_READ_DATA_LE.
+
+Restoring a stale saved_pos also clobbers concurrent updates from
+set_file_position_info() or reads/writes, and the unlocked 64-bit f->f_pos
+accesses across kworkers are a data race.
+
+[Severity: Low]
+Does checking FILE_WRITE_DATA_LE only after SEEK_HOLE finds a hole turn
+FSCTL_SET_SPARSE into a hole-presence oracle for handles without
+FILE_READ_DATA_LE?
+
+A handle without FILE_READ_DATA_LE or FILE_WRITE_DATA_LE gets
+STATUS_ACCESS_DENIED if a sparse file has any hole or unwritten extent
+before EOF and STATUS_SUCCESS otherwise, whereas
+fsctl_query_allocated_ranges() gates extent queries on FILE_READ_DATA_LE.
+
+This ordering also runs synchronous page-cache writeback via
+file_write_and_wait() before rejecting an unauthorized handle.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223080857.3456=
-60-1-zhenwenliang@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223080136.1892=
+5-1-choam2426@78researchlab.com?part=3D2
