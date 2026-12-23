@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041468;
-	b=IAbK9HOx27WuA1NUhBo/pUad6OKb89qx3so9hGdXlWWA2XRRtkd1+3GEr4ZUhH4me/ax
-	 uHF25KkZ0SlEjnBYniq7rRpHNI4/DUuemgatn/tHAnNBk0IawA/q0dK8wMmBEqUobrYRh
-	 fPmJBsn3NAIMpcjjcCq4MB7GUQLougcmPobnXVd5xpEa6P4WYkOF5yoCHxn7f+ufRVVU4
-	 SQ3ee9oPNLo8gqzR3GCrX9p6Iz3frwpzWJ89HaTGsYptxijKCf/Rk3z4EK3E8IbSXhC/Q
-	 5hMDME71nWYGomZ/tKi+NMXQVjLMgbP6kLMJ3bJ2MejL1LAusro2k3L8BNgx6eOtfMA==
+	t=1798042476;
+	b=fAHtOIIJeDnWsH0VSsIloue+W7g+Kt5gVcuOZVryWWdC1wt1nk1zCrNjfNrdJ3VKOjVL
+	 2odu4Oilfob1kQSMKyIjDB7QwwNJv/aAiqiT2S019DqIyobXrPk2QcZjVXpQwe/YqN+yK
+	 Im+pfKwuCA64Hp0BuBFrSx/8qupCDT37xS7j05tYKt52yach1TX3VcPHAHDFZHKgFlKmL
+	 3JnxW0jYzB96Prtm981SWcxFK+iqOElHbXZw8zSMRKoY9G1jTJzM0VnQlTKFvAVlxEbWM
+	 p1kkVY10OVt74Hd3d9hb+WQsyTBrAoukQKw0BMuu8GHjmY2eCjvvrOV2DFqFSyKKkRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-	b=JVKwMm6+j/qtQEUqeN/3RPcRrvYjBWoAlAmZD9pvpyv4N2N17BQtuu931yO+BKBactsL
-	 V1l11wvgy5GDpD8MztKkz6Voi7ZRA6e1Q2e4gG/8XM8QZ5YqzdqeRh7t7//gYmtxaNgwi
-	 oweRzVblxw/qy0EC6CTBoGqZB4BCb9vir0p2uSVzJ4/e+FTn5PTsmHAQlIM3CouX34Whl
-	 YUUQ67IjH2Che0jbEclCwfxrWRADJM0xqj65Ww/SjfbuMFjjlcKVaAr8VGg7wEkOiG+Bz
-	 dVUGoMslegwFMEHvQdkkCS9LfUNI4Jc0huOF2W1aR2LphvSkbVsyZoJERYiZD3Yz3oA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kOqhgND2bwCBTydZd+gVRMzmM1tu1D6H4GPKVastDMY=;
+	b=oHATdEj/tPogdZX6zUw0U26aEO2vm7+uv9hiDVpBdmBesSMgbBdeZrc3lLgYSFuyw0qf
+	 0bhX9TuPFevq9i/xDsLhADrs/SHzmAxub7wZpGmEIA7EKiVMgBjkyjO6ikSrCP8B32+Sv
+	 K4/IrIMOr40Cfj9UT6wnlBx7+WfkGwCF/jLm8m0IuXpL+avkNQH489reNhnXG7bjNfZtb
+	 QXsjdkaFOWu/0KmHkCjRklxoY/YWi4ghbzwA6dzOfkuhoDK0iXTQSQJupDd+PX2WSBHiV
+	 9mNA1x/zwk0muevcYCICE+0mJ6XKxMZxN9PYxOoNXnErk1kdyQs415yyjD6mxl1QhRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j11ZsxCi;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iiZBymNm;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC55606A333
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 15:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC55606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF8D606A31F
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 16:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF8D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j11ZsxCi
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so912604a91.2
-        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 07:57:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iiZBymNm
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so983914b3a.0
+        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:14:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798041467; x=1798646267; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-        b=j11ZsxCiSlNAMAuSv4C6+qJYT6uPNUMCUYGVGDH7AN7A4xSj1h8YqH/O7gXuVCs86V
-         +zo4YpSF0OXRysBdwXDeYmKApTcuMWPnMcXhpyekiqLXz3zHplvzLbzItSQ/8aAz8L1R
-         wQ8YPRPovQcrz8UkS7OOzmMK2o8p0BuU7OBdcdwzAfJ9Q5JbUUFtFLkMf3AuGpI1NFBD
-         czMjQhni9pjztxeu/oirtn0XfK3fU5RnzXn3J9zGtY/+qNuNVhj0qY+Jus2Hk65xL96L
-         zbi53RT6TkF9Tw2B0EvadK8d1Ltmht20uEtJo32p4/WQL8PTl56ix6c/G55TIWvtwwJ5
-         78Hg==
+        d=gmail.com; s=20260707; t=1798042475; x=1798647275; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kOqhgND2bwCBTydZd+gVRMzmM1tu1D6H4GPKVastDMY=;
+        b=iiZBymNm7lSNtWah+QQvUvfjX74QQPMM/NWKjuPwtjBz+3axP4c/lxqjeaBytLE2xX
+         22K4Ry874XMw4kvU0EinTFaFgEVZ5up9LtCcCdbPWerWVFMH/s5CPqCbkWilQIpN6mmy
+         JYy41pIplcWGxYCgMUB2Tj2dU/G1wt1mPrfadOL3XJi7j1zT0NRQ6ZTH3Hgbk7z8RHnn
+         KbgPBi18UYNr9RyhmItEohKhgVc8nZ4mBVX2HISIXeuM6ZWYkJ0cV/bQBb2GIMlAqBbp
+         6SyxNaDiT45ANZX8nEVTCAF5to9yUcwuhiO+379hKdEJJQcBoB9TXgEmYO0o+kZ2HYZE
+         npsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798041467; x=1798646267;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1hxtUfDYTfIMajtdvuT5sobMiz6qSIuet+vgdj/nZw=;
-        b=hkjl/JJMhcfuSBApipQG9zPPH0saVVIlkX0nphQcf/PS1SomM9RihU61BYRq1Y1hO9
-         XMLf7LAhJF2rAOkx5RtvdZY5BBTSkoze5ZGMiRzuza1RaUOnRpZfEYbTzVwTPCB9UEog
-         iMTcfQhi3QT2Rrp6NZ8Qb7EX1gyRQvs2GNdaJ1dwX13aQcS/+cNlBHHV/n48pJa+QSkP
-         8oeRGwBq13yL94SvyXyhpAitS1rr8iNwhnqjju1R5BuXCy75PBpzNIehFWUEFz1gR9Jt
-         VMynOSXcU9HP8uMhafl8UdbmpafsRNUNP+qCBNVgBY3k2NuuMKNIqyZ3oVexUPJkdg1Y
-         lV7g==
-X-Forwarded-Encrypted: i=1; AL+hErG8qDV1Z/N74gHUQuhVkEy7enXOoGqmHouLNYvrk4AW9HtF9qcs0KtwnRLJu93vzQNHy1bhe1fP3srC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJX2U8wuY8Hg34HolkG2tDl6a7mCGvHSm2e/gBZtGIo0xFPzZX
-	Hal/edHpY0nZGn3srzOEQ221DOTO0rOIU7u6PzQSIbWWskHEtLSoNX4c
-X-Gm-Gg: AZFdTZdC/1rIrT3RP3+2J1tq0AJkt2Mp/KjxZ+PGLe6ZqTOJsPThh5hRIQgDjv3odOm
-	nia+gbCzUaEQplqSVwGKqvr6N5N2OX5l7rnWx86vpJuBWwQiOyjO4a39gha9q85gHkaQnEjTaHS
-	8lJUCkpFKhamHagr+lJmHUz+TkL3Jlg0YJyCCmolqdgM13Sz8ecH/WTlwIwWf/jzD2I/ahWIiGD
-	r9apuAWcN5YTXqNjE6zVaVk/3HgVq/TyVcdtacfPdzKsIJYndCFqykzuERwVcP8zTFgiDvue7d1
-	/kGb3/AUzfck8/H5qng5WuQajO+1sXBfrYD4dqrGeZ9bi0R4u24PEoWSs76Ir8edxdyhQJ68lCF
-	KewZ3jDwXsvds6Og36kduQ0r3wKJ7FZsTvfp3jznoWjUCh+TO+frMAwbBMyaRVSMPKcsGvWgW7E
-	D2eVvNxSZhUMKb1Iia6dpT+Q1UxOk6SrUF3UBjkVOxYXxGzvR/Z3oqMYzEgZ4NUjk+0doP03bpx
-	8in77h2rVv0wjwvmn6mpghRYbnjIfkb78H9bgrTLSxNBSrneA0P8YM3Pp5NoQ5n2FHV+osV9lJW
-	1M2p7AaD/zXy8BdLZ9qLd1SCJBzDNcLFa3dlJBge/thfKQpk2Y4wn6aX4wCizz/cGWQCZDRmag6
-	kgHmHzzgXb6aVluvNoLp9fWq4NA5z9PkU7XVd/2Y9QSqwPV+xk/AtvrMT
-X-Received: by 2002:a17:90b:4ccb:b0:3bb:7763:d245 with SMTP id 98e67ed59e1d1-3bbbaed31b6mr5133881a91.5.1798041466969;
-        Wed, 23 Dec 2026 07:57:46 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm20756723a91.9.2026.12.23.07.57.44
+        d=1e100.net; s=20260707; t=1798042475; x=1798647275;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kOqhgND2bwCBTydZd+gVRMzmM1tu1D6H4GPKVastDMY=;
+        b=I8TWgbu/rtjEsJfmz222x4exdv5qcG03/q2qlBWBHw/V6DxAdla24F/eIj+cl58Pfg
+         wit4H8T2r7pwwPLCqDg/lzgxh1TfIEwiFxyNy0fzS5TU5LOC/mNryWnTmZH5Z8y99b0q
+         ebGz8Al+4zb7C/UPiXYZL7NcR+l7lgcBkBFztM6sG20JPbBjcE+yWIuqPcOoEnQCajfV
+         2oyMMsLqfJmhzZNrYE9Flbfj2nXaoFzmRvvPcLGasjo7OqZ8dq6+HIaSySCdH2PRvxVe
+         UVy5YokUXQPdpNjyMXxSkRsCtYqAJ9rIYXjEB+HNVKO/FdID4BNleaIWhpMQrOKroE4e
+         QLmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmU6Xcxlj+hyWKhUtE0HGatA2FPH80dOkW7Cja2GWccbyQkcO/ypFR3ekmCOTM/1rzK1a5M42vBEib@vger.kernel.org
+X-Gm-Message-State: AB4q+uExqdBJQfFx1Y3BuudtQprCA6w2VLV1ZNaiY0yG0zoJU2cbWqSN
+	GTYSqk/NyKKNc0OP0H/S79DMTtvGw8pcadleEcX3r9fUmVqXRb+rhOpS
+X-Gm-Gg: AZFdTZfG72gDmnR7odo+O2dbr0RCcGc4M1xv/MT8ypwY+xOkRBmSah1BdIUU5r9Be/P
+	Tk0YyaxaBkVZse7VXAsOX1S17INgRM9W2yRdHcqSnC8uLeXLYRpo0R5iHFVXxKXUz62dwpP4XNG
+	QHCw2z9TLS7rSj45j5NsWv029C5NP/jHuilPOOyXBm98e8twOwscebSb+X1Y9rk3JIkbn026Kyd
+	VV6von0V22tsq7Hq3ekuA/vcSyOROC1syVrCRNO70DrsuA43Kzj4hLdGXNGP/It0TsfoEugNGLi
+	GOZe9y/NT9iZrazyHyuMGdGNaEaKTYm+K+WKnKBQNyTJt/vsZ3xjvZnSw7MrRO2xp4fcgMBoVeA
+	5qdGdDYve0sBhsJi+t2h+ypxRMpfk5Xkx435Uy51z3DXKCXlASwUbc/wh+AzeZqvxUifnLlCmmy
+	vd197awWDRNWC9bL4WFGwuvaJtzVfsCygsVRvNm/TUodnboFdgBwYpT1CVSBi9b3ZZogIXsrPXh
+	4sxKkKhToVgBTW1kkspEmWopk1odvJ39SLDkW1bpFN9I0Bc6SKhRPhlcZUtUzeLJ3JanKw+u2Qv
+	iYKQo7h72HzWZ4Dj0rIrChvSo27V8nkuuXoL46e3nfTOH63oUK7/OgktmRAtGNMv6ctBn5h9gbj
+	+aiIMDuR6X7yJro8j4+Kb
+X-Received: by 2002:a17:903:298f:b0:2f7:23a1:d67e with SMTP id d9443c01a7336-2f7722fdd4amr51627565ad.47.1798042475309;
+        Wed, 23 Dec 2026 08:14:35 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm89737385ad.70.2026.12.23.08.14.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:57:46 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
+        Wed, 23 Dec 2026 08:14:35 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
 	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: Re: [PATCH v11 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
-Date: Thu, 24 Dec 2026 00:56:59 +0900
-Message-ID: <20261223155659.519-1-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222145309.519-2-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com> <20261222145309.519-2-sid753855@gmail.com>
+	David Howells <dhowells@redhat.com>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH] smb: client: do not flush dirty pages in buffered cifs_prepare_read()
+Date: Thu, 24 Dec 2026 00:14:30 +0800
+Message-ID: <20261223161430.2826573-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,37 +101,76 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the remaining Sashiko [Medium] on v11:
+cifs_prepare_read() unconditionally passes can_flush=true to
+cifs_reopen_file_retry() when req->cfile->invalidHandle is set.  On
+the buffered read paths that cifs uses (NETFS_READAHEAD,
+NETFS_READPAGE, NETFS_READ_GAPS and NETFS_READ_FOR_WRITE), netfs
+invokes ->prepare_read() while the calling task holds the target
+folio locked.
 
-> When stripping removes every ACE, does set_info_sec() still wipe
-> the inherited POSIX ACLs and skip DACL inheritance?
+If a connection reset invalidates the handle and a partial write leaves
+a folio dirty but not uptodate, a subsequent buffered read of that
+folio enters filemap_read_folio() -> netfs_read_folio() ->
+netfs_read_gaps() -> netfs_read_to_pagecache() -> cifs_prepare_read()
+with the folio locked.  cifs_reopen_file(..., true, ...) then calls
+filemap_write_and_wait(inode->i_mapping) -> netfs_writepages() ->
+writeback_iter() -> folio_wait_bit_common(), deadlocking permanently in
+uninterruptible sleep on its own folio lock.
 
-This is correct: when all ACEs are NFS mode ACEs, parse_dacl()
-marks the DACL absent, and set_info_sec() calls
-ksmbd_vfs_remove_acl_xattrs() before checking store_sd.  The
-inherited POSIX ACLs are removed and smb2_open() does not call
-smb_inherit_dacl() because smb2_create_sd_buffer() returns 0.
+Reproduced on v7.4-rc5+ (d14d00a5fea1, KASAN, no out-of-tree modules
+loaded, with runtime-disabled local tracing hooks) against ksmbd
+(SMB 3.1.1; seen with leases plus POSIX extensions, and without leases
+both with and without POSIX extensions) by opening an existing 16-byte
+file, dropping the TCP connection, writing 16 bytes at offset 0, and
+reading at offset 0.  The reader was still blocked 150 seconds later:
 
-I chose not to fix this in v11 for two reasons:
+  [<0>] folio_wait_bit_common+0x6c9/0xcb0
+  [<0>] writeback_iter+0x8a2/0x11f0
+  [<0>] netfs_writepages+0x13c/0x26d0
+  [<0>] do_writepages+0x360/0x5f0
+  [<0>] filemap_write_and_wait_range+0x247/0x360
+  [<0>] cifs_reopen_file+0x12c3/0x1ec0
+  [<0>] cifs_reopen_file_retry+0x428/0xbd0
+  [<0>] cifs_prepare_read+0x79d/0xe10
+  [<0>] netfs_read_to_pagecache+0xa26/0x1750
+  [<0>] netfs_read_folio+0xb03/0x10d0
+  [<0>] filemap_read_folio+0x5c/0x180
 
-1. This scenario requires a client that crafts an SD_BUFFER
-   containing only NFS mode ACEs with no Windows ACEs -- this is
-   not a legitimate client operation; only an attacker would do
-   this.  The unpatched behaviour in this case applies SUID bits,
-   which is strictly worse than losing inherited ACLs.
+Only allow cifs_reopen_file_retry() to flush dirty pages when
+rreq->origin is NETFS_DIO_READ or NETFS_UNBUFFERED_READ, where no folio
+locks are held.  On buffered reads, netfs_read_gaps() already preserves
+dirty sub-ranges via sink folios without requiring writeback before
+reading.  With can_flush=false, cifs_reopen_file() also skips the
+post-reopen inode attribute refresh, as it already does for reopens
+from the writeback paths.
 
-2. Fixing it properly (returning -ENOENT before removing ACLs)
-   conflicts with preserving the owner/group that Namjae requested
-   in the v8 review.  Returning -ENOENT from parse_dacl() causes
-   parse_sec_desc() to abort, discarding the owner and group SIDs.
+Fixes: 69c3c023af25 ("cifs: Implement netfslib hooks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+ fs/smb/client/file.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-If you would like this addressed, one approach is to skip
-ksmbd_vfs_remove_acl_xattrs() when type_check && dacl ==
-KSMBD_ACL_ABSENT, but that changes the pre-existing behaviour
-for the SET_INFO path as well.  I would prefer to handle this as
-a separate follow-up patch if needed.
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 151832351..9a5dc062d 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -636,7 +636,10 @@ static int cifs_prepare_read(struct netfs_io_subrequest *subreq)
+ 				     tlink_tcon(req->cfile->tlink));
+ 
+ 	if (req->cfile->invalidHandle) {
+-		rc = cifs_reopen_file_retry(req->cfile, true, rdata);
++		bool can_flush = rreq->origin == NETFS_DIO_READ ||
++				 rreq->origin == NETFS_UNBUFFERED_READ;
++
++		rc = cifs_reopen_file_retry(req->cfile, can_flush, rdata);
+ 		if (rc)
+ 			return rc;
+ 	}
 
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
+-- 
+2.49.0
+
