@@ -1,104 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991076;
-	b=sUubiVVjliz7bKRAvGE111d2FIsBa4iaPqGCRgkMZCMHJtxx6RoTb6KnWfRk/x9x3VJn
-	 bhjhRz8N5mWIfjMHosk3XpF70WduIsx30/hJoKZ2KBwVqlFlG0K91OWGqNyUJVRQ7eMTa
-	 Hv6KNIjMI164Ialic5RZLehWlS/OpZGcTB8uQ2gpohvl8HU3zCN9f4noOM/Kw5Aq37l5K
-	 9qmPMBoUsbbSBNWqj/fVuCYaLAl4wCXZ1MuFxtGvH5iNd/S6sx4w8QbfZ/dKaejbjKhkX
-	 vlVHnAVAEiUcVqlFF2802NYQ3WwBTKMU2BDdBPccYX3MgQQNmXZdnuZvALerDiNX5Xg==
+	t=1797991100;
+	b=wXCXKvnF3IykkboY/UE2DSQvcFRXy42fGx0llIVgcc7AwsyDeQTgJMUtFbzqeYEDgFPR
+	 aWjnZsU2ujyYSDTySRcOLbXDjMb2KOSWHSndpHZ7skebQP/i/0HaIpgfEw0TCjy+O+C+o
+	 EVLgdl9RM6XJ3L/APOVN7xGCP0/KoVCc+JvQ+sm6QDbTJ1wF5FDZ1VORvseXMeT1KiOqb
+	 USK5ZT2yAi6gp+dFhfZgGQPe2fuW7uXgXHzc61ccWpFZr7f2yUhi8mvAHg0k6xCBcfo5a
+	 BdnVtG3d/d6pf6yOhjo02ik5suHaMsZ5B1/6wUoTlEA6fLMa68z4goBVCmJyTGB0Jbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991100;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PfrgCZ42BL0+eMmHURC8k+wxR1R5cgUVxfQHALnYJbw=;
-	b=KGufBJ6/6Y1BhQe2KgJh0PWDxJjiFNIOre3nrwxiQ2gPCJ5G3WgAEENke0y08nguFgrm
-	 0tOtjjODLgsoTGT6Ea1dJRr59L4JRDH/ubTDPYY285l4kZinDFGw8B3/7nsa/D4aLN39h
-	 e1wzVbgKdlV3E5952Em6UnUua+fx5jJGsWJ3eHJIMZg16r2wMwPg5qEgdTusdAsOQ0dEo
-	 thZOR5zjAsxv/25FJNSspqPB6jI/KTyEKVNu8UkumbGiqTbUfaWZnrF1gXGZ9bbwKOGjl
-	 wwDyuYA7F0DdtidVl4MXfrJlJIzLAKF7UbbefE5egQCCuOb/qFTIaQdMa9Buz5t02iA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
+	b=U1rVGRnvIM6o9sAGl4833Aek4ObfWGMAiqZ7Axg08JlnGM8OjTT2Rd2kPkqb148xV48/
+	 J9OCCi8GvQftHsDwA6RmLYvZl9o4jG3HEWvPk+IauTTbGug1k5ApeM1XtogLiNJu3H0Ja
+	 DAXx3CH5MrB+FXWHDqsn+6EooU1odeonrJcwJHZ+2UKAM2PJsBYHjau9kUbrJSN64wipK
+	 tPIwhwZBPGVohAQoaeuXGj6anFgnUtz4sJIVngungke4clwKQvQPNIppELOtjYEbtEae5
+	 60r7mANBHnN8qOexKHDWcfxuYUfpe4vAUet4+n1xZfrEYZayAZ+7VPYT5tRoR5gndyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NZ5hB4qo;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="D8y/97Yv";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1DA606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB1DA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897C1606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897C1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NZ5hB4qo
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so3337290eec.1
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:57:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D8y/97Yv
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so1339639c88.0
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:58:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991075; x=1798595875; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PfrgCZ42BL0+eMmHURC8k+wxR1R5cgUVxfQHALnYJbw=;
-        b=NZ5hB4qokz/GFAL3XfJS5wziw8zCGAlQ8Vip+MVFUgdrcbMZmfBSTp7Ecu+yBId9bQ
-         YC482qH1nXXLb+Dyn72d9kii1z68xt+Y8p4HiQl8B6QzlySYQkwmOx544yyoE4cRluUQ
-         rGQb0bXF9NDZDKflXm+S3zFcmaxrbbV1EKQSq2hL7VuSnkDUe0ls0P1WJb7hXMSRuLLV
-         RIT3B/tNSwOFu/Six6nTSwdjoTUzP0u8jqo8CPnikHce3XPz7OO4YhxxrbULhYeDc2Bm
-         KI1lnZZvYNVAcU+2NLm43q69mi4A85U2fSovg+CMH2wZYXHasP1/MNfPIggt7HqbR4zP
-         xWUQ==
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991100; x=1798595900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
+        b=D8y/97YvSw1tGl0Vut1Lgka3VMXWvWmsKAPD87O99qHRb+Q/8W8L32CAC7K+7YkIJ+
+         0h0EuPONH+2h8yP8fPoKG3xNt6yCD1DILtNUJ45OZT4ielntLA//0kSgy11Nm23tByjS
+         5qkJNSumHAuD0wvzrAYXlsvZ4iqXVwCuYB/CjtUPgwHW5WbupN5aVTXe7g2UiUG5Ombc
+         j2b4VTVIXsBAdqnUmpPYErk2So2uSlZktnFtaR4ptSl6xUtkf7L8ZRyUYXaY1JddX7A0
+         yyDsG+7Cu0YEqc8XjZvBEWYrn4ac+0K4amsMHZ9laNUB5IMY/jyEhw2qCTnNQ/PXr5ST
+         hmvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991075; x=1798595875;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PfrgCZ42BL0+eMmHURC8k+wxR1R5cgUVxfQHALnYJbw=;
-        b=yojkvimNbUG0TMsns4ug56zerhGCov9/Yrr0zZgdQbJdu2i/GmiPhUT/1SzDSarMeE
-         9b91U8tsHsHZLnPbh/8a7sVsXo4dOItNFgQiAqXIebLAi60cvhVu/VR9yMXgvzNECa8A
-         L5dSID1fKxT3TyWwPZAdEK9qZkpXvd/C0LFSNkg/xSqxRLC5+pImbE92gcFEnbaQglod
-         zxEEMKM3jBDVkn5Q6RGVhg4Mj0V1PS9ONXQz8BHZYo4iA9/DUdipTjeElVfZoqARbZmH
-         QeXF7DOv49x6NQL5xkrcERX1AgmHWfYwZVMnER47esQqcp+bBRg2dnTRfzljXwL6LEMY
-         yLlg==
-X-Forwarded-Encrypted: i=1; AL+hErEvqcnGNKseLsgNKO+82RSNHLvm6sw+jjCIPGMXRUbpbTfVaHS0HpKWJsokn9VVuTXPnnpZflC79Eo1@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1I6xt0lT/ZKxAjYmF3Q2ljYPsXrneRiOC6gStx8IZqmGQfiHd
-	uy3D6lVH9mK68VA6f/dLt6YkaBG+VPhVt3h4iQWXMko2xjTZhWZJzePZocWTOCS5IJXn79sIs3D
-	iY50T
-X-Gm-Gg: AZFdTZf+iYaKQGGaj0eIvkRkOJXMWouEhNDXNIJdru9IsJaAW7bBD5CiRtSV5LgLMyv
-	hVn92P17GF5iirwOqPI/8LgAJ+6yxkjymix7WjGFgMttB8XNWolpgbzauInAKPux9cl4usRZFXr
-	ak/VXTdjXWPPBzzXiyghvRWMIyFNt2NQNpMXkoheUmZbU+O8mFSiSy+iLY2N7Zyak1fDelrq9m2
-	nGCt0KF2iHA/awaxRLtjYzMDJcOUDbdtjHyfyM8mtLoG7EfNXZmAxwu8oVP/Eo17eltGQHkF6uJ
-	/iJiZfi5L98XZ8h5+JZ7LI7f0M01ROL61vPjt0cscxHhlCk3O3/2XEs7MRvsRZPOkStNYEW+vMC
-	1KDAPG8gEsPgWjwreaHuI2v6MRyhWxuUu/Bq3zy7ZvTaJNlXvv0jX8lALnQQXDzkg8cuP1/wldy
-	OfSvCcKM3ncuwTt+G0FwLAJm2WoovP77GmUklVzgEWtZ81pizodIBUybHLcnrUQBWI7SytIg2Mp
-	iHJlK49Nq/akfyONZ3HCDRJ6s5L0US6sxBX7SbrxARcc5U1DkU0qd1Jmcq2E1zQ+w+R/ZFw3zTY
-	99RSc+Dn3DzIgkhV8s+g2zZR7rvTHRuyROsRPScYAtJ83pbqrMDslF7TgFVC/BfSNes63T9ntd6
-	Zb5fBS+wsjfsDmASQbZbDlA==
-X-Received: by 2002:a05:7300:7312:b0:38a:ba87:714b with SMTP id 5a478bee46e88-38b278cfe18mr5532550eec.11.1797991074670;
-        Tue, 22 Dec 2026 17:57:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797991100; x=1798595900;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
+        b=qcIhRx4Q5whO9a8z3unoIe7bu/GE+49xpisgAb+KqdgwDJuNul7BKE5Up0LHzCnZRc
+         tCvcKR7MruuQGfKeuVGQPCMdl3gZKra8f8dJgDGFGmWaTSYEBiy4ll0q15LxgcNqVspI
+         +99jlouedgCeUTmxn9n2ANzGPiFt+yEW1eiDaQItOBxnzNDSWTW2VthLijSplMH9YO7h
+         riukq3Y1JzdmbsaW1DNADPX0D8uV8c495Xyd0SWH7del5A/mzn8QdNLLHVkO4yQOpymS
+         FNvKojGLPF8FgNFiiiIrHz1QoAeuxo1o2GWw7UBxHFGpoTYM1uLhp399xQXurp2y+oRg
+         B/zw==
+X-Forwarded-Encrypted: i=1; AL+hErEshKMXyVCTOo8oJhg3O9qvBRZQzuyO/bnVORNvMpn0BsDBkM6T9P8WA1IHcW5DPTJNfdGsUZkUOMPf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBLUaPeSnY6KXvnw/iJgmRcjEW5GEJqY6z6XVjRVSrP2h1+oS0
+	CVTGX+QzGuxpKtcsfznDIvVZLBXlh1CVgIkMbZz2SGs+9qgLwrNLMK6itKD6zpl6Edc=
+X-Gm-Gg: AZFdTZdwpG+0k2gUevaAKqMJ+6ygwl1cB0fGWDsajTyW70I1yMh/NmJhQYYk/JGf23F
+	PmNBtN5xnk3oukS3+AeznhP2PxKf6jpM0RW4ETIFGlWjYgveYZ2i9q9wmelykjHXppikg4v+TDW
+	47fN7GsiM0/x4tn9WUdmuPWhZUIU74p4xP0FEeDQc1d8/QcKg/A9vHZDJOZv3gmVhCyM7CSiIzD
+	JAlSG8KSuDZau3bqfgQHDCH193983eCk0O4loiIr+xByYlgVxUgGuimXAXVOKaALEHVGfcLgvvX
+	Hnf9+c42tUIaPIbs/JMJVcDanmRMQJbtbjnMWEqdzht7k8h1J98CilA9/UeeU9WmbyGqQ5dhcBi
+	WScws9oZSUzeH2qMKhiKnK2Hq5Mta351+KvOpqto0WCItMVkbOMlUQ8U4JYxc8yHU+gspacISuP
+	lCf+1Ywpc/JHH9ZbpzON8wCDBp87/DVxI/wZevpGzqi7+gawMvkdgOwWAWqyn0Cx2WKDnjYquRM
+	QLCFLjS071/aGw38JJk2AK7KZovz9KSb8CY8YD527QgvWr7Zry0IgMzVjH95pngebsz+TN/BPdC
+	kHw6a9RzIdXYu5kNourxDwQXKSX9BmuqLW7wOT6sbHzGr3bU56gHrmm9oYwkqM1NaJgUGR1gtil
+	8RZL/GVwi1pLPVgpE463erA==
+X-Received: by 2002:a05:7300:6d08:b0:38d:13b:21e5 with SMTP id 5a478bee46e88-38d013b264cmr3997062eec.1.1797991099512;
+        Tue, 22 Dec 2026 17:58:19 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm37525873eec.20.2026.12.22.17.57.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm37531270eec.20.2026.12.22.17.58.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:57:54 -0800 (PST)
+        Tue, 22 Dec 2026 17:58:18 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
-To: Dairui Zhang <zhangdairui@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Steve French <smfrench@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
 	linux-cifs@vger.kernel.org,
-	Yonghun Shin <choam2426@78researchlab.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: reject durable handle reconnects through another share
-Date: Wed, 23 Dec 2026 10:57:15 +0900
-Message-ID: <20261223015716.18278-2-choam2426@78researchlab.com>
+	Ian Bridges <icb@fastmail.org>,
+	Jan Koester <jan.koester@tuxist.de>,
+	Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
+	Yonghun Shin <choam2426@78researchlab.com>
+Subject: [PATCH 0/2] ksmbd: match SIDs exactly in the DACL access check
+Date: Wed, 23 Dec 2026 10:58:02 +0900
+Message-ID: <20261223015804.18298-1-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223015716.18278-1-choam2426@78researchlab.com>
-References: <20260926081335.1671600-1-zhangdairui@gmail.com>
- <20261223015716.18278-1-choam2426@78researchlab.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -110,101 +103,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A durable open that was preserved after a disconnect can be reclaimed
-through a tree connect to any share that the same user can access.
-smb2_check_durable_oplock() compares the reconnect name with the open
-only for lease-backed handles. Batch oplock handles skip that check, as
-MS-SMB2 3.3.5.9.7 specifies. ksmbd_reopen_durable_fd() then binds the
-open to the new tree connect and its share.
+smb_check_perm_dacl() still picks the ACEs that apply to the caller
+with compare_sids(), which compares only the sub-authorities that both
+SIDs have. Explicit requests are protected by a second, exact check,
+but a MAXIMUM_ALLOWED open is granted the mask of every ACE whose SID
+matches by prefix. An ACE for S-1-1-0-123 counts as Everyone, and an
+ACE for the domain SID or for <user SID>-1 counts as the user. When a
+DACL has such an ACE, a user whose FILE_READ_DATA open is denied can
+then open the file with MAXIMUM_ALLOWED and read it.
 
-Share policy such as "read only" is checked against the tree connect of
-each request, but the access of the open was granted on the original
-share. ksmbd grants an open with write access on a read-only share and
-refuses the writes later. If that open is reconnected through a
-writable share of the same user, writes to the file on the read-only
-share succeed.
+Patch 1 uses smb_sid_equal() and smb_sid_is_owner_rights() in both
+walks of smb_check_perm_dacl(). Patch 2 adds a KUnit case for it.
 
-Dairui Zhang reported that a durable open is not bound to its original
-share and suggested binding it; commit 783a7fc45499 ("ksmbd: fix OOB
-read and cross-share confusion in ksmbd_validate_name_reconnect()")
-checks the share path in the name validation, which only lease
-reconnects go through. Sung Byeongchan reported that batch oplock
-reconnects can rebind the open to another tree and proposed sending
-them through that validation. That was turned down, because MS-SMB2
-3.3.5.9.7 does not validate the name for them.
+The prefix matching has come up on the list before:
 
-Reject a reconnect when the share of the tree connect is not the share
-of the open, before the oplock and lease checks. The file name is still
-not checked, so batch oplock reconnects keep the MS-SMB2 behaviour.
-MS-SMB2 3.3.5.9.7 does not compare the share of the tree connect with
-that of the open, for lease or batch oplock handles. A client
-reconnects through the share on which it opened the file (MS-SMB2
-3.2.4.4), so this only refuses reconnects that a conforming client
-does not send. Samba also fails a durable reconnect whose share path
-does not match.
+- Jan Koester's RFC asked whether the callers of compare_sids() should
+  move to exact matching, and its patch 4/6 compares the caller's SID
+  exactly in both walks of smb_check_perm_dacl(). Namjae replied:
+  "Please don't change the existing callers. Some of them rely on
+  prefix matching on purpose. If exact comparison is needed, add an
+  exact-match helper and convert only the relevant callers."
+  https://lore.kernel.org/linux-cifs/cover.1793168155.git.jan.koester@tuxist.de/
+  https://lore.kernel.org/linux-cifs/0af1c57ce139532dcc7604fea622675a500e93d8.1793168155.git.jan.koester@tuxist.de/
+  https://lore.kernel.org/linux-cifs/CAKYAXd-LSxEBXu2P6S1PGid2rzzWELcCncP02guz6zMGkZc5VQ@mail.gmail.com/
+  This series changes only the comparisons in smb_check_perm_dacl()
+  that decide whether an ACE is for the caller, Everyone,
+  Authenticated Users or OWNER RIGHTS. These are the relevant ones: a
+  MAXIMUM_ALLOWED open gets the mask of every ACE they accept, so a
+  prefix match there grants the caller what the DACL gives another
+  SID. They now use the existing exact-match helpers smb_sid_equal()
+  and smb_sid_is_owner_rights(). The NFS mode SID, which carries the
+  mode in its sub-authorities, and the other callers of compare_sids()
+  keep prefix matching.
+- Ian Bridges' patch that matches SIDs exactly in parse_dacl() is in
+  mainline since the ksmbd 7.5-rc1 merge. It does not touch
+  smb_check_perm_dacl():
+  https://lore.kernel.org/linux-cifs/20261126000500.1375459-2-icb@fastmail.org/
+- 20bed0d6ff62 ("ksmbd: evaluate the DACL in order for explicit access
+  requests", CVE-2026-143060) made explicit requests match exactly and
+  says that the "MAXIMUM_ALLOWED behavior is unchanged":
+  https://lore.kernel.org/linux-cifs/20261108182011.1888520-2-icb@fastmail.org/
+- Ian has proposed to rewrite the access check with one ordered walk
+  that matches SIDs exactly:
+  https://lore.kernel.org/linux-cifs/20261126053456.1412092-1-icb@fastmail.org/
+  That would cover this as well. I am sending this anyway because
+  the prefix match is in released kernels since 7.3 and in the stable
+  trees that took cc2f133e80eb (6.1.y to 6.18.y), where a small fix is
+  easier to take.
+- Hasan Flayyih Abdullah's series changes the same function. Its
+  patch 2/2 (latest posted: v7) changes the authusers conditions on
+  the lines that patch 1 changes, so one of the two will need a
+  rebase:
+  https://lore.kernel.org/linux-cifs/20261222131647.1441-2-fleyah33x@gmail.com/
 
-Tested with "durable handles = yes", a read-only and a writable share,
-and a raw SMB 3.0.2 client. Cross-share DHnC and DH2C reconnects now
-fail with STATUS_OBJECT_NAME_NOT_FOUND and the file is unchanged.
-Same-share reconnects, and writes after a reconnect on the writable
-share, still work.
+Testing: the series is against ksmbd-for-next (14be9d75aaad). There,
+the new KUnit case fails without patch 1 (all four prefix SIDs are
+granted 0x70083) and the whole ksmbd-smbacl suite passes with it (6/6,
+UML). fs/smb/server builds without warnings with W=1. The end-to-end
+tests below were run on mainline before the ksmbd 7.5-rc1 merge
+(db76e4b3b62c), with the same change written for the code there.
+In a QEMU guest with a raw SMB2 client and "vfs objects = acl_xattr",
+another user's MAXIMUM_ALLOWED open succeeded and READ returned the
+data in 5/5 rounds for each of the three SIDs above before patch 1, and
+was denied in 5/5 rounds after it. ACEs for Everyone, Authenticated
+Users and the user's own SID still grant access. A CIFS mount with
+read, write, rename and directory listing works as before.
 
-The issue was found and this patch was written with help from an AI
-assistant.
+Both patches also apply as they are to current mainline
+(204d9a62039b), which has the same smbacl.c since the ksmbd 7.5-rc1
+merge; I did not rerun the tests there. The stable trees 6.1.y to
+6.18.y need a backport; their code differs further (they do not have
+20bed0d6ff62, so explicit requests there also match by prefix). I can
+send backports if that helps.
 
-Reported-by: Dairui Zhang <zhangdairui@gmail.com>
-Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangdairui@gmail.com/
-Reported-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks0424@naver.com/
-Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
-Cc: stable@vger.kernel.org # 7.3+
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
----
-The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
-mainline (db76e4b3b62c), where it applies as is.
+The reproducer and the test details go to Namjae separately, not to
+the list.
 
-A lease-backed reconnect through another share was already refused by
-the name check with STATUS_INVALID_PARAMETER; it now fails earlier
-with STATUS_OBJECT_NAME_NOT_FOUND.
+Yonghun Shin (2):
+  ksmbd: match SIDs exactly in the DACL access check
+  ksmbd: add a KUnit test for SIDs that match a DACL ACE by prefix
 
-Kernels without fp->share_conf (e0386cd6498b, which 7.3.y also has)
-cannot take this as is: a disconnected fp has no tcon there, so a
-backport would first have to record the share of the open in the fp.
+ fs/smb/server/smbacl.c             |  20 +++---
+ fs/smb/server/tests/smbacl_kunit.c | 105 +++++++++++++++++++++++++++++
+ 2 files changed, 115 insertions(+), 10 deletions(-)
 
- fs/smb/server/oplock.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
-index d66baf0a8..debba73cf 100644
---- a/fs/smb/server/oplock.c
-+++ b/fs/smb/server/oplock.c
-@@ -2755,9 +2755,24 @@ int smb2_check_durable_oplock(struct ksmbd_conn *conn,
- 			      struct ksmbd_user *user,
- 			      char *name)
- {
--	struct oplock_info *opinfo = opinfo_get(fp);
-+	struct oplock_info *opinfo;
-+	bool same_share;
- 	int ret = 0;
- 
-+	/*
-+	 * The preserved open keeps the access it was granted under the
-+	 * policy of its own share.  Do not let it be reattached to a tree
-+	 * connect of another share, whose policy (e.g. read only) differs.
-+	 */
-+	spin_lock(&fp->f_lock);
-+	same_share = !strcmp(fp->share_conf->name, share->name);
-+	spin_unlock(&fp->f_lock);
-+	if (!same_share) {
-+		ksmbd_debug(SMB, "Durable handle reconnect failed: share mismatch\n");
-+		return -EBADF;
-+	}
-+
-+	opinfo = opinfo_get(fp);
- 	if (!opinfo)
- 		return 0;
- 
 
 base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
