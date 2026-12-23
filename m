@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991923;
-	b=XNWXpKuF8CPkSsQu0GAtVyeb8qVykF9ITyAzFbdeVsukhdAbmz/GTvJodt8tKACKfRXK
-	 kqMaQBA0/m1AipJr8wXAsohCPiJc6RWKgiXTtSFOoPuSXtU5aTGv4/MTvCd3pSLM3SOdV
-	 eZ4cwqtCmQxIu6TOj+GbgBDAU8D5PaQpVwWVFOX+nb2e7ZXrGS3py1Wv5Jmxw1m7Xb3Qd
-	 W5j4ROToBAFQGwZC+iZQ5MVyfb3HgoUXqDvr6rCAdKXyU2RpkWw4u1DdNohxnybOV7Kso
-	 45RkcnktL5vli1BT4wd4vbZTOU2iNKP4wDiMsuAMjm7Vud1omd7AwRLMXeN1bzYR6dA==
+	t=1798002790;
+	b=NUh4dqPMqHJht4Jfyw++Lu/FKrI6ixNdN/DdLSbCcARXht4qINV4xCJdV+luW3g/nVGi
+	 L15ISsS2354sqJARzp+6vIeq8ZxohIh0HHCoIAP87+KfewKgwsWGHtzwTIAnGrCTnAijQ
+	 RvofecorckiOBcPQoLwMtL2CwT9Nl0vClr4XUxsJ5wYCbDubWfEJa9i2y7rkZVetBFVNB
+	 Wswuk3RzOQYV+xdaTPE+mL2XMJLglb/WBkfS8BkW0AuXuNU8nN4E/8QPAgzgM54CG/FPJ
+	 sjaLUUN/WaPt+FnqEDPfy0vhtEheDmP2PaYpVp2eqn3m6bIKJFmIWBUax0I20fTeYFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991923;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lHKlcsnq/QMbf00Iv5QnJ8D/6C5HNyczyeFdyiH8kjw=;
-	b=kz4XVUSjzglKhzBPZT1iPfIvyj4CtUxXC6OMT8c3W8xGxNtFsceoP5/0hXJxFYSb0QWv
-	 ZSAXqtruk2AYGY1AVVAne3L6uOU5k1Zb1RHPt+/nclrhGeVnoz/1hXSts+KPe2c7pZXS9
-	 BWFG7y7jh0Aoirm8ttJYEUm1HfnpAHYxC8N3IuhKU7NQJaAMkE+Q7z5sfA33329IqLDJO
-	 KrKV8W1eQxCAbcpxIptKOXZxTSr4J7SOfz4wYSMMFp26PIy1EwRorbqYpXhdPGg9HvH5V
-	 +CvareKLzdjccb89+0zmaHK7F7voMKwi7GjtQ0YzlmvcHbS2ARkNsyCiF87BkjwzY8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LsCZP9SGbhi34qKo1NrWu+RwDoAUHHp7AnOBrrtrO48=;
+	b=p22ckq3s7JMk8XTZ/9b9TGF4B5IA/A/VvgY40aLSoQ/yw9mulsKc44wQByG6YN2qheUp
+	 PqrMuqucUBTarznYlUEleExKszM588l13tqxmedNDhya+hwAxWUwq/ajE84Pmn0n2JLnT
+	 Y3vzDo41blFFiotdZKmciPxcBog1ygQxPVeUV99tEnfTXVgBhnCykQPgtcmP0HKPvIxA0
+	 NFCw2SYoK0WZvj3x8Bsi2mtynWYTEqO534fpw2MyCZP7CC5QRT5pA//Yq1QylXoLnRlH+
+	 7vbDN5B76NljtDUys8JIq6iAR2aAdUHBeoMOFQj+GG9SBLdXmiJdTxp6ldDAbHtDiHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrCTLdmQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F790J7zK;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE74606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01460606A333
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 05:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01460606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrCTLdmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1438A1F000D9;
-	Wed, 23 Dec 2026 02:12:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991923;
-	bh=lHKlcsnq/QMbf00Iv5QnJ8D/6C5HNyczyeFdyiH8kjw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TrCTLdmQ08pK4iQgtyuoyPxCitZmYo6Axtquv7pCcUinjPSp+5JxefWKjudY/gtZ8
-	 fGWmn2IF+WaIuCDOcMYWvVuNVp0h3AUxlK4gGC3ZzKhG2z8YLStswj7UHy/quiK8vn
-	 bUfJIgXViSO5iaqTQSGM30FNmFNqiltIwpdExJyrHOjwu4pt4vtZQwdwQJoU49WH9i
-	 7CiTHGT9QVQEcmBNklerIv6UWDZKSN3OyIGL0pUWEkNohlvz7E2eDb27ymGeOIBM1v
-	 3lU98VbZzf3b7IL6ngz2IW5RM6iOFHOWh49XKnMp2QKCU0ASCmJZLNeTzJwRfMKzVC
-	 zPVc1U12XBp9A==
-Message-ID: <sashiko-outbox-285256@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: bound request buffers queued behind busy workers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yonghun Shin" <choam2426@78researchlab.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261223015829.18319-1-choam2426@78researchlab.com>
-References: <20261223015829.18319-1-choam2426@78researchlab.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F790J7zK
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eff4679153so1060508f8f.2
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 21:13:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798002788; x=1798607588; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LsCZP9SGbhi34qKo1NrWu+RwDoAUHHp7AnOBrrtrO48=;
+        b=F790J7zK9n6mj/Q0ukQKxgp79gg7i9W4y3tCXtcBNTF94iTKI1iyi2Bs2kpLPIW6mq
+         PyLIlBp20hulqLka8JmJl5as/4ZeLJU6jFCaYY0bZMgLlg4EIt1qhI9tIfGNuiZMiR1x
+         PGmLw7AcoyvJA8SE+yYlWinuq8rGCopng7CIYv2myDBxzCfX47r2M4Ucd0scAcaON7KX
+         IPqhqzwFj8XDRlP1P2ynPF0vkhzfvrunfoolOhe5YIVZI7N3HqqMSN8zjafhM4Er35EL
+         2lO+Rdt1UwGdG2uX2Fu99t8Al/gxVQt1NaDD+WEJEZzuL5QwhOZLi2t8qREOtZyNLCYg
+         JoQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798002788; x=1798607588;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LsCZP9SGbhi34qKo1NrWu+RwDoAUHHp7AnOBrrtrO48=;
+        b=GDVp5Nh/csklL91anC0skPxt3cy75ELkkSz8K2h7AmtWPlXZfZnVHR4rD2eoSrkmYU
+         M4ZRB5TqezMpXyie0z9heHCKQ3ZgVB9HBV6jjsCUtUevIDrinL3iDoaeXammng5O8VV1
+         CbwcKmesufd5QU9SX3P2Kn3nKcHPdRG7SYDlHXBKWn2ekYFn1I78Ua70niI+Q/5FIxcE
+         F3z4Ng5C+OUFhCATrELlvSFeYIQc8XvCL3JHGzetEHQQJFkKx8jUf1IzKKuht2NukzKW
+         gWKkSjALzj6k/kbSXFs0/ozxs40X4QLP0lmXupnfklrvRLMLF5ZFEO0TBp1b0nAWDiun
+         pD/g==
+X-Forwarded-Encrypted: i=1; AL+hErH/deLcf1+skZmL2iKueB2hQF0Io0FHXqMqGln/gZ+QMA25sKI1XpuCX6QjjoRgCwmeTTLzXayZcw+t@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNwNyYwA/eTaiVZO8JSwbzZmBqDWRkwOkBXU0Br6frQ8ecqFv+
+	Nf4vb0vGZgF2d1BaZ4Mt8hVlPQheUW5Lae90h8/fGVbwmaUyMA+2hWnda7nDH3MQ
+X-Gm-Gg: AZFdTZcmIVMglLbQLV9tUKlt5VKOiPb68vEDbM9xM94TpMjogp+4VN2VjF0ZYn+mmsL
+	ntsN8BzL8r9lG4uRyso1Y226YUT2Mwmmvx+AgodE+zRjM1hGLT3nSRQiDCEAkX8EWAaLMI1VsZK
+	Q3rfJtu+Oaml3A3CMawGqOCM/JHSDCEZ+EmhKybTSGa1SMj4mxRXG089cR/7gu+u5+P078+Gna3
+	UJ/YAQ1vymBHF72wuzz5SMwuhNRlv5i2Vl3T9qQCBbWrDfHdf4nciRGJD0AXrKgv/643cO+ofGz
+	krO2hGpTvjUByxqB8f6mXodq2d7rolOFjwV5IgSkRlTxFyubu4bfFtfdQ8IIGpSwSlyFlGiNa5c
+	5im/GlhrDYIf9+5j7lAxrf4jJTQVROejuLIzuUNznkS7rc4wnxTaBSAoqsr0Hqe+uAcLkf81D41
+	8sUO1ZJhzzqjDXzUjq2yT4EpgqU+AGzBx1zIp9W90LybirVvF7YN+egIa5mTy2cwUwqIC2oqoRA
+	CJs3c1BIwk2Wpwl5jYh+u8HSx7+ZfpBaxO9RgQXEZY00qM7gyIoUHBSxiVX8XkEJbloVJ2kGHNq
+	SP1cwPIP5mmimSUyfY+DhpJQ4CvwOL8cqK29osWtUJWfTuLyfpjrasIJCkLTiaUF1kBB6UqvRA=
+	=
+X-Received: by 2002:a05:6000:454b:b0:4ef:fa19:13b6 with SMTP id ffacd0b85a97d-4f00dc01254mr6035121f8f.27.1798002788270;
+        Tue, 22 Dec 2026 21:13:08 -0800 (PST)
+Received: from DESKTOP-PFSHGSH ([5.175.156.110])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm6618377f8f.32.2026.12.22.21.13.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:13:07 -0800 (PST)
+From: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Ian Bridges <icb@fastmail.org>,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH v8 2/2] ksmbd: do not match Authenticated Users for guests asking for MAXIMUM_ALLOWED
+Date: Wed, 23 Dec 2026 08:12:54 +0300
+Message-ID: <20261223051254.1013-1-fleyah33x@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261222160137.540-1-fleyah33x@gmail.com>
+References: <20261222160137.540-1-fleyah33x@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,263 +101,145 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:12:02 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] ksmbd: global req_backlog causes cross-CPU starvation and
-  protocol deadlock
-- [High] ksmbd: compressed PDUs bypass req_backlog_max() and miss shrink
-  wakeups
-- [High] ksmbd: reserving req_backlog before read enables remote
-  slow-read DoS
-- [Medium] ksmbd: 32-bit signed overflow in ksmbd_conn_backlog_reserve()
-  bypasses cap
-- [Medium] ksmbd: ksmbd_conn_backlog_reserve() stalls teardown up to HZ
-  on exit
-- [Medium] ksmbd: global req_backlog atomic and smp_mb() regress
-  hot-path scaling
-- [Medium] ksmbd: wake_up_all() and speculative rollback cause O(N^2)
-  wakeup storms
-- [Medium] ksmbd: releasing req_backlog on worker start leaves active
-  buffers unbounded
---
+smb_check_perm_dacl() matches the Authenticated Users SID for every
+session when an open asks for MAXIMUM_ALLOWED:
 
-commit 8c8a3a036873597c185d85bd33ca0668ec7eff22
-Author: Yonghun Shin <choam2426@78researchlab.com>
+	bool authusers = authenticated || open_max;
 
-ksmbd: bound request buffers queued behind busy workers
+Commit 20bed0d6ff62 ("ksmbd: evaluate the DACL in order for explicit
+access requests") stopped guest and anonymous sessions from matching
+Authenticated Users, because guests could read files granted only to
+Authenticated Users. That holds for explicit requests and strict
+MAXIMUM_ALLOWED requests only. A guest that puts MAXIMUM_ALLOWED in
+DesiredAccess still gets the rights of an Authenticated Users ACE.
 
-This commit adds a global req_backlog counter to cap the total bytes of
-queued ksmbd request buffers at 1/16 of RAM.  Connection threads reserve
-space before allocating request_buf and wait on req_backlog_wq when the
-limit is reached, and workers release the charge when handle_ksmbd_work()
-starts.
+With a share that has "guest ok = yes" and "map to guest = bad user",
+and a file whose DACL is owner full access plus S-1-5-11
+FILE_GENERIC_READ, set by the owner over SMB:
 
-> diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
-> index 0535019d9f4e1..a6dc346702c88 100644
-> --- a/fs/smb/server/connection.c
-> +++ b/fs/smb/server/connection.c
-> @@ -750,6 +750,49 @@ static void ksmbd_session_expiration_worker(struct w=
-ork_struct *work)
->  #define SMB2_TRANSFORM_MIN_SUPPORTED_PDU_SIZE	\
->  	(sizeof(struct smb2_transform_hdr) + sizeof(struct smb2_hdr))
-> =20
-> +/*
-> + * Bytes of request buffers that have been read but whose work has not
-> + * started yet, summed over all connections.  When the workers are busy
-> + * these buffers pile up in the queue, so readers stop reading new PDUs
-> + * once the total reaches a share of RAM.
-> + */
-> +static atomic_long_t req_backlog =3D ATOMIC_LONG_INIT(0);
-> +static DECLARE_WAIT_QUEUE_HEAD(req_backlog_wq);
+  guest, DesiredAccess FILE_READ_DATA -> STATUS_ACCESS_DENIED
+  guest, DesiredAccess MAXIMUM_ALLOWED -> open succeeds, READ returns
+                                          the file content
+  guest, MAXIMUM_ALLOWED on a file with
+  only the owner ACE -> STATUS_ACCESS_DENIED
 
-[Severity: Medium]
-Will updating a single global req_backlog and querying req_backlog_wq on
-every request hurt multi-core scaling?
+Match Authenticated Users only for authenticated sessions, whatever the
+request, and use authenticated directly. The previous patch keeps a
+guest whose access comes from a group ACE able to open such a file with
+MAXIMUM_ALLOWED.
 
-Every incoming PDU runs a global atomic_long_add_return() in
-ksmbd_conn_backlog_reserve() on the reader CPU, then atomic_long_sub() and
-wq_has_sleeper(&req_backlog_wq) (with an unconditional smp_mb()) in
-handle_ksmbd_work() on the worker CPU, bouncing the cacheline across CPUs
-even well below the limit.  Being unaligned in .bss in the same file as
-read-mostly default_conn_ops also risks false sharing.
+Found, and the fix written, with an AI coding assistant (Claude); I
+reviewed and tested it.
 
-Using a percpu_counter and checking the waitqueue only near the limit
-would avoid global contention on the common path.
+Fixes: cc2f133e80eb ("ksmbd: fix maximum allowed access checks")
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+---
+Changes in v8:
+- None to this patch; rebased on the new 1/2.
 
-> +
-> +static long req_backlog_max(void)
-> +{
-> +	return min_t(unsigned long, totalram_pages() / 16,
-> +		     LONG_MAX >> PAGE_SHIFT) << PAGE_SHIFT;
-> +}
-> +
-> +void ksmbd_conn_backlog_release(long size)
-> +{
-> +	if (!size)
-> +		return;
-> +	atomic_long_sub(size, &req_backlog);
-> +	if (wq_has_sleeper(&req_backlog_wq))
-> +		wake_up_all(&req_backlog_wq);
-> +}
-> +
-> +/* Always admit a request when nothing is queued, so a large PDU can pas=
-s. */
-> +static bool ksmbd_conn_backlog_reserve(struct ksmbd_conn *conn, long siz=
-e)
-> +{
-> +	while (ksmbd_conn_alive(conn)) {
-> +		long cur =3D atomic_long_add_return(size, &req_backlog);
-> +
-> +		if (cur =3D=3D size || cur <=3D req_backlog_max()) {
-> +			conn->req_backlog =3D size;
-> +			return true;
-> +		}
+Changes in v7:
+- None to this patch; rebased on the new 1/2.
 
-[Severity: Medium]
-Can req_backlog overflow signed long on 32-bit systems and bypass the cap?
+Changes in v6:
+- None to this patch; rebased on the new 1/2.
 
-With 4 KiB pages on 32-bit kernels (>=3D 32 GiB PAE/LPAE RAM),
-req_backlog_max() clamps to LONG_MAX - 4095 (0x7ffff000), leaving less
-headroom than a single 4 KiB+ PDU.  The speculative
-atomic_long_add_return(size, &req_backlog) then wraps cur negative, so
-cur <=3D req_backlog_max() evaluates true, admits the request, and leaves
-req_backlog negative so later requests bypass throttling.  The same
-unchecked addition in wait_event_freezable_timeout() wraps negative and
-spuriously wakes waiters.
+Changes in v5:
+- None to this patch. Sashiko's comment on it is about the POSIX ACL
+  fallback, which 1/2 changes; see there. 1/2 also keeps this patch
+  from failing a guest's open on the MxAc query.
 
-Using atomic64_t with a try_cmpxchg reservation avoids both signed
-overflow and speculative over-counting.
+Changes in v4:
+- None to this patch; rebased on the new 1/2.
 
-> +		ksmbd_conn_backlog_release(size);
+Changes in v3:
+- Reword the comment so it does not claim more than the code does.
+- Rebased on the new 1/2.
 
-[Severity: Medium]
-Can calling ksmbd_conn_backlog_release() on failed speculative
-reservations trigger an O(N^2) wakeup storm?
+Changes in v2:
+- Use authenticated directly and drop authusers (Ian).
+- Depends on 1/2, which keeps group ACEs working for MAXIMUM_ALLOWED.
+- Rebased on ksmbd-for-next.
+- Kept Ian's Reviewed-by, since this change is the one he suggested;
+  dropped his Tested-by because the series changed.
 
-When space opens for one request while N connections sleep on
-req_backlog_wq, wake_up_all() wakes all N threads and they race into
-atomic_long_add_return().  Up to N - 1 overshoot req_backlog_max() and
-call ksmbd_conn_backlog_release(), which calls wake_up_all() again and
-re-wakes threads that already went back to sleep.  Speculative additions
-also transiently push req_backlog over req_backlog_max(), causing
-concurrent smaller requests to fail and broadcast more wakeups.
+v7: https://lore.kernel.org/all/20261222131647.1441-1-fleyah33x@gmail.com/
+v6: https://lore.kernel.org/all/20261222120441.229-1-fleyah33x@gmail.com/
+v5: https://lore.kernel.org/all/20261222111538.730-1-fleyah33x@gmail.com/
+v4: https://lore.kernel.org/all/20261211161535.1372-1-fleyah33x@gmail.com/
+v3: https://lore.kernel.org/all/20261211120745.1171-1-fleyah33x@gmail.com/
+v2: https://lore.kernel.org/all/20261211075125.151-1-fleyah33x@gmail.com/
+v1: https://lore.kernel.org/all/20261210184233.287-1-fleyah33x@gmail.com/
 
-Reserving with try_cmpxchg and using bounded or exclusive wakeups would
-avoid both rollback wakeups and thundering herds.
+The AI assistant was Claude (models claude-opus-5-5, and
+claude-opus-5-6 for the last tests). A reproducer was offered to the
+maintainer separately.
 
-> +		wait_event_freezable_timeout(req_backlog_wq,
-> +					     atomic_long_read(&req_backlog) + size <=3D
-> +					     req_backlog_max() ||
-> +					     !atomic_long_read(&req_backlog), HZ);
+Based on ksmbd-for-next 14be9d75aaad. smbacl.c has not changed there
+since 4f1fc2af62f5, and the smb2pdu.c changes in between are outside
+smb2_open(). The tests below were run with the patched smbacl.c and
+smb2pdu.c of 14be9d75aaad inside 4f1fc2af62f5. I did not build the rest
+of 14be9d75aaad.
 
-[Severity: Medium]
-Does wait_event_freezable_timeout() stall connection abort and server
-shutdown for up to HZ?
+Tested together with 1/2, with fs/smb from ksmbd-for-next 4f1fc2af62f5
+on mainline 07aa4b02beee, with KASAN in QEMU: a guest's MAXIMUM_ALLOWED
+open of a file granted only to Authenticated Users is refused (it read
+the file before), the guest's explicit read stays refused, and the
+owner and another authenticated user still read the file both ways.
+No KASAN reports.
+The ksmbd KUnit tests (ksmbd-smbacl, ksmbd_secdesc) pass on UML with
+the series on 4f1fc2af62f5.
+Not run: smbtorture, anonymous sessions.
 
-The wait condition omits !ksmbd_conn_alive(conn), and neither
-ksmbd_conn_abort() nor stop_sessions() wakes req_backlog_wq.  During
-server reset or shutdown, stop_sessions() holds init_lock and ctrl_lock
-while waiting for connection threads to exit, so throttled connections
-delay teardown until the HZ timeout expires.
+ fs/smb/server/smbacl.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-> +	}
-> +	return false;
-> +}
-
-[Severity: High]
-Can a single global req_backlog cap deadlock ksmbd across all connections
-and CPUs?
-
-ksmbd_workqueue_init() creates ksmbd-io with WQ_PERCPU (max_active =3D 0,
-so 1024 active workers per CPU).  Active workers can block indefinitely in
-smb2_lock() or smb2_notify() waiting for a subsequent unlock, close, or
-cancel PDU.  Because ksmbd_conn_backlog_reserve() runs before reading the
-PDU body and has no per-connection quota or control-PDU exemption, filling
-one CPU's pool and global req_backlog wedges every connection thread
-server-wide, even on idle CPUs:
-
-CPU0 (ksmbd-io workers + conn A)     CPU1 (conn B, idle workers)
---------------------------------     ---------------------------
-smb2_lock() / smb2_notify()
-  1024 workers block waiting for
-  unlock, close, or cancel PDU
-conn A queues large PDUs
-  req_backlog reaches max
-                                     ksmbd_conn_handler_loop()
-                                       ksmbd_conn_backlog_reserve()
-                                         blocks before reading
-                                         unlock / cancel PDU  <-- deadlock
-
-Because ksmbd_conn_alive() returns true whenever open_files_count > 0,
-connections holding locked or watched files never hit deadtime and the
-deadlock persists until external disconnect or server teardown.
-
-Separately, on small-RAM systems where a single PDU exceeds
-req_backlog_max(), that PDU can only pass when req_backlog =3D=3D 0, so a
-steady stream of smaller requests on other connections can starve it
-indefinitely.
-
-[ ... ]
-
-> @@ -814,6 +859,8 @@ int ksmbd_conn_handler_loop(void *p)
->  		/* 4 for rfc1002 length field */
->  		/* 1 for implied bcc[0] */
->  		size =3D pdu_size + 4 + 1;
-> +		if (!ksmbd_conn_backlog_reserve(conn, size))
-> +			break;
->  		conn->request_buf =3D kvmalloc(size, KSMBD_DEFAULT_GFP);
->  		if (!conn->request_buf)
->  			break;
-
-[Severity: High]
-Does reserving req_backlog before t->ops->read() allow a remote slow-read
-denial of service against all other connections?
-
-ksmbd_tcp_readv() only decrements max_retries on -EAGAIN timeouts, so a
-client that advertises a ~4 MiB PDU and trickles 1 byte every 6 seconds
-keeps its reservation pinned indefinitely.  With default server settings,
-roughly 16 slow-read connections per GiB of RAM fill req_backlog_max()
-while workers are idle, blocking every other connection on the server (a
-regression relative to before this patch, when slow readers did not stall
-unrelated clients).
-
-[ ... ]
-
-> @@ -846,6 +893,10 @@ int ksmbd_conn_handler_loop(void *p)
->  			if (ksmbd_decompress_request(conn))
->  				break;
->  			pdu_size =3D get_rfc1002_len(conn->request_buf);
-> +			/* Account for the decompressed buffer. */
-> +			atomic_long_add(pdu_size + 5 - conn->req_backlog,
-> +					&req_backlog);
-> +			conn->req_backlog =3D pdu_size + 5;
->  		}
-
-[Severity: High]
-Can compressed SMB 3.1.1 requests bypass req_backlog_max() and defeat the
-memory cap?
-
-ksmbd_conn_backlog_reserve() only charges the compressed wire size (which
-can be under 100 bytes), and __ksmbd_decompress_request() then
-unconditionally allocates up to max_allowed_pdu_size + 5 bytes (~4 MiB by
-default, up to 16 MiB) while the compressed buffer is still live.  The
-subsequent atomic_long_add() accounts the delta without checking
-req_backlog_max(), so concurrent connections pausing in t->ops->read() on
-tiny compressed PDUs can simultaneously expand past the 1/16 RAM cap.
-
-Also, when the decompressed PDU is smaller than the compressed wire PDU
-plus header, atomic_long_add() decreases req_backlog without waking
-req_backlog_wq, leaving waiters asleep until another release or HZ.
-
-[ ... ]
-
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index f1e15ce803462..d8298d7662289 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
-> @@ -509,6 +509,8 @@ static void handle_ksmbd_work(struct work_struct *wk)
->  	struct ksmbd_conn *conn =3D work->conn;
-> =20
->  	atomic64_inc(&conn->stats.request_served);
-> +	ksmbd_conn_backlog_release(work->req_backlog);
-> +	work->req_backlog =3D 0;
-> =20
->  	__handle_ksmbd_work(work, conn);
-
-[Severity: Medium]
-Does releasing work->req_backlog before __handle_ksmbd_work() leave active
-request buffers unbounded?
-
-work->request_buf stays allocated until ksmbd_free_work_struct() runs
-after __handle_ksmbd_work().  Both ksmbd-io (WQ_PERCPU) and
-ksmbd-io-unbound (WQ_UNBOUND) pass max_active =3D 0 to alloc_workqueue(),
-which resolves to WQ_DFL_ACTIVE (1024, per CPU for WQ_PERCPU).  Active
-workers blocked in smb2_lock() or smb2_notify() on ~4 MiB PDUs can pin up
-to 4 GiB per CPU while req_backlog stays at 0, still exhausting memory
-despite the cap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223015829.1831=
-9-1-choam2426@78researchlab.com?part=3D1
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 8a8dff2..865c441 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -1131,12 +1131,11 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	bool is_owner, owner_rights = false;
+ 	bool maximal = *pdaccess & FILE_MAXIMAL_ACCESS_LE;
+ 	/*
+-	 * MAXIMUM_ALLOWED requests that are not strict match every session
+-	 * against Authenticated Users. Strict ones match SIDs as explicit
+-	 * requests do.
++	 * Strict MAXIMUM_ALLOWED requests match SIDs exactly, as explicit
++	 * requests do. Authenticated Users matches only authenticated
++	 * sessions, also for MAXIMUM_ALLOWED.
+ 	 */
+ 	bool open_max = maximal && !strict;
+-	bool authusers = authenticated || open_max;
+ 	vfsuid_t vfsuid;
+ 
+ 	ksmbd_debug(SMB, "check permission using windows acl\n");
+@@ -1220,7 +1219,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		    (compare_sids(&sid, ace->sid) &&
+ 		     compare_sids(&sid_unix_NFS_mode, ace->sid) &&
+ 		     compare_sids(&sid_everyone, ace->sid) &&
+-		     (!authusers ||
++		     (!authenticated ||
+ 		      compare_sids(&sid_authusers, ace->sid)) &&
+ 		     compare_sids(&sid_owner_rights, ace->sid) &&
+ 		     !member))
+@@ -1229,7 +1228,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		if (!open_max && !member &&
+ 		    !smb_sid_equal(&sid, ace->sid) &&
+ 		    !smb_sid_equal(&sid_everyone, ace->sid) &&
+-		    !(authusers && smb_sid_equal(&sid_authusers, ace->sid)) &&
++		    !(authenticated && smb_sid_equal(&sid_authusers, ace->sid)) &&
+ 		    !smb_sid_is_owner_rights(ace->sid))
+ 			continue;
+ 
+@@ -1308,7 +1307,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		    !(ace->flags & INHERIT_ONLY_ACE))
+ 			or_ace = true;
+ 		if (!compare_sids(&sid_everyone, ace->sid) ||
+-		    (authusers &&
++		    (authenticated &&
+ 		     !compare_sids(&sid_authusers, ace->sid)))
+ 			others_ace = ace;
+ 		if (!compare_sids(&sid_authusers, ace->sid))
