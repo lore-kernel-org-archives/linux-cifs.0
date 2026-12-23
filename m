@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013591;
-	b=1lbd+kaRbQBjAVgTagUwqn5rcZu3ZiRh/My2KKf742RuxGaPOKXqjSbyyZtOqhR1NUhK
-	 TF6dXKV44gq+O4lmeD/NexQwVJZ6HnBjTUl/jOfGS9lnH5PYAJ2qL2OwYg3LXQE2RNTR+
-	 koFOuDnZWAiUUWJqRHARrwk+QCZ9oujiUGsqNDBs4QZedI2E+YObtS5ib/9vBn6nS5+/r
-	 SiBx0F8H9XxYFMztxNH6rBaCBT++4xXOnLiUjPtjSB20i67CuiV9dc5H+uD3bOB/rSWAv
-	 b1PZli/U9EgkrOIwClYpIlzOocTIZoro2IXOA7wUqFgm5lGsgrdmPfDuzu4vvzEDOwA==
+	t=1798013896;
+	b=ButfIE93OzGw09lqCiH4k3HvgyIr5B9D0bwNioLN4lV3VpNqqnuUkq+7w7cwkE+jNkG2
+	 TDlu4an5WLVPW27epGPqDsvElq44nLAk7RpBfgnPZ9329Rlc4cgIX/+yXkSjxsGGuUYOF
+	 /DPAUTpW95P20jsqnZ6XClgGm/cwWSSYNek1ZMcEZPbKHtGJ1vjSi2iLiIPNQFIB1FLAq
+	 1VMKsNhk5qb3cbG1wqSSMplu4j238LU2Hh/QgS6bh4BL89o2U1xb8b6le9vZDR/YwGhHD
+	 qhe9i+nnDFUAUACmBz8k4JMJOY3wtGqz7gUwhKusyp8lWT+6zx4CdwbS1LUinV/frxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013591;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013896;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mHasXhGuPQFTg0ebDtTRTyOfTy3rrE0ppGID2wX7ZYA=;
-	b=BGCfjPeFlZ0zkf4G3RKKIbIh6CfCnWHCAAtoixxYd8fPHlmoX6UFo5ruQKh6KKwkOx9r
-	 6gMZC3d/OOXwUmlu3wtWd1ncCcw4ypswX9Gy434h0ZeXd5V0fnmfvwQJaso5QyZ18q9OM
-	 zYFb5DwsrZLyMMi9wYD+zMJJ3LI3hB93ziV2gwfbEtMB6rTYx8UVDxx3FoJGGOAHSi0Zn
-	 lVV9StFc0IS6yOURJYtyVYCxYLeIXXd26AsN8iKDKQUtS75LWn68rSCGlH2GAZfLF1drv
-	 Q93DEXtHb+IrpAvgP9dddYzgugfSc2m56cAbxJbQ+s4wIaexiaKjMcNCsrhLitvtLLA==
+	bh=fGfxHyImwn+mDAZvNbCmZywO7fQUE4caTdVRefifcRA=;
+	b=VhgriNRdxHNxqIKFxYZ2QHeHkWOUaVqxTZgpk2hFOGROFycVB668o6DqVz2Q16czECQo
+	 loSPknH6yWQ0vtCR7dfGqnBJopc6urMCbRx8lLxYq+TM9Cof2UH0NmEG/ks218NAhldt1
+	 dWPeEJpzK+CfKmuLWpGZI+37Okkg2LC0KHJdi+tnek5/YOce2aOVF5lrFY5dLXBG+EGG4
+	 7F8Tr3k8SOEOpDCqr4BIuvq89pjseVlpf9miCCTQRA3SvaZXVMYJP0UJned8lN8AzYi5s
+	 DQfGk8HRCAuUsQ9/VRRjzC1FXbCKnOW7gu250VO0hEly3l4SEc+P6baIg3uWPo/5FSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf4VhQKe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU8HKKUF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06252606A681
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F68606A33A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:18:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf4VhQKe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 832B61F000D9;
-	Wed, 23 Dec 2026 08:13:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU8HKKUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AA81F000D9;
+	Wed, 23 Dec 2026 08:18:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013590;
-	bh=mHasXhGuPQFTg0ebDtTRTyOfTy3rrE0ppGID2wX7ZYA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cf4VhQKer2L8TUCd//fuInOJD6M0k4VInVQ9wlBnfTZRsI3V4LZE80GfMQ2/LdxC1
-	 twwhw85GE1KbkhgtUzqeNQ+bn7yueGygp2LsTUxEoK+yZ5mNn9qwiK3EYgdc2pm6yl
-	 YxLJd1zu58cZOtEBZ1mLP0lM4qKZqoflO0knjM94fkmTUxu4ahHntK6ycnFMZ3ak6X
-	 5xbMq9DSHEA+Sc12wNp1l8+RuKAArDsZwRH7CdS3vIcojwufRzWq6a72r6PXBTWeRb
-	 b2gzA2o2opBfnFQQXEGRTkp1JtBIClKCG5SBQU5YNLW68UpF41zqP0T1d962VcXYxa
-	 3dK3ouzGw1/IQ==
-Message-ID: <sashiko-outbox-285777@kernel.org>
+	s=k20260515; t=1798013896;
+	bh=fGfxHyImwn+mDAZvNbCmZywO7fQUE4caTdVRefifcRA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=JU8HKKUFFEuCSxGOjpsh1zTs7OBEl+oVmPbgm5zTWovJbzxrMsJBFQWVJdDeiM8st
+	 os5+qqFsm08TV9XgdWa5twQ0oolkXiXkq3MafOgK+YuhAyPah7JGHz+VfokI3gR3P7
+	 Piie6Rix60tIHTH9K5Op8hSe97mbcVmUFhGscYN6cSXznmBhwwr1YNK7Cljt4I1m/e
+	 bw0Jy/iE7H/WVShhCgoSLHnO4iPinDXMUoLwohWDHBmKQN9w84AZ5XVm3I9ZmJA0vh
+	 Ry2GTIffnf8RewHiG1nisZ680GoUbNl9DypKL2d3GKt1C9/MNo9NoeOhNzvHLrcw/Y
+	 nl2RJYDfE3I4Q==
+Message-ID: <sashiko-outbox-285790@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] ksmbd: keep the file position when clearing
- sparse
+Subject: Re: [PATCH] smb: client: only reuse our own handles in
+ cifs_get_readable_path()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yonghun Shin" <choam2426@78researchlab.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261223080136.18925-2-choam2426@78researchlab.com>
-References: <20261223080136.18925-1-choam2426@78researchlab.com>
- <20261223080136.18925-2-choam2426@78researchlab.com>
+To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261223080857.345660-1-zhenwenliang@google.com>
+References: <20261223080857.345660-1-zhenwenliang@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,96 +59,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:13:10 +0000
+Date: Wed, 23 Dec 2026 08:18:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: unlocked f_pos save/restore in ksmbd_vfs_zero_holes()
-  races and leaks
---
+> cifs_get_readable_path() walks tcon->openFileList, which holds the open
+> files of every superblock using the tcon, matches by path, drops the
+> lock and only then takes a reference with find_readable_file(). A stat
+> on one mount can thus pick a file of another mount of the same share,
+> use a cinode that may already be freed, and keep a reference that the
+> other mount's cifs_kill_sb() does not wait for.
+>=20
+> Skip files of other superblocks, and take the reference before
+> dropping tcon->open_file_lock.
+>=20
+> Reproduced on next-20261217 with two mounts of a loopback samba share
+> (same user, different actimeo): unmounting one while stat runs on the
+> other left busy inodes on 97 of 8442 unmounts, and once oopsed in
+> _cifsFileInfo_put(); with this patch, none in 12443 unmounts.
+>=20
+> This problem was found with AI-assisted search for siblings of recent
+> fixes; I have reviewed the analysis and the patch.
+>=20
+> Fixes: 496902dc173d ("cifs: add a helper to find an existing readable han=
+dle to a file")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 
-commit fb12fa84155b63d86c19ac25e2b652b85fc9cab6
-Author: Yonghun Shin <choam2426@78researchlab.com>
-
-ksmbd: keep the file position when clearing sparse
-
-This commit saves and restores f->f_pos around the vfs_llseek() hole
-lookups in ksmbd_vfs_zero_holes() so clearing the sparse attribute does
-not leave CurrentByteOffset pointing at the file size or a hole offset.
-
-> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-> index 47681d3f3be2c..36363aa3dbb00 100644
-> --- a/fs/smb/server/vfs.c
-> +++ b/fs/smb/server/vfs.c
-> @@ -1125,7 +1125,7 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
->  {
->  	struct file *f =3D fp->filp;
->  	const struct cred *saved_cred;
-> -	loff_t size, pos =3D 0;
-> +	loff_t size, pos =3D 0, saved_pos;
->  	char *zero_buf;
->  	int err;
-> =20
-> @@ -1137,6 +1137,9 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
->  	if (!size)
->  		return 0;
-> =20
-> +	/* f_pos is the CurrentByteOffset that clients query and set. */
-> +	saved_pos =3D f->f_pos;
-> +
->  	/*
->  	 * FALLOC_FL_ZERO_RANGE may leave unwritten extents, which SEEK_DATA
->  	 * reports as holes. Write zeroes into each hole so that clearing the
-> @@ -1190,6 +1193,7 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
->  	err =3D file_write_and_wait(f);
->  out:
->  	revert_creds(saved_cred);
-> +	f->f_pos =3D saved_pos;
->  	kvfree(zero_buf);
->  	return err;
->  }
-
-[Severity: Medium]
-Can saving and restoring f->f_pos unlocked in ksmbd_vfs_zero_holes() still
-leak hole offsets and clobber concurrent position updates?
-
-queue_ksmbd_work() dispatches SMB2 requests concurrently onto ksmbd_wq,
-so parallel operations on one handle share fp->filp->f_pos.  vfs_llseek()
-updates f->f_pos via vfs_setpos() without f->f_pos_lock, exposing
-intermediate hole and data offsets while ksmbd_vfs_zero_holes() runs:
-
-CPU0                              CPU1
-ksmbd_vfs_zero_holes()
-  saved_pos =3D f->f_pos
-  vfs_llseek(f, pos, SEEK_HOLE)
-    f->f_pos =3D hole
-                                  get_file_position_info()
-                                    read fp->filp->f_pos  <-- leaks hole
-  ...
-  f->f_pos =3D saved_pos
-
-Because get_file_position_info() reads f->f_pos without checking
-FILE_READ_DATA_LE, a FILE_WRITE_ATTRIBUTES-only handle can still observe
-hole offsets that fsctl_query_allocated_ranges() refuses.
-
-Two overlapping FSCTL_SET_SPARSE(0) calls on the same handle can also
-interleave so the second snapshots the first's SEEK_HOLE offset and
-restores it last, permanently leaving that hole offset in f->f_pos.
-
-Restoring saved_pos unconditionally at out: after hole zero-filling and
-file_write_and_wait() is also a regression that silently overwrites
-completed concurrent CurrentByteOffset updates from ksmbd_vfs_read(),
-ksmbd_vfs_write(), and set_file_position_info().
-
-In addition, plain unlocked 64-bit reads and writes on shared f->f_pos
-race with vfs_setpos() and other handlers, causing KCSAN data races and
-torn 64-bit values on 32-bit architectures.
-
-Storing SMB CurrentByteOffset in a dedicated synchronized field on
-struct ksmbd_file (similar to fp->stream.pos) while serializing
-vfs_llseek() with f->f_pos_lock would avoid exposing seek offsets and
-prevent clobbering concurrent updates.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223080136.1892=
-5-1-choam2426@78researchlab.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223080857.3456=
+60-1-zhenwenliang@google.com?part=3D1
