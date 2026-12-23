@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042496;
-	b=fB8fZP/iyrDLrS9Feg1tyzEcPlNWA28fTYxBgxTUJJvQzU7MmyWCIXAaljfdVwi/IgEj
-	 0hEnhG3i0YLEu9WexWdkghE5EeHwSJHnpnsbeO0esVmBZKUt5OC9St3jz6qTvgV8vNsxm
-	 CNzbYhAVT3sCmo5vHkexOQ6KiRytN+vWPddxuOYBqV05kxTKOGSf103wbKQOfUXhNyvWT
-	 7bvhk+VfKuBtpRxK418xw1W9vvUwE3Z1F8xTRIpmTkQVpzkIIPJUiSrSgADrfEN6+oK44
-	 51sf+EOHdf/apFhehZoMmCzaIaQSKigy/P61x72AMRHy0uUy5b11nP2WcI2YoppKOAw==
+	t=1798043079;
+	b=afHsugU7iqMWFWK6jupF7MT+qMHb3OOIiOSO5Sx0Id7l3lFhoDYyAm3MX/6g1gAwKWxD
+	 l6yCXKFjZ/XI3oQFsT3kudlTPlVyfkM3l1VzmdZd4UR5zjX7YFZE8cKiGA8Xr5aF/7kNM
+	 q3zO/R6ZMGEtaNf9s8lnbEmFb+IrghhdkKmAPj1NKqxBjiprfD8cP8zdyA0OgTWJ/6tAr
+	 FFSZxFn9TIKiGEspErFcoO7MBQxt0+FN2duyILhKE8rw7f0cXDGbvOJ2EZZCIYS9Pj725
+	 WiQ6oCh3MMVRMBhiE64qBAmSs+JjLF4r9dL2g/xPoVK6usgmKkWVVs8fjz0dwslrfYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DwPXnTQOLcSzSSWDFl5hmKZoVUrPj8bXhVwrvfo1gq0=;
-	b=L/qRrxxF1EvygBpeUe6XI0LH2ZrqX5bBQMy0W4wLFeDI1o05MYiOWj+2HFGKQPYamlDw
-	 l4FXvcQUpGIdRTsVfdVrOZZXRKjHZ5cPgEFlxhl+zFXxiNNz/griZjs6j1ihCQaS5yozK
-	 9hYKOF//GImlYoq2HmXIV0isasCzcgO8wlhmCdYdAf+DxYduNKgBSB3fmTBdhrhva+CLf
-	 trwIZVEIzxhFgK7c1oH7FfkDjPyo4uE4vXmkMa/mfsZzJI1o4sQSaaNhXc31qmzEH5ZWk
-	 lkWn9xlUsDYr7zE7c1k6HdXWJZZYQVOnDMg1SMaqRmnuL0xAOMVwaAfGYWKmiCYJ18Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043079;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=s6/y1cQg40s590OFTYJNbVGLruMfM/nMBUvKNFV4p+M=;
+	b=dkGHmSRe+q3QGaCTo+Bl0ktd8oATTCn4ZnksikuQtHCgU02JzO/0sa9BLTe7iyT9W3vI
+	 Hpty0iLVxCuLOsRZqq6A4mv4I1NJdYFApVxmY7vie9w7glffLCxWCZ28uWPb/ZqjbxhLK
+	 Z7TXFLofm2VaXYB2i8QcuxrZ/1AUbvqBABkt4uc+We/O1K1pplDtKb2DV6YSHlp9znrwZ
+	 HNL4SdSNIb8IS+Rviq7yOKsVIKkCRwDh8rbaCaIYVYoK740JnCDil2tXtmHXNtXW37uyd
+	 CkWYcHUqnkc05fmlNlRUc78/nXj25WYDHizDQuQK/tUNxarFH7PaB7rTtwJQUCJ0dzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aHgM5qcx;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aeeelgu1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEF5606A31F
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 16:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEF5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C834606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 16:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aHgM5qcx
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so206815a91.1
-        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 08:14:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798042495; x=1798647295; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DwPXnTQOLcSzSSWDFl5hmKZoVUrPj8bXhVwrvfo1gq0=;
-        b=aHgM5qcxoznx8DEeENpSgqZDn4cinEIcpX5hQ6VjNC/3vXibrmkVt2xCpPdiC5fRjZ
-         Ggjrbd1IReycVtaaUcTM6s80zTIIFSFLyKNdTjzN2/Jb3/4YYAwoYGsxEHemLbVHsGzk
-         xO4nqnqqtMCPcwwfGYlg0pv5jzSUs9XHp88kNnOfPrLU08oVzPBAr+1c9tEzVwUCxo4l
-         E7w40WCp7kziwfLBCGerJp5IZvAenMt0xFjLgBE06h63LldNYQVdSdfZpOnAr12mdEM+
-         DR2EUMwU0yo2XQkVpYidoJr2AqErD/lVn/d5w7gjDQRHBGr89wN8PaeuzZy8jGUqmoH4
-         ZGIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798042495; x=1798647295;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DwPXnTQOLcSzSSWDFl5hmKZoVUrPj8bXhVwrvfo1gq0=;
-        b=fi/r7RPGYilOKjBM6X7jMsDzD6Dt//ZQpRo4LXmhPqmzYW20wwKRebfWb/0kpJm+v/
-         rh/IafETlD8SiZHHqr+tsiGfQ0vCHEwxsM23IW7X7COdDo7X7nyFu68hSumGF69riilW
-         BLjlx/fPBoImEgTpBGUCpr3Vq9cwZfG3+ZkuJTiNlqTKPFf7bPdygzysMY2OHgvF1007
-         6fndd1evsFFPLP+y3mjNJ4UaRTCe7WQa7/ZczRW5pYBH+ZQAX6nLsoaZa5p22nc6L9Re
-         TvuOFc+PPFqFHsELpJ3bET+5q0X2qhFfwMbKWSvYF75KUgo2ZNgRZZ2zY/Ig8DNHZzlb
-         OQ1w==
-X-Forwarded-Encrypted: i=1; AL+hErFT3M//dK9eKA8QY2ezKAelHM4PUqlirLaWEQQ+YJfRaVMhl5hhQmsCLr+MuNrAYOVsqeJNBPMpwIz7@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEK3M3+cUXy6G4R3tnZXIWV4HSpPBDckhJ89nHZ+mb+c1mkFhe
-	NhEYde1g6kIygsA79qA7WHdgv0Y5nt9bVriY2DBX5z6iJNhLonZXcU1L
-X-Gm-Gg: AZFdTZdG9zojvG5OEwkd+taV7AtO6wgP+KPiP/jSHGPUlqlU1Cnk3KaUS3+Iapuvwja
-	tB/HC+qcmq5Dfi6QKxHQlAGW4ouhrSDxsMNNQEQsmahugHfRT7mLB/bw6pWszRPwUGvVBXG7bn6
-	fmZNbqFzVwgbLF0xXLIcexw4T94UnZyctUyECY5LZKkWBHCHGPOpOsTZ8eoXqqojw66LIE3rls2
-	MjMuX6/rgAJCbMbhnAEdJx60L0+uSPatKMjjJCml9pBV+95wPtIA1ViB3aRzXQGTzSR2QxR1DRg
-	I9jTCkZkLAu0n3b5xm8QutrIcUdx2ollS6isRB7wHoUuCajG0aQPWFk0xNQ1UfHe13muQKMeH1O
-	zYQ6ltm/xtT0EFlTNq8tNEWUMQbLLiZRxOX1VAUzRrNCoNeXuc82apQZeYEmKP5D2xHulJPT3z/
-	HM4D/0FvTLL8Xj2Qls489hlTLbueyRrkKK61jS5uXa+uxmQS73KI4zVGWUUwF8hMMAcOLYIC3ZW
-	WHeCgaGmmreQdJ4QEimdQIrxQ3qxOV9vq+CSeRnWWrHp+4Y/XIv1TURY12r71QVKStTwcZyVnkP
-	cnWP003Ath8dOeWkA9JFWkd/kU5oJEjFsSV8dIsMmdFjRJEyZQnHZ8DglZe+r8j0aEdXNrauXms
-	=
-X-Received: by 2002:a17:90a:d890:b0:3b9:7f98:ba1f with SMTP id 98e67ed59e1d1-3bbbb8dd4f5mr5470145a91.52.1798042494882;
-        Wed, 23 Dec 2026 08:14:54 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm21236528a91.10.2026.12.23.08.14.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:14:54 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH] smb: client: do not add duplicate cached byte-range locks
-Date: Thu, 24 Dec 2026 00:14:50 +0800
-Message-ID: <20261223161450.2826810-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aeeelgu1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87DAE1F000D9;
+	Wed, 23 Dec 2026 16:24:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798043078;
+	bh=s6/y1cQg40s590OFTYJNbVGLruMfM/nMBUvKNFV4p+M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Aeeelgu1yWDPT1QiiM41M+iVidlqhlbbly4K8kjQj4ZDISrnvv1/TJljeZrzE70bh
+	 lKMyJWhZ510dHbCHsgzPZ1OUPeyed48Fixqc2zqrpZG+wgdA9KSK9Dj+qrELwVfuHo
+	 9YJX8nmbH2PQlbG++UPvXuQkuLvcNk6He3UlGoIFIBSDF8KNh3fEKFBJfmEpjMae9p
+	 6zULx5Z3wQV1MPRsRy+umZ7Pzc/uc3WRX2x+MsLluhQIZvSybaR6Ek3gv4F8XBYY9U
+	 jxYL1N/zyn8mJG8rSXyuVIPDXJ/qv8J/NOBn7DRSEgqCldVIO4gVVzBGKl0RrnQvCt
+	 Tdku3HoJxInlA==
+Message-ID: <sashiko-outbox-286386@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: do not break caller's own write oplock or lease
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zong Cao" <zong.carry@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261223161437.2826668-1-zong.carry@gmail.com>
+References: <20261223161437.2826668-1-zong.carry@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -100,105 +59,32 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 16:24:38 +0000
 
-When cinode->can_cache_brlcks is set, cifs_lock_add_if() appends a new
-cifsLockInfo entry to cfile->llist->locks whenever
-cifs_find_lock_conflict() returns false, without checking whether the
-same owner already holds an identical lock on that handle.
+> Unlike __smb_break_all_levII_oplock(), which skips any lease matching
+> the requesting open's (ClientGUID, lease_key),
+> smb_break_all_write_oplock() calls oplock_break() on the first
+> oplock_info in fp->f_ci->m_op_list whenever it is at batch or
+> exclusive level, without checking whether it belongs to fp itself or
+> shares fp's lease.
+>=20
+> When a client holds a write lease across more than one open on the same
+> file (for example, a second open with a different access mode, so
+> ci->op_count > 1) and caches a byte-range lock, a conflicting open from
+> another client triggers a lease break.  Before sending the Lease Break
+> Acknowledgment, the Linux SMB client pushes its cached mandatory locks
+> via SMB2_LOCK (cifs_oplock_break() -> smb2_push_mandatory_locks() ->
+> smb2_lockv()).  ksmbd's smb2_lock() sees op_count > 1, calls
+> smb_break_all_oplock(work, fp) -> smb_break_all_write_oplock(), hits
+> [ ... ]
+> fp->f_opinfo is still NULL) are unaffected.
+>=20
+> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zong Cao <zong.carry@gmail.com>
 
-Repeating the same lock request on the same range, such as taking the
-same F_RDLCK range twice, or the same F_OFD_SETLK F_WRLCK range twice
-on one open file description, therefore accumulates duplicate
-cifsLockInfo entries in cfile->llist->locks, even though the VFS lock
-table coalesces them into a single lock.  When a lease break later
-flushes cached locks via smb2_push_mand_fdlocks(), all duplicate
-entries are packed into a single SMB2_LOCK request:
+Sashiko has reviewed this patch and found no issues.
 
-- For duplicate exclusive OFD locks, a server that follows the MS-FSA
-  lock rules refuses the second exclusive element and fails the
-  request as a whole, so the lock is lost on the server;
-  cifs_oplock_break() only logs the push error.
-- For duplicate shared locks, ksmbd currently rejects the request with
-  -EINVAL ("conflict two locks in one request"), likewise dropping all
-  locks in the batch on the server while the local VFS still reports
-  them held.
-
-Reproduced on v7.4-rc5+ (d14d00a5fea1, SMB3 against ksmbd, vers=3.1.1
-and otherwise default mount options, no out-of-tree modules loaded,
-with local coverage instrumentation enabled) by locking [0, 4095] with
-F_RDLCK twice on a leased file and having a second client read the
-file to trigger a lease break; the lock push fails and no lock remains
-on the server.
-
-Check cfile->llist->locks for an existing cached lock with the same
-range, type, owner, and lock class (FL_POSIX / FL_FLOCK / FL_OFDLCK)
-before appending; if one is already present, free the redundant
-cifsLockInfo and return 0.  Distinct owners sharing the same open file
-continue to keep separate entries so unlocking by one owner does not
-drop another owner's lock.
-
-Fixes: 85160e03a79e ("CIFS: Implement caching mechanism for mandatory brlocks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- fs/smb/client/file.c | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 151832351..6ac641f4c 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -2294,6 +2294,24 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
- 	return rc;
- }
- 
-+static bool
-+cifs_cached_lock_exists(struct cifsFileInfo *cfile,
-+			const struct cifsLockInfo *lock)
-+{
-+	struct cifsLockInfo *li;
-+
-+	list_for_each_entry(li, &cfile->llist->locks, llist) {
-+		if (li->offset == lock->offset &&
-+		    li->length == lock->length &&
-+		    li->type == lock->type &&
-+		    li->owner == lock->owner &&
-+		    !((li->flags ^ lock->flags) &
-+		      (FL_POSIX | FL_FLOCK | FL_OFDLCK)))
-+			return true;
-+	}
-+	return false;
-+}
-+
- /*
-  * Check if there is another lock that prevents us to set the lock (mandatory
-  * style). If such a lock exists, update the flock structure with its
-@@ -2344,7 +2362,8 @@ cifs_lock_add(struct cifsFileInfo *cfile, struct cifsLockInfo *lock)
- 
- /*
-  * Set the byte-range lock (mandatory style). Returns:
-- * 1) 0, if we set the lock and don't need to request to the server;
-+ * 1) 0, if we set the lock and don't need to request to the server
-+ *    (frees @lock if an identical lock is already cached);
-  * 2) 1, if no locks prevent us but we need to request to the server;
-  * 3) -EACCES, if there is a lock that prevents us and wait is false.
-  */
-@@ -2367,6 +2386,12 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struct cifsLockInfo *lock,
- 	if (!exist && cinode->can_cache_brlcks) {
- 		struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
- 
-+		if (cifs_cached_lock_exists(cfile, lock)) {
-+			up_write(&cinode->lock_sem);
-+			kfree(lock);
-+			return 0;
-+		}
-+
- 		list_add_tail(&lock->llist, &cfile->llist->locks);
- 		trace_smb3_lock_cached(xid, cfile->fid.persistent_fid,
- 				       tcon->tid, tcon->ses->Suid,
-
-base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
--- 
-2.49.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223161437.2826=
+668-1-zong.carry@gmail.com?part=3D1
