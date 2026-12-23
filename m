@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031624;
-	b=m8pA502P+IOBtdQUSQ9PYcFUMrgQxeujgPIgh/7UDavlDPSDDMrJHIVPWUl1/ktsgLYs
-	 xNorkE+mMGYtC+nz/pUFJmy5TO9S4Nw+XpYsnAt6c7j8wnzR2MFF5qZBEtXdZyg31qAw5
-	 74Jq5zMSwIUrfzl5tYy/2Thsuk8I5RJ2DdOmu6lEXFP3tcqq7vhwtS5bIxQOBK1P80J58
-	 YYaqr/+WnvH1gzYXB8avSYcntIYKNxCe615XD6evm+OmNqC/xLB30C0vP8rwQj4c3ywdt
-	 goGBrdDyiYW/YcB3oowJROQXoBKFueTxCEZiszGEBAGtHZ2ftnNqDjh7w78Oa0PPHgw==
+	t=1798032638;
+	b=1zxXSq/OS3ra0g53qffjbdh2mc2+2Ayy/z5IIbnarrJ9OUp8BEt9h/bPwbdoUYegXD1q
+	 y/VmMEGYX67LgjQ16WEyXFOtWoFTqFTUHLCUdhvNEfa96CoYpWJ++SdglXLRAgLqsrlM/
+	 4WABtdnMdWu5CJiG2Io5nVu4lNRXYcRXywc1uGWQAacarS9fMRwvxPqRq7YLnlWTRanxv
+	 A0uqNlLhQ7DXaGOYBmu5F54DUWqb8f8A94Wwvz41bdDQ10AElOyA6NpD1zJKomAIv8A/A
+	 VKmStGytszFDA6UYDNP02/MezgB3y/TAxMBVYeTATD2T49/nhB/lcEn3x67OuLjjmbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031624;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=6DDrZOqk0P/f78lWJi+J400a9uFG+gCOx0d+pzweOPI=;
-	b=PVxqNWsB4zbPV99K6U8rS/eN0bEYh15Zf3mjKk+noFBEWfatfl9XF1FkkKB7pN3XdQJY
-	 18Xz3bL/edY4tPrbyCWYfb0orkL+9ZIKNnpOWLoKSDHSVMDrieY2Yr5HqTGhrlVZwtEP3
-	 NB7r7qyketht4xonznIP6RD/cq6PFGvLQFi+92suOWCBdz0VI5r0Z3Hsfwvn4StJkl2O/
-	 aCBu222iOfGGlMgcl6XtRL06Yqo7YRGOXYOd+flJLuJOMGBjKdJAMtov0IEBzDBVAeBzA
-	 CJoZ7KMVEABd+EG5Jep27iM1QJiQeDjeLIkgYxe2LXPAB9DvxmlvSQpahmkuqSzoY5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032638;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HiYA16Gt8b4PDSs+oPAoUoPwSSE7Oy4yMUni60csZYk=;
+	b=O/0Av5b/PkPZpqVhNwaue4BJDLxWkUoJZ0rX1hj5R2QKtF/drs70+QqZMtuUsK7WmR8e
+	 Rv5fz4yXcR7VQByF9/0f8cScVBXchhgyG+zShr0RuqZHw9mulBE10GDZnu+ar4F9v66gx
+	 jM0uNS2AtT53SQCtSQcSPWCc7T/rGpsCgs+VY0kY1q06yHfnlSmNxOPsxzkvf28MGd5qF
+	 dKON8JELQAL+3U9zhuaV5Bb0EhsWWzgIA4Jh1CiqG+mDVOYByy6Q8jwsXi+1brvlj6nvz
+	 vuDnxeps+bHzCJS/T14z9VNMCUPlzUBkfywabkvgMQtpaYxFPpgxi3CIzxNAo7xY9FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4Mhqlyn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g1/BIwj5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF0E606A333;
-	Wed, 23 Dec 2026 13:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABE4606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 13:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4Mhqlyn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F221F000E4;
-	Wed, 23 Dec 2026 13:13:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1/BIwj5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DEE1F000D9;
+	Wed, 23 Dec 2026 13:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031624;
-	bh=6DDrZOqk0P/f78lWJi+J400a9uFG+gCOx0d+pzweOPI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e4Mhqlyn7tZoTLM/oDfZf9B1yrPSOPuUHkTP2DW+woWNgjlIMMS7YEu8NWHe350Fv
-	 v8B1zzfnw5es2mDyE/Wx5ywpygWwCRjpG4DFbs6Vv7U7Xc7l/N+VMXkDHPOXU8SDUw
-	 F5r6DFmVV1ihc7Yem2KW2zqgZZpHL2CU1tIvu1D7vf2orCVsDIbfaJfgbnpySvy7lM
-	 9KkiBdZ+Ur3s69+MVCVoZNu8x4s/0eS3yJGNGxi8SpxNc8MYPqWOIukI59yWivM2fr
-	 /eAHl4/blQifGDFL6qerZ4CJX8cAr8yg22duWCEQcxdGGxI1x6TTrR0Wea55mMH6HI
-	 KCyF/loOOF1hA==
-Received: by pali.im (Postfix)
-	id 90D443D4; Wed, 23 Dec 2026 14:13:40 +0100 (CET)
-Date: Wed, 23 Dec 2026 14:13:40 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7.3 0/9] Various changes
-Message-ID: <20261223131340.dwcuvppiil4hxu2z@pali>
-References: <20261026222600.17323-1-pali@kernel.org>
- <CAKYAXd84MA0R+3Xd-SPq4jWqcQR7+Wu5voHAJWKOmVzdhwkRYw@mail.gmail.com>
- <20261120133100.skp7fow2tenxbgo5@pali>
- <20261205202648.aypn4qd6voqsjueb@pali>
+	s=k20260515; t=1798032637;
+	bh=HiYA16Gt8b4PDSs+oPAoUoPwSSE7Oy4yMUni60csZYk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g1/BIwj5aV3ZLNmB8d/CUzHouXvMDPQGef7WL4mzZdtCBuOjZY2nt37SkFCEy4O8d
+	 6AOBHE8KIb8EnMLwxwMu3f1leV4EGHxWwm5lJ+3ktMpfxmyk/42cPJzMML8eJf31jP
+	 teRpBHOhHKeEjGIGE2UivKfa2syEki81CeXgy5o/NF1zicWfq4EhwDod5QNRrpSKF5
+	 pPCo2xfBG0rRf4ueprw+73JESzxfwWQuQlkOVppfqRbqtWcHDhaPxM9OeiG+bxCrvv
+	 4gOx2zVAgIWqIKRLq87TjxTTCI3dW125No7S+2iRCwi9hKv1LwMJrNG/Xf0rrXoihi
+	 Bc7GrI3lfHupA==
+Message-ID: <sashiko-outbox-286227@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9] ksmbd: build a response when the connection state
+ stops a request
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Claesson" <andreas@aclaesson.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261223-ksmbd-conn-state-rsp-v9-1-002e0b57f128@aclaesson.com>
+References: <20261223-ksmbd-conn-state-rsp-v9-1-002e0b57f128@aclaesson.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -61,64 +60,105 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205202648.aypn4qd6voqsjueb@pali>
-User-Agent: NeoMutt/20180716
+Date: Wed, 23 Dec 2026 13:30:37 +0000
 
-PING?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ksmbd: ksmbd_conn_state_rsp() skips signing checks when
+  sess->enc is set
+- [Medium] ksmbd: ksmbd_conn_state_rsp() sends plaintext error for
+  chained commands
+--
 
-On Saturday 05 December 2026 21:26:48 Pali Rohár wrote:
-> PING?
-> 
-> On Friday 20 November 2026 14:31:00 Pali Rohár wrote:
-> > Paulo, do you have any comments for patches 1-7?
-> > 
-> > On Thursday 29 October 2026 09:49:45 Namjae Jeon wrote:
-> > > On Tue, Oct 27, 2026 at 7:26 AM Pali Rohár <pali@kernel.org> wrote:
-> > > >
-> > > > Rebased changes on top of the v7.3.
-> > > > No functional change, just fixed 3 oneliners from Sashiko.
-> > > > Link to previous: https://lore.kernel.org/linux-cifs/20260825230622.24617-1-pali@kernel.org/
-> > > >
-> > > > Pali Rohár (9):
-> > > >   cifs: Remove code for querying FILE_INFO_STANDARD via
-> > > >     CIFSSMBQPathInfo()
-> > > >   cifs: Remove cifs_backup_query_path_info() and replace it by
-> > > >     cifs_query_path_info()
-> > > >   cifs: Fix validation of EAs for WSL reparse points
-> > > >   cifs: Validate presence of EA $LXMOD for WSL reparse points
-> > > >   cifs: Check if server supports EAs before trying to set it for WSL
-> > > >   cifs: Extend ->set_EA() callback to allow operate on reparse point
-> > > >   cifs: Create native Window socket file compatible also with WSL
-> > > >     subsystem
-> > > For patches 1–7:
-> > > 
-> > > Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-> > > 
-> > > Paulo, Let me know your thoughts.
-> > > 
-> > > Thanks.
-> > > 
-> > > >   cifs: Add support for parsing WSL symlinks in version 1 format
-> > > >   cifs: Add support for creating WSL symlinks in version 1 format
-> > > >
-> > > >  fs/smb/client/cifsglob.h   |  10 +-
-> > > >  fs/smb/client/cifsproto.h  |   1 +
-> > > >  fs/smb/client/cifssmb.c    |  43 ++++---
-> > > >  fs/smb/client/fs_context.c |  11 +-
-> > > >  fs/smb/client/fs_context.h |   3 +-
-> > > >  fs/smb/client/inode.c      |  98 +-------------
-> > > >  fs/smb/client/link.c       |   3 +-
-> > > >  fs/smb/client/reparse.c    | 257 ++++++++++++++++++++++++++++++++-----
-> > > >  fs/smb/client/smb1ops.c    |  11 +-
-> > > >  fs/smb/client/smb1proto.h  |   4 +-
-> > > >  fs/smb/client/smb2ops.c    |   6 +-
-> > > >  fs/smb/client/xattr.c      |   3 +-
-> > > >  fs/smb/common/fscc.h       |   5 +-
-> > > >  13 files changed, 287 insertions(+), 168 deletions(-)
-> > > >
-> > > > --
-> > > > 2.20.1
-> > > >
+commit 254bafa9c04569497b13f9513cef879859f81629
+Author: Andreas Claesson <andreas@aclaesson.com>
+
+ksmbd: build a response when the connection state stops a request
+
+This commit replaces the SMB1-layout status write in check_conn_state()
+with ksmbd_conn_state_rsp() to build and pin an SMB2 error response when
+the connection is exiting or needs to reconnect.  It also moves compound
+response finalization into smb2_end_compound_rsp() and exposes
+smb2_sess_needs_protection().
+
+> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+> index f1e15ce803462..a9d767c911536 100644
+> --- a/fs/smb/server/server.c
+> +++ b/fs/smb/server/server.c
+
+[ ... ]
+
+> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
+> +{
+> +	struct ksmbd_conn *conn =3D work->conn;
+> +	struct ksmbd_session *sess =3D work->sess;
+> +	bool signed_req =3D false, charged =3D false, verified =3D false;
+> +	struct smb2_hdr *hdr;
+
+[ ... ]
+
+> +	/*
+> +	 * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
+> +	 * set before the session becomes valid.
+> +	 */
+> +	if (sess && smp_load_acquire(&sess->state) =3D=3D SMB2_SESSION_VALID &&
+> +	    (work->encrypted ? sess->enc : (signed_req && !sess->enc))) {
+> +		u64 sess_id;
+> +
+> +		hdr =3D ksmbd_req_buf_next(work);
+> +		sess_id =3D le64_to_cpu(hdr->SessionId);
+> +		if ((sess_id =3D=3D sess->id || sess_id =3D=3D ULLONG_MAX) &&
+> +		    !ksmbd_verify_smb_message(work)) {
+> +			charged =3D true;
+> +			verified =3D work->encrypted ||
+> +				   conn->ops->check_sign_req(work);
+> +		}
+> +	}
+
+[Severity: Medium]
+Does checking !sess->enc skip signature validation on normal SMB 3.x
+sessions that use signing without mandatory encryption?
+
+ntlm_authenticate() and krb5_authenticate() set sess->enc whenever
+encryption is negotiated (the default for SMB 3.x clients such as Linux
+cifs.ko), whereas Session.EncryptData is only enabled when
+KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION is set.
+
+On an optional-encryption SMB 3.x signed session, verified stays false
+when the connection is exiting or reconnecting.  Single signed requests
+are silently dropped, and chained signed requests get an unsigned
+STATUS_CONNECTION_DISCONNECTED response with their MessageId unconsumed.
+
+Checking (sess->enc && (server_conf.flags &
+KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)) instead of sess->enc would restrict
+this rejection to mandatory-encryption sessions.
+
+> +
+> +	if (!verified && !work->next_smb2_rcv_hdr_off &&
+> +	    (signed_req || work->encrypted ||
+> +	     (sess && smb2_sess_needs_protection(sess))))
+> +		work->send_no_response =3D 1;
+> +	else
+> +		conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
+
+[Severity: Medium]
+As reported by Namjae Jeon on v8 [1], can a chained unencrypted command
+on a mandatory-encryption session still send a plaintext error response
+here?
+
+When KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION is set, a chained unencrypted
+SMB2_ECHO (for example after a blocked SMB2_LOCK) still reaches
+ksmbd_conn_state_rsp(), because smb2_check_user_session() exempts
+SMB2_ECHO from the connection state check.
+
+With work->next_smb2_rcv_hdr_off non-zero, this falls into the else
+branch and pins a new STATUS_CONNECTION_DISCONNECTED response.  Because
+__handle_ksmbd_work() only encrypts replies when work->encrypted is set,
+the new error response goes out in plaintext and unsigned.
+
+[1] https://lore.kernel.org/r/CAKYAXd9pxrX7AeBpu74=3DY+k+GfOabHZZ72UzeiCjVx=
+naPQojHA@mail.gmail.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-ksmbd-conn=
+-state-rsp-v9-1-002e0b57f128@aclaesson.com?part=3D1
