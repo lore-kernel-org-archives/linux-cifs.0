@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991168;
-	b=4ALYRMHP0PhMhMSfdWa9drVEqHwHfFW+JggwuZ3rF0dplTkPrkZuIdqKs53XmvTpHMZg
-	 7HoRRUQmPknlyl3xPQwMqEuniRc7uvGqYCz3l+XBoIILGhxTf5ZwejL0FnZFaRvmV1wYD
-	 em7wtEkSF60hpQXAIMp1Y048eiuYTO6VpDBhWEo7go3m7XAAu7UcsvZAyfb+//z/SSxBF
-	 7qGTFr7230g+EhTiaW3xM93ccn1MXuTKle/6XaDLFqBEzlG8w9ZcRYmosk5Z3d1bUrp+2
-	 wyZQRs/ZgO+HS6FtNlwfi5FDUVBbqRyxRXIirTTdZNM7gQ4843Hwq9LsHwGnI+nMJFA==
+	t=1797991403;
+	b=usHBXaO1N2j7oYWrJiMtNgpPG0ITNmOf3XtJbmBl77gLW5PrDdUfucVZOZ2XjL565EIi
+	 lBJTTcmKuo5fGuJTWpuGtbzoru1fgX0Sm4m6feHnHICFa6MOAPNfSaKRCj9AqIM7ABcgz
+	 rzbH5gNBsGtn8SzA/4ULVlNPyac1UEvJd1HiGQsaBCfWLT3PNDCrobTcadBU4oDMMhOod
+	 BqO9NwWaC4NokiyCFrL3bDtOq6NirsfUwIK8V7LkShY50hnJOQcVtDfBNpv3y0pC6k4o0
+	 u/OT1fgjcJpLAimRWmY80zr4GJUClAQzxP55IjDeVJdnjAWnpPwQXnlGEIwbYYV9rJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q/IRjEEEzJUjY3Ezt/pWm0LdWgvvpT6XCiqapUkE/u8=;
-	b=fNt8fZnEpGJGsZy7KZCSfHRUv0bnSorenavCNacgzmzEVg9mSodheg+axqiWNLdDaA1W
-	 0qt+YCQJb7eCIr1EgkjPqH3dQ4KFZPCk288tQMVt9kbbx3ayncxdUdLyKlt7iTlBRe1se
-	 HlCgBjNndBrdalZEbayiQIdQ0xkVr76U2g3QsAqANmMQULCUEYO8PYAI+ek+uaqYddkvd
-	 KknS16cxNJ/ZS4lhfPeNzIkumFOKalOy0qXKBo7tIL0JaQ/l7XzvRPgZFpXQIbMoCiarV
-	 +9JrcqjkdVOW65X1YLlWGBAsdFvaG1YJJhwW47/7iGjClrmSzFtG2DPq8igF3OH9DRA==
+	bh=Wz3idUAJMg7tk9VkanzvSinSsB/8Tes/tquT0lbQSuc=;
+	b=QSxKXGlBmjBf9YNdBok7ToE2RNpNs/7J+ZI49corbWWk1tHhbQlSYfLiIriXxW2ikzSP
+	 1mqeL4Tqez+u2C2SFRv3zG8qEJcMQbeSF8nMSTCajv+CHvnMKwztSd/3/aji2u2bN6ft2
+	 mLRC3Kre8Jl1LjUwhvqY7pR39iX2KwjA3L8N6Lx+OP/pIeMzLupCtOjyBfa0xyTl7gfMp
+	 p9KI3ggF7doPnUYmhl1VKVyBmBMYRn/Co8gALK2zux7GvkP02KCqdbPwfWCirT+5cbSTF
+	 /5pilR8jDXDxweBUPaEB7ILi9W0hpx0Nxsu0mI1Cb42WoXJqU6+75SzO2EffL1jnNMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pcven00n;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="p/tAESue";
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D89606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D89606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6172A606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6172A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pcven00n
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38acbc73b74so1666415eec.0
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:59:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p/tAESue
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so1684771eec.1
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 18:03:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991167; x=1798595967; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q/IRjEEEzJUjY3Ezt/pWm0LdWgvvpT6XCiqapUkE/u8=;
-        b=pcven00nYZCqGiNyk4qPoAISGpz9+ix9NS5pvTWVHf9UHZbzVE5n59noyh2UONI7Qg
-         5bZLr26EwFdclLYaMNu+KqZAtKAXRQtOwFp1iwwSAwHy8ZTDsqXz89NX/nGU0Eo4jRGn
-         mbKcEz9YTc2zmrELzVfURJ/0zSUWWVBqeEMtgJ5oFnZAFW6F+3IwvUknMDGhPs5UVouO
-         L4levtW7GOqf/LsOH7Jkqe3bQeEUXAdUOUC7NbpD0vEX8JEMMXKoMBRJ29tmaoR775XW
-         j+zdo2lINCc/y6Bno9L6JOoTTLiA5HJlGKXKcHKacbQ45tXm4I9VaExtx1dAqHSAAHz1
-         JSGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991167; x=1798595967;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991402; x=1798596202; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q/IRjEEEzJUjY3Ezt/pWm0LdWgvvpT6XCiqapUkE/u8=;
-        b=0uJUmKOZn3RD1n6mIufjDjf9rnQHRz+EM8C0MHxeu12+wcFBpgYS4B81N+NtkJ53W1
-         J0RhCZ0uc3tFUadjwRd2AxEHRRQFcB1qob+2HRVE+9sLuYuvvtqFjnJ4B49nioWr+GOw
-         3QJkLRNUWH9dXITFnMstWNwiTxjWD0phHiMSYMFaLQJzKZaaGBx4/ei3L1QomUlpDsZ4
-         /DZyV1s3a/EuJxlQAS1OMRxLrTZpU3djwss6QCV/u0Z4aYVltsrfnzqNDfNvEU9WvihU
-         1IfL+WYp+LcFqgqzDd9LdLYhDNBHsZts2VxhNNZ9jD1qFb6gNnd3kc+afEw84pZnUOwy
-         jGHA==
-X-Forwarded-Encrypted: i=1; AL+hErFeuYMI6WVkMve5L/aXAcse+KHNjlcBEUMTBAnh091ShkUTTqQ4ViUQsro5bM1wG1eaHOQMdzoLne2D@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk26R5IP0D/0VLiybEGw7Rk69aFB56SUKPcSm7Y/gjrO6jwlJv
-	d4VKcUJgmMqGuTJfu+kwWBIfM1aJME83SroJbGf40Yroxjy6ekVaC2uZEtZA+XUTyL8=
-X-Gm-Gg: AZFdTZcmXUpN1dcz7c7h7XoiXdwNQ+qE4lCPtskFwv6/eUyyzEpzYDicMhoXLFl/wrM
-	cmr6xXWAe+hdhwvR1S8c6qolaPOH1TI0A4P61FS8vxIp0DDCkkykBYTodx5AskOH7aQPBlToBsV
-	v6dWXVRck3HUYTfthhBkFcQDD+8Itwo+kSul3oqOFmrAK78oVn1BWHK6VJ+tZR0Zi/g7PyMcGnA
-	FbK1FHZ0zUW6sjXPX6R3guQM/vLdeVhMIQ4dzCneVGyrHLT2BqLllTkWHm3SosNqzQ2mGBSQxgG
-	2lDArU63L47XJ6wR0EE8Nbk+o9SX47dFHW+zFa/ONXL8x9BeUPVxFcBTKu6quOSEybBFpxEg8cz
-	h54zKlgY7/Z/4O+IoMXMgOuSszcntAChJM2ZDj2CgPb17W7afh4KW0BIZPyjQpSNifKix3AjYXT
-	449t++K6P5G3IY1BzZt2lft8/hw1arTjtgt6oKlpGIwd3a5vtVXXK7uGiJuSFNZUPGA6HjdYv8O
-	9GMli5wieHhJtDUb3utUVGtjNkGah2v82HcJZB7Wdf1SLD9RhHO3JsYn+kIfEs7ZhGDtqWJbf5n
-	yLz8v/PYlPCu02kSMfrf6oBHtL3jKTJ4varEMcQoIcLc5DTKCCtvPoFifN5DMZnKvvBKfDeYWQy
-	ZGg1Hm78H/vCSAxV2v7u7Aw==
-X-Received: by 2002:a05:7301:2f85:b0:38a:9ce4:6c9 with SMTP id 5a478bee46e88-38b27905209mr6153541eec.8.1797991167341;
-        Tue, 22 Dec 2026 17:59:27 -0800 (PST)
+        bh=Wz3idUAJMg7tk9VkanzvSinSsB/8Tes/tquT0lbQSuc=;
+        b=p/tAESueOg+YRjxm95z08XSf9RuYp2KlfGPvb4XtI1T2bcUthu8NKcQ6LTh0Y4aktr
+         Bq5D//T4Sw6Hb5bjgi81jvwcrNmxdiO7tQDOnTiHOHgAU1GdK2p0Qvx5QEbVeMAUAHX+
+         S0CMbbevuA6x8U3oMkRGOZuRBHLm61jfYQ/5bBxR2KK5hqiud21ey/ghmj4sGMIcOTfy
+         KjxD+s2SIEOJotcMNxwIyQmUGRwAR51Pz6AjLVtPAvWkYIj89tZVWvVXxUwPP32q5KPJ
+         60v1Em8TXu9IVRuxXIxzW0wj5rEacyuEZ/oIB2kZUQfjbCp0r+We9MQBHw41itkxsPx/
+         kSwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797991402; x=1798596202;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wz3idUAJMg7tk9VkanzvSinSsB/8Tes/tquT0lbQSuc=;
+        b=C1eLYTrUej1XL9GJ7qgiEbhHBW27N9rKtV0nk3cRUs58PBc+7WB4oI10jAzYXDEXtq
+         NCjm8DuWKe0tUkPL4JkUvy40qCFc1UkgGv+T8ExDOKISvkCzDtcz6ras/kK/Ei4m0iNb
+         LLZ62Ew4mHHiguYioeJp4TdwSP4sSi64dxjE69aBVYsLALq1El5jsdhbowGnpp4szfYo
+         N8e2yf/xNIt4YG85uR8K+QgP1SVlclBagGNK4hcJvpsIHGkAkBj+h56QO/8672sBQJzw
+         8Chq05+IFtoGp+rZWRq5hEc7W68vyQpmftXvjYq+M5VfoGCqYnaRRD6H4xXL/cLQUpPD
+         nvog==
+X-Gm-Message-State: AB4q+uFtQ63lcOgo1vgUFbaTRF88fA8vob9b0S7sNyM1okqkpOqXQMJb
+	4nXatNfgw0lpmQMn2iZlm1U2vVWV4mSZKe1Bxgd4t0n8rs3f8piBImyNCx9fFR9NdsQ=
+X-Gm-Gg: AZFdTZcBPq+IOW0uUJWwJXsTtD4TdZId1E2luYglsmB4XnvaNXu7UYrXCiW1W06vujg
+	xaHQZAa70guk0PZI9Vl0/cippq5YeabIVwiqN5yXqRLFhKwaYQkXGUsVqTQR0ncyqTmoF3Y+Pql
+	fQziEeO5Fr6mDU619K9xocxW7/FUNJoSbIkXbYetcRNSkyGYcAWQXh60gXJ5VxcqK1bnjgQ4Xm5
+	kfl3jHX5FRtOT/aVuw7M9qN1lbGZ0wV06Hg1i3n72szSEOcyo8MtH/heqKJuW4aRfAC9i1fD2/z
+	vxoJSgLAANOXrsdzB0dlZpWcpm2dRB6+PLYLItsVeL+jqJL50Gs1f9oVc7G4tQ0++/gL7wy6DxL
+	DV8nrV//Y7VpR5fc1IfQre9e+oK68DvW0dz843Tl2Ekt2rizb0esg6JKEN/EPWvXgSUX4gqbSWr
+	Bb8U34owvXkDgdCuCUIRVgofqleLS8UbVBDIJvhReLVLqx21v99F1deCR613gwTXZvi02TH+YMZ
+	VxgvUJgNipYyDTA1spSAxC363UrXOb7sCq7DeB1ds9ekj274yl3T78eBYlgYBF2O93Df6vxB8IX
+	oV9bOa3UmIG3pTGS79wlzin5ynMidn0naR7cd5cL3WDrIXR19iCo+C1qXKUOdhjtkHq7gY2vOSd
+	RJysapcczCKNkazcbwo5As86eQBiLUjtzatHssxcueWk=
+X-Received: by 2002:a05:7300:5b83:b0:38a:9c53:d583 with SMTP id 5a478bee46e88-38b27893cfamr5478757eec.9.1797991402352;
+        Tue, 22 Dec 2026 18:03:22 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300b51sm37617758eec.8.2026.12.22.17.59.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300b51sm37639968eec.8.2026.12.22.18.03.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:59:27 -0800 (PST)
+        Tue, 22 Dec 2026 18:03:21 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+Cc: linux-cifs@vger.kernel.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
+	atteh.mailbox@gmail.com,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
 	Ian Bridges <icb@fastmail.org>,
-	Ze Tan <tanze@kylinos.cn>,
-	Shawn Shao <shawnq1@163.com>,
-	Jan Koester <jan.koester@tuxist.de>,
-	Hyeonwoo So <sid753855@gmail.com>,
-	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [BUG] ksmbd: parse_dacl() grants more than the DACL it maps
-Date: Wed, 23 Dec 2026 10:59:16 +0900
-Message-ID: <20261223015917.18369-1-choam2426@78researchlab.com>
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	wangzhaolong633@gmail.com
+Subject: Re: [PATCH v8 1/3] ksmbd: use file credentials for writes and copy operations
+Date: Wed, 23 Dec 2026 11:03:10 +0900
+Message-ID: <20261223020311.18700-1-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218085542.105328-1-linkinjeon@kernel.org>
+References: <20261218085542.105328-1-linkinjeon@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -105,267 +106,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+On Fri, Dec 18, 2026 at 05:55:40PM +0900, Namjae Jeon wrote:
+> ksmbd workers can retain CAP_SYS_RESOURCE while allocating blocks for
+> a non-root user. The quota code checks this capability when deciding
+> whether to allow an allocation over the user's limit.
+>
+> Drop CAP_SYS_RESOURCE for non-root filesystem credentials. Use the
+> open file's credentials for writes and write-through syncs, and the
+> destination file's credentials for COPYCHUNK and duplicate extents,
+> including the copy fallback.
 
-When a client sets a security descriptor with SMB2 SET_INFO, ksmbd
-maps the DACL to the POSIX mode and the POSIX ACL of the file in
-parse_dacl() (fs/smb/server/smbacl.c). On a share without
-"vfs objects = acl_xattr" (the example ksmbd.conf of ksmbd-tools
-leaves "vfs objects" empty), nothing else of the DACL is stored
-(from the code), and in my tests later SMB opens followed the mode
-and the ACL. In several ways the mapping gives users more access than
-the DACL does.
+Hi Namjae,
 
-I am reporting this without a patch. My attempts to fix it ran into
-the design questions at the end, and parse_dacl() is also being
-changed by other series, so I would like to ask which direction you
-prefer first.
+Writing with the worker credentials in ksmbd_vfs_write() has two more
+effects that the changelog does not mention. I saw both on mainline
+(db76e4b3b62c) with ext4, ksmbd-tools 3.5.3 and plain writable shares:
 
-Who is affected: only a user who may set the DACL of a file can do
-this (in my tests the owner; from the code, the mode and ACL changes
-need ownership of the inode), and the user who gains access does not
-need to do anything. The result is more access than the DACL gives,
-in some cases to the very user the DACL denies.
+1. A write over SMB does not clear the setuid bit. kernel_write() runs
+   with the capabilities of the worker, so CAP_FSETID is set when
+   setattr_should_drop_suidgid() checks it. An SMB write by another
+   user who may write a setuid file left the bit set, while the same
+   write done locally cleared it.
 
-Test setup: mainline db76e4b3b62c (7.4.0-rc7+, KASAN,
-CONFIG_FS_POSIX_ACL=y) in a QEMU/KVM guest, ksmbd-tools 3.5.3 with its
-example ksmbd.conf plus one share on ext4 ("read only = no", nothing
-else). alice owns the files and sets the DACLs over SMB; bob is
-another user; carol's primary group is alice's group; dave is in no
-ACE. For each example alice created a file, its mode was set on
-the server, and alice sent SET_INFO with DACL_SECINFO, and with her
-owner SID and the group SID (S-1-22-2-<gid>) where noted. ACEs for
-bob use the SID that ksmbd reports as the owner of bob's files. I
-then checked access(2) on the server as each user, and SMB opens for
-FILE_READ_DATA and FILE_WRITE_DATA by alice, bob and carol; both gave
-the same answers. Every SET_INFO returned STATUS_SUCCESS, and no
-KASAN report, BUG or WARNING appeared. "Expected" below is the
-MS-DTYP 2.5.3.2 access check of the DACL (ACEs in order, inherit-only
-ACEs skipped, a deny ACE never grants, a callback deny ACE denies and
-a callback allow ACE grants nothing). The examples marked (5x) were
-also run 5 times with a separate reproducer (file mode 0770, bob
-opens, reads and writes one byte), with the same access for bob each
-time. In each part below, the first paragraph is from reading the
-code and the examples are what I observed.
+2. A non-root user can fill the blocks that ext4 reserves for root,
+   because the worker keeps CAP_SYS_RESOURCE. On a 96 MiB ext4 file
+   system made with -m 50, a local write by user bob stopped with ENOSPC
+   at 36,110,336 bytes, but bob's SMB writes went on until
+   86,441,984 bytes (STATUS_DISK_FULL). After that, root could not
+   write to the file system either.
 
-1. Inherit-only ACEs are applied to the object itself
+I tested a minimal change in the same direction as this patch:
+kernel_write() in ksmbd_vfs_write() under override_creds(filp->f_cred),
+and CAP_SYS_RESOURCE dropped in __ksmbd_override_fsids() for non-root
+users. With it, the SMB write cleared the setuid bit, bob's SMB writes
+stopped at 36,110,336 bytes, and root could still write. I have not
+run v8 itself, but its write path does the same, so I expect it to
+fix both. I did not test sessions whose fsuid is 0, for example
+through "force user = root", which keep their capabilities.
 
-parse_dacl() does not look at ace->flags, so an ACE with
-INHERIT_ONLY_ACE is mapped like any other.
+Could the changelog mention the setuid bit and the reserved blocks as
+well? That would make it clearer why the patch matters beyond quota
+setups, also for stable.
 
-- Mode 0700, [allow Everyone FILE_GENERIC_READ, OI|CI|IO]: mode 0704,
-  bob and dave can read. Expected: nothing. (5x)
-- Mode 0770, owner and group SIDs, [allow <group> FILE_GENERIC_READ,
-  OI|CI|IO]: the group entries of the ACL are r--, carol can read.
-  Expected: nothing.
-- A directory, without an owner SID, with [allow alice full access,
-  OI|CI; allow Everyone FILE_GENERIC_READ, FILE_WRITE_DATA and
-  FILE_EXECUTE, OI|CI|IO; allow Everyone FILE_GENERIC_READ]: the
-  directory itself got mode 0777. Expected for the directory: read
-  for others.
+I found and tested this with the help of an AI assistant.
 
-2. One ACE per class, and deny ACEs become the complement
-
-For the owner SID, the group SID and Everyone, only the first ACE
-counts (the "if (!owner_found)", "if (!group_found)" and
-"if (!others_found)" checks), and access_flags_to_mode() returns
-~mode for ACCESS_DENIED_ACE_TYPE, so a deny ACE grants everything it
-does not deny. Later ACEs of the class are dropped, and Everyone ACEs
-are not applied to the owner and group classes.
-
-- Mode 0700, [deny Everyone DELETE]: mode 0707, bob and dave can read
-  and write. Expected: nothing. (5x)
-- Mode 0700, [deny Everyone DELETE; allow Everyone FILE_GENERIC_READ]:
-  mode 0707, bob and dave can read and write. Expected: read. (5x)
-- Mode 0700, [deny Everyone FILE_READ_DATA]: mode 0703, bob and dave
-  can write. Expected: nothing. (5x)
-- Mode 0770, owner and group SIDs, [deny Everyone FILE_GENERIC_WRITE;
-  allow <group> full access]: mode 0775, carol can read and write,
-  bob and dave can read. Expected: carol read, bob and dave nothing.
-
-3. ACE types other than deny are mapped as allow
-
-Apart from the NFS mode ACE, parse_dacl() does not check the ACE
-type, and access_flags_to_mode() treats every type other than
-ACCESS_DENIED_ACE_TYPE and ACCESS_DENIED_OBJECT_ACE_TYPE as allow.
-smb_check_perm_dacl() treats callback deny ACEs as deny and ignores
-callback allow ACEs (from the code).
-
-- Mode 0700, [callback deny (0x0A) Everyone FILE_GENERIC_READ]: mode
-  0704, bob and dave can read. Expected: nothing. (5x)
-- Mode 0700, [callback allow (0x09) Everyone FILE_GENERIC_READ]: mode
-  0704, bob and dave can read. Expected: nothing, as ksmbd does not
-  evaluate the condition. (5x)
-
-4. ACEs for other users
-
-An ACE whose SID sid_to_id() maps to a local user adds an ACL_USER
-entry with the rights of that one ACE, converted by
-access_flags_to_mode() (a deny ACE gives the complement), plus read
-("| 0004"). Every such ACE adds its own entry; Everyone ACEs and the
-order are not taken into account; and each one also sets the owner
-entries of the access and default ACLs (acl_state.owner.allow) to
-its rights. Files with mode 0770, so the ACL mask is rwx, without
-owner and group SIDs:
-
-- [deny bob FILE_READ_DATA]: user:bob rwx, bob can read and write.
-  Expected: nothing. (5x)
-- [callback deny bob FILE_READ_DATA]: user:bob r--, bob can read.
-  Expected: nothing. (5x)
-- [allow bob FILE_WRITE_DATA]: user:bob rw-, bob can read and write.
-  Expected: write. (5x)
-- [deny Everyone FILE_WRITE_DATA; allow bob full access]: user:bob
-  rwx, bob can read and write. Expected: read. (5x)
-- [allow Everyone FILE_GENERIC_READ; deny bob FILE_READ_DATA]:
-  user:bob rwx, bob can read and write. Expected: read. (5x)
-- [deny bob FILE_WRITE_DATA; allow bob full access]: two entries for
-  bob, r-x and rwx; bob could read but not write, which is expected.
-  (5x)
-
-The owner entry goes the other way: a directory with only [allow bob
-FILE_GENERIC_READ, OI|CI], without an owner SID, got a default ACL
-whose owner entry is r--, and files that alice then created in it
-had mode 0440, so alice could not open them for writing again
-(STATUS_ACCESS_DENIED, 3 of 3 runs).
-
-5. Attribute and EA rights become r and w
-
-access_flags_to_mode() gives r for any bit of FILE_READ_RIGHTS and w
-for any bit of FILE_WRITE_RIGHTS, which include FILE_READ_ATTRIBUTES,
-FILE_READ_EA, FILE_APPEND_DATA, FILE_WRITE_EA and
-FILE_WRITE_ATTRIBUTES.
-
-- Mode 0700, [allow Everyone FILE_READ_ATTRIBUTES]: mode 0704, bob
-  and dave can read the data. Expected: nothing.
-- Mode 0700, [allow Everyone FILE_WRITE_ATTRIBUTES]: mode 0702, bob
-  could open the file for FILE_WRITE_DATA. The same with
-  FILE_WRITE_EA alone and with FILE_APPEND_DATA alone. Expected: no
-  FILE_WRITE_DATA.
-
-6. What the DACL does not set is kept from the mode
-
-parse_dacl() changes only the "other" bits of the mode, and only when
-the DACL has an Everyone ACE. set_info_sec() then applies the mode
-with notify_change(), which also resets the owner, mask and other
-entries of the POSIX ACL (from the code). Parts 5 and 6 may be the
-intended approximation; I list them because they decide what a fix
-of parts 1-4 has to keep.
-
-- Mode 0700, owner and group SIDs, [deny alice FILE_GENERIC_WRITE]:
-  alice can still read and write. Expected: no read or write of the
-  data.
-- Mode 0777, [allow Everyone FILE_GENERIC_READ]: mode 0774, carol can
-  still write. Expected: read.
-- Mode 0777, owner and group SIDs, [allow alice full access; allow
-  <group> FILE_GENERIC_READ], no Everyone ACE: mode 0777, bob and
-  dave can read and write. Expected: nothing.
-- Mode 0777, a DACL without any ACE: the mode stays 0777.
-  Expected: nothing.
-
-How common: I also set every DACL of one or two ACEs taken from 64
-ACEs (allow, deny, callback allow or callback deny; inherit-only or
-not; FILE_GENERIC_READ or FILE_GENERIC_WRITE; for alice's SID, the
-group SID, Everyone or bob's SID), 3000 random DACLs of three and 29
-others, each on a file with mode 0700 and on one with mode 0777, with
-and without the owner and group SIDs. Of the 28752 that SET_INFO
-accepted, bob, carol or dave could read or write where the expected
-access does not allow it in 6262 of the 14376 on files with mode
-0700, and in 13956 of the 14376 on files with mode 0777, where much
-of the difference comes from part 6. alice could read and write the
-file in all of them.
-
-The code of parts 1-4 is in e2f34481b24d ("cifsd: add server-side
-procedures for SMB3"). parse_dacl() in current mainline
-(204d9a62039b, after the ksmbd 7.5-rc1 merge) and in ksmbd-for-next
-(14be9d75aaad) has the same logic, from the code; I did not run
-either.
-
-What I ran into when trying to fix it:
-
-- Skipped ACEs cannot just be dropped while only the first ACE of a
-  class counts: the next ACE becomes the first one. With a version
-  that dropped inherit-only ACEs, [allow Everyone FILE_GENERIC_READ,
-  OI|CI|IO; deny Everyone DELETE] let bob read and write, where
-  mainline lets bob read (expected: nothing).
-- Evaluating the ACEs in order, as smb_check_perm_dacl() does, makes
-  later allow ACEs count, and then the attribute mapping of part 5
-  matters more. With the in-order version I tested,
-  [allow Everyone FILE_GENERIC_READ; allow Everyone
-  FILE_WRITE_ATTRIBUTES] on a file with mode 0700 let bob and dave
-  write it, where mainline lets them only read it; the same
-  with FILE_APPEND_DATA. Allow ACEs would probably have to be mapped
-  from FILE_READ_DATA, FILE_WRITE_DATA and FILE_EXECUTE only; I have
-  not tested that.
-- The default ACL of a directory is built from the same ACEs as the
-  access ACL, that is from the ACEs that apply to the directory
-  itself, not from its inheritable ACEs. Both versions therefore got
-  the default ACL wrong for some directories, in one case wider and
-  in another narrower than mainline (examples on request). Getting
-  this right needs a separate pass over the inheritable ACEs.
-- Part 6 comes from parse_dacl() setting only the "other" bits and
-  set_info_sec() applying the mode afterwards. Letting the DACL decide
-  the owner and group bits, and giving a principal without an ACE no
-  access, would change the result for DACLs that do not name every
-  class, and needs a decision on what the mode should be when the
-  DACL has no ACE for the owner, the group or Everyone.
-
-Which direction would you prefer?
-
-(a) Small fixes that keep the current structure: skip inherit-only
-    ACEs and ACE types other than allow and deny while they keep
-    their place as the first ACE of their class, map a deny ACE to no
-    rights instead of the complement, and give a named user one entry
-    without the forced read.
-(b) Map the DACL in order, like smb_check_perm_dacl(), with allow
-    ACEs mapped from the data rights only and the default ACL built
-    from the inheritable ACEs, as one larger change.
-(c) Something else, for example waiting for the series below.
-
-Related discussion on linux-cifs that I found:
-
-- Ian Bridges, "[PATCH v3 1/2] ksmbd: evaluate the DACL in order for
-  explicit access requests", merged for 7.4-rc3, which changed
-  smb_check_perm_dacl(), not parse_dacl():
-  https://lore.kernel.org/r/20261108182011.1888520-2-icb@fastmail.org
-- The automated review of "[RFC PATCH RESEND 19/29] ksmbd: support
-  Unix well-known SIDs in sid_to_id()" noted that, for the SIDs that
-  patch newly maps, an ACCESS_DENIED ACE makes parse_dacl() create a
-  POSIX ACL_USER entry granting at least read permission. Part 4 is
-  the same code for the SIDs mapped today:
-  https://lore.kernel.org/r/sashiko-outbox-272117@kernel.org
-- Ze Tan, "[RFC PATCH 20/29] ksmbd: skip zero-mask deny ACEs for the
-  NFS mode SID", changes the same loop:
-  https://lore.kernel.org/r/1c5996304e3d01cee11a8d1a85ac7dd558ab9e55.1797337087.git.tanze@kylinos.cn
-- Shawn Shao, "[PATCH v3 1/2] ksmbd: check rights for requested
-  security fields", changes which mode bits set_info_sec() applies
-  after parse_dacl() and lets parse_dacl() set the owner and group
-  bits, which touches part 6:
-  https://lore.kernel.org/r/20261211204053.1861811-1-shawnq1@163.com
-- Jan Koester, "[RFC PATCH 2/6] ksmbd: keep named ACL entries
-  effective when a DACL sets a POSIX ACL", sets the group bits of the
-  mode to the ACL mask when parse_dacl() builds a POSIX ACL (a v2 of
-  that series was posted on 10 Nov):
-  https://lore.kernel.org/r/047776d02792a6fa909ada70af538aec0f359b70.1793168155.git.jan.koester@tuxist.de
-- Hyeonwoo So, "[PATCH v11 1/1] ksmbd: strip NFS mode ACEs from
-  non-POSIX SDs to block SUID injection", changes the NFS mode ACE
-  handling in the same loop, for non-POSIX creates only:
-  https://lore.kernel.org/r/20261222145309.519-2-sid753855@gmail.com
-
-Not tested: ksmbd-for-next, mainline after the ksmbd 7.5-rc1 merge,
-stable trees, shares with "vfs objects = acl_xattr", DACLs written by
-Windows clients (the examples were sent by a raw SMB client, so I do
-not know which of these shapes Windows sends), the CREATE path with a
-security descriptor, guest sessions, group members by a supplementary
-group, directories beyond the cases above, and smbtorture. With
-acl_xattr, opens are checked against the stored DACL by
-smb_check_perm_dacl(), so I expect SMB access there to follow the DACL
-while the mode and the ACL are mapped in the same way; that is from
-the code, not tested.
-
-A reproducer is available on request.
-
-The problem was found and tested, and this report written, with the
-help of an AI assistant (Claude).
+I can send the test steps privately if that helps.
 
 Thanks,
 Yonghun
