@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991100;
-	b=wXCXKvnF3IykkboY/UE2DSQvcFRXy42fGx0llIVgcc7AwsyDeQTgJMUtFbzqeYEDgFPR
-	 aWjnZsU2ujyYSDTySRcOLbXDjMb2KOSWHSndpHZ7skebQP/i/0HaIpgfEw0TCjy+O+C+o
-	 EVLgdl9RM6XJ3L/APOVN7xGCP0/KoVCc+JvQ+sm6QDbTJ1wF5FDZ1VORvseXMeT1KiOqb
-	 USK5ZT2yAi6gp+dFhfZgGQPe2fuW7uXgXHzc61ccWpFZr7f2yUhi8mvAHg0k6xCBcfo5a
-	 BdnVtG3d/d6pf6yOhjo02ik5suHaMsZ5B1/6wUoTlEA6fLMa68z4goBVCmJyTGB0Jbw==
+	t=1797991104;
+	b=kpJjfqPmdvTqYAZe8Is7M90h2mx/5ElTlleI97KMBEirE46BgaFCGj9AE6V+J1F/+3EG
+	 hn6JgQrSU2lW6oR8/5BTU77JWvFJEPYVX6W90mb/yKMUYPqG1wSnhYH3gGdhgxxwqsFbh
+	 XHkvsfs5O0mBdO4dmSs9jMG4+o/nh8z/oobZlhMY8pbrk7JHMLKQIZU5nXgVKTv7K6P8U
+	 mdgjiwQ5ZJVkK4Lgaj+5sUqzu6MjsQUH4aolKkVPpjBiAYu7MDLf3z4d6dEDjbzfsXB39
+	 +wYrrpjPXg5tqPsYRPgpAvYvqKpMluiGMxEejbN+anK9TmCQCyD+FIXR+dvOXHUXC1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991104;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
-	b=U1rVGRnvIM6o9sAGl4833Aek4ObfWGMAiqZ7Axg08JlnGM8OjTT2Rd2kPkqb148xV48/
-	 J9OCCi8GvQftHsDwA6RmLYvZl9o4jG3HEWvPk+IauTTbGug1k5ApeM1XtogLiNJu3H0Ja
-	 DAXx3CH5MrB+FXWHDqsn+6EooU1odeonrJcwJHZ+2UKAM2PJsBYHjau9kUbrJSN64wipK
-	 tPIwhwZBPGVohAQoaeuXGj6anFgnUtz4sJIVngungke4clwKQvQPNIppELOtjYEbtEae5
-	 60r7mANBHnN8qOexKHDWcfxuYUfpe4vAUet4+n1xZfrEYZayAZ+7VPYT5tRoR5gndyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jI0vuw1TfGVWnZFI5iLKGT8U2pXPCDakBvJaxs0kPIM=;
+	b=Mr1eDWJWjnStd1nrUER7pvuS+vNMdLAzN5kemgzZqbCPwd+xtYv3k+b/odJhy3Zze0HX
+	 40Xvhdwg+c0TxAyoaGTyDJy0F+rdfyHoNQQi/4MsvyD8nnSVnqSifcakalpoI5VEWzf9K
+	 pM7OzBdtfFWK5+XcRdBYHF0k93DVzlsddDrY3JPZTqQLxpQRxJSwSfhNH1rpXJQHR21xl
+	 osmzEAnLvZ8FgKHoDC9G8G2WtesnC7Qnt/rCfULYwtXGsd9uCz2uR5aKZDIP7Yx2LAyrw
+	 8Z7ZW4EvX7kQW+JkQTLVYJbGx9BsxiHnKsskDJHVV/ER/pDZq35Y3bZ/hufaaDNEEXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="D8y/97Yv";
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sZIH7U68;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897C1606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897C1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E259E606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E259E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D8y/97Yv
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so1339639c88.0
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:58:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sZIH7U68
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38abd922fc3so2194970eec.0
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:58:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991100; x=1798595900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
-        b=D8y/97YvSw1tGl0Vut1Lgka3VMXWvWmsKAPD87O99qHRb+Q/8W8L32CAC7K+7YkIJ+
-         0h0EuPONH+2h8yP8fPoKG3xNt6yCD1DILtNUJ45OZT4ielntLA//0kSgy11Nm23tByjS
-         5qkJNSumHAuD0wvzrAYXlsvZ4iqXVwCuYB/CjtUPgwHW5WbupN5aVTXe7g2UiUG5Ombc
-         j2b4VTVIXsBAdqnUmpPYErk2So2uSlZktnFtaR4ptSl6xUtkf7L8ZRyUYXaY1JddX7A0
-         yyDsG+7Cu0YEqc8XjZvBEWYrn4ac+0K4amsMHZ9laNUB5IMY/jyEhw2qCTnNQ/PXr5ST
-         hmvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991100; x=1798595900;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991102; x=1798595902; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=no2ip5ufwiGyf3VgH12AxO/N7Qwn/VklzlvO1/oQhYw=;
-        b=qcIhRx4Q5whO9a8z3unoIe7bu/GE+49xpisgAb+KqdgwDJuNul7BKE5Up0LHzCnZRc
-         tCvcKR7MruuQGfKeuVGQPCMdl3gZKra8f8dJgDGFGmWaTSYEBiy4ll0q15LxgcNqVspI
-         +99jlouedgCeUTmxn9n2ANzGPiFt+yEW1eiDaQItOBxnzNDSWTW2VthLijSplMH9YO7h
-         riukq3Y1JzdmbsaW1DNADPX0D8uV8c495Xyd0SWH7del5A/mzn8QdNLLHVkO4yQOpymS
-         FNvKojGLPF8FgNFiiiIrHz1QoAeuxo1o2GWw7UBxHFGpoTYM1uLhp399xQXurp2y+oRg
-         B/zw==
-X-Forwarded-Encrypted: i=1; AL+hErEshKMXyVCTOo8oJhg3O9qvBRZQzuyO/bnVORNvMpn0BsDBkM6T9P8WA1IHcW5DPTJNfdGsUZkUOMPf@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBLUaPeSnY6KXvnw/iJgmRcjEW5GEJqY6z6XVjRVSrP2h1+oS0
-	CVTGX+QzGuxpKtcsfznDIvVZLBXlh1CVgIkMbZz2SGs+9qgLwrNLMK6itKD6zpl6Edc=
-X-Gm-Gg: AZFdTZdwpG+0k2gUevaAKqMJ+6ygwl1cB0fGWDsajTyW70I1yMh/NmJhQYYk/JGf23F
-	PmNBtN5xnk3oukS3+AeznhP2PxKf6jpM0RW4ETIFGlWjYgveYZ2i9q9wmelykjHXppikg4v+TDW
-	47fN7GsiM0/x4tn9WUdmuPWhZUIU74p4xP0FEeDQc1d8/QcKg/A9vHZDJOZv3gmVhCyM7CSiIzD
-	JAlSG8KSuDZau3bqfgQHDCH193983eCk0O4loiIr+xByYlgVxUgGuimXAXVOKaALEHVGfcLgvvX
-	Hnf9+c42tUIaPIbs/JMJVcDanmRMQJbtbjnMWEqdzht7k8h1J98CilA9/UeeU9WmbyGqQ5dhcBi
-	WScws9oZSUzeH2qMKhiKnK2Hq5Mta351+KvOpqto0WCItMVkbOMlUQ8U4JYxc8yHU+gspacISuP
-	lCf+1Ywpc/JHH9ZbpzON8wCDBp87/DVxI/wZevpGzqi7+gawMvkdgOwWAWqyn0Cx2WKDnjYquRM
-	QLCFLjS071/aGw38JJk2AK7KZovz9KSb8CY8YD527QgvWr7Zry0IgMzVjH95pngebsz+TN/BPdC
-	kHw6a9RzIdXYu5kNourxDwQXKSX9BmuqLW7wOT6sbHzGr3bU56gHrmm9oYwkqM1NaJgUGR1gtil
-	8RZL/GVwi1pLPVgpE463erA==
-X-Received: by 2002:a05:7300:6d08:b0:38d:13b:21e5 with SMTP id 5a478bee46e88-38d013b264cmr3997062eec.1.1797991099512;
-        Tue, 22 Dec 2026 17:58:19 -0800 (PST)
+        bh=jI0vuw1TfGVWnZFI5iLKGT8U2pXPCDakBvJaxs0kPIM=;
+        b=sZIH7U68cJPrvKEx0Vo2Ae/jxa1OqX1fnD7telZktr4i7IR1UzqXjW9GDnS5lgISDQ
+         f0VvhvhOj7Xc0wsU2aXVyTAMh2s7Ho9gp0Wa/kEpM0f/xMHU0wefssHJd6WAAn0ytX5R
+         jKge+pZaeqKl/KhZRlH7VHuqH3FyscoUUpOjSfe1bHHE4sgHawrc4TYy9DIKSCNzmi27
+         GtPxqIkxo3Jc7iAN/OCLqdM6TyTCDr8x68FaqBFHMBtOqXi/zdCi4aYlmJqJ8FK9r7q2
+         S0ob3+D5SvXFyETlClaV6eMmvsaqMb1VyX64xTbG/yhsnB9pO0Eur1Kan3SxgkQtHJHp
+         Mv5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797991102; x=1798595902;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jI0vuw1TfGVWnZFI5iLKGT8U2pXPCDakBvJaxs0kPIM=;
+        b=xc37iOVWFs39o8j3otNnirb8iWGALTa8hn1P1V4c1KVOZUVmaNS4XF6uT+uDvzy4HU
+         1d9fdfW1d/N06zQCw6WYn1e+Ylk4RUIDJJ40TlYhz1VjnlTFkhxg2HgP+pbhycBIJ+vB
+         P/1g5gh2obDQT07e7WHVBMZrh9zWAXJLyWHKJCKoyvE47A3NJ9bJNAUdCY+bBUiHUZSs
+         vjnjLMMRDKvaodiwepqi2uH0PzmNVHg+kG3+dNCzKiZZa2AOI3IpbhJcIM2uXpTRbza3
+         YdqwWPHKyD9UWPTCHsBESgv18TiF/2XvezKyvusFzFdpkVh0W/Mwm0/AizKQrrYDLsYw
+         lzoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhxwA3lWYpiV+X5qzt5kQ4rW1uPN8IYAo6jCMFCS/OCryRfYBj1uLXU17Ub2HG7FXxOEmsDUClJiZ3@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUYLS5p+H/7RsPeCWbgBcsuXxKMvvwJXh3VfbHuEwJvk9O0TQX
+	W7Rb2CThZF/8xxRzNHVmr8C08sX70EZapoGjKGzv44OSFYcsuuZ57dG9odjUJbssU3M=
+X-Gm-Gg: AZFdTZeeXncs/sbiGkXF2Ypo7SKxX9mKN8rbvBBGidzHpe3Thv1JbLmSvNusS9fuBEx
+	BpSuyRKLVa5AgisUWEBPYXC8tj0KG1qtSp5itlRQWnn7ShwqwaPCag1RzofRNyz1AHb2nDgVbOO
+	g3zumAuVS2wYbXL6DXzfTL6yTw4UicBNm5tfJSjAO0ChwgaEsFfFoi4pvm/pyl8pyJrFyPX8jNL
+	xo7ebCUe0NXqi0qlRQ7bDOezXrGBfcITQUrXWh58CX4z8VCX4D1WSPWXGTV1cvZeI3ao9/lhaeh
+	NMwjJkkmIAaIn/sY5de132OmMmkPHSNbm1kN8RYPhrjawdavC/IVgeLPB8OyQqM3Cj5wkBj2zot
+	JqgeEF7ZkHKJCb2LZqr3b33GyJ4HuoJaFFTQc03A7c4lfwi9874GZLctUqdKgtz4wiXYlp0P2ye
+	ys0P1d/QEgYlv2Pad9sz4sPU30SBfRtLIXvXp0TESWStOoiaX8ih+wx+Ks/4ScwuKNuhD+MyNsP
+	6GqDo3H51hpx5YP9qQTuzqI+ozOM91AnKBYFy4SKwXiyPPYG+JpRWKeFJWx18izLCjpUY994cIL
+	vZoHwGwrJm4nYCYBkehKjBaYYEvELElQXgClH24+BN+vte4Ec8GhypxGlkkIXgTV/BRSb+vdOL5
+	rP6vJxa7k9i1amcjAtlKZzQ==
+X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id 5a478bee46e88-38b27845c59mr5345931eec.10.1797991102105;
+        Tue, 22 Dec 2026 17:58:22 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm37531270eec.20.2026.12.22.17.58.17
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm37531270eec.20.2026.12.22.17.58.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:58:18 -0800 (PST)
+        Tue, 22 Dec 2026 17:58:21 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -87,11 +88,14 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Ian Bridges <icb@fastmail.org>,
 	Jan Koester <jan.koester@tuxist.de>,
 	Hasan Flayyih Abdullah <fleyah33x@gmail.com>,
-	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [PATCH 0/2] ksmbd: match SIDs exactly in the DACL access check
-Date: Wed, 23 Dec 2026 10:58:02 +0900
-Message-ID: <20261223015804.18298-1-choam2426@78researchlab.com>
+	Yonghun Shin <choam2426@78researchlab.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ksmbd: match SIDs exactly in the DACL access check
+Date: Wed, 23 Dec 2026 10:58:03 +0900
+Message-ID: <20261223015804.18298-2-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223015804.18298-1-choam2426@78researchlab.com>
+References: <20261223015804.18298-1-choam2426@78researchlab.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,92 +107,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smb_check_perm_dacl() still picks the ACEs that apply to the caller
-with compare_sids(), which compares only the sub-authorities that both
-SIDs have. Explicit requests are protected by a second, exact check,
-but a MAXIMUM_ALLOWED open is granted the mask of every ACE whose SID
-matches by prefix. An ACE for S-1-1-0-123 counts as Everyone, and an
-ACE for the domain SID or for <user SID>-1 counts as the user. When a
-DACL has such an ACE, a user whose FILE_READ_DATA open is denied can
-then open the file with MAXIMUM_ALLOWED and read it.
+smb_check_perm_dacl() picks the ACEs of a stored DACL that apply to the
+caller with compare_sids(), which compares only the sub-authorities
+both SIDs have. So a shorter or longer SID matches as well. An ACE for
+S-1-1-0-123 is taken as an Everyone ACE, and an ACE for the domain SID
+S-1-5-21-x-y-z, or for S-1-5-21-x-y-z-<rid>-1, as an ACE for the user
+S-1-5-21-x-y-z-<rid>.
 
-Patch 1 uses smb_sid_equal() and smb_sid_is_owner_rights() in both
-walks of smb_check_perm_dacl(). Patch 2 adds a KUnit case for it.
+Explicit requests already count only ACEs whose SID matches exactly,
+but a MAXIMUM_ALLOWED open still takes the access mask of every ACE
+that matches by prefix. A user whose FILE_READ_DATA open is denied can
+open the file with MAXIMUM_ALLOWED and read it, or also write it when
+the ACE grants that and the POSIX mode allows it. The second walk of
+the DACL also matches by prefix when it looks for the caller's ACE,
+Everyone, Authenticated Users and OWNER RIGHTS, which decides whether
+the POSIX ACL and the rights of the caller's groups are consulted.
 
-The prefix matching has come up on the list before:
+Use smb_sid_equal() and smb_sid_is_owner_rights() for these
+comparisons in both walks. The NFS mode ACE S-1-5-88-3-<mode> carries
+the mode in its SID and is still matched by prefix. As a result, an
+ACE that matched the caller only by prefix no longer keeps the POSIX
+ACL from deciding.
 
-- Jan Koester's RFC asked whether the callers of compare_sids() should
-  move to exact matching, and its patch 4/6 compares the caller's SID
-  exactly in both walks of smb_check_perm_dacl(). Namjae replied:
-  "Please don't change the existing callers. Some of them rely on
-  prefix matching on purpose. If exact comparison is needed, add an
-  exact-match helper and convert only the relevant callers."
-  https://lore.kernel.org/linux-cifs/cover.1793168155.git.jan.koester@tuxist.de/
-  https://lore.kernel.org/linux-cifs/0af1c57ce139532dcc7604fea622675a500e93d8.1793168155.git.jan.koester@tuxist.de/
-  https://lore.kernel.org/linux-cifs/CAKYAXd-LSxEBXu2P6S1PGid2rzzWELcCncP02guz6zMGkZc5VQ@mail.gmail.com/
-  This series changes only the comparisons in smb_check_perm_dacl()
-  that decide whether an ACE is for the caller, Everyone,
-  Authenticated Users or OWNER RIGHTS. These are the relevant ones: a
-  MAXIMUM_ALLOWED open gets the mask of every ACE they accept, so a
-  prefix match there grants the caller what the DACL gives another
-  SID. They now use the existing exact-match helpers smb_sid_equal()
-  and smb_sid_is_owner_rights(). The NFS mode SID, which carries the
-  mode in its sub-authorities, and the other callers of compare_sids()
-  keep prefix matching.
-- Ian Bridges' patch that matches SIDs exactly in parse_dacl() is in
-  mainline since the ksmbd 7.5-rc1 merge. It does not touch
-  smb_check_perm_dacl():
-  https://lore.kernel.org/linux-cifs/20261126000500.1375459-2-icb@fastmail.org/
-- 20bed0d6ff62 ("ksmbd: evaluate the DACL in order for explicit access
-  requests", CVE-2026-143060) made explicit requests match exactly and
-  says that the "MAXIMUM_ALLOWED behavior is unchanged":
-  https://lore.kernel.org/linux-cifs/20261108182011.1888520-2-icb@fastmail.org/
-- Ian has proposed to rewrite the access check with one ordered walk
-  that matches SIDs exactly:
-  https://lore.kernel.org/linux-cifs/20261126053456.1412092-1-icb@fastmail.org/
-  That would cover this as well. I am sending this anyway because
-  the prefix match is in released kernels since 7.3 and in the stable
-  trees that took cc2f133e80eb (6.1.y to 6.18.y), where a small fix is
-  easier to take.
-- Hasan Flayyih Abdullah's series changes the same function. Its
-  patch 2/2 (latest posted: v7) changes the authusers conditions on
-  the lines that patch 1 changes, so one of the two will need a
-  rebase:
-  https://lore.kernel.org/linux-cifs/20261222131647.1441-2-fleyah33x@gmail.com/
+Tested on mainline with the equivalent change, in a QEMU/KVM guest
+with a raw SMB2 client on a share with "vfs objects = acl_xattr". One
+user creates a file whose DACL has one ACE for S-1-1-0-123, for the
+domain SID or for the other user's SID with one more sub-authority.
+Before this change the other user's MAXIMUM_ALLOWED open succeeded and
+READ returned the data in 5 of 5 rounds for each SID, while the
+FILE_READ_DATA open was denied. After it, both opens are denied in 5 of
+5 rounds. ACEs for Everyone, Authenticated Users and the user's own SID
+still grant access, and a CIFS mount with read, write, rename and
+directory listing works. On ksmbd-for-next this change was checked
+with the KUnit case added in the next patch.
 
-Testing: the series is against ksmbd-for-next (14be9d75aaad). There,
-the new KUnit case fails without patch 1 (all four prefix SIDs are
-granted 0x70083) and the whole ksmbd-smbacl suite passes with it (6/6,
-UML). fs/smb/server builds without warnings with W=1. The end-to-end
-tests below were run on mainline before the ksmbd 7.5-rc1 merge
-(db76e4b3b62c), with the same change written for the code there.
-In a QEMU guest with a raw SMB2 client and "vfs objects = acl_xattr",
-another user's MAXIMUM_ALLOWED open succeeded and READ returned the
-data in 5/5 rounds for each of the three SIDs above before patch 1, and
-was denied in 5/5 rounds after it. ACEs for Everyone, Authenticated
-Users and the user's own SID still grant access. A CIFS mount with
-read, write, rename and directory listing works as before.
+The problem was found, and this patch written and tested, with the
+help of an AI assistant.
 
-Both patches also apply as they are to current mainline
-(204d9a62039b), which has the same smbacl.c since the ksmbd 7.5-rc1
-merge; I did not rerun the tests there. The stable trees 6.1.y to
-6.18.y need a backport; their code differs further (they do not have
-20bed0d6ff62, so explicit requests there also match by prefix). I can
-send backports if that helps.
+Fixes: cc2f133e80eb ("ksmbd: fix maximum allowed access checks")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+---
+ fs/smb/server/smbacl.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-The reproducer and the test details go to Namjae separately, not to
-the list.
-
-Yonghun Shin (2):
-  ksmbd: match SIDs exactly in the DACL access check
-  ksmbd: add a KUnit test for SIDs that match a DACL ACE by prefix
-
- fs/smb/server/smbacl.c             |  20 +++---
- fs/smb/server/tests/smbacl_kunit.c | 105 +++++++++++++++++++++++++++++
- 2 files changed, 115 insertions(+), 10 deletions(-)
-
-
-base-commit: 14be9d75aaada119c6bf73595816040417a742dc
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 25a7e3c5e..2e1f2b268 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -1201,7 +1201,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		if (ace->obj_len || !ace->sid->num_subauth)
+ 			continue;
+ 
+-		if (!compare_sids(&sid_owner_rights, ace->sid)) {
++		if (smb_sid_is_owner_rights(ace->sid)) {
+ 			owner_rights = true;
+ 			if (!is_owner)
+ 				continue;
+@@ -1212,12 +1212,12 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		counted = member ||
+ 			  (is_owner && smb_sid_is_owner_rights(ace->sid));
+ 		if (ace->flags & INHERIT_ONLY_ACE ||
+-		    (compare_sids(&sid, ace->sid) &&
++		    (!smb_sid_equal(&sid, ace->sid) &&
+ 		     compare_sids(&sid_unix_NFS_mode, ace->sid) &&
+-		     compare_sids(&sid_everyone, ace->sid) &&
++		     !smb_sid_equal(&sid_everyone, ace->sid) &&
+ 		     (!authusers ||
+-		      compare_sids(&sid_authusers, ace->sid)) &&
+-		     compare_sids(&sid_owner_rights, ace->sid) &&
++		      !smb_sid_equal(&sid_authusers, ace->sid)) &&
++		     !smb_sid_is_owner_rights(ace->sid) &&
+ 		     !member))
+ 			continue;
+ 		/* Other requests count only SIDs that match exactly */
+@@ -1283,19 +1283,19 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		ace = &sd->aces[i];
+ 		if (ace->obj_len || !ace->sid->num_subauth)
+ 			continue;
+-		if (!compare_sids(&sid, ace->sid) ||
++		if (smb_sid_equal(&sid, ace->sid) ||
+ 		    !compare_sids(&sid_unix_NFS_mode, ace->sid)) {
+ 			found = 1;
+ 			break;
+ 		}
+-		if (!compare_sids(&sid_owner_rights, ace->sid) &&
++		if (smb_sid_is_owner_rights(ace->sid) &&
+ 		    !(ace->flags & INHERIT_ONLY_ACE))
+ 			or_ace = true;
+-		if (!compare_sids(&sid_everyone, ace->sid) ||
++		if (smb_sid_equal(&sid_everyone, ace->sid) ||
+ 		    (authusers &&
+-		     !compare_sids(&sid_authusers, ace->sid)))
++		     smb_sid_equal(&sid_authusers, ace->sid)))
+ 			others_ace = ace;
+-		if (!compare_sids(&sid_authusers, ace->sid))
++		if (smb_sid_equal(&sid_authusers, ace->sid))
+ 			au_ace = true;
+ 	}
+ 
 -- 
 2.47.3
 
