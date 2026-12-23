@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991820;
-	b=omBz/OzBR7u6rd/23xO7NxTDmEVo+yQ6dtCZasO3gzDoWrkT3t/bkSidIQnVmSUi4TWc
-	 E9FH89JtrUjkbwfvizkN1dkS/ScgUuxEzs0p4Q0B8/EbEEcj70EDyvkdodLQId6LBhVgo
-	 SvEtU0P4u3DTRAkvkNpJh1ITK9yYerSlHvZtl++VLEhCh+tb8S2LQfcZyVtz+Ab5+Jhh1
-	 KYlpu5mr3iKWZfQppdabO3V8hw/CKR7bxlU8jESoeydeFj6sjXl1TPSEY4sDml8Xmk1jU
-	 h8Pu4TKncKG5zRL5gfAOCkAqVNXRcXWUTFHoota54haTPqylvx6P5arHXJMR1EgGXSA==
+	t=1797991918;
+	b=Mp7DoilffvX6axogJtHa65yxj+1oJ0h6Owj+3Hbto3Q6iNv8S4rc0CIPfAoFniQ7yg82
+	 2PoAsbSyDLmOAmS2ZdqYEi93jESr2D92RFvZkRdYZV0eRCqEIwQPvyTU4OodgQutgmabS
+	 9U0b6OaexZ/ylzrBW/j909Zqc6/NJNiZwcR9EU7bIZlkoO9334JiTHQvipFoXRImyNg2T
+	 eQ+7YlWPk3wujGXNvf5BmI+M2oKRZbsinbg2GnJeFx3pX+2qOG6dazTD2Hnil7EdLuB2B
+	 BnjwG4xrv2vy3EGE/z1H/1ss3ITyqylenCj8EjEUDhAq4+ACmuTnOGKy1AeIuIlXJ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991918;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UrCjmD08k3VetzdX//Q1bp6sui31LaZVeaDrmpLOjD0=;
-	b=PDDjoSjE5z2JAX5BxHs+KX7uoFfTHZfhInax2PJE9sUPAJCLvzUUvMaPaiMm57107iK+
-	 3UKOkV7QretUHg41wtZj+JbLf5L0CeYQP5x0+Siu+s6tG5HjFnC/j179ewA4c5nQ9aEho
-	 SBPXpFm+FYiYcdEyjZbdrz0viZRkleT+XFHD9AYPr6doF302GC8at5XoSwp7Pd+3Cz423
-	 2vWUnALmkxw8xP1iUCifhH/4anZJsHvj/NBCjbWZjqA8Gl9aso92UGR6pueRfmdg4+tDb
-	 OnPKyNG3//dF9divJOF2u5tzvmvnaMPxdiNUSAFeBjxop/d2XcPSWbsJJkFxqK/E91Q==
+	bh=DGYjII2SfbRkAy3L0v80WspjeC9M590HNw2p5HUzVFQ=;
+	b=RPmI1ig0QcoFzneEXB/koFXloWuV+FcRUQX+zNJ7UTe0hmTPlF8OiFNVwl46mJeE/B25
+	 6UHbLLLQolizC5nPS7yqWz3T+CDpiU3ON0tZJrMUZDBBXauIInnGPLVlsiMSFKOQvdrlL
+	 vnZrOml+pvXs10J/4OcaNy6FKKf+iYjt1P8iexT6kkQHQYYnI8H32pbuqiv4eFESai9ve
+	 LGI2gJt7S5itemtt/GBPXKMnKEuxAdgcuSBXT8wnJERfi+voxOIwDNVQL9eV3QDX7B/l0
+	 rFWM5kk9N672dLR5wrmGmI7jedUG4ShiZ2npXpi4r3ZB8tQLeZwO+BidsN0m8oKqlbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bN/KU/vS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8mhGyuU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A7E606A689
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C34606A31A
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bN/KU/vS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DA1E1F000D9;
-	Wed, 23 Dec 2026 02:10:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8mhGyuU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5571F000D9;
+	Wed, 23 Dec 2026 02:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991820;
-	bh=UrCjmD08k3VetzdX//Q1bp6sui31LaZVeaDrmpLOjD0=;
+	s=k20260515; t=1797991917;
+	bh=DGYjII2SfbRkAy3L0v80WspjeC9M590HNw2p5HUzVFQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bN/KU/vSFcRqTFSX/DIE2nZVK0JSycaEYNho9iwkGOrFsW43r4Jr2me9+OFixc4wD
-	 54mnbvcv8L6/lFgr+sZJQsghkIYRoRoa3DcBpwx+p9JAsoGdUGE+CeHyew8dX6V+bM
-	 mxpYVuakTkd6Nmyrxpzm9CgCAQp3x/7IEjIh4i4UYQlXJTEc04K1x0XDMZTrbB/vFd
-	 3idxgjV6l/KCJS0ubiA5njWbUf2Yogxt0ucKK+IKnkElUBK0Rqko9rpdAwTuRcOkwi
-	 HC9xR9wZMBAj6o24vqOxt0TkF2eFVOqDmEUkwdwcA6T6YZjI85pSJzU+QVfdnQStnT
-	 SmmPT3qdU8QnA==
-Message-ID: <sashiko-outbox-285254@kernel.org>
+	b=Z8mhGyuU0KolVmWvv2X49m1AGbJCPyFiN04mpHcg1YGQuPvsVC8BnG9mVB7P2zoDP
+	 sKPZ84YjOPmdsaSoAkUsiXXcwcjszJZ8QsOMWguxn4jRfp+p9kvVmEYUPqEZvuszCF
+	 Sns3e4WHOEwgvKo6L6MEcEyCZCNNB730L39e2wt+aaY4ilhbsUjTOdx2fU1ksT6/fn
+	 LemEOg8Xbya+dE6J5Q0kYAWDJ1aPaOrFzrsExsvVADyXDwDFx5qqU2qzafMd8P7y1K
+	 xlwTuzaEU4PCp03FGO0cqdubXfbzi1NIwW7/GdfF8cClj7appjNZ9395W0c9ySDJZ5
+	 4PpGhUEwFDXjA==
+Message-ID: <sashiko-outbox-285255@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: reject durable handle reconnects through another
- share
+Subject: Re: [PATCH] ksmbd: charge RDMA writes for the data they transfer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yonghun Shin" <choam2426@78researchlab.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261223015716.18278-2-choam2426@78researchlab.com>
-References: <20260926081335.1671600-1-zhangdairui@gmail.com>
- <20261223015716.18278-1-choam2426@78researchlab.com>
- <20261223015716.18278-2-choam2426@78researchlab.com>
+In-Reply-To: <20261223015851.18336-1-choam2426@78researchlab.com>
+References: <20261223015851.18336-1-choam2426@78researchlab.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -62,72 +59,87 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:10:20 +0000
+Date: Wed, 23 Dec 2026 02:11:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: smb2_check_durable_oplock() misses share config
-  updates via strcmp()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ksmbd: smb2_write_req_len() ignores Length on RDMA channel,
+  bypassing credits
+- [Medium] ksmbd: RDMA WRITE credit check exceeds MS-SMB2 3.3.5.2.5 and
+  omits caveat
 --
 
-commit 0ceddb322b93389e1e52f2db1d922faddf52582d
+commit 1708daf46af7baafa73b28012602c6134bd47ee6
 Author: Yonghun Shin <choam2426@78researchlab.com>
 
-ksmbd: reject durable handle reconnects through another share
+ksmbd: charge RDMA writes for the data they transfer
 
-This commit rejects durable handle reconnects in
-smb2_check_durable_oplock() when the share name of the reconnecting tree
-connect does not match the share name recorded on the preserved open.
+This patch changes smb2_write_req_len() to return RemainingBytes instead
+of Length when an SMB2 write request specifies an RDMA channel, so that
+smb2_validate_credit_charge() charges credits for the RDMA transfer size.
 
-Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangdair=
-ui@gmail.com/
-Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks04=
-24@naver.com/
-
-> diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
-> index d66baf0a8624e..debba73cf6aa8 100644
-> --- a/fs/smb/server/oplock.c
-> +++ b/fs/smb/server/oplock.c
-> @@ -2755,9 +2755,24 @@ int smb2_check_durable_oplock(struct ksmbd_conn *c=
-onn,
->  			      struct ksmbd_user *user,
->  			      char *name)
->  {
-> -	struct oplock_info *opinfo =3D opinfo_get(fp);
-> +	struct oplock_info *opinfo;
-> +	bool same_share;
->  	int ret =3D 0;
+> diff --git a/fs/smb/server/smb2misc.c b/fs/smb/server/smb2misc.c
+> index 4103a33e6f845..c96ae32e49b5c 100644
+> --- a/fs/smb/server/smb2misc.c
+> +++ b/fs/smb/server/smb2misc.c
+> @@ -281,6 +281,15 @@ static inline int smb2_read_req_len(struct smb2_read=
+_req *h)
 > =20
+>  static inline int smb2_write_req_len(struct smb2_write_req *h)
+>  {
 > +	/*
-> +	 * The preserved open keeps the access it was granted under the
-> +	 * policy of its own share.  Do not let it be reattached to a tree
-> +	 * connect of another share, whose policy (e.g. read only) differs.
+> +	 * An RDMA WRITE has Length =3D=3D 0 and the size of the data that the
+> +	 * server will read from the client in RemainingBytes.
 > +	 */
-> +	spin_lock(&fp->f_lock);
-> +	same_share =3D !strcmp(fp->share_conf->name, share->name);
-> +	spin_unlock(&fp->f_lock);
-> +	if (!same_share) {
-> +		ksmbd_debug(SMB, "Durable handle reconnect failed: share mismatch\n");
-> +		return -EBADF;
-> +	}
+> +	if (h->Channel =3D=3D SMB2_CHANNEL_RDMA_V1 ||
+> +	    h->Channel =3D=3D SMB2_CHANNEL_RDMA_V1_INVALIDATE ||
+> +	    h->Channel =3D=3D SMB2_CHANNEL_RDMA_TRANSFORM)
+> +		return le32_to_cpu(h->RemainingBytes);
+> +
+>  	return le32_to_cpu(h->Length);
+>  }
+
+[Severity: High]
+Can this allow a remote client over TCP to bypass multi-credit enforcement
+for inline writes by setting an RDMA channel with RemainingBytes =3D=3D 0?
+
+smb2_get_data_area_len() validates inline write payloads using DataOffset
+and Length regardless of Channel.  A multi-megabyte inline write with
+Channel =3D=3D SMB2_CHANNEL_RDMA_V1, RemainingBytes =3D=3D 0, and CreditCha=
+rge =3D=3D 1
+now passes smb2_validate_credit_charge() instead of failing.
+
+On IPC$ shares, smb2_write() calls smb2_write_pipe() before checking
+req->Channel or req->Length =3D=3D 0.  smb2_write_pipe() blocks on entry->l=
+ock
+in ksmbd_session_rpc_get() while an RPC call to ksmbd.mountd is in flight,
+letting a client pin many multi-megabyte request buffers for one credit eac=
+h.
+
+Returning max_t(unsigned int, le32_to_cpu(h->RemainingBytes),
+le32_to_cpu(h->Length)) for RDMA channels in smb2_write_req_len() and
+rejecting non-SMB2_CHANNEL_NONE requests in smb2_write_pipe() would close
+this regression.
 
 [Severity: Medium]
-Can comparing only share->name miss a share configuration reload?
+Could charging CreditCharge against RemainingBytes break spec-compliant
+non-Linux SMB Direct clients on RDMA writes larger than 64 KiB?
 
-When ksmbd_tree_conn_connect() handles KSMBD_TREE_CONN_FLAG_UPDATE, it
-unhashes the old ksmbd_share_config and allocates a new one with the same
-name, which can have a different real_path or policy flags (for example,
-changing a read-only share to writable).
+MS-SMB2 3.3.5.2.5 computes expected CreditCharge from the request's
+variable-length payload rather than RemainingBytes, so a client (such as an
+untested Windows client) that computes CreditCharge from Length and sends 1
+will now get STATUS_INVALID_PARAMETER.
 
-A preserved batch-oplock handle opened on the old read-only share still
-passes strcmp(), and ksmbd_reopen_durable_fd() rebinds fp->share_conf and
-fp->tcon to the updated tree connect, letting the client write to a file
-from the old share or outside the new share root.
+This protocol deviation and untested client risk are noted only below the
+--- tear-off line and omitted from the permanent commit message, even though
+the patch carries Cc: stable@vger.kernel.org.
 
-Because fp->share_conf holds a reference that keeps an unchanged share
-hashed in shares_table, comparing fp->share_conf =3D=3D share rejects
-reattaching across a share reload without breaking normal reconnects.
+The unbounded allocation happens because smb2_write_rdma() calls kvzalloc()
+before ksmbd_conn_rdma_read() -> smbdirect_connection_rdma_xmit() calls
+smbdirect_connection_wait_for_rw_credits().  Deferring that allocation until
+RDMA R/W credits are acquired would bound memory without deviating from spe=
+c.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223015716.1827=
-8-2-choam2426@78researchlab.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223015851.1833=
+6-1-choam2426@78researchlab.com?part=3D1
