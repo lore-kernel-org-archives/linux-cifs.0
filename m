@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991125;
-	b=CZ7n7PiomPGnNLW/O/jBx/PnqcyW18sOtQy8Sk2F3QEJKRgaDAm48TTxbk+We6dtbIeK
-	 K8p/QyQy7fEhlsUsS6AhNAg2vj9f/A5NDbdlAJcuMyQHYLcGakkCJQ6WPwxOWuS8CkiD2
-	 TPJaNQqHwhdYbeHRZWJ1EbaCnDGJZkFmVsah3itNZHv6yc9HSr8LRp1q92mFwcv8i1ml/
-	 OaUA+lsmQE6D41Bih1TTbqHeLYaHebSSrUy8PydmwAs43/JgdoaIdIDsgOrUQfJ6VFMba
-	 bWjcri32XQsUsp2muZlZuPpDrVQd91yMx+AJM2/orlJgUmuGmwauY8NytUX5u64bN9Q==
+	t=1797991143;
+	b=Mu4n/r4Ag46rnR+NQ/2Jxj7w5OCN+woJt1iXBi4VoJG6+vacMXU9QOCo1xZvogTp9nh0
+	 YWtVtFlHACYvBN0J+NS8M0EH9rp8OTFGVoTHYRUM/6joQ76WrgKrHobcj4Nn7n0ysJT8w
+	 piXA+vLz7V/QjYECM1G2oHx4SZXRzQyvK4PKABrUrd955Ng9Yx9vbnr4Kkf5rfciSxolq
+	 YQkCGXW9Y+V9vESQE6J/WvxZDfYpqi5y9WhqHsKTi+L7SPedQZTzTFgO9YCMIe+k2zusI
+	 +br+4GHhKwuhnrE4h8IlHQYdUfg8JOFeXwO3gu3KftSgb1SsnOg80mIklUorlEAm2Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
-	b=Sy75aAMDEfDLvu1zEyDMByPlZfwakpppLeNcQy6VSbDDeg+mHXB/Fx4tncRgd0aLtX0G
-	 cMvTEfhz7731xTcuCmGrVLJZUCVllKcPJzaZeo9knk6aDGYP98cKzsUrbWy7Anwo/3HeK
-	 52zV0crZ6PLxkhAP5N544Yf8S6gtsh8h5c5SMQlmCB4wmiPlqJtjF7//ilY/L+bl/ANG5
-	 mMMe7n+WfvAlx6lotgsLFXXy29eq85s3g553H7T540x9sc6nqG7oCeLJjXHf7r45FT3jr
-	 YBS6HXQ5FqIvMHH2FAhBOTOrwlMGNtKFo6uFeEJV+LYNYwoAo65WNyBZzEQlvDCYT2g==
+	bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
+	b=QlWOnUfRPwxOZrUYGmWqlw765xnuQv09QHEWPHX3jcmX704qqCbnu+NoCvrKvFrs08tm
+	 x/Hg8AKTfK2E2X6MHR5X8Y1z0PvlZqjZfVW9zAix26f2euEROFxH7Cdt1fzb+n3a6LRo0
+	 GV09VgOzQBDLs+svJLY7PSxWVL2eIQ0CsRxSUs9DlW2iWxXP4mwsa5i3mi6U4dkxpU0ZU
+	 76GmG9lae7poBtxB8J1LmmR8WZnHWziF3qeR1OZ+TCM6iBRv3BOY1OGYF7FLiYhrs7Ris
+	 mw569djp6gwxUBK59sdOboREJZKcZGTUsZKyo2qOCweeeRcOhC7mLAr2MgoG3EKPM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxU5xyuG;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DBCmtBmu;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E51C606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E51C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FB1606A333
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FB1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxU5xyuG
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b6202bd026so463958c88.0
-        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:58:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DBCmtBmu
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa42d64daso2339818eec.0
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:59:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991124; x=1798595924; darn=vger.kernel.org;
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797991141; x=1798595941; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
-        b=KxU5xyuGiG6w7QQg4NsCxmaWs8wLHRCuS1hBevyujynoj3m49QA2yDHFR1vmHJmkGE
-         o535Z4oRAofQzrsWJ4NX/5rb3sUKv66YAi5hBqL3OMS402JKugEC6nJDj7vwAvpbsk+Z
-         IUmW/tsksPSDYDeejwaoB9a5/6kj3HECStvp+ULJDpWXoFxSHy1/p69xqkonOHuKx8NY
-         nbxYWGV6MxyIqxTX7IXKkHEFPGlFHlh31u9CpQuULqajMOAxCHJwA7aALyCCVfo25Egb
-         6uDviX2K2LLM/d+jOFPXJKcDcAOGiRPVR9LvNOPj3tK77uakSh+jGXyRnffDAi0iONqy
-         RI0w==
+        bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
+        b=DBCmtBmuRfrCSIlNsNJuCJgIxPekITrfDbp4hSbihTLsxdjjYVCbRsdsl85hy9a/xM
+         I+ktmL15J/To3OLqn0nxMGphlOPHHt1ZhWcfdCVFSAGtdEe6t4QHcgRmMjQF7fzPu8gV
+         1rNzHszG3SJ1Cr/qSd1u2Tsk+dAF+8xwSlD7v2joJd3rmycc1vS96W/nBoM5kHM7jj6b
+         0fFbJiehe4V0b1FAsgeh43edakyQzq8Kg5bbQaMjnL1WgBd1UCecI4NYRXB3eym+QHaf
+         /DLyuugVK18+5aSpQ5E/bg5BoA7StVKesTKR3Wi0OYuxL0M6MwL5V9DYQaZv5IlMdTYh
+         eP2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797991124; x=1798595924;
+        d=1e100.net; s=20260707; t=1797991141; x=1798595941;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WxVA+IQq2YdK8hzQna3+FwpAxmmSqRPBQBXY02pZsGs=;
-        b=XI0gwngY6htOUmHcXblGA/422LnC3Q3MaXsYqZKaC/1p+VBsngdl45CPRezJVPR4Gz
-         LK6PDDghzJrfq4jbg9ws2/+piNfp1+c3WAUUghsKAAD0PvIdIfrdsFeYMlMYqGs2rnei
-         l6fVu2NfPeZbPj0tY0fbDNHjvcH5DqRj9Kh7Jdjg5lom66q3sr0NDvZ1GmbeEChXUEyo
-         Mtdk26+H4Vl7RByn8G1Nh3jnSPfynDSkHpZxaali9fcAEPF5kc2wfPYy4kKV5vNLsxut
-         0CHa+GB8d5Cx3Epa3bxQzxoVsKAyi5nHh377HUhDqzYCCNiP/rvd9IbecE1XbUK80lcq
-         +ixg==
-X-Forwarded-Encrypted: i=1; AL+hErHqHPfAqF2AQfYHNtvJAQwjdhjOWZHaADcpgQWxNtZ23h3VeX4rIL0A+H074Toop3jz0E0a6yRCxKr7@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtkZutLhNdrf7E3Xu9Oo6Wy0g87KBM/kKwDtgTft2Be9REaXcA
-	Dscvz/Hn2OJ/voMCNQojqzUe5s3FORuXvYRuYt+6RgQQc45nbGLBAKmuUQatct8AVGU=
-X-Gm-Gg: AZFdTZeR72jwG3hXhFCufXdtlbjOEIFpw0bfQ3FB9TXRcA53xHH2UEulWg77ZZElZrX
-	0u9P2LTiAQp2v+APOiolLPRRNqAs7Ew+/WQY+A53Td6Xw1qR/EuzhS4qgbaQAGJUAHURtoq/DIt
-	0T1Jo2KykXiEsXVq5jrr8BgaC6hy3pWZyStRAYXeFEUqNn+ZGCqoJOfIxotsZH1OSCiI+K7CoAB
-	A3ueKBjwAcT3oIaEMAsP0ro7D6+twmv5cM+caHM+LIlwLELbEGDAZabMnDElZh7bwkjejBINKdW
-	GflLa/ieSpVeIW9MUdPtVE0fHw6/kRnnBXgjl8DQ8GRq77kdSs8sdqC1TfFtC9iWrRHNXNrZ2TQ
-	MR1knzTW74ayu678ykqDU6KMTZNbeCFMk9mUDwpg143kMw2HqxWDxeCvmbnh4rGbND09N8RyKUg
-	g2dVT+xXbfbapeA/0c3PFCBMl9R0AIhvWJTo6OJCwSZHKVPpyuwwmXJPotryr1HrF+hPVS86Ct9
-	pGQwbr2uM9Sgj6GJVL33UcSZIsI/BV2CGcvfgYnvvVu7BoHKJX4FXz6y+QpuhkcyO0wU3KTk+r+
-	LAfZNSrIiOe+KVDVVq8E8Cc+D2DaUwOcAMQdL9rB6VntqEy7dzox+zPpmaCmioy9xnN9f51Vmhk
-	Liu7gE1+9ddo2/kcZzy2gOA==
-X-Received: by 2002:a05:7023:c9e2:20b0:1c5:f60c:f87d with SMTP id a92af1059eb24-1c8b6996d15mr5062159c88.11.1797991124000;
-        Tue, 22 Dec 2026 17:58:44 -0800 (PST)
+        bh=jsxtO5G0ssSfGfC/q+XRzXZpuV1JQlfW+dArV26yxKo=;
+        b=YNTwuOY5UzySpn9EEr1YELdx4mm8SOpFvG7ztMLDldfeDl+JG7PvU0Q5ffiEmqBQDe
+         SfQ/A/br0NLUaXcgzec6oK6OASR3AORx8A1lag1GgasC7DkHMZ6h2sekhO95lI9C7BPb
+         nPmKCWWaI5rZgyyH6C0MURfVMd+qdtFrh5c1nz1binAkHIjf4TeTEWWCrDmtCPClFEzO
+         VkzMZe5h20UzLa/avpNhWgyx+rijwWfkje8VL6wPY1JouMkZ1RGhmMEztFi7eNQpyiFv
+         0lJ+YZoMuWdOMt9tq4g8hQRKZX6xsXPvxgBTihDtrHwoqc/XwCsHWSaDcKhLaDNrxWb0
+         U+NA==
+X-Forwarded-Encrypted: i=1; AL+hErEFMFGJQ2WlddD/BRf7SHiQoN1ag66bQBYCBKlENw59L8/wyL3v/wwyaNqgmIBQLmZl8Q/18u9BsWEX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJKeOa8y56jCZh33Ge6CzD5VhgSAOY+bqyx8sBViLS2DXnIx7Z
+	1WWFLG2GDdKJHg3EtAfKZmR3r2+6ixvMM1r2wsetY+3wo/Jb4prOpp6QvpcZ4QLQPgk=
+X-Gm-Gg: AZFdTZf+lVq8n9nD8riygCRj0tvrmFAu7XsNM7y98ne7c7iabRG/Ix4d9vO4gxzIu4g
+	1qNybEBcFkdmkuA5zakxnvZblT6gbKHr5FvpUPUbLWzITN5WqXaInVaqyJiZrbjbaqeFyZBpMoZ
+	5LRP2Ron4cZFeMCDoHtDrKiEXol6mcRnt0aTjOqDx2xOT19B81Xw6v4xiSwauzyj/ErQcmppYI1
+	rA7Q55GPKbSTdkNYA56VP65sscyjkyL99DhnxRLTTKVTcjo1lIiwdkmLeR9X7moiQ7mTN8mSxGp
+	mDBAo3UjOpABq280F/SE7DIDPWbVE/eQND7DRhTCc0N2jh+TdhAG3DyM5GfOUCFmbgynC3LGDPm
+	yPKPrnJz4sxZAmnscQX2M5B4xXXwgxDOOASz00M1VCqQvNCCAcw7uBi53yxnuFkGqdk8Ukh7Kjz
+	rLqbQx+p5rQGz2WVuiYyHES8zDalm/NaCKgp/OvAbQbyBFiM+age3wqVrBm07H1zLrU3YBmLF3s
+	A4TJXNbkYFGm1rkLt/G3bSEzWnZJlSiFBnUUs7By1ADmD+NokMtlXBZNcCQMlnWp6mkb7tS96zL
+	uuBIGDFkWWMmpPdQVqAqjsgb+TtO/Iis89Jc3M0C/cwRySrlRUk7uAObMLq0YnTNsYpNn/PM3GP
+	UIW8k5lX2bhaChwWEVOsiUQ==
+X-Received: by 2002:a05:7300:8c2c:b0:387:52b8:e54f with SMTP id 5a478bee46e88-38b182d1f26mr5289913eec.10.1797991141407;
+        Tue, 22 Dec 2026 17:59:01 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37260478c88.7.2026.12.22.17.58.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm12147601eec.15.2026.12.22.17.58.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:58:43 -0800 (PST)
+        Tue, 22 Dec 2026 17:59:01 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
@@ -86,9 +86,9 @@ Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
 	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [PATCH] ksmbd: bound request buffers queued behind busy workers
-Date: Wed, 23 Dec 2026 10:58:29 +0900
-Message-ID: <20261223015829.18319-1-choam2426@78researchlab.com>
+Subject: [PATCH] ksmbd: charge RDMA writes for the data they transfer
+Date: Wed, 23 Dec 2026 10:58:50 +0900
+Message-ID: <20261223015851.18336-1-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
@@ -101,214 +101,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ksmbd_conn_handler_loop() allocates a buffer of the full PDU size for
-every request it reads and hands it to a work item on the ksmbd-io
-workqueue.  The only limit is max_inflight_req (8192 by default)
-requests per connection; the bytes are not limited, and nothing limits
-the total over all connections.  A request may be up to
-SMB3_MAX_MSGSIZE plus max_write_size (about 4 MiB with the default max
-write size).
+An SMB2 WRITE sent over an SMB Direct RDMA channel can make the server
+allocate up to the SMB Direct read/write size (8 MiB by default) while
+being charged a single credit. A client can keep many such writes in
+flight and run the server out of memory.
 
-While all workers are busy, the queued work items cannot start and
-their request buffers stay allocated, so the memory held for queued
-requests can grow until the system runs out of memory.
+For an RDMA write the client sets Length to 0 and puts the size of the
+data that the server reads from its buffer in RemainingBytes.
+smb2_validate_credit_charge() computes the required credits from
+smb2_write_req_len(), which only returns Length, so the required count
+is 0 and any CreditCharge is accepted. smb2_write_rdma() then
+allocates a buffer of RemainingBytes bytes before it waits for the
+RDMA read, so the memory pinned by a connection is not bounded by the
+credits it was granted.
 
-Account the buffers that have been read but whose work has not started
-yet in a global counter.  The connection thread charges the buffer
-before allocating it, the work releases the charge when it starts, and
-the charge is released on every path that drops the buffer.  A request
-that was decompressed is charged with its decompressed size.  When the
-total would exceed 1/16 of RAM, the connection thread waits before
-allocating, so further PDUs stay in the socket and TCP flow control
-slows the sender.  A request is always admitted when nothing is queued,
-so progress does not depend on the limit.
+Make smb2_write_req_len() return RemainingBytes for the RDMA channels,
+so that an RDMA write is charged like a write of the same size over
+TCP. The Linux SMB client already sets CreditCharge from the size of
+the RDMA write, so it is not affected.
 
-Work items that already started are not counted; their number is
-bounded by the workqueue max_active.  This change does not make busy
-workers available sooner; it only keeps the backlog from exhausting
-memory.
+Tested on mainline db76e4b3b62c (v7.4-rc7+) with KASAN, in QEMU guests
+connected with soft-RoCE (rdma_rxe). Without this patch, 250 RDMA
+writes of 8 MiB with CreditCharge 1 on a single connection drove a
+2 GiB server out of memory in 3 of 3 runs. With it, those writes fail
+with STATUS_INVALID_PARAMETER, writes with a matching CreditCharge
+still succeed, and CIFS mounts over TCP and RDMA work as before.
 
-Tested in KVM guests with the default ksmbd-tools configuration.  With
-the workers kept busy, the queued buffers grew until the guest ran out
-of memory without this change.  With it, memory stayed bounded, and
-the server answered other clients again once the workers were free.
-CIFS mount, read, write and directory listing work as before.
+The issue was found with an AI-assisted code review, and the analysis,
+fix and testing were done with an AI coding assistant.
 
-The problem was found, and this patch written and tested, with the
-help of an AI assistant.
-
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 ---
 The patch is against ksmbd-for-next (14be9d75aaad). It was tested on
-mainline (db76e4b3b62c). On for-next only the place of the new field in
-struct ksmbd_work and of the new prototype in connection.h differ,
-because of req_mid and ksmbd_conn_set_request_id().
+mainline (db76e4b3b62c). smb2_write_req_len() is the same in 7.3.y,
+6.18.y and 6.12.y.
 
-I did not test the unbound request workqueue that is now in for-next:
-https://lore.kernel.org/linux-cifs/20261201032749.2224354-1-huiwen.he@linux.dev/
-It is allocated with the default max_active as well, so I expect the
-same backlog there.
+MS-SMB2 3.3.5.2.5 computes the expected CreditCharge from the payload
+size of the request (the data within the variable-length field), which
+for an RDMA write is only the channel descriptor, so this check is
+stricter than the server rule in the spec.
+
+Not tested with Windows clients: one that computes CreditCharge from
+Length as in MS-SMB2 3.2.4.7 would send 1 for an RDMA write and now get
+STATUS_INVALID_PARAMETER. If that matters, the alternative is to keep
+the check and allocate the buffer only after the RDMA read credits are
+granted, a larger change in the smbdirect code.
 
 The reproducer and the test details go to Namjae separately, not to
 the list.
 
- fs/smb/server/connection.c | 53 ++++++++++++++++++++++++++++++++++++++
- fs/smb/server/connection.h |  3 +++
- fs/smb/server/ksmbd_work.h |  2 ++
- fs/smb/server/server.c     |  4 +++
- 4 files changed, 62 insertions(+)
+ fs/smb/server/smb2misc.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
-index 0535019d9..a6dc34670 100644
---- a/fs/smb/server/connection.c
-+++ b/fs/smb/server/connection.c
-@@ -750,6 +750,49 @@ static void ksmbd_session_expiration_worker(struct work_struct *work)
- #define SMB2_TRANSFORM_MIN_SUPPORTED_PDU_SIZE	\
- 	(sizeof(struct smb2_transform_hdr) + sizeof(struct smb2_hdr))
+diff --git a/fs/smb/server/smb2misc.c b/fs/smb/server/smb2misc.c
+index 4103a33e6..c96ae32e4 100644
+--- a/fs/smb/server/smb2misc.c
++++ b/fs/smb/server/smb2misc.c
+@@ -281,6 +281,15 @@ static inline int smb2_read_req_len(struct smb2_read_req *h)
  
-+/*
-+ * Bytes of request buffers that have been read but whose work has not
-+ * started yet, summed over all connections.  When the workers are busy
-+ * these buffers pile up in the queue, so readers stop reading new PDUs
-+ * once the total reaches a share of RAM.
-+ */
-+static atomic_long_t req_backlog = ATOMIC_LONG_INIT(0);
-+static DECLARE_WAIT_QUEUE_HEAD(req_backlog_wq);
+ static inline int smb2_write_req_len(struct smb2_write_req *h)
+ {
++	/*
++	 * An RDMA WRITE has Length == 0 and the size of the data that the
++	 * server will read from the client in RemainingBytes.
++	 */
++	if (h->Channel == SMB2_CHANNEL_RDMA_V1 ||
++	    h->Channel == SMB2_CHANNEL_RDMA_V1_INVALIDATE ||
++	    h->Channel == SMB2_CHANNEL_RDMA_TRANSFORM)
++		return le32_to_cpu(h->RemainingBytes);
 +
-+static long req_backlog_max(void)
-+{
-+	return min_t(unsigned long, totalram_pages() / 16,
-+		     LONG_MAX >> PAGE_SHIFT) << PAGE_SHIFT;
-+}
-+
-+void ksmbd_conn_backlog_release(long size)
-+{
-+	if (!size)
-+		return;
-+	atomic_long_sub(size, &req_backlog);
-+	if (wq_has_sleeper(&req_backlog_wq))
-+		wake_up_all(&req_backlog_wq);
-+}
-+
-+/* Always admit a request when nothing is queued, so a large PDU can pass. */
-+static bool ksmbd_conn_backlog_reserve(struct ksmbd_conn *conn, long size)
-+{
-+	while (ksmbd_conn_alive(conn)) {
-+		long cur = atomic_long_add_return(size, &req_backlog);
-+
-+		if (cur == size || cur <= req_backlog_max()) {
-+			conn->req_backlog = size;
-+			return true;
-+		}
-+		ksmbd_conn_backlog_release(size);
-+		wait_event_freezable_timeout(req_backlog_wq,
-+					     atomic_long_read(&req_backlog) + size <=
-+					     req_backlog_max() ||
-+					     !atomic_long_read(&req_backlog), HZ);
-+	}
-+	return false;
-+}
-+
- /**
-  * ksmbd_conn_handler_loop() - session thread to listen on new smb requests
-  * @p:		connection instance
-@@ -778,6 +821,8 @@ int ksmbd_conn_handler_loop(void *p)
+ 	return le32_to_cpu(h->Length);
+ }
  
- 		kvfree(conn->request_buf);
- 		conn->request_buf = NULL;
-+		ksmbd_conn_backlog_release(conn->req_backlog);
-+		conn->req_backlog = 0;
- 
- recheck:
- 		if (atomic_read(&conn->req_running) + 1 > max_req) {
-@@ -814,6 +859,8 @@ int ksmbd_conn_handler_loop(void *p)
- 		/* 4 for rfc1002 length field */
- 		/* 1 for implied bcc[0] */
- 		size = pdu_size + 4 + 1;
-+		if (!ksmbd_conn_backlog_reserve(conn, size))
-+			break;
- 		conn->request_buf = kvmalloc(size, KSMBD_DEFAULT_GFP);
- 		if (!conn->request_buf)
- 			break;
-@@ -846,6 +893,10 @@ int ksmbd_conn_handler_loop(void *p)
- 			if (ksmbd_decompress_request(conn))
- 				break;
- 			pdu_size = get_rfc1002_len(conn->request_buf);
-+			/* Account for the decompressed buffer. */
-+			atomic_long_add(pdu_size + 5 - conn->req_backlog,
-+					&req_backlog);
-+			conn->req_backlog = pdu_size + 5;
- 		}
- 
- 		if (!ksmbd_smb_request(conn))
-@@ -870,6 +921,8 @@ int ksmbd_conn_handler_loop(void *p)
- 			break;
- 		}
- 	}
-+	ksmbd_conn_backlog_release(conn->req_backlog);
-+	conn->req_backlog = 0;
- 
- 	/* Exclude new break senders before draining their work references. */
- 	spin_lock(&conn->request_lock);
-diff --git a/fs/smb/server/connection.h b/fs/smb/server/connection.h
-index 891612382..2a6b23701 100644
---- a/fs/smb/server/connection.h
-+++ b/fs/smb/server/connection.h
-@@ -73,6 +73,8 @@ struct ksmbd_conn {
- #endif
- 	unsigned int			inet_hash;
- 	char				*request_buf;
-+	/* Backlog bytes charged for request_buf, see ksmbd_conn_handler_loop() */
-+	long				req_backlog;
- 	struct ksmbd_transport		*transport;
- 	struct nls_table		*local_nls;
- 	struct unicode_map		*um;
-@@ -246,6 +248,7 @@ int ksmbd_conn_rdma_write(struct ksmbd_conn *conn,
- void ksmbd_conn_set_request_id(struct ksmbd_work *work);
- void ksmbd_conn_enqueue_request(struct ksmbd_work *work);
- void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work);
-+void ksmbd_conn_backlog_release(long size);
- void ksmbd_conn_init_server_callbacks(struct ksmbd_conn_ops *ops);
- int ksmbd_conn_handler_loop(void *p);
- int ksmbd_conn_transport_init(void);
-diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
-index ef9fd66f3..1c2400316 100644
---- a/fs/smb/server/ksmbd_work.h
-+++ b/fs/smb/server/ksmbd_work.h
-@@ -38,6 +38,8 @@ struct ksmbd_work {
- 
- 	/* Pointer to received SMB header */
- 	void                            *request_buf;
-+	/* Backlog bytes released when the work starts */
-+	long				req_backlog;
- 	/*
- 	 * MessageId and Command of the request, set under conn->request_lock
- 	 * once request_buf holds a plain SMB2 header, for smb2_cancel()
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index f1e15ce80..d8298d766 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -509,6 +509,8 @@ static void handle_ksmbd_work(struct work_struct *wk)
- 	struct ksmbd_conn *conn = work->conn;
- 
- 	atomic64_inc(&conn->stats.request_served);
-+	ksmbd_conn_backlog_release(work->req_backlog);
-+	work->req_backlog = 0;
- 
- 	__handle_ksmbd_work(work, conn);
- 
-@@ -543,6 +545,8 @@ static int queue_ksmbd_work(struct ksmbd_conn *conn)
- 	work->conn = conn;
- 	work->request_buf = conn->request_buf;
- 	conn->request_buf = NULL;
-+	work->req_backlog = conn->req_backlog;
-+	conn->req_backlog = 0;
- 
- 	ksmbd_conn_enqueue_request(work);
- 	ksmbd_conn_r_count_inc(conn);
 
 base-commit: 14be9d75aaada119c6bf73595816040417a742dc
 -- 
