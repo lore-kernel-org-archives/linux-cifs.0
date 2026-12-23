@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988827;
-	b=oC1YNT0DufupQNtHNETRCSugWRW8kH84FsKpLEZWIxDa34gVzCobn3aGgGAGLkqElqjX
-	 VUgRBXlzYRSK90YOt91pryI3uJwJAcLiSGFPK4mifOJkzS4SJzOEaEPJbPmq0iUoHtdn6
-	 +y03oU254DbLWgNNaPBpPP2gLgtnicXQQuvvJ0VgBJXtv0/dY6jwYapVnWArPzvhVn91n
-	 Ywzm+R83ttqbmui1a15UtF2C9h2vyVTHP9+NYTIrbnU2492VY+WIq7LHkovbEkuSayDCt
-	 s11YZJE/A2mKpcjZysslioIOSnUVhm2bI9vlu6SzVzRdq56M6F9MDofqlrX6itZ8byg==
+	t=1797990843;
+	b=ZHCWFDzItTtiVGoi50QRtU+82Ne1feTDR2HdAFDZrXFdf2x46wLpLq4RszoJfhwEmtlg
+	 AywWj/yD9vxizaYrdEq7EZPBJ5Ufm5vVhfKWbseXHkgZT22tJ4CKR+lZ+RR1dVDfNYWWB
+	 JADsOR1ZgxReTY/EHHVHZJ7wbIgyC9Jdul6+53kNTahJB/kj1dhCvx26Up0swk9rK1fIR
+	 uau1S/usHoGjHGoK7sk9xKXHUPCdHXmKS2wlhq44AwUTa9NBr9oaZSwShE4UCxhACBn3e
+	 6tUrOizxeZBPaqp8RlWT/dicx7KtQOZxVzW5k6+Xx+RmWSzXH5gBTtExMlxDiyPnQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988827;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iUtTlIOu/jlDtC0nEJkomOI/GGyqfik+GokXwWuYlzk=;
-	b=JWYYIPP6TmRtujfCQzhD2dUOqZA/+L3rpeo0m4Gzn9T+FhJ1xx/UHwDwtUe6yIEwhI58
-	 2vM6nIxwPFrhV/SfPKnB5PvHIeLylmbIc6bmmhjOXGOD65s5FSs4RlsVpXcMnC4ZjqFHO
-	 RNtT0X1YizWADnAXDp8u839WPlwXAfT15MddcCMnmt9PSQYt4IgUb3nKIZmblNaX3kC37
-	 WJxiudVpG+HYgNYTpGl+Rwm4EACJYFK36ezIOXh/Rsy8GbpMc3p+tGUQLs2itIdGDcPyl
-	 tPhwJ0sstkoP4TKa0kYSs8jZ9QmDWEURzlZ//9tK5y6XCCvj2sQOOHx4VX0UL24EkrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990843;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=94GRH1hqr3PVeifOKiWBLsAAqGQSDan+epSLKgQih8g=;
+	b=30/CjKfNBk2/jRFlMksAJsp3KDmyEJ7U4bpwn3Wf1zRJvzqHWKNRLbObMsPZtChnZx9X
+	 pwtaTTRt3yZZxu0jyddXYHMk6OgMEQ+IuxdhLZG8SrqQeEzrwHWT3ppbWsK/BcUDoCWz2
+	 lUe02uYu+LqC/TuhwO0UMLxUVhVendh+ePyejEX89Upe84lSIEqotT35fDIh4PVV8IKoQ
+	 ii2M9/UGkV+Mfp55aQEcnTTiU3voATzEsJzwVqJ7HGc/a07FLa/6Q7o5onWZJSdWVZ7qg
+	 quj7bUL4Sqykr1H+fCdiByIgrbNX0NfNv6pJmL0ndiAOhN+w+KPuNyJ4n1EFjMbRtHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItcFcLtd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KatfBrBh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBECE606A31A
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA41606A334
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItcFcLtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8063D1F000D9;
-	Wed, 23 Dec 2026 01:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KatfBrBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79491F000E7
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 01:54:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988827;
-	bh=iUtTlIOu/jlDtC0nEJkomOI/GGyqfik+GokXwWuYlzk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ItcFcLtdfdFihuWInImd759/1XWZnKsBrvMLp5HpTXdu1vdY+VhP2KMl/Q8i+t2b5
-	 FkSBibjHJat7DcG46vf9gpw1Dygoo4e6NI5f8IK4vnlGFGVheBRN57dD7k5r4iwyC5
-	 2izAgWm/R45Zyi/AZ0gafIvYhoMT57CXBQ2JgymS3LsTt6l7qh/FMDBrUzcGIDfBEr
-	 +XLL0MOKxlzcvk+8NWZCqBrR39B+sta5c0Sf4gdQ0XotkCLswnBnKWXsp2rXGlhCZR
-	 N03GGh5VciR6eEgV6iaHsPkhwIh+pSzZCFlOABpRuOb8v6jpkyilo/tYfRgC2Big3H
-	 XefvFncVJ895g==
-Message-ID: <sashiko-outbox-285232@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: require FILE_WRITE_DATA to fill holes when
- clearing sparse
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yonghun Shin" <choam2426@78researchlab.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261223010436.484-1-choam2426@78researchlab.com>
-References: <20261223010436.484-1-choam2426@78researchlab.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797990842;
+	bh=94GRH1hqr3PVeifOKiWBLsAAqGQSDan+epSLKgQih8g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KatfBrBhPeTXQkpOc320ZDyD2WJfIlV2az23y5N4SF72U1I1EIQbf/RwoIY9AQRx4
+	 s4OJZXO/m2uRxE+J9qjdFzNC1T2WWtjJCylqK70jmfMaQfgNzj0axsqHeUX7lhbB5B
+	 xVIkDS1ecjDNvw384fj+6aEjCLA4QgMAPn30+P3sWTC+N/E8ezDx/SuzO/GzmsRloO
+	 EX89u6L+1OaYVwR6jyR4xtxdmB5X/Ik6VXEDzCyCIRKAWyz5qUaL68Xw1ltR12iXWS
+	 1nUIZ23paD7wrmK695rrnKp12CwxtW77xOmbx49KKI52gdxPV+v0r+t0gHa0Ozk2qZ
+	 qJzeZr0Wmap6A==
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6d3aed79e43so1337961a12.3
+        for <linux-cifs@vger.kernel.org>; Tue, 22 Dec 2026 17:54:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHRF+BTYa/FMA/9dfKxMFjQnYBjf/LtJ/tApW9nbDjtt6QaIXnGbtL7ggobDrkWJnhUnb6Fi/WtYNlx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrlN6lLHvg2vjF3hrj9r8ErW92UhAFMahGRpG+bl+r2f5fDsAa
+	vYE3OmOkflOKX+aixVz+juz6vW3eKMRFdWICqzvX+fPZhHHLsZdE9PwWnHGPi8ZvpQueDiDz5+c
+	rC8jx5Ssm3J/I/z0DOyNzyC3PeKu+G34=
+X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id
+ 4fb4d7f45d1cf-6d2ffda14e8mr2319871a12.26.1797990841324; Tue, 22 Dec 2026
+ 17:54:01 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,73 +59,120 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 01:20:27 +0000
+References: <20261221-ksmbd-conn-state-rsp-v8-1-a9e23753d541@aclaesson.com>
+In-Reply-To: <20261221-ksmbd-conn-state-rsp-v8-1-a9e23753d541@aclaesson.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 23 Dec 2026 10:53:48 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9pxrX7AeBpu74=Y+k+GfOabHZZ72UzeiCjVxnaPQojHA@mail.gmail.com>
+X-Gm-Features: Aa3M54obEDY4NY87BLNfdAhf9EIldI8KpKKiARxjnmjXgPVuN7FBpk3UYOtqd5k
+Message-ID: <CAKYAXd9pxrX7AeBpu74=Y+k+GfOabHZZ72UzeiCjVxnaPQojHA@mail.gmail.com>
+Subject: Re: [PATCH v8] ksmbd: build a response when the connection state
+ stops a request
+To: andreas@aclaesson.com
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Bridges <icb@fastmail.org>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: late FILE_WRITE_DATA check in ksmbd_vfs_zero_holes()
-  mutates f_pos
---
-
-commit 3c0de63835fefa534acb12a2d30f97e064ff3b19
-Author: Yonghun Shin <choam2426@78researchlab.com>
-
-ksmbd: require FILE_WRITE_DATA to fill holes when clearing sparse
-
-This commit checks that a handle has FILE_WRITE_DATA_LE access in
-ksmbd_vfs_zero_holes() before writing zeroes into holes when clearing
-the sparse attribute, returning -EACCES otherwise.
-
-Link: https://lore.kernel.org/linux-cifs/20261207224833.16631-1-dennylin070=
-7@gmail.com/
-
-> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-> index 47681d3f3be2c..e69bb48e79685 100644
-> --- a/fs/smb/server/vfs.c
-> +++ b/fs/smb/server/vfs.c
-> @@ -1171,6 +1171,16 @@ int ksmbd_vfs_zero_holes(struct ksmbd_file *fp)
->  			goto out;
->  		}
-> =20
-> +		/*
-> +		 * Filling a hole writes file data. FSCTL_SET_SPARSE also takes
-> +		 * a handle that may only write attributes or append, so check
-> +		 * for FILE_WRITE_DATA here as for the other data writes.
-> +		 */
-> +		if (!(fp->daccess & FILE_WRITE_DATA_LE)) {
-> +			err =3D -EACCES;
-> +			goto out;
-> +		}
+> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
+> +{
+> +       struct ksmbd_conn *conn = work->conn;
+> +       struct ksmbd_session *sess = work->sess;
+> +       bool signed_req = false, charged = false, verified = false;
+> +       struct smb2_hdr *hdr;
 > +
->  		pos =3D hole;
->  		while (pos < data) {
->  			ssize_t written;
+> +       if (!work->next_smb2_rcv_hdr_off &&
+> +           conn->ops->get_cmd_val(work) == SMB2_CANCEL_HE) {
+> +               work->send_no_response = 1;
+> +               return;
+> +       }
+> +
+> +       if (conn->ops->is_sign_req)
+> +               signed_req = conn->ops->is_sign_req(work,
+> +                                                   conn->ops->get_cmd_val(work));
+> +
+> +       /*
+> +        * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
+> +        * set before the session becomes valid.
+> +        */
+> +       if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
+> +           (work->encrypted ? sess->enc : signed_req)) {
+> +               u64 sess_id;
+> +
+> +               hdr = ksmbd_req_buf_next(work);
+> +               sess_id = le64_to_cpu(hdr->SessionId);
+> +               if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
+> +                   !ksmbd_verify_smb_message(work)) {
+> +                       charged = true;
+> +                       verified = work->encrypted ||
+> +                                  conn->ops->check_sign_req(work);
+> +               }
+> +       }
+> +
+> +       if (!verified && !work->next_smb2_rcv_hdr_off &&
+> +           (signed_req || work->encrypted ||
+> +            (sess && smb2_sess_needs_protection(sess))))
+> +               work->send_no_response = 1;
+> +       else
+> +               conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
+This can reply to a valid unsigned, unencrypted request without
+consuming its MessageId. If the transport stays up after
+KSMBD_SESS_NEED_RECONNECT, the client won't reuse that MID, but it
+remains available in the server's sequence window. That can pin
+seq_low and eventually prevent further credit grants. The old state
+check also skipped MessageId validation, so this need not hold up this
+patch. Could you address it in follow-up patch by validating and
+accounting for requests we can safely respond to, or closing the
+transport if we cannot do that?
 
-[Severity: Medium]
-Can placing the FILE_WRITE_DATA_LE check after the SEEK_HOLE and SEEK_DATA
-calls leave fp->filp->f_pos modified when FSCTL_SET_SPARSE fails with
-STATUS_ACCESS_DENIED?
+> +
+> +       if (verified && !work->send_no_response) {
+> +               if (!ksmbd_set_failed_rsp_credits(work)) {
+> +                       charged = false;
+> +               } else {
+> +                       verified = false;
+> +                       if (!work->next_smb2_rcv_hdr_off)
+> +                               work->send_no_response = 1;
+> +               }
+> +       }
+> +       if (charged)
+> +               ksmbd_charge_req_credits(work);
+> +
+> +       if (work->send_no_response || !conn->ops->set_rsp_credits)
+> +               return;
+> +
+> +       smb2_end_compound_rsp(work);
+> +       hdr = ksmbd_resp_buf_curr(work);
+> +       hdr->CreditRequest = cpu_to_le16(work->credits_granted);
+> +       if (verified && !work->encrypted)
+> +               conn->ops->set_sign_rsp(work);
+Signed but unencrypted ECHO can reach here even when
+Session.EncryptData is set. Since the send path only encrypts replies
+when work->encrypted is set, the new error response goes out in
+plaintext. The old path did not pin a response in this case. Please
+make sure we either encrypt the new error response or don't send it.
 
-Filesystem llseek handlers such as ext4_llseek() persist SEEK_HOLE and
-SEEK_DATA offsets in f->f_pos via vfs_setpos(), and ksmbd_vfs_zero_holes()
-never restores f->f_pos.
+> +}
+> +
+>  #define SERVER_HANDLER_CONTINUE                0
+>  #define SERVER_HANDLER_ABORT           1
+>
+> @@ -188,8 +293,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+>         bool signed_req;
+>         int ret;
+>
+> -       if (check_conn_state(work))
+> -               return SERVER_HANDLER_CONTINUE;
+> +       if (check_conn_state(work)) {
+> +               ksmbd_conn_state_rsp(work);
+> +               return SERVER_HANDLER_ABORT;
+If this is not the last command, the rest of the compound goes
+unanswered. If the transport stays up, cifs.ko waits for the remaining
+MIDs before checking the status of the response we did send. The old
+path could already leave compound requests unanswered, so this need
+not be fixed in this patch either. In follow-up patches, could we
+return errors for the remaining commands that require a reply, or
+close the transport if we cannot do so? SMB2 CANCEL itself should not
+get a reply in the compound requests.
 
-A client with only FILE_WRITE_ATTRIBUTES_LE can then read the first hole or
-data offset through get_file_position_info(), which does not check
-FILE_READ_DATA_LE, bypassing the FILE_READ_DATA_LE check in
-fsctl_query_allocated_ranges().
-
-Also, kvzalloc(SZ_64K, GFP_KERNEL) runs before checking for holes or
-FILE_WRITE_DATA_LE, wasting 64 KiB on unauthorized handles and dense files
-and letting -ENOMEM (mapped to STATUS_INVALID_PARAMETER in smb2_ioctl())
-mask -EACCES.
-
-Checking FILE_WRITE_DATA_LE after SEEK_DATA and the data <=3D hole check al=
-so
-lets -EIO mask -EACCES if a concurrent writer fills the hole between the two
-seeks.  Saving and restoring f->f_pos, checking FILE_WRITE_DATA_LE right
-after SEEK_HOLE, and allocating zero_buf lazily would avoid these issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223010436.484-=
-1-choam2426@78researchlab.com?part=3D1
+Thanks.
