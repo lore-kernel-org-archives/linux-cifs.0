@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991764;
-	b=fd21WwYTX/YhOz6UjLEF0pQXgYOVESdpluM1ryKhv/PRVJkAxQHfv5yoBFDvTBC1xGO+
-	 Hz2KnuTf2ChMcl5JlXhz0968ZIxCUchihRUEBiLTjdnCWjud7HQJgjAuIQS5/TWHvgOOD
-	 FBSiDoVQpi7m90G9dT2FlU0bK605w2EtvA0+JZQ24gcxVIVZBqyGnmnRGj7hs2j08x+Rt
-	 ViOP7abVVzFECfoaZnRbJUXQeJzxcvNDoxC1DRSqwhck9Fu5OgTPD7VWaNawuy2D6qFPl
-	 Eja6Ep2HYuVUBr/xZMRR/UHQW5y5QVtEN63vh0L4OK5AwG8bqpGwLcnemS6mrLm2l6Q==
+	t=1797991765;
+	b=IVRfWP/r6g7wMjZGLFCllIGJlhSIXgD0G86hBb+wHulvZj2sWV6nJYjfvjUpl/emfmBa
+	 RNqH37f4Pf1bdXSjYZ7Q/PNSiES7dwXoFFqvd/y1gQPbFxpHkSSKyJZnEEgsIJV+62TwH
+	 2ZRQj02sxzOuyxVZ55hdq49vHN2l/QMlYYnP+O1ImI5QrmYciwTz07Lq1h+aMl+V7yoGX
+	 sO3EeUYhk2u5qRIkzNayf5rfsjCTZzeiPWgbOnVkIaeuxWHS9sJmjxfFLSwaLOkWhizVS
+	 tiF8Iw0CM0FZe0Gn1/AXz/AMSsT/LU5RPZ1JwxmBHL/4Q5K3AYhIwAL7niyzk/1oVbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991765;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SNJFGcV3xYl0p37zk2SNw/ZeAwNbLCyi9p9T+0Wb868=;
-	b=1wk6xHZy68alw9LO0q1xP954926ONUc8s3hM8+0KCVXLcFtLLeFLeB0LJFfOMv0Ih9cB
-	 SCo6RxbvafR7jNhFZGhlRkdzq8vPG+yRRHFK5AhErzbY/+WTFcTndT/wel9sBy3+ImwkS
-	 7ZAOuF31KM6SsfyFeidkq3Q2c8CDi7doqGt6ZoA4wxB5jl5oBr53NlMMxPclV8cVSNtw7
-	 v0IydPDX6YeYR+LgsHZFgu6kilBKA+N1a4fTovHFYtOWBWa6HJ5cLIvhun17fH8A7T0Di
-	 5ZHGUk6BKUvg7STdotTogyjNf0C6NVsXfTu+3yHJfMhbta2bdZKUBQ7GKAQYmPjggaA==
+	bh=IcrR02//DfJ/dKeQqpsGrRxTrdY/Di0aoUQGtIpCaaA=;
+	b=z4TvY4friTum/cXcd7qVfMFZaRAnphuqJhAarpVYUxl9ChZpZOHkmykwOQlntgPog8B9
+	 w7gSU1vpiq0+b9+ueP0VLxrjFmSWE/vruaiHP6ZgpfyG3KWRYUYAnez9cfv3aMXoIWr22
+	 0TPStAi6STGHoS+b+9hd6VZwkVx5GJyFC85y1GBfHMDgEPwF42Mo8b0ybC5heZvgJ3xTZ
+	 3sdedazeT7J/0PY8WzBckhgchfKktkt4iVOvlW5Lz2h94ba/js7lOxLwV8I+FpAX/4exw
+	 N+i07WqYsQ/vagDQ42l+OFX4jgCNDmh0mvA6PhiH28QHwq7XdQzgpCuLNXW4p1Dvmvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3sGzrxs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvBpHZva;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C1D606A333
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DC7606A333
+	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 02:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3sGzrxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 548361F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvBpHZva
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97D41F000D9;
 	Wed, 23 Dec 2026 02:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991764;
-	bh=SNJFGcV3xYl0p37zk2SNw/ZeAwNbLCyi9p9T+0Wb868=;
+	s=k20260515; t=1797991765;
+	bh=IcrR02//DfJ/dKeQqpsGrRxTrdY/Di0aoUQGtIpCaaA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i3sGzrxskyGGOISq8KQIANLM8A6Hx4e5F6N9NWx+RAPlQZr86uFg3CPiz62sA9NOe
-	 pVGdfFFVpRO+wOBvtiVYwyIEc2jDEEVQA8dMuWkXgSwDdI/P+IZY3vV9s/DcFxzCA5
-	 S8s/PRQwKmIq8DIKRdeXcjjdzEEnxlpkCB7cqyVPfs/6hgJVqO8Ncjsq153P56gf9l
-	 3zr+vkEvaFDSwSG+tMYpFdf8/YA1hmc6mE24L4IsH7qQMJ/QWCgUJb8fH3FRwhTTxw
-	 bt86dQ/wxhcUvZyVYfypt87vn4E53kh0LXFBknqht9P3ppLBtuHXpXqo2l7byh5wNB
-	 BqK9CbTq8QxZw==
-Message-ID: <sashiko-outbox-285251@kernel.org>
+	b=DvBpHZvaKJ4H0Ng4dSseg1baFTi+DoFabb5zLu9T8JdT756DQzW59/HlnC8CyXRA5
+	 rwCgYwnsy9zvY7qBhgunU+5/Qb0YH9lZhTnfWMpzQyXAdL87yjK4n8tt7gj1zNmv88
+	 pBcsGfNv5PLG182K7Uqmk/yKXIIHvQ/F1J6V18ymYIrc/4xGt/80GghP/IsA4DDVG8
+	 4U5FRNGwSD/KcaC4IG7GeJ5+pOW49cbO9L4TGeEnNSjT6PFaxnyvngqWZRxwFj27TD
+	 DdogvlvU7mdMtpkahrTa4Gv8BvoGO8tbpW7qoWbFNpsa4XfaQE9EbfGosYYD1b7T/E
+	 gE89GzsMW86ow==
+Message-ID: <sashiko-outbox-285252@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] ksmbd: match SIDs exactly in the DACL access check
+Subject: Re: [PATCH] ksmbd: apply the remaining byte-range lock checks per
+ open
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yonghun Shin" <choam2426@78researchlab.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261223015804.18298-1-choam2426@78researchlab.com>
-References: <20261223015804.18298-1-choam2426@78researchlab.com>
+In-Reply-To: <20261223015903.18353-1-choam2426@78researchlab.com>
+References: <20261223015903.18353-1-choam2426@78researchlab.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,16 +60,75 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:09:23 +0000
+Date: Wed, 23 Dec 2026 02:09:24 +0000
 
-Sashiko has finished reviewing this 2-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ksmbd: redundant ksmbd_vfs_copy_range_valid() check in copychunk
+  loop
+--
 
-- Patch 2: no issues found.
-- Patch 1 ("ksmbd: match SIDs exactly in the DACL access check"): 1
-  potential issue (1 Low)
+commit 4aff1af702d1829023e10d7b54ae2859fda89dfb
+Author: Yonghun Shin <choam2426@78researchlab.com>
 
-A detailed review has been sent as a separate reply to patch 1.
+ksmbd: apply the remaining byte-range lock checks per open
+
+This commit updates truncate, zero data, trim, and copychunk in ksmbd to
+check byte-range locks based on each open's POSIX create context flag
+rather than the tree connection's POSIX extensions flag.
+
+> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+> index 47681d3f3be2c..6926c284f5574 100644
+> --- a/fs/smb/server/vfs.c
+> +++ b/fs/smb/server/vfs.c
+
+[ ... ]
+
+> @@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work =
+*work,
+> =20
+>  	smb_break_all_levII_oplock(work, dst_fp, 1);
+> =20
+> -	if (!work->tcon->posix_extensions) {
+> -		for (i =3D 0; i < chunk_count; i++) {
+> -			src_off =3D le64_to_cpu(chunks[i].SourceOffset);
+> -			dst_off =3D le64_to_cpu(chunks[i].TargetOffset);
+> -			len =3D le32_to_cpu(chunks[i].Length);
+> +	for (i =3D 0; i < chunk_count; i++) {
+> +		src_off =3D le64_to_cpu(chunks[i].SourceOffset);
+> +		dst_off =3D le64_to_cpu(chunks[i].TargetOffset);
+> +		len =3D le32_to_cpu(chunks[i].Length);
+> =20
+> -			if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> -			    !ksmbd_vfs_copy_range_valid(dst_off, len))
+> -				return -E2BIG;
+> +		if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> +		    !ksmbd_vfs_copy_range_valid(dst_off, len))
+> +			return -E2BIG;
+> =20
+> -			if (check_lock_range(src_fp->filp, src_off,
+> -					     src_off + len - 1, READ))
+> -				return -EAGAIN;
+> -			if (check_lock_range(dst_fp->filp, dst_off,
+> -					     dst_off + len - 1, WRITE))
+> -				return -EAGAIN;
+> -		}
+> +		if (!src_fp->is_posix_ctxt &&
+> +		    check_lock_range(src_fp->filp, src_off,
+> +				     src_off + len - 1, READ))
+> +			return -EAGAIN;
+> +		if (!dst_fp->is_posix_ctxt &&
+> +		    check_lock_range(dst_fp->filp, dst_off,
+> +				     dst_off + len - 1, WRITE))
+> +			return -EAGAIN;
+>  	}
+
+[Severity: Low]
+Now that this first loop validates every chunk unconditionally, can the
+duplicate ksmbd_vfs_copy_range_valid() check in the copy loop further
+down in ksmbd_vfs_copy_file_ranges() be removed?  Since chunks is not
+modified between the two loops, that second check is now dead code.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223015804.1829=
-8-1-choam2426@78researchlab.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223015903.1835=
+3-1-choam2426@78researchlab.com?part=3D1
