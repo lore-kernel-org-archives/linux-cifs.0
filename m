@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079357;
-	b=IaPVBZ7iikDYZOABObe96excqj9/rwyp8BbmO/37fST4VPURVTauwrVn1RqfRta5xJUr
-	 Ys17ORhDChV3KAAhp2EmrjvQRe6rs+mNrmmLKGchxKjJ2ifYHfY3ymWqcCqHHD5I6NH2t
-	 rRz6qKf0r9f2o1wQ5iRx29eJY/AXQ6/8uk8TJh1kpF8QKwkH4bcGA394nyL7IzBDuxkSh
-	 8Yx+XMAWK51BfLYHBb4NQ+lEYF3LfAVfuiwgYAcmEM4EUpWSlTz+cKLs9PeTBFRbltY8n
-	 J1D9vcIE5L4KTw4Pzkae/ydvTa4gABANWEWk+HR3hDn11cGZL9ev3g9SuhwdYHz2pIg==
+	t=1798079423;
+	b=wYZFBN6GlDvJ4IjFj0mU3LFclhw9FlvlPi018ogSAAeyW/FCcBa7of4JQW9Rt7lXu2S4
+	 41I/ZQE9oXQ+X+ITUIxjQ42mB345Z6o85+siJM4okD8RDP7V80XPhhCBS9Jnm6kNVLd4N
+	 Sb9+fDm49WrCKzxDZnps5tAeXmFxeFNjuer+uqrzfNlEPDYDF8aP/i0DrXdAEHL2e9YZZ
+	 OKZ3gNoNkLN+PhpLFjf5xWoiF48VHND6IttPNrjnefpnmHaGg4R99icINUGvJBEPEd7j+
+	 6MBfNvx09V1O1+nKBEbU+ljp/1PJY6nJVp8HnPVIPtdRxUVjZ2ASZGlAs9UiK1/VKRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079423;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eNLtpmzASrs4AYS5yj+KS7DmM638T5zvGqajUPBYLWk=;
-	b=qPG74VABkcOL7CqbA5ymZfwEA0oRpxoEdhSGe+uyEFtC62q9iDm5skM9YOdS5U7wEhHA
-	 eXX/XH16HH9i1wOyNCb9DeR47YuzOp1bNE8CkjwfVA/PbpUgaRQjTP/mdZ9aqfbHI2ILE
-	 9fyi13ZwQMHXfqdpkstsrgn4OpBIQvt4vPnxlFa2YDzSn8atytBeeFhttNzSOVFaEm8Sa
-	 F3L6pv/zXrazYhH48y8DLN+VkEiJXWNhoLR0Jn6wDZ7Fad/hbiHPdhsBd9yekk0eioq4e
-	 +b7l+CfH1IwJFbXE87CgYgcDDpn6xEtoT0wtEuIEsqEDs0/J5VI69DtBcbMXDzLiNKQ==
+	bh=am/5hEaOTWkvQIDGi4NcpwYFcwaVtOX/yLvJwCnhfNE=;
+	b=Wcs4SCJvRNkElqX+CA2Z+QAh9mKWYICNwahdVeBRVk1i2GH8kzqcK8qjO38bER6oOrAM
+	 rPbyvLqiU1M4ON6rIAz6L263wW1LnxrmHaqV1w5VWAbQBMGrJCKLUWJ4dEsx/kQe1Zguy
+	 bXFLOkT4X+EF+9yxNaNXwtYOQoG21//9CADY/hN6/xMlb9yo+VX0iQzNbrB5vVBMnykZt
+	 StDpyj6fS6v5/jl3V7vHPb85Fth6LgNNyG2bDYK3yTezb+mw4GxDNGFwqrT0/o69y7vcm
+	 7OCCU9bo1KkxThpFOw4WlRpu3B4LMX3l6eE/sBp1rCm5eAuB+cCQ2tr8OUsHuHP5boQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEVkAPNl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH6cOGws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DAF606A333
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 02:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697C4606A333
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 02:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEVkAPNl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519041F000DA;
-	Thu, 24 Dec 2026 02:29:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH6cOGws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5871F000D9;
+	Thu, 24 Dec 2026 02:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798079357;
-	bh=eNLtpmzASrs4AYS5yj+KS7DmM638T5zvGqajUPBYLWk=;
+	s=k20260515; t=1798079423;
+	bh=am/5hEaOTWkvQIDGi4NcpwYFcwaVtOX/yLvJwCnhfNE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MEVkAPNlJ03e3zP3ztCj+jozKOfrfKxsrnYs/im+iz8OdC4HZuTLK6n8jbWW9mhpI
-	 yDdOUEj+r3z0hGJD4h1zpkw+h+msEpVgXbQvIHGm/drunKnVghPgMqRXuUkUKLfBq2
-	 Zdt+hazUsRTOG812NnoVNl7Cgwwfqi3Zz1XavR9+PVIdNNYAf6I4XrhgqNof2vlW4c
-	 sVUFRBeevzrfvkPiBCJXzZsCfKX7WbjTfFjthVxIQKixdXQImyClaxXXYPb63tlQDD
-	 ESgRsGe5fAy+Q8jN/EJ6EWHiMF5iZe2HxiTnf/Gx4tEf9a8kvk3M+2aYWzA37W5xOr
-	 jg21TkYqhpAeg==
-Message-ID: <sashiko-outbox-286757@kernel.org>
+	b=iH6cOGwsQ7ZGmd/6JkZ/zwqBW8QqMENppwWZ0TiWpxckWgeNaIbUKTMCN6am8T/WY
+	 IRvcOyjn798vkhOTvX6BfZiJusLB+80OMmQmcs2PQ07VX0CpviPct2lDrsLDd77nqV
+	 qnRE4xsblDJB+i6Ej40WaT2/dXxWaXk9ruV2NxXJU3h5e232rYwMjOdv/dnNLH/17c
+	 fwukU7IBNG3x9vwUvBhkBXQwDi04EicHC4mEFWUCBVcLHGv7l17BhZyWnyu37Lfoxd
+	 uxliJRnIuqZubPVULatMq11x61jEru15TXdaz7XjTWGjHO2N79lS4Q0jlxxN+msTX+
+	 YWEPPYhNA9v+g==
+Message-ID: <sashiko-outbox-286760@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] smb: client: use the rights that the mode means in
- chmod with cifsacl
+Subject: Re: [PATCH 0/2] smb: client: fix the rights that chmod gives with
+ cifsacl
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Showta Ishizaki" <zakinko@snowrabbit.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224-cifs-chmod-v1-1-zakinko@snowrabbit.org>
+In-Reply-To: <20261224-cifs-chmod-v1-0-zakinko@snowrabbit.org>
 References: <20261224-cifs-chmod-v1-0-zakinko@snowrabbit.org>
- <20261224-cifs-chmod-v1-1-zakinko@snowrabbit.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,99 +60,16 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 02:29:16 +0000
+Date: Thu, 24 Dec 2026 02:30:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] smb: client: populate_new_aces() misorders group DENY ACE
-  before owner ALLOW
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 74dfebf772b8de030b8dec0ea2d2f4afe4b8d5f5
-Author: Showta Ishizaki <zakinko@snowrabbit.org>
+- Patch 2: no issues found.
+- Patch 1 ("smb: client: use the rights that the mode means in c..."): 1
+  potential issue (1 Medium)
 
-smb: client: use the rights that the mode means in chmod with cifsacl
-
-This commit narrows the NT access flags granted to group and everyone
-ACEs during chmod on cifsacl mounts and masks deny ACEs against what
-each class is allowed.
-
-> diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-> index d0f6a55c61cd0..224cd0eb1c922 100644
-> --- a/fs/smb/client/cifsacl.c
-> +++ b/fs/smb/client/cifsacl.c
-
-[ ... ]
-
-> @@ -1162,42 +1188,51 @@ static void populate_new_aces(char *nacl_base,
->  	if (nmode & 01000)
->  		sticky_set =3D true;
-> =20
-> +	mode_to_access_flags(user_mode, 0700, &user_access);
-> +	user_access |=3D FILE_DELETE_CHILD;
-> +	group_access =3D class_access_flags(group_mode, 0070, !sticky_set);
-> +	other_access =3D class_access_flags(other_mode, 0007, !sticky_set);
-> +	deny_user_access =3D denied_access_flags(deny_user_mode, 0700,
-> +					       user_access);
-> +	deny_group_access =3D denied_access_flags(deny_group_mode, 0070,
-> +						group_access);
-> +
->  	if (deny_user_mode) {
->  		pnntace =3D (struct smb_ace *) (nacl_base + nsize);
-> -		nsize +=3D fill_ace_for_sid(pnntace, pownersid, deny_user_mode,
-> -				0700, ACCESS_DENIED, false);
-> +		nsize +=3D fill_ace_for_sid(pnntace, pownersid, deny_user_access,
-> +				ACCESS_DENIED);
->  		num_aces++;
->  	}
-> =20
->  	/* Group DENY ACE does not conflict with owner ALLOW ACE. Keep in prefe=
-rred order*/
->  	if (deny_group_mode && !(deny_group_mode & (user_mode >> 3))) {
->  		pnntace =3D (struct smb_ace *) (nacl_base + nsize);
-> -		nsize +=3D fill_ace_for_sid(pnntace, pgrpsid, deny_group_mode,
-> -				0070, ACCESS_DENIED, false);
-> +		nsize +=3D fill_ace_for_sid(pnntace, pgrpsid, deny_group_access,
-> +				ACCESS_DENIED);
->  		num_aces++;
->  	}
-> =20
->  	pnntace =3D (struct smb_ace *) (nacl_base + nsize);
-> -	nsize +=3D fill_ace_for_sid(pnntace, pownersid, user_mode,
-> -			0700, ACCESS_ALLOWED, true);
-> +	nsize +=3D fill_ace_for_sid(pnntace, pownersid, user_access,
-> +			ACCESS_ALLOWED);
->  	num_aces++;
-> =20
->  	/* Group DENY ACE conflicts with owner ALLOW ACE. So keep it after. */
->  	if (deny_group_mode && (deny_group_mode & (user_mode >> 3))) {
->  		pnntace =3D (struct smb_ace *) (nacl_base + nsize);
-> -		nsize +=3D fill_ace_for_sid(pnntace, pgrpsid, deny_group_mode,
-> -				0070, ACCESS_DENIED, false);
-> +		nsize +=3D fill_ace_for_sid(pnntace, pgrpsid, deny_group_access,
-> +				ACCESS_DENIED);
->  		num_aces++;
->  	}
-
-[Severity: Medium]
-Can the group deny ACE be placed before the owner allow ACE when their
-access masks overlap?
-
-Any non-zero user_mode grants FILE_READ_EA, FILE_WRITE_EA, and
-FILE_WRITE_ATTRIBUTES in user_access.  Because denied_access_flags() no
-longer strips FILE_READ_EA, deny_group_access now includes FILE_READ_EA
-when denying read, and FILE_WRITE_EA | FILE_WRITE_ATTRIBUTES for write.
-
-On a mode such as 0204, deny_group_mode & (user_mode >> 3) is zero, so
-the group deny ACE precedes the owner allow ACE.  When the owner is in
-the file's group, that deny ACE overrides user_access and fails owner
-operations requesting FILE_READ_EA (such as smb2_query_reparse_point()).
-
-The same happens for FILE_WRITE_ATTRIBUTES and FILE_WRITE_EA on modes
-such as 0402, breaking owner calls like smb2_set_file_info().  Checking
-deny_group_access & user_access in both conditions would place the group
-deny ACE after the owner allow ACE whenever their masks conflict.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-cifs-chmod=
--v1-0-zakinko@snowrabbit.org?part=3D1
+-v1-0-zakinko@snowrabbit.org
