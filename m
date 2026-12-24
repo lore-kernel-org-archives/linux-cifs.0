@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116894;
-	b=FUXnLY04jBn/LPGCoiQsiBz54/FTh/0NWXlQfBP8tFNSSqtNU3foWn8K+kq+h030mqha
-	 zmjYM1ndIq4frgKhm6No7ZYtZlfNeyvOTmn4DfZe4kz/67ZUAeQ91m4gzGgwNUI+RRB4d
-	 KMIc0wuwsxXGGBKuuvKlfWXeN7DQYxwP0c5NACe6gEoqBZ3eI3j5TKIbqBO2VJSL2Fzs5
-	 ntnA063oof0RtK6Oc+x+59lL0qtohFtKmD09WNDYra7RUhNHAt44RZkbVrXfN+j+7oJDx
-	 WZjMvfUdR8WUEml+Ambbgd7cRK/K7WEtRiKWK9HuN4K+LMlhaoIo11RFxCgY6Xx6kEw==
+	t=1798121808;
+	b=zV6EnBS92PlE8PwgIwSsC1B/wDcBXu2BC5C5gaYGggYPQtEjm7KuT5eapa/mLWVqlR1m
+	 99AUgVMaMbqLql9rRnNa48ltVX9WbQPKg1vZex20LQKV+9ATndyPnmfp+bjUwMUeyglzr
+	 9neho1UmtHnrqH/fhuMXOMsVJoHAUpgoTsG6/kHngviQHyGYjK5SYfBV7JnX8dJScTwGZ
+	 AZ5K9SgbIdsziEbMiJqhlhQ4Y9QuuLcfTgdI2LwyP/WadprJJml5c+nYXx/LVPa6cFAgl
+	 brxmSlsNEUpQlfkaXpfU6dB1cJLC8tJGuMOUohNiAZpnpw3gq+Umh2LGw29Aq3kvO7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116894;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cf7AYKMRrtpVczOOLOhSsOcgnd+LvlCWpNXdb5ZtWqw=;
-	b=kn2rOC+xFv+a6FHdFWp80xIXzeW+cwC1IQN1Il7+/ZVmw+a+72EDCfPRTvPXWccuKPUc
-	 DvYbXPZKVRFaeWU7Tz9zBKzqDFELg4mPBgwUOIP6n2ZSefsretL5nrQhlBjGqY/pIHj2m
-	 AG8KHDILnqgI6ZBKiyykfiBp8ly6LcnWfY5P67csbP93fhNoPGOeGoKt/dT1KbpJnovNR
-	 3oM6FQjEjfg9S4oGwyVfWXWNzynSm4OKYAsDm/k9R1d/HZXYIcEXW6DXaIyiI/Pebbm7/
-	 D1e0fZeQTl/XvXTeKPmB65MZ9ibdUV+im0glfRDhqx49mgh4jsWex9vanL82Oc3aHqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121808;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FDPQHuV5ZYFG+jaM05TEGLB33IJhICxbHXI7wTq5NS0=;
+	b=1xrWIUKexGvQV9uIkOy/iLZhggRfQhihJqLIcgDgfG37P2kofNyi2b62NnMRuDIdq6Qd
+	 YLJcJ2oGihCRHmI4pA2wEZrwFA30thxRrdDoQnC0A4E/XjDSN0zwvhG6VOroOIqWPVTBg
+	 prwEYVw9TFpK0qO6pyWS1/wXH00V2k7Oecn5dVZEukIc93YJCI+tVVqD/oEqyWTxbJlRb
+	 2pwzvD3hDGYH/kR/1EQA2lpsWNzKdUAsrZguwXXtQE/2YLb2AGhrUd7VnaLaW/63aoK0E
+	 CpgeLcPhGYvfvJSuAKg4494tXEa8W9DfJRJmK5xDNM1NzazpgRrHDq5PCnVY7vmX4mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOLApbfn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=FTEyqVU+;
+	arc=none smtp.remote-ip=93.77.172.69
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77344606A33B
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 12:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7493D606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 14:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7493D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOLApbfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1087B1F000D9;
-	Thu, 24 Dec 2026 12:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116894;
-	bh=cf7AYKMRrtpVczOOLOhSsOcgnd+LvlCWpNXdb5ZtWqw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GOLApbfnyrMSS78d/uZNE7OWpA+zfosdveyfRP99uLTXCthI6FKgcGUYCGwuPDt+p
-	 NB5O/N2w68BX4kVApF5GfFIno6V5YE8F25pfdpg9qp9s7qKhDt5/rngoiQ9oAULGzF
-	 20OTjDT5YHRE2ZBsuU/Pi/W4JZeWp0d94Tj6xe2Xdw9FCqvFSlvBwnJ6y/flU/zqFe
-	 jLFgQBwDjFrg3EloGeP1VybgdXOgCJteaQYLN+PXH2lt7EQzC+p2eMDxKyPdlyD3Lw
-	 /wyxMCGzxKVqBnDkl4Lr9PKER7GPqERQeZ3nOK/mPv2F7P1JCHGQaCPdpRF0DSBOoZ
-	 mb4ZsvR2pRp9w==
-Message-ID: <sashiko-outbox-287330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: do not pass uninitialized value to
- free_rsp_buf()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Antipov" <dmantipov@yandex.ru>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224124435.422021-1-dmantipov@yandex.ru>
-References: <20261224124435.422021-1-dmantipov@yandex.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=FTEyqVU+
+Received: from mail-nwsmtp-smtp-production-main-80 (mail-nwsmtp-smtp-production-main-80.yp-c.yandex.net)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id 1B1E5C0175;
+	Thu, 24 Dec 2026 17:16:42 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-80 with ESMTPSA id cGiNK6B1CmI0-OlUfCOgF;
+	Thu, 24 Dec 2026 17:16:41 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1798121801; bh=FDPQHuV5ZYFG+jaM05TEGLB33IJhICxbHXI7wTq5NS0=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=FTEyqVU+jfpD6jTZSq3zpWpvKPrac7UA811E6rMZEXwXCaeRNKCMLe0FwEFYU99mF
+	 1FjJmHkoXUVbpZX2wy4XQpMlVmFZZf+slLmIjHeW8NhCwiY3IMgz5rAwZdOpm4/wgG
+	 SRKkF8/PV/YzR000nPh7C5gIAaSG/fIGqHY7rIfo=
+Authentication-Results: mail-nwsmtp-smtp-production-main-80; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-cifs@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Dmitry Antipov <dmantipov@yandex.ru>,
+	syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Subject: [PATCH v2] smb: client: do not pass uninitialized value to free_rsp_buf()
+Date: Thu, 24 Dec 2026 17:16:37 +0300
+Message-ID: <20261224141637.434261-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,79 +66,38 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:54:53 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] smb: client: SMB2_negotiate() leaks response buffer on SMB2
-  error responses
---
+In SMB2_negotiate(), 'rsp' may point inside an uninitialized
+'rsp_iov' where 'iov_base' member may or may not be initialized
+in case of cifs_send_recv() failure. To ensure that free_rsp_buf()
+always receives either NULL or valid pointer assigned by the former,
+initialize 'rsp_iov' with the convenient '{ NULL, 0 }'.
 
-commit 1d4ba3e6e38e73f3e344312ad05b69f1ac54e13f
-Author: Dmitry Antipov <dmantipov@yandex.ru>
+Reported-by: syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ee68e8ce9c27df02a299
+Fixes: da502f7df03d ("CIFS: Make SendReceive2() takes resp iov")
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+v2: initialize 'rsp_iov' to ensure that free_rsp_buf() always
+    sees either NULL or valid data from cifs_send_recv() (Sashiko)
+---
+ fs/smb/client/smb2pdu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-smb: client: do not pass uninitialized value to free_rsp_buf()
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 4870b8815020..60411c05e126 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -1151,7 +1151,7 @@ SMB2_negotiate(const unsigned int xid,
+ 	struct smb2_negotiate_req *req;
+ 	struct smb2_negotiate_rsp *rsp;
+ 	struct kvec iov[1];
+-	struct kvec rsp_iov;
++	struct kvec rsp_iov = { NULL, 0 };
+ 	int rc;
+ 	int resp_buftype;
+ 	int blob_offset, blob_length;
+-- 
+2.56.1
 
-This commit initializes rsp to NULL in SMB2_negotiate(), defers assigning
-rsp from rsp_iov.iov_base until after checking cifs_send_recv() for
-errors, and guards free_rsp_buf() with a NULL check on rsp.
-
-> diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-> index 4870b88150201..a31ab0a20f5f7 100644
-> --- a/fs/smb/client/smb2pdu.c
-> +++ b/fs/smb/client/smb2pdu.c
-> @@ -1149,7 +1149,7 @@ SMB2_negotiate(const unsigned int xid,
->  {
->  	struct smb_rqst rqst;
->  	struct smb2_negotiate_req *req;
-> -	struct smb2_negotiate_rsp *rsp;
-> +	struct smb2_negotiate_rsp *rsp =3D NULL;
->  	struct kvec iov[1];
->  	struct kvec rsp_iov;
->  	int rc;
-> @@ -1232,7 +1232,6 @@ SMB2_negotiate(const unsigned int xid,
->  	rc =3D cifs_send_recv(xid, ses, server,
->  			    &rqst, &resp_buftype, flags, &rsp_iov);
->  	cifs_small_buf_release(req);
-> -	rsp =3D (struct smb2_negotiate_rsp *)rsp_iov.iov_base;
->  	/*
->  	 * No tcon so can't do
->  	 * cifs_stats_inc(&tcon->stats.smb2_stats.smb2_com_fail[SMB2...]);
-> @@ -1243,6 +1242,7 @@ SMB2_negotiate(const unsigned int xid,
->  	} else if (rc !=3D 0)
->  		goto neg_exit;
-> =20
-> +	rsp =3D (struct smb2_negotiate_rsp *)rsp_iov.iov_base;
->  	u16 dialect =3D le16_to_cpu(rsp->DialectRevision);
->  	if (strcmp(server->vals->version_string,
->  		   SMB3ANY_VERSION_STRING) =3D=3D 0) {
-> @@ -1391,7 +1391,8 @@ SMB2_negotiate(const unsigned int xid,
->  	if (server->cipher_type && !rc)
->  		rc =3D smb3_crypto_aead_allocate(server);
->  neg_exit:
-> -	free_rsp_buf(resp_buftype, rsp);
-> +	if (rsp)
-> +		free_rsp_buf(resp_buftype, rsp);
->  	return rc;
->  }
-
-[Severity: High]
-Can this leak the SMB response buffer in rsp_iov.iov_base when the server
-replies with an SMB2 error?
-
-When cifs_send_recv() receives an SMB2 error PDU (such as -EOPNOTSUPP),
-smb2_check_receive() returns a negative errno while leaving mid_state at
-MID_RESPONSE_READY.  compound_send_recv() still moves mid[0]->resp_buf to
-rsp_iov.iov_base and clears mid[0]->resp_buf so delete_mid() won't free it.
-
-Jumping to neg_exit with rsp still NULL skips free_rsp_buf() and leaks
-the buffer.  During reconnects, smb2_reconnect() retries
-cifs_negotiate_protocol() in a loop, turning this into a repeated leak.
-
-Zero-initializing rsp_iov (as SMB2_tcon() and SMB2_open() do) and passing
-rsp_iov.iov_base to free_rsp_buf() unconditionally at neg_exit avoids both
-the uninitialized read and the leak.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224124435.4220=
-21-1-dmantipov@yandex.ru?part=3D1
