@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798149230;
-	b=D2EH/Cj7iBpHBp/qFNHW/Zpm/094bTIr9oGNPS/s+ZjDNPAgYP3zFMohVSCNDOtNhSvK
-	 4Yf6FnVw5UW6S95ugl1fUujhsqkb0AHEmUCdtt76J5k6SJVRhdU8j0JqMFrxRZByphNyw
-	 hoA8NcLHmEtduMaDLpscAzF9Ol0Vz7RA+2trb/iEoNeBZta7/rUnjzBaoexF3Z6xJZqhY
-	 nysfxmltMSB3Cll308uiwz3TjpVyhF7fgBnEutJRtxJIvMsVMHIb3YBinQrodvSGG9eqZ
-	 dYxWGhlKaSBlPiFHvL+2KfJ5Hg/x+Tmxnt1Yjss+c+QjDo3gOipJKKFFlW2gWhlA4Xw==
+	t=1798149784;
+	b=PQlYTNo8I5H5jDT6D/HDeP9I9yil5tRN1UuuQ7IZrhTdy595mrfObwMeOaMJXzr41cAj
+	 nQu0unMxawzi6+LcZJmvYzej1FmJdfgdD599z7Jc/X9+H1Ts9mBmdhQlkiqpKzcS2GrKT
+	 VBKF1dULWwfY7j60pc5hXhRCtypvCQD6YE5XdgQFuFepWRK/IOJrqiyQKPtHNIQxH8qcf
+	 oDq+Mpxlo6w1kJ0ObMifLk9Fak6HPevaUHFLnPo+gpcpfUdofxKx/hY3dP9cmphIRjw0+
+	 xqnAWePkXPv9l3w7FtRjCN8QcKcrXTYIRZ6pDT9egWbVY0JiH1wDvEmQN1Z8rdNxwtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798149230;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RkYe1mClCSxUnLTNCdho9U+cC+5/wBGlCpbZezP17r0=;
-	b=GugjRk5Q3dChwBWErE15upH9cCHSVGV1sVfckDju7KpZ9WSbQKv/m6YAbO/MrIP+XiVb
-	 G/k0ZnxfZTMa/Tw4Sg/0IyqOWZEVxG7DxW0mba+4OqWPQRR0b0/Z8wyFoGAbJWQnJ4dje
-	 tzZdhn1+p70Ktz9Ux1ik4TOhHpI7brXzCPZVUpIXGB9TI4C2OFykeLTp48jcT8P0EbHmc
-	 97lPeYknEHCru8NgKf/sqol83x7SnKLCoDfi3hCyp6tzToJ9XfjTlmW1wO1uMdnr13BnY
-	 TMY0qDJefCpP20w5plIKDVVQVZarx+nld/1ar7lXYqZqymNpIS0LCMgO5IfSswCPN5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798149784;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Content-Type:Mime-Version:Subject:In-Reply-To:
+	 Date:Cc:Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
+	b=anCfczkTRLdOdbzEcl0uEKrG9F/4ldgnDt8aEZ3HssfPCjz1t7Juq3+sma7nuGy2h3I5
+	 H9ZCK4t57DOxE4Zl3O/j09tQdE/6wXh3Zt2orQ84RxZMYwRl5v2hcEGmsbRvB/8vVv14D
+	 niCb1yWFMuiE1iISvfs74bAAXAXZaSx181VabGPl8XXjZDp8zkBTnZEgHK/ZrwDWSbnwo
+	 +kZqNUDCLX9Mi5iBQjUruS6Q3Q9jd7ebW+HuuRLiglU/e1QowGUr+ls38r3TcKxUAUULk
+	 6gTdFni+gGCpuzop+njK1yz0p0iQGUHqvAVbGLMW0PDJDS20ZFfqStUIvxmONEo4QEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB+gSYjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0hXhpSs;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBB8606A33D
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 21:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC3F606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 22:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC3F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB+gSYjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518121F000DA;
-	Thu, 24 Dec 2026 21:53:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798149230;
-	bh=RkYe1mClCSxUnLTNCdho9U+cC+5/wBGlCpbZezP17r0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nB+gSYjRs86EeoS6jNdIc/7o6YaOFaKmXkfPILwBfC7gqy18m7ihD0lhlK9a/Fl3o
-	 Wzj9lTdBCf0F5ddHA5zzCGcIUvFum1eJktAB9XV7kxPAtfdkTXZpcS3NfGaYjPlFwr
-	 Pnq6EZhLt+BR3xMDrHb6mIBYYEXiFhSXS3nEgxvsemUJq7+tfDAw0BgW7jZo1FU07Z
-	 jItmEdMhYyFk5eePVZsNmWfOdl8QgPYIQ8sdaH+PkFejNpyff2vmUX4NkqLeAbPIou
-	 zO8/loT319rFuz81dg/dTlA79sDTi7X0RCh+XNgw82cfuPZM2B8yDXVEIehWjLQgzU
-	 y63GBE2DHVjBg==
-Message-ID: <sashiko-outbox-287706@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: do not grant access for a deny ACE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michail Andreas Michalopoulos" <mike.michalo@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224212332.66960-1-mike.michalo@gmail.com>
-References: <20261224212332.66960-1-mike.michalo@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0hXhpSs
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so23346055e9.0
+        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 14:03:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798149783; x=1798754583; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
+        b=S0hXhpSs/SomJWkh5gz2MnyuJq59CjoVmcUcVwRdwoKu9Gg6Iey3TuwoovCWtpAnjt
+         pRVjpFuNQtfyAz3V1B7n2FVKpKHigBGzjan17xXlQfIPzP6LfrO5UBOv66r3JJaQwN5L
+         vz7MJQlqVnsnE+MLsuDdrPvF9kMk2r5Q/ncDclmmjOafnJml51z7UfUtq2ZP5yY4JW8I
+         3t32s/YdVLH1Gu34Z5Ii5kMOpGIeJKclBontORqZ/tyiiMbSPfPQkHAD8l/gsgoZTZUk
+         UkIUbLDnzNIzoWTAorGtadTbxqKmAns3XUO90lI9IwQQ6GsA7wHMizETreZ6hzfS9RhV
+         zaOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798149783; x=1798754583;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
+        b=nSUJ1LvR5kIMxEFrH5J+zK0Ox755MBym05EokhV+kOBxHEayJtM2lsCrigsfLZyaXk
+         5pVkRVefLMwGACTg3U5N7CIw6N6Z85550uJ444tKRIlzpkQ37hgLY+bOALLPqEqMHAUa
+         4mlKHjZfSloytpXIc5FytfuSnbser0NGAeHhLf5qiejB8BrxM5O2Y8zHlrOX0BI4xU2n
+         MPuZQnYRqkFE7UGzb99Vkstb4lziICxySXUuZ7FOWmaZBaHmJfdm3XSYQU8XE68MuYO8
+         c+6AJ14Ob1r9mTgG67o6AoBM7xWHsXxPPlfJJ8lBDslSoMmo3QFeloesDUvuIQDNgxnq
+         Dhcw==
+X-Gm-Message-State: AB4q+uH1VqtRunmbPsVaWUAfMpal2QahX0Asx+8Qqd5yqJIPW5XnagkY
+	wh1sIG/z9GR29OxBdBlnWXJuLD7IrWnPzTL1daw7vpkb2AIq76o2DWtRLqFryk7qFmw=
+X-Gm-Gg: AZFdTZdLpMhuO1M1zFigT/hV0TJCevcYbCJquGR7HOVYCm7Dz0tYKk4IUhAxoPId73S
+	++YikV89YCtetzI7UBQwYRxcVe1s2rsBDEtmjBrfMi81eu0FmyUpmrvJ6XalVcAfodJ7wmrIuVu
+	i2sgt7jxYd2bT9mckkiZNJuAEC/4VMW58aiDvtSpDX0ScByol8UujqJzgaApp/zI2J7lfLYG1OF
+	ZY9OGQU9K0cce2xCg/oJtHkdm8PDqiU9ZBmx1UL8JW5RExwRgwRUx3NnKvHZT9blFQLsr6Fj6Wl
+	QEXcXGh5ZFscsw5k8i6u/rZHr5Fk1AT2hK8Oq08Bhmzr+5HAZLXB9kJg6KoRkU6f0Sh6ktraM0I
+	xdg/YjS6nDfQmt0t9YNCmKzOIz0N3Jo1rUodyPrZB+nwlfwi+HtDm+I12omqHwr5ETLywesYvry
+	3fxNQ2Taw4QUHoR2LI3/xUCSVVrv+eJsJxR9PIA9bSdV2pryK4Eu/dKWOjpYIGc811YhCUkbKoS
+	Dm0DF8CIwxJlMCkxBdh7R0pbk9iuJ2KwSMGckGaySydIZHv4ojdS1EJBWgA6Erfdow6kX5IrKzN
+	Mh5/MQuvxvilplf2wSzweGHpw6qZdr+fCGq0gJAAJK/P/14T0KB8yM4RslmOgIu0eOvD+DALrgw
+	8G3hkRpoKfQva01taQ3HPXIttcGCd0XdJNIWuyn4d
+X-Received: by 2002:a5d:59c4:0:b0:4f1:5180:5a04 with SMTP id ffacd0b85a97d-4f151805abdmr4572498f8f.24.1798149782730;
+        Thu, 24 Dec 2026 14:03:02 -0800 (PST)
+Received: from smtpclient.apple ([2a02:587:9813:6900:7410:d523:29f4:53a5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea1423fsm14273528f8f.0.2026.12.24.14.03.01
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 24 Dec 2026 14:03:02 -0800 (PST)
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+X-Google-Original-From: Michail Andreas Michalopoulos <Mike.michalo@gmail.com>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -58,191 +91,22 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 21:53:49 +0000
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: Re: [PATCH] ksmbd: do not grant access for a deny ACE
+In-Reply-To: <sashiko-outbox-287706@kernel.org>
+Date: Fri, 25 Dec 2026 00:02:50 +0200
+Cc: linux-cifs@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <DE8054BE-5E1B-4FC1-89BE-D52A79BBA794@gmail.com>
+References: <20261224212332.66960-1-mike.michalo@gmail.com>
+ <sashiko-outbox-287706@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ksmbd: set_class_mode() reads ACL_MASK instead of ACL_GROUP_OBJ
-  for group deny
-- [Medium] ksmbd: set_denied_users() gives denied user more default ACL
-  perms than others
-- [Medium] ksmbd: parse_dacl() named-user ACE overwrites owner.allow
-  with 0004
-- [Medium] ksmbd: O(N^2) UID scan from duplicate set_user_perms() in
-  parse_dacl()
---
+This is quite a big patch so I will work on it further and post a v2 soon. 
+Sashiko pointed out an important problem in its review. 
 
-commit 0a6d1faaeda83456ee4bab66d58ed346536dd87c
-Author: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Thanks!
+Michalis
 
-ksmbd: do not grant access for a deny ACE
-
-This patch changes parse_dacl() so that deny ACEs mask out bits from
-existing permissions or subsequent allow ACEs rather than inverting the
-denied bits and granting the complement.
-
-> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 25a7e3c5e664e..1e7e850f119a4 100644
-> --- a/fs/smb/server/smbacl.c
-> +++ b/fs/smb/server/smbacl.c
-
-[ ... ]
-
-> @@ -382,6 +379,70 @@ static bool smb_sid_equal(const struct smb_sid *a, c=
-onst struct smb_sid *b)
->  	return a->num_subauth =3D=3D b->num_subauth && !compare_sids(a, b);
->  }
->
-> +/*
-> + * Apply an ACE to the permission bits of one class (0700, 0070 or 0007).
-> + * The first allow ACE of a class sets its bits, except for those that an
-> + * earlier deny ACE names. Without an allow ACE, the class keeps its cur=
-rent
-> + * bits, except for the denied ones.
-> + */
-> +static void set_class_mode(const struct smb_fattr *fattr, umode_t class,
-> +			   umode_t ace_mode, bool deny, umode_t *mode,
-> +			   umode_t *allowed, umode_t *denied)
-> +{
-> +	if (*allowed & class)
-> +		return;
-> +
-> +	if (deny) {
-> +		*denied |=3D ace_mode & class;
-> +		ace_mode =3D fattr->cf_mode;
-> +	} else {
-> +		*allowed |=3D class;
-> +	}
-> +	*mode =3D (*mode & ~class) | (ace_mode & class & ~*denied);
-> +}
-
-[Severity: High]
-When class is 0070, can copying fattr->cf_mode on a deny ACE elevate
-owning-group permissions from ACL_MASK?
-
-set_info_sec() initializes fattr.cf_mode from inode->i_mode, where the
-group bits hold ACL_MASK rather than ACL_GROUP_OBJ whenever an extended
-POSIX ACL is present (which ksmbd itself creates with mask rwx for any
-named-user ACE).
-
-On a 0600 file with ACL_GROUP_OBJ =3D --- and ACL_MASK =3D rwx, a DACL with
-only a group deny ACE such as Deny group: Delete copies ACL_MASK into
-mode.  parse_dacl() then writes those bits to ACL_GROUP_OBJ and
-ACL_GROUP(cf_gid), granting group members access because of a deny ACE.
-
-> +/*
-> + * The same for a named user. perms.deny stays set until an allow ACE fo=
-r the
-> + * user is found. If there is none, set_denied_users() sets the bits.
-> + */
-> +static void set_user_perms(struct posix_acl_state *state, kuid_t uid,
-> +			   u32 perms, bool deny)
-> +{
-> +	struct posix_user_ace_state *user =3D state->users->aces;
-> +	int i;
-> +
-> +	for (i =3D 0; i < state->users->n; i++, user++) {
-> +		if (uid_eq(user->uid, uid))
-> +			break;
-> +	}
-> +
-> +	if (i =3D=3D state->users->n) {
-> +		user->uid =3D uid;
-> +		state->users->n++;
-> +	} else if (!user->perms.deny) {
-> +		return;
-> +	}
-> +
-> +	if (deny) {
-> +		user->perms.deny |=3D perms;
-> +	} else {
-> +		user->perms.allow =3D (perms | 0004) & ~user->perms.deny;
-> +		user->perms.deny =3D 0;
-> +	}
-> +}
-
-[Severity: Medium]
-Can this linear scan over state->users->aces introduce an O(N^2) CPU
-regression in parse_dacl()?
-
-sd_parse_acl() accepts DACLs up to 65535 bytes, which can hold up to 1820
-distinct named-user ACEs in a single SMB2_SET_INFO request.
-
-Because parse_dacl() calls set_user_perms() twice per ACE for both
-acl_state and default_acl_state (which receive identical entries, with
-default_acl_state unused on regular files), one request can run over
-3.3 million loop iterations in kernel worker context without cond_resched().
-
-[ ... ]
-
-> @@ -487,16 +536,16 @@ static int parse_dacl(const struct mnt_idmap *idmap,
->  				continue;
->  			}
->
-> -			acl_state.owner.allow =3D ((acl_mode & 0700) >> 6) | 0004;
-> -			acl_state.users->aces[acl_state.users->n].uid =3D
-> -				temp_fattr.cf_uid;
-> -			acl_state.users->aces[acl_state.users->n++].perms.allow =3D
-> -				((acl_mode & 0700) >> 6) | 0004;
-> -			default_acl_state.owner.allow =3D ((acl_mode & 0700) >> 6) | 0004;
-> -			default_acl_state.users->aces[default_acl_state.users->n].uid =3D
-> -				temp_fattr.cf_uid;
-> -			default_acl_state.users->aces[default_acl_state.users->n++].perms.all=
-ow =3D
-> -				((acl_mode & 0700) >> 6) | 0004;
-> +			acl_mode &=3D 0007;
-> +			set_user_perms(&acl_state, temp_fattr.cf_uid, acl_mode,
-> +				       deny);
-> +			set_user_perms(&default_acl_state, temp_fattr.cf_uid,
-> +				       acl_mode, deny);
-> +			/* A deny ACE for another user is not about the owner */
-> +			if (deny)
-> +				acl_mode =3D (fattr->cf_mode & 0700) >> 6;
-> +			acl_state.owner.allow =3D acl_mode | 0004;
-> +			default_acl_state.owner.allow =3D acl_mode | 0004;
-
-[Severity: Medium]
-Can setting default_acl_state.owner.allow to acl_mode | 0004 here grant
-owner read permission from a deny ACE for another user?
-
-When a client sends a DACL-only security descriptor (so pownersid is NULL
-and owner_found stays false) with a deny ACE for another user on a 0000
-or 0200 directory, ORing 0004 into default_acl_state.owner.allow persists
-owner read in ACL_TYPE_DEFAULT, which notify_change() does not overwrite.
-
-With multiple named-user ACEs and no owner ACE, each later ACE also
-overwrites default_acl_state.owner.allow, so a later deny ACE clobbers an
-earlier allow ACE and a later allow ACE for a denied or duplicate user
-writes its raw unmasked bits.
-
-[ ... ]
-
-> @@ -504,6 +553,10 @@ static int parse_dacl(const struct mnt_idmap *idmap,
->  		goto out;
->  	}
->
-> +	acl_mode =3D others_found ? mode : fattr->cf_mode;
-> +	set_denied_users(&acl_state, acl_mode & 0007);
-> +	set_denied_users(&default_acl_state, acl_mode & 0007);
-> +
->  	if (owner_found) {
->  		/* The owner must be set to at least read-only. */
->  		acl_state.owner.allow =3D ((mode & 0700) >> 6) | 0004;
-
-[Severity: Medium]
-Can set_denied_users() give a denied named user more default ACL
-permissions than ACL_OTHER when others_found is false?
-
-On a 0755 directory, setting a DACL with only a named-user deny ACE such
-as Deny UserB: Write populates UserB in default_acl_state from
-fattr->cf_mode & 0007 (giving r-x), while default_acl_state.group.allow
-and default_acl_state.other.allow stay 0.
-
-set_info_sec() then installs fattr.cf_dacls as ACL_TYPE_DEFAULT, which
-notify_change() does not update, so new files and subdirectories grant
-the denied user r-x while denying group and other users.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224212332.6696=
-0-1-mike.michalo@gmail.com?part=3D1
+Merry Christmas to anyone that might be reading this!
