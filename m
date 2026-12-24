@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085131;
-	b=R82vmTaFqeFeAQA707O2I4ABQRs+pd4ZW6XduXsheeVzRJwf+86i4jVFgt87BUm7aK6s
-	 wqVRbYLTJQmZclYj4yGvd4wEbatUkeiYUISOgl334AZbRDASFuTYeuZVHLXop5FF1Bv5q
-	 3hjWkJ6ytZIpjPyDCfAfMJdmYskOYQUvIl0ShBKmnXc6MzIexl3grNC2G9tizzoFVjE3I
-	 0L11l/BaFn98TLeCWzEm6R9mtQDeZbg+1X+CgPqEggXRcYQ2C/yBGXP810aDMsOfpRDpw
-	 U2eqmYoii8eEiSTUzCFyPxFZElp/eeDO/PzyseCMl3QZ45jf43Hpu1Mf0r/jNUs/YQQ==
+	t=1798085211;
+	b=2ymXuvs4EjRFwZ47q5m9fc4HVFfLXCiGvxYulKzij4bpIi2t8B5y7Ku99YZ+iAZV+iHc
+	 0Xtu2ovTI6jcrXKc0pBQpF8LtQhjP78DicgVsvY0V+juUd2kCoQa121IJMFYd9RIZS30P
+	 4wE8wLscwgeD9VAgJhb3z5SSPAByuo259rCeBYLxF6RdUXRDm0bmcK7tjNoFA51lewP4e
+	 yotqP97Y9eEUNP0QeEugMbJgfP+cCea6Gvfa+cPKEbitSUfoyRDf/zaesPv7ChX4B6wml
+	 B53ChM1yXBHx5Wm7RCwHIft5gNOCatj0n8q/KiUzZPMvkCZV9H0/xOPoPhMGNMcb86A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085131;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=x+pVF6WSFhVCZyDU9jpFBeNNGTG3ioNZ5Z4RKqAaTI0=;
-	b=T3MCXJFTF6KbaGdEiBSda7c/mQ7rNhdS+OjTG0lCsomGVm//ioXv+uegaDeroZpCsjBZ
-	 ETqVT3WougyErMUCWu1ofzabPWmqck/8CuzjqZ1l68UVm3W8KaIdULf6mA2jN9UZOiwVg
-	 6QhRjB+H6WyjT+xBsDdYU+2jjzn05uhqUHm/wT7XY0WL3tX/GE/VUN4JZZQ3YIoOprohT
-	 dqmwWvIRfzdGdoOkv+wYsdgNAvLestaLjsUZmJ61nDApMTy8AqSuWWJFO60hm8mZCuDH7
-	 svu3sliuI+CQXFQI9th9Gpnk/OlerDHLzO9tqs1u1EO4MFyBPB/Z5+o1Fw9GjRKfHdA==
+	bh=KdkPtXoE9oarnK21JWM8FO+LKXUQW7O/swOK6V8crXc=;
+	b=aCzpRijLzETC2myxXDJVNmBVjY2g5xmJFSphdvuzSkY/Mdkw944JZpMZTCs6xFQj091i
+	 0qpk975ijuAOizLMFAtxGlESCupsohqpPZp1cNc16hID1P4kFYFXxyBHREcEpKFQG3sKD
+	 J+aoFo03tY2k/NqO/LIGv4oT23clPPIFp9HSqhOWTnp2ss4EjxFyCUwib6soCxLVxQ18L
+	 U3LYQhPUKp5UUK6cwkYRQkL1duAA97r45Ril9xAFb1CziN9MG+JprIlsKb69cCcDRKbAc
+	 Y9YCgwKGFQ0zPXbmOMuci3AU16hfH8lr86S3UD509nZ+H1E7V6JKfB2k/5Zqh3z6QYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODHYK4SS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMwtY4Li;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1C3606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 04:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC05606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 04:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODHYK4SS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55651F000D9;
-	Thu, 24 Dec 2026 04:05:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMwtY4Li
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40BC1F000D9;
+	Thu, 24 Dec 2026 04:06:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798085130;
-	bh=x+pVF6WSFhVCZyDU9jpFBeNNGTG3ioNZ5Z4RKqAaTI0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ODHYK4SS5j20vZsWA637sgW0LwP68e0jZ2yRrtT6gEwgTk2quCGpfvJJvFmZ5lEEb
-	 1vuGJU7s7WH+qUa52H2i8aUFcDbmkayarn9CtJ+m0DqYTcsXVfLZSQ1/MeD0/yxRPs
-	 zMwwpQKL6jvFXVaSBzcil8SK/uCpyBoug2IUeR3wclRpzi+3iHQZlcQVfK4VYww8PU
-	 46Srd+Ivn4fMVhDwDusIEyx82hARGYlhIn0J/agnmzQ0FbrzvszPb2XBcFytH1wpX8
-	 EKjNkXAJMxswYS4MBStSINsZMpDlhQVPjtKW2dpe+ysKONm8E3c/r73dFCPXi/rVZy
-	 WEJa1TfApucyw==
-Message-ID: <sashiko-outbox-286840@kernel.org>
+	s=k20260515; t=1798085210;
+	bh=KdkPtXoE9oarnK21JWM8FO+LKXUQW7O/swOK6V8crXc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cMwtY4LiaE5Yeb1c+OWG+AdBSKDCHd/TFMTGOrxZG/z2kx+cwHlDSUkww2mprGenu
+	 U8ZZ6/M4U39nRVmWTIox6GkNo/czmfWZmOoqvPu8eFx14LYXGhE/moVyO0uI5F7NBT
+	 dYmT1+3PSxKly16dPyxTTpS/k47/uy5bTUhz/ANyiBG6FKrkpfnuE/WLq1cgyrq5OO
+	 BSW9HREX7fTPiDF+CoqKRorZM72J0j8WdrlZiLvx+j1h2TZuHBHbr9ZwonEVCHSP2t
+	 QmD6kugDCARVs2EJLP6+EGudDXZrh0Phtj6z6Rimf1UMR/ifcvEGzV595JSo+Y3X9Y
+	 Cdv3UkJne7f9w==
+Message-ID: <sashiko-outbox-286842@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] cifs: reject large encrypted READ response for sync
- mids
+Subject: Re: [PATCH v2] ksmbd: allow overlapping shared locks in a single
+ SMB2_LOCK request
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261224034642.98437-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224034642.98437-1-zhuruofan.zrf@alibaba-inc.com>
+To: "Zong Cao" <zong.carry@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261224035312.190122-1-zong.carry@gmail.com>
+References: <CAKYAXd8AR878RTAw9QAuzpU97XVKmmNkHTkP7w+oxC7hiTsZ2A@mail.gmail.com>
+ <20261224035312.190122-1-zong.carry@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,150 +61,236 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:05:30 +0000
+Date: Thu, 24 Dec 2026 04:06:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] cifs: receive_encrypted_read() double-dequeues and strands
-  async READ mids
-- [Medium] cifs: sync READ completion race between decrypt offload and
-  demux lookups
-- [Low] cifs: duplicate sync READ rejection logic in smb2ops.c
+- [High] ksmbd: missing locks_release_private() in
+  ksmbd_file_lock_release_range()
+- [High] ksmbd: race between ksmbd_file_lock_release_range() and
+  smb2_lock()
+- [High] ksmbd: global file_locks_unlock_mutex stalls unlocks
+  server-wide
+- [High] ksmbd: quadratic fp->lock_list rescan in
+  ksmbd_file_lock_next_segment()
+- [Medium] ksmbd: partial VFS unlock desyncs state in
+  ksmbd_file_lock_unlock()
+- [Medium] ksmbd: O(N) insertion under file_locks_lock in
+  ksmbd_file_lock_list_add()
 --
 
-commit b78ec9c167c10608c983063eee24baddb1100473
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+commit 66c4fac5fa9eeb23458c643f2c5b20d96e13a484
+Author: Zong Cao <zong.carry@gmail.com>
 
-cifs: reject large encrypted READ response for sync mids
+ksmbd: allow overlapping shared locks in a single SMB2_LOCK request
 
-This commit rejects large encrypted SMB2_READ responses that match
-synchronous mids in smb2_decrypt_offload() and receive_encrypted_read(),
-marking them malformed instead of passing them to handle_read_data().
-
-> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-> index 54f6d5433653f..027a2fb1f6dc6 100644
-> --- a/fs/smb/client/smb2ops.c
-> +++ b/fs/smb/client/smb2ops.c
-> @@ -5389,6 +5389,22 @@ static void smb2_decrypt_offload(struct work_struc=
-t *work)
->  	if (mid =3D=3D NULL) {
->  		cifs_dbg(FYI, "mid not found\n");
->  		smb2_add_credits_from_hdr(dw->buf, dw->server);
-> +	} else if (!mid->receive &&
-> +		   ((struct smb2_hdr *)dw->buf)->Command =3D=3D SMB2_READ) {
-> +		cifs_dbg(VFS,
-> +			 "Unexpected large encrypted read for sync mid %llu\n",
-> +			mid->mid);
-> +		mid->credits_received =3D
-> +			smb2_get_credits_from_hdr(dw->buf, dw->server);
-> +#ifdef CONFIG_CIFS_STATS2
-> +		mid->when_received =3D jiffies;
-> +#endif
-> +		spin_lock(&dw->server->mid_queue_lock);
-> +		mid->mid_state =3D MID_RESPONSE_MALFORMED;
-> +		spin_unlock(&dw->server->mid_queue_lock);
-> +		mid_execute_callback(dw->server, mid);
-> +		cifs_wake_up_task(dw->server, mid);
-> +		release_mid(dw->server, mid);
->  	} else {
-
-[Severity: Medium]
-Can smb2_decrypt_offload() still race with cifs_demultiplex_thread() on a
-synchronous SMB2_READ mid?
-
-If a malicious server sends a large encrypted SMB2_READ (offloaded to
-decrypt_wq when server->min_offload > 0 and server->in_flight > 1) followed
-by a standard-sized response with the same MessageId,
-receive_encrypted_standard() (and cifs_demultiplex_thread() via find_mid)
-looks up the mid with non-dequeuing smb2_find_mid(), leaving it on
-pending_mid_q for smb2_decrypt_offload() to claim concurrently:
-
-cifs_demultiplex_thread           decrypt_wq
-receive_encrypted_read()
-  queue_work(decrypt_wq, ...)
-receive_encrypted_standard()
-  mid =3D smb2_find_mid()
-                                  smb2_decrypt_offload()
-                                    mid =3D smb2_find_dequeue_mid()
-                                    mid->credits_received =3D ...
-                                    mid->mid_state =3D MID_RESPONSE_MALFORM=
-ED
-                                    mid_execute_callback()
-                                    cifs_wake_up_task()
-handle_mid()
-  mid->credits_received =3D ...     <-- data race
-  mid->resp_buf =3D buf
-  dequeue_mid()                   <-- overwrites mid_state, warns
-
-This causes data races on mid->credits_received, mid->when_received,
-mid->resp_buf, and mid->mid_state, triggers pr_warn_once("trying to dequeue
-a deleted mid\n"), and can corrupt credit accounting, overwrite
-MID_RESPONSE_MALFORMED with MID_RESPONSE_RECEIVED, or leak mid->resp_buf.
+This commit relaxes the per-request lock conflict check in smb2_lock() so
+overlapping shared locks in one SMB2_LOCK request are allowed, and adds
+ksmbd_file_lock_release_range() with a sorted fp->lock_list so unlocks and
+rollbacks only release or downgrade VFS sub-ranges not covered by remaining
+locks on the open.
 
 [ ... ]
 
-> @@ -5517,11 +5533,33 @@ receive_encrypted_read(struct TCP_Server_Info *se=
-rver, struct mid_q_entry **mid,
->  	if (rc)
->  		goto free_pages;
+> diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+> index 72ef420de8e8d..10bb79ebd5ec5 100644
+> --- a/fs/smb/server/vfs_cache.c
+> +++ b/fs/smb/server/vfs_cache.c
+> @@ -771,6 +771,21 @@ bool ksmbd_file_lock_conflict(struct ksmbd_lock *loc=
+k)
+>  	return conflict;
+>  }
 > =20
-> -	*mid =3D smb2_find_mid(server, buf);
-> +	if (((struct smb2_hdr *)buf)->Command =3D=3D SMB2_READ)
-> +		*mid =3D smb2_find_dequeue_mid(server, buf);
-> +	else
-> +		*mid =3D smb2_find_mid(server, buf);
+> +/* Caller must hold file_locks_lock.  Keep fp->lock_list sorted by start=
+. */
+> +static void ksmbd_file_lock_list_add(struct ksmbd_file *fp,
+> +				     struct ksmbd_lock *lock)
+> +{
+> +	struct ksmbd_lock *cmp;
+> +
+> +	list_for_each_entry_reverse(cmp, &fp->lock_list, flist) {
+> +		if (cmp->start <=3D lock->start) {
+> +			list_add(&lock->flist, &cmp->flist);
+> +			return;
+> +		}
+> +	}
+> +	list_add(&lock->flist, &fp->lock_list);
+> +}
+
+[Severity: Medium]
+Can this O(N) reverse scan under the global file_locks_lock spinlock cause
+a scaling regression for non-ascending lock workloads?
+
+Replacing O(1) list_add_tail() with a linear walk turns descending or
+random-offset insertions of N locks into O(N^2) work under file_locks_lock,
+including for blocking non-virtual locks that skip ksmbd_file_lock_check().
+In ksmbd_file_lock_add(), a single spin_lock(&file_locks_lock) hold inserts
+up to 64 locks from a batch, extending global spinlock hold times and
+stalling lock operations and close cleanup on unrelated opens.
+
+[ ... ]
+
+> +/*
+> + * Serialize VFS range updates across concurrent unlocks so an F_RDLCK
+> + * downgrade cannot run after another unlock has already released the ra=
+nge.
+> + */
+> +static DEFINE_MUTEX(file_locks_unlock_mutex);
 
 [Severity: High]
-Does calling smb2_find_dequeue_mid() for all SMB2_READ responses
-double-dequeue and strand async READ mids?
+Does this global mutex stall SMB2 unlocks and rollbacks across all
+unrelated opens, shares, and clients?
 
-Async READ mids (where (*mid)->receive is set) are removed from
-server->pending_mid_q with mid->deleted_from_q =3D true here, then fall into
-the else branch and call handle_read_data() with is_offloaded =3D false.  On
-every normal non-offloaded large encrypted async READ, handle_read_data()
-calls dequeue_mid(), which sees mid->deleted_from_q =3D=3D true and triggers
-pr_warn_once("trying to dequeue a deleted mid\n").
+ksmbd_file_lock_release_range() holds file_locks_unlock_mutex across all
+vfs_lock_file() calls in the loop.  On a share backed by a sleeping
+f_op->lock handler (such as NFS, FUSE, or CephFS), or during a fragmented
+unlock, one remote client can block unlocks server-wide.  Since
+ksmbd_file_lock_release_range() only operates on fp->lock_list and
+fp->filp, a per-open mutex on struct ksmbd_file would avoid cross-open
+contention.
 
-When handle_read_data() returns negative (for example -1 on STATUS_PENDING
-or STATUS_NETWORK_SESSION_EXPIRED), receive_encrypted_read() does not
-re-queue *mid onto pending_mid_q or run its callback on reconnect, and
-cifs_demultiplex_thread() only drops its lookup reference via
-release_mid().  Because *mid is already off pending_mid_q, cifs_reconnect()
-misses it and later responses fail lookup, so smb2_readv_callback() never
-runs, permanently hanging the async netfs read (holding locked folios) and
-leaking the mid and its references.
+> +/*
+> + * Find the next sub-range inside [cur, end] that needs a VFS update aft=
+er a
+> + * lock has been removed from @fp.  Because fp->lock_list is sorted by s=
+tart,
+> + * this is a single forward pass under file_locks_lock.  Uncovered gaps =
+return
+> + * F_UNLCK; when @downgrade is true, ranges covered only by remaining sh=
+ared
+> + * locks return F_RDLCK so a released exclusive lock is downgraded in th=
+e VFS.
+> + */
+> +static bool ksmbd_file_lock_next_segment(struct ksmbd_file *fp, loff_t c=
+ur,
+> +					 loff_t end, bool downgrade,
+> +					 loff_t *seg_start, loff_t *seg_end,
+> +					 unsigned char *seg_type)
+> +{
+> +	struct ksmbd_lock *cmp;
+> +	loff_t gap_hi =3D end;
+> +	loff_t shared_end =3D 0;
+> +	bool has_shared =3D false;
+> +
+> +	spin_lock(&file_locks_lock);
+> +	list_for_each_entry(cmp, &fp->lock_list, flist) {
 
->  	if (*mid =3D=3D NULL) {
->  		cifs_dbg(FYI, "mid not found\n");
->  		smb2_add_credits_from_hdr(buf, server);
->  		rc =3D -1;
-> +	} else if (!(*mid)->receive &&
-> +		   ((struct smb2_hdr *)buf)->Command =3D=3D SMB2_READ) {
-> +		cifs_server_dbg(VFS,
-> +				"Unexpected large encrypted read for sync mid %llu\n",
-> +			(*mid)->mid);
-> +		(*mid)->credits_received =3D smb2_get_credits_from_hdr(buf, server);
-> +#ifdef CONFIG_CIFS_STATS2
-> +		(*mid)->when_received =3D jiffies;
-> +#endif
-> +		spin_lock(&server->mid_queue_lock);
-> +		(*mid)->mid_state =3D MID_RESPONSE_MALFORMED;
-> +		spin_unlock(&server->mid_queue_lock);
-> +		mid_execute_callback(server, *mid);
-> +		cifs_wake_up_task(server, *mid);
-> +		server->lstrp =3D jiffies;
-> +		release_mid(server, *mid);
-> +		*mid =3D NULL;
-> +		*num_mids =3D 0;
-> +		rc =3D 0;
+[Severity: High]
+Does restarting the list_for_each_entry() walk from the head of
+fp->lock_list on every segment lookup create an O(N^2) spinlock scan?
 
-[Severity: Low]
-This isn't a bug, but the synchronous SMB2_READ rejection sequence here
-duplicates the block in smb2_decrypt_offload() and already diverges in
-logging (cifs_server_dbg() vs cifs_dbg()).  Extracting a shared static
-helper taking struct TCP_Server_Info *server would avoid duplication and
-keep both paths consistent.
+ksmbd caps lock_count per PDU at 64, but fp->lock_list can accumulate an
+unbounded number of locks across requests.  Unlocking a wide range over N
+disjoint 1-byte locks calls ksmbd_file_lock_next_segment() O(N) times, each
+re-walking earlier entries under the server-wide file_locks_lock spinlock
+and starving unrelated lock operations and file closes.
+
+[ ... ]
+
+> +int ksmbd_file_lock_release_range(struct ksmbd_file *fp, struct file_loc=
+k *fl,
+> +				  bool downgrade)
+> +{
+> +	loff_t cur =3D fl->fl_start;
+> +	loff_t end =3D fl->fl_end;
+> +	loff_t seg_start, seg_end;
+> +	unsigned char seg_type;
+> +	int ret =3D 0;
+> +
+> +	mutex_lock(&file_locks_unlock_mutex);
+> +	while (ksmbd_file_lock_next_segment(fp, cur, end, downgrade,
+> +					    &seg_start, &seg_end, &seg_type)) {
+> +		fl->c.flc_type =3D seg_type;
+> +		fl->fl_start =3D seg_start;
+> +		fl->fl_end =3D seg_end;
+> +		ret =3D vfs_lock_file(fp->filp, F_SETLK, fl, NULL);
+
+[Severity: High]
+Does reusing fl across multiple vfs_lock_file() calls without calling
+locks_release_private(fl) leak filesystem lock state or corrupt lists?
+
+On CephFS, ceph_lock_message() sets fl->fl_ops =3D &ceph_fl_lock_ops and
+calls ceph_fl_copy_lock(fl, NULL) on every iteration, incrementing
+i_filelock_ref and overwriting fl->fl_u.ceph.inode with a new igrab(inode).
+Because locks_free_lock(fl) only runs once after return, an N-segment
+release leaks N - 1 inode references and i_filelock_ref counts, blocking
+inode eviction and unmount.
+
+On AFS in write flock mode, afs_do_setlk() reinitializes fl->fl_u.afs.link
+without holding vnode->lock while it is still linked on
+vnode->granted_locks from an earlier F_RDLCK downgrade, corrupting the list
+and causing a use-after-free.  Calling locks_release_private(fl) after each
+vfs_lock_file() call would clean up fl->fl_ops while preserving flc_file,
+flc_owner, flc_pid, and flc_flags.
+
+> +		if (ret)
+> +			break;
+> +		if (seg_end >=3D end)
+> +			break;
+> +		cur =3D seg_end + 1;
+> +	}
+> +	mutex_unlock(&file_locks_unlock_mutex);
+> +	return ret;
+> +}
+
+[Severity: High]
+Can ksmbd_file_lock_release_range() race with a concurrent smb2_lock()
+acquisition on the same fp and silently remove or downgrade the new VFS
+lock?
+
+file_locks_unlock_mutex only serializes against other unlocks and
+rollbacks, not against smb2_lock() acquisitions.  Meanwhile,
+ksmbd_file_lock_next_segment() drops file_locks_lock before vfs_lock_file()
+runs, and smb2_lock() acquires the VFS lock (and may sleep in
+smb_break_all_oplock()) before publishing it via ksmbd_file_lock_add().
+
+For example, with shared lock S1 [0, 100] and exclusive lock E1 [0, 100]
+held on fp:
+
+CPU0 (unlock E1 [0, 100])          CPU1 (blocking excl E2 [0, 100])
+ksmbd_file_lock_check()
+  removes E1, was_excl =3D true
+ksmbd_file_lock_release_range()
+  ksmbd_file_lock_next_segment()
+    sees S1 -> seg_type =3D F_RDLCK
+    spin_unlock(&file_locks_lock)
+                                   smb2_lock()
+                                     vfs_lock_file(F_WRLCK [0, 100])
+                                     ksmbd_file_lock_add()  /* E2 excl */
+  vfs_lock_file(F_RDLCK [0, 100])  <-- downgrades E2 in VFS
+
+E2 remains recorded as exclusive on fp->lock_list while the VFS holds
+F_RDLCK, causing check_lock_range() to reject writes even from the
+exclusive lock owner.
+
+[ ... ]
+
+> @@ -825,8 +958,11 @@ int ksmbd_file_lock_unlock(struct ksmbd_lock *lock)
+>  	if (!match)
+>  		return -ENOENT;
+> =20
+> -	if (match->vfs_locked)
+> -		ret =3D vfs_lock_file(lock->fl->c.flc_file, F_SETLK, lock->fl, NULL);
+> +	if (match->vfs_locked) {
+> +		bool is_excl =3D match->flags & SMB2_LOCKFLAG_EXCLUSIVE;
+> +
+> +		ret =3D ksmbd_file_lock_release_range(fp, lock->fl, is_excl);
+> +	}
+>  	if (ret) {
+>  		spin_lock(&file_locks_lock);
+>  		match->pending =3D false;
+
+[Severity: Medium]
+Can a mid-loop failure in ksmbd_file_lock_release_range() leave
+ksmbd_file_lock_unlock() out of sync with the VFS lock table?
+
+ksmbd_file_lock_release_range() breaks on the first failing vfs_lock_file()
+call (for example, -ENOLCK from posix_lock_inode() on allocation failure
+when splitting a lock) without rolling back earlier segments.  Clearing
+match->pending =3D false then leaves match active in file_locks and
+fp->lock_list for the full range even though the prefix was already
+unlocked or downgraded in the VFS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224034642.9843=
-7-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224035312.1901=
+22-1-zong.carry@gmail.com?part=3D1
