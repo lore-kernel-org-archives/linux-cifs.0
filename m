@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798149784;
-	b=PQlYTNo8I5H5jDT6D/HDeP9I9yil5tRN1UuuQ7IZrhTdy595mrfObwMeOaMJXzr41cAj
-	 nQu0unMxawzi6+LcZJmvYzej1FmJdfgdD599z7Jc/X9+H1Ts9mBmdhQlkiqpKzcS2GrKT
-	 VBKF1dULWwfY7j60pc5hXhRCtypvCQD6YE5XdgQFuFepWRK/IOJrqiyQKPtHNIQxH8qcf
-	 oDq+Mpxlo6w1kJ0ObMifLk9Fak6HPevaUHFLnPo+gpcpfUdofxKx/hY3dP9cmphIRjw0+
-	 xqnAWePkXPv9l3w7FtRjCN8QcKcrXTYIRZ6pDT9egWbVY0JiH1wDvEmQN1Z8rdNxwtg==
+	t=1798151956;
+	b=ifNxBK/brC0PB9EqkjY09xQSrsoDBygbVK81jL9CNxIh6X6VDhfxp6PFR/3r2CEINbNY
+	 EE8HQHdE1kXr4epk3hGU8JPUm/6ezgvU1IkTLQT4+tYJYEWzTYb+iJ1GXtUPrOXZzZ/qf
+	 EkzysdPVl/WFRWWdnDedVmfMclAIt5qR77tLHjy4wfoh5lmGUJHtRnILmg5zzEombnPOi
+	 fSPp+XhTGBwUAQsyAubyVKZq9zJ1cMW6S8NCzw3zUsZCJi1nwR2vbBeWanr1F/cI9CEYO
+	 oirfTCzt4LGmBM2rNcgDRhPbdKGrA5U2DUsL5HcskrSzdD9XJSJ1U1i3hzl8FCu3Dzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798149784;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Content-Type:Mime-Version:Subject:In-Reply-To:
-	 Date:Cc:Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
-	b=anCfczkTRLdOdbzEcl0uEKrG9F/4ldgnDt8aEZ3HssfPCjz1t7Juq3+sma7nuGy2h3I5
-	 H9ZCK4t57DOxE4Zl3O/j09tQdE/6wXh3Zt2orQ84RxZMYwRl5v2hcEGmsbRvB/8vVv14D
-	 niCb1yWFMuiE1iISvfs74bAAXAXZaSx181VabGPl8XXjZDp8zkBTnZEgHK/ZrwDWSbnwo
-	 +kZqNUDCLX9Mi5iBQjUruS6Q3Q9jd7ebW+HuuRLiglU/e1QowGUr+ls38r3TcKxUAUULk
-	 6gTdFni+gGCpuzop+njK1yz0p0iQGUHqvAVbGLMW0PDJDS20ZFfqStUIvxmONEo4QEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151956;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mYVY+LuzERYUIV23ZQ6jLW7+ySKdwGS1ljshY4+FC0g=;
+	b=vBiJSAewD2ELSS0vVfBKtmsdP3MRcVf3I/HLu0uMRNtZ5j+8hpwpQ5viVPjR8+IRGFcJ
+	 3P6smnJcS8RfWG7FLMM7H/uQltr1LygP0LFtAz6eAiCRoFVL8vThMEcu83pNzqPUq6z+M
+	 NCj+ny6Z3D5Rpq/5bnyhK2Chjx54Ikx0zK9KgclPbyRwqjau5O5O/5tMDmytmUswP20xF
+	 1pA535Pi6l4f6nKaxiHa8Y+aBo4vFCXd3dia5beb4w1RlX1E3N0kf7uHRPSei9jNqAy1Y
+	 uxrHniLvU7oA7QRYL3Bg0JAoYjySdmRxNxutgfSlDda+RdUlzT0Mzo/mwrKMrk9QmKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0hXhpSs;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LbaPA1yc;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC3F606A31F
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 22:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC3F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1557606A31A;
+	Thu, 24 Dec 2026 22:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1557606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0hXhpSs
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so23346055e9.0
-        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 14:03:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798149783; x=1798754583; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
-        b=S0hXhpSs/SomJWkh5gz2MnyuJq59CjoVmcUcVwRdwoKu9Gg6Iey3TuwoovCWtpAnjt
-         pRVjpFuNQtfyAz3V1B7n2FVKpKHigBGzjan17xXlQfIPzP6LfrO5UBOv66r3JJaQwN5L
-         vz7MJQlqVnsnE+MLsuDdrPvF9kMk2r5Q/ncDclmmjOafnJml51z7UfUtq2ZP5yY4JW8I
-         3t32s/YdVLH1Gu34Z5Ii5kMOpGIeJKclBontORqZ/tyiiMbSPfPQkHAD8l/gsgoZTZUk
-         UkIUbLDnzNIzoWTAorGtadTbxqKmAns3XUO90lI9IwQQ6GsA7wHMizETreZ6hzfS9RhV
-         zaOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798149783; x=1798754583;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5icSUmAgMhu3BkCzNjFGBtmokz27LGwjqksBYDqK7Yg=;
-        b=nSUJ1LvR5kIMxEFrH5J+zK0Ox755MBym05EokhV+kOBxHEayJtM2lsCrigsfLZyaXk
-         5pVkRVefLMwGACTg3U5N7CIw6N6Z85550uJ444tKRIlzpkQ37hgLY+bOALLPqEqMHAUa
-         4mlKHjZfSloytpXIc5FytfuSnbser0NGAeHhLf5qiejB8BrxM5O2Y8zHlrOX0BI4xU2n
-         MPuZQnYRqkFE7UGzb99Vkstb4lziICxySXUuZ7FOWmaZBaHmJfdm3XSYQU8XE68MuYO8
-         c+6AJ14Ob1r9mTgG67o6AoBM7xWHsXxPPlfJJ8lBDslSoMmo3QFeloesDUvuIQDNgxnq
-         Dhcw==
-X-Gm-Message-State: AB4q+uH1VqtRunmbPsVaWUAfMpal2QahX0Asx+8Qqd5yqJIPW5XnagkY
-	wh1sIG/z9GR29OxBdBlnWXJuLD7IrWnPzTL1daw7vpkb2AIq76o2DWtRLqFryk7qFmw=
-X-Gm-Gg: AZFdTZdLpMhuO1M1zFigT/hV0TJCevcYbCJquGR7HOVYCm7Dz0tYKk4IUhAxoPId73S
-	++YikV89YCtetzI7UBQwYRxcVe1s2rsBDEtmjBrfMi81eu0FmyUpmrvJ6XalVcAfodJ7wmrIuVu
-	i2sgt7jxYd2bT9mckkiZNJuAEC/4VMW58aiDvtSpDX0ScByol8UujqJzgaApp/zI2J7lfLYG1OF
-	ZY9OGQU9K0cce2xCg/oJtHkdm8PDqiU9ZBmx1UL8JW5RExwRgwRUx3NnKvHZT9blFQLsr6Fj6Wl
-	QEXcXGh5ZFscsw5k8i6u/rZHr5Fk1AT2hK8Oq08Bhmzr+5HAZLXB9kJg6KoRkU6f0Sh6ktraM0I
-	xdg/YjS6nDfQmt0t9YNCmKzOIz0N3Jo1rUodyPrZB+nwlfwi+HtDm+I12omqHwr5ETLywesYvry
-	3fxNQ2Taw4QUHoR2LI3/xUCSVVrv+eJsJxR9PIA9bSdV2pryK4Eu/dKWOjpYIGc811YhCUkbKoS
-	Dm0DF8CIwxJlMCkxBdh7R0pbk9iuJ2KwSMGckGaySydIZHv4ojdS1EJBWgA6Erfdow6kX5IrKzN
-	Mh5/MQuvxvilplf2wSzweGHpw6qZdr+fCGq0gJAAJK/P/14T0KB8yM4RslmOgIu0eOvD+DALrgw
-	8G3hkRpoKfQva01taQ3HPXIttcGCd0XdJNIWuyn4d
-X-Received: by 2002:a5d:59c4:0:b0:4f1:5180:5a04 with SMTP id ffacd0b85a97d-4f151805abdmr4572498f8f.24.1798149782730;
-        Thu, 24 Dec 2026 14:03:02 -0800 (PST)
-Received: from smtpclient.apple ([2a02:587:9813:6900:7410:d523:29f4:53a5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea1423fsm14273528f8f.0.2026.12.24.14.03.01
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 24 Dec 2026 14:03:02 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-X-Google-Original-From: Michail Andreas Michalopoulos <Mike.michalo@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LbaPA1yc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=mYVY+LuzERYUIV23ZQ6jLW7+ySKdwGS1ljshY4+FC0g=; b=LbaPA1ycaUcV3AwSVhSrb2EGg4
+	tcEGKZ427bHX3WD65xVDuDO9eTs3Fx7LhCJf6FS166FDID/nu+08pK9E825Wi3OWCcgUkMMOwfDXM
+	HV5BL4yT2oqBoXiWehvkv1DbNfowZCtKYLQge9Do+2xYrFdiOhdF73WXLE9QsHQM5GTNkKKIATv8v
+	uLrxPeKml3mf3Uc0TzOEYZoMoTESGwKaIAONpb30smGq4GgXAtmd3G5nWiAJPoS7+KZINy7/hMesl
+	7snIJBqsBU3j1pUEGRCvD3aL4mT+Dde1chHmH2soGDPwIdiqZSjQoiM1XaM6f1CvM/qiJvorpHec/
+	UlH8wpshmZl350Ra41gSDDwSWZQ/HTlSSsUFuhUydY0/V0d8GcZU8PYK93PH2/AqIdlG7Ia8j8Mpp
+	AIdGgf0taC0bB1xm8DDlx/iR3cu7qXVc8i0QtezxxwMj5elOGm3d0zRXU77UV/3VSzA5PvatWoGFx
+	B0WDpsoU+mCn1Ga/tGQBYpnF;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xgrSk-000000025Tx-2AJG;
+	Thu, 24 Dec 2026 22:39:06 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	OpenSec Intelligence <security@opensec.in>,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Namjae Jeon <linkinjeon@samba.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without MRs
+Date: Thu, 24 Dec 2026 23:38:57 +0100
+Message-ID: <20261224223857.3216903-1-metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -91,22 +71,97 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [PATCH] ksmbd: do not grant access for a deny ACE
-In-Reply-To: <sashiko-outbox-287706@kernel.org>
-Date: Fri, 25 Dec 2026 00:02:50 +0200
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+smbdirect_accept_init_params() sizes sc->rw_io.credits.max via
+rdma_rw_mr_factor(), which assumes the MR based rdma_rw path whenever
+rdma_rw_can_use_mr() is true, which is always the case for iWarp, and
+otherwise divides by max_sge_rd. But RDMA WRITEs never use MRs, and on
+devices without MRs both directions use rdma_rw_init_map_wrs_bvec() if
+the IOVA based bvec path isn't available (e.g. rxe or siw, which use
+virtual DMA). That needs one WR per qp->max_write_sge pages, which is
+cap.max_send_sge (SMBDIRECT_SEND_IO_MAX_SGE, 6) from ib_create_qp().
+
+credits.max is also max_rdma_ctxs, which sizes the send queue in
+smbdirect_connection_create_qp(). With rxe and the default
+max_read_write_size of 8 MiB, a single transfer needs 342 WRs, but only
+65 were reserved, so an SMB2 READ or WRITE of the client can overfill
+the send queue, also together with the SENDs the client keeps queued.
+ib_post_send() then fails after the first WRs of the chain were
+accepted, and the error paths free the data buffer of the request or
+the messages of a send batch while the accepted WRs still use them.
+
+With siw (max_fast_reg_page_list_len=256, max_read_write_size=1M)
+credits.max was 1 + 1 = 2, but an RDMA WRITE of ~33 pages needed
+DIV_ROUND_UP(33, 6) = 6 WRs, so the transfer failed with
+"credits:6 > max:2".
+
+Use the maximum of rdma_rw_mr_factor() and
+DIV_ROUND_UP(maxpages, SMBDIRECT_SEND_IO_MAX_SGE). As credits.max is
+also used as max_rdma_ctxs, this makes the QP's send queue and the
+rdma_rw MR pool bigger, also for devices which would use MRs or the
+IOVA path, but smbdirect_connection_create_qp() already checks that
+the device supports the resulting size.
+
+Before commit 0bd73ae09ba1 ("smb: server: allocate enough space for RW
+WRs and ib_drain_qp()") the WRs per credit were calculated from the
+number of SGEs per WR.
+
+Reported-by: OpenSec Intelligence <security@opensec.in>
+Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Namjae Jeon <linkinjeon@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-cifs@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <DE8054BE-5E1B-4FC1-89BE-D52A79BBA794@gmail.com>
-References: <20261224212332.66960-1-mike.michalo@gmail.com>
- <sashiko-outbox-287706@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+This patch was developed with the help of Claude (Anthropic), which was
+used for code analysis and writing parts of the commit message. I
+reviewed the change and take full responsibility for it.
 
-This is quite a big patch so I will work on it further and post a v2 soon. 
-Sashiko pointed out an important problem in its review. 
+Trees before v7.1 have this code in smb_direct_init_params() in
+fs/smb/server/transport_rdma.c and need a backport.
 
-Thanks!
-Michalis
+The larger max_rdma_ctxs also enlarges the rdma_rw MR pool and the send
+queue on iWarp devices (cxgb4, irdma), which
+smbdirect_connection_create_qp() checks against the device limits.
+---
+ fs/smb/smbdirect/accept.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Merry Christmas to anyone that might be reading this!
+diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
+index d9e2fea73e38..ca640d427cfb 100644
+--- a/fs/smb/smbdirect/accept.c
++++ b/fs/smb/smbdirect/accept.c
+@@ -231,6 +231,20 @@ static int smbdirect_accept_init_params(struct smbdirect_socket *sc)
+ 		sc->rw_io.credits.max = rdma_rw_mr_factor(sc->ib.dev,
+ 							  sc->rdma.cm_id->port_num,
+ 							  maxpages);
++		/*
++		 * rdma_rw_mr_factor() assumes the MR based rdma_rw path,
++		 * which is always the case for iWarp, but only for RDMA
++		 * READs: RDMA WRITEs never use MRs. If the IOVA based bvec
++		 * path isn't available either (e.g. siw, which uses
++		 * virtual DMA), rdma_rw_ctx_init_bvec() falls back to
++		 * rdma_rw_init_map_wrs_bvec(), which needs one WR per
++		 * qp->max_write_sge pages. That gets cap.max_send_sge
++		 * (SMBDIRECT_SEND_IO_MAX_SGE) from ib_create_qp(), see
++		 * smbdirect_connection_create_qp().
++		 */
++		sc->rw_io.credits.max = max(sc->rw_io.credits.max,
++					    DIV_ROUND_UP(maxpages,
++							 SMBDIRECT_SEND_IO_MAX_SGE));
+ 		sc->rw_io.credits.num_pages = DIV_ROUND_UP(maxpages, sc->rw_io.credits.max);
+ 		/* add one extra in order to handle unaligned pages */
+ 		sc->rw_io.credits.max += 1;
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
