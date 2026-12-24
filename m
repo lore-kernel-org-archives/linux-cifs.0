@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075459;
-	b=Uyfi74GqskrIMxr6HDeg7S2N4yMsYnyvCzXtg/sig+7e8LUtNPzIhyXbH8Szp748sICg
-	 fRX5ATqt4hll9SZsocAvhOP7nTTr7NSl+wKWTHy06rvvFgL5iFmN0SS2FSPTM1Yl0fIPE
-	 H0gb46h+wGjyCIMaQihRzvQlmwrjlcNXqS6QPn1AD2tjYJpl6YU8CVoT1YxFkNY+fC2qw
-	 Jn2bY1QQHCc8fhB+xRU+YwAqCMMF1MDT1kdNcjkyzGekOnX5qBU5ek1Nwx9kkPFzVuf0v
-	 6x0SsjrxYG7Wf6x1VJmLTLL+tW386fNosNawdT+/w0K2DWAqyShO9wSZzsaXnDhUpGg==
+	t=1798075627;
+	b=YOT5k46NLGj323G+hC+sbXycvVkmCLPT1FaK3mguTB+rnYcAmAkeJTqFUiJ91FxDjTmO
+	 K9eoagbU07FtJWp1KqWvmvGRylOHV5/blkxMUElzbae1I2pFP7C+Nb1sVKpVfq5HfPsNr
+	 0wkDWy43Ec0kqnWodSCXoMi4PcqIDwSarLrayeDhhvgSsp//glwa5vMsPO+2Da3+uxODH
+	 8PNZ9epR1QsRyyeK2CnXdoNDSf6X4Z8ADw2+HfdqjkcSC+D1o4SHQnWAhzCWyz/lw0pPA
+	 f3a8r2VVe4AiNYAlJRtJNHrQ6beKysMtAMyt6fikNNuklj3h3RLB7aWULUAxR92u1uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075459;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=6mP7KPR7Hxggkzs8X59BUTOxGHvZaS24Xu8MdcLWqCk=;
-	b=fgQ7UG53TNpwoY/GeOIOeY19DFvRFfu84pF/9ghzw7sLbEwn/EsEz+puMUXHYtzFAZSZ
-	 hYJV/0FBKiKJ7VvSrUka8wA/+kfjatKjY2Yt1/J+8fbLfWvNnPNu7+EeFtpjafVmYNis1
-	 sNaKIDY8dPLGqbcFGCJ6XcWMJhTX/+Hg7sDUWno+pgeCUYWOHfigvjdF4FpIzgNxKweFv
-	 LopDA2dubACfjI8ECumKTl1RWe7MpL9iL6OsiE/DrGnJVQzL5HvHJgJtKj1JC1lE0ntpM
-	 J9Brhi69n+aBUrfXivjIyo41jmKtxfDaaAa40KysW0MsYKPQX6uGuQrz9z/9mapWv1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075627;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AQHGcrc0ItHLw1OIgxZHI79WOl92IqZyXpyN6s6r7f4=;
+	b=HBPRd9VGxxrJJurEV4Oc77fDlwlEF2IsXcO+0tpRvMmKsgzGDxh/oaOA/xzGwVrIc/oh
+	 lz/Hl2KvQMwxfS2PDPcwG2BOhLgX95PBWbzNeLr/nqes01gsSL5yR9treqmmuoW4QgjtI
+	 1N42DDl9vOXcP3NdCg5r8IObkwzSxjMGVZUDvfbjBbIw2+eh/emVOaT7Xf7mafpjTgKxS
+	 XDPbaBhSz37t+wdkVkPqGepfh6WTyoG4rsIM9CVRzsCG7+F5qeFdWPsRq4Hd/UjnW3utJ
+	 DXaaI3OuM7/mT7T8xMUkShiX0osluF/JF3SzmEny8id8tPXefEa+Yo699V3i8iSBv8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy4B9oH3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heWTN4m3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F959606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 01:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469E0606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 01:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy4B9oH3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896A01F000DC
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 01:24:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=heWTN4m3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BEA1F000D9;
+	Thu, 24 Dec 2026 01:27:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798075458;
-	bh=6mP7KPR7Hxggkzs8X59BUTOxGHvZaS24Xu8MdcLWqCk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dy4B9oH3GLuq8E2DWYmKb9g3ckP1CE6ApHqzwdpvVF1jw9vLUW8XXOHG6WU0uqt1V
-	 iofhBTTXePYIVPExHYBKYZL4657SBHvZTUU3P1MAB+VuY0uix1frBCsDxICAkf5ws2
-	 0GStcic5Bp++MjpPiQAlhTUDFMPX6dLed1f7WSjECc972OHvpz4H9qkePfEDjtEXI0
-	 X8FQlXjgNQ0UveEFWWHa3zWpIbbA+1/+q9bUfT85cCto7kabvPzrDHArL/mldC0Kbt
-	 7i8bduw2l5UJxMIEciv0YlPimkh3MdbcK7Nu+c0kR6BK9R4RMwv4Xx+xywOE0m0sVl
-	 OjEguKMvr6fYw==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5235be7be9so302039366b.2
-        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 17:24:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGTHA+0TqUqpJbv3FprWQuTqRNRTR3IOUwvP58gW2iKN0kEOYtyVF0XYcHA7gnIr0n++oUw455rgpIM@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjfdfDTAiylRwpQTnN3HtZ5U9z93gI9F67INcfGrxVTtV41hCs
-	2pCdF5ddm/Mh3cUWG9fcz1RKhHUE8pYTmCZ+9gGtwjTwdNv9PU0noP3IHrE4s7z7M5PS6M/jbdz
-	dtQLUH3Q2g6ddcBYftOig3HAeZpFvB7Q=
-X-Received: by 2002:a17:907:9614:b0:c54:e209:58bd with SMTP id
- a640c23a62f3a-c59ea963c94mr542955866b.48.1798075457190; Wed, 23 Dec 2026
- 17:24:17 -0800 (PST)
+	s=k20260515; t=1798075626;
+	bh=AQHGcrc0ItHLw1OIgxZHI79WOl92IqZyXpyN6s6r7f4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=heWTN4m3oZPaCIU5VNGYJLLdETeV7PRL4GYYGQepXLLdC4v7Vqj2l7FT1UbUTnlZp
+	 KVFmY6G8pepYFLbvQbC2DL0xQloL/C9mIur6Hz8H29GytgyTyOebfnqiu7QXL3HkT3
+	 GdlAfYYVnKOlg8Wzzq5VG0C371k7MpKnJ86WhCe1PWVa7Sd8HWFOExvR9KLjxaOFv3
+	 TRcr82qEoHs0FmrHf8JOCoazh1vHfg7+tGaT/kKEygpZnjTTGiFoKIFcvmsHI+Gy30
+	 DX/JWF1lcGCKjnFAYdGo2qjBs1tItkqAbVa0/ABRYh7vE2FzNT5qsM4XCtu5kgrKSr
+	 BC61d6A1mt0IA==
+Message-ID: <sashiko-outbox-286704@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks
+ per open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yonghun Shin" <choam2426@78researchlab.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261224011903.712-1-choam2426@78researchlab.com>
+References: <20261224011903.712-1-choam2426@78researchlab.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,41 +60,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223161444.2826706-1-zong.carry@gmail.com>
-In-Reply-To: <20261223161444.2826706-1-zong.carry@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 24 Dec 2026 10:24:04 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8AR878RTAw9QAuzpU97XVKmmNkHTkP7w+oxC7hiTsZ2A@mail.gmail.com>
-X-Gm-Features: Aa3M54raoQOPsocghDt5rDBTZ0tM-3lp2D3e6j0LblmUfDmbySoUPwT_0Z_rncY
-Message-ID: <CAKYAXd8AR878RTAw9QAuzpU97XVKmmNkHTkP7w+oxC7hiTsZ2A@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: allow overlapping shared locks in a single
- SMB2_LOCK request
-To: Zong Cao <zong.carry@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 24 Dec 2026 01:27:06 +0000
 
-> @@ -11449,7 +11449,9 @@ int smb2_lock(struct ksmbd_work *work)
->                         if (cmp_lock->start <= lock_start &&
->                             cmp_lock->end >= lock_end) {
->                                 if (cmp_lock->fl->c.flc_type != F_UNLCK &&
-> -                                   flock->c.flc_type != F_UNLCK) {
-> +                                   flock->c.flc_type != F_UNLCK &&
-> +                                   (cmp_lock->fl->c.flc_type == F_WRLCK ||
-> +                                    flock->c.flc_type == F_WRLCK)) {
-The VFS merges overlapping POSIX read locks held by the same owner,
-while ksmbd tracks each lock separately. With two identical shared
-locks, the first UNLOCK removes one ksmbd entry and releases the
-merged VFS lock, leaving the other ksmbd entry ineffective. This can
-already happen across separate requests, and this patch also allows it
-within one request. Could v2 patch account for the remaining shared
-lock before releasing the VFS lock?
+> Commit bfefe7354319 ("ksmbd: apply byte-range lock checks per open")
+> made SMB2 READ and WRITE check byte-range locks unless the file itself
+> was opened with an SMB3.1.1 POSIX create context. The other callers of
+> check_lock_range() were left as they were: truncate (end-of-file and
+> allocation information), FSCTL_SET_ZERO_DATA, FSCTL_FILE_LEVEL_TRIM and
+> FSCTL_SRV_COPYCHUNK(_WRITE) still skip the check whenever the tree
+> connection has POSIX extensions enabled.
+>=20
+> The tree flag only says that the client negotiated the POSIX extensions.
+> On such a tree an ordinary open from one client can still truncate,
+> zero, trim or copychunk-overwrite a range that another client holds an
+> exclusive byte-range lock on, and a copychunk can read from a locked
+> source range. A WRITE of the same range through the same handle is
+> correctly refused with STATUS_FILE_LOCK_CONFLICT.
+>=20
+> [ ... ]
+> Fixes: a72692c5bcab ("ksmbd: support file level trim")
+> Cc: stable@vger.kernel.org # 6.18.x: bfefe7354319: ksmbd: apply byte-rang=
+e lock checks per open
+> Cc: stable@vger.kernel.org # 6.18.x
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 
->                                         pr_err("conflict two locks in one request\n");
->                                         err = -EINVAL;
->                                         locks_free_lock(flock);
->
-> base-commit: 14be9d75aaada119c6bf73595816040417a742dc
-> --
-> 2.49.0
->
+Sashiko has reviewed this patch and found no issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224011903.712-=
+1-choam2426@78researchlab.com?part=3D1
