@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798049392;
-	b=ZYGTO9cwKW+Gx0sL9/xG+Y6nUrRePcHKzh86rmPiny8YPgHOeAvGhxRyr0Dd2g6rxm2f
-	 vK292FgeHGygp82Nx1eXZv9aEahnroOH9V0vpSZK6suEEtSRm0h/Q3aHJBlGfhOfkze4D
-	 A+GV9EzIunTynWy86ohU1HCx5jW7TBr26+WgYwMMnAUu27h5+D3GH0HEP2BZHfBOoLdqa
-	 LOZrk8hrT1jSBOAfTqtCbNmRjo3BsS0jq5mb3tAN52kCuzb5QGF868S3ZQf8qG0Yq1btL
-	 nnhY0Ov4qQj9PzNvk+g+64XWigh+cNdqeo1xX0HTHyFyl6/CJHx/S/9dSSiyKB/wMDQ==
+	t=1798073950;
+	b=HP0g58hPokxrZK47FZN4aLBBjp4GtuJJsoq6liU/Y/1uj/ah1QAjj7ZLPHY29efL/Bcs
+	 gQHOMOcr3N1HHdfaZtI0M/DUCrCma56QGkQfwwZFP/ZITQqY6yi43iRqgbAvkgEixBjy5
+	 3L64a2iPkfgYJ7dbA3/G07LYwaxfuHN4OqQo3i2u12cx4r909f8obhqoNOkbeVTjrToo/
+	 OR9FH+m5o1SisExA3zYY3FKuNGl1qOBc8KX9rcHSTXimA/6nCnQBDraX2zBr88gteCQM4
+	 J136sjl62lVJJtsTKOZgzRY7oz8A0TezrPv9Vmuek3D0rtlmeRSROWg23jyj1nIuw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=n/HBLuAuS55OxhTIc5Ke1RM21rVQo51RNRj8oDhdL/8=;
-	b=R0fGpVKBmzzMM+kRtla+330Cxy+IiT9lVXh6gBDxT/EGtdQsLzbEUu0g1d/M+lrfTjRU
-	 /F6HRHaj1qPEe2ENu3SzENGo69UQhDYFMvyAEmwW8m+Hp244HUR5AR8qM25Z/0F9srNOr
-	 4QCZ+cn5e2qz9GZayxEm3Q2+P47XhitCbBHSNmImThcytZ9isI9P9S3uRN92VJ+nA/Bd5
-	 qKT2X4f2irZGOey90m1y9+MhSgi4z/pvX9zidgDMauuD85hrTied//GtWi0EeazpGdrfY
-	 sFpnP8gU4rgCa8E41sPV1S4xavEX0fUIDg1MvtBYA0jXjD74u8ij+AdzIWQV34KxLEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073950;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=p9OfXAqk3U/cMdBjmbb2pG11I4jdeCEPQB0QNp4uK/Y=;
+	b=kxuT7hhItKQ5NcOaJDGWtdDd0GqR9KFxPmNBBZ+S8xojNF0UZuIi5+zhoIw2hsJEf85u
+	 kMYL07xlKL1IRceEcF7uRM7T9g1tZFNFUTrd+8HfEsqIUZuVYsnkntsykkPU+21n7EO6x
+	 s/GWoLVU4hF9T6D/I9isWXOA4xfLI1ND/pvvETEesIg6dyq4ICfe1ikaEzq+ayBJvn7GG
+	 JU8zBUnpqnlVb245wabGel8zui2FDyi2AsZRADc24gFWTRgb0RHihQ+ZHcsROjeWPWjIt
+	 vv5BCjp1UCPCR1SLstaCeUagNxXv+5xQlQsU2ugOYIqLHl6AL92Eq336BR5OUTn4NYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+bbMZlV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QfV/An1c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFF5606A333
-	for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 18:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CB4606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 00:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+bbMZlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5931F000D9;
-	Wed, 23 Dec 2026 18:09:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfV/An1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF611F000DD
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 00:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049392;
-	bh=n/HBLuAuS55OxhTIc5Ke1RM21rVQo51RNRj8oDhdL/8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=d+bbMZlVuCuDSonDRzTfcZlJQTNeqsZGKVj3zzkSuUbIlC/3job97jQucWJQAHWkx
-	 aW2IpMTDZdr3zFCMqp0XRCsGO/maTt+2iJZAanJSxk9KzYZeEQIrvt9b571KXWNmFb
-	 sQhAQr2jvZYgoaO048bB82z0ER2+grJQox7TsEFNsEpNFj7p3cmEymj2Jtb2M8G6Ud
-	 sO3QRb5ae7k1VgCsXsKuHa1+dNPJbNN2llYUqLwVMwycnup+6FYddkOzOQJHDXUUTu
-	 zrDbO2XPtU6cwPSTTL8HmFyKhSmN5lkftW2nYhDVb+EAiNp5VaTWXO3xTOZz+NZJOF
-	 6DzOgxBix5yRw==
-Message-ID: <sashiko-outbox-286520@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] cifs: reject large encrypted READ response for sync
- mids
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261223175910.94103-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223175910.94103-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798073950;
+	bh=p9OfXAqk3U/cMdBjmbb2pG11I4jdeCEPQB0QNp4uK/Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QfV/An1cy4MsZ02VZbTA9H92iWGZPKp3XeRGmSjd+zl2JmJLs6oHJHUHkVtOE75OY
+	 qPTNhdnqvheQof3KgAhYN7f2x9SBxx7QgvLILBtyIkDD7H6/GxsdrdtnbLQs/AfIr6
+	 VUjALOaMUbGXrdgaiZaaHk57sTz1MlqAFDaFZ6jTUjGynnikITboU96yZPxJ3hW5yj
+	 cYdvBnGgFt6V8jAFXbYS2SclVnDeuED1HOkK+0oqQ6fEG7dXig1jd8hD9pAj61FAYG
+	 qX9imvyO7aQGOhatUy8ZKOndc1AlPXazV341Ia4LpR/rFggzqxxMw3bnTksRSImTN6
+	 ISG4hYwpteBgw==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c521de65d01so344612166b.1
+        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 16:59:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH7yy10c0emLCK+P76bCI2pMEwXE7jCGzEIjm22C1EiGbEu8+zf/nL60Qh7Ap1fxfOV+1BNpD+6vgZX@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPobPO1tyD0UPx3mkKx3+UdB+U6wmrb8AdKAO7rBzjY/49O/ry
+	GbewdmKWlrl8QOsIYRGJikRXEpW05nCy7VxT5lzN7UOVlKE1DrceeAITgrmY6ct9zZ6e5hD/xDU
+	t0slT9d/ftFQu6GTyFuoqVxADRD44n1s=
+X-Received: by 2002:a17:907:a089:b0:c59:9709:f357 with SMTP id
+ a640c23a62f3a-c59ea5ff7c6mr503862466b.3.1798073949112; Wed, 23 Dec 2026
+ 16:59:09 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,63 +59,53 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:09:51 +0000
+References: <20261221051409.1009-1-sid753855@gmail.com> <20261222145309.519-2-sid753855@gmail.com>
+ <20261223155659.519-1-sid753855@gmail.com>
+In-Reply-To: <20261223155659.519-1-sid753855@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 24 Dec 2026 09:58:56 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8G21k669vwvV5o=co9u=p8XE3g6sYvrpEZ+xMq00qgvg@mail.gmail.com>
+X-Gm-Features: Aa3M54oLkNB4sWFa1rewlXE2_RWrQEhhNFerWcuvAU79ufjcVhKZXicAnhjcxJ0
+Message-ID: <CAKYAXd8G21k669vwvV5o=co9u=p8XE3g6sYvrpEZ+xMq00qgvg@mail.gmail.com>
+Subject: Re: [PATCH v11 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs to
+ block SUID injection
+To: Hyeonwoo So <sid753855@gmail.com>
+Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] cifs: smb2_decrypt_offload() misses sync SMB2_READ check
-  for task_struct
---
-
-commit eeda9e10bc8ee1108db0fbae7e0bdf1a85f12487
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-
-cifs: reject large encrypted READ response for sync mids
-
-This commit rejects large encrypted SMB2_READ responses matched to
-synchronous mids in receive_encrypted_read(), dequeuing them as malformed
-instead of passing them to handle_read_data().
-
-> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-> index 54f6d5433653f..5f51fb0ad5bab 100644
-> --- a/fs/smb/client/smb2ops.c
-> +++ b/fs/smb/client/smb2ops.c
-> @@ -5522,6 +5522,15 @@ receive_encrypted_read(struct TCP_Server_Info *ser=
-ver, struct mid_q_entry **mid,
->  		cifs_dbg(FYI, "mid not found\n");
->  		smb2_add_credits_from_hdr(buf, server);
->  		rc =3D -1;
-> +	} else if (!(*mid)->receive &&
-> +		   ((struct smb2_hdr *)buf)->Command =3D=3D SMB2_READ) {
-> +		cifs_server_dbg(VFS,
-> +			"Unexpected large encrypted read for sync mid %llu\n",
-> +			(*mid)->mid);
-> +		smb2_add_credits_from_hdr(buf, server);
-> +		dequeue_mid(server, *mid, true);
-> +		rc =3D 0;
-> +		goto free_pages;
->  	} else {
->  		cifs_dbg(FYI, "mid found\n");
->  		(*mid)->decrypted =3D true;
-
-[Severity: Critical]
-Does the decryption offload path in smb2_decrypt_offload() still pass
-synchronous SMB2_READ mids to handle_read_data()?
-
-Earlier in receive_encrypted_read(), when decryption offload is enabled,
-server->in_flight > 1 (as in a compounded smb2_query_mf_symlink()
-request), and server->pdu_size >=3D server->min_offload, the work item is
-queued to decrypt_wq and the function returns before reaching this check.
-
-smb2_decrypt_offload() then looks up the mid via smb2_find_dequeue_mid()
-and calls handle_read_data() without checking mid->receive, so a remote
-server can still corrupt task_struct via mid->callback_data.
-
-Since smb2_decrypt_offload() has already dequeued the mid, rejecting a
-synchronous SMB2_READ there needs to add credits, set mid->mid_state to
-MID_RESPONSE_MALFORMED under mid_queue_lock, call mid_execute_callback(),
-and release_mid().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223175910.9410=
-3-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+On Thu, Dec 24, 2026 at 12:57=E2=80=AFAM Hyeonwoo So <sid753855@gmail.com> =
+wrote:
+>
+> Regarding the remaining Sashiko [Medium] on v11:
+>
+> > When stripping removes every ACE, does set_info_sec() still wipe
+> > the inherited POSIX ACLs and skip DACL inheritance?
+>
+> This is correct: when all ACEs are NFS mode ACEs, parse_dacl()
+> marks the DACL absent, and set_info_sec() calls
+> ksmbd_vfs_remove_acl_xattrs() before checking store_sd.  The
+> inherited POSIX ACLs are removed and smb2_open() does not call
+> smb_inherit_dacl() because smb2_create_sd_buffer() returns 0.
+>
+> I chose not to fix this in v11 for two reasons:
+>
+> 1. This scenario requires a client that crafts an SD_BUFFER
+>    containing only NFS mode ACEs with no Windows ACEs -- this is
+>    not a legitimate client operation; only an attacker would do
+>    this.  The unpatched behaviour in this case applies SUID bits,
+>    which is strictly worse than losing inherited ACLs.
+>
+> 2. Fixing it properly (returning -ENOENT before removing ACLs)
+>    conflicts with preserving the owner/group that Namjae requested
+>    in the v8 review.  Returning -ENOENT from parse_dacl() causes
+>    parse_sec_desc() to abort, discarding the owner and group SIDs.
+>
+> If you would like this addressed, one approach is to skip
+> ksmbd_vfs_remove_acl_xattrs() when type_check && dacl =3D=3D
+> KSMBD_ACL_ABSENT, but that changes the pre-existing behaviour
+> for the SET_INFO path as well.  I would prefer to handle this as
+> a separate follow-up patch if needed.
+Please fix this in this series, not in a follow-up.
+Thanks.
