@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082671;
-	b=1siAE4elpBV+YQyTcfrvidyKaWxwDdJWCJULz1rC/FTueUwSxlpqyu+emSYgkCXsLWuk
-	 +DHLAhFLBQp5MpnYoQHwXWPCKNHbWnKLGNdhFGgKGpelGAU5ZgJYcP5vfAoeLnoHGGJCk
-	 LJ7zNTb5xFNllF7IRJgHP4Jx/5CzFEk8BusvTvKiRQmeViwIAkag0+6IIauXRkyx+T5Kn
-	 f0g2Dtr3gcSv4lRxJXQL4XUnsC/Uj4tSO3U1X/KJj8dblZrfqC53t9I0ArPs08zCExjad
-	 DYjnuSA/LDKrXfxF3wBXrHhnZuuhfOJf0GXnl152EX7XQJ3ydIEarx7ktmLVkGOZX6Q==
+	t=1798082710;
+	b=tqwblcU9hvAw3xAL98N8btRUWYKu/xaUDUgZlWvQmMzDmn4jbWsLdo0B9a1uLJv1XWYw
+	 3BTWKFXRQRz2YBlA4n8ERQvEnmfSvTCfH1uTxM+eU97bsP5XoeHQb2J5dO2JP7xpuTcNz
+	 fXJzGNvBsKiD8UE31rcixh6VrXD91YGXAAqBPSfXD2WvxOlRlgPiQGHe4lCNT7rZeiZ+x
+	 dNQtPd1UdikAeOpD0ivLYUw4nHe69/wMmOfg6dXKFOh9w5NcPIMkyUkffYLcpsg918zN9
+	 Q1Yygb6ppFGVDalPsn7gfWfezDp/LNDfi7J9mMZOuZMMf0+BculRSylELaMZjidkHjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082671;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082710;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NGG0Q0tHbP3CBnNMcmtyLMPK3PfCBm/dmQiSyk41qow=;
-	b=ppM9GpodeXKk4iUZ7RHlPHExt+d+ORR9r+jcdjyMg+vNzjwqEamsvHFsFou1OI99cXrt
-	 nXlDWASRu7DCp3ZLEn60z3wRS1qcPQLjHa4O6Hhf5MKNAQEeLXqBkKXex+cyBM86dWv1s
-	 BS25oLfDJa6tzKagjnukw1wXys8GetsJtUR5bxThBBeQPTvKQh1CQhQE1OHCbvyBDA6Mr
-	 iAvcJFp39isz6lWBE6CfxzMXkgu1KJxH+NdJ4rSdBPwofUZ6IhUWfF89WjTJk7ANVmEzB
-	 IY9gxt61zdP3IOcelilwzDKi0VKnYAkUf/bhEPRS+tMDhI2oZeaK0+IJI56UHLm9tfw==
+	bh=FFeSny62t/7bltKrfP5iqG01F1Ky8n+fEgaJzMkeSMA=;
+	b=OcLSovNj+7EKAO1KNbIZUP3yx0w8Xe9XY6PZF29qwrzc2/QbrFxLuaP+CWQSp2ns4eRc
+	 c8H7bfEhY+IusLfzLcy4jmF0gCjSxnspX3ewbdRuY4YpyHJ9CSKQhA6nOQQ0NiCWWex5j
+	 86hY0sIGxCAKY4pnBNCfkqD4wOGTw8uRdHxgYJCpJRFN880SkBzbi1j/AWy/N/0F8HdZV
+	 wFmjwl+esOvgAd6a447qQms4BrnfknwdF27I7kBG0ZkXtvMmzVJ8vz+2AArBEh2jV9og0
+	 xG1oG4kExDGuaVSPXxTrKJIKCtXEt202Y0mvbyChY1MoH5VR4iReRHszwgFjiVhe7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiF6X4Se;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY9R8tUH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE65606A333
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 03:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6C3606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 03:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiF6X4Se
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94731F000DA;
-	Thu, 24 Dec 2026 03:24:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY9R8tUH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97C6D1F000D9;
+	Thu, 24 Dec 2026 03:25:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082671;
-	bh=NGG0Q0tHbP3CBnNMcmtyLMPK3PfCBm/dmQiSyk41qow=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oiF6X4SeUS1FeDFKx8humTfRdIE9DbT5f1DIjxB4/u9SqKZ5swyj8wcV9CEG70snL
-	 uyU+AoJ9jsFXQL4mVr8fsTCLYAvYnKWjCj/kFdEH1HBhsdF8PL+grHpKp0XOqdqJq5
-	 FevhP6MAInG6AJIQHd9Qa1I4RFlUeCVg8ud+waPuHlLfnQASLi4f9lS/Q8Xz2KNe1O
-	 cJC/XVuAcxOl0HaxJ3GrAR3JHrD2G89+NKtM2eSsH8rznqw1av0lBse+bWW5IwVtp9
-	 WvP47zVzqG7LGCbKFXc8qZ3O6XAuRdcOuRYRVzG1bnGUOypIaYqI8KppFAwvDrd2Zh
-	 jFR6UoG/SXdIg==
-Message-ID: <sashiko-outbox-286797@kernel.org>
+	s=k20260515; t=1798082709;
+	bh=FFeSny62t/7bltKrfP5iqG01F1Ky8n+fEgaJzMkeSMA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=CY9R8tUHnwxBp0vcPxFUAydzxwqMhALV3BA1mWO0JgSOZQYF5vrzw2GpP8dnNSc5G
+	 +xf+VljaJWPfsWIOhZIhm3SBfNkFpVoQzypNRZfEcDIPzY4ymA0L7VE0xACJ5V8LYi
+	 oJk9Cl9JVEj+qusLTHqfoiqh+tog7xvKSvJL9mz9FFUNIEhN8OBPJFt/EgiTX1tM9d
+	 vzKJNULvvDyLbWrN9M68k9Rf1YJtL3J0uyc0Z5m9RJXXZ7r3KGj2loqbIirdlpFFrY
+	 N7MKFgaPbGWb/1Bf3iG0bNe+iDBLiLYDsRtqbjCMbCNTEs+yMAPnjGmb5jDaR585oG
+	 63gC/ZLTdAOUw==
+Message-ID: <sashiko-outbox-286798@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs
- to block SUID injection
+Subject: Re: [PATCH v5] cifs: reject large encrypted READ response for sync
+ mids
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hyeonwoo So" <sid753855@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224030954.506-2-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261224030954.506-1-sid753855@gmail.com>
- <20261224030954.506-2-sid753855@gmail.com>
+To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261224030612.63253-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261224030612.63253-1-zhuruofan.zrf@alibaba-inc.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -62,116 +59,94 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 03:24:30 +0000
+Date: Thu, 24 Dec 2026 03:25:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ksmbd: smb2_open() passes stale session UID/GID to
-  smb_inherit_dacl()
-- [Low] ksmbd: absent-DACL CREATE ignores owner/group and has
-  undisclosed changes
+- [Medium] cifs: returning -1 on sync READ rejection skips chained PDU
+  and reconnect
+- [Medium] cifs: race on sync READ mid between receive_encrypted_read()
+  and offload
 --
 
-commit 26d104ff6d97ebad61d635eaa9569ad7ca2b69e6
-Author: Hyeonwoo So <sid753855@gmail.com>
+commit c48656cc41f39b98432db1d60b4acb589f5cff20
+Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 
-ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
+cifs: reject large encrypted READ response for sync mids
 
-This commit threads posix_ctxt from smb2_open() into parse_dacl() so that
-non-POSIX CREATE requests strip ACCESS_ALLOWED NFS mode ACEs instead of
-applying their mode bits or storing them in security.NTACL.  When stripping
-leaves the DACL empty, set_info_sec() skips mode changes and ACL removal
-and returns -ENOENT so smb2_open() runs DACL inheritance.
+This commit rejects large encrypted SMB2_READ responses for synchronous
+mids in receive_encrypted_read() and smb2_decrypt_offload() instead of
+passing them to handle_read_data(), completing the mid as malformed.
 
-> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 25a7e3c5e664e..e1b170141bc1e 100644
-> --- a/fs/smb/server/smbacl.c
-> +++ b/fs/smb/server/smbacl.c
+> diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+> index 54f6d5433653f..8a9c703300068 100644
+> --- a/fs/smb/client/smb2ops.c
+> +++ b/fs/smb/client/smb2ops.c
 
 [ ... ]
 
-> @@ -1512,15 +1548,26 @@ int set_info_sec(struct ksmbd_conn *conn, struct =
-ksmbd_tree_connect *tcon,
->  		newattrs.ia_valid |=3D ATTR_GID;
->  		newattrs.ia_gid =3D fattr.cf_gid;
->  	}
-> -	newattrs.ia_valid |=3D ATTR_MODE;
-> -	if (fattr.cf_posix_mode)
-> -		newattrs.ia_mode =3D (inode->i_mode & ~07777) |
-> -				   (fattr.cf_mode & 07777);
-> -	else
-> -		newattrs.ia_mode =3D (inode->i_mode & ~0777) |
-> -				   (fattr.cf_mode & 0777);
-> -
-> -	ksmbd_vfs_remove_acl_xattrs(idmap, path);
-> +	if (!(type_check && sd->dacl =3D=3D KSMBD_ACL_ABSENT)) {
-> +		newattrs.ia_valid |=3D ATTR_MODE;
-> +		if (fattr.cf_posix_mode)
-> +			newattrs.ia_mode =3D (inode->i_mode & ~07777) |
-> +					   (fattr.cf_mode & 07777);
-> +		else
-> +			newattrs.ia_mode =3D (inode->i_mode & ~0777) |
-> +					   (fattr.cf_mode & 0777);
-> +	}
-> +
-> +	/*
-> +	 * On CREATE, if the DACL is absent (either originally or because
-> +	 * stripping removed every NFS mode ACE), skip ACL removal and
-> +	 * mode changes so inherited POSIX ACLs and S_ISGID are preserved.
-> +	 * Any client-supplied owner or group still applies via
-> +	 * notify_change() below; -ENOENT is returned after that so
-> +	 * smb2_open() runs DACL inheritance.
-> +	 */
-> +	if (!(type_check && sd->dacl =3D=3D KSMBD_ACL_ABSENT))
-> +		ksmbd_vfs_remove_acl_xattrs(idmap, path);
-
-[Severity: Low]
-Does client-supplied owner or group actually apply when the DACL was
-originally absent?
-
-parse_sec_desc() returns early when sd->dacl =3D=3D KSMBD_ACL_ABSENT, before
-sid_to_id() maps sd->owner and sd->group into fattr->cf_uid and
-fattr->cf_gid.  As a result, notify_change() only applies owner and group
-when a present DACL was stripped to empty, not when DACL_PRESENT was
-clear.
-
-Also, guarding ATTR_MODE, ksmbd_vfs_remove_acl_xattrs(), and the -ENOENT
-fallback on sd->dacl =3D=3D KSMBD_ACL_ABSENT changes CREATE behavior for
-originally absent DACLs on both POSIX and non-POSIX opens, which is not
-mentioned in the commit message.
-
-[ ... ]
-
-> @@ -1563,6 +1610,14 @@ int set_info_sec(struct ksmbd_conn *conn, struct k=
-smbd_tree_connect *tcon,
->  			rc =3D 0;
->  	}
-> =20
-> +	/*
-> +	 * Return -ENOENT so smb2_open() runs smb_inherit_dacl() and
-> +	 * creates security.NTACL.  Any owner or group applied by
-> +	 * notify_change() above is preserved on the inode.
-> +	 */
-> +	if (type_check && sd->dacl =3D=3D KSMBD_ACL_ABSENT)
-> +		rc =3D -ENOENT;
+> @@ -5522,6 +5538,18 @@ receive_encrypted_read(struct TCP_Server_Info *ser=
+ver, struct mid_q_entry **mid,
+>  		cifs_dbg(FYI, "mid not found\n");
+>  		smb2_add_credits_from_hdr(buf, server);
+>  		rc =3D -1;
+> +	} else if (!(*mid)->receive &&
+> +		   ((struct smb2_hdr *)buf)->Command =3D=3D SMB2_READ) {
+> +		cifs_server_dbg(VFS,
+> +				"Unexpected large encrypted read for sync mid %llu\n",
+> +			(*mid)->mid);
+> +		(*mid)->credits_received =3D smb2_get_credits_from_hdr(buf, server);
+> +		dequeue_mid(server, *mid, true);
 
 [Severity: Medium]
-Can returning -ENOENT here cause smb_inherit_dacl() to expand inherited
-CREATOR_OWNER and CREATOR_GROUP ACEs for the wrong owner or group?
+Can this race with smb2_decrypt_offload() on the same synchronous READ mid?
 
-On a non-POSIX CREATE whose SD sets a different owner or group alongside
-a DACL of only ACCESS_ALLOWED NFS mode ACEs, notify_change() updates the
-inode before set_info_sec() returns -ENOENT.  smb2_open() then handles
--ENOENT by calling smb_inherit_dacl(conn, &path, sess->user->uid,
-sess->user->gid), passing the session's UID and primary GID rather than
-the inode's new UID and GID.
+receive_encrypted_read() looks up *mid with smb2_find_mid(), leaving it on
+server->pending_mid_q.  With offload enabled (server->min_offload > 0) and
+server->in_flight > 1, a server can send two responses for the same
+MessageId, one offloaded to decrypt_wq and another handled inline here:
 
-Inherited CREATOR_OWNER and CREATOR_GROUP ACEs stored in security.NTACL
-are then granted to the session user or primary group instead of the
-file's actual owner or group.  Passing the inode's mapped UID and GID to
-smb_inherit_dacl() would keep the inherited DACL consistent with the
-inode.
+cifs_demultiplex_thread           decrypt_wq
+receive_encrypted_read()          smb2_decrypt_offload()
+  *mid =3D smb2_find_mid(...)
+                                    mid =3D smb2_find_dequeue_mid(...)
+                                    mid->credits_received =3D ...
+  (*mid)->credits_received =3D ...  <-- data race
+                                    mid->mid_state =3D MID_RESPONSE_MALFORM=
+ED
+                                    mid_execute_callback(...)
+  dequeue_mid(server, *mid, true) <-- already deleted_from_q
+
+Both contexts race on mid->credits_received and mid->when_received, and
+dequeue_mid() hits pr_warn_once("trying to dequeue a deleted mid").  If the
+second response is standard-sized and handled by handle_mid(), it can also
+overwrite mid->mid_state and corrupt credit accounting.
+
+Claiming the mid atomically with smb2_find_dequeue_mid() before updating
+its fields would avoid completing the same mid twice.
+
+> +		mid_execute_callback(server, *mid);
+> +		cifs_wake_up_task(server, *mid);
+> +		server->lstrp =3D jiffies;
+> +		rc =3D -1;
+> +		goto free_pages;
+
+[Severity: Medium]
+Does returning -1 here cause cifs_demultiplex_thread() to skip remaining
+chained PDUs and deferred reconnects?
+
+When multiple transformed PDUs share an RFC1002 frame, smb2_next_header()
+narrows server->pdu_size to the current PDU (pdu_length > server->pdu_size).
+A negative return makes cifs_demultiplex_thread() release mids[0] and
+continue, bypassing both chained-PDU handling and pending_reconnect.
+
+The unread trailing PDU is then misread as the next RFC1002 length header,
+desynchronizing the stream and forcing a TCP reconnect, while any
+pending_reconnect from an earlier PDU in the frame is dropped.
+
+Releasing *mid here, clearing *mid =3D NULL, setting *num_mids =3D 0, and
+returning 0 would preserve chained-PDU framing and deferred reconnects.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224030954.506-=
-1-sid753855@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224030612.6325=
+3-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
