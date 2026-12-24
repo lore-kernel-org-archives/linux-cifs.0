@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798084167;
-	b=ivzz//to4SniNLlk1uXA4GBSdsQFkPHaVEZEJt1A4xiR053Xmp2a+swvRLIanI/oLmzl
-	 i2Q4ME7pPyD+WTF9M2cGjc5ji4RqSY/k2k0lpfJViqkEDl8qUyDM5of2ypwPqBJqvxRcj
-	 oQpjyRK0v+GSQgGvP+PoSmPlM/8unwrOTi1zqIe4vnl7f3uFSDthcYJV32dlwJQuaLaGP
-	 0FuGcNMtQ5z/1Peh/tn0d6X1FOnEQ/IElGBArjuHMnAfvIsEm432x/TqDl+9gZfrH5QhN
-	 GOYNDw6MIz1uJirtmUjHQ/bHKldR6GunFkJQx3PoosfFmYoq7e4eaWMCyveFwdIvXwA==
+	t=1798084398;
+	b=Ov3pyEORVLWvtzUfD1faj4wkbr3ouN7CTIQ2dcr/Htd6FUYH4AIeay94FuH15CI5N/sL
+	 hgEkh6gfZdHZN3xfJxCzPxapLsLpCmSMkfROA6naz58A2nM4SQ/Fbbjqr+/Dylmmu0ITm
+	 rZzxmXzH7Xg6ETAGRXs41wjOyLV/DuhlL1FHxyM//DmlQzvqbNYedkNOAQNrQEzZl49+3
+	 ft27X06t1DIhSc7MUE01vdxpKHVjrvSkztev+aIgwqtDnrLOR1a0jOF/zLwp2DiHnqXl2
+	 KkRMegmz176IDMyPD0L/L98xhjO1UWKRx2obusIoi0ZrFPQjqfGGCXeHPmBRW8WLj0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084167;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jJW+uC6nI+df1Gw5ClNoeJs9VNBGYfuMVF+RpcxpGdg=;
-	b=npE+iZMELQ5lz4dd1UUl2qW0gx8f5lzlqOyGDtBqrqtWvyXRpWSGHwEdJff+xk5FF5nE
-	 aUasdEzTZGpKp4pEWDrEjukeLkz7XEMO6SHTa/MnhlDVj2Us8B9IH5N5Zf2fJF7Mjlg17
-	 xHOOTxlbvqWYV3OVKxgiSk6z8Zk8Pw9imQd+XzpTsEt7kZi8/uuP2LrGYrGOOIOHhTP24
-	 SM8jF9DrYPQC7PkAdVHAuS0mjtO61xRE1tf4HpHT4Wf3LEV6C0d95tKUAMdAXc1KeyCKi
-	 BnOgZiZC8iO8hbpGKIcY33ibWJ5jx1EgyWeX39Un8r+P2yDlUhkqXowEM46lIfiC/Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798084398;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q59OTv5vHvlr4HbS9FmvlUCBnEirjQ2kku2CkqDbCBo=;
+	b=lmKX2o8olwuDJcpRKHaN5o97oYIo1E7ehxIqiuHdfmxLJMcML7WLvECbZ95lMhNh/TMb
+	 hcaSl4Q/9MWR8qJIs7qSMuKk31Mh/eoOvM3ZAwm447R1ntH+VOPyNg/LZwUQ2wLeoJyAA
+	 Dwa1qQ7wKDdB0V4i1AVjshuB7QHgM31ZHeTMAcDAGjksXnQ8NSOhyXwMrKo26wh5gwTn5
+	 YYjiC8ICSnkjOOhBqRfoEWK5bzKLdlxAe1ehF5749ZqLlzloS+p/xlN92hSs+lPun3DpU
+	 c3VGg97D46eUD9pHJ72beAcS3uca33vfWyEweHLyEZ7uLqqTUjuJFxV9UaG3ZvOTlEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAOGBv+T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HvIRM+nA;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A08606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 03:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1580606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 03:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1580606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAOGBv+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B981F000D9;
-	Thu, 24 Dec 2026 03:49:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798084166;
-	bh=jJW+uC6nI+df1Gw5ClNoeJs9VNBGYfuMVF+RpcxpGdg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GAOGBv+TGdbTZwjhmUQP2QiXi1N6kmTxumflAfrQP5jfKLif45C1/pRgCUpK5SNcw
-	 y4psPgdbmUgcvY+zZSyaSdFVmz5BGU0208msKFuSE19NyE24h+7yPXWVYfcy2R/8Vq
-	 KSamk1TdmoMqsC1eiMQFtQqpNqGoi1AUHTujMLyuQ7dFwOKDyimE5dl3s2V02WeZiS
-	 khT5kIak6Eq7vDS58fzq3H3RTobcOkXt74TACWgb3vr9n+pLf0Kl8Eg/dP452fyTPv
-	 ZJFsNBUX+gNigh5ceeXrNaJbP25MFtZ8IsyAaKUZXNFPvMcW2MeXZOAVBod/Z/6u2O
-	 4KlHzoAhWmG4w==
-Message-ID: <sashiko-outbox-286835@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 1/1] ksmbd: strip NFS mode ACEs from non-POSIX SDs
- to block SUID injection
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hyeonwoo So" <sid753855@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224033440.507-2-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
- <20261224033440.507-1-sid753855@gmail.com>
- <20261224033440.507-2-sid753855@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HvIRM+nA
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab58f2d41so5751827eec.0
+        for <linux-cifs@vger.kernel.org>; Wed, 23 Dec 2026 19:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798084397; x=1798689197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q59OTv5vHvlr4HbS9FmvlUCBnEirjQ2kku2CkqDbCBo=;
+        b=HvIRM+nA9D/vnXx+HdieX5Ykrz11x7N2xlPZ6YTPg0Jqg26s4PmHj7Q9ddrvs3xj6Q
+         WfNw6+TmFsaMwGH8qaQFoA6oV4zV5V3e9RDf3W2p3VP7yfT7AN6glnNQe0m3FTQoE0IP
+         65XADuIUt7T+C7dAbjw6jMOJXNVK1lcg4l8S8LW51KoYot8G6z+SW38S8kJXsVzoQmxo
+         uo/iA47/2AIxWWaE+RaK/oqwHwIuepGx42AJkgMeUiv4cZ+uXSFh/pvwjHQllr6+2PnP
+         Jk/jeJFb+d0tzqwnpr5Cs3V376QC80wu0bI5DpbxnekQ6cWfOllGO2G5UDy8HbC2WKXU
+         Wd5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798084397; x=1798689197;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q59OTv5vHvlr4HbS9FmvlUCBnEirjQ2kku2CkqDbCBo=;
+        b=f7L3HICy57jXZso2ygCVfMn3ptd4VgGl3FO5D2do+bEB+amC6ALSIWFXGWU5g7YDlt
+         IAc7SpFi9QIk336sncPi9KlTDC8OQwfawNjNdw93+lBV2WBP7yCG010bBgWud+thdzVP
+         NMUG47pBqsgxER7qkzXeHlQEEkRW3tXtKW6NyC8X4F1DzXZKKwEVey+aKwYSUDPRqmeT
+         iPP8xlus7MUNGov+NQ0s6NDjXPZrpA9vL/2eeGmv3byIXvcxTMPQC2Vq+7MUz2SJ7D5t
+         HWv+TbqzIRXHVoxDucGOJirwJhxtcnd3pfFN+HHSQft0zAECJhbUOla/Nrq7rji1Ol/o
+         eIiA==
+X-Forwarded-Encrypted: i=1; AL+hErFf9MSI2tHYtWmRVFJpWsZOcMiJGpmH3n5rAbBLIlHUP6C0b9FQ8k1bg+u5xkQRRXIwqq04WqIOTevX@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH0wH6jxknaqrwDRdDSYJlPYojBjMvuWMTV5hWmtMMURCxd8Bj
+	HUThsXu+6w41AipObbkVSe1TPO6DlMjJ19M9SJBYzQFgfpPwDkHzh5N2
+X-Gm-Gg: AZFdTZcDBqrovGqoXlSzFQFqCRo8cKrfzGFzL6mb6n8+M0Zjhr2OoBMbjCxFGMdcmts
+	Nx3IkOLPTuIo/rM3NdEcdMkW3xDJwl5CbcAzVmXmFdNIJaN37iUNgrmwaMcjeAr5VFFskx5sed2
+	CnUCkIDx3e7MrzvohCqNv/u/tGBfxS4dr0bcoQvpSsLnFduSYFOZBjsJ1KImZ48Ro5uUZWGPQXH
+	24qTXA+AK0sXJ44ziJ5jILqXD2DYofVWwdK/Y3zPPRn40i3/GeOuZS6w8gNe3UtYn8I2i0J+qxB
+	UkvqZ8tyHK0uJWK/iwLhCY8GrZKT8C7mBwHDTaAulClMcWpbmPls7A8iUDEv4p+xiCqIdXKSAAj
+	CQnBR28mPYbIq4e42jkD8IV7IRXfrvru4CMU9UWquXln8tJaBQmZvg7byiacT4cFN6j7646a6vr
+	kpB+AljGRTH51Yo5ylLQQmKyY/XmJ/VXUax2wqYuAFlP6ScLIKeA/U8IXDb2UAfMdyA65GM+Qw3
+	LD4i0Z7p4TxtiJpzhikSuGNWJBlguVgtW0w5I8F0bxdewUUc+uMuCPFxqvt9Pf/zxX0AnApI3Rm
+	7x69IMnoyqlL0lqajzhNruvhjV7ptD8esUQx1uZ9hCx1fhMz/TT5TWV2BBdDL1T1FoCa/EYeuOk
+	=
+X-Received: by 2002:a05:7300:546:b0:369:d8e1:7bb6 with SMTP id 5a478bee46e88-38b2795e9admr9319665eec.25.1798084396802;
+        Wed, 23 Dec 2026 19:53:16 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm42728861eec.4.2026.12.23.19.53.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 19:53:16 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH v2] ksmbd: allow overlapping shared locks in a single SMB2_LOCK request
+Date: Thu, 24 Dec 2026 11:53:12 +0800
+Message-ID: <20261224035312.190122-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <CAKYAXd8AR878RTAw9QAuzpU97XVKmmNkHTkP7w+oxC7hiTsZ2A@mail.gmail.com>
+References: <CAKYAXd8AR878RTAw9QAuzpU97XVKmmNkHTkP7w+oxC7hiTsZ2A@mail.gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -62,160 +101,396 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 03:49:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ksmbd: smb2_open() passes stale session UID/GID to
-  smb_inherit_dacl()
-- [Medium] ksmbd: stripping NFS-mode-only CREATE DACL drops
-  DACL_PROTECTED
-- [Low] ksmbd: absent-DACL CREATE ignores owner/group and omits behavior
-  changes
---
+In smb2_lock(), the per-request conflict check rejects a lock element
+whose range lies within the range of an earlier non-unlock element of
+the same request with -EINVAL (STATUS_INVALID_PARAMETER, "conflict two
+locks in one request"), even when both elements are shared locks
+(SMB2_LOCKFLAG_SHARED / F_RDLCK).
 
-commit 9a73d8b2f8132d9691d8907c116b5040a0102b6f
-Author: Hyeonwoo So <sid753855@gmail.com>
+Shared byte-range locks do not conflict with each other under the
+MS-FSA byte-range lock rules (section 2.1.4.10), and
+ksmbd_file_lock_check() already permits overlapping shared locks when
+submitted in separate SMB2_LOCK requests.  Rejecting batched shared
+locks breaks clients that push multiple shared locks in a single
+SMB2_LOCK request on lease break (for example, two processes sharing an
+open file or repeated shared locks pushed via
+smb2_push_mand_fdlocks()), causing the entire lock batch to fail and
+leaving no locks held on the server.
 
-ksmbd: strip NFS mode ACEs from non-POSIX SDs to block SUID injection
+Because the VFS merges overlapping and adjacent POSIX locks belonging
+to the same open (flc_owner == filp) while ksmbd tracks each lock entry
+separately on fp->lock_list, unlocking one of two identical or
+overlapping shared locks (or rolling back a failed lock batch over an
+existing shared lock) previously passed the full range to
+vfs_lock_file(F_UNLCK) and dropped the VFS lock for bytes still covered
+by remaining ksmbd lock entries on that open.
 
-This commit threads the POSIX create context from smb2_open() into
-set_info_sec() and parse_dacl() so that non-POSIX creates ignore and strip
-ACCESS_ALLOWED NFS mode ACEs instead of applying their special mode bits or
-storing them in security.NTACL.  When stripping leaves no ACEs, it marks the
-DACL absent and has set_info_sec() apply only owner/group and return -ENOENT
-for inheritance.
+Reproduced on v7.4-rc5+ (d14d00a5fea1, Linux SMB3 client against ksmbd,
+vers=3.1.1 and otherwise default mount options, no out-of-tree modules
+loaded, with local coverage instrumentation enabled) by taking the same
+shared byte-range lock on [0, 4095] twice on a leased file and then
+reading the file from a second client: the lease break pushes both
+locks in one SMB2_LOCK request, which this check refuses, and the
+server ends up holding neither lock while the client still reports
+both as held.
 
-> diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-> index 25a7e3c5e664e..b9e3a2777fa07 100644
-> --- a/fs/smb/server/smbacl.c
-> +++ b/fs/smb/server/smbacl.c
+Fix both sides:
+- In smb2_lock(), only treat such a pair of lock elements in the same
+  SMB2_LOCK request as conflicting when at least one of them is an
+  exclusive lock (F_WRLCK).
+- Keep fp->lock_list ordered by lock start offset and add
+  ksmbd_file_lock_release_range() so normal unlocks, virtual unlocks,
+  and failed-batch rollbacks only release VFS sub-ranges not covered
+  by remaining committed VFS-backed locks on fp->lock_list (and
+  downgrade sub-ranges covered only by remaining shared locks to
+  F_RDLCK when removing an exclusive lock, serialized across
+  concurrent unlocks).  Each lock's VFS range is derived from its own
+  start and end rather than from lock->fl, which vfs_lock_file()
+  widens to the extent of an adjacent or overlapping lock it merges
+  with.
 
-[ ... ]
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+Changes since v1:
+- Thanks to Namjae Jeon for pointing out that the VFS merges overlapping
+  POSIX locks on the same open while ksmbd tracks each lock separately.
+- Added ksmbd_file_lock_release_range() (with fp->lock_list kept sorted
+  by lock start offset, deriving VFS ranges from lock->start/end since
+  vfs_lock_file() widens lock->fl on merge) so unlocks and rollbacks
+  only release uncovered VFS sub-ranges and downgrade remaining shared
+  sub-ranges when removing an exclusive lock.
+- Rebased onto ksmbd-for-next (be8a00e8dd1c).
 
-> @@ -499,7 +502,34 @@ static int parse_dacl(const struct mnt_idmap *idmap,
->  				((acl_mode & 0700) >> 6) | 0004;
->  		}
->  	}
-> -	if (fattr->cf_posix_mode) {
-> +	/*
-> +	 * On non-POSIX creates, strip NFS mode ACEs from sd so
-> +	 * ksmbd_sd_encode() does not persist them in security.NTACL.
-> +	 * Only ACCESS_ALLOWED ACEs with exactly 3 sub-authorities are
-> +	 * stripped; ACCESS_DENIED NFS mode ACEs used by modefromsid
-> +	 * clients are left intact.  When stripping removes all ACEs,
-> +	 * mark the DACL absent so set_info_sec() skips storing it.
-> +	 */
-> +	if (strip_nfs_mode && fattr->cf_posix_mode) {
-> +		unsigned int j =3D 0;
-> +
-> +		for (i =3D 0; i < sd->num_aces; i++) {
-> +			if (sd->aces[i].type =3D=3D ACCESS_ALLOWED &&
-> +			    sd->aces[i].sid->num_subauth =3D=3D 3 &&
-> +			    !compare_sids(sd->aces[i].sid,
-> +					  &sid_unix_NFS_mode))
-> +				continue;
-> +			if (j !=3D i)
-> +				sd->aces[j] =3D sd->aces[i];
-> +			j++;
-> +		}
-> +		sd->num_aces =3D j;
-> +		if (!j) {
-> +			fattr->cf_posix_mode =3D false;
-> +			sd->dacl =3D KSMBD_ACL_ABSENT;
-> +		}
-> +	}
+v1: https://lore.kernel.org/all/20261223161444.2826706-1-zong.carry@gmail.com/
 
-[Severity: Medium]
-Does setting sd->dacl to KSMBD_ACL_ABSENT drop DACL_PROTECTED when the
-client sent DACL_PRESENT | DACL_PROTECTED with only ACCESS_ALLOWED NFS mode
-ACEs?
+ fs/smb/server/smb2pdu.c   |  24 ++++--
+ fs/smb/server/vfs_cache.c | 152 ++++++++++++++++++++++++++++++++++++--
+ fs/smb/server/vfs_cache.h |  21 +++++-
+ 3 files changed, 183 insertions(+), 14 deletions(-)
 
-Because parse_dacl() marks the DACL absent without checking sd->control,
-set_info_sec() discards sd, keeps inherited POSIX ACLs, and returns -ENOENT.
-smb2_open() then calls smb_inherit_dacl(), which copies inheritable parent
-ACEs into security.NTACL without DACL_PROTECTED instead of blocking
-inheritance.
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 54c955c40..fee5e42fa 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -11456,7 +11456,9 @@ int smb2_lock(struct ksmbd_work *work)
+ 			if (cmp_lock->start <= lock_start &&
+ 			    cmp_lock->end >= lock_end) {
+ 				if (cmp_lock->fl->c.flc_type != F_UNLCK &&
+-				    flock->c.flc_type != F_UNLCK) {
++				    flock->c.flc_type != F_UNLCK &&
++				    (cmp_lock->fl->c.flc_type == F_WRLCK ||
++				     flock->c.flc_type == F_WRLCK)) {
+ 					pr_err("conflict two locks in one request\n");
+ 					err = -EINVAL;
+ 					locks_free_lock(flock);
+@@ -11476,6 +11478,8 @@ int smb2_lock(struct ksmbd_work *work)
+ 	}
+ 
+ 	list_for_each_entry_safe(smb_lock, tmp, &lock_list, llist) {
++		bool was_excl = false;
++
+ 		if (lock_count > 1 &&
+ 		    !(le32_to_cpu(lock_ele[0].Flags) & SMB2_LOCKFLAG_UNLOCK) &&
+ 		    !(smb_lock->flags & SMB2_LOCKFLAG_FAIL_IMMEDIATELY)) {
+@@ -11509,7 +11513,7 @@ int smb2_lock(struct ksmbd_work *work)
+ 			goto no_check_cl;
+ 		if (smb_lock->virtual_lock &&
+ 		    (smb_lock->flags & SMB2_LOCKFLAG_UNLOCK)) {
+-			err = ksmbd_file_lock_unlock(smb_lock);
++			err = ksmbd_file_lock_unlock(fp, smb_lock);
+ 			if (err) {
+ 				rsp->hdr.Status = STATUS_RANGE_NOT_LOCKED;
+ 				goto out;
+@@ -11523,7 +11527,7 @@ int smb2_lock(struct ksmbd_work *work)
+ 		    !(smb_lock->flags & SMB2_LOCKFLAG_FAIL_IMMEDIATELY))
+ 			goto no_check_cl;
+ 
+-		err = ksmbd_file_lock_check(smb_lock);
++		err = ksmbd_file_lock_check(smb_lock, &was_excl);
+ 		if (err) {
+ 			if (err == -ENOENT)
+ 				rsp->hdr.Status = STATUS_RANGE_NOT_LOCKED;
+@@ -11552,6 +11556,10 @@ int smb2_lock(struct ksmbd_work *work)
+ 			err = 0;
+ 			goto skip;
+ 		}
++		if (smb_lock->flags & SMB2_LOCKFLAG_UNLOCK) {
++			rc = ksmbd_file_lock_release_range(fp, flock, was_excl);
++			goto skip;
++		}
+ retry:
+ 		rc = vfs_lock_file(filp, smb_lock->cmd, flock, NULL);
+ skip:
+@@ -11704,11 +11712,15 @@ int smb2_lock(struct ksmbd_work *work)
+ 		if (smb_lock->vfs_locked) {
+ 			rlock = smb_flock_init(filp);
+ 			if (rlock) {
++				bool is_excl = smb_lock->flags &
++					       SMB2_LOCKFLAG_EXCLUSIVE;
++
+ 				rlock->c.flc_type = F_UNLCK;
+-				rlock->fl_start = smb_lock->fl->fl_start;
+-				rlock->fl_end = smb_lock->fl->fl_end;
++				rlock->fl_start = ksmbd_lock_vfs_start(smb_lock);
++				rlock->fl_end = ksmbd_lock_vfs_end(smb_lock);
+ 
+-				rc = vfs_lock_file(filp, F_SETLK, rlock, NULL);
++				rc = ksmbd_file_lock_release_range(fp, rlock,
++								   is_excl);
+ 				if (rc)
+ 					pr_err("rollback unlock fail : %d\n", rc);
+ 			} else {
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 72ef420de..10bb79ebd 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -771,6 +771,21 @@ bool ksmbd_file_lock_conflict(struct ksmbd_lock *lock)
+ 	return conflict;
+ }
+ 
++/* Caller must hold file_locks_lock.  Keep fp->lock_list sorted by start. */
++static void ksmbd_file_lock_list_add(struct ksmbd_file *fp,
++				     struct ksmbd_lock *lock)
++{
++	struct ksmbd_lock *cmp;
++
++	list_for_each_entry_reverse(cmp, &fp->lock_list, flist) {
++		if (cmp->start <= lock->start) {
++			list_add(&lock->flist, &cmp->flist);
++			return;
++		}
++	}
++	list_add(&lock->flist, &fp->lock_list);
++}
++
+ int ksmbd_file_lock_reserve(struct ksmbd_file *fp, struct ksmbd_lock *lock)
+ {
+ 	int ret = 0;
+@@ -783,7 +798,7 @@ int ksmbd_file_lock_reserve(struct ksmbd_file *fp, struct ksmbd_lock *lock)
+ 		lock->pending = true;
+ 		hash_add(file_locks, &lock->hlist,
+ 			 (unsigned long)file_inode(fp->filp));
+-		list_add_tail(&lock->flist, &fp->lock_list);
++		ksmbd_file_lock_list_add(fp, lock);
+ 	}
+ 	spin_unlock(&file_locks_lock);
+ 	return ret;
+@@ -800,8 +815,126 @@ void ksmbd_file_lock_remove(struct ksmbd_lock *lock)
+ 	wake_up_all(&ksmbd_lock_wait);
+ }
+ 
++/*
++ * Serialize VFS range updates across concurrent unlocks so an F_RDLCK
++ * downgrade cannot run after another unlock has already released the range.
++ */
++static DEFINE_MUTEX(file_locks_unlock_mutex);
++
++/*
++ * Find the next sub-range inside [cur, end] that needs a VFS update after a
++ * lock has been removed from @fp.  Because fp->lock_list is sorted by start,
++ * this is a single forward pass under file_locks_lock.  Uncovered gaps return
++ * F_UNLCK; when @downgrade is true, ranges covered only by remaining shared
++ * locks return F_RDLCK so a released exclusive lock is downgraded in the VFS.
++ */
++static bool ksmbd_file_lock_next_segment(struct ksmbd_file *fp, loff_t cur,
++					 loff_t end, bool downgrade,
++					 loff_t *seg_start, loff_t *seg_end,
++					 unsigned char *seg_type)
++{
++	struct ksmbd_lock *cmp;
++	loff_t gap_hi = end;
++	loff_t shared_end = 0;
++	bool has_shared = false;
++
++	spin_lock(&file_locks_lock);
++	list_for_each_entry(cmp, &fp->lock_list, flist) {
++		loff_t start, fl_end;
++		bool is_excl;
++
++		if (cmp->pending || !cmp->vfs_locked)
++			continue;
++		start = ksmbd_lock_vfs_start(cmp);
++		if (start > end)
++			break;
++		fl_end = ksmbd_lock_vfs_end(cmp);
++		is_excl = !downgrade || (cmp->flags & SMB2_LOCKFLAG_EXCLUSIVE);
++
++		if (start > cur) {
++			if (!has_shared) {
++				if (start <= gap_hi)
++					gap_hi = start - 1;
++				break;
++			}
++			if (is_excl) {
++				if (start - 1 < shared_end)
++					shared_end = start - 1;
++				break;
++			}
++			if (start - 1 > shared_end)
++				break;
++			if (fl_end > shared_end)
++				shared_end = fl_end;
++			continue;
++		}
++
++		if (fl_end < cur)
++			continue;
++		if (is_excl) {
++			if (fl_end >= end) {
++				spin_unlock(&file_locks_lock);
++				return false;
++			}
++			cur = fl_end + 1;
++			if (has_shared && shared_end < cur)
++				has_shared = false;
++		} else if (!has_shared || fl_end > shared_end) {
++			shared_end = fl_end;
++			has_shared = true;
++		}
++	}
++	spin_unlock(&file_locks_lock);
++
++	*seg_start = cur;
++	if (has_shared) {
++		*seg_end = min(end, shared_end);
++		*seg_type = F_RDLCK;
++	} else {
++		*seg_end = gap_hi;
++		*seg_type = F_UNLCK;
++	}
++	return true;
++}
++
++/**
++ * ksmbd_file_lock_release_range() - release VFS ranges not covered by remaining locks
++ * @fp: open whose VFS lock range is being released
++ * @fl: POSIX file_lock describing the range to release
++ * @downgrade: true when an exclusive lock was removed and remaining shared
++ *             ranges should be downgraded to F_RDLCK
++ *
++ * Context: May sleep.
++ * Return: 0 on success or negative errno from vfs_lock_file().
++ */
++int ksmbd_file_lock_release_range(struct ksmbd_file *fp, struct file_lock *fl,
++				  bool downgrade)
++{
++	loff_t cur = fl->fl_start;
++	loff_t end = fl->fl_end;
++	loff_t seg_start, seg_end;
++	unsigned char seg_type;
++	int ret = 0;
++
++	mutex_lock(&file_locks_unlock_mutex);
++	while (ksmbd_file_lock_next_segment(fp, cur, end, downgrade,
++					    &seg_start, &seg_end, &seg_type)) {
++		fl->c.flc_type = seg_type;
++		fl->fl_start = seg_start;
++		fl->fl_end = seg_end;
++		ret = vfs_lock_file(fp->filp, F_SETLK, fl, NULL);
++		if (ret)
++			break;
++		if (seg_end >= end)
++			break;
++		cur = seg_end + 1;
++	}
++	mutex_unlock(&file_locks_unlock_mutex);
++	return ret;
++}
++
+ /* Unlock a large range, including any portion represented by a VFS lock. */
+-int ksmbd_file_lock_unlock(struct ksmbd_lock *lock)
++int ksmbd_file_lock_unlock(struct ksmbd_file *fp, struct ksmbd_lock *lock)
+ {
+ 	struct inode *inode = file_inode(lock->fl->c.flc_file);
+ 	struct ksmbd_lock *cmp, *match = NULL;
+@@ -825,8 +958,11 @@ int ksmbd_file_lock_unlock(struct ksmbd_lock *lock)
+ 	if (!match)
+ 		return -ENOENT;
+ 
+-	if (match->vfs_locked)
+-		ret = vfs_lock_file(lock->fl->c.flc_file, F_SETLK, lock->fl, NULL);
++	if (match->vfs_locked) {
++		bool is_excl = match->flags & SMB2_LOCKFLAG_EXCLUSIVE;
++
++		ret = ksmbd_file_lock_release_range(fp, lock->fl, is_excl);
++	}
+ 	if (ret) {
+ 		spin_lock(&file_locks_lock);
+ 		match->pending = false;
+@@ -844,10 +980,11 @@ int ksmbd_file_lock_unlock(struct ksmbd_lock *lock)
+ /**
+  * ksmbd_file_lock_check() - check conflicts or remove an exact unlock match
+  * @lock: unregistered lock from the current request
++ * @was_excl: optional output set to true if an exclusive lock was removed
+  *
+  * Return: 0 on success, -ENOENT for an unmatched unlock, or -EAGAIN on conflict.
+  */
+-int ksmbd_file_lock_check(struct ksmbd_lock *lock)
++int ksmbd_file_lock_check(struct ksmbd_lock *lock, bool *was_excl)
+ {
+ 	struct inode *inode = file_inode(lock->fl->c.flc_file);
+ 	struct ksmbd_lock *cmp, *lock_to_remove = NULL;
+@@ -891,6 +1028,9 @@ int ksmbd_file_lock_check(struct ksmbd_lock *lock)
+ 		}
+ 	}
+ 	if (lock_to_remove) {
++		if (was_excl)
++			*was_excl = lock_to_remove->flags &
++				    SMB2_LOCKFLAG_EXCLUSIVE;
+ 		hash_del(&lock_to_remove->hlist);
+ 		list_del_init(&lock_to_remove->flist);
+ 		ret = 0;
+@@ -924,7 +1064,7 @@ void ksmbd_file_lock_add(struct ksmbd_file *fp, struct list_head *locks)
+ 		}
+ 		hash_add(file_locks, &lock->hlist,
+ 			 (unsigned long)file_inode(fp->filp));
+-		list_add_tail(&lock->flist, &fp->lock_list);
++		ksmbd_file_lock_list_add(fp, lock);
+ 	}
+ 	spin_unlock(&file_locks_lock);
+ }
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index 3abe70de2..0f64f10ec 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -52,12 +52,29 @@ struct ksmbd_lock {
+ 	unsigned long long end;
+ };
+ 
+-int ksmbd_file_lock_check(struct ksmbd_lock *lock);
++/*
++ * Byte range a VFS-backed lock holds in the VFS.  vfs_lock_file() may widen
++ * lock->fl to the extent of a POSIX lock it merged with, so derive the range
++ * from the request instead of reading lock->fl back.
++ */
++static inline loff_t ksmbd_lock_vfs_start(const struct ksmbd_lock *lock)
++{
++	return lock->start;
++}
++
++static inline loff_t ksmbd_lock_vfs_end(const struct ksmbd_lock *lock)
++{
++	return min_t(u64, lock->end, OFFSET_MAX);
++}
++
++int ksmbd_file_lock_check(struct ksmbd_lock *lock, bool *was_excl);
+ void ksmbd_file_lock_add(struct ksmbd_file *fp, struct list_head *locks);
+ bool ksmbd_file_lock_conflict(struct ksmbd_lock *lock);
+ int ksmbd_file_lock_reserve(struct ksmbd_file *fp, struct ksmbd_lock *lock);
+ void ksmbd_file_lock_remove(struct ksmbd_lock *lock);
+-int ksmbd_file_lock_unlock(struct ksmbd_lock *lock);
++int ksmbd_file_lock_release_range(struct ksmbd_file *fp, struct file_lock *fl,
++				  bool downgrade);
++int ksmbd_file_lock_unlock(struct ksmbd_file *fp, struct ksmbd_lock *lock);
+ extern wait_queue_head_t ksmbd_lock_wait;
+ 
+ struct stream {
 
-[ ... ]
+base-commit: be8a00e8dd1c0891210bb01d1b2f2ae626e52571
+-- 
+2.49.0
 
-> @@ -1503,6 +1539,39 @@ int set_info_sec(struct ksmbd_conn *conn, struct k=
-smbd_tree_connect *tcon,
->  			goto out;
->  	}
-> =20
-> +	/*
-> +	 * On CREATE, if the DACL is absent (either originally or because
-> +	 * stripping removed every NFS mode ACE), apply only the
-> +	 * client-supplied owner/group and return -ENOENT so smb2_open()
-> +	 * takes the normal inheritance path.  Skip ACL removal and mode
-> +	 * changes so inherited POSIX ACLs and S_ISGID are preserved.
-> +	 */
-> +	if (type_check && sd->dacl =3D=3D KSMBD_ACL_ABSENT) {
-
-[Severity: Low]
-Will this actually apply client-supplied owner or group SIDs when the DACL
-was originally absent?
-
-When DACL_PRESENT is clear, parse_sec_desc() returns 0 as soon as it sees
-sd->dacl =3D=3D KSMBD_ACL_ABSENT, before sid_to_id() translates sd->owner a=
-nd
-sd->group into fattr.cf_uid and fattr.cf_gid.  Both remain invalid, so
-notify_change() is skipped for originally absent DACLs, contradicting the
-comment.
-
-This branch also changes create behavior for all originally absent DACLs on
-both POSIX and non-POSIX opens by skipping ksmbd_vfs_remove_acl_xattrs() and
-ATTR_MODE and returning -ENOENT to trigger inheritance, which the commit
-message does not mention.
-
-> +		newattrs.ia_valid =3D ATTR_CTIME;
-> +		if (!uid_eq(fattr.cf_uid, INVALID_UID)) {
-> +			newattrs.ia_valid |=3D ATTR_UID;
-> +			newattrs.ia_uid =3D fattr.cf_uid;
-> +		}
-> +		if (!gid_eq(fattr.cf_gid, INVALID_GID)) {
-> +			newattrs.ia_valid |=3D ATTR_GID;
-> +			newattrs.ia_gid =3D fattr.cf_gid;
-> +		}
-> +		if (newattrs.ia_valid & ~ATTR_CTIME) {
-> +			rc =3D mnt_want_write(path->mnt);
-> +			if (rc)
-> +				goto out;
-> +			inode_lock(inode);
-> +			rc =3D notify_change(idmap, path->dentry,
-> +					   &newattrs, NULL);
-> +			inode_unlock(inode);
-> +			mnt_drop_write(path->mnt);
-> +			if (rc)
-> +				goto out;
-> +		}
-> +		rc =3D -ENOENT;
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-After notify_change() updates the inode's owner or group, does returning
--ENOENT cause smb2_open() to pass stale session IDs to smb_inherit_dacl()?
-
-fs/smb/server/smb2pdu.c:smb2_open() {
-    ...
-		if (rc =3D=3D -ENOENT) {
-			if (test_share_config_flag(work->tcon->share_conf,
-						   KSMBD_SHARE_FLAG_ACL_XATTR)) {
-				rc =3D smb_inherit_dacl(conn, &path, sess->user->uid,
-						      sess->user->gid);
-			}
-    ...
-}
-
-When a non-POSIX create supplies an Owner or Group SID alongside only
-ACCESS_ALLOWED NFS mode ACEs, smb_inherit_dacl() expands inheritable
-CREATOR_OWNER and CREATOR_GROUP ACEs using sess->user->uid and
-sess->user->gid rather than the newly applied inode ownership.  Passing the
-updated inode uid and gid to smb_inherit_dacl() would keep the inherited
-ACEs consistent with the inode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224033440.507-=
-1-sid753855@gmail.com?part=3D1
