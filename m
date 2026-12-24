@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112782;
-	b=ztOJy/ktazss1C/CleI6lkU7DbHsNvkwFb2eMRM1s8BUW0NYXkjei95ZOl+diefrjgp0
-	 bESIUssYs4zfO063msR2QcF1S+82ISEJ4iucbgjGaAllrcGZLfmZDHj1oGdU+JPbn89xo
-	 oG45FctceMCHg9Fli84IYgEvdvwssSZ6zRUZ4tzVal+y6HFWDUjnrpiB/oTtFwvk9Zkwq
-	 tiS0tXF+0UFNS/CjMTIR1NeSwZbTOA2uOrr1pCgHR4GPm3kX0YuLVkwG7YhxND0Gzn6tn
-	 EQ7p0XjNFZ2/9SyLx4eg1t2sussaiA8cZweB1Be4FdhpbuL6sHos82vHPF0+upMHfJw==
+	t=1798113512;
+	b=MxWJHpVj6dubwE2k6aLvq/uGjmSInUknN9/Hs2JJ8EadjF8utlinDyfbJfLXCLF4F0g0
+	 +0wfzruHLRaTcUOI44GPwgn9Hzoj1fyBmnL1mKz6if5BdwUIG1gMOCqZiYLp4fzbuLJGt
+	 +qpBd5wmkgja6kX7sLNhdIsKf1W+1sH2fyh0S5XnBMtaBIuIFhzoF48/DSZCaSSzUTigt
+	 s3ukLpL+EU1ngCkwjJm/iCcJHdhBBycbt8Q4OG+iNFgiYrutd1u+zWM+MSLMdfWNayzoR
+	 NJqEfW8Gn7FcjbS1AhD7l/BfKOitCeIXDy2H9XMKcR2JWplA27uO2qCHDRRytPYTVOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112782;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IhMrPPypcOElroZO9kdkPmqhgMCaMhqjIjbcxPRbF10=;
-	b=g6Ss1sp5cIvEPslzD52nC3cslmp4FjUbCCurer/rYKPVtqqq0NYEspks3e5hAoc1hG4O
-	 S1y2Owd3H35FbjxLqFL7SIzCNK0MmZYOnzQG4yixlbNAgv6VUAu3QvzMhIWzYXr068UBG
-	 Vx3NxFGWjynRoisBsIjI5Ks81x6azI/ATb01Mnuwx6hY1vmpG/Tk2qAFAZLY0h8yQr855
-	 /mCxJdBRN1rBi0ZVXl2i63S28p+csPy8ztDiei5OFNHwPtpi/syEwMxI7SUkGdAtIcrdY
-	 YmVBsV7tXizCBIQ5SznfegT4E1dEq6JfNS/sX3D+ydMB4syTQbBqV2cdaDyF24b/rnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113512;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WgLxxaZY5DGlc82ykWntZt4alaVAvmrCbWt/605NcmU=;
+	b=vOJVYU0B2B3uwDo2smvEtAeZ5CDp2odP1vTpu2Rpvinc5CDdJ330j9wDAYDVSDyg3wks
+	 4WyT2IFS+DV91FFPeHKjdJmL1aTgy3XlDktMuYhg7hoX6w0RTnJjQpN+nE5cFdc6GNaRW
+	 HT97EjrnaluWaatk9NiCwftj+S7kEL3bcrxRcYQ3rq6eDfW+CXT2+ojZNdJxgFKjanPxp
+	 +ZOqQtE+YJ0RPmiOzsAK9SwTUE4nrroJILeCIjXgl776StpfGjm2OrO3MAUjnf5ZIs+8/
+	 8vYiKfr77WII9N81fzHa6CD3bkdXNONEjfBs1KpRhptPmoTHnzPqqAScuSupuqMSwpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PaRkY7MB;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2845A606A326
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 11:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2845A606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx0Q7vw7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB04606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 11:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PaRkY7MB
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 42D8DC9313; Thu, 24 Dec 2026 20:46:21 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798112781;
-	bh=O6sklBATPB87HuOtzsK/VY4xQz0VKl8dj+nuei3vSjE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PaRkY7MBcY/AqvFpJj+OHj6ORZf+TQMxcg26bClx1MWoTFxkVEr5g4CNNZ93agsvy
-	 AOkdTRP8RQ/zxkuIcUwVA6eZtSjrsoG2phVie93ug33hWU/V+IFU5sbuMlEWUCCPZz
-	 Zdj1nJbgq5tGs7v4t3roUNvFFLHvOebElMgmIn1xh15ged+hgJ5BoLXABQCDhzFAtC
-	 yCfKdIFeLvNAWFBoroWO/BgAbqhAta+uR9pexMI4XIhWJdokQy0bVnQut/YnuZuvon
-	 kjgdWh6oo8gn6sXwpHQV79Xwjx9XO4TJvGb8My4L/yfmmsO6Gq0jzv5iP5/zj84Bx2
-	 3YBcSz0TjK8Lw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 3/3] smb: client: show the group bits if owner and group
- have the same SID
-Date: Thu, 24 Dec 2026 20:46:06 +0900
-Message-ID: <20261224-cifs-chmod-v2-3-zakinko@snowrabbit.org>
-In-Reply-To: <20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx0Q7vw7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B283D1F000DA;
+	Thu, 24 Dec 2026 11:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798113511;
+	bh=WgLxxaZY5DGlc82ykWntZt4alaVAvmrCbWt/605NcmU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hx0Q7vw75kTr+D/IWlowK1EE0g3tBhXFFDppfLEOoG1NRZyVmg62490Ovi4tAhW61
+	 SItb80Fl1cFRiSWFltsiGs4yKHvi0A9w3QlbB4DVKDARHQhD365ubrINjcllo1lWXE
+	 UBzFUrubSvrckjxYWBxCdTaEEDFAUs1tlaJxILquHBxKXXKzfplWWRbuyyFnhbbRl6
+	 W/6wa/TVvAgSg+zUjgjvOXxqndpb/+l2NIbi30IJtAuWyZi9rnmKGgeIchw4bZycsm
+	 37pEOw4mRviB7M5G6ALJW1CDeZ0KlP5In5XSY3WlWkTcX43bH5WYiBK1sL9Jbjhbt6
+	 J1k6D3EaHC1YQ==
+Message-ID: <sashiko-outbox-287265@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] smb: client: give FILE_DELETE_CHILD only to
+ those who can write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Showta Ishizaki" <zakinko@snowrabbit.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261224-cifs-chmod-v2-2-zakinko@snowrabbit.org>
 References: <20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org>
+ <20261224-cifs-chmod-v2-2-zakinko@snowrabbit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -63,90 +61,54 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 11:58:31 +0000
 
-On Windows the owner and the group of a file can be the same SID. With
-cifsacl, parse_dacl() then takes all ACEs of that SID for the owner, and
-the group bits always read as 0. chmod 0755 sets 0555, the more
-restrictive of the two modes for both, but stat shows 0505.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] smb: client: populate_new_aces() and parse_dacl() disagree on
+  mount sticky bit
+--
 
-Use these ACEs for the group bits too. Leave out FILE_DELETE_CHILD there,
-as it would clear the sticky bit that the owner's ACE stands for. The
-group is the owner here, so the sticky bit only matters if others can
-write.
+commit 81348d88bb46e962ea8e5a27c52eb79e018de904
+Author: Showta Ishizaki <zakinko@snowrabbit.org>
 
-Fixes: 0f22053e811c ("cifs: Fix unix perm bits to cifsacl conversion for "other" bits.")
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/smb/client/cifsacl.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+smb: client: give FILE_DELETE_CHILD only to those who can write
 
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index d80eea9..a04e258 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -985,6 +985,8 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 		umode_t denied_mode = 0;
- 		umode_t mount_sticky = fattr->cf_mode & 01000;
- 		bool exact_mode = false;
-+		bool same_sid = pownersid->num_subauth == pgrpsid->num_subauth &&
-+				compare_sids(pownersid, pgrpsid) == 0;
- 
- 		ppace = kmalloc_objs(struct smb_ace *, num_aces);
- 		if (!ppace)
-@@ -1018,6 +1020,18 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 							&fattr->cf_mode,
- 							&denied_mode,
- 							ACL_OWNER_MASK);
-+					/*
-+					 * The SID can stand for the group as
-+					 * well. FILE_DELETE_CHILD is that of
-+					 * the owner then.
-+					 */
-+					if (same_sid)
-+						access_flags_to_mode(ppace[i]->access_req &
-+								~cpu_to_le32(FILE_DELETE_CHILD),
-+								ppace[i]->type,
-+								&fattr->cf_mode,
-+								&denied_mode,
-+								ACL_GROUP_MASK);
- 				} else if (compare_sids(&(ppace[i]->sid), pgrpsid) == 0) {
- 					access_flags_to_mode(ppace[i]->access_req,
- 							ppace[i]->type,
-@@ -1050,7 +1064,7 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 		 * write. That does not make a sticky bit. Keep one that comes
- 		 * from file_mode or dir_mode.
- 		 */
--		if (!exact_mode && !(fattr->cf_mode & 0022))
-+		if (!exact_mode && !(fattr->cf_mode & (same_sid ? 0002 : 0022)))
- 			fattr->cf_mode &= ~01000 | mount_sticky;
- 	}
- 
-@@ -1149,6 +1163,7 @@ static void populate_new_aces(char *nacl_base,
- 	__u32 user_access, group_access, other_access;
- 	__u32 deny_user_access, deny_group_access;
- 	bool sticky_set = false;
-+	umode_t others_write = 0022;
- 	struct smb_ace *pnntace = NULL;
- 
- 	nmode = *pnmode;
-@@ -1184,6 +1199,7 @@ static void populate_new_aces(char *nacl_base,
- 		 */
- 		user_mode = nmode & (nmode << 3) & 0700;
- 		group_mode = nmode & (nmode >> 3) & 0070;
-+		others_write = 0002;
- 	} else {
- 		user_mode = nmode & 0700;
- 		group_mode = nmode & 0070;
-@@ -1201,7 +1217,7 @@ static void populate_new_aces(char *nacl_base,
- 	 * If only the owner can write, a sticky bit changes nothing, and the
- 	 * ACL is the same with and without it.
- 	 */
--	if (!((group_mode | other_mode) & 0022))
-+	if (!((group_mode | other_mode) & others_write))
- 		*pnmode &= ~01000;
- 
- 	/* This tells if we should allow delete child for group and everyone. */
--- 
-2.54.0
+This commit restricts FILE_DELETE_CHILD to group and other ACEs that have
+write permission and stops parse_dacl() from inferring a sticky bit when
+neither group nor others can write.  It also clears the sticky bit in
+populate_new_aces() when neither group nor others can write.
+
+> diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+> index d554c29d04021..d80eea9a7b28a 100644
+> --- a/fs/smb/client/cifsacl.c
+> +++ b/fs/smb/client/cifsacl.c
+
+[ ... ]
+
+> @@ -1184,6 +1197,13 @@ static void populate_new_aces(char *nacl_base,
+> =20
+>  	*pnmode =3D user_mode | group_mode | other_mode | (nmode & ~0777);
+> =20
+> +	/*
+> +	 * If only the owner can write, a sticky bit changes nothing, and the
+> +	 * ACL is the same with and without it.
+> +	 */
+> +	if (!((group_mode | other_mode) & 0022))
+> +		*pnmode &=3D ~01000;
+
+[Severity: Medium]
+Does clearing 01000 unconditionally here disagree with parse_dacl() when
+dir_mode or file_mode has the sticky bit set?
+
+On a cifsacl mount with dir_mode=3D01755, chmod 1755 drops 01000 from
+*pnmode and cifs_setattr_nounix() caches 0755 in inode->i_mode.  Once
+the attribute cache expires, parse_dacl() preserves mount_sticky from
+dir_mode and flips inode->i_mode back to 1755 for the same ACL.
+
+Should populate_new_aces() keep the mount's sticky bit in *pnmode instead
+of always clearing it, to match parse_dacl()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-cifs-chmod=
+-v2-0-zakinko@snowrabbit.org?part=3D2
