@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151956;
-	b=ifNxBK/brC0PB9EqkjY09xQSrsoDBygbVK81jL9CNxIh6X6VDhfxp6PFR/3r2CEINbNY
-	 EE8HQHdE1kXr4epk3hGU8JPUm/6ezgvU1IkTLQT4+tYJYEWzTYb+iJ1GXtUPrOXZzZ/qf
-	 EkzysdPVl/WFRWWdnDedVmfMclAIt5qR77tLHjy4wfoh5lmGUJHtRnILmg5zzEombnPOi
-	 fSPp+XhTGBwUAQsyAubyVKZq9zJ1cMW6S8NCzw3zUsZCJi1nwR2vbBeWanr1F/cI9CEYO
-	 oirfTCzt4LGmBM2rNcgDRhPbdKGrA5U2DUsL5HcskrSzdD9XJSJ1U1i3hzl8FCu3Dzg==
+	t=1798153301;
+	b=bZje8jPGRlvPKjtlwe0C0InOtUFy4LlJubFDJfgndBc5Kwemganky0nJm3VZmZhInfP+
+	 Q+Ll3wfTxrXjEdRDENWj22QSxcVbgJc+04hSPIriNUeDZcwJz5bhSEEo/A7BR9uGAthwC
+	 ALtxR/x8Swz/5zhxg34PqKT+ZJTvJau/5CMLljujx5j93I3IzJw8e4tKcj2HelY1SSJVa
+	 ufQi7YjGXPxvRzXcc8u8z+JARPFzeovelPDMcFNRiDveOi2p5rwFSH3pkNaii0EDsq56j
+	 aoUjX3jGFGBUiZnywoL7BJahxgS6NYziawwkkdg3BQfM3MPTNHxg+Vh+a3Kn6qDRfzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151956;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mYVY+LuzERYUIV23ZQ6jLW7+ySKdwGS1ljshY4+FC0g=;
-	b=vBiJSAewD2ELSS0vVfBKtmsdP3MRcVf3I/HLu0uMRNtZ5j+8hpwpQ5viVPjR8+IRGFcJ
-	 3P6smnJcS8RfWG7FLMM7H/uQltr1LygP0LFtAz6eAiCRoFVL8vThMEcu83pNzqPUq6z+M
-	 NCj+ny6Z3D5Rpq/5bnyhK2Chjx54Ikx0zK9KgclPbyRwqjau5O5O/5tMDmytmUswP20xF
-	 1pA535Pi6l4f6nKaxiHa8Y+aBo4vFCXd3dia5beb4w1RlX1E3N0kf7uHRPSei9jNqAy1Y
-	 uxrHniLvU7oA7QRYL3Bg0JAoYjySdmRxNxutgfSlDda+RdUlzT0Mzo/mwrKMrk9QmKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798153301;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eSrlj1vX+mX5OpbaaLwi3mvN0BeQxs7imb9cbhrV81M=;
+	b=r6JHWXoK+LAdz61ubzR3iO0+ffJpAq37hLtWDGVZlfVQyGcFg2Gh1XX1YyDvERPpejbj
+	 qcuk3UrRkLIFu56nUtRcCV3dnaambhFMt2miPSF6/Jc0bMqrzlauMYNjlY5ljvAIVKpIt
+	 ZYf+XuN76bQhmBRgF/exisOZfpJCn8DqGkiR1T3xQ9i3+1isbkQ+5iS1UFI+4TKpLC7C9
+	 +lRM+Q5sdPtS8fx+BMjk/wcGMvCC88Mjvk2bshAF7XGLf5ThFB0MrJ+tc3PJAZkMtU5nY
+	 cGuFAxFtkcyIz9yazO8H0AEm9wcordTKrVBfoOAfDvYAiPH6H4L/7ZlB/IbFNZkkiBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LbaPA1yc;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNrvKFzs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1557606A31A;
-	Thu, 24 Dec 2026 22:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1557606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB648606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 23:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=LbaPA1yc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=mYVY+LuzERYUIV23ZQ6jLW7+ySKdwGS1ljshY4+FC0g=; b=LbaPA1ycaUcV3AwSVhSrb2EGg4
-	tcEGKZ427bHX3WD65xVDuDO9eTs3Fx7LhCJf6FS166FDID/nu+08pK9E825Wi3OWCcgUkMMOwfDXM
-	HV5BL4yT2oqBoXiWehvkv1DbNfowZCtKYLQge9Do+2xYrFdiOhdF73WXLE9QsHQM5GTNkKKIATv8v
-	uLrxPeKml3mf3Uc0TzOEYZoMoTESGwKaIAONpb30smGq4GgXAtmd3G5nWiAJPoS7+KZINy7/hMesl
-	7snIJBqsBU3j1pUEGRCvD3aL4mT+Dde1chHmH2soGDPwIdiqZSjQoiM1XaM6f1CvM/qiJvorpHec/
-	UlH8wpshmZl350Ra41gSDDwSWZQ/HTlSSsUFuhUydY0/V0d8GcZU8PYK93PH2/AqIdlG7Ia8j8Mpp
-	AIdGgf0taC0bB1xm8DDlx/iR3cu7qXVc8i0QtezxxwMj5elOGm3d0zRXU77UV/3VSzA5PvatWoGFx
-	B0WDpsoU+mCn1Ga/tGQBYpnF;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xgrSk-000000025Tx-2AJG;
-	Thu, 24 Dec 2026 22:39:06 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	OpenSec Intelligence <security@opensec.in>,
-	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Namjae Jeon <linkinjeon@samba.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without MRs
-Date: Thu, 24 Dec 2026 23:38:57 +0100
-Message-ID: <20261224223857.3216903-1-metze@samba.org>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNrvKFzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4729E1F000D9;
+	Thu, 24 Dec 2026 23:01:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798153301;
+	bh=eSrlj1vX+mX5OpbaaLwi3mvN0BeQxs7imb9cbhrV81M=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=YNrvKFzs5FP9iHvZKwJR/Dp3Qkml0wZ5sGGWRcfFpJri7O/8h9n/xcVgMou5gN9+n
+	 WJxWPRppd6L5aLAsBjrqKEuqx4BfPT/bJ4Hh5zAgQC/Z7H3P8N2ZNMztGhqxJFT+kz
+	 zjD+rHPrrevs5LxYEoHWlwrMEmNTm6yyU/1K6h/HNnMDX/nf7BzMENUMnWInTI3/m0
+	 xomPb7uwz+a6aOrwpg5waf9pFZ40gtskCDTMWfcZs4O276yIdcssqwlOImj8WfmbpF
+	 tBn95EU1sDaY0mut++DcVJX0XozxDzOWXADAZ+nBDhSIsS44zp31XtTKdlH0phs8sy
+	 SvF8zu6pAI1yA==
+Message-ID: <sashiko-outbox-287740@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without
+ MRs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
+In-Reply-To: <20261224223857.3216903-1-metze@samba.org>
+References: <20261224223857.3216903-1-metze@samba.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -72,96 +59,119 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 23:01:40 +0000
 
-smbdirect_accept_init_params() sizes sc->rw_io.credits.max via
-rdma_rw_mr_factor(), which assumes the MR based rdma_rw path whenever
-rdma_rw_can_use_mr() is true, which is always the case for iWarp, and
-otherwise divides by max_sge_rd. But RDMA WRITEs never use MRs, and on
-devices without MRs both directions use rdma_rw_init_map_wrs_bvec() if
-the IOVA based bvec path isn't available (e.g. rxe or siw, which use
-virtual DMA). That needs one WR per qp->max_write_sge pages, which is
-cap.max_send_sge (SMBDIRECT_SEND_IO_MAX_SGE, 6) from ib_create_qp().
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] smb: smbdirect: non-power-of-two num_pages hangs
+  multi-descriptor RDMA I/O
+- [High] smb: smbdirect: max_rdma_ctxs inflation causes 38x MR and 3x WR
+  amplification
+- [Low] smb: smbdirect: accept.c comment and commit log cite unused
+  bvec/IOVA path
+--
 
-credits.max is also max_rdma_ctxs, which sizes the send queue in
-smbdirect_connection_create_qp(). With rxe and the default
-max_read_write_size of 8 MiB, a single transfer needs 342 WRs, but only
-65 were reserved, so an SMB2 READ or WRITE of the client can overfill
-the send queue, also together with the SENDs the client keeps queued.
-ib_post_send() then fails after the first WRs of the chain were
-accepted, and the error paths free the data buffer of the request or
-the messages of a send batch while the accepted WRs still use them.
+commit 9fd1582df0056e4f0b667709213f580e3927b8b6
+Author: Stefan Metzmacher <metze@samba.org>
 
-With siw (max_fast_reg_page_list_len=256, max_read_write_size=1M)
-credits.max was 1 + 1 = 2, but an RDMA WRITE of ~33 pages needed
-DIV_ROUND_UP(33, 6) = 6 WRs, so the transfer failed with
-"credits:6 > max:2".
+smb: smbdirect: size rw credits for RDMA WRITEs without MRs
 
-Use the maximum of rdma_rw_mr_factor() and
-DIV_ROUND_UP(maxpages, SMBDIRECT_SEND_IO_MAX_SGE). As credits.max is
-also used as max_rdma_ctxs, this makes the QP's send queue and the
-rdma_rw MR pool bigger, also for devices which would use MRs or the
-IOVA path, but smbdirect_connection_create_qp() already checks that
-the device supports the resulting size.
+This commit clamps sc->rw_io.credits.max in smbdirect_accept_init_params()
+to at least DIV_ROUND_UP(maxpages, SMBDIRECT_SEND_IO_MAX_SGE) so that RDMA
+writes without MRs have enough send WRs.
 
-Before commit 0bd73ae09ba1 ("smb: server: allocate enough space for RW
-WRs and ib_drain_qp()") the WRs per credit were calculated from the
-number of SGEs per WR.
+> diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
+> index d9e2fea73e384..ca640d427cfbb 100644
+> --- a/fs/smb/smbdirect/accept.c
+> +++ b/fs/smb/smbdirect/accept.c
+> @@ -231,6 +231,20 @@ static int smbdirect_accept_init_params(struct smbdi=
+rect_socket *sc)
+>  		sc->rw_io.credits.max =3D rdma_rw_mr_factor(sc->ib.dev,
+>  							  sc->rdma.cm_id->port_num,
+>  							  maxpages);
+> +		/*
+> +		 * rdma_rw_mr_factor() assumes the MR based rdma_rw path,
+> +		 * which is always the case for iWarp, but only for RDMA
+> +		 * READs: RDMA WRITEs never use MRs. If the IOVA based bvec
+> +		 * path isn't available either (e.g. siw, which uses
+> +		 * virtual DMA), rdma_rw_ctx_init_bvec() falls back to
+> +		 * rdma_rw_init_map_wrs_bvec(), which needs one WR per
+> +		 * qp->max_write_sge pages. That gets cap.max_send_sge
+> +		 * (SMBDIRECT_SEND_IO_MAX_SGE) from ib_create_qp(), see
+> +		 * smbdirect_connection_create_qp().
+> +		 */
 
-Reported-by: OpenSec Intelligence <security@opensec.in>
-Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Namjae Jeon <linkinjeon@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
-This patch was developed with the help of Claude (Anthropic), which was
-used for code analysis and writing parts of the commit message. I
-reviewed the change and take full responsibility for it.
+[Severity: Low]
+Is this comment (and the commit message) describing an unmerged bvec
+conversion rather than the current code?
 
-Trees before v7.1 have this code in smb_direct_init_params() in
-fs/smb/server/transport_rdma.c and need a backport.
+smbdirect_connection_rdma_xmit() calls the scatterlist API
+rdma_rw_ctx_init(), not rdma_rw_ctx_init_bvec().  rdma_rw_ctx_init() has
+no IOVA-based bvec path and calls rdma_rw_init_map_wrs() for all non-MR
+transfers with sg_cnt > 1 on every RDMA device, not just virtual-DMA
+devices like siw or rxe.
 
-The larger max_rdma_ctxs also enlarges the rdma_rw MR pool and the send
-queue on iWarp devices (cxgb4, irdma), which
-smbdirect_connection_create_qp() checks against the device limits.
----
- fs/smb/smbdirect/accept.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+The commit message also quotes a "credits:6 > max:2" failure on siw, but
+no such check or log message exists in fs/smb/.
 
-diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
-index d9e2fea73e38..ca640d427cfb 100644
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -231,6 +231,20 @@ static int smbdirect_accept_init_params(struct smbdirect_socket *sc)
- 		sc->rw_io.credits.max = rdma_rw_mr_factor(sc->ib.dev,
- 							  sc->rdma.cm_id->port_num,
- 							  maxpages);
-+		/*
-+		 * rdma_rw_mr_factor() assumes the MR based rdma_rw path,
-+		 * which is always the case for iWarp, but only for RDMA
-+		 * READs: RDMA WRITEs never use MRs. If the IOVA based bvec
-+		 * path isn't available either (e.g. siw, which uses
-+		 * virtual DMA), rdma_rw_ctx_init_bvec() falls back to
-+		 * rdma_rw_init_map_wrs_bvec(), which needs one WR per
-+		 * qp->max_write_sge pages. That gets cap.max_send_sge
-+		 * (SMBDIRECT_SEND_IO_MAX_SGE) from ib_create_qp(), see
-+		 * smbdirect_connection_create_qp().
-+		 */
-+		sc->rw_io.credits.max = max(sc->rw_io.credits.max,
-+					    DIV_ROUND_UP(maxpages,
-+							 SMBDIRECT_SEND_IO_MAX_SGE));
- 		sc->rw_io.credits.num_pages = DIV_ROUND_UP(maxpages, sc->rw_io.credits.max);
- 		/* add one extra in order to handle unaligned pages */
- 		sc->rw_io.credits.max += 1;
+> +		sc->rw_io.credits.max =3D max(sc->rw_io.credits.max,
+> +					    DIV_ROUND_UP(maxpages,
+> +							 SMBDIRECT_SEND_IO_MAX_SGE));
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
+[Severity: High]
+Does raising sc->rw_io.credits.max here cause 38x Fast-Reg MR pool
+over-allocation and 3x send WR inflation because credits.max is passed
+directly as qp_cap.max_rdma_ctxs in smbdirect_connection_create_qp()?
 
+At the default 8 MiB max_read_write_size (2048 pages), credits.max jumps
+from 9 to 343.  On all iWARP devices and on mlx5 (where
+rdma_rw_can_use_mr() is true via max_sgl_rd), rdma_rw_init_mrs() then
+preallocates 343 Fast-Reg MRs per connection even though RDMA writes never
+use MRs.
+
+On erdma (max_mr =3D max_qp << 1), maximum concurrent connections per
+1024-QP queue block collapse from ~227 to 5 before ib_mr_pool_init() fails
+with -ENOMEM.  Because smbdirect_listen_connect_request() runs
+smbdirect_accept_connect_request() synchronously under the listener's
+id_priv->handler_mutex, unauthenticated connect requests also trigger 343
+synchronous firmware MR allocations per connection, stalling accepts and
+exhausting HCA MR limits.
+
+In addition, smbdirect_rdma_rw_send_wrs() and rdma_rw_init_qp() multiply
+max_rdma_ctxs by 3 (reg + inv + rw), inflating rdma_send_wr from 27 to
+1029 even though non-MR writes only need 1 WR per 6 SGEs.
+
+Keeping max_rdma_ctxs sized by rdma_rw_mr_factor() while sizing the send
+queue for max(3 * mr_ctxs, DIV_ROUND_UP(maxpages,
+SMBDIRECT_SEND_IO_MAX_SGE)) would avoid both the 38x MR waste and the 3x
+WR amplification.
+
+>  		sc->rw_io.credits.num_pages =3D DIV_ROUND_UP(maxpages, sc->rw_io.credi=
+ts.max);
+>  		/* add one extra in order to handle unaligned pages */
+>  		sc->rw_io.credits.max +=3D 1;
+
+[Severity: High]
+Can setting sc->rw_io.credits.num_pages to 6 with only +1 slack in
+credits.max deadlock valid aligned multi-descriptor RDMA transfers?
+
+At the default 8 MiB max_read_write_size, num_pages becomes 6 and
+credits.max becomes 343 on all RDMA devices.  Because 6 does not divide
+powers of two, smbdirect_connection_rdma_xmit() rounds up each descriptor
+independently: 4 x 2 MiB (or 8 x 1 MiB) descriptors need
+4 * DIV_ROUND_UP(512, 6) =3D 344 credits, exceeding credits.max (343).
+
+smbdirect_connection_wait_for_rw_credits() calls
+smbdirect_socket_wait_for_credits(), which does not check needed against
+credits.max and waits in wait_event_interruptible() until credits.count >=3D
+needed or disconnect.  Since credits.count can never reach 344, the
+ksmbd_io_wq worker hangs until teardown while holding an open ksmbd_file
+and the payload buffer.
+
+For RDMA writes chaining those descriptors via per-descriptor
+rdma_rw_ctx_init() -> rdma_rw_init_map_wrs(), the chain also posts 344
+WRs in one ib_post_send(), exceeding the 343 max_rdma_ctxs QP budget.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224223857.3216=
+903-1-metze@samba.org?part=3D1
