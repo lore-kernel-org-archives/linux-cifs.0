@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798132052;
-	b=X47Pd4INybYq1iQwdNpVq6l8BGLAIlWC6TKW1v9ktNM4WohHzm6KPIpk46ITwajQRBXX
-	 IzClX2MtqaCG+VcMvu95z1wBfowxbV4aZNQExHWZrxQPB0MhCYaQM0lqwz/ZbX5EwWdV3
-	 GCR7ycH5pfOj0tutIIkaZhIKp+ZksyiDcpGpaeQ0R9AS0Ny48UUobL1UlabBxi/L23Qy8
-	 AaoJ49hdM2GcxliaqHrR7rSYtDtchrL2nZDRJNH2jB+EMydYqliBerQh4H0KKM03PwjFt
-	 DCXfvutUI+vOLI2EnV+Diy323/eTn2dbVCBJr7KXRv4qfjWre7Rz/0H4+qXbljDO82A==
+	t=1798137630;
+	b=ATMWE8uH1zKLPumduTFObcOFVPRhYn1nMNHtyhCHezjU09TTGjQm6BAMo4a+uMAZRVYL
+	 0+XODrRM9c5UAfzW9m+ZWBM2/gQ9ze8AWIdsNQbVqs6gQLEi/WWdEnQkbMF5SRtWEjzbb
+	 4XOU9tAljrEnuRNHFziPlRsBBmu0rJ32ditumdbM0rj9KP0s7TnXjB9481fsSVTz4FBSx
+	 Ce6JlnBa36UJ0cq9FeaFLXUYAUX2WhKV287LaOgzj84CVrRAXguTpGa3Ccfb1Gj9PCNCd
+	 wCbLLpPp5eQmhicZhbrDJx6IQoXbqCmnondgey3qZl+lLCqvfvNP83BvTrhdalQWF1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132052;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hOD1zjsXMjyCNTzgoRuhIOLQ8X//wp4sFOCzfDKo4PA=;
-	b=OAr9KVw0vZkKFUCBe4ZIY+1lBpM81OwxFZCzpLNjryZ3G4sLPQA2M90hEunvme7jWt3Z
-	 j7JQJSvgyeUB7P5qP/NIPcYsG9IhzY23/OthEOrCY/pTD/3QHXvDmq8vKfzBZNOSvtbLL
-	 g1qmySYn09ETkcSQcKXzuL2PQCjYyjCY43fu/bEcqAJMdaa9hmdKSLuUaEeJL/OX2Gro4
-	 Dn2zTDyJESnsFjtyhq3YZSYJuKvYuI8tS+t/fZX9by/V4AAZnyNS4XesOG6bpgOa0AoZt
-	 FjB/zevVc0sv7tbqCx300eLR0UuItKFBeIaD//qAOkmo2fJ8sTvrd568BpOr3W8Afng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137630;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+	b=lj3CJpizmSoZFct4cNQ5d1F/ZMGsknqGOKS9lNFXEXxYUhT8RpVHo6kKI+V2ZkpK8jiS
+	 hLxgjmZJDYDxhGEHYFzU76r3eWAv4pP8i3x3U8il+qPR3R1puS22q+DOoxhaASXiJLDXi
+	 2lLI5MoIFP3iUSgTnMDggxUV7GIlYNtSnVuSbMO6zp0VBQt5Z2Dv/gqPqqxCUMGmFQo7P
+	 /GaHRHK5cLQkEdZiS5G0063UhvIehbQrHKQqLxCIiJzGEG/TOreYPFSA7XLRzz701v5m8
+	 XI8yWRH/+dQt8/dWa+DN5udqDSUlx9GHseg1yOH8vC/A95CZOtyScfXCpquuEg+RvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K86ZSeTr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=opensec.in;
+	spf=pass smtp.mailfrom=opensec.in;
+	dkim=pass header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cOl9zLXz;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C07606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 17:07:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C20606A31A
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 18:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C20606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=opensec.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensec.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K86ZSeTr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58861F000D9;
-	Thu, 24 Dec 2026 17:07:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798132051;
-	bh=hOD1zjsXMjyCNTzgoRuhIOLQ8X//wp4sFOCzfDKo4PA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K86ZSeTrPCZRUT++6lFhJYZb8Q567gWyGZz2ZH6nngK1PYqS8CM0FU7uh2HcDOqqz
-	 34KPFYjC1oEhVMeQp54LdmvVAhtIKrDX5SUWhOfKZr2ipg6myIaZJD26Zv0zO6kA0v
-	 FpazEYpzyxRKpMd74flcX8Rncw4ssme1raRQaB9Qk262EebLrBcuWFkYauekqeoSv6
-	 lW+3zRK5i3oCxxlPTTxaFCl/Gr4oCgaZdFKxhiz+kAD47jfSis5Gs1Ok8Er6qXjsD3
-	 7yBCAvSSyj9VBZakvEUOopT9yztdqz1m0yFhzYGOp0zu41UDCHSfEwHhgc2zcinxgv
-	 5zYQj5yVzcyUQ==
-Message-ID: <sashiko-outbox-287550@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ksmbd: drop inherited tcon on compound SESSION_SETUP
- switch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Inanna Malick" <inanna@recursion.wtf>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <60bca7de-af32-441e-bb35-4618e650b888@slotpi10m24>
-References: <60bca7de-af32-441e-bb35-4618e650b888@slotpi10m24>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cOl9zLXz
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-866bde3393eso342637a34.0
+        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 10:40:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=opensec-in.20260707.gappssmtp.com; s=20260707; t=1798137628; x=1798742428; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+        b=cOl9zLXzdceLPUbKBbz44bpNtqJgeaLvRY3OGYmLTDRVzIV6Wu+S9W5c5PXgeOeGll
+         L/GhW093T/3Jle4ZS/CyAKRTA7xorl2P2Q3y6JGI9G+YnqlpRQktMfzTpsmTwJH4yisi
+         hhbT7CgrYOPEO4lXRVYL4vUC0vgeNqcglVznStYNMTLHaQh/9GRgT4VdZr6R/QGrPgwS
+         FxyxqMz+/cFVXom8GyJv0A6bcwWEiHw22kwZl85sYna3T2EIdKyv07p8L+2QxcPh6E0F
+         wiJYsq0fUqA2NnrVzIf4DmZgxJ3NVz+9ies9rszuzutkUXaiH2vfLIjFmUYKVxyBwcdB
+         vxQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798137628; x=1798742428;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2omSp79LU/Sfjg1Su9nynBoZCzwbKvo80x+/I8+SdHM=;
+        b=FZbSpVlB2oUH09F6LAhVxRMWpVnXExihhSRJtnVVsJ4oEEc/0GjQevP7fcS6IhWXVN
+         uB7L2LKmMG87DlR1JAUQn9TYIy+X1IyqdFrYT1y8xLEAoznbLRIhcOoSPHH56QQOi3s2
+         zJPmrkF5d8JZELiChOufHVpbGTGxc2bwDbyjM9WXfqfrCzv2WzS9FBJwpioQIf30WiVY
+         wkYPOObGCqNwgjCLqCJMwtBAkY/lvNOiZLgjYyTuqvJ7R9D0s5QeJaG2NGjPIj/ZAcdR
+         LVToTlUgaUvH81gqcbBGpm1dTtAs9Z3mcCTKJwTwePLVWZoXk18qyK0z3+1UafAGAGP4
+         Vu8g==
+X-Forwarded-Encrypted: i=1; AL+hErHLFrJYSR4HsA5c/uxrkVYyOmal2/6HcRXqSHB6zRkTglj58aohmz9bov6vM97MwOtTMz6R0RCRlqqM@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeHLffttN+IqZ4cG19Bmud9nNRwLGT4XCFMYyChIJUyWG9jPLl
+	fEKWWHtag8XrnGdfWzrk57EHoRMxElQIXCvw6WIkAhCr/AG0lIoXEksnSzUdoNhIyyZI
+X-Gm-Gg: AZFdTZfdyRVSnfVsIykr+heHCTXp63kPQQqU61KrwMwu7purMm+Jekx7M0Lztw89KaM
+	E78yBSKPHnnSXz9mvBUchZ7x4JG5ADlls0qSV3lTiepV2FtrLX9FCAfr5alMiK2lCJCb644ZTJ3
+	v8RGC6U7FZ+ENI2Prx8PZ+70TXFelWU439KJpoCE0fjz19qgBJ45eAjgLZz/AfLomaeVn3AI5/q
+	5FAhy1ADG7iI/AW+vfo10ypqG7Sk9iINUB6RC3VaumDYakQHdzUKkNo2x8J5wDQO27HXocmu6zN
+	JfjpE0ozxzjR2AnBSgvwz3MctltlVXS8c3ReqRpqIoNuyW2DCMtAMoFgVIRq3UaIZHXhxQ3/yGL
+	OoeS+Z+5U71jXeoFK8qpAu7DdZABy9RvKEmb/vcAO/XQhUBkfhLu5yGC4T9a4dxFtkI6SEQh60m
+	5BPKBQlvZWMwI/9WI9q5TJlZxwUgcmmz7ZAMX8tcJGEU7aUaOdh19hXDeIhsR8ZwITTJMPoZuB4
+	SRs6KeBQs5FnHg/jJzZfA3tyu40iE9KMnLHyZ2a7SQzkXF1CaFUfFu7KS6TMhp1hJ4r8i0x0YWr
+	gbpXnwASkrLtOWrZ7/8vY3uNcrt+vh157wIPLfR2F+P4OAd57rZAzancc8BnLXvzbYQSk9L1rrH
+	vlsgx84W5Hp5P3GcR
+X-Received: by 2002:a05:6830:2b12:b0:85c:4897:f2ff with SMTP id 46e09a7af769-866840406a3mr8655074a34.25.1798137628431;
+        Thu, 24 Dec 2026 10:40:28 -0800 (PST)
+Received: from m66706.contaboserver.net (m66706.contaboserver.net. [207.244.246.6])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d200eb5sm17982314a34.20.2026.12.24.10.40.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 10:40:26 -0800 (PST)
+From: "Kushal Khemka (OpenSec)" <security@opensec.in>
+To: pc@manguebit.org,
+	linux-cifs@vger.kernel.org
+Cc: linkinjeon@kernel.org,
+	ronniesahlberg@gmail.com,
+	sprasad@microsoft.com,
+	tom@talpey.com,
+	bharathsm@microsoft.com,
+	dhowells@redhat.com,
+	samba-technical@lists.samba.org,
+	"Kushal Khemka (OpenSec)" <security@opensec.in>,
+	stable@vger.kernel.org
+Subject: [PATCH] smb: client: check the length of RDMA read responses
+Date: Thu, 24 Dec 2026 12:40:22 -0600
+Message-ID: <20261224184022.251474-1-security@opensec.in>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,109 +103,60 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 17:07:31 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ksmbd: smb2_get_ksmbd_tcon() adds tree_conns_lock on compound
-  hot path
-- [Low] ksmbd: smb2_sess_setup() skips work->tcon cleanup when prev_sess
-  is NULL
---
+On an SMB Direct mount, the client believes any length that the server
+puts into a read response, even if it is larger than the request.
 
-commit 091da9cd05ec292edf49e282e06c60ae1ceb68b7
-Author: Inanna Malick <inanna@recursion.wtf>
+For a read done with an MR, cifs_readv_receive() takes the length from
+the DataRemaining field. The bounds check that follows only covers data
+inside the response itself, so the length is added to the subrequest
+unchecked. netfs then marks folios as read that belong to later
+requests, although those requests are still in flight.
 
-ksmbd: drop inherited tcon on compound SESSION_SETUP switch
+These folios can be dropped from the page cache and reused while the
+server can still write to them by RDMA. The false length can also crash
+netfs_read_collection_worker() when it retries a read.
 
-This commit releases and clears work->tcon in smb2_sess_setup() when a
-compound SESSION_SETUP replaces work->sess with a different session or
-clears it.  It also checks in smb2_get_ksmbd_tcon() that an inherited
-work->tcon is present in work->sess->tree_conns and remains in state
-TREE_CONNECTED.
+Fail the read if the server reports more data than was asked for.
 
-> diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index 0888639227ee9..f838c9a9141b1 100644
-> --- a/fs/smb/server/smb2pdu.c
-> +++ b/fs/smb/server/smb2pdu.c
-> @@ -175,12 +175,19 @@ int smb2_get_ksmbd_tcon(struct ksmbd_work *work)
->  	 * Just validate tree id in header with work->tcon->id.
->  	 */
->  	if (work->next_smb2_rcv_hdr_off) {
-> +		struct ksmbd_tree_connect *tcon;
-> +
->  		if (!work->tcon) {
->  			pr_err("The first operation in the compound does not have tcon\n");
->  			return -EINVAL;
->  		}
-> -		if (work->tcon->t_state !=3D TREE_CONNECTED)
-> +		down_read(&work->sess->tree_conns_lock);
-> +		tcon =3D xa_load(&work->sess->tree_conns, work->tcon->id);
-> +		if (tcon !=3D work->tcon || tcon->t_state !=3D TREE_CONNECTED) {
-> +			up_read(&work->sess->tree_conns_lock);
->  			return -ENOENT;
-> +		}
-> +		up_read(&work->sess->tree_conns_lock);
+Reproduced with an unmodified client on mainline, over software RDMA
+(rxe), against a ksmbd server changed to send a false length. Data from
+the server ended up in 512 private pages of another process on the
+client. In a second test, with rsize=65536 and rasize=16777216, the
+client hit a general protection fault in iov_iter_revert().
 
-[Severity: Medium]
-Can taking work->sess->tree_conns_lock on every chained command cause
-contention on the compound hot path?
+With this patch, both reads fail with an I/O error, no private page
+changes and there is no crash. A normal file still reads correctly. It
+was not tested on RDMA hardware.
 
-__handle_ksmbd_work() calls smb2_get_ksmbd_tcon() for each command in a
-compound PDU (such as create, query, and close sequences).  Acquiring and
-releasing this per-session rw_semaphore on every chained command adds
-cacheline bouncing on adjacent hot fields in struct ksmbd_session
-(file_table, last_active, refcnt) across concurrent worker threads, and
-stalls chained commands behind down_write(&sess->tree_conns_lock) holders
-like ksmbd_tree_conn_session_logoff() during blocking Netlink IPC.
+Fixes: 74dcf418fe34 ("CIFS: SMBD: Read correct returned data length for RDMA write (SMB read) I/O")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
+---
+ fs/smb/client/transport.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Since work->tcon is already refcounted and immutably owned by one session,
-could session ownership be checked via a session pointer or ID on struct
-ksmbd_tree_connect alongside READ_ONCE(work->tcon->t_state), or by doing
-the xa_load() under rcu_read_lock()?
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index ea1f4fe42..c47a15292 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1347,6 +1347,13 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	use_rdma_mr = rdata->mr;
+ #endif
+ 	data_len = server->ops->read_data_length(buf, use_rdma_mr);
++	if (use_rdma_mr &&
++	    data_len > rdata->subreq.len - rdata->subreq.transferred) {
++		/* more than we asked the server to write */
++		rdata->result = smb_EIO2(smb_eio_trace_read_rsp_malformed,
++					 data_len, rdata->subreq.len);
++		return cifs_readv_discard(server, mid);
++	}
+ 	if (!use_rdma_mr) {
+ 		if (check_add_overflow(data_offset, data_len, &end_off) ||
+ 		    end_off > buflen) {
 
-[ ... ]
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.53.0
 
-> @@ -3218,12 +3225,18 @@ int smb2_sess_setup(struct ksmbd_work *work)
->  	ksmbd_conn_unlock(conn);
-> =20
->  	/*
-> -	 * Later in a compound, work->sess holds the reference that an
-> -	 * earlier command took. Drop it once this request has installed
-> -	 * its own session there or cleared it.
-> +	 * Later in a compound, work->sess and work->tcon hold references
-> +	 * taken by an earlier command. Drop prev_sess once this request
-> +	 * installs its own session or clears work->sess, and drop any
-> +	 * inherited tree connection when the active session changes.
->  	 */
-> -	if (prev_sess && (installed || !work->sess))
-> +	if (prev_sess && (installed || !work->sess)) {
-> +		if (work->tcon && work->sess !=3D prev_sess) {
-> +			ksmbd_tree_connect_put(work->tcon);
-> +			work->tcon =3D NULL;
-> +		}
->  		ksmbd_user_session_put(prev_sess);
-> +	}
->  	return rc;
->  }
-
-[Severity: Low]
-Does gating the work->tcon cleanup on prev_sess miss clearing a stale
-work->tcon when prev_sess is already NULL?
-
-In a compound containing a tree-scoped command on sess1, SMB2_LOGOFF,
-SMB2_ECHO, and a non-binding SMB2_SESSION_SETUP installing sess2,
-smb2_check_user_session() drops and clears work->sess during SMB2_ECHO
-while leaving work->tcon set to sess1's tcon.  smb2_sess_setup() then sees
-prev_sess =3D=3D NULL and skips releasing work->tcon.
-
-A subsequent tree-scoped command on sess2 bypasses the !work->tcon check in
-smb2_get_ksmbd_tcon() and fails the xa_load() check with -ENOENT
-(STATUS_NETWORK_NAME_DELETED) instead of -EINVAL
-(STATUS_INVALID_PARAMETER).  Moving the work->tcon release outside the
-prev_sess check when (installed || !work->sess) && work->sess !=3D prev_sess
-would keep the cleanup consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/60bca7de-af32-441e-=
-bb35-4618e650b888@slotpi10m24?part=3D1
