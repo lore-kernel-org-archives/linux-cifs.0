@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113609;
-	b=B3DUO+2RzdLgh3rLwN7hFvj8yJQeXpLZ1hO5WfxHlU9MhzIH/zpAs19t/KLKffXjHFrQ
-	 s534/jQRmzLLQ21lTaL8lKIhlocONbiXA5ccSLqAn0SSmxKc+udm7JAvEpI8UqHEMbFQ3
-	 y/bd/aHfc9P0LmdVfW4uA1pP51qslORazUXVR98U1MRUTlAQZvXGaTSyb18WPweqsGMJn
-	 wtkdndiQu69f1EHCHt7Z5IQE/XKJIY46dA1OjPrYEOUfBiLKiTy6jxfYWVWlhHkIksZe4
-	 2Xl6GX64GC5Qw5IBuoc5RYE2cDJjdfesnOkJ4pKKChwU4zaXxVDiicZtlRQqVyzafDw==
+	t=1798116322;
+	b=t8+wS7Oi9PK5jTL20M+g330fmp0UwWwQk0/wRohNALQj4oodeXm56Yg2JVN8kA7Vl9m6
+	 R/xS7cMsitftU7ui+zdW/wIp8NielkO3+ZtJrNUwJ/KJMMAfoWbbWdG3TvPaDgqceatav
+	 kL1/HR1qddtlExoAsSzOOBF850BUmedOaLrTtpeVVEHITXT8IRtaBIyTgGTBy0+0yrix6
+	 T7w3kTFMXqK+aJTHk+hdPJYXt/yI210r2ll7M3hqRn2GITQalBxLPfKgqG93izYf5CGMO
+	 4SNGyrk0Z3SC88YeCnm+9Lcv5zQF5K01iSGiFjJTnZqCFI/kib5DiUwDDgGHMU6G5Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113609;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=S2+Y1Fdr5e28Pm5g3seh3Ju3nXnm16+RFCIsaMiikgI=;
-	b=OJ8Km/gRtpsa7gmVUCZ0nZ8MjJjSdTDAApBiikEJv8LKAEnYi6EHfhYNt6AP6hUt43qy
-	 wRxkoUq0R0tGSY8f2+T1XRE/hiK4O41/vzOwTyE+mzKOgK0qOD6fsu5q+V6gH1INE3Wpm
-	 OEX7iWpNWheJDbNKDnlEK8snjSdeHuCG3o6TlHyC+TBUlGIXS/O8UVVkKdi4tE2EnGRFU
-	 7zRDIwyxJsPrxJydVFCpoFrKdl+srkBJ4kyyudW85rG9OgvzaKvXWY+b7xyhjcVu2j/AZ
-	 clw7riTzzmGGywgmVUn2fWxFz1N6YywEdw96igpdN5NU5LC5c/k5kMsSyEa5q21XCUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116322;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9qgJJH0ci66kSJ3/lszcdexgvcM2++8tD88urIMvn88=;
+	b=OjNfxDZDVGrLz+1bGXZw/lx/l9NZHmWn5M2HkatlsZcKxto2SPE3/jIm7hdHYwP+Z1G2
+	 54StqK5EmiFMgnULzZ9lDON26JDCBg0FRN991WNc+Db1xH3twlE/IXH6ZnmTTZO3EDd5Q
+	 aqB0gljbgNVRHDorZ2jFBYkVS9H9+6zDjEOFUM1s/qYjWcH38EDf7t6uvcH27vMCRkevY
+	 L4NhriHJw+xBqXtAGMmWeichsLJHGeEPoeVYlQYLSSXyfNjfA1ukvrbrbgRIkhcxs8TSa
+	 ghKoIZUNDqtnXfNm7WIcdHWlXFT3hxQBJFXa3WCTSxSOTsfX8wvBnYhyn7DgvaZC0fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCPizYCl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=HrLu0LmZ;
+	arc=none smtp.remote-ip=51.250.60.163
+Received: from forward103d.mail.yandex.net (forward103d.mail.yandex.net [51.250.60.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CE3606A324
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 12:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C53606A322
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 12:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C53606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCPizYCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BCC01F000DC;
-	Thu, 24 Dec 2026 12:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798113608;
-	bh=S2+Y1Fdr5e28Pm5g3seh3Ju3nXnm16+RFCIsaMiikgI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nCPizYClazVjeNykjlCOqOmetD/MLw61vhYTWh+UbXk3jx2nJbUvcExXnpBS89I5Y
-	 rHt7RSPdT9lECLCjZ5NxNYsnpwrheRCwJZ7RQb9Xzac91i+6EDnhKXMbtSDqdM8sTJ
-	 xMg2+tfr4ks/ErEZBwRjzDNVkyac0Sh03NJ7TftraYuIl9ipQXzeyjr/d0tHSgz8hC
-	 fVQypitOeGV92gf/E4+27TikAxO9mdFbG10EiFWG+8/EQm/Y381iMKc8xx496nakRd
-	 rosZlQWh3140//ZYm8JeFgTtbDxt9sFrKV2a3ardig94WmNSgPBJkfquvVilazO5FO
-	 OKvHSEKiqUsnw==
-Message-ID: <sashiko-outbox-287267@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/3] smb: client: fix the rights that chmod gives
- with cifsacl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org>
-References: <20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=HrLu0LmZ
+Received: from mail-nwsmtp-smtp-production-main-62 (mail-nwsmtp-smtp-production-main-62.yp-c.yandex.net)
+	by forward103d.mail.yandex.net (postfix) with ESMTPS id AA9CDC00E9;
+	Thu, 24 Dec 2026 15:45:11 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-62 with ESMTPSA id 9jgLNPARE4Y0-tuQuTkxZ;
+	Thu, 24 Dec 2026 15:45:11 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1798116311; bh=9qgJJH0ci66kSJ3/lszcdexgvcM2++8tD88urIMvn88=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=HrLu0LmZWUmkbKXW6xLmFRYSmaoNpX8uAOxejJV6xXJ8O7IQFSMek9WaLOCrcm5vW
+	 TynJQN7Ppq5s57btNsAxDjLo7Csiqbgj71f91wyGiEPa0GJT5vuoREU0BX3Npm0HEV
+	 Lh9ePz4Y/jmLyyCxaOSdLfVz2yDCDt49FYs7wN6g=
+Authentication-Results: mail-nwsmtp-smtp-production-main-62; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-cifs@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Dmitry Antipov <dmantipov@yandex.ru>,
+	syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Subject: [PATCH] smb: client: do not pass uninitialized value to free_rsp_buf()
+Date: Thu, 24 Dec 2026 15:44:35 +0300
+Message-ID: <20261224124435.422021-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,18 +66,61 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:00:08 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 3-patch series:
+In SMB2_negotiate(), 'rsp' may point inside an uninitialized 'rsp_iov'
+which remains uninitialized in case of cifs_send_recv() failure. To fix
+this, initialize 'rsp' to NULL, use it to handle the data returned by
+cifs_send_recv() only if the latter returns no error, and do not pass
+NULL value to free_rsp_buf().
 
-- Patch 1: no issues found.
-- Patch 2 ("smb: client: give FILE_DELETE_CHILD only to those wh..."): 1
-  potential issue (1 Medium)
-- Patch 3 ("smb: client: show the group bits if owner and group..."): 2
-  potential issues (1 High, 1 Low)
+Reported-by: syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ee68e8ce9c27df02a299
+Fixes: da502f7df03d ("CIFS: Make SendReceive2() takes resp iov")
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+ fs/smb/client/smb2pdu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 4870b8815020..a31ab0a20f5f 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -1149,7 +1149,7 @@ SMB2_negotiate(const unsigned int xid,
+ {
+ 	struct smb_rqst rqst;
+ 	struct smb2_negotiate_req *req;
+-	struct smb2_negotiate_rsp *rsp;
++	struct smb2_negotiate_rsp *rsp = NULL;
+ 	struct kvec iov[1];
+ 	struct kvec rsp_iov;
+ 	int rc;
+@@ -1232,7 +1232,6 @@ SMB2_negotiate(const unsigned int xid,
+ 	rc = cifs_send_recv(xid, ses, server,
+ 			    &rqst, &resp_buftype, flags, &rsp_iov);
+ 	cifs_small_buf_release(req);
+-	rsp = (struct smb2_negotiate_rsp *)rsp_iov.iov_base;
+ 	/*
+ 	 * No tcon so can't do
+ 	 * cifs_stats_inc(&tcon->stats.smb2_stats.smb2_com_fail[SMB2...]);
+@@ -1243,6 +1242,7 @@ SMB2_negotiate(const unsigned int xid,
+ 	} else if (rc != 0)
+ 		goto neg_exit;
+ 
++	rsp = (struct smb2_negotiate_rsp *)rsp_iov.iov_base;
+ 	u16 dialect = le16_to_cpu(rsp->DialectRevision);
+ 	if (strcmp(server->vals->version_string,
+ 		   SMB3ANY_VERSION_STRING) == 0) {
+@@ -1391,7 +1391,8 @@ SMB2_negotiate(const unsigned int xid,
+ 	if (server->cipher_type && !rc)
+ 		rc = smb3_crypto_aead_allocate(server);
+ neg_exit:
+-	free_rsp_buf(resp_buftype, rsp);
++	if (rsp)
++		free_rsp_buf(resp_buftype, rsp);
+ 	return rc;
+ }
+ 
+-- 
+2.56.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-cifs-chmod=
--v2-0-zakinko@snowrabbit.org
