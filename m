@@ -1,55 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798153301;
-	b=bZje8jPGRlvPKjtlwe0C0InOtUFy4LlJubFDJfgndBc5Kwemganky0nJm3VZmZhInfP+
-	 Q+Ll3wfTxrXjEdRDENWj22QSxcVbgJc+04hSPIriNUeDZcwJz5bhSEEo/A7BR9uGAthwC
-	 ALtxR/x8Swz/5zhxg34PqKT+ZJTvJau/5CMLljujx5j93I3IzJw8e4tKcj2HelY1SSJVa
-	 ufQi7YjGXPxvRzXcc8u8z+JARPFzeovelPDMcFNRiDveOi2p5rwFSH3pkNaii0EDsq56j
-	 aoUjX3jGFGBUiZnywoL7BJahxgS6NYziawwkkdg3BQfM3MPTNHxg+Vh+a3Kn6qDRfzQ==
+	t=1798157382;
+	b=NfAZW2ozstXNeJ8d9925/vG3hjV0N8X4b9Anf86YgtIjvzFdAdm74RJuVERD/pIkf3RK
+	 HrvhcCNlXDPs7/3T2jdpoBKS8wUIcAutkTPbGdnZko2DCQnWPQ+MquQPpMs0BOBfYByiW
+	 vzQCmM5iAypxwncjVWiw2OKZUQF5/VicibAKTpuvvUNRNlT2Fg2rsP70X/I2XQbEUyeH6
+	 tOwSHM1uI+ryrYD0xtsg/6cfZZ0YWLBYAeHGpdJm2asvEGwAUxXwIlFEj2eC3P3R/LoOB
+	 R/ywvVZBO8aGHPwvtt1Y/DZMuKPkIMBi8Bj2sN6zg/iWA3eetOaB0N1LrQlvqkwtoYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153301;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eSrlj1vX+mX5OpbaaLwi3mvN0BeQxs7imb9cbhrV81M=;
-	b=r6JHWXoK+LAdz61ubzR3iO0+ffJpAq37hLtWDGVZlfVQyGcFg2Gh1XX1YyDvERPpejbj
-	 qcuk3UrRkLIFu56nUtRcCV3dnaambhFMt2miPSF6/Jc0bMqrzlauMYNjlY5ljvAIVKpIt
-	 ZYf+XuN76bQhmBRgF/exisOZfpJCn8DqGkiR1T3xQ9i3+1isbkQ+5iS1UFI+4TKpLC7C9
-	 +lRM+Q5sdPtS8fx+BMjk/wcGMvCC88Mjvk2bshAF7XGLf5ThFB0MrJ+tc3PJAZkMtU5nY
-	 cGuFAxFtkcyIz9yazO8H0AEm9wcordTKrVBfoOAfDvYAiPH6H4L/7ZlB/IbFNZkkiBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157382;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=;
+	b=JElP59xcT823G38vLur/ueDCIK+T5gvLHH8z6ouGc6nYSr8Fd86RUhtqs27cqgZFtRx+
+	 0EOPT+HXkuYRYXspq+vbS05cd+0WpEN6g85zd4eh+wORU2sgEjwx2MniYO71n1RPngiUN
+	 xGSWjWPDLYYkCDigYfF5vaEqcIE0Qdz+e5dhaTeL8DA8LSMM0iN3GiIisH0GPVymJoUC8
+	 doZJ4vjEwXcAhye7W20yVN8efk1OlWgzRZJpCX2JAonx0ZUWAxZYBBXwiVAHv8ZJ+Jm9v
+	 GBTK+2BKDw1CD8PMEG2Zg5iLB0RQYklJJyNTEIaxqAvGrhlbSUleJ2gJQnJl/m4Rb3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNrvKFzs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=FogPP+Ig;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OQKxef8s;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB648606A31A
-	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 23:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58521606A33E
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 00:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58521606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNrvKFzs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4729E1F000D9;
-	Thu, 24 Dec 2026 23:01:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798153301;
-	bh=eSrlj1vX+mX5OpbaaLwi3mvN0BeQxs7imb9cbhrV81M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YNrvKFzs5FP9iHvZKwJR/Dp3Qkml0wZ5sGGWRcfFpJri7O/8h9n/xcVgMou5gN9+n
-	 WJxWPRppd6L5aLAsBjrqKEuqx4BfPT/bJ4Hh5zAgQC/Z7H3P8N2ZNMztGhqxJFT+kz
-	 zjD+rHPrrevs5LxYEoHWlwrMEmNTm6yyU/1K6h/HNnMDX/nf7BzMENUMnWInTI3/m0
-	 xomPb7uwz+a6aOrwpg5waf9pFZ40gtskCDTMWfcZs4O276yIdcssqwlOImj8WfmbpF
-	 tBn95EU1sDaY0mut++DcVJX0XozxDzOWXADAZ+nBDhSIsS44zp31XtTKdlH0phs8sy
-	 SvF8zu6pAI1yA==
-Message-ID: <sashiko-outbox-287740@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without
- MRs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Metzmacher" <metze@samba.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261224223857.3216903-1-metze@samba.org>
-References: <20261224223857.3216903-1-metze@samba.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=FogPP+Ig;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OQKxef8s
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8F2DF140028D
+	for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 19:09:39 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Thu, 24 Dec 2026 19:09:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798157379; x=
+	1798243779; bh=jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=; b=F
+	ogPP+IgTgcFY0zyPTqv/qow3OGqxASoTOtnQXlQTVwHXaQrhmokywUk9NRYK6Ifq
+	XVqLd91Vuk4wkJWV6zunqnusTIXwhb4B1h1jn6wxd6E8NWuSRXgqnhoi01lzqDVZ
+	nqsJxrN7/YNRHB8h73iKn89nkAkC18B/naRAiVRxUqUyo+Xkuw5DVTRnNkzRlvhf
+	J5v59nXYMqE5t5/y3x3Db7dvp49aJjUge2nQzOglKv/TLkUVZPDubrzeVIs+J/ss
+	VLUo4XI1y5/0WP6GBY/xM67KAu9FDSIv9X6N9rake8f2TGbXRErL+T9XmL1nhYXg
+	d2Co0p5479Iqn97JRsEug==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798157379; x=1798243779; bh=j
+	sVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=; b=OQKxef8sDff5/WEtf
+	d4yUJATqJPKpvDRuD0Wj+u64N8U0MUeKtZPCBXVGgIbPtkiabNUn+A16kn/hwwj5
+	IW1JbpsM1jkY0g01H869lOAwiiSYwOHqKbekAHxdO2fpk0UEBuBWelbTiGkyJtOT
+	BUtuujJDwV2gT3K854k+RNzpSofaK81evLZwDAYLfpWCCo7jieGOVtJlO29Q4JQ4
+	VrzTcRVfozjp47Y9qcHEuJDE+VWUJ+yHWnY6nGSkPRUr242AHe536boLMUYaMZjw
+	lSikNfRBcZJxcLIwK/cTkLuIBGKG26L6zLBbXwyrKeOIG0b1SVVIw/ZGbtooXef6
+	4ZCdw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798157379; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:m+mdx+piNZNYTQBwDLQErIn0mvMAk0XlJswc6CLpOGhnVgE
+	kCrWxbBCYooCYdR4eN187K+8BUtA8AZRh7BGYdGLGaH3k8Q01FsvVHeWUeSqx8Jy
+	34XfPp+IB1N6OjgoZirLgdlrLGAHy0bTH1nUe5pL1zXP7TIiKHMtEkH+qZYGirCk
+	HJm17jul0GKqgd1rmQmpQ4obxIirntXqDEy876OjGeUYjVBFGWkgvmf+CBqj94p8
+	A+cFOpzG+Qt344SYnffraXH6IHV8qC66jHlXyurm9qNih6KBLpO1jSXJoesp4YSs
+	10unRqvxDYbl3yr0SoKxhp9FuH9bZeBsRG0Z43Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:YX5ep0xBjdStDy+Th259MTZ3ACdfKXIpGaQdyw5rBQU=:jsVKLSCEMzh0vRs1RMOu4eFMMG7NVkeJ83JtbRCo6QA=;
+X-ME-Sender: <xms:QrQta137dtTahVb4j4qXK4p05HENhFccgNGzFvvMhFnFpbKY9HIY-g>
+    <xme:QrQta6Uasx5iWqyIkTU53oH1OHxQcvR5u1jWCvBhgzm_lD3Lndr20HL6KroN7P78f
+    3gYAC9lzuFlPhHtWC0cnDs3E9HMNIaIOjBi4j-StKvkE-l-nBAWljed>
+X-ME-Received: <xmr:QrQta_PZnJka2MKxZ9UUypPIdtKv9CmBpaJYzECwj9mbFAOlfM3Vh5QJ4y2WbyKx>
+X-ME-Proxy-Cause: dmFkZTEeyIjGIHvW1tmF2iPVK60vGhaNX3Z68v+YqeciU04SKuYvzW/lkJXC3B1NXNW8B/
+    2wTwJJG0tYGe2OkLHHifceb+aDx/AiJU1simkEqNWE/zBCwHUdqjlsZXXUXrozAmg4/S7+
+    fORnV1ZFkW+Cw/e99THlag5WCcchLaXXpZ42209HFQvGeb/CrBMUvS9OU3tCb9Ye4V1o4K
+    OfkIYj41Z5Rr2HxIj3GJQ7fukJaG4Gg5amyw91jHgWhz4KJiv8DRJ/iftYlmpIpyVGiFXC
+    Db1G6FFf/JvwJ10ZeC3F9Sse2cyE+10WQdw72us3fp1Ckn92Q3ZKZr1b+Uk4fLe5bChlqk
+    xrH7X9UTMxJq/o9xvsq1AuviTw+HSP9IQ8Y/KfUBI0KT8MQtb6EDZHZBN4zZ0bUg7kp2bO
+    grqOVBuueWFlqdJtkNeaAULHKsiIeBWPRsC+x9oxinREVL2p8Bz1DucNqJXktK2KDTGI/M
+    Ogi8aXti+rXr28nUzXz/u5cyjAVnpXvkke+kDFfcFrqBYNEexguRrmeLM8R25h8YPGMcyq
+    67CVCroOqGPvD2oJ57TQGTUSRxEZlB3bfS2NNeS5tnTFqf8BqbIztXrBKwy/8JrMDfbwJW
+    1qNXgHMIIAM6hNAyVQTjiaSzYIwypIeMLy9l90KdYvj7HYP1NkIsUN/dcqCg
+X-ME-Proxy: <xmx:QrQta13xgfA1ECSH6kYtiR358gMGxic7N8lWKwtThr35LoqKAkltpA>
+    <xmx:QrQta7RttB3mhqVD37YTcFYulcjExHTpLVvSMitx3LSSGa04sAEOiA>
+    <xmx:QrQta4nYg7fnSsntwACygxhGgu6jD8ClCGzzyhn6zEUUCYpu4TcVMA>
+    <xmx:QrQta8OBS8xeOrnzOLPWXONS5DMdcGcdCYrWT4VcyHnR8QBGAdfFHA>
+    <xmx:Q7Qta_t9msT-6uncmL8rHrBCEz243fMdXQu4fhJRKVqy1Bkk3mAeh87r>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 24 Dec 2026 19:09:37 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Dairui Zhang <zhangdairui@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sung Byeongchan <tjdqudcks0424@naver.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: reject durable handle reconnects through another share
+Date: Thu, 24 Dec 2026 18:09:21 -0600
+Message-ID: <20261225000921.1815016-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224011847.694-1-choam2426@78researchlab.com>
+References: <20261224011847.694-1-choam2426@78researchlab.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,119 +133,6 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:01:40 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] smb: smbdirect: non-power-of-two num_pages hangs
-  multi-descriptor RDMA I/O
-- [High] smb: smbdirect: max_rdma_ctxs inflation causes 38x MR and 3x WR
-  amplification
-- [Low] smb: smbdirect: accept.c comment and commit log cite unused
-  bvec/IOVA path
---
-
-commit 9fd1582df0056e4f0b667709213f580e3927b8b6
-Author: Stefan Metzmacher <metze@samba.org>
-
-smb: smbdirect: size rw credits for RDMA WRITEs without MRs
-
-This commit clamps sc->rw_io.credits.max in smbdirect_accept_init_params()
-to at least DIV_ROUND_UP(maxpages, SMBDIRECT_SEND_IO_MAX_SGE) so that RDMA
-writes without MRs have enough send WRs.
-
-> diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
-> index d9e2fea73e384..ca640d427cfbb 100644
-> --- a/fs/smb/smbdirect/accept.c
-> +++ b/fs/smb/smbdirect/accept.c
-> @@ -231,6 +231,20 @@ static int smbdirect_accept_init_params(struct smbdi=
-rect_socket *sc)
->  		sc->rw_io.credits.max =3D rdma_rw_mr_factor(sc->ib.dev,
->  							  sc->rdma.cm_id->port_num,
->  							  maxpages);
-> +		/*
-> +		 * rdma_rw_mr_factor() assumes the MR based rdma_rw path,
-> +		 * which is always the case for iWarp, but only for RDMA
-> +		 * READs: RDMA WRITEs never use MRs. If the IOVA based bvec
-> +		 * path isn't available either (e.g. siw, which uses
-> +		 * virtual DMA), rdma_rw_ctx_init_bvec() falls back to
-> +		 * rdma_rw_init_map_wrs_bvec(), which needs one WR per
-> +		 * qp->max_write_sge pages. That gets cap.max_send_sge
-> +		 * (SMBDIRECT_SEND_IO_MAX_SGE) from ib_create_qp(), see
-> +		 * smbdirect_connection_create_qp().
-> +		 */
-
-[Severity: Low]
-Is this comment (and the commit message) describing an unmerged bvec
-conversion rather than the current code?
-
-smbdirect_connection_rdma_xmit() calls the scatterlist API
-rdma_rw_ctx_init(), not rdma_rw_ctx_init_bvec().  rdma_rw_ctx_init() has
-no IOVA-based bvec path and calls rdma_rw_init_map_wrs() for all non-MR
-transfers with sg_cnt > 1 on every RDMA device, not just virtual-DMA
-devices like siw or rxe.
-
-The commit message also quotes a "credits:6 > max:2" failure on siw, but
-no such check or log message exists in fs/smb/.
-
-> +		sc->rw_io.credits.max =3D max(sc->rw_io.credits.max,
-> +					    DIV_ROUND_UP(maxpages,
-> +							 SMBDIRECT_SEND_IO_MAX_SGE));
-
-[Severity: High]
-Does raising sc->rw_io.credits.max here cause 38x Fast-Reg MR pool
-over-allocation and 3x send WR inflation because credits.max is passed
-directly as qp_cap.max_rdma_ctxs in smbdirect_connection_create_qp()?
-
-At the default 8 MiB max_read_write_size (2048 pages), credits.max jumps
-from 9 to 343.  On all iWARP devices and on mlx5 (where
-rdma_rw_can_use_mr() is true via max_sgl_rd), rdma_rw_init_mrs() then
-preallocates 343 Fast-Reg MRs per connection even though RDMA writes never
-use MRs.
-
-On erdma (max_mr =3D max_qp << 1), maximum concurrent connections per
-1024-QP queue block collapse from ~227 to 5 before ib_mr_pool_init() fails
-with -ENOMEM.  Because smbdirect_listen_connect_request() runs
-smbdirect_accept_connect_request() synchronously under the listener's
-id_priv->handler_mutex, unauthenticated connect requests also trigger 343
-synchronous firmware MR allocations per connection, stalling accepts and
-exhausting HCA MR limits.
-
-In addition, smbdirect_rdma_rw_send_wrs() and rdma_rw_init_qp() multiply
-max_rdma_ctxs by 3 (reg + inv + rw), inflating rdma_send_wr from 27 to
-1029 even though non-MR writes only need 1 WR per 6 SGEs.
-
-Keeping max_rdma_ctxs sized by rdma_rw_mr_factor() while sizing the send
-queue for max(3 * mr_ctxs, DIV_ROUND_UP(maxpages,
-SMBDIRECT_SEND_IO_MAX_SGE)) would avoid both the 38x MR waste and the 3x
-WR amplification.
-
->  		sc->rw_io.credits.num_pages =3D DIV_ROUND_UP(maxpages, sc->rw_io.credi=
-ts.max);
->  		/* add one extra in order to handle unaligned pages */
->  		sc->rw_io.credits.max +=3D 1;
-
-[Severity: High]
-Can setting sc->rw_io.credits.num_pages to 6 with only +1 slack in
-credits.max deadlock valid aligned multi-descriptor RDMA transfers?
-
-At the default 8 MiB max_read_write_size, num_pages becomes 6 and
-credits.max becomes 343 on all RDMA devices.  Because 6 does not divide
-powers of two, smbdirect_connection_rdma_xmit() rounds up each descriptor
-independently: 4 x 2 MiB (or 8 x 1 MiB) descriptors need
-4 * DIV_ROUND_UP(512, 6) =3D 344 credits, exceeding credits.max (343).
-
-smbdirect_connection_wait_for_rw_credits() calls
-smbdirect_socket_wait_for_credits(), which does not check needed against
-credits.max and waits in wait_event_interruptible() until credits.count >=3D
-needed or disconnect.  Since credits.count can never reach 344, the
-ksmbd_io_wq worker hangs until teardown while holding an open ksmbd_file
-and the payload buffer.
-
-For RDMA writes chaining those descriptors via per-descriptor
-rdma_rw_ctx_init() -> rdma_rw_init_map_wrs(), the chain also posts 344
-WRs in one ib_post_send(), exceeding the 343 max_rdma_ctxs QP budget.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224223857.3216=
-903-1-metze@samba.org?part=3D1
+Reviewed-by: Ian Bridges <icb@fastmail.org>
