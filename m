@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183947;
-	b=BsXGPRn9YC4x8igoQTkN1c+jmgo36wmUJwZANPUjmmdp0XFeg2H9rgY8UafXilu9cRjE
-	 41SozKK4vnRgphQJG2mMlg3jRKGaKCSfk0oGg0Dk/sBWkv6UmnEpVYbBPAyJnMsg04OhZ
-	 q0ehnyQacmkhhO8e7/evhkERdh1WNnq6WTIQriMhNkl3gh/lagOMLKM1jxbvfYgwmydo5
-	 EjJq7l5LT8BJJ8qr1FYdXMzKONIG9f6gjAwcQDyYy6fr7ONFfFyWKrRi55noEZeslw57v
-	 URtfgJuS0rNHJJWOSrEIoARbtY6WKYRqcj3dyB88PKjpA5tgPCIccCIOtc7GQV2jSAA==
+	t=1798189178;
+	b=APyx6A7g2epo7BgL099erHPyd5qnvR81o97cH944omEqva+fMVX1204gKbwFtzuBrWdV
+	 OXDbJJONwGOv/MnydAZuutJPrsea3CU4N8lJhaSsG4F4Xj1erpsbyibP7aN4gW4hCzVZn
+	 56lsdZHVe8FCpp2BBdnR33YZcBrduMlWd/ual7SRrOTazIpNFYdoeXf5CiI8/fuTYpA+K
+	 ctukBBFmeZ8ICeQchCDdUBDilejtW8/RBfObctsy4GJBupzLO4Ll0aEFfCvEH3u5z8h8F
+	 DY0ZbZRPxD+dizlC/uhE5aj7i8XGSEgDliFN+QKzM6PIcdYaqEXayIizKpF0/KxWerw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183947;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hVvq6d/jMF7ApP9HJEUnSpFJX6TQCY6mP6qlEirtqAY=;
-	b=hdRZvR+EFLrLG/ZwQh5WuNVjiD0IDiBryHKptE9y8l3TyVBwPzqyLjrcF0dtVjAeYOO5
-	 wsj0p7lTD3kICTWnWn8x/i1sNIqCkI+xLdVl4X508Lrp0ZWeGqLzi05UYdPRgYrhUtxQC
-	 HjEXudkCoxVVSSTooZqVW1WxaToCixccIXJFil2C9hJuNfsTQbTFBl6bMOcfhyVZ91/Gp
-	 w06TXBrPQRVEoI6YraCV5Sic8J7/YbqjZYsicwH5/M7UJ/yGonJ44nmml4GsBIl6McjnH
-	 YjOgbzpJkIidb0w0H0EVCItJZDQTs0x0lwSMU8TCRwd2YxobCmFnGYykYHc6kJcYckg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189178;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JM2+Lv37Sa8CFln3Nqgyiu5FuuCQ+pR3Uyr4VPiBK20=;
+	b=wPjYE0Wt2LJdM725LqVSnpal3MPPSreVYKtWOVQkWdh+KbqK7u6YojonO0aIIIiyXGp0
+	 VEYWqS1VNAR00r/7I24vjRhKv4mLTgdbARiCEe43wfAes6iDnYjooDYkwBsbQxrdE+4TE
+	 EgUey4zF7AThghe7JKqji+4oWOz3fmSMkwRK3DQaAm9f6Td3wsYccFzV2vxvhKn3Ugskj
+	 kxEGNF6Wsm9qtXfGaS5YxC6H9r+wPi1QN/EcBwCKYDIMjgcY5AWTlrIaaRCyt2XRu4qWW
+	 GRlAgnES7oTy2yST2lKVqakVLGmpZlC7BjWx8q2kTdrVoWfVU/o+bZSpgx1ExoU09DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mBGp+0C/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3586D606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 07:32:27 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Vh00Kyjq;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2F9B606A323
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 08:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F9B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBGp+0C/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D5A1F000D9;
-	Fri, 25 Dec 2026 07:32:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183947;
-	bh=hVvq6d/jMF7ApP9HJEUnSpFJX6TQCY6mP6qlEirtqAY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mBGp+0C/IXLxUJsP6CMujLurpaWHUz2zAwIUiPKWE60C2WM7MgtIPJ2CcWJMmK4NI
-	 uupeNMcdh87miBrwamnHotfBmQ7ADgut8r+ipvdr/hgpWpgl40aRlz93HFD+4dqaFN
-	 S05fqe0vxksc+Fp3iSzqfpp/NwaStFeJ7YU6XMvHqNhW03lkVAWe95+FBZ3S7Znbkw
-	 AiQlbtpBC1+mNys7CtHs1AcsIakof8B4eplYuEtPsSos7NoXAbQuDsExxwqBufmITL
-	 zgL9w4XtaSJJ4VCo5Zl1JUsNSEwYyt093Lzgh5JKmc0zNff5L1KjFnyxxG9H8aXppc
-	 P0UqnDtpQMbAg==
-Message-ID: <sashiko-outbox-287996@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10] ksmbd: build a response when the connection state
- stops a request
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Claesson" <andreas@aclaesson.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261225-ksmbd-conn-state-rsp-v10-1-51149676b7b7@aclaesson.com>
-References: <20261225-ksmbd-conn-state-rsp-v10-1-51149676b7b7@aclaesson.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Vh00Kyjq
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 5F5E6C92FC; Fri, 25 Dec 2026 17:59:30 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798189170;
+	bh=eU0ADuR24CU0nahlqmCZ01lfbzGuHD0vkuhU95IUm4s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Vh00Kyjq3SjYfhkk2N+UZvq08hN6GRIhH80CQNz6Kjy+oRpC88fbu/QNFBd93O9BV
+	 Dw+AvDwvPeQaV1CwZKL9SZYRGAi6GnGV4884QPuKPttCNoriWis7UZ9BQdcDfK5Pom
+	 XAAYSt5Jz92bJa87HKX5EIm3cPfiTyKTO3nNfwmzZH/58F7EC1+TdhBQjOrNT3muu+
+	 0enOcJVjxyitMz4uGqEQ+aQUoGFQ13TEnO9kkr+3BX6dxDxtCvXVVU71IpSSsBJ1Ld
+	 4tkHk77UMRil849tvQfu2Jid4Cw0vF97vo/rWxKgjNRh/ECpzHe1JY0NHK3NhN60dm
+	 734HxzHC3DzVw==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+    Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+    Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
+    Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH v4 0/3] smb: client: fix the rights that chmod gives with cifsacl
+Date: Fri, 25 Dec 2026 17:59:24 +0900
+Message-ID: <20261225-cifs-chmod-v4-0-zakinko@snowrabbit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,102 +59,83 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:32:26 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ksmbd: read of sess->enc before smp_load_acquire() in
-  ksmbd_conn_state_rsp()
---
+On a mount with cifsacl, chmod can give the group and everyone more than
+the mode says. After chmod 0755 on a directory, anyone can delete the
+files in it, and any of r, w and x comes with DELETE, WRITE_DAC and
+WRITE_OWNER. Some modes also give less: with 0624 the group cannot open
+the file to write.
 
-commit f71e6d7c9f4f01f51dea691237b5bd8ee1f1f296
-Author: Andreas Claesson <andreas@aclaesson.com>
+The first patch fixes the rights for r, w and x. The second one is about
+FILE_DELETE_CHILD, which also marks the sticky bit, so I kept it apart.
+The third one is for files whose owner and group are the same SID. stat
+showed no group bits there: 0505 after chmod 0755, which sets 0555.
 
-ksmbd: build a response when the connection state stops a request
+Thanks to Sashiko for the review of v3. The finding was right. The owner
+of a directory got FILE_DELETE_CHILD with any mode, so on a mount where
+the server checks the access, as with multiuser or noperm, the owner
+could delete the files of others in a directory with 0555. Mainline does
+this too. Now the owner gets it only along with w. The exception is a
+sticky directory where the group or others can write and the owner
+cannot, such as 1577: there it is what marks the sticky bit.
 
-This commit replaces check_conn_state()'s direct SMB1 status write with
-ksmbd_conn_state_rsp() to validate signed or encrypted requests, update
-credits, and pin a STATUS_CONNECTION_DISCONNECTED response before aborting.
-It also extracts smb2_end_compound_rsp() from is_chained_smb2_message().
+I set the modes from 0000 to 1777 on a file and on a directory on
+Windows Server 2025, and every third of them on Samba 4.19.5 with
+acl_xattr and "ignore system acls". No mode gives the owner, the group
+or others less than it says, or the group or others more. Users who may
+not write to a directory cannot delete files in it on either. For the
+owner I tried 256 modes with a file of another user. The owner can now
+delete it only where the mode allows it, or to mark a sticky bit as
+above. On Samba, mainline and v3 allowed it in 80 more.
 
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index f1e15ce803462..7ffdffca45f82 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
+The deny ACE of the group comes after the allow ACE of the owner in 464
+of the 1024 modes. It was 480 in v3 and is 338 in mainline. Windows
+follows such an ACL, but PowerShell refuses to edit it. Samba with its
+default settings does not take it, so there chmod 0402 took effect
+before and does not now, as is already the case for 0705. There is a
+merge request for that at Samba. If you would rather keep the order, the
+first patch of v1 does that.
 
-[ ... ]
+1755 reads back as 0755, as only the owner can write there. 1777 and 1775
+stay as they are. A mount with dir_mode=01755 shows 1755 for both, so
+chmod 0755 reads back as 1755 there. It was 0755 before.
 
-> @@ -177,6 +170,128 @@ static int ksmbd_set_failed_rsp_credits(struct ksmb=
-d_work *work)
+For Samba the kernel was mainline at 204d9a62039b with KASAN and UBSAN.
+For Windows it was the 6.18 kernel of WSL2 with the same patches.
 
-[ ... ]
+I can send the test scripts to you directly.
 
-> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-> +{
-> +	struct ksmbd_conn *conn =3D work->conn;
-> +	struct ksmbd_session *sess =3D work->sess;
-> +	bool signed_req =3D false, charged =3D false, verified =3D false;
-> +	struct smb2_hdr *hdr;
-> +
-> +	if (!work->next_smb2_rcv_hdr_off &&
-> +	    conn->ops->get_cmd_val(work) =3D=3D SMB2_CANCEL_HE) {
-> +		work->send_no_response =3D 1;
-> +		return;
-> +	}
-> +
-> +	if (sess && sess->enc && !work->encrypted &&
-> +	    (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)) {
-> +		work->send_no_response =3D 1;
-> +		return;
-> +	}
-> +
-> +	if (conn->ops->is_sign_req)
-> +		signed_req =3D conn->ops->is_sign_req(work,
-> +						    conn->ops->get_cmd_val(work));
-> +
-> +	/*
-> +	 * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-> +	 * set before the session becomes valid.
-> +	 */
-> +	if (sess && smp_load_acquire(&sess->state) =3D=3D SMB2_SESSION_VALID &&
-> +	    (work->encrypted ? sess->enc : signed_req)) {
+v4:
+ - Patch 1: no change.
+ - Patch 2: give FILE_DELETE_CHILD to the owner only along with w, or to
+   mark a sticky bit.
+ - Patch 3: no change.
 
-[Severity: Medium]
-Can this read of sess->enc observe a stale false value before
-smp_load_acquire(&sess->state)?
+v3:
+ - Patch 1: no change.
+ - Patch 2: with a sticky bit in dir_mode or file_mode, leave the mode in
+   the inode that is also shown when the ACL is read again.
+ - Patch 3: show the group only the bits that others have too. Send the
+   same ACL for 0775 and 1775.
 
-ntlm_authenticate() and krb5_authenticate() set sess->enc =3D true before
-smb2_sess_setup() publishes SMB2_SESSION_VALID with smp_store_release().
-Because smb2_check_user_session() checks work->sess->state with a plain
-load, a request can reach ksmbd_conn_state_rsp() without an acquire:
+v2:
+ - Patch 1: decide where the deny ACE of the group goes by the rights in
+   the ACEs, and not by r, w and x only. Correct a comment.
+ - Patch 2: keep a sticky bit that comes from file_mode or dir_mode.
+ - Patch 3: new.
 
-CPU0 (smb2_sess_setup)            CPU1 (ksmbd_conn_state_rsp)
-ntlm_authenticate()
-  sess->enc =3D true
-smp_store_release(&sess->state,
-                  SMB2_SESSION_VALID)
-                                  smb2_check_user_session()
-                                    if (sess->state !=3D SMB2_SESSION_VALID)
-                                  ksmbd_conn_state_rsp()
-                                    if (sess && sess->enc && ...)
-                                      <-- stale false, bypasses drop
-                                    smp_load_acquire(&sess->state)
-                                      =3D=3D SMB2_SESSION_VALID
-                                    set_sign_rsp()  <-- plaintext reply
+v3: https://lore.kernel.org/linux-cifs/20261225-cifs-chmod-v3-0-zakinko@snowrabbit.org/
+v2: https://lore.kernel.org/linux-cifs/20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org/
 
-On weakly-ordered architectures, the encryption check can see stale
-sess->enc =3D=3D false, and the later smp_load_acquire() path does not
-re-check sess->enc for signed requests, sending a plaintext
-STATUS_CONNECTION_DISCONNECTED response despite mandatory encryption.
+Showta Ishizaki (3):
+  smb: client: use the rights that the mode means in chmod with cifsacl
+  smb: client: give FILE_DELETE_CHILD only to those who can write
+  smb: client: show the group bits if owner and group have the same SID
 
-Reading sess->enc without checking that sess->state is no longer
-SMB2_SESSION_IN_PROGRESS is also a data race with ntlm_authenticate()
-when a chained command inherits an in-progress work->sess.
+ fs/smb/client/cifsacl.c | 142 ++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 112 insertions(+), 30 deletions(-)
 
-Loading sess->state once with smp_load_acquire() before checking
-sess->enc, and skipping it while the session is still in progress, would
-fix both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-ksmbd-conn=
--state-rsp-v10-1-51149676b7b7@aclaesson.com?part=3D1
+-- 
+2.54.0
