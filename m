@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180945;
-	b=kx8DC5ThHOHl4goNyUvL4U873nx9DrF7OIhlCjg7j6N0Asii/Lvc72GbJsSabtO15Q/E
-	 /3602ylKvo77X3peCUIOiztvVbctqrqHt2yb9qN3+CX53G2w0zoxDLiH2lKz1WgyjnViY
-	 a9Rgc2ocBbn1uI0lKXXUjFlQM3TtGVbZ6exe2D1QrO8AHsvtyhhNu4AVeP6MgIy7+d7Hg
-	 UDaSlzl9kBZKIgPnu3N0yWb6KQtfzdszb2mcFsvWcoHkEmi2lgERbCX7akgmYs4N00Jit
-	 PJ2EVLtlOhgQlZ03e9fUMs+wgqHosF5vb1WOKc8t24PLpqvS4XWv6CgT55UCgEJPFSw==
+	t=1798181994;
+	b=JQSU3AazQs+FxvVgT3dWutFsv+CrzR4ZP1urjG0d16KtVaHdXQoRX1d5Re1S76487WHL
+	 Oic0Ycr2P8SfA0DOLvGzCKiy+n8fHQvomz+9hX9neSBLgc55Shv4osdZV6M98vA3+jOLF
+	 r6c265FnXGlGN6zMD7xFTeR3Uda+eSxrvnVaPXv2xOzdKMTBY3YsdEqxPecPnkt1jiGJj
+	 OclFAR3pHFMPP7J2FIy2551XR+22VONHiw6VjxiJQS7RBGeVxd2cUI0xg9+2+sRZPzHRX
+	 Uhv+nnGvsFFxG/oE6M55OgwiWSXO+yUNmIJdXhCB81qunZJndD/j/MpcOJzUNfvzC1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180945;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=be7GysIi44nh3vQmaWNKbBE22IS/sgoneo74TOZKICY=;
-	b=j5CBDDqJ6xlIfDgnzz0QcvkaNPXFIJDP1gDPt16xAAFY8YqgNv0RTn2e8SmXdJRXIs9v
-	 Tevhw9p03770wAvY+dh1KOUMqP6brZKta6jhil/zQEeRsKQo1YhHj2FdX3LvX/a/fb2Lz
-	 WYclGzBvRtZ+yvyV3uUxSahnEXt7FEgJYjAG3iNvifJ14KwIp7cRI414QwfzLkei88MGJ
-	 0FGQu8lvjxwquKcMVl0j7oEYk50tL1CYMcZwZX3NLXmNBz9+v8iapkF1f3rIo5qsulVfV
-	 QuR4+HY3aQkAr/KYatbI9KoobAsDRnENJONUM7MIKYRQrkTJPCjZDbkXb4dmcoxtUnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181994;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+fbXEZktcdF62qC6N5YA7lCbDoMwlScwDqOKfK7JaMQ=;
+	b=zQE4s/1eYiXjo793doi+vSGP/EgkH7fGN0UJQZWQoMXd9wwIrbwq+0YUKXWhobu2g4/z
+	 qHmNcCs0IlgQSwr4/Q7LbT226hgxfg5WBOUu+Hc8vhXWKLrf1WvsIJl+hNBih6u79YRAr
+	 PNMVrA67pDp+wlN4SlNxGvBjhRohjgmuU173fYSC0dU2D7pAJIEdJZtxKaIfb6zGofRix
+	 aUHZZheCkqFl9Yo3qOh14y88J5qkGzMePP5taPjxWgnE022dOvZGPu9XwhdRQafBN+ugV
+	 gBtSKq50t+brMP1Ew1Z3hnvx/+8tI7VkiiZVCnke2Fi1KvlGi5IridAQFMTSKm2fGVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDgbHmAQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=MSAqtJwk;
+	arc=none smtp.remote-ip=91.218.175.33
+Received: from out-33.mta0.migadu.com (unknown [91.218.175.33])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C8606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 06:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9534606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 06:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9534606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDgbHmAQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AA81F000DE
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 06:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798180945;
-	bh=be7GysIi44nh3vQmaWNKbBE22IS/sgoneo74TOZKICY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UDgbHmAQmSjxbPIv1x5AxFiKe3eriCASqQvk5jOSbJyPhxPaC9LSpXJDzA5iv60nO
-	 ooLQN/69IPY7Yx5VSrSw8pn1pRcDCbUJdtryyZhjMYnNzKit9JEwllDZOnPFFuAAsV
-	 REF16sPa4cV3eG4Zrq3leGWLYpWY9fSbDJmZrDG3j9VpmLZ/aOQuDHYtyoBc8WAJ6F
-	 5i4h7ySAdN1xj6rvFc+ko6JfjrG8yy0cPiZd+PQUeT0J4kVyOrWrCfiGbHysYD7Bzy
-	 FBO7VtbJM8+2I5nu2pT/u7h5a8lf/Gfy55X6l2jAoObr/Pirp05f+spUy3jFLH4x9R
-	 lldhuFUEE+WXQ==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59da68672dso517585066b.3
-        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 22:42:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGw6qINodRJDXwKi5eFnsD7q8wPNHQ2HMXK0KzAz/Ob5i3WQU+zNaUqpFB9DVSn045PAkvWIh945Kwf@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3zbXLvJwFdzIpADPAbiUmFxPOjAddXSMm3g6TzlB/F6yLjDZc
-	f7utF4M+T12M0eL4niT802wkQIVY7Mr1yrd/dKhS7kD5iZQPqsF15KYqQygyyXpdoc1+U4VCo4X
-	mWhHkNMo12v2B3r8dqZGHMkt+FquTm3k=
-X-Received: by 2002:a17:907:9309:b0:c55:930d:ff34 with SMTP id
- a640c23a62f3a-c59ea9363e6mr690860666b.44.1798180943762; Thu, 24 Dec 2026
- 22:42:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=MSAqtJwk
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=c2/4qU1jAgQlDqOaDSX1lci8VSzA/8br3YcjUcuGSKE=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798181990; v=1; x=1798786790;
+ b=MSAqtJwkPaPsoDuldh2ikP6U99B5gY6EXKTG618rnUAa99JOwi82GFtDMouGCYc52AEwCXRo
+ sUQl/nUHgKmYE3YfrViqKwN1+dRwoUSQ0w3o/YB6hcwWuGwj/+Lrhzfvd5pfJHjue9b9eiqkVGj
+ gmvWdzwkJ44LJsi6ds6e3wBnaqXOwHYhHCKfzEx93QPb6Vq3V7nvpz4oHcF/x4TpYijNID7VZnD
+ P7nxG77bhwSe92LLQOC0ZZ3WBd0DyEyqigkGrb6JOjKm1l2gPxCIfCVSQEi6V1Y+Db6pXI5BGqM
+ iT+iJhN3NWuldek/fI9qQkOj4O0ka/b7vx8pSy+59mP/A==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6e1af3ebd9c73e90;
+	Fri, 25 Dec 2026 06:59:49 +0000
+X-Mizu-Trace-ID: 6e1af3ebd9c73e90
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <78984def-1448-4321-8320-1ea86935347d@chenxiaosong.com>
+Date: Fri, 25 Dec 2026 14:59:42 +0800
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,63 +60,41 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224011903.712-1-choam2426@78researchlab.com>
- <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com> <20261225032055.1820744-1-icb@fastmail.org>
-In-Reply-To: <20261225032055.1820744-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 15:42:10 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd84n0uWZ2e0n0DTazX_MRvJxkPnXN+6yieOKYqBG-NCyQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o4OlYcB4ZE8WNAZB8ggGtgAFFRbUmigzUMQsoUY1GWlgBNYjposZotTl4
-Message-ID: <CAKYAXd84n0uWZ2e0n0DTazX_MRvJxkPnXN+6yieOKYqBG-NCyQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
-To: Ian Bridges <icb@fastmail.org>
-Cc: Yonghun Shin <choam2426@78researchlab.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH smb3-posix-extensions] FSA: allow rename over files with
+ only POSIX opens
+To: Ralph Boehme <slow@samba.org>, linkinjeon@kernel.org, pc@manguebit.org,
+ tom@talpey.com, senozhatsky@chromium.org, Stefan Metzmacher <metze@samba.org>
+Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
+ ChenXiaoSong <chenxiaosong@kylinos.cn>
+References: <20260805082018.309542-1-chenxiaosong@chenxiaosong.com>
+ <20390239-0e72-40ee-95d5-1f6235ff8c46@samba.org>
+ <47938248-0b4d-49c3-83b1-88b657f93543@chenxiaosong.com>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <47938248-0b4d-49c3-83b1-88b657f93543@chenxiaosong.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026 at 12:21=E2=80=AFPM Ian Bridges <icb@fastmail.org> wro=
-te:
->
-> On Fri, 25 Dec 2026 10:26:06 +0900, Namjae Jeon wrote:
-> > What about alternate data streams? check_lock_range() would pick up
-> > locks on the default stream. This already happens on non-POSIX trees,
-> > but this patch extends the problem to POSIX-enabled trees.
->
-> I can confirm this. Client A holds an exclusive lock on bytes 0-99 of
-> the default stream of "f". Client B copies bytes 0-99 of the named
-> stream "f:s" to another file with FSCTL_SRV_COPYCHUNK. On a tree with
-> the POSIX extensions, this works without the patch. With the patch, it
-> fails with STATUS_FILE_LOCK_CONFLICT. Copying to a named stream fails
-> too.
->
-> I also have a question about truncate.
->
-> The patch changes ftruncate() on Linux clients that mount without
-> the "posix" option. I tested three cases on a cifs.ko mount. All three
-> worked before the patch and now fail with -EACCES:
->
->  - Shrinking a file over a range that another client has locked.
->  - Growing a file across a range that another client has locked beyond
->    EOF.
->  - Shrinking a file over a range where the caller itself holds a shared
->    lock.
->
-> MS-SMB2 does not ask for a lock check when the file size is set. ksmbd
-> already did it for clients without the POSIX extensions. Is it intended
-> that these cases now fail on Linux clients too?
-I don't think we should extend the existing byte-range lock check to
-the cases you described. [MS-FSA] sections 2.1.5.15.1 and 2.1.5.15.5
-do not describe a byte-range lock check for FileAllocationInformation
-or FileEndOfFileInformation.
+Hi Ralph,
 
-Yonghun, could you leave ksmbd_vfs_truncate() unchanged in v3?
-I think we should consider removing the existing byte-range lock check
-in a separate patch.
+The fix patch has already been merged: 
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2d99fbd7ad36ef288700f00102aaee11bcae04b4
 
-Thanks!
->
-> Thanks,
-> Ian
+It seems that this PR is also ready to be merged: 
+https://gitlab.com/smb3-posix-extensions/smb3-posix-extensions/-/merge_requests/11/diffs
+
+On 8/5/26 16:40, ChenXiaoSong wrote:
+> I have created the MR:
+> https://gitlab.com/smb3-posix-extensions/smb3-posix-extensions/-/ 
+> merge_requests/11/diffs
+> 
+> On 8/5/26 16:30, Ralph Boehme wrote:
+>> Can you please create a MR on gitlab?
+> 
+
+-- 
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
+
