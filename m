@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161864;
-	b=BAY4CN/G8f6Uhyj+StNZSKeyZJ1Px8gPjdNgLPAHADHtszhKPQWdo4qcLjXc+hkp4Pb4
-	 sCPIcK8LwK9UuY/juvh62QbOK61FAo3EOYw3NXixY5Y00H5SHjCfK5OBL0rWJjFZLRqyA
-	 j9wYfL4PjRfxG906iz231/906PrHO2deHf9A4lf4mq0be0x8xOzsbSTBviHvRuqKq5InH
-	 G4Hu0hKoUXCB0WUdVSBkNOBHXQ+9UlJMVo/F0yoGyUSHFMuw25gjEFP47FZoLIUplzPu3
-	 l39XXdPH0AEfORpML3GUtFkmqfuahSRfguP99ZD7vNolMvTYee0L/FvAnK3i4eerPrQ==
+	t=1798161981;
+	b=mvIWB2bWcA2DdqPZ8KXBQXdZd8MOI0Mf0dlxqL6e8ZxPxm+14tW1DPw0PKwO1WhOb6dh
+	 camieGs1RGrCIa8yd7e8uh+sO0l/Ajrt2DdnwHdTkDPfTRrFhTt85p/lZsNV07Z6sFEK1
+	 +/CYYvR05EG4tNrk0O1yq6wZpTvc+YgqyzMSz6wOh0ZI8Ga9F5fAT5I1mPSR1f5lWLHlh
+	 TIRhZzDKYbYLMctS/u9ylBapxIZ3hl2KGt2Z/L16p5v9DR0tom4NO1nzEIeKjfiN82BDZ
+	 JSGffKXZX4RONMSLpe7ExFHmyAEmbVbPASRWZdCYOdKR6t3Px9Ja+eSO+6YUqDJXZpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161864;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rYZNjsSiZ5TAS9i3JP8g7hLW6LF6oouiXSqzRoN7oSA=;
-	b=D8qQCh87L5K3OTXpGODx9k9SFp2gaQDzcDQRd6nA7C68d4q8AgaX7PEAjyOUNrSGBnEY
-	 go+7Z8zYXdvkZ9g7enHtBMlyvCYaGWh/klkq9wQQvlc2xuCkqnSglzkDPx0t8iqeTlf3Z
-	 MKg+6ayRRGz9NGrOrKpWZKFzRw3xHMzM68IzY08QLK/a1oGI/qY1NsvzLpHveI2sfeDGc
-	 +itfvM2yhMgcTuQdTIZpajcuuglMa+OEqItyfNlyMfS+BNpHbT5f/VswA841xobzLosji
-	 V9vp+lM6TUXsPc/O5s8oz1PNrGCQytwtzhHcY2Xt0mZhAM1HYXcJAldcg/be+tDaXtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161981;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
+	b=p3HMYDd9s8jxeJTMw1JsgjdZ52zDvY6WfH2u4QJazNmdiZsnVJTeEK9AKG5gK4ciRGn+
+	 4XpWFTzXGOY8KQBVkP+jTs/V1w3dIXt58KupTwHL3ew+Jy0tG/33Bv9gPMvRPX6yWkVDb
+	 Kf5wfmD7oXjo2gP/ogXI36yKiTOsMwKNHj5xxBxoYpjPbcteO5ndA+0UQfVawPFa8LRCA
+	 sHfaa9LyVDekaIjGxdrvsawEPm+LVtQ6p2fbpQCP96epeO9sVr5j9IBkBiMYJd1zL15ru
+	 xRqvG4Kx00xIzoLbLANp3rONoEtV0JpGW6VkUjt38KFufTpeGjW9/QJZLC0tRXDv/MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=hQ0PKJXH;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58AED606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8898C606A31F
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=hQ0PKJXH
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 76250C9358; Fri, 25 Dec 2026 10:24:22 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798161862;
-	bh=ROyZVYFMDsQWHJN8Y+D59hqy5wy5AHJ50sHmfdNB2zY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hQ0PKJXHQL4CbWhLNG90CDEFhN5NQ6Wzu8vUqJBzDDBt9biXZ4pXF1fftw3q/ErG2
-	 K3HfcRR94ZauLeyAop2A3T0kKE4VUuEn08Xih/gSzz7XDuEvfzJ6o89G9xDOCPvGTM
-	 jr6oEKHMidTbdJomFwlTLC3YIYPf8XBAFTWBuAXEfBV/o694suteKRY8lMB3nUCxpD
-	 lpfMDm58GWeLl0WOPajke0dNXZ73XXPO4hK0j4rlUTTXkwgyCui19sN1OCdb+d9W70
-	 1MIW7U/hAfTE8dYCXBYbPs5AO2qLaRQw/KRxChzdgpETOrydwMxshz7f3od7h6npdK
-	 5Nmyvh/0cOoHQ==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v3 3/3] smb: client: show the group bits if owner and group
- have the same SID
-Date: Fri, 25 Dec 2026 10:24:13 +0900
-Message-ID: <20261225-cifs-chmod-v3-3-zakinko@snowrabbit.org>
-In-Reply-To: <20261225-cifs-chmod-v3-0-zakinko@snowrabbit.org>
-References: <20261225-cifs-chmod-v3-0-zakinko@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4147A1F000DA
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798161981;
+	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ogZ6cka2oZc/40NDAz9g/ChEcWE9j02WBp5I5Rx/UyZ0T5oBTh34Q7s2gws0Kq0Rg
+	 Efd+z2mA7nsnFHq0RcjKaEXyQ9DejhHgVZUHzN3iv/VjmDa9LZoG/mV/bSn2Gte/Us
+	 /9CkSb9hFNTxFpy88gk2+r930rHzFqD5TlfUhuWcPt/lGs9/5Q6FMElU46HRfaaqIW
+	 rYwmC7Zopqmvx6GOOhYveO7aa+G9ushY0YHXY8wuo0rFS5On9PpjRbFKmVigdt8u9a
+	 V0R7wdMxDcACMyOHaH/PIN/wdra7p/g0Oxq4O3IRDJb6hPQjp2z9QgdJtRv6Km7v0N
+	 eHWFBRbvJ/DXw==
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so853385a12.2
+        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 17:26:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG6yZvKrFRE2lNfh71fQaS/0gEdU6VTsupF2QTWRZr/0HRF33poIboJBgNn8uYJ7Bb6KJgCW+IgBYXX@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1q+vkM4DEb2yNzV/iHmy6nmFQzKBEkYfQVz1jomVkNzmTkWbw
+	lb9wZ93NlXTWciQFAyrIF4pWjsTbQkdM3NuQQppgGI7b/1BmKWeucDQE7orJlkAL8cwjD9q7jhV
+	k4+6vtSa+MbtZApyI6Repvzc7IOeNzj4=
+X-Received: by 2002:a05:6402:2422:b0:6bd:2ed4:d103 with SMTP id
+ 4fb4d7f45d1cf-6d2ffabbd70mr5819875a12.33.1798161979971; Thu, 24 Dec 2026
+ 17:26:19 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -63,94 +59,55 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261224011903.712-1-choam2426@78researchlab.com>
+In-Reply-To: <20261224011903.712-1-choam2426@78researchlab.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 25 Dec 2026 10:26:06 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rEJ2_m7qjaz4Ah_yHsYfQ_9F7uA2GKJMg91kryqkGDOwEg3e7AuDElfGM
+Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Windows the owner and the group of a file can be the same SID. With
-cifsacl, parse_dacl() then takes all ACEs of that SID for the owner, and
-the group bits always read as 0. chmod 0755 sets 0555, the more
-restrictive of the two modes for both, but stat shows 0505.
-
-Show the group the bits that both the owner and others have. The bits of
-the owner alone are not safe to show. With gid=, or if the SID does not
-map to a gid, the file has the gid of the mount, and its members could
-use the file through the mount as the owner can. So 0750 still shows
-0500.
-
-chmod now returns the same bits. The group is the owner here, so a sticky
-bit only matters if others can write.
-
-Fixes: 0f22053e811c ("cifs: Fix unix perm bits to cifsacl conversion for "other" bits.")
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/smb/client/cifsacl.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index 48050bc..45d6033 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -985,6 +985,8 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 		umode_t denied_mode = 0;
- 		umode_t mount_sticky = fattr->cf_mode & 01000;
- 		bool exact_mode = false;
-+		bool same_sid = pownersid->num_subauth == pgrpsid->num_subauth &&
-+				compare_sids(pownersid, pgrpsid) == 0;
- 
- 		ppace = kmalloc_objs(struct smb_ace *, num_aces);
- 		if (!ppace)
-@@ -1045,6 +1047,16 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 
- 		kfree(ppace);
- 
-+		/*
-+		 * The ACEs of a SID that is both the owner and the group count
-+		 * for the owner above. Show the group only the bits that others
-+		 * have too: the gid can be one that has nothing to do with the
-+		 * SID, such as that of the mount.
-+		 */
-+		if (!exact_mode && same_sid)
-+			fattr->cf_mode |= (fattr->cf_mode >> 3) &
-+					  (fattr->cf_mode << 3) & 0070;
-+
- 		/*
- 		 * The group and others have no FILE_DELETE_CHILD if they cannot
- 		 * write. That does not make a sticky bit. Keep one that comes
-@@ -1143,6 +1155,7 @@ static void populate_new_aces(char *nacl_base,
- 	u32 nsize = 0;
- 	__u64 user_mode;
- 	__u64 group_mode;
-+	__u64 shown_group_mode;
- 	__u64 other_mode;
- 	__u64 deny_user_mode = 0;
- 	__u64 deny_group_mode = 0;
-@@ -1181,12 +1194,18 @@ static void populate_new_aces(char *nacl_base,
- 		/*
- 		 * Case when owner and group SIDs are the same.
- 		 * Set the more restrictive of the two modes.
-+		 * parse_dacl() shows the group only what others have too.
-+		 * A sticky bit is for others only.
- 		 */
- 		user_mode = nmode & (nmode << 3) & 0700;
- 		group_mode = nmode & (nmode >> 3) & 0070;
-+		shown_group_mode = group_mode & (nmode << 3);
-+		if (!(nmode & 0002))
-+			nmode &= ~01000;
- 	} else {
- 		user_mode = nmode & 0700;
- 		group_mode = nmode & 0070;
-+		shown_group_mode = group_mode;
- 	}
- 
- 	other_mode = nmode & 0007;
-@@ -1195,7 +1214,7 @@ static void populate_new_aces(char *nacl_base,
- 	deny_user_mode = ~(user_mode) & ((group_mode << 3) | (other_mode << 6)) & 0700;
- 	deny_group_mode = ~(group_mode) & (other_mode << 3) & 0070;
- 
--	*pnmode = user_mode | group_mode | other_mode | (nmode & ~0777);
-+	*pnmode = user_mode | shown_group_mode | other_mode | (nmode & ~0777);
- 
- 	/* This tells if we should allow delete child for group and everyone. */
- 	if (nmode & 01000)
--- 
-2.54.0
+> @@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
+>
+>         smb_break_all_levII_oplock(work, dst_fp, 1);
+>
+> -       if (!work->tcon->posix_extensions) {
+> -               for (i = 0; i < chunk_count; i++) {
+> -                       src_off = le64_to_cpu(chunks[i].SourceOffset);
+> -                       dst_off = le64_to_cpu(chunks[i].TargetOffset);
+> -                       len = le32_to_cpu(chunks[i].Length);
+> +       for (i = 0; i < chunk_count; i++) {
+> +               src_off = le64_to_cpu(chunks[i].SourceOffset);
+> +               dst_off = le64_to_cpu(chunks[i].TargetOffset);
+> +               len = le32_to_cpu(chunks[i].Length);
+>
+> -                       if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> -                           !ksmbd_vfs_copy_range_valid(dst_off, len))
+> -                               return -E2BIG;
+> +               if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
+> +                   !ksmbd_vfs_copy_range_valid(dst_off, len))
+> +                       return -E2BIG;
+>
+> -                       if (check_lock_range(src_fp->filp, src_off,
+> -                                            src_off + len - 1, READ))
+> -                               return -EAGAIN;
+> -                       if (check_lock_range(dst_fp->filp, dst_off,
+> -                                            dst_off + len - 1, WRITE))
+> -                               return -EAGAIN;
+> -               }
+> +               if (!src_fp->is_posix_ctxt &&
+> +                   check_lock_range(src_fp->filp, src_off,
+> +                                    src_off + len - 1, READ))
+> +                       return -EAGAIN;
+What about alternate data streams? check_lock_range() would pick up
+locks on the default stream. This already happens on non-POSIX trees,
+but this patch extends the problem to POSIX-enabled trees. Could you
+handle streams as ksmbd_vfs_read() and ksmbd_vfs_write() do? The same
+applies to dst_fp.
+Thanks for the patch.
