@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189178;
-	b=bhdUkgX7UC0J6Y+ZbzunZv7YfaERQzsK+BdPDu95g6u2pVlUQwDUc91KOw1aM5H+cm4r
-	 hlO4KS45vs0PAtGm6YiT3aWP3pocj3vHkfwx6cN7S9qtatd/FwmqC1r0+iOMYzYYdnloE
-	 PJVZTlfQOKhNjqpMJWKVFBG4fYRBfNOshYINkGnSAnFXOcYbFEjSnvMoY/2eQ4fBzvZ7L
-	 xVJZmyyIiADtNPrGi48OJnOXqBCa8d6k/Rj0+0dPjKhb+1hE5sYy0HI81L9Hudkhx+D+K
-	 O1FImIgFhI5JNUGEK7gFia/HElONU99yt6JOEeGPy7hrMlg6JC5i0HnRH/IaUU/QA2Q==
+	t=1798189180;
+	b=Iu+aJPltC0QOEbDTuIto5JzknV1VcjgrG1blRIA09/pLHue7ozsJ1l3AeILQYgtOKGVl
+	 3SuNUkrHUXe+kiPYAu5bNHDFA+bO4fFgkjwcpHgP/KwDGlrXYNgF9KMXjNbEmeHtmM0+y
+	 jW+Bf/sUxYgfK5wq82+Ku0aX2le4vL9Z5H53esVRDi3fdmsrHLl7T4QNY3q3tbnjtZiWz
+	 1yLSQAqMDsse5S4GFCMn7IOWC3nvOurIhRUmKQ60GXGSMH0f484zWvNBXON/sBRcyOMeG
+	 QVHpH+9tGTBORqpboVoUnm8/2w7jgBzdSB/Ws2NsZr0cUW9jmT6rJZFqvjqz/nMHQVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189180;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZZrsdNnsaQ9z5DPFTZkQgw/sWutX7INNNAi31lV6y2s=;
-	b=0Hf9PmvQUPDvPMI9AAVBp8pe6lnoZtwF2ndMM5ZqT5fEmOT8w9ZFe/tzAz9xfFw1mLWY
-	 NIZL9doh0XrpPErK0J2aEQI/Xxj+46YhgCkJZIzgwIDMSrc1PFo00Ut7Xa+LvkyNI75LY
-	 p/yMs8gi1gNcXOhu9E9apDd2baxUS+wnW1A9pgvINjWn1BBGEiMwxn6lBNP3L7E/EL9BP
-	 Gyo9miQSkMBYAQcbt+Gx2IL+YQD604Hd7WNiN0J/FMRu9ckMFZLiTAceCHRS19/MXwhnp
-	 9jFYf6q4GTgLgEPrd+9FJiaOFXvLavSFfykWxz8+9ouMOYnbrr1a9zzxzxi3vmoAaAg==
+	bh=Iy2i3rMg1PePvc5XK4mdXUK3eBSJdFNQAzx1wRbdxAk=;
+	b=Mn8WhoPrlVk+nw/1J/39krmzgZB/uT1ILrke14ySEgmkt23kxWfo1o21fnKbdfWfCSz9
+	 LbUGwBCZr3xkYwnW3qisX+TibiI1ai9O/ww80BMubsU9yf7x1Qo9VTfG+1zox+pR35D7N
+	 Xs+CIvB7YqCnmqIMYuBNKo0z77Q8sentTDwRBo6Usci+ggLzb62tV10LXO3DC/vdDOGOi
+	 Vus6/GUpVrg7/Y+yhECef5mkuiYmFPO2hGVpyiTLPSR7V2yQ/+VVOXGT0WSsY6xI66DlW
+	 M1Vv7PWzUzVIacm1ckB5xsxkvlkqt0KhsVPfZ2L6ge4O9wDGbmi/ebp+LUrpdQTg55Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=k5JIWHJ6;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ZS5l3vY2;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 837A9606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 08:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837A9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8383C606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 08:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8383C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=k5JIWHJ6
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ZS5l3vY2
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 99B4DC935A; Fri, 25 Dec 2026 17:59:36 +0900 (JST)
+	id 7D6F1C9358; Fri, 25 Dec 2026 17:59:33 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798189176;
-	bh=ddqLKLTOsvWJE9Mk8XGabzKQyc6lBAo0PfoB0bYWU5U=;
+	s=bambi; t=1798189173;
+	bh=R8X6JzyDZEMHLf8EpTdgEKORuQNLHLczeppxptCpCXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=k5JIWHJ6AbTK1K0zzj2jm7RzvgpefViaGcRIo/wQ+a23CtrrlcBmJ8s1TUnxPSfeL
-	 50Lx2Fd29G2GJmMId88kiEJsJLaXXhpwTEyNdurHuZHP1tWpt4Gt8xuernD8GfOVC2
-	 ImAydab3glr5c0aUUvcay+9GxzxBooHyQaiDSZwb2Enb9qCfpaOmyspxwK1qeoIHiP
-	 SZGKZYzMwv5Ru9B4EQGB4eYM/4BSYh5O6LokX5VcPy5ilobjYp/+qTphBv1VDZfJIR
-	 x+JxJ1fMecHVZtvZgbeMxRp0HGPcvY14+WW//U8DrsZTVwYTB5JYhILeXF4BGMmtiC
-	 tSj6iELc31XFw==
+	b=ZS5l3vY2wQdWnpaAaMCSTxg6ZEsYJ4TciAyC9rRCFPIFlrimkBKfZSADNcWhU7wN9
+	 TAGk0vuoieHKDfB7XK83sR+ni+HMdopG2MNEiN/YwxTqHKL6uQy/HsNMzBU5B9Werc
+	 LFboSydX7BYOxjW1/EEwRFQJ9Aln/okvM7S0rPWBqGfcSR5XyrfaO4bi/98z+xs48Z
+	 fM52FvFCx6qyOyXDJVmZAaue2eH3UZA6LqjkQsh2sBmfDiGEwyqWwZC3lYtoVmQn+t
+	 E9X7mba/68sHmSj3sJ2+vp660whGAP5ojY1DXLYlDl6qrxOUm5skku6HrdFimO4h0O
+	 M07Rp/rdhuidg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
     Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
     Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v4 2/3] smb: client: give FILE_DELETE_CHILD only to those who
- can write
-Date: Fri, 25 Dec 2026 17:59:26 +0900
-Message-ID: <20261225-cifs-chmod-v4-2-zakinko@snowrabbit.org>
+Subject: [PATCH v4 1/3] smb: client: use the rights that the mode means in
+ chmod with cifsacl
+Date: Fri, 25 Dec 2026 17:59:25 +0900
+Message-ID: <20261225-cifs-chmod-v4-1-zakinko@snowrabbit.org>
 In-Reply-To: <20261225-cifs-chmod-v4-0-zakinko@snowrabbit.org>
 References: <20261225-cifs-chmod-v4-0-zakinko@snowrabbit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -66,148 +66,185 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a mount with cifsacl, chmod without a sticky bit gives the group and
-everyone FILE_DELETE_CHILD, whatever the mode is. So in a directory with
-0755 anyone can delete the files of the owner. The owner always gets it,
-and with 0555 can delete the files of others there if the server checks
-the access, as with multiuser or noperm.
+On a mount with cifsacl, chmod turns each class of the mode into an ACE
+that allows, and into one that denies if a later class has more bits.
+The rights come from SET_FILE_READ_RIGHTS, SET_FILE_WRITE_RIGHTS and
+SET_FILE_EXEC_RIGHTS. These overlap, and each has DELETE, WRITE_DAC and
+WRITE_OWNER, which only the owner should have.
 
-The right was given to all because parse_dacl() takes a DACL where only
-the owner has it for a sticky bit. Give it only along with w, and do not
-see a sticky bit if neither the group nor others can write.
+So the group and everyone get these rights with any of r, w and x. And
+an ACE that denies one bit also denies rights that the class needs for
+the bits that it has: with 0624 the group cannot open the file to write.
 
-If they can write and the owner cannot, as in 1577, the owner still gets
-it, since it is what marks the sticky bit.
+Give the group and everyone just what r, w and x stand for, with the
+rights to write attributes only for w and to read EAs only for r. Deny
+only what the class is not allowed itself. A class with no bits gets
+READ_CONTROL and SYNCHRONIZE at most: Samba without acl_xattr takes
+FILE_READ_EA for r.
 
-The ACL for 1755 is now the same as for 0755. The sticky bit means
-nothing there, so drop it from the mode that chmod sets, as is done for
-other modes that do not fit into an ACL. An ACE just to remember the bit
-does not work with all servers.
+The ACE that denies the group now comes after the one that allows the
+owner if they have any right in common, not only for r, w and x. An
+owner who is in the group would lose that right otherwise. So more modes
+get a deny ACE after an allow ACE, as 0705 does already.
 
-A directory where the server gives the owner full control and others only
-read no longer shows a sticky bit, and neither does one that got 1755
-before. An older client shows one on the new 0755.
+With 0, 2, 4 and 6 for each class, 18 of the 64 modes gave a class less
+than the mode. Now all of them give what the mode says, and all 512
+modes read back as before. FILE_DELETE_CHILD stays as it is here, since
+its absence is what marks a sticky directory.
 
-A sticky bit in dir_mode is kept. With dir_mode=01755 this means that a
-directory also shows it after chmod 0755, where the ACL does not say
-otherwise any more. chmod leaves the same bit in the inode.
+A file keeps the ACL that it has until the next chmod.
 
-A directory keeps the ACL that it has until the next chmod.
-
-Fixes: f2156d35c958 ("cifs: Enable sticky bit with cifsacl mount option.")
+Fixes: 97837582bc1e ("[CIFS] Allow setting mode via cifs acl")
+Fixes: 0f22053e811c ("cifs: Fix unix perm bits to cifsacl conversion for "other" bits.")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/smb/client/cifsacl.c | 44 +++++++++++++++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ fs/smb/client/cifsacl.c | 91 ++++++++++++++++++++++++++++-------------
+ 1 file changed, 63 insertions(+), 28 deletions(-)
 
 diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index d554c29..05c65d7 100644
+index d0f6a55..d554c29 100644
 --- a/fs/smb/client/cifsacl.c
 +++ b/fs/smb/client/cifsacl.c
-@@ -712,7 +712,10 @@ static void access_flags_to_mode(__le32 ace_flags, int type, umode_t *pmode,
- 			!(*pdenied & mask & 0111))
- 		*pmode |= mask & 0111;
- 
--	/* If DELETE_CHILD is set only on an owner ACE, set sticky bit */
-+	/*
-+	 * If DELETE_CHILD is set only on an owner ACE, set sticky bit.
-+	 * parse_dacl() clears it again if nobody else can write.
-+	 */
- 	if (flags & FILE_DELETE_CHILD) {
- 		if (mask == ACL_OWNER_MASK) {
- 			if (!(*pdenied & 01000))
-@@ -794,8 +797,7 @@ static __u32 class_access_flags(umode_t mode, umode_t bits_to_use,
- 		access_req &= ~FILE_READ_EA;
- 	if (!(mode & 0222))
- 		access_req &= ~(FILE_WRITE_EA | FILE_WRITE_ATTRIBUTES);
--	/* parse_dacl() takes a DACL without this one for a sticky bit */
--	if (allow_delete_child)
-+	else if (allow_delete_child)
- 		access_req |= FILE_DELETE_CHILD;
- 
- 	return access_req ? access_req : READ_CONTROL | SYNCHRONIZE;
-@@ -806,9 +808,9 @@ static __u32 class_access_flags(umode_t mode, umode_t bits_to_use,
-  * later ACE. This must not take away what the class itself is allowed.
-  */
- static __u32 denied_access_flags(umode_t deny_mode, umode_t bits_to_use,
--				 __u32 allowed)
-+				 bool deny_delete_child, __u32 allowed)
- {
--	return class_access_flags(deny_mode, bits_to_use, false) &
-+	return class_access_flags(deny_mode, bits_to_use, deny_delete_child) &
- 	       ~(allowed | FILE_READ_ATTRIBUTES | READ_CONTROL | SYNCHRONIZE);
+@@ -776,27 +776,51 @@ static __u16 cifs_copy_ace(struct smb_ace *dst, struct smb_ace *src, struct smb_
+ 	return size;
  }
  
-@@ -981,6 +983,8 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 	num_aces = le16_to_cpu(pdacl->num_aces);
- 	if (num_aces > 0) {
- 		umode_t denied_mode = 0;
-+		umode_t mount_sticky = fattr->cf_mode & 01000;
-+		bool exact_mode = false;
- 
- 		ppace = kmalloc_objs(struct smb_ace *, num_aces);
- 		if (!ppace)
-@@ -1005,6 +1009,7 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 				fattr->cf_mode &= ~07777;
- 				fattr->cf_mode |=
- 					le32_to_cpu(ppace[i]->sid.sub_auth[2]) & 07777;
-+				exact_mode = true;
- 				break;
- 			} else {
- 				if (compare_sids(&(ppace[i]->sid), pownersid) == 0) {
-@@ -1039,6 +1044,14 @@ static void parse_dacl(struct smb_acl *pdacl, char *end_of_acl,
- 		}
- 
- 		kfree(ppace);
++/*
++ * What a mode allows the group or everyone. SET_FILE_*_RIGHTS are for the
++ * owner: each of them also has the rights to delete the file and to change its
++ * DACL and owner, and to read and write its attributes. Some servers take
++ * the right to read EAs for r, so do not give it without r.
++ */
++static __u32 class_access_flags(umode_t mode, umode_t bits_to_use,
++				bool allow_delete_child)
++{
++	__u32 access_req;
 +
-+		/*
-+		 * The group and others have no FILE_DELETE_CHILD if they cannot
-+		 * write. That does not make a sticky bit. Keep one that comes
-+		 * from file_mode or dir_mode.
-+		 */
-+		if (!exact_mode && !(fattr->cf_mode & 0022))
-+			fattr->cf_mode &= ~01000 | mount_sticky;
- 	}
++	mode &= bits_to_use;
++	mode_to_access_flags(mode, bits_to_use, &access_req);
++	access_req &= ~(DELETE | WRITE_DAC | WRITE_OWNER);
++	if (!(mode & 0444))
++		access_req &= ~FILE_READ_EA;
++	if (!(mode & 0222))
++		access_req &= ~(FILE_WRITE_EA | FILE_WRITE_ATTRIBUTES);
++	/* parse_dacl() takes a DACL without this one for a sticky bit */
++	if (allow_delete_child)
++		access_req |= FILE_DELETE_CHILD;
++
++	return access_req ? access_req : READ_CONTROL | SYNCHRONIZE;
++}
++
++/*
++ * What to deny a class so that it does not get the bits in deny_mode from a
++ * later ACE. This must not take away what the class itself is allowed.
++ */
++static __u32 denied_access_flags(umode_t deny_mode, umode_t bits_to_use,
++				 __u32 allowed)
++{
++	return class_access_flags(deny_mode, bits_to_use, false) &
++	       ~(allowed | FILE_READ_ATTRIBUTES | READ_CONTROL | SYNCHRONIZE);
++}
++
+ static __u16 fill_ace_for_sid(struct smb_ace *pntace,
+-			const struct smb_sid *psid, __u64 nmode,
+-			umode_t bits, __u8 access_type,
+-			bool allow_delete_child)
++			const struct smb_sid *psid, __u32 access_req,
++			__u8 access_type)
+ {
+ 	int i;
+ 	__u16 size = 0;
+-	__u32 access_req = 0;
  
- 	return;
-@@ -1189,13 +1202,17 @@ static void populate_new_aces(char *nacl_base,
+ 	pntace->type = access_type;
+ 	pntace->flags = 0x0;
+-	mode_to_access_flags(nmode, bits, &access_req);
+-
+-	if (access_type == ACCESS_ALLOWED && allow_delete_child)
+-		access_req |= FILE_DELETE_CHILD;
+-
+-	if (access_type == ACCESS_ALLOWED && !access_req)
+-		access_req = SET_MINIMUM_RIGHTS;
+-	else if (access_type == ACCESS_DENIED)
+-		access_req &= ~SET_MINIMUM_RIGHTS;
+-
+ 	pntace->access_req = cpu_to_le32(access_req);
+ 
+ 	pntace->sid.revision = psid->revision;
+@@ -1109,6 +1133,8 @@ static void populate_new_aces(char *nacl_base,
+ 	__u64 other_mode;
+ 	__u64 deny_user_mode = 0;
+ 	__u64 deny_group_mode = 0;
++	__u32 user_access, group_access, other_access;
++	__u32 deny_user_access, deny_group_access;
+ 	bool sticky_set = false;
+ 	struct smb_ace *pnntace = NULL;
+ 
+@@ -1162,42 +1188,51 @@ static void populate_new_aces(char *nacl_base,
+ 	if (nmode & 01000)
  		sticky_set = true;
  
- 	mode_to_access_flags(user_mode, 0700, &user_access);
--	user_access |= FILE_DELETE_CHILD;
-+	/* A sticky bit is a FILE_DELETE_CHILD that only the owner has */
-+	if ((user_mode & 0200) || (sticky_set && (nmode & 0022)))
-+		user_access |= FILE_DELETE_CHILD;
-+	if (!user_access)
-+		user_access = READ_CONTROL | SYNCHRONIZE;
- 	group_access = class_access_flags(group_mode, 0070, !sticky_set);
- 	other_access = class_access_flags(other_mode, 0007, !sticky_set);
- 	deny_user_access = denied_access_flags(deny_user_mode, 0700,
--					       user_access);
-+					       !sticky_set, user_access);
- 	deny_group_access = denied_access_flags(deny_group_mode, 0070,
--						group_access);
-+						!sticky_set, group_access);
- 
++	mode_to_access_flags(user_mode, 0700, &user_access);
++	user_access |= FILE_DELETE_CHILD;
++	group_access = class_access_flags(group_mode, 0070, !sticky_set);
++	other_access = class_access_flags(other_mode, 0007, !sticky_set);
++	deny_user_access = denied_access_flags(deny_user_mode, 0700,
++					       user_access);
++	deny_group_access = denied_access_flags(deny_group_mode, 0070,
++						group_access);
++
  	if (deny_user_mode) {
  		pnntace = (struct smb_ace *) (nacl_base + nsize);
-@@ -1939,6 +1956,17 @@ id_mode_to_cifs_acl(struct inode *inode, const char *path, __u64 *pnmode,
- 	rc = ops->set_acl(pnntsd, nsecdesclen, inode, path, aclflag);
- 	cifs_dbg(NOISY, "set_cifs_acl rc: %d\n", rc);
+-		nsize += fill_ace_for_sid(pnntace, pownersid, deny_user_mode,
+-				0700, ACCESS_DENIED, false);
++		nsize += fill_ace_for_sid(pnntace, pownersid, deny_user_access,
++				ACCESS_DENIED);
+ 		num_aces++;
+ 	}
  
-+	/*
-+	 * If only the owner can write, the ACL is the same with and without a
-+	 * sticky bit. Return the one that parse_dacl() will show.
-+	 */
-+	if (rc == 0 && pnmode && *pnmode != NO_CHANGE_64 &&
-+	    !mode_from_sid && !posix && !(*pnmode & 0022)) {
-+		*pnmode &= ~01000;
-+		*pnmode |= 01000 & (S_ISDIR(inode->i_mode) ?
-+				cifs_sb->ctx->dir_mode : cifs_sb->ctx->file_mode);
-+	}
-+
- id_mode_to_cifs_acl_exit:
- 	cifs_put_tlink(tlink);
+ 	/* Group DENY ACE does not conflict with owner ALLOW ACE. Keep in preferred order*/
+-	if (deny_group_mode && !(deny_group_mode & (user_mode >> 3))) {
++	if (deny_group_mode && !(deny_group_access & user_access)) {
+ 		pnntace = (struct smb_ace *) (nacl_base + nsize);
+-		nsize += fill_ace_for_sid(pnntace, pgrpsid, deny_group_mode,
+-				0070, ACCESS_DENIED, false);
++		nsize += fill_ace_for_sid(pnntace, pgrpsid, deny_group_access,
++				ACCESS_DENIED);
+ 		num_aces++;
+ 	}
  
+ 	pnntace = (struct smb_ace *) (nacl_base + nsize);
+-	nsize += fill_ace_for_sid(pnntace, pownersid, user_mode,
+-			0700, ACCESS_ALLOWED, true);
++	nsize += fill_ace_for_sid(pnntace, pownersid, user_access,
++			ACCESS_ALLOWED);
+ 	num_aces++;
+ 
+ 	/* Group DENY ACE conflicts with owner ALLOW ACE. So keep it after. */
+-	if (deny_group_mode && (deny_group_mode & (user_mode >> 3))) {
++	if (deny_group_mode && (deny_group_access & user_access)) {
+ 		pnntace = (struct smb_ace *) (nacl_base + nsize);
+-		nsize += fill_ace_for_sid(pnntace, pgrpsid, deny_group_mode,
+-				0070, ACCESS_DENIED, false);
++		nsize += fill_ace_for_sid(pnntace, pgrpsid, deny_group_access,
++				ACCESS_DENIED);
+ 		num_aces++;
+ 	}
+ 
+ 	pnntace = (struct smb_ace *) (nacl_base + nsize);
+-	nsize += fill_ace_for_sid(pnntace, pgrpsid, group_mode,
+-			0070, ACCESS_ALLOWED, !sticky_set);
++	nsize += fill_ace_for_sid(pnntace, pgrpsid, group_access,
++			ACCESS_ALLOWED);
+ 	num_aces++;
+ 
+ 	pnntace = (struct smb_ace *) (nacl_base + nsize);
+-	nsize += fill_ace_for_sid(pnntace, &sid_everyone, other_mode,
+-			0007, ACCESS_ALLOWED, !sticky_set);
++	nsize += fill_ace_for_sid(pnntace, &sid_everyone, other_access,
++			ACCESS_ALLOWED);
+ 	num_aces++;
+ 
+ set_size:
 -- 
 2.54.0
