@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160549;
-	b=Cfo19RP2j8cD3OmxOmZdz8I4Kq7ZoCxPVJVHk0XPddO2+y/AIi+W6jHfnCLl+mX+U29U
-	 dfI9h30cJQQWG4tp9C7E+ESipeI+b4emWES75GRzfyD6nvonRoiH91Qf0jg4rMf/9fEvU
-	 bI6jfJXLH+7PLrztXfiRWc4LaxrmZusevtoQyxFTTsktXe8z+r90A1do9RQ81B357jGCL
-	 Y33Ma3UteAWRtLt7nPS5LEiSBimArak7UYudWwsEkJFbe2M2PYDsQrCV6G0YMdv55H+uT
-	 ri299ac/KoTUeL40DgFdflAfJMMDPgUqJPqDy/LwY8A5l7IA4Eipye2wPO1tTZIf+rQ==
+	t=1798161855;
+	b=AzmRcQsvxKCirnBsdfXXOdSSvl23+xTqSFYy2/ICxsPJsxv2JVB7a1gnm913Mzg2CUNs
+	 eGtr6a7FkmgGf8wDHeMh3L1AOu03ziwD4x8k9oCVE/f4M3IRzm+CyQ10k+z4tvAInz10g
+	 iGHmTDNmzNmdOJqyYLUPWn4ubRJwyhdp77OxDSGOhBgXmwweG/h6exuOnL/Tw/VrCTigl
+	 0UxkTsWdXlBBbttr6hSSzUT/oPY/H6G/iD77Gijb6iWlhyZ84iA7eETj+GNUug9lig4oh
+	 O5EweTKzx4gFWJom+cEJhCHiEeiriKgaU/JfuGJsQaYsh/TaPLsQKQYfEGN5BYj1JBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160549;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
-	b=NdEm0qbKJpsAl5oSCAQRGTKvetCIYquEULkbz0AbpVLA1MMojbjC/cHh31+WbPvsi3P7
-	 NJw9ghRFfirc+GWUysG28DArbv72fRZNLtY8WYR93X1cK0knk2jDwUwO7LUuTPGDB0W8c
-	 0fSfFaxgzWmSL0G1Fw/sJWuexcG8GL3FM5lzTADjGP1oF7xICDxZ5edPvac9/KMH7dtly
-	 bU+TdXRZuDFE5dzL3UQ9i4mDPK8KA9tC5utWFmSRBPyA2uk/p9sg4rjXRaNHwxYuf7lyQ
-	 FA/RTEeh03t6uFwsRlOX7jxxwd9UlVWR6qawADqxDcjY4yLqozGAXetSuGSminFR9NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161855;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ytvhHIQvPP/cS8Blxr4mloMRJrBBf31MVXqD8prsR7A=;
+	b=Dt4Rg1qDmB/uepWJmLw+m/wIYF/fG2wTYQs7F25SBdOW6VlZrqlJTmPPl30KybOh2xmq
+	 cRPLZY4Y0MIb1cWXSHfQ+RAVl2hd8Rie4FSCd0NnYPK23S/R6QKq2ES2KqcqPa8IJF/kB
+	 3YB7QVDc4Z2dlDiMPxKJJImARo90Sdw9gdMrKppyBc4WSYIPNekoEE6g8x2Dv39eY0/Ha
+	 ETGGvcL/waRpB+fKAKXFCESPjU4lRTLyQ6Uv8+6pG34pavrJoH+730WNLLiWMOyKlXf98
+	 ux1KEDiZIy//flECozvil9fVF/hLLy3knjstPPIVSdu2n0CPUVX1mfJqcwlNyINxyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C0C606A31A
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=wd5N6clL;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E9CC606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmqDECzJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6201F000DE
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:02:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798160549;
-	bh=oYZ6iLFM9lJALQLwFgCSwIXLLhfi+eUZkeTAHQoYFl0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SmqDECzJlUVnljoktu6eEvV9daCO/mTPV5VWEmgxTwIJVON+j8mLAo7IlDCJwU+OD
-	 A1jyp7eHQyZNUqs6S0bMFzZFsriojkaDHwIVzX+USro3jVjGgEcecLwIiNS+AprjKf
-	 A1uuJEm3B2dFyz+3+plNyPseOl9m/VMX49u8YnjSFBQQFIJ3a4a5vnWBdc1Q9hyXBJ
-	 UvFLnp8qiWDuXIQ4ydn8KhcqqahTt2j2vwBMw1smkLajrYYzkGbcz1vlcVYRM/diIt
-	 FElxG8eK2W2O2EfAwvpQ+N5JNbzr4AseArvBsUqRe+kbNRjIL0w2/AFAsByaLMiRdp
-	 oJ3xIYUmGlEug==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so3574350a12.1
-        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 17:02:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFWhc/voDiPSdSishhIviRVZT9wKuhR/fb2EZigvpAm4KhR8jtEsvVxAltUc0lc2dUbWk+7I0IfzHei@vger.kernel.org
-X-Gm-Message-State: AB4q+uEw66gkrGs8U/nOg02GqGjrZwGlX2pqOmYIdHk2we2euC5r2QdT
-	ho42YucPowZs4A78AYPbngOADNdYM79+afwqlWZVR2MCLKviNKT3FQZmJacvb6MR6+NZjHKqptE
-	fcm8p49EiGp8feB3GJamZkcpGuRpUiBc=
-X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id
- 4fb4d7f45d1cf-6d2ffda14e8mr5737127a12.26.1798160548030; Thu, 24 Dec 2026
- 17:02:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=wd5N6clL
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 1FF0BC9358; Fri, 25 Dec 2026 10:24:13 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798161853;
+	bh=CzZ6U9Ykle5BfiORRznIdTlsyzYtsGEZkqhyjp1efSc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=wd5N6clL10pl50SXl6acqUx93SGyvvq3IrFtT7N8dKh9K79LTVG/atIJ3ID/O/5dy
+	 ytu3hcxzuSi8Iv/MIdZltdkNIhnYe06iCo1P58urlnWEAKz49DZgx25gYyAxv1pl9C
+	 N24MFMZsE0NckiFdT7Tv5B8HhojUb1Vfaoym2Ub5uFLjRz90TweKnodxH7lwJupgDR
+	 mdw6GGnJPfSspYQpXguj4AvpLGn1uM1F8yiMTlz8KtZuQHtFVWz0YOaf36StWcYk5A
+	 tCKty0nJD6OIXDv/rRzaz98Sa0aKN1JSv2aaZwDxFEm/XBDe7CZrfjCv+v4iLxKw7m
+	 wLRVaqfDPp+FQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+    Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+    Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
+    Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH v3 0/3] smb: client: fix the rights that chmod gives with cifsacl
+Date: Fri, 25 Dec 2026 10:24:10 +0900
+Message-ID: <20261225-cifs-chmod-v3-0-zakinko@snowrabbit.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,86 +59,74 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224011847.694-1-choam2426@78researchlab.com>
-In-Reply-To: <20261224011847.694-1-choam2426@78researchlab.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 10:02:15 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
-X-Gm-Features: Aa3M54q_un0DnU5y7AJRJ4JwU0f849SvjiFR5oCbUzPcnV6fI3DZNa9wDJLFpW0
-Message-ID: <CAKYAXd-2KL1pO7Qo1baF2Fv=E3ajbX9idSyM2eUC=HUSvKo14Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: reject durable handle reconnects through
- another share
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Dairui Zhang <zhangdairui@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	Steve French <smfrench@gmail.com>, Paulo Alcantara <pc@manguebit.org>, 
-	Sung Byeongchan <tjdqudcks0424@naver.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 10:19=E2=80=AFAM Yonghun Shin
-<choam2426@78researchlab.com> wrote:
->
-> A durable open that was preserved after a disconnect can be reclaimed
-> through a tree connect to any share that the same user can access.
-> smb2_check_durable_oplock() compares the reconnect name with the open
-> only for lease-backed handles. Batch oplock handles skip that check, as
-> MS-SMB2 3.3.5.9.7 specifies. ksmbd_reopen_durable_fd() then binds the
-> open to the new tree connect and its share.
->
-> Share policy such as "read only" is checked against the tree connect of
-> each request, but the access of the open was granted on the original
-> share. ksmbd grants an open with write access on a read-only share and
-> refuses the writes later. If that open is reconnected through a
-> writable share of the same user, writes to the file on the read-only
-> share succeed.
->
-> Dairui Zhang reported that a durable open is not bound to its original
-> share and suggested binding it; commit 783a7fc45499 ("ksmbd: fix OOB
-> read and cross-share confusion in ksmbd_validate_name_reconnect()")
-> checks the share path in the name validation, which only lease
-> reconnects go through. Sung Byeongchan reported that batch oplock
-> reconnects can rebind the open to another tree and proposed sending
-> them through that validation. That was turned down, because MS-SMB2
-> 3.3.5.9.7 does not validate the name for them.
->
-> Reject a reconnect, before the oplock and lease checks, unless the tree
-> connect is to a share with the same name and the same path as the
-> share of the open. The path matters after a configuration reload that
-> points the share name at another directory: a batch oplock handle
-> opened under the old path could otherwise be reconnected through the
-> new share and written to, although the file is no longer inside that
-> share. The file name is still not checked, so batch oplock reconnects
-> keep the MS-SMB2 behaviour. MS-SMB2 3.3.5.9.7 does not compare the
-> share of the tree connect with that of the open, for lease or batch
-> oplock handles. A client reconnects through the share on which it
-> opened the file (MS-SMB2 3.2.4.4), so this only refuses reconnects
-> that a conforming client does not send. Samba also fails a durable
-> reconnect whose share path does not match.
->
-> Tested with "durable handles =3D yes", a read-only and a writable share,
-> and a raw SMB 3.0.2 client. Cross-share DHnC and DH2C reconnects now
-> fail with STATUS_OBJECT_NAME_NOT_FOUND and the file is unchanged. So
-> do reconnects after a reload that points the read-only share at
-> another directory and makes it writable, and the file in the old
-> directory is unchanged. Same-share reconnects, and writes after a
-> reconnect on the writable share, still work, also after a reload that
-> changes nothing, after ksmbd.adduser and after a restart of
-> ksmbd.mountd.
->
-> The issue was found and this patch was written with help from an AI
-> assistant.
->
-> Reported-by: Dairui Zhang <zhangdairui@gmail.com>
-> Link: https://lore.kernel.org/linux-cifs/20260926081335.1671600-1-zhangda=
-irui@gmail.com/
-> Reported-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-> Link: https://lore.kernel.org/linux-cifs/20261007074444.84875-1-tjdqudcks=
-0424@naver.com/
-> Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
-> Cc: stable@vger.kernel.org # 7.3+
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
-Applied it with Ian's tag to #ksmbd-for-next.
-Thanks!
+On a mount with cifsacl, chmod can give the group and everyone more than
+the mode says. After chmod 0755 on a directory, anyone can delete the
+files in it, and any of r, w and x comes with DELETE, WRITE_DAC and
+WRITE_OWNER. Some modes also give less: with 0624 the group cannot open
+the file to write.
+
+The first patch fixes the rights for r, w and x. The second one is about
+FILE_DELETE_CHILD, which also marks the sticky bit, so I kept it apart.
+The third one is for files whose owner and group are the same SID. stat
+showed no group bits there: 0505 after chmod 0755, which sets 0555.
+
+Thanks to Sashiko for the review of v2. All three findings were right,
+and I could reproduce them.
+
+The one that matters is in patch 3. It showed the group the bits of the
+owner. With gid=, or if the SID does not map to a gid, that group is the
+one of the mount, and its members could read a private file of the owner
+through the mount. Mainline does not have this, only v2 did. The group
+now gets just the bits that others have too. So 0755 shows 0555, and 0750
+shows 0500 as it does in mainline.
+
+I set the modes from 0000 to 1777 on a file and on a directory on Windows
+Server 2025, and every third of them on Samba 4.19.5 with acl_xattr and
+"ignore system acls". No mode gives the owner, the group or others less
+than it says, or the group or others more. Users who may not write to a
+directory cannot delete files in it on either.
+
+As in v2, the deny ACE of the group comes after the allow ACE of the
+owner in 480 of the 1024 modes. In v1 it was 338. Windows follows such an
+ACL, but PowerShell refuses to edit it. Samba with its default settings
+does not take it, so there chmod 0402 took effect before and does not
+now, as is already the case for 0705. I sent a change for that to Samba.
+If you would rather keep the order, the first patch of v1 does that.
+
+1755 reads back as 0755, as only the owner can write there. 1777 and 1775
+stay as they are. A mount with dir_mode=01755 shows 1755 for both, so
+chmod 0755 reads back as 1755 there. It was 0755 before.
+
+For Samba the kernel was mainline at 204d9a62039b with KASAN and UBSAN.
+For Windows it was the 6.18 kernel of WSL2 with the same patches.
+
+I can send the test scripts to you directly.
+
+v3:
+ - Patch 1: no change.
+ - Patch 2: with a sticky bit in dir_mode or file_mode, leave the mode in
+   the inode that is also shown when the ACL is read again.
+ - Patch 3: show the group only the bits that others have too. Send the
+   same ACL for 0775 and 1775.
+
+v2:
+ - Patch 1: decide where the deny ACE of the group goes by the rights in
+   the ACEs, and not by r, w and x only. Correct a comment.
+ - Patch 2: keep a sticky bit that comes from file_mode or dir_mode.
+ - Patch 3: new.
+
+v2: https://lore.kernel.org/linux-cifs/20261224-cifs-chmod-v2-0-zakinko@snowrabbit.org/
+
+Showta Ishizaki (3):
+  smb: client: use the rights that the mode means in chmod with cifsacl
+  smb: client: give FILE_DELETE_CHILD only to those who can write
+  smb: client: show the group bits if owner and group have the same SID
+
+ fs/smb/client/cifsacl.c | 138 +++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 108 insertions(+), 30 deletions(-)
+
+-- 
+2.54.0
