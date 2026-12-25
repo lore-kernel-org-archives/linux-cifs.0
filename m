@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161981;
-	b=mvIWB2bWcA2DdqPZ8KXBQXdZd8MOI0Mf0dlxqL6e8ZxPxm+14tW1DPw0PKwO1WhOb6dh
-	 camieGs1RGrCIa8yd7e8uh+sO0l/Ajrt2DdnwHdTkDPfTRrFhTt85p/lZsNV07Z6sFEK1
-	 +/CYYvR05EG4tNrk0O1yq6wZpTvc+YgqyzMSz6wOh0ZI8Ga9F5fAT5I1mPSR1f5lWLHlh
-	 TIRhZzDKYbYLMctS/u9ylBapxIZ3hl2KGt2Z/L16p5v9DR0tom4NO1nzEIeKjfiN82BDZ
-	 JSGffKXZX4RONMSLpe7ExFHmyAEmbVbPASRWZdCYOdKR6t3Px9Ja+eSO+6YUqDJXZpw==
+	t=1798162852;
+	b=vx3EzooCQShzgFEp8U/CFXux3eIJaljFgkg7S+6VlHbCp2jXokfOChYEOyrb4EtFsO5y
+	 5dNMt/aB17ljq0rAV3ZRLgVAWNxxtv3569MAS8IBBLKT22vamUMM6rw9BFriocxBor+ME
+	 aX0bnnacM61F07BUlZxr1EIJMqpIKFBKaKndu/HzNLpGhpcaMCsVqCAbBQoVoqx32tcA6
+	 dC0OL6TKk+L1RkJbESWIccvGkxtfCWq7cOQmOqI/eL6mO6CjmqO88AS8C62dS7ecxAh8S
+	 TQIuzCpTxpXBuZ8a5/y1TM7CYlXaa/xTjPcLwjvxxzuy9Y6QK/mJYLwS9cjf+mpzuOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161981;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
-	b=p3HMYDd9s8jxeJTMw1JsgjdZ52zDvY6WfH2u4QJazNmdiZsnVJTeEK9AKG5gK4ciRGn+
-	 4XpWFTzXGOY8KQBVkP+jTs/V1w3dIXt58KupTwHL3ew+Jy0tG/33Bv9gPMvRPX6yWkVDb
-	 Kf5wfmD7oXjo2gP/ogXI36yKiTOsMwKNHj5xxBxoYpjPbcteO5ndA+0UQfVawPFa8LRCA
-	 sHfaa9LyVDekaIjGxdrvsawEPm+LVtQ6p2fbpQCP96epeO9sVr5j9IBkBiMYJd1zL15ru
-	 xRqvG4Kx00xIzoLbLANp3rONoEtV0JpGW6VkUjt38KFufTpeGjW9/QJZLC0tRXDv/MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162852;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CSl8W2zMKyltY9qSnamsBsslSY/EaDHzALJLgwKTY/I=;
+	b=LWy//JClZ1lIi+6FPSeP5Rh+HgsEeMGivjchR6nOhnLmT47b7/jAyNuSwxSQcJnhPXr1
+	 WPOLLT3Qmej4p+kqzUDbJ7bSTo5bByw9eD2q5cAlKmkHTcmCne630ukUfPxjupabBDktZ
+	 tpXM2GrrlFiVB3fosP7oKOGuSARPbqWN/mfOm6gR1/y+SsBJOr0Xnp7dk7DhWYlWDVW6w
+	 k3aOoqVgMiRTeGBQ4MpTUnD0NkU/SU5BNKBchtRHe0eBs84OoMCFVcubOktgKINwMURhy
+	 pR08UCXq21h+w0RblaNhInkkHTtDFYyE8h9TZkg8//ykl6UsqxtAOC8fpP6tNVzUyKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXgJh2Ux;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8898C606A31F
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1677606A31A
+	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogZ6cka2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4147A1F000DA
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 01:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXgJh2Ux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BC3D1F000D9;
+	Fri, 25 Dec 2026 01:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798161981;
-	bh=Ra6E7RYE1u65TPG0kGjH/XFPqfsZeg/sQgWwwVUig5I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ogZ6cka2oZc/40NDAz9g/ChEcWE9j02WBp5I5Rx/UyZ0T5oBTh34Q7s2gws0Kq0Rg
-	 Efd+z2mA7nsnFHq0RcjKaEXyQ9DejhHgVZUHzN3iv/VjmDa9LZoG/mV/bSn2Gte/Us
-	 /9CkSb9hFNTxFpy88gk2+r930rHzFqD5TlfUhuWcPt/lGs9/5Q6FMElU46HRfaaqIW
-	 rYwmC7Zopqmvx6GOOhYveO7aa+G9ushY0YHXY8wuo0rFS5On9PpjRbFKmVigdt8u9a
-	 V0R7wdMxDcACMyOHaH/PIN/wdra7p/g0Oxq4O3IRDJb6hPQjp2z9QgdJtRv6Km7v0N
-	 eHWFBRbvJ/DXw==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so853385a12.2
-        for <linux-cifs@vger.kernel.org>; Thu, 24 Dec 2026 17:26:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG6yZvKrFRE2lNfh71fQaS/0gEdU6VTsupF2QTWRZr/0HRF33poIboJBgNn8uYJ7Bb6KJgCW+IgBYXX@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1q+vkM4DEb2yNzV/iHmy6nmFQzKBEkYfQVz1jomVkNzmTkWbw
-	lb9wZ93NlXTWciQFAyrIF4pWjsTbQkdM3NuQQppgGI7b/1BmKWeucDQE7orJlkAL8cwjD9q7jhV
-	k4+6vtSa+MbtZApyI6Repvzc7IOeNzj4=
-X-Received: by 2002:a05:6402:2422:b0:6bd:2ed4:d103 with SMTP id
- 4fb4d7f45d1cf-6d2ffabbd70mr5819875a12.33.1798161979971; Thu, 24 Dec 2026
- 17:26:19 -0800 (PST)
+	s=k20260515; t=1798162852;
+	bh=CSl8W2zMKyltY9qSnamsBsslSY/EaDHzALJLgwKTY/I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fXgJh2UxB+UtLxlWOvj5Mk556fJ5XGlSb7J63oEidHAIM39RdkTxJ2LNgLuOeBd5W
+	 tutg4kSYt4YT67AWD+fx7mQVI4v05jcQ8xspUqZRwQPSH95W8KdSu3lREvcWap4ZSc
+	 H6JSWNzJuJ1riGO0ECZ9iSjMVxY9bYe7eldJkWYtndtiv/jdQqPSXlY8k6yTYUyg1F
+	 V1SK2iONIafcbmQtZ3daIMfhGJHHrztqAwMQHSHJHZyECzlsnWaYaPD5WxVOUyJMHc
+	 nfGuZACjYaz53oBNR66aFtCHSNy8yk3gnW5NX5PFpclXkuU385vxbmIGKzLmIW1kqX
+	 6wHcKp7OuXMug==
+Message-ID: <sashiko-outbox-287824@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] smb: client: give FILE_DELETE_CHILD only to
+ those who can write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Showta Ishizaki" <zakinko@snowrabbit.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261225-cifs-chmod-v3-2-zakinko@snowrabbit.org>
+References: <20261225-cifs-chmod-v3-0-zakinko@snowrabbit.org>
+ <20261225-cifs-chmod-v3-2-zakinko@snowrabbit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,55 +61,65 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224011903.712-1-choam2426@78researchlab.com>
-In-Reply-To: <20261224011903.712-1-choam2426@78researchlab.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 25 Dec 2026 10:26:06 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rEJ2_m7qjaz4Ah_yHsYfQ_9F7uA2GKJMg91kryqkGDOwEg3e7AuDElfGM
-Message-ID: <CAKYAXd__wc15nDhF2Z9bYrTxe8HvioYkWQa0F1OUXYrB4Gu5KQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ksmbd: apply the remaining byte-range lock checks per open
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 25 Dec 2026 01:40:51 +0000
 
-> @@ -2207,23 +2207,23 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
->
->         smb_break_all_levII_oplock(work, dst_fp, 1);
->
-> -       if (!work->tcon->posix_extensions) {
-> -               for (i = 0; i < chunk_count; i++) {
-> -                       src_off = le64_to_cpu(chunks[i].SourceOffset);
-> -                       dst_off = le64_to_cpu(chunks[i].TargetOffset);
-> -                       len = le32_to_cpu(chunks[i].Length);
-> +       for (i = 0; i < chunk_count; i++) {
-> +               src_off = le64_to_cpu(chunks[i].SourceOffset);
-> +               dst_off = le64_to_cpu(chunks[i].TargetOffset);
-> +               len = le32_to_cpu(chunks[i].Length);
->
-> -                       if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
-> -                           !ksmbd_vfs_copy_range_valid(dst_off, len))
-> -                               return -E2BIG;
-> +               if (!ksmbd_vfs_copy_range_valid(src_off, len) ||
-> +                   !ksmbd_vfs_copy_range_valid(dst_off, len))
-> +                       return -E2BIG;
->
-> -                       if (check_lock_range(src_fp->filp, src_off,
-> -                                            src_off + len - 1, READ))
-> -                               return -EAGAIN;
-> -                       if (check_lock_range(dst_fp->filp, dst_off,
-> -                                            dst_off + len - 1, WRITE))
-> -                               return -EAGAIN;
-> -               }
-> +               if (!src_fp->is_posix_ctxt &&
-> +                   check_lock_range(src_fp->filp, src_off,
-> +                                    src_off + len - 1, READ))
-> +                       return -EAGAIN;
-What about alternate data streams? check_lock_range() would pick up
-locks on the default stream. This already happens on non-POSIX trees,
-but this patch extends the problem to POSIX-enabled trees. Could you
-handle streams as ksmbd_vfs_read() and ksmbd_vfs_write() do? The same
-applies to dst_fp.
-Thanks for the patch.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] smb: populate_new_aces() unconditionally grants
+  FILE_DELETE_CHILD to owner
+--
+
+commit c0ec555e4ee1c33e37c09e6f1d28c4a9d0a89ba6
+Author: Showta Ishizaki <zakinko@snowrabbit.org>
+
+smb: client: give FILE_DELETE_CHILD only to those who can write
+
+This patch stops granting FILE_DELETE_CHILD in group and everyone ACEs
+when those classes lack write permission, and updates parse_dacl() and
+id_mode_to_cifs_acl() so a sticky bit is not inferred when neither group
+nor others can write.
+
+> diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+> index d554c29d04021..48050bc882d92 100644
+> --- a/fs/smb/client/cifsacl.c
+> +++ b/fs/smb/client/cifsacl.c
+
+[ ... ]
+
+> @@ -1193,9 +1206,9 @@ static void populate_new_aces(char *nacl_base,
+>  	group_access =3D class_access_flags(group_mode, 0070, !sticky_set);
+>  	other_access =3D class_access_flags(other_mode, 0007, !sticky_set);
+>  	deny_user_access =3D denied_access_flags(deny_user_mode, 0700,
+> -					       user_access);
+> +					       false, user_access);
+>  	deny_group_access =3D denied_access_flags(deny_group_mode, 0070,
+> -						group_access);
+> +						!sticky_set, group_access);
+> =20
+>  	if (deny_user_mode) {
+>  		pnntace =3D (struct smb_ace *) (nacl_base + nsize);
+
+[Severity: Medium]
+Should populate_new_aces() also restrict FILE_DELETE_CHILD for the owner
+when user_mode lacks write permission?
+
+Just above this hunk, populate_new_aces() unconditionally sets
+user_access |=3D FILE_DELETE_CHILD, and here deny_user_access passes false
+for deny_delete_child.  On a directory chmodded to 0555 or 0577, the
+owner ACE still grants FILE_DELETE_CHILD and the owner deny ACE omits it.
+
+When enforcement relies on the server DACL (such as multiuser or noperm
+mounts, where cifs_permission() skips local write checks), the owner can
+still delete child entries even though the mode forbids owner write.
+
+Leaving FILE_DELETE_CHILD unconditionally on the owner ACE while
+removing it from non-writable group and everyone ACEs also causes modes
+such as 0555 and 0000 to newly appear sticky to older Linux clients.
+
+Only sticky modes where the owner cannot write while group or others can
+(such as 1577) need FILE_DELETE_CHILD on user_access for parse_dacl() to
+preserve the sticky bit; non-sticky modes and modes without 0022 do not.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cifs-chmod=
+-v3-0-zakinko@snowrabbit.org?part=3D2
