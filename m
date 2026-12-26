@@ -1,55 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317049;
-	b=W1sVhA004s0ku52hWZz8cBrXjdeXQVvlfKR2LjaHuYOw920vCKeI3bTusStPqkKYVqPD
-	 N8LmfpTUzn/EKrAw1zam1HtXNx2idOfj3GxH5LuFpgJ5a6aHsG34fl0ocDHYW+xir6Q1t
-	 4jU5eXPUG3iN8QvNXzRVeig00Fo3sITqa3Cx3MD6DErnUBAr4THCCmpSdtLbWJN9JQstc
-	 FXu+TJrHKdFltWP+7kKbnvfbtJXDxFjllsSo78yrD7bqa1bTFWU+r6ti8V4CuEks6HiiB
-	 DNjZBiyPGYJ3mQdPrwzDofJj5NbgbFf8ZlsNJza/aL+7TIHA/XQhwyhcLjrsbrm8ShA==
+	t=1798323632;
+	b=N4d6fYBMv1kWZGoO4FExjvokoMLJv4+/vNz1KyRgY16kWOQLZQY5/SS/NZLIUQDBt3LY
+	 g1CfnV3U0gS++Au4yhKUKgXG8rijRvRjY5pk5X+FDdk4qiwbOvWBE6ms1UD9A6jVUHfur
+	 1SCaeZykQ1Z3vvVBs7EklU4YMhv7x1PhN/8LkmEguWFiv/JPHO0/TL5H/GevJGTBur3J/
+	 Tvb9dh8n7nFztgCMNckkymqPC2+Rrv6TlbnZWbdA4aeWXn8pxoQXZ8y2VvEoEgMyrplD3
+	 yY5N/4VadPPcdH8YM5cmw0DrcNEL79alj8R729CQ+ZoYsAWLZA3r/YkvnK+Q6VdCU7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317049;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hRAujljCAxnAW34Oz9n+uIMkWUBZemM7WEK8ihWOaYU=;
-	b=bMFGr5hV42ANkCKRNS1w2gplChmku5ieqq1Oj/EqKMnsCqFqMVhhkJSMQrI5oR2AWdtd
-	 mK1N3cgpGg+5kLm2O13Iu0OnQ6bIBJJivTLroQhpqVewxgnjR1UFtirtbNjReBt3ej0Wl
-	 9AH0Dw1RmYOdhN/YqGCnBzH7xYK9oNO4C1fCjKqL047ISoFY4RnV+4NeU6qo9YNUO4ldX
-	 hM9/fuJIpOdfxwh4RPSZxQWStTa/MaQZzmoSRmIq1DgNIB071tewSFOxPLPCm86hJIZuJ
-	 U8Uwop4y78YYjz6Y4Y1kORswnDVQnIvHZD2GLN/iHRZVNcnoo1BrgG5KLwTeZmC1svQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323632;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=JCAzc+x8LdlvJTnCxApg4ax8VjPZoekeAjQXNA5UEHQ=;
+	b=C8QMfUhNU5BQT2xDoWZ4KWuV1+81fw32VBKCI2isB31Kzx6eLng3qA2A6g77WMmSfoUB
+	 PjlbugsHP8YMMMNCPuQXp5CbFe/zxJKfCCXdtZkrRwHeF4b1VXTg1ggWR4jD407t7UNwB
+	 K86qgFqNFsZ9KFLWceTVSabZ2AkaLGmjW1hBFwsFB5c2OhixckR4+wmw6EsZH/zdzBc+Q
+	 UcMQ6GSO3x70sNlV7dTunqVZwC5in4aPkODn1kzNI32Vq6hlbG+BkHcW7qcugOR0JVEmY
+	 kv4txM25vTBUKmvLEVOOfKGotOJZ5p0Ky086NgltDK6uUJFCS/hK/RkdqH78TTx1G0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PimT+gZ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=mQFPqFU7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E58TutlB;
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58280606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 20:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51A5606A31F
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 22:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D51A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PimT+gZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58BA1F000D9;
-	Sat, 26 Dec 2026 20:30:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798317048;
-	bh=hRAujljCAxnAW34Oz9n+uIMkWUBZemM7WEK8ihWOaYU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PimT+gZ5Hz5PsvX5AVoRSV2FyeWw74mb2CNy8QomJXKrl9InYVCScJvcb9yMdyzYG
-	 fo6LLzIxn/L98X0kU3eqKjHnuGhyrh5XlRHsn9jkqhz4VEgoxYCdTanzTXQtm7tIHO
-	 kSxMYxe9nGa5IZhs+S9BCKEfuuBwrwGDqdhKyuCW+BgosxAG+HGPDX9N9pV/wJ7nEs
-	 j4zr7ovgo2rB8ivd+d49ziJp094RUViyxg+nNSvs4lOsYjo0RQA61Hf5PXGJmbUN3F
-	 +BbsWAsDOZOeMK0Ha3rVgW3vIuFQEH8oog6HPOpMDnb+V3qS343XlhGQ10jaHLeTMo
-	 rEoqIJjjjmJEA==
-Message-ID: <sashiko-outbox-289233@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: fix data races in STATS2 per-command
- timing fields
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Frank Sorenson" <sorenson@redhat.com>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261226202046.268131-1-sorenson@redhat.com>
-References: <20261226202046.268131-1-sorenson@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=mQFPqFU7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E58TutlB
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.stl.internal (Postfix) with ESMTP id 16F551D00140
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 17:20:31 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-08.internal (MEProxy); Sat, 26 Dec 2026 17:20:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798323630; x=
+	1798410030; bh=JCAzc+x8LdlvJTnCxApg4ax8VjPZoekeAjQXNA5UEHQ=; b=m
+	QFPqFU7grnBTPrpfN9LN77Sjs28uifIwSWu6td9h3qP+QeGnkTo24q3rjwz8ZwBA
+	/hrRKwoATilKgoT3dVa8BuAP7pJjyiGJc/5rznAsdWO67tPt+IkLcoeUA/Ka/pP5
+	2CbxhC1LGoCyLwuBJ/Loti8zs7nyvqwWD65+QyBuage0013/Tr9mQNomRlNmuCXL
+	dZJF8hAYANo1mPuHgYfjnTx0BGDkRsjvQmPVXv+kMeswNNXo0bWct8lQ3refpOLh
+	Yd7fgVWuCVsGaizCKoBAuaFt4Zx4RpDvVRgiG5qhZhLx8J8FNXPkY/nm054dg2la
+	SnlVewcw4524g7oGHoQhQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798323630; x=1798410030; bh=J
+	CAzc+x8LdlvJTnCxApg4ax8VjPZoekeAjQXNA5UEHQ=; b=E58TutlBoc+zoSN5W
+	ozVDI7LD112pi60p2QTglPS5znQzhDzqCj3LVZmHn5MDQ4/v9RZCB1+CrNj7nP8Z
+	xM30PxE/L0XNd89cM48Qbr66ZLOyU46tWkkqhGUbMGuo9C99X/P8iXnPBeTqs5GB
+	2cWySqQ9L/JMCfBsTmqZqE20PjCYfxpm82xNlWTEXwZVpCSL6stY+YOBPBdQduai
+	uLjDy3Q5i6X+dvP1Ae1HzuEZgcOaAkritXwkpHqqhWZ85npOkJ8tJ4vAvnU4khXB
+	qNETFccgyODmspv69uygJpsuB6IWdzb8qKHc79IBy0AZqUajsxQoVxs//0hCqg9/
+	rhGCQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798323630; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:sqrOw47lwsl4qxaAxYoVgMQmcfc5s7T+eDIH5njf2G/8052
+	yruzvTRI0UpEnbcoxgisjoRCRUX0cADbK26/JlcLyMejp15TTwTonAk4J9eNgFzW
+	kBhzkMwMjL6Sx6AsZ+cXjRuBVqISPb3DcZaZKeb+WcVcICCmpX6rhV6rjGDTcHdP
+	k9AAIOYm1h6d+dJ8NpG5KyxBVXaOFyCbUsbkgUq99d5yhOeEICmdsDFwZgubGMlW
+	nIrKFb5pA9HWtgIYr9seGa2DNAzrpWEzUisu8/cSWBJ1he65WSsiT4WmYs9UFwBq
+	8tZQ4SAsIdujvli8D4okXhlDB7eEuZi0NgP7BsQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:N2cDpAhIrSswyuebU7j1wvlBga2MayJ1X9iPjcpQlAI=:OyROPdnUMHSDQzrGtd/IFuCuFDd2RQF852RYwLT4j4Y=;
+X-ME-Sender: <xms:rT0wayJqDbUm3OF_8WMDb9I85JjWx1lOfmbl_xhtg5sDPI_qdGtjhw>
+    <xme:rT0wa0LaUez1AzSFGySZJM5TKe4w4tGyhmwtrmU5yJh5jrnWPi9v5v9r88YLX_BIb
+    VIzbvLjHZ5PZdhT2BJv2uBY_NmWqg0Cbvo6ML4NXiJtJrYtYbYTciMTUA>
+X-ME-Received: <xmr:rT0wa5XIB8K0gV9QlnE0AWvv3Ssb7tGKA7cswaRZIZofRLhvv6zWjoByHijd0dA4>
+X-ME-Proxy-Cause: dmFkZTEJLl1Ij7tcg0DazUt0XY85ILRbyHzvyXQzMqP3onQwRkxavWaA/vAnUSTaBR7RFv
+    Iysrix9xvRzzj4CbYytI0L4QhW6NU/aH9uxa0pRxOPUaC0PrlBCqnDkn1fw1jFjxux4GCJ
+    pt0SK6Vkid7nmabR3oMU4AIeby0/PlGiaU4x8tpy0QNUQf2vLZAwb2BssVyqE5r3By9R7P
+    lDdrRJpR5uJGbbZ0kan1El1m8fUlA77cnO/ADlVsg2LEzL9g6DTrrxKBR07VR8J6VuWhAh
+    C1A5NoyOi4gmDhIBeAa0N92nng1yjQV0BtJyltcWKOhFdXwSEk/4BgfT+VDS1FCaVibPdc
+    SH05mf+7DUgKd70fPBt8iOgluUSh3xmmSEwm4/giSFYcorrLr62c/uviB8RyW+ExzhnuKJ
+    HbhUsPdrXyFyTUGiibS17gZQPuMRb8u1tGgHNfNvr8jM0qXENQ5SvmYo3bGpQPS5vZ61vh
+    yIsPWzDHIzJVxJLaOZHhNoRXJYZBizF1MXGj8Kjs006N76Mr4hu7cpLZ3DHl03h2fcCg0M
+    xCnzSkWoIeM3BeqiCIhwQKkjuAbWLvA2Vdu4RVTCguriuDcM+MloAHSK3FRTZ/GgXrdZMn
+    b5clI2bcYmabrpjiYz1AOAdk7FB40c/EV8v4+O0U8JKNei9uzFCU3Q3a7a3g
+X-ME-Proxy: <xmx:rT0wa1lDmpv_QR7ur33UgklIRPojeZYowXcn3KbdPxdI4hgPZhtrtw>
+    <xmx:rT0wa3nz_59tXo32lOkIrxN8XkgoKsuqzz_tynPjNAPpuItP4EQd1w>
+    <xmx:rT0wa9ZA-ai5Uep-XdqQT6HChCb_SHic7Y_V9n3PjfLCgQvM0d88Fg>
+    <xmx:rT0waxS0xsLCX9UcJjA3yQTIgFzkDvXS7cIxRFWymaXmKB2F3r3A1A>
+    <xmx:rj0wa2vwiuQg73MqtPNjEGnlqGZe3t9dTrooeLhjIKlzr4ux-F68iHog>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 26 Dec 2026 17:20:28 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH] ksmbd: clear the cancel callback under request_lock
+Date: Sat, 26 Dec 2026 16:20:22 -0600
+Message-ID: <20261226222022.2948575-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224212337.66978-1-mike.michalo@gmail.com>
+References: <20261224212337.66978-1-mike.michalo@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,122 +130,42 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 20:30:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] smb: client: num_cmds =3D=3D 0 WRITE_ONCE race clobbers stats in
-  __release_mid()
-- [Medium] smb: client: unconditional atomic64_add hot-path cost in
-  __release_mid()
-- [Low] smb: client: missing Fixes trailer for commit 433b8dd7672b
---
+I did not find any issues in the code of this patch, just two nits about
+the comments.
 
-commit 3097d5339167464fd52b6939a23e43bed19dd3b0
-Author: Frank Sorenson <sorenson@redhat.com>
+On Thu, 24 Dec 2026 23:23:37 +0200, Michail Andreas Michalopoulos wrote:
 
-> smb: client: fix data races in STATS2 per-command timing fields
->
-> KCSAN reports concurrent read/write races on server->time_per_cmd[],
-> server->slowest_cmd[], and server->fastest_cmd[] inside __release_mid().
->
-> These debug counters are updated by every thread completing an smb2
-> request without holding any lock, which can lead to inaccurate
-> accumulated totals and min/max values.
->
-> Reduce the data races by protecting the statistics updates:
->  - Convert time_per_cmd[] to atomic64_t and use atomic64_add().
->  - Use try_cmpxchg_relaxed() retry loops to safely update
->    slowest_cmd[] and fastest_cmd[]
->  - Use WRITE_ONCE() for the initial assignment on first completion,
->    accepting the narrow race which might overwrite the very first
->    statistic.
->
-> Update cifs_stats_proc_show() and cifs_stats_proc_write() to use the
-> corresponding atomic and READ_ONCE/WRITE_ONCE accessors.
->
-> Signed-off-by: Frank Sorenson <sorenson@redhat.com>
-> Link: https://lore.kernel.org/linux-cifs/20261001223817.2542012-1-sorenso=
-n@redhat.com
-> Link: https://lore.kernel.org/linux-cifs/20261021031451.3376404-1-sorenso=
-n@redhat.com
+>  /* Link a fully initialized async work item unless the connection is closing. */
+>  static bool ksmbd_conn_link_async_request(struct ksmbd_conn *conn,
+> -					  struct ksmbd_work *work)
+> +					  struct ksmbd_work *work,
+> +					  void (*fn)(void **), void **arg)
 
-[Severity: Low]
-This fixes data races in the STATS2 per-command timing fields.  Should
-this include:
+The work is no longer fully initialized when it gets here, because this
+function now installs the cancel callback. Nothing on this side says why
+that has to happen under request_lock. Someone who goes by the comment
+could move the two assignments back into setup_async_work() and reopen
+the race.
 
-  Fixes: 433b8dd7672b ("SMB3: Track total time spent on roundtrips for each=
- SMB3 command")
+Could the comment say that the callback is installed here, and why?
 
-[ ... ]
+> +	/*
+> +	 * The work may still be on conn->requests, where an SMB2_CANCEL that
+> +	 * names its MessageId can find it. Clear the callback under request_lock,
+> +	 * which smb2_cancel() holds while it runs the callback.
+> +	 */
 
-> diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-> index ea1f4fe42ee5e..62ba02b20a07c 100644
-> --- a/fs/smb/client/transport.c
-> +++ b/fs/smb/client/transport.c
-> @@ -66,16 +66,26 @@ void __release_mid(struct TCP_Server_Info *server, st=
-ruct mid_q_entry *midEntry)
-> =20
->  	if (smb_cmd < NUMBER_OF_SMB2_COMMANDS) {
->  		if (atomic_read(&server->num_cmds[smb_cmd]) =3D=3D 0) {
-> -			server->slowest_cmd[smb_cmd] =3D roundtrip_time;
-> -			server->fastest_cmd[smb_cmd] =3D roundtrip_time;
-> +			/* First completion for this command: initialize min/max. */
-> +			WRITE_ONCE(server->slowest_cmd[smb_cmd], roundtrip_time);
-> +			WRITE_ONCE(server->fastest_cmd[smb_cmd], roundtrip_time);
->  		} else {
+This reads as if request_lock were all that is needed. The close path
+runs the callback too. set_close_state_blocked_works() holds only
+fp->f_lock and does not check cancel_fn for NULL. That is safe today
+because all three waiters take the work off fp->blocked_works before
+they call release_async_work(). If a later caller releases the work
+first, a close can call a NULL cancel_fn or use the freed argument.
 
-[Severity: Medium]
-Can this branch clobber arbitrarily many later min/max updates rather than
-just the first statistic?
+Could the comment also say that the work must be off fp->blocked_works
+before this function is called?
 
-CPU0                              CPU1
-__release_mid()
-  atomic_read(num_cmds) =3D=3D 0
-  (preempted)
-                                  __release_mid()
-                                    atomic_read(num_cmds) =3D=3D 0
-                                    WRITE_ONCE(slowest/fastest, ...)
-                                    cifs_stats_inc(num_cmds)
-                                  ...
-                                  /* later try_cmpxchg_relaxed() updates */
-  WRITE_ONCE(slowest_cmd, ...)  <-- clobbers accumulated max
-  WRITE_ONCE(fastest_cmd, ...)  <-- clobbers accumulated min
-
-When CPU0 resumes, its unconditional WRITE_ONCE() stores discard every
-try_cmpxchg_relaxed() update that completed while it was delayed.
-
-Two threads racing in this branch can also interleave their stores and
-leave slowest_cmd smaller than fastest_cmd.
-
-On weakly ordered architectures, the unordered atomic_inc() in
-cifs_stats_inc() and atomic_read() here can let another CPU enter the
-else branch before the initial WRITE_ONCE() stores are visible.
-
-Initializing and resetting fastest_cmd[] to U32_MAX (and displaying 0 in
-cifs_stats_proc_show() when it is still U32_MAX) would let both fields
-use try_cmpxchg_relaxed() unconditionally and drop this branch.
-
-[ ... ]
-
->  		cifs_stats_inc(&server->num_cmds[smb_cmd]);
-> -		server->time_per_cmd[smb_cmd] +=3D roundtrip_time;
-> +		atomic64_add(roundtrip_time, &server->time_per_cmd[smb_cmd]);
-
-[Severity: Medium]
-Should this skip atomic64_add() when roundtrip_time is zero?
-
-roundtrip_time is measured in jiffies, so sub-jiffy completions on fast
-networks or RDMA commonly reach __release_mid() with roundtrip_time =3D=3D 0
-while CONFIG_CIFS_STATS2 is enabled by default.
-
-Calling atomic64_add() unconditionally dirties the cacheline on every
-completion, and on 32-bit CONFIG_GENERIC_ATOMIC64 systems it disables
-IRQs and takes a global hashed spinlock in generic_atomic64_add().
-
-Guarding the update with if (roundtrip_time) avoids the atomic operation
-in the sub-jiffy case.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226202046.2681=
-31-1-sorenson@redhat.com?part=3D1
+Thanks,
+Ian
