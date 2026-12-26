@@ -1,126 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253436;
-	b=pTLVwUc/OYJb9R6WpQ+/SUfedFvIydW7TDQcP8WIJ864bvyP3NNAqQB9SLI5uWrhPZnV
-	 AApMZoX1Szc8hN3X2OhumnTrurcUkgOUavKBEZTExYmx24SE3GPxb6lb+46RfQZP/Y6Zi
-	 p+JZILPiLcqtlZhXWxoJEGIYvixVhuk9EaCDtfyYasailPKj72gXuP31y5T2i8suZaEeN
-	 QwZIbGCysi7vX2rDmw6oo6YYYDz98APToXL79MTEr1+5Iw10/AaXGTBdkt7/c+iAlygmx
-	 GCus0+NoSq131Dlzgk8QcAGGWvZR0jHd4ubqpaFc7OWSUAdR294ArSN65T1BfemV/fQ==
+	t=1798253520;
+	b=eK33/LOvYmTL+yBkxZPLpPtM8Rru27BY6DMCytgpjP0wokxiZSm7vegnhwLcq0DEIP4M
+	 cy08AoteINwah4weTYRHczufE/VQAqqKPhPhXH7xWtEKvgwIVHE5EqZJEOQR69bUMpGlL
+	 BLgYO9u9rKFB1ismEGqzfm0UJZyhOij6+ki7yfQYCMmh5O+oek994d7VwSlXGcOzQlAb8
+	 xK+9vD/8cP+AFO36w7vFqdquKBf8+VjRfkC2w+As86o0OcTv8ceFodPSkUqzhtNKVIhiC
+	 +g52XyVMynAMd4z8lwknOvDXQZlV45MGKSZYUx3FYd+obH7jep8ilevUVCvwklR+HCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253436;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=lrUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=;
-	b=KBgVpwe8c4LPXUPpW5pUmgzVgpJQXqeEf9AssQtbVNERSyktC0PpNq+W1nIknnfTZ0+J
-	 ad9E6FhhP2q5kI9fCregG+1lczdM43QKnAYE0yY0y//jQ5xNo1F+R8Th7BLmid3XPSS3j
-	 RVABClRL3IUm9Xm57kfrvpPtWvJCRt7A/VYsKYrd1EXU5gWjQ6OYvqsO6NHaSHDT4/KOI
-	 SALr42Wu3X90BBcK5285G8QoIPqmagtbhQyk8096FNG2QMHiIHLGQF1i/7yWzAPgdHlWe
-	 7KiqSOq3fMzwek9CCXz9T408jyrhAR9BoG1PSxkRPrEAO5WcsnaxnjNpcn8CaQsUThw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LREE4wQXFkZa5oL3T3dyXaz1p0uFBxDnkqFNSskqA8Q=;
+	b=HAmpUJA7lVcuL5zDnlAjKRWky0z4cITQWmNs5RhoFiwzpXhIuqeyqMM6SLHLBPH0ZrVz
+	 3qMKhk20BMu1mP0JFxrHeaz0PjtPwp0afM9xhb/aoGfInppo6VdaWcLd8c/PocBWQJ3KZ
+	 DvqBveRGmzoGtXwWJd9FctvPYCiZzlgH6upgyPqfXdXx3TY+gcH+LwxHXXtTH9e98Xovs
+	 UnBdlEzo1uwzxQZ+V2kInjT+IgBU7kLTlrTCWioyB3eQ5Co+JHiwNeeREI8SBEfiRC2Yl
+	 qE3A0YZlTJc0zC2yh8sxqpGck+1RI2QiZmxafIr0FROv6fHVRg34nZc5MnLyCkmSkVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=LgpnJC2i;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1zAIFidx;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpOqMRQL;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEC3606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 02:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87412606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 02:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87412606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=LgpnJC2i;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1zAIFidx
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 38D77EC0414
-	for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 21:50:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Fri, 25 Dec 2026 21:50:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798253434; x=
-	1798339834; bh=lrUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=; b=L
-	gpnJC2iBWgBvJG0yUSvWenS1Bk4cexDsikGcIxI/A1uOhPvyyr91iDEDBBj0uOoE
-	dMHAHB0uA+KSvuzDSC87ap5PXWLS3Q5C+PCt9X97UIugBVtJe9Ad0HGRxxZr6cO2
-	jGL4AtXxw/wiIS457yVFE6g8S08zaiv5upRx58kfeEd1edO5TwSpfmcFXVulpiOi
-	UHyAm/bybVR/UbOSSuoBtM3fPqNpHywoEL8/Uj520cwZ15lf9Qg7KCbE7gZj+vnV
-	8Uen55YXNGTfzvQj99yWEQaQbgfMaPkAwVB8P/OFOdg///flt6zkjRi46aeL4RBt
-	EgUD8alUE/y+y7kjXTnfw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798253434; x=1798339834; bh=l
-	rUC29Ukjxlmfyi8y2vApKr6prNj9IV+yyKVG730Ox0=; b=1zAIFidxzUl8hLZha
-	2p3NAIZp0QV1Hv09Gl6P/O6CHNCJcCC1UeKlfLg489vYgxFKRT/BTF8KRgfxOzQD
-	OB90l6A89MOuOEkSySafBiMWlzbC28+qDA9zZi1w5WlzdQKqg1me1XfOR02aIPkt
-	JkzBEInTgvjvREw8WYiEfcG8J7QGwWtokeusdb2jKLNBPD/v5ky/WOQ8i/T6lxyh
-	DcszEslWAzNerxgW7HB/P65UbD7qcwPyFdUAIvmHluHXpo9DpB5kmOBD1QitXCMa
-	ZBNQO6hTmJcN9mbC9plMhZKBdAdFDeBvRwHlvOfB9eNuzJY1hd3JmgDxqdejUZRM
-	jDIkA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798253434; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:PsTN4BzfXnt3FYFs9UcdsBgOanAEZnUOLOXDesn3Sof1xfH
-	Y0x4YWY9vH6rDUVrBn9uJUcz3d+tuRWR5Vt1oPn4NZ6Znflj4l5IR1xRAMtcLN15
-	FjVbXniVwX/l0n6eWrEpySod+9u/t1RZ86iwwKav0bIywjgFkj3FDXNyPZd8URaF
-	4dnw8t3W3yJdhsntiIDhuXRBPiz8FQ/l/cdx/hFzT9YW3SnaGApLlN6LoT2Ek9Hb
-	DE+/VUHgmgVaaWzW0FsNxvPTeemqGISC6dS3r6rjntNbOdbS+L7USLN31oB5FQQT
-	OaJJvUUgH2SfQbLyk3a5WmXJO3B8vmojmPFzhMg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:HPGN5hDDJM6m3qbBGGMlMIwQldG2sIpduYm38MBmJvE=:xViXLArbxWM05WL6fe1Y6mSyd6gvuVuKX+C7P292uSk=;
-X-ME-Sender: <xms:eSsva88KvVmCUQ7NuPTtHzfN1k1NcmUqDeCzuCdqbZ4I6Irs9X3DUA>
-    <xme:eSsva-ux8PocbhywpauRBClMcio9t70Jk2kMhczlvFcx1eO-8qyRqmPq4H5s34TSu
-    juH5ifAu8TD0udPkRWsUHobcko8x9a_1v3rFQHnmEO0NEAMhXF1Ad_qpw>
-X-ME-Received: <xmr:eSsva4pxNw-4UesZaZ-A5TTWl08s2KiNgiI5Al8UogwhssXSo-ETwSBrQQLne7x->
-X-ME-Proxy-Cause: dmFkZTE9FXHWHr16xu9Wd7Hv2WQljbrcD2sQnOYlJEvYuBhG5InnqYVr23yaVoR5zwgldp
-    xsQZ9cwwtruBC9laameP+NaCMycq50OhbPxP08JcmZqAhN4w+OExCZoAH/4fDX55iqMWrj
-    pNZPk8JJyjEJYqiwWAJkRoJTpDocxP9KWLuKwP6mlRyOzRnFcF+z67ifz53UNoFf8dzVbD
-    pScXu0a+FtzOWaY7WeMZjHF9ddAJ1XyDsMoKm89gOGwuED9Q/d7wvvAv75F2CjxbfKT56P
-    DowHvtt/qcLb9WCG5lqxCCZqnApV+45+aFaWyvnpafbHTA/VKdKfc/Z1KCMy+eS/jW6oNx
-    fW+VVsnHi62KtRLCGptIpN6GjzZ9KrLbMcBTVYKsAYj3p9Nc5GyROvHiAVz7itfUnqEtAc
-    vdaT1s4LZ5W0/XFMPbS9VjnkjFfueWeDMcPplxfZqF94Zeyrt/+i8pTxdwhGeeBRmkjCRe
-    a6xqM9dQmPjR4pBIQjdgN9NksB2s32WpWYSRPvHg76LBfDgACts5dcrf00F7LNxU5RZQjR
-    yctVUAAtx65sbSh0iCTj6an5hvuwfh/sE4+qZHPabl7wNULCYqujrRO6sXYBl2pF3tbIiS
-    YgE5jLRpaz7KnYocggCY15AT1eRY1rG+gLHU6Cr0kixsHnlW2bHvm+fJzadQ
-X-ME-Proxy: <xmx:eSsva6pRjYIHj7S7d9laCIfG2ncKkd9PaUQu7u6LrEIhN50wMRgPTQ>
-    <xmx:eSsva_bRBcWwIgUR3cMaXEPcR7TP6bW15FvGlRSY-Viqr3iJBJQbWQ>
-    <xmx:eSsvaw9KmTOhovO6zs48aWEmHZ5KjFjIC8SefTvayabTMlu2someGA>
-    <xmx:eSsva1nXv387cP_pS1Ii6Vu9C4iw1vTNTnOiFMBzoLBNpvhNxTh5BQ>
-    <xmx:eisvayTqW7yLm6f03mPZf-4H25BlcKCSZrFp_1cIdnMLwVXnKYFSWITK>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 25 Dec 2026 21:50:32 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Yonghun Shin <choam2426@78researchlab.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2] ksmbd: bound the request buffers held per connection
-Date: Fri, 25 Dec 2026 20:50:26 -0600
-Message-ID: <20261226025026.2696864-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224012006.772-1-choam2426@78researchlab.com>
-References: <20261224012006.772-1-choam2426@78researchlab.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpOqMRQL
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7396995eec.0
+        for <linux-cifs@vger.kernel.org>; Fri, 25 Dec 2026 18:51:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798253519; x=1798858319; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LREE4wQXFkZa5oL3T3dyXaz1p0uFBxDnkqFNSskqA8Q=;
+        b=vpOqMRQLfSwRA/YFTeo5sOSozest/QqO5k8aBkQJBasYA6GzINRYkaOsVyNgvo3ngl
+         yrOS5D1Z4mV+eik2ADdtoXEvNlw+nM33DOIC1PYDanqwRuec1cC/CevinHHEGqSVxjWV
+         /1mdqr+/rNz7rEjwlxCcQaDUAGl4QhN/LXX2TAJMRjX8Jlh2CKRKTnXt+ZBNZDS54lsL
+         tZAAmCKQQwftbiIVHW7efVnx6WGLF5h+0AhszJtGkbNW0/C9BeXnMy6QAm7lhJ9qAnFh
+         zax7bcmob3cX54KVbw2K8+Ad4tHmpayWnPwF23NL8lNq9vh7JSjtR24WWHxh7SArHRDB
+         O1mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798253519; x=1798858319;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LREE4wQXFkZa5oL3T3dyXaz1p0uFBxDnkqFNSskqA8Q=;
+        b=VaExDOHsKZhAVsbCtqLox5+dZHSxuJ90ndGSGqCcrgd+fZpZm5Erw+KluYFz7P5WPD
+         raF4XS2tiU8k6BboeIg6MJ5p+pUjkKscndl6FKLP+wpo2uB1x0KXT/FrDYbOwPJNHndS
+         GyfdoUzlvG+w3pd0kzDElbaJGn1IuiD9lVMXigIXVh1Orfv55GGS4BkzN5LdI0oQIRkY
+         yaSORCYlbyS9VnpYhRkBNKkbeRhLJaJ/AFmFaMPM/MkRwexLp9hZSp+Vu/5Nw1qGJ7ua
+         KLPpTLMdNibKxzNBKl9doGrxnqldKLeIrU9TIeaLcwgdL5XdZxQCHbJcMiNrMoNNsiLY
+         EseQ==
+X-Forwarded-Encrypted: i=1; AL+hErE88JlMU6C9W9O+Q4czSvOc9JNLB7xvHwI6k9Ho0dxvnSUfCw70ozX4D/a5aNT4RC9KC2ITJ5qnDa9I@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcDvBTrVCPkOP3kkSFGTjqToMuEnStiyXQanYTtl/zAYlOgFSs
+	t9yuDv2BmqmCxgp7Mr4WUZOK91TFOdj6+EkLJaAjnqyEtWY5+PR6DM4p
+X-Gm-Gg: AZFdTZdAZ9FMFeCG8duH9XQFr4nP5ad8zoSGy4eRF72pnUQEjaTb/YGqx24U7ZmflzI
+	XU78wtAdPCuCPCbRcf70pF4oQFy0H/lysqMjDEcuOdzyx2/njrugWOCwVc1ZZYYglrGase8/Squ
+	Lz+Dx5JW4o6R0jhVwsgkNU4sBveRWSfpnTIYmPppQvehfhAE7iaPtKdChfJ5Q91T1f8Q4I6unmc
+	Q2Xta0UtmIcuHIT5+hCKedqAWP7MDmaU01naFo65nmqobGmQAIIjAdMuWh6jTFdenFFML5jM9mo
+	V7DiAnjHNVW2l26m7lqDRQ7v67FRNJY714dz2JazayvAMOvLjvmxm3Ldub3VGIn8zaiTMTC99rH
+	WACM9/kn6F+tLPcPZ7i7zt9tB4mekdMcODc03sk25HVVZ67IpR06/DirJjHLnHVrrwZfwVg9MQg
+	vRp1MJsiUeozlVwMC9LloixgzT7cAWW+mCBye4dYg1AeJHSSL0qt/cNMRWQAJqxwJ4eLJoSFzVz
+	vaOjAlWoqfv8Dlr9v9ivDrUnLmrrKlz+g7d5pwJGXgH3mStfqxyCIpiNbAzLomcSEGPgdkaXHGk
+	i1Y7QS9I1H4T5Sr0g04c7CM7eq/gv1XGagqWIUmvxlSxH4MEnyc95e8=
+X-Received: by 2002:a05:7300:5408:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38b181e807bmr18589540eec.4.1798253518612;
+        Fri, 25 Dec 2026 18:51:58 -0800 (PST)
+Received: from [192.168.1.10] ([138.2.227.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm29193198eec.28.2026.12.25.18.51.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 18:51:58 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Subject: [PATCH] smb: client: zero-initialize resp_iov in compound_send_recv()
+Date: Sat, 26 Dec 2026 10:51:38 +0800
+Message-ID: <179825349808.21532.13476267572433461306@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -130,131 +93,59 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 24 Dec 2026 10:20:06 +0900, Yonghun Shin wrote:
+compound_send_recv() initializes resp_buf_type[i] to CIFS_NO_BUFFER at
+entry, but leaves resp_iov[i] uninitialized unless a response is copied
+out at the end of the function.
 
-The test results below are from ksmbd-for-next at 77633aa6d1cd, with
-and without this patch. They come from scripts that send raw SMB2
-requests over TCP on loopback in a VM. I did not test with cifs.ko.
+Callers such as SMB2_negotiate() declare struct kvec rsp_iov on the
+stack without an initializer, assign rsp = rsp_iov.iov_base right after
+cifs_send_recv(), and pass rsp to free_rsp_buf(resp_buftype, rsp) on
+the error path.  When cifs_send_recv() fails early (for example, when
+the server resets the TCP connection during negotiate), rsp holds an
+uninitialized value and triggers a KMSAN uninit-value report at the
+free_rsp_buf() call.
 
-> +	return atomic_long_read(&conn->req_bytes) >=
-> +		ksmbd_max_allowed_pdu_size(conn);
+Zero-initialize resp_iov[i] alongside resp_buf_type[i] when resp_iov is
+non-NULL so all callers observe deterministic NULL/0 values on error.
 
-ksmbd_max_allowed_pdu_size() drops to 16 KiB when the connection is not
-in the GOOD state. A failed login of a user with the delay flag does
-that to the whole connection, while requests of other sessions still
-wait on it.
+Fixes: da502f7df03d ("CIFS: Make SendReceive2() takes resp iov")
+Reported-by: syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b2cad19.eb87b31e.378437.0018.GAE@google.com/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+---
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+auditing compound_send_recv() callers, reproducing the KMSAN
+uninit-value report in QEMU x86_64 with the syzbot C reproducer,
+writing the fix and changelog, and verifying the patch before and
+after the change.
 
-I tested this with 200 waiting CHANGE_NOTIFY requests, which hold about
-20 KB. After the failed login, the server answered the first
-SESSION_SETUP of a new login. It did not read the second one in the 13
-seconds that I waited. The connection only returns to GOOD when that one
-is handled, so the limit stays at 16 KiB. Without the patch the new
-login succeeds and the connection works again. With 140 waiting requests
-it also works with the patch.
+ fs/smb/client/transport.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Is it intended that the limit for buffers that are already held changes
-with the connection state?
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index ea1f4fe42..0b1ac1e0b 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -929,8 +929,13 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 
+ 	optype = flags & CIFS_OP_MASK;
+ 
+-	for (i = 0; i < num_rqst; i++)
++	for (i = 0; i < num_rqst; i++) {
+ 		resp_buf_type[i] = CIFS_NO_BUFFER;  /* no response buf yet */
++		if (resp_iov) {
++			resp_iov[i].iov_base = NULL;
++			resp_iov[i].iov_len = 0;
++		}
++	}
+ 
+ 	if (!ses || !ses->server || !server) {
+ 		cifs_dbg(VFS, "Null session\n");
 
-> +		 * request worth of buffers.  The client then waits in TCP flow
-> +		 * control, and the other connections are not affected.
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
 
-The requests that the server has not read yet can be lost when another
-session on the same connection ends. I tested this with two sessions on
-one connection. The second session sent four 4 MiB WRITEs while the
-filesystem was frozen for three seconds. Meanwhile the user of the first
-session logged in on a new connection and named the first session in
-PreviousSessionId.
-
-With the patch, two WRITEs succeeded. The third was checked against the
-16 KiB limit after the connection had left the GOOD state, and the
-server closed the connection with "PDU length(4194416) exceeded maximum
-allowed pdu size(16384)". The last two WRITEs were not done and got no
-reply. Without the patch the server had read all four before the first
-session ended. All four succeeded and the connection stayed open.
-
-Is it intended that the end of one session can now drop the WRITEs of
-another one?
-
-> +		if (ksmbd_conn_req_bytes_full(conn)) {
-> +			if (ksmbd_conn_peer_closed(conn))
-> +				break;
-
-This can leave older data in a file when a client breaks its own oplock.
-In my test the client holds a batch oplock on a file. On the same
-connection it sends two compounds of CREATE, WRITE and CLOSE for that
-file, each with a 1 MiB WRITE over SMB 2.1. The CREATEs break the oplock
-and wait for the acknowledgment. The two compounds reach the limit, so
-the server does not read what the client sends next. That is an 8 KiB
-WRITE on the first handle, which stands for the flush of cached data,
-and then the acknowledgment.
-
-With the patch, the compounds and an open from another connection
-finished after 35 seconds, when the break timed out. The flush was
-applied after the compounds, so its 8 KiB had the old data. The
-acknowledgment was refused with STATUS_INVALID_OPLOCK_PROTOCOL. Without
-the patch everything finished within 0.2 seconds and the file had the
-new data. With 512 KiB WRITEs, which stay below the limit, it also works
-with the patch.
-
-How should the flush and the acknowledgment get through when the
-requests at the limit are waiting for them?
-
-> +			wait_event_interruptible_timeout(conn->req_running_q,
-> +							 !ksmbd_conn_req_bytes_full(conn) ||
-> +							 !ksmbd_conn_alive(conn),
-> +							 HZ);
-
-ksmbd_conn_alive() can sleep, but the condition is evaluated in
-TASK_INTERRUPTIBLE. It can call
-ksmbd_conn_has_valid_or_expired_session(), which takes sess->chann_lock
-with down_read(). I found this by reading the code and did not test it.
-It can happen on a connection that is older than 45 seconds and only has
-a session that was bound through multichannel, when its last requests
-have left req_running but not yet req_bytes. CONFIG_DEBUG_ATOMIC_SLEEP
-would warn about it.
-
-Is the full ksmbd_conn_alive() check needed inside the condition?
-
->  	kvfree(work->request_buf);
-> +	ksmbd_conn_charge_request(work, 0);
-
-A finished WRITE stays charged with its whole payload until
-ksmbd_conn_write() has returned for its response. This can deadlock with
-a client that sends all its requests before it reads any response.
-
-I tested this with six READs followed by nine WRITEs, 4 MiB each. The
-READ responses fill the socket while the client is still sending. Two
-finished WRITEs wait behind them and are still charged, so the
-connection is at the limit and the server stops reading. The client then
-blocks in send() and never gets to read the responses. Neither side can
-continue until the existing send timeout of 5 seconds expires and the
-server closes the connection. Only two of the nine WRITEs were stored.
-
-Without the patch the server keeps reading. The client can finish
-sending and starts to read before the timeout, and all 15 requests
-succeed.
-
-Does a finished request have to count while it waits to send its
-response?
-
-> +	.peer_closed	= smb_direct_peer_closed,
-
-On SMB Direct, sending depends on receiving. I found this one by reading
-the code too and did not test it. While the handler does not read, the
-received segments stay in the reassembly queue and their buffers are not
-posted again. When the client has enough inline data to send, it can use
-up all of them. It then has no credits left to send anything, including
-new credits for the server. If the server has large inline responses to
-send at that time, the worker that is about to use the last send credit
-waits in smbdirect_connection_send_single_iter() with conn->srv_mutex
-held. The other finished requests wait for that mutex and keep their
-buffers. If these reach the limit, the handler does not start to read
-again. It looks like only the idle timeout ends this, after about two
-minutes.
-
-Can this happen, or is there something that prevents it?
-
-Thanks,
-Ian
