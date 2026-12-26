@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798245439;
-	b=oLgsIhr9oPvlndJH9/CPwRQhYmod9PL4JpLqN+uSKixUcBq5ioDz3e6IOGfZQ2LwmCoF
-	 xmHZuT/l8siUH6wE5Xt9u+8ydGMFdw4YuNf77U4KjDOi10YZcPORLnzBt/f+HVhsZQHnC
-	 kxt9MyUctblWSZp7w1AOK1juTcZVGv5vIRuZKlYrRf3hZDF7H8S6tztU+X8+LDYCoWA1s
-	 o7XimxRzDhIBZqqLiTkQfX7u0K7PLnw95851lOTq6szwxu08dPUCiGBPIhUfh0ELGWVai
-	 c9afL16yss2AWMtcmo1nLrLIh0WkaInJKBoRmvxu3X2dXcR32+gIHVatTvbCBPTfvbA==
+	t=1798245442;
+	b=CDk+PvDATGYmcXouCEl8sAIPqV9VfRgRttyoQabRSYLbl7LkyiVBEz2tHmp+UYtyDkYy
+	 yX6m5F18PLaFUr2ASjcpsA09DyDF+5UcIM9JuECKi/lBBihPXkcLwttZamJ0QVZidgFYD
+	 0AJfRulXE3e03102dJA37P7AI6GRtyP0CYmEzXIGRwdSr0un3lbaGSZ7NaYPTZEvhcEIe
+	 QM+PTGnrOeluDT0gn0uuUl20YsYU1hofUevq/iK2j13M0uP8lIhN1wRQBEWXE/8h9O6Mv
+	 RzcvFddqWCJtQKRDE6zTsZmMubnUCzriqD67ItGl4xPPYWMbgTjmKEbyVI4hIzpn/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798245439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798245442;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uXxPFVSDEhSrJ5HD6DrQ/I13AE2sfTgj7MTQZU+dqKE=;
-	b=XCRqyvZFmYdPlwifTiV21JMHokwpb4mKW3bUii3YzRT0vigRMwhYHNaAKDF2WqzunKSg
-	 YfFbIlsTtr1QGzyEr3oFeooR8dRrMHp/y33IwK1tQDDoJ/sUQ39lgbyc5+QI/3FaUVy59
-	 5R2/ATDOOrRVD6ljmhSkmxzIh1/ByamewEeu1FP6fSLJ2FvP6F5nKP/2E2QMwQZfZSNbf
-	 IBAC6/0uK8CEDfmH7isGTePr7iSTCpG79dO7//xd7P0aa8yKs0RwXeui2NitmJXA5OJT4
-	 6C95qishsIIe7akBNd26QTHYQtEZDEvejE4DBdVvmp0/hMSDIVmoO8KU9O8wrNgOFzQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KTjCQkakKQ5r8bpPpcQ1ufiYpmI1+9ybb1OnbVVcUgY=;
+	b=IAKIwT8UcyOJG3ePnZ3Hc/AtRqIP74DhWuqRZEFNwJk8f4EB0s2QyvgHurmJT5I0m8EG
+	 6OooG0xOoxRdZs2bsHXDVqKF+SNL8T08K4PDpQEDZ8izRfDghSh0WRab1He/Auk7znWkY
+	 6Y+fkOOKoAU2ppD3mRe0gw7M5F/3fPTr/c76kdyixgOpHbCF+Jr+5qSQ5SzrjrUNBMiAj
+	 zb/sUvJz5WQdeskuGqCk5K6Axcl00GYrEM0MFRjBNI1Nbl4DIY1JDogEUTTGdQtpcKjSq
+	 bom4zQm779ig8oOQIIdfETlMiVS/ratN+KtCG8RdFmb5Uot87hyROuLmXLQlh/Tr5NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnros7Ek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAzpOtp9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B8F606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 00:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E6D606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 00:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnros7Ek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237631F000D9;
-	Sat, 26 Dec 2026 00:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAzpOtp9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98011F000D9;
+	Sat, 26 Dec 2026 00:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798245438;
-	bh=uXxPFVSDEhSrJ5HD6DrQ/I13AE2sfTgj7MTQZU+dqKE=;
-	h=From:To:Cc:Subject:Date;
-	b=nnros7Ekd3YjWAoXFkfLrXld3iaHjC+EjicNRJrTW6TIr8ZVcG5fSTjWu2zmhGMy2
-	 LfmQSCnmdWz/vR9uAPo2nA0zDUh9ld2hR5dZJVt9OP7I7n32/fj+NddsagIzcXoVXy
-	 ODPXgFQUn7bLdbUezCTDN9ATwl9WuBljOhm06SUx8vuI9MauM7883+OPb7HJnhtO/6
-	 6bhGm2VbMt5cJ4QsGCKLTZVRtHjp2zuMhbXCV/5rVLUZv7qfTUu6nolpKZNLH0QFsX
-	 R5fY4umK8Bj6QwEtlwJdHSaDT3cWLdfzR/2rfE1pClQPZl7JHPd2277osjXlIGc4Cx
-	 pE7rKvyGjdhKA==
+	s=k20260515; t=1798245442;
+	bh=KTjCQkakKQ5r8bpPpcQ1ufiYpmI1+9ybb1OnbVVcUgY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NAzpOtp9BupIxV0hU6fcIWygVE29kuKPfwPofOTwSAADVZvKW/xlJ6GABa1+tv+Kl
+	 nTPzMFCWUxmoTuhNxO+PNFE3GndjL9KT4vrW+qC0ZzceRLyzNagFKvuvHBAvptAM1x
+	 7pGsJSVW8kf30S+Z6XZ3t90ex3x9h0oULvNxXC0hGFhVuCZjA8Ts40iTedsdCZs+ZP
+	 OkvnVPkGDayCvaiTLz9iqGokuoivzHpY75R9gy5fqpIX75yI23frLrZf5SttiUj/ap
+	 eJ31xEDj+XW0hsT0UfQX6wihFIC1JN5CLvpl4ruPB6PYZfn0f1xRWuYZAYWdx2ohz6
+	 aoOCTdkwdeyxA==
 From: Namjae Jeon <linkinjeon@kernel.org>
 To: linux-cifs@vger.kernel.org
 Cc: senozhatsky@chromium.org,
@@ -50,10 +50,12 @@ Cc: senozhatsky@chromium.org,
 	mike.michalo@gmail.com,
 	wangzhaolong633@gmail.com,
 	Namjae Jeon <linkinjeon@kernel.org>
-Subject: [PATCH v10 1/3] ksmbd: use file credentials for writes and copy operations
-Date: Sat, 26 Dec 2026 09:36:59 +0900
-Message-Id: <20261226003701.96383-1-linkinjeon@kernel.org>
+Subject: [PATCH v10 2/3] ksmbd: parse SMB2 CREATE contexts in a single pass
+Date: Sat, 26 Dec 2026 09:37:00 +0900
+Message-Id: <20261226003701.96383-2-linkinjeon@kernel.org>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261226003701.96383-1-linkinjeon@kernel.org>
+References: <20261226003701.96383-1-linkinjeon@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -65,413 +67,810 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ksmbd writes with the worker's credentials. Even without quotas,
-this can let non-root users modify files without clearing the setuid
-bit or consume blocks reserved for root on ext4. CAP_SYS_RESOURCE
-can also let them exceed quota limits.
+smb2_open() walks the CREATE context list to check for a POSIX context
+and then searches it from the start for each other tag. With durable
+handles enabled, ksmbd walks a list without durable contexts four
+more times, once for each durable handle tag.
 
-Drop CAP_SYS_RESOURCE where ksmbd already drops CAP_FSETID for
-non-root fsuids. Use the open file's credentials for writes and
-write-through syncs and the destination file's credentials for
-server-side copies.
+Validate the list once and save the first occurrence of each known
+context. Keep the check for duplicate POSIX contexts. Leave payload
+checks to the handlers and process durable reconnects before requests
+regardless of their order on the wire.
 
-Propagate allocation errors from CREATE, report partial copy
-progress and map EDQUOT to STATUS_QUOTA_EXCEEDED.
+Pass the saved lease context to parse_lease_state() and share the lease
+handling between ordinary and durable opens. Keep MxAc and QFid out of
+replay and reconnect responses.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Fixes: f44158485826 ("cifsd: add file operations")
-Fixes: 96db370817d5 ("ksmbd: fall back to copy for duplicate extents")
 Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 ---
 v10:
-- Set delete-on-close after CREATE succeeds and remove newly created
-  files on failure after the file is opened.
-- Return hard clone errors. Use filesystem copy offload when available
-  and bound the splice fallback to 1 MiB per call.
+- Update the patch context for the CREATE changes in patch 1.
 
 v9:
-- Explain how worker credentials affect setuid clearing, ext4 reserved
- fs/smb/server/ksmbd_work.c | 13 ++++++
- fs/smb/server/ksmbd_work.h |  1 +
- fs/smb/server/smb2pdu.c    | 95 ++++++++++++++++++++++++++++----------
- fs/smb/server/smb_common.c |  4 +-
- fs/smb/server/vfs.c        | 74 +++++++++++++++++++++--------
- fs/smb/server/vfs.h        |  3 ++
- 6 files changed, 145 insertions(+), 45 deletions(-)
+- Rebase the allocation context handling on patch 1. No change to
+ fs/smb/server/oplock.c  |  82 +-------
+ fs/smb/server/oplock.h  |   8 +-
+ fs/smb/server/smb2pdu.c | 441 +++++++++++++++++++++-------------------
+ 3 files changed, 234 insertions(+), 297 deletions(-)
 
-diff --git a/fs/smb/server/ksmbd_work.c b/fs/smb/server/ksmbd_work.c
-index 33e930a62b56..a305ed5190bb 100644
---- a/fs/smb/server/ksmbd_work.c
-+++ b/fs/smb/server/ksmbd_work.c
-@@ -21,6 +21,19 @@ static struct workqueue_struct *ksmbd_break_wq;
- static struct workqueue_struct *ksmbd_unbound_wq;
- static struct workqueue_struct *ksmbd_req_wq;
+diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
+index d66baf0a8624..48702adb8d3c 100644
+--- a/fs/smb/server/oplock.c
++++ b/fs/smb/server/oplock.c
+@@ -2302,22 +2302,14 @@ void create_lease_buf(u8 *rbuf, struct lease *lease)
  
-+int ksmbd_work_status(const struct ksmbd_work *work)
+ /**
+  * parse_lease_state() - parse lease context contained in file open request
+- * @open_req:	buffer containing smb2 file open(create) request
++ * @cc:	lease request context
+  *
+- * Return: allocated lease context object on success, otherwise NULL
++ * Return: An allocated lease or an error pointer.
+  */
+-struct lease_ctx_info *parse_lease_state(void *open_req)
++struct lease_ctx_info *parse_lease_state(struct create_context *cc)
+ {
+-	struct create_context *cc;
+-	struct smb2_create_req *req = (struct smb2_create_req *)open_req;
+ 	struct lease_ctx_info *lreq;
+ 
+-	cc = smb2_find_context_vals(req, SMB2_CREATE_REQUEST_LEASE, 4);
+-	if (IS_ERR(cc))
+-		return ERR_CAST(cc);
+-	if (!cc)
+-		return NULL;
+-
+ 	lreq = kzalloc_obj(struct lease_ctx_info, KSMBD_DEFAULT_GFP);
+ 	if (!lreq)
+ 		return ERR_PTR(-ENOMEM);
+@@ -2357,74 +2349,6 @@ struct lease_ctx_info *parse_lease_state(void *open_req)
+ 	return ERR_PTR(-EINVAL);
+ }
+ 
+-/**
+- * smb2_find_context_vals() - find a particular context info in open request
+- * @open_req:	buffer containing smb2 file open(create) request
+- * @tag:	context name to search for
+- * @tag_len:	the length of tag
+- *
+- * Return:	pointer to requested context, NULL if @str context not found
+- *		or error pointer if name length is invalid.
+- */
+-struct create_context *smb2_find_context_vals(void *open_req, const char *tag, int tag_len)
+-{
+-	struct create_context *cc;
+-	unsigned int next = 0;
+-	char *name;
+-	struct create_context *found = NULL;
+-	bool posix_tag = tag_len == POSIX_CTXT_DATA_LEN &&
+-			 !memcmp(tag, SMB2_CREATE_TAG_POSIX, POSIX_CTXT_DATA_LEN);
+-	struct smb2_create_req *req = (struct smb2_create_req *)open_req;
+-	unsigned int remain_len, name_off, name_len, value_off, value_len,
+-		     cc_len;
+-
+-	/*
+-	 * CreateContextsOffset and CreateContextsLength are guaranteed to
+-	 * be valid because of ksmbd_smb2_check_message().
+-	 */
+-	if (!req->CreateContextsOffset || !req->CreateContextsLength)
+-		return NULL;
+-
+-	cc = (struct create_context *)((char *)req +
+-				       le32_to_cpu(req->CreateContextsOffset));
+-	remain_len = le32_to_cpu(req->CreateContextsLength);
+-	do {
+-		cc = (struct create_context *)((char *)cc + next);
+-		if (remain_len < offsetof(struct create_context, Buffer))
+-			return ERR_PTR(-EINVAL);
+-
+-		next = le32_to_cpu(cc->Next);
+-		name_off = le16_to_cpu(cc->NameOffset);
+-		name_len = le16_to_cpu(cc->NameLength);
+-		value_off = le16_to_cpu(cc->DataOffset);
+-		value_len = le32_to_cpu(cc->DataLength);
+-		cc_len = next ? next : remain_len;
+-
+-		if ((next & 0x7) != 0 ||
+-		    next > remain_len ||
+-		    name_off != offsetof(struct create_context, Buffer) ||
+-		    name_len < 4 ||
+-		    name_off + name_len > cc_len ||
+-		    (value_off & 0x7) != 0 ||
+-		    (value_len && value_off < name_off + (name_len < 8 ? 8 : name_len)) ||
+-		    ((u64)value_off + value_len > cc_len))
+-			return ERR_PTR(-EINVAL);
+-
+-		name = (char *)cc + name_off;
+-		if (name_len == tag_len && !memcmp(name, tag, name_len)) {
+-			if (!posix_tag)
+-				return cc;
+-			if (found)
+-				return ERR_PTR(-EINVAL);
+-			found = cc;
+-		}
+-
+-		remain_len -= next;
+-	} while (next != 0);
+-
+-	return found;
+-}
+-
+ /**
+  * create_durable_rsp_buf() - create durable handle context
+  * @cc:	buffer to create durable context response
+diff --git a/fs/smb/server/oplock.h b/fs/smb/server/oplock.h
+index 945effd5240a..d1f7111b9649 100644
+--- a/fs/smb/server/oplock.h
++++ b/fs/smb/server/oplock.h
+@@ -109,7 +109,7 @@ void opinfo_put(struct oplock_info *opinfo);
+ 
+ /* Lease related functions */
+ void create_lease_buf(u8 *rbuf, struct lease *lease);
+-struct lease_ctx_info *parse_lease_state(void *open_req);
++struct lease_ctx_info *parse_lease_state(struct create_context *cc);
+ __u8 smb2_map_lease_to_oplock(__le32 lease_state);
+ void lease_update_oplock_levels(struct lease *lease);
+ int lease_read_to_write(struct oplock_info *opinfo);
+@@ -122,12 +122,8 @@ void create_disk_id_rsp_buf(char *cc, __u64 file_id, __u64 vol_id);
+ void create_posix_rsp_buf(char *cc, struct ksmbd_file *fp);
+ void create_aapl_rsp_buf(char *cc, __u64 vol_caps, __u64 req_bitmap,
+ 			 bool readdir_attr_v2);
+-struct create_context *smb2_find_context_vals(void *open_req, const char *tag, int tag_len);
+ 
+-/*
+- * The data of a context smb2_find_context_vals() returned. It starts at
+- * DataOffset, and its DataLength bytes lie inside the context.
+- */
++/* smb2_parse_open_contexts() checked that the data fits in the context. */
+ static inline void *smb2_context_data(struct create_context *cc)
+ {
+ 	return (char *)cc + le16_to_cpu(cc->DataOffset);
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index c5fb6632bb15..0226d09a48df 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4127,21 +4127,13 @@ static int smb2_creat(struct ksmbd_work *work,
+ }
+ 
+ static int smb2_create_sd_buffer(struct ksmbd_work *work,
+-				 struct smb2_create_req *req,
++				 struct create_context *context,
+ 				 const struct path *path)
+ {
+-	struct create_context *context;
+ 	struct smb_ntsd *pntsd;
+ 
+-	if (!req->CreateContextsOffset)
+-		return -ENOENT;
+-
+-	/* Parse SD BUFFER create contexts */
+-	context = smb2_find_context_vals(req, SMB2_CREATE_SD_BUFFER, 4);
+ 	if (!context)
+ 		return -ENOENT;
+-	else if (IS_ERR(context))
+-		return PTR_ERR(context);
+ 
+ 	ksmbd_debug(SMB,
+ 		    "Set ACLs using SMB2_CREATE_SD_BUFFER context\n");
+@@ -4197,6 +4189,112 @@ enum {
+ 	DURABLE_REQ,
+ };
+ 
++struct smb2_open_contexts {
++	struct create_context *posix;
++	struct create_context *lease;
++	struct create_context *mxac;
++	struct create_context *qfid;
++	struct create_context *ea;
++	struct create_context *sd;
++	struct create_context *alloc;
++	struct create_context *timewarp;
++	struct create_context *aapl;
++	struct create_context *app_instance_id;
++	struct create_context *app_instance_version;
++	struct create_context *durable[DURABLE_REQ];
++};
++
++static struct create_context **smb2_create_context_slot(struct smb2_open_contexts *ctx,
++							const u8 *name, u16 len)
 +{
-+	if (!work)
++	if (len == SMB2_CREATE_GUID_SIZE) {
++		if (!memcmp(name, SMB2_CREATE_TAG_POSIX, len))
++			return &ctx->posix;
++		if (!memcmp(name, SMB2_CREATE_APP_INSTANCE_ID, len))
++			return &ctx->app_instance_id;
++		if (!memcmp(name, SMB2_CREATE_APP_INSTANCE_VERSION, len))
++			return &ctx->app_instance_version;
++		return NULL;
++	}
++
++	if (len != 4)
++		return NULL;
++	if (!memcmp(name, SMB2_CREATE_REQUEST_LEASE, 4))
++		return &ctx->lease;
++	if (!memcmp(name, SMB2_CREATE_QUERY_MAXIMAL_ACCESS_REQUEST, 4))
++		return &ctx->mxac;
++	if (!memcmp(name, SMB2_CREATE_QUERY_ON_DISK_ID, 4))
++		return &ctx->qfid;
++	if (!memcmp(name, SMB2_CREATE_EA_BUFFER, 4))
++		return &ctx->ea;
++	if (!memcmp(name, SMB2_CREATE_SD_BUFFER, 4))
++		return &ctx->sd;
++	if (!memcmp(name, SMB2_CREATE_ALLOCATION_SIZE, 4))
++		return &ctx->alloc;
++	if (!memcmp(name, SMB2_CREATE_TIMEWARP_REQUEST, 4))
++		return &ctx->timewarp;
++	if (!memcmp(name, SMB2_CREATE_AAPL, 4))
++		return &ctx->aapl;
++	if (!memcmp(name, SMB2_CREATE_DURABLE_HANDLE_RECONNECT_V2, 4))
++		return &ctx->durable[DURABLE_RECONN_V2 - 1];
++	if (!memcmp(name, SMB2_CREATE_DURABLE_HANDLE_RECONNECT, 4))
++		return &ctx->durable[DURABLE_RECONN - 1];
++	if (!memcmp(name, SMB2_CREATE_DURABLE_HANDLE_REQUEST_V2, 4))
++		return &ctx->durable[DURABLE_REQ_V2 - 1];
++	if (!memcmp(name, SMB2_CREATE_DURABLE_HANDLE_REQUEST, 4))
++		return &ctx->durable[DURABLE_REQ - 1];
++	return NULL;
++}
++
++/*
++ * Validate the whole chain and keep the first instance of each known tag.
++ * The individual handlers check the payload when they use the context.
++ */
++static int smb2_parse_open_contexts(struct smb2_create_req *req,
++				    struct smb2_open_contexts *ctx)
++{
++	struct create_context *cc, **slot;
++	u32 remaining = le32_to_cpu(req->CreateContextsLength);
++	u32 next, cc_len, value_len;
++	u16 name_off, name_len, value_off;
++
++	/* ksmbd_smb2_check_message() checked the bounds of the list. */
++	if (!req->CreateContextsOffset || !remaining)
 +		return 0;
-+	if (READ_ONCE(work->state) != KSMBD_WORK_ACTIVE)
-+		return -ECANCELED;
-+	if (!ksmbd_server_running() || ksmbd_conn_exiting(work->conn) ||
-+	    ksmbd_conn_releasing(work->conn) ||
-+	    ksmbd_conn_need_reconnect(work->conn))
-+		return -ESHUTDOWN;
++
++	cc = (void *)req + le32_to_cpu(req->CreateContextsOffset);
++	do {
++		if (remaining < offsetof(struct create_context, Buffer))
++			return -EINVAL;
++
++		next = le32_to_cpu(cc->Next);
++		name_off = le16_to_cpu(cc->NameOffset);
++		name_len = le16_to_cpu(cc->NameLength);
++		value_off = le16_to_cpu(cc->DataOffset);
++		value_len = le32_to_cpu(cc->DataLength);
++		cc_len = next ? next : remaining;
++
++		if (!IS_ALIGNED(next, 8) || next > remaining ||
++		    name_off != offsetof(struct create_context, Buffer) ||
++		    name_len < 4 || name_off + name_len > cc_len ||
++		    !IS_ALIGNED(value_off, 8) ||
++		    (value_len && value_off < name_off + max_t(u16, name_len, 8)) ||
++		    (u64)value_off + value_len > cc_len)
++			return -EINVAL;
++
++		slot = smb2_create_context_slot(ctx, cc->Buffer, name_len);
++		if (slot == &ctx->posix && ctx->posix)
++			return -EINVAL;
++		if (slot && !*slot)
++			*slot = cc;
++
++		remaining -= next;
++		cc = (void *)cc + next;
++	} while (next);
++
 +	return 0;
 +}
 +
- static int ksmbd_reserve_iov(struct ksmbd_work *work, int need_iov_cnt)
+ struct durable_info {
+ 	struct ksmbd_file *fp;
+ 	unsigned short int type;
+@@ -4284,6 +4382,7 @@ static bool smb2_durable_replay_differs(struct ksmbd_file *fp,
+ 
+ static int parse_durable_handle_context(struct ksmbd_work *work,
+ 					struct smb2_create_req *req,
++					const struct smb2_open_contexts *ctx,
+ 					struct lease_ctx_info *lc,
+ 					struct durable_info *dh_info)
  {
- 	struct kvec *new;
-diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
-index ef9fd66f3f7f..4e12ac4e171f 100644
---- a/fs/smb/server/ksmbd_work.h
-+++ b/fs/smb/server/ksmbd_work.h
-@@ -158,6 +158,7 @@ static inline void *ksmbd_req_buf_next(struct ksmbd_work *work)
- 	return work->request_buf + work->next_smb2_rcv_hdr_off + 4;
+@@ -4292,16 +4391,11 @@ static int parse_durable_handle_context(struct ksmbd_work *work,
+ 	int dh_idx, err = 0;
+ 	u64 persistent_id = 0;
+ 	int req_op_level;
+-	static const char * const durable_arr[] = {"DH2C", "DHnC", "DH2Q", "DHnQ"};
+ 
+ 	req_op_level = req->RequestedOplockLevel;
+-	for (dh_idx = DURABLE_RECONN_V2; dh_idx <= ARRAY_SIZE(durable_arr);
+-	     dh_idx++) {
+-		context = smb2_find_context_vals(req, durable_arr[dh_idx - 1], 4);
+-		if (IS_ERR(context)) {
+-			err = PTR_ERR(context);
+-			goto out;
+-		}
++	/* Process reconnects before requests, regardless of wire order. */
++	for (dh_idx = DURABLE_RECONN_V2; dh_idx <= DURABLE_REQ; dh_idx++) {
++		context = ctx->durable[dh_idx - 1];
+ 		if (!context)
+ 			continue;
+ 
+@@ -4519,23 +4613,15 @@ static int parse_durable_handle_context(struct ksmbd_work *work,
+ 	return err;
  }
  
-+int ksmbd_work_status(const struct ksmbd_work *work);
- struct ksmbd_work *ksmbd_alloc_work_struct(void);
- void ksmbd_free_work_struct(struct ksmbd_work *work);
+-static int parse_app_instance_id(struct smb2_create_req *req,
++static int parse_app_instance_id(struct create_context *context,
+ 				 struct durable_info *dh_info)
+ {
+-	struct create_context *context;
+ 	char *data;
  
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index da42fab68feb..c5fb6632bb15 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -5641,11 +5641,6 @@ int smb2_open(struct ksmbd_work *work)
+-	context = smb2_find_context_vals(req, SMB2_CREATE_APP_INSTANCE_ID,
+-					 SMB2_CREATE_GUID_SIZE);
+-	if (IS_ERR(context))
+-		return PTR_ERR(context);
+-	if (!context)
+-		return 0;
+-
+ 	if (le32_to_cpu(context->DataLength) < 20)
+ 		return -EINVAL;
+ 
+-	data = (char *)context + le16_to_cpu(context->DataOffset);
++	data = smb2_context_data(context);
+ 	if (data[0] != 20 || data[1])
+ 		return -EINVAL;
+ 
+@@ -4544,23 +4630,15 @@ static int parse_app_instance_id(struct smb2_create_req *req,
+ 	return 0;
+ }
+ 
+-static int parse_app_instance_version(struct smb2_create_req *req,
++static int parse_app_instance_version(struct create_context *context,
+ 				      struct durable_info *dh_info)
+ {
+-	struct create_context *context;
+ 	char *data;
+ 
+-	context = smb2_find_context_vals(req, SMB2_CREATE_APP_INSTANCE_VERSION,
+-					 SMB2_CREATE_GUID_SIZE);
+-	if (IS_ERR(context))
+-		return PTR_ERR(context);
+-	if (!context)
+-		return 0;
+-
+ 	if (le32_to_cpu(context->DataLength) < 24)
+ 		return -EINVAL;
+ 
+-	data = (char *)context + le16_to_cpu(context->DataOffset);
++	data = smb2_context_data(context);
+ 	if (get_unaligned_le16(data) != 24 ||
+ 	    get_unaligned_le16(data + 2) != 0)
+ 		return -EINVAL;
+@@ -4705,17 +4783,17 @@ int smb2_open(struct ksmbd_work *work)
+ 	struct file *filp = NULL;
+ 	const struct mnt_idmap *idmap = NULL;
+ 	struct kstat stat;
+-	struct create_context *context;
++	struct smb2_open_contexts ctx = {};
+ 	struct lease_ctx_info *lc = NULL;
+-	struct create_context *ea_ctx = NULL;
+ 	struct oplock_info *opinfo;
+ 	struct durable_info dh_info = {0};
+ 	__le32 *next_ptr = NULL;
+ 	int req_op_level = 0, open_flags = 0, may_flags = 0, file_info = 0;
+ 	int rc = 0;
+-	int contxt_cnt = 0, query_disk_id = 0;
+-	bool maximal_access_ctxt = false, posix_ctxt = false;
++	int contxt_cnt = 0;
++	bool posix_ctxt = false;
+ 	bool aapl_ctxt = false;
++	bool durable_enabled;
+ 	bool durable_rsp = true;
+ 	__u64 aapl_req_bitmap = 0, aapl_client_caps = 0;
+ 	int s_type = 0;
+@@ -4744,41 +4822,45 @@ int smb2_open(struct ksmbd_work *work)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (req->CreateContextsOffset) {
+-		context = smb2_find_context_vals(req, SMB2_CREATE_TAG_POSIX, 16);
+-		if (IS_ERR(context)) {
+-			rc = PTR_ERR(context);
+-			goto err_out2;
+-		} else if (context) {
+-			if (conn->dialect != SMB311_PROT_ID) {
+-				rsp->hdr.Status = STATUS_INVALID_INFO_CLASS;
+-				rc = -ENOTTY;
+-				goto err_out2;
+-			}
+-			if (!tcon->posix_extensions) {
+-				rc = -EOPNOTSUPP;
+-				goto err_out2;
+-			}
+-			if (test_share_config_flag(share, KSMBD_SHARE_FLAG_PIPE)) {
+-				rc = -EOPNOTSUPP;
+-				goto err_out2;
+-			}
+-			/* The data starts with the 4-byte Mode */
+-			if (le32_to_cpu(context->DataLength) < sizeof(__le32)) {
+-				rc = -EINVAL;
+-				goto err_out2;
+-			}
+-			ksmbd_debug(SMB, "get posix context\n");
++	rc = smb2_parse_open_contexts(req, &ctx);
++	if (rc)
++		goto err_out2;
+ 
+-			posix_mode = get_unaligned_le32(smb2_context_data(context));
+-			posix_ctxt = true;
++	if (ctx.posix) {
++		if (conn->dialect != SMB311_PROT_ID) {
++			rsp->hdr.Status = STATUS_INVALID_INFO_CLASS;
++			rc = -ENOTTY;
++			goto err_out2;
++		}
++		if (!tcon->posix_extensions) {
++			rc = -EOPNOTSUPP;
++			goto err_out2;
+ 		}
++		if (test_share_config_flag(share, KSMBD_SHARE_FLAG_PIPE)) {
++			rc = -EOPNOTSUPP;
++			goto err_out2;
++		}
++		/* The data starts with the 4-byte Mode */
++		if (le32_to_cpu(ctx.posix->DataLength) < sizeof(__le32)) {
++			rc = -EINVAL;
++			goto err_out2;
++		}
++		ksmbd_debug(SMB, "get posix context\n");
++
++		posix_mode = get_unaligned_le32(smb2_context_data(ctx.posix));
++		posix_ctxt = true;
+ 	}
++
+ 	if (test_share_config_flag(share, KSMBD_SHARE_FLAG_PIPE)) {
+ 		ksmbd_debug(SMB, "IPC pipe create request\n");
+ 		return create_smb2_pipe(work);
+ 	}
+ 
++	if (ctx.mxac)
++		ksmbd_debug(SMB, "get query maximal access context\n");
++	if (ctx.qfid)
++		ksmbd_debug(SMB, "get query on disk id context\n");
++
+ 	if (req->NameLength) {
+ 		name = smb2_get_name((char *)req + le16_to_cpu(req->NameOffset),
+ 				     le16_to_cpu(req->NameLength),
+@@ -4824,35 +4906,46 @@ int smb2_open(struct ksmbd_work *work)
+ 
+ 	req_op_level = req->RequestedOplockLevel;
+ 
+-	if (req->CreateContextsOffset) {
+-		rc = parse_app_instance_id(req, &dh_info);
++	if (ctx.app_instance_id) {
++		rc = parse_app_instance_id(ctx.app_instance_id, &dh_info);
+ 		if (rc)
+ 			goto err_out2;
+-		rc = parse_app_instance_version(req, &dh_info);
++	}
++	if (ctx.app_instance_version) {
++		rc = parse_app_instance_version(ctx.app_instance_version, &dh_info);
+ 		if (rc)
+ 			goto err_out2;
+ 	}
+ 
+-	if (server_conf.flags & KSMBD_GLOBAL_FLAG_DURABLE_HANDLE &&
+-	    req->CreateContextsOffset) {
+-		lc = parse_lease_state(req);
++	durable_enabled = server_conf.flags & KSMBD_GLOBAL_FLAG_DURABLE_HANDLE;
++	if (ctx.lease && (durable_enabled || req_op_level == SMB2_OPLOCK_LEVEL_LEASE)) {
++		lc = parse_lease_state(ctx.lease);
+ 		if (IS_ERR(lc)) {
+ 			rc = PTR_ERR(lc);
+ 			lc = NULL;
+ 			goto err_out2;
+ 		}
+-		if (lc && lc->version == 2 && conn->dialect < SMB30_PROT_ID) {
++		if (lc->version == 2 && conn->dialect < SMB30_PROT_ID) {
+ 			kfree(lc);
+ 			lc = NULL;
+ 			if (req_op_level == SMB2_OPLOCK_LEVEL_LEASE)
+ 				req_op_level = SMB2_OPLOCK_LEVEL_NONE;
+ 		}
+-		rc = parse_durable_handle_context(work, req, lc, &dh_info);
++	}
++
++	if (durable_enabled && req->CreateContextsOffset) {
++		rc = parse_durable_handle_context(work, req, &ctx, lc, &dh_info);
+ 		if (rc) {
+ 			ksmbd_debug(SMB, "error parsing durable handle context\n");
+ 			goto err_out2;
+ 		}
+ 
++		/* Only new opens return MxAc and QFid. */
++		if (dh_info.replay || dh_info.reconnected) {
++			ctx.mxac = NULL;
++			ctx.qfid = NULL;
++		}
++
+ 		if (dh_info.replay == true) {
+ 			fp = dh_info.fp;
+ 			if (ksmbd_override_fsids(work)) {
+@@ -4897,19 +4990,6 @@ int smb2_open(struct ksmbd_work *work)
+ 
+ 			goto reconnected_fp;
+ 		}
+-
+-	} else if (req_op_level == SMB2_OPLOCK_LEVEL_LEASE) {
+-		lc = parse_lease_state(req);
+-		if (IS_ERR(lc)) {
+-			rc = PTR_ERR(lc);
+-			lc = NULL;
+-			goto err_out2;
+-		}
+-		if (lc && lc->version == 2 && conn->dialect < SMB30_PROT_ID) {
+-			kfree(lc);
+-			lc = NULL;
+-			req_op_level = SMB2_OPLOCK_LEVEL_NONE;
+-		}
+ 	}
+ 
+ 	if (le32_to_cpu(req->ImpersonationLevel) > le32_to_cpu(IL_DELEGATE)) {
+@@ -4992,47 +5072,22 @@ int smb2_open(struct ksmbd_work *work)
+ 		goto err_out2;
+ 	}
+ 
+-	if (req->CreateContextsOffset) {
+-		/* Parse non-durable handle create contexts */
+-		context = smb2_find_context_vals(req, SMB2_CREATE_EA_BUFFER, 4);
+-		if (IS_ERR(context)) {
+-			rc = PTR_ERR(context);
++	if (ctx.ea) {
++		if (le32_to_cpu(ctx.ea->DataLength) < sizeof(struct smb2_ea_info)) {
++			rc = -EINVAL;
+ 			goto err_out2;
+-		} else if (context) {
+-			ea_ctx = context;
+-			if (le32_to_cpu(context->DataLength) <
+-			    sizeof(struct smb2_ea_info)) {
+-				rc = -EINVAL;
+-				goto err_out2;
+-			}
+-			if (req->CreateOptions & FILE_NO_EA_KNOWLEDGE_LE) {
+-				rsp->hdr.Status = STATUS_ACCESS_DENIED;
+-				rc = -EACCES;
+-				goto err_out2;
+-			}
+ 		}
+-
+-		context = smb2_find_context_vals(req,
+-						 SMB2_CREATE_QUERY_MAXIMAL_ACCESS_REQUEST, 4);
+-		if (IS_ERR(context)) {
+-			rc = PTR_ERR(context);
++		if (req->CreateOptions & FILE_NO_EA_KNOWLEDGE_LE) {
++			rsp->hdr.Status = STATUS_ACCESS_DENIED;
++			rc = -EACCES;
+ 			goto err_out2;
+-		} else if (context) {
+-			ksmbd_debug(SMB,
+-				    "get query maximal access context\n");
+-			maximal_access_ctxt = 1;
+ 		}
++	}
+ 
+-		context = smb2_find_context_vals(req,
+-						 SMB2_CREATE_TIMEWARP_REQUEST, 4);
+-		if (IS_ERR(context)) {
+-			rc = PTR_ERR(context);
+-			goto err_out2;
+-		} else if (context) {
+-			ksmbd_debug(SMB, "get timewarp context\n");
+-			rc = -EBADF;
+-			goto err_out2;
+-		}
++	if (ctx.timewarp) {
++		ksmbd_debug(SMB, "get timewarp context\n");
++		rc = -EBADF;
++		goto err_out2;
+ 	}
+ 
+ 	if (ksmbd_override_fsids(work)) {
+@@ -5261,7 +5316,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		if (rc)
+ 			goto err_out;
+ 
+-		if (maximal_access_ctxt) {
++		if (ctx.mxac) {
+ 			maximal_access = FILE_MAXIMAL_ACCESS_LE;
+ 			rc = smb_check_perm_dacl(conn, &path, &maximal_access,
+ 						 0, sess->user->uid,
+@@ -5335,9 +5390,9 @@ int smb2_open(struct ksmbd_work *work)
+ 
+ 		created = true;
+ 		idmap = mnt_idmap(path.mnt);
+-		if (ea_ctx) {
+-			rc = smb2_set_ea(smb2_context_data(ea_ctx),
+-					 le32_to_cpu(ea_ctx->DataLength),
++		if (ctx.ea) {
++			rc = smb2_set_ea(smb2_context_data(ctx.ea),
++					 le32_to_cpu(ctx.ea->DataLength),
+ 					 &path, true);
+ 			if (rc == -EOPNOTSUPP)
+ 				rc = 0;
+@@ -5480,7 +5535,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		if (posix_acl_rc)
+ 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
+ 
+-		rc = smb2_create_sd_buffer(work, req, &path);
++		rc = smb2_create_sd_buffer(work, ctx.sd, &path);
+ 		if (rc && rc != -ENOENT)
+ 			goto err_out;
+ 
+@@ -5647,90 +5702,58 @@ int smb2_open(struct ksmbd_work *work)
  			goto err_out1;
  	}
  
--	if (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE) {
--		smb_break_all_levII_oplock_for_delete(work, fp);
--		ksmbd_fd_set_delete_on_close(fp, file_info);
--	}
+-	if (req->CreateContextsOffset) {
+-		struct create_context *az_req;
++	if (ctx.alloc && test_tree_conn_flag(tcon, KSMBD_TREE_CONN_FLAG_WRITABLE)) {
++		int err;
+ 
+-		az_req = smb2_find_context_vals(req,
+-						SMB2_CREATE_ALLOCATION_SIZE, 4);
+-		if (IS_ERR(az_req)) {
+-			rc = PTR_ERR(az_req);
++		if (le32_to_cpu(ctx.alloc->DataLength) < sizeof(__le64)) {
++			rc = -EINVAL;
+ 			goto err_out1;
+-		} else if (az_req &&
+-			   test_tree_conn_flag(tcon, KSMBD_TREE_CONN_FLAG_WRITABLE)) {
+-			int err;
 -
- 	if (need_truncate) {
- 		rc = smb2_create_truncate(&fp->filp->f_path);
- 		if (rc)
-@@ -5680,14 +5675,18 @@ int smb2_open(struct ksmbd_work *work)
- 			 * stream and would otherwise pre-allocate storage on
- 			 * the base file's data instead.
- 			 */
--			if (!ksmbd_stream_fd(fp)) {
-+			if (alloc_size && !ksmbd_stream_fd(fp)) {
- 				smb_break_all_levII_oplock(work, fp, 1);
- 				err = vfs_fallocate(fp->filp, FALLOC_FL_KEEP_SIZE, 0,
- 						    alloc_size);
--				if (err < 0)
--					ksmbd_debug(SMB,
--						    "vfs_fallocate is failed : %d\n",
--						    err);
-+				if (err == -EDQUOT || err == -ENOSPC) {
-+					rc = err;
-+					goto err_out1;
-+				}
-+				if (err) {
-+					alloc_size = 0;
-+					fp->allocation_size_set = false;
-+				}
+-			if (le32_to_cpu(az_req->DataLength) < sizeof(__le64)) {
+-				rc = -EINVAL;
++		}
++		alloc_size = get_unaligned_le64(smb2_context_data(ctx.alloc));
++		fp->allocation_size_set = true;
++		ksmbd_debug(SMB,
++			    "request smb2 create allocate size : %llu\n",
++			    alloc_size);
++		/*
++		 * fp->filp is the base file's data fork for a stream
++		 * handle (streams are xattr-backed on the same
++		 * underlying file) -- fallocate has no meaning for a
++		 * stream and would otherwise pre-allocate storage on
++		 * the base file's data instead.
++		 */
++		if (alloc_size && !ksmbd_stream_fd(fp)) {
++			smb_break_all_levII_oplock(work, fp, 1);
++			err = vfs_fallocate(fp->filp, FALLOC_FL_KEEP_SIZE, 0,
++					    alloc_size);
++			if (err == -EDQUOT || err == -ENOSPC) {
++				rc = err;
+ 				goto err_out1;
+ 			}
+-			alloc_size = get_unaligned_le64(smb2_context_data(az_req));
+-			fp->allocation_size_set = true;
+-			ksmbd_debug(SMB,
+-				    "request smb2 create allocate size : %llu\n",
+-				    alloc_size);
+-			/*
+-			 * fp->filp is the base file's data fork for a stream
+-			 * handle (streams are xattr-backed on the same
+-			 * underlying file) -- fallocate has no meaning for a
+-			 * stream and would otherwise pre-allocate storage on
+-			 * the base file's data instead.
+-			 */
+-			if (alloc_size && !ksmbd_stream_fd(fp)) {
+-				smb_break_all_levII_oplock(work, fp, 1);
+-				err = vfs_fallocate(fp->filp, FALLOC_FL_KEEP_SIZE, 0,
+-						    alloc_size);
+-				if (err == -EDQUOT || err == -ENOSPC) {
+-					rc = err;
+-					goto err_out1;
+-				}
+-				if (err) {
+-					alloc_size = 0;
+-					fp->allocation_size_set = false;
+-				}
++			if (err) {
++				alloc_size = 0;
++				fp->allocation_size_set = false;
  			}
  		}
- 
-@@ -6048,6 +6047,10 @@ int smb2_open(struct ksmbd_work *work)
- 		if (!rc)
- 			rc = ksmbd_iov_pin_rsp(work, (void *)rsp, iov_len);
- 	}
-+	if (!rc && req->CreateOptions & FILE_DELETE_ON_CLOSE_LE) {
-+		smb_break_all_levII_oplock_for_delete(work, fp);
-+		ksmbd_fd_set_delete_on_close(fp, file_info);
 +	}
- 	if (rc) {
- 		if (rc == -EINVAL)
- 			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
-@@ -6077,6 +6080,10 @@ int smb2_open(struct ksmbd_work *work)
- 			rsp->hdr.Status = STATUS_OBJECT_NAME_COLLISION;
- 		else if (rc == -EMFILE)
- 			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
-+		else if (rc == -ENOSPC)
-+			rsp->hdr.Status = STATUS_DISK_FULL;
-+		else if (rc == -EDQUOT)
-+			rsp->hdr.Status = STATUS_QUOTA_EXCEEDED;
- 		else if (rc == -EINPROGRESS)
- 			rsp->hdr.Status = STATUS_FILE_NOT_AVAILABLE;
- 		else if (rc == -EAGAIN)
-@@ -6085,6 +6092,8 @@ int smb2_open(struct ksmbd_work *work)
- 			rsp->hdr.Status = STATUS_UNEXPECTED_IO_ERROR;
  
- 		if (fp && !dh_info.replay) {
-+			if (created)
-+				ksmbd_vfs_unlink(fp->filp);
- 			if (work->request_open == fp) {
- 				ksmbd_close_fd(work, fp->volatile_id);
- 				smb2_complete_request_open(work);
-@@ -9470,7 +9479,7 @@ static int set_end_of_file_info(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		rc = ksmbd_vfs_truncate(work, fp, newsize);
- 		if (rc) {
- 			ksmbd_debug(SMB, "truncate failed!, err %d\n", rc);
--			if (rc != -EAGAIN)
-+			if (rc != -EAGAIN && rc != -EDQUOT)
- 				rc = -EBADF;
- 			return rc;
- 		}
-@@ -9817,6 +9826,8 @@ int smb2_set_info(struct ksmbd_work *work)
- 		rsp->hdr.Status = STATUS_INFO_LENGTH_MISMATCH;
- 	else if (rc == -ENOSPC || rc == -EFBIG || rc == -E2BIG)
- 		rsp->hdr.Status = STATUS_DISK_FULL;
-+	else if (rc == -EDQUOT)
-+		rsp->hdr.Status = STATUS_QUOTA_EXCEEDED;
- 	else if (rc == -ENOMEM)
- 		rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
- 	else if (rc == -ESHARE)
-@@ -10956,6 +10967,8 @@ int smb2_write(struct ksmbd_work *work)
+-		context = smb2_find_context_vals(req, SMB2_CREATE_QUERY_ON_DISK_ID, 4);
+-		if (IS_ERR(context)) {
+-			rc = PTR_ERR(context);
+-			goto err_out1;
+-		} else if (context) {
+-			ksmbd_debug(SMB, "get query on disk id context\n");
+-			query_disk_id = 1;
+-		}
+-
++	if (ctx.aapl) {
+ 		if (test_share_config_flag(share, KSMBD_SHARE_FLAG_TIME_MACHINE)) {
+-			context = smb2_find_context_vals(req, SMB2_CREATE_AAPL, 4);
+-			if (IS_ERR(context)) {
+-				rc = PTR_ERR(context);
+-				goto err_out1;
+-			} else if (context) {
+-				struct aapl_server_query_req *aapl_req;
+-
+-				if (le32_to_cpu(context->DataLength) <
+-				    sizeof(struct aapl_server_query_req)) {
+-					rc = -EINVAL;
+-					goto err_out1;
+-				}
++			struct aapl_server_query_req *aapl_req;
  
- 	if (err == -EAGAIN && !chseq_err)
- 		rsp->hdr.Status = STATUS_FILE_LOCK_CONFLICT;
-+	else if (err == -EDQUOT)
-+		rsp->hdr.Status = STATUS_QUOTA_EXCEEDED;
- 	else if (err == -ENOSPC || err == -EFBIG)
- 		rsp->hdr.Status = STATUS_DISK_FULL;
- 	else if (err == -ENOENT)
-@@ -11732,6 +11745,7 @@ static int fsctl_copychunk(struct ksmbd_work *work,
- 			   unsigned long long persistent_id,
- 			   struct smb2_ioctl_rsp *rsp)
- {
-+	const struct cred *saved_cred;
- 	struct copychunk_ioctl_rsp *ci_rsp;
- 	struct ksmbd_file *src_fp = NULL, *dst_fp = NULL;
- 	struct srv_copychunk *chunks;
-@@ -11823,11 +11837,13 @@ static int fsctl_copychunk(struct ksmbd_work *work,
- 		goto out;
- 	}
- 
-+	saved_cred = override_creds(dst_fp->filp->f_cred);
- 	ret = ksmbd_vfs_copy_file_ranges(work, src_fp, dst_fp,
- 					 chunks, chunk_count,
- 					 &chunk_count_written,
- 					 &chunk_size_written,
- 					 &total_size_written);
-+	revert_creds(saved_cred);
- 	if (ret < 0) {
- 		if (ret == -EACCES)
- 			rsp->hdr.Status = STATUS_ACCESS_DENIED;
-@@ -11837,6 +11853,12 @@ static int fsctl_copychunk(struct ksmbd_work *work,
- 			rsp->hdr.Status = STATUS_INVALID_HANDLE;
- 		else if (ret == -EFBIG || ret == -ENOSPC)
- 			rsp->hdr.Status = STATUS_DISK_FULL;
-+		else if (ret == -ECANCELED)
-+			rsp->hdr.Status = STATUS_CANCELLED;
-+		else if (ret == -ESHUTDOWN)
-+			rsp->hdr.Status = STATUS_CONNECTION_DISCONNECTED;
-+		else if (ret == -EDQUOT)
-+			rsp->hdr.Status = STATUS_QUOTA_EXCEEDED;
- 		else if (ret == -EINVAL)
- 			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
- 		else if (ret == -EISDIR)
-@@ -12799,7 +12821,7 @@ int smb2_ioctl(struct ksmbd_work *work)
- 	{
- 		struct ksmbd_file *fp_in, *fp_out = NULL;
- 		struct duplicate_extents_to_file *dup_ext;
--		loff_t src_off, dst_off, length, cloned;
-+		loff_t src_off, dst_off, length;
- 
- 		if (in_buf_len < sizeof(struct duplicate_extents_to_file)) {
- 			ret = -EINVAL;
-@@ -12867,18 +12889,32 @@ int smb2_ioctl(struct ksmbd_work *work)
- 			goto dup_ext_out;
- 		}
- 
--		cloned = vfs_clone_file_range(fp_in->filp, src_off,
--					      fp_out->filp, dst_off, length, 0);
--		if (cloned != length) {
--			cloned = vfs_copy_file_range(fp_in->filp, src_off,
--						     fp_out->filp, dst_off,
--						     length, 0);
--			if (cloned != length) {
--				if (cloned < 0)
--					ret = cloned;
--				else
--					ret = -EINVAL;
-+		if (!length)
-+			goto dup_ext_out;
-+		scoped_with_creds(fp_out->filp->f_cred) {
-+			unsigned int copied;
-+			loff_t done;
-+
-+			done = vfs_clone_file_range(fp_in->filp, src_off,
-+						    fp_out->filp, dst_off, length, 0);
-+			if (done < 0 && done != -EOPNOTSUPP &&
-+			    done != -EXDEV && done != -EINVAL) {
-+				ret = done;
-+				goto dup_ext_out;
+-				aapl_req = (struct aapl_server_query_req *)
+-					((char *)context +
+-					 le16_to_cpu(context->DataOffset));
+-				if (le32_to_cpu(aapl_req->cmd) ==
+-				    SMB2_CRTCTX_AAPL_SERVER_QUERY) {
+-					conn->is_aapl = true;
+-					aapl_ctxt = true;
+-					aapl_req_bitmap = le64_to_cpu(aapl_req->req_bitmap);
+-					aapl_client_caps = le64_to_cpu(aapl_req->client_caps);
+-				}
+-			}
+-		} else if (conn->is_aapl == false) {
+-			context = smb2_find_context_vals(req, SMB2_CREATE_AAPL, 4);
+-			if (IS_ERR(context)) {
+-				rc = PTR_ERR(context);
++			if (le32_to_cpu(ctx.aapl->DataLength) < sizeof(*aapl_req)) {
++				rc = -EINVAL;
+ 				goto err_out1;
+-			} else if (context)
 +			}
-+			if (done < 0)
-+				done = 0;
 +
-+			/* Bound the physical copy, not the filesystem clone. */
-+			if (length - done > ksmbd_server_side_copy_max_total_size()) {
-+				ret = -EOPNOTSUPP;
-+				goto dup_ext_out;
- 			}
-+			if (done < length)
-+				ret = ksmbd_vfs_copy_range(work, fp_in->filp, src_off + done,
-+							   fp_out->filp, dst_off + done,
-+							   length - done, 0,
-+							   &copied);
- 		}
- 
- dup_ext_out:
-@@ -12907,7 +12943,18 @@ int smb2_ioctl(struct ksmbd_work *work)
- 	else if (ret == -EOPNOTSUPP)
- 		rsp->hdr.Status = STATUS_NOT_SUPPORTED;
- 	else if (ret == -ENOSPC)
--		rsp->hdr.Status = STATUS_BUFFER_TOO_SMALL;
-+		rsp->hdr.Status = cnt_code == FSCTL_DUPLICATE_EXTENTS_TO_FILE ?
-+			STATUS_DISK_FULL : STATUS_BUFFER_TOO_SMALL;
-+	else if (ret == -EROFS && cnt_code == FSCTL_DUPLICATE_EXTENTS_TO_FILE)
-+		rsp->hdr.Status = STATUS_MEDIA_WRITE_PROTECTED;
-+	else if (ret == -EIO && cnt_code == FSCTL_DUPLICATE_EXTENTS_TO_FILE)
-+		rsp->hdr.Status = STATUS_IO_DEVICE_ERROR;
-+	else if (ret == -ECANCELED)
-+		rsp->hdr.Status = STATUS_CANCELLED;
-+	else if (ret == -ESHUTDOWN)
-+		rsp->hdr.Status = STATUS_CONNECTION_DISCONNECTED;
-+	else if (ret == -EDQUOT)
-+		rsp->hdr.Status = STATUS_QUOTA_EXCEEDED;
- 	else if (!chseq_err && (ret < 0 || rsp->hdr.Status == 0))
- 		rsp->hdr.Status = STATUS_INVALID_PARAMETER;
- 
-diff --git a/fs/smb/server/smb_common.c b/fs/smb/server/smb_common.c
-index 6595d40b06bc..59a8102e9113 100644
---- a/fs/smb/server/smb_common.c
-+++ b/fs/smb/server/smb_common.c
-@@ -862,8 +862,10 @@ int __ksmbd_override_fsids(struct ksmbd_work *work,
- 	set_groups(cred, gi);
- 	put_group_info(gi);
- 
--	if (!uid_eq(cred->fsuid, GLOBAL_ROOT_UID))
-+	if (!uid_eq(cred->fsuid, GLOBAL_ROOT_UID)) {
- 		cred->cap_effective = cap_drop_fs_set(cred->cap_effective);
-+		cap_lower(cred->cap_effective, CAP_SYS_RESOURCE);
-+	}
- 
- 	WARN_ON(work->saved_cred);
- 	work->saved_cred = override_creds(cred);
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 47681d3f3be2..8566f598c7f7 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -586,20 +586,22 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
- 	/* Do we need to break any of a levelII oplock? */
- 	smb_break_all_levII_oplock(work, fp, 1);
- 
--	err = kernel_write(filp, buf, count, pos);
--	if (err < 0) {
--		ksmbd_debug(VFS, "smb write failed, err = %d\n", err);
--		goto out;
--	}
-+	scoped_with_creds(filp->f_cred) {
-+		err = kernel_write(filp, buf, count, pos);
-+		if (err < 0) {
-+			ksmbd_debug(VFS, "smb write failed, err = %d\n", err);
-+			goto out;
-+		}
- 
--	filp->f_pos = *pos;
--	*written = err;
--	err = 0;
--	if (sync) {
--		err = vfs_fsync_range(filp, *pos - *written, *pos, 0);
--		if (err < 0)
--			pr_err("fsync failed for filename = %pD, err = %d\n",
--			       fp->filp, err);
-+		filp->f_pos = *pos;
-+		*written = err;
-+		err = 0;
-+		if (sync) {
-+			err = vfs_fsync_range(filp, *pos - *written, *pos, 0);
-+			if (err < 0)
-+				pr_err("fsync failed for filename = %pD, err = %d\n",
-+				       fp->filp, err);
-+		}
- 	}
- 	ksmbd_counter_add(KSMBD_COUNTER_WRITE_BYTES, (s64)*written);
- 
-@@ -2178,6 +2180,36 @@ static bool ksmbd_vfs_copy_range_valid(loff_t offset, size_t len)
- 	return offset >= 0 && (loff_t)len <= MAX_LFS_FILESIZE - offset;
- }
- 
-+int ksmbd_vfs_copy_range(struct ksmbd_work *work, struct file *src, loff_t src_off,
-+			 struct file *dst, loff_t dst_off, unsigned int len,
-+			 unsigned int flags, unsigned int *written)
-+{
-+	*written = 0;
-+	while (*written < len) {
-+		size_t count = len - *written;
-+		ssize_t ret;
-+
-+		if (flags & COPY_FILE_SPLICE)
-+			count = min_t(size_t, count, SZ_1M);
-+
-+		ret = ksmbd_work_status(work);
-+		if (ret)
-+			return ret;
-+		ret = vfs_copy_file_range(src, src_off + *written, dst, dst_off + *written,
-+					  count, flags);
-+		if (!flags && (ret == -EOPNOTSUPP || ret == -EXDEV)) {
-+			flags = COPY_FILE_SPLICE;
-+			continue;
-+		}
-+		if (ret <= 0)
-+			return ret ?: -EIO;
-+
-+		/* Retry a short copy to surface errors such as EDQUOT. */
-+		*written += ret;
-+	}
-+	return 0;
-+}
-+
- int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
- 			       struct ksmbd_file *src_fp,
- 			       struct ksmbd_file *dst_fp,
-@@ -2347,13 +2379,15 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
- 							  dst_fp, src_off,
- 							  dst_off, copy_len);
- 		} else {
--			ret = vfs_copy_file_range(src_fp->filp, src_off,
--					dst_fp->filp, dst_off, copy_len, 0);
--			if (ret == -EOPNOTSUPP || ret == -EXDEV)
--				ret = vfs_copy_file_range(src_fp->filp, src_off,
--							  dst_fp->filp, dst_off,
--							  copy_len,
--							  COPY_FILE_SPLICE);
-+			ret = ksmbd_vfs_copy_range(work, src_fp->filp, src_off,
-+						   dst_fp->filp, dst_off, copy_len,
-+						   0, chunk_size_written);
-+			if (ret) {
-+				*total_size_written += *chunk_size_written;
-+				return ret;
++			aapl_req = smb2_context_data(ctx.aapl);
++			if (le32_to_cpu(aapl_req->cmd) == SMB2_CRTCTX_AAPL_SERVER_QUERY) {
+ 				conn->is_aapl = true;
++				aapl_ctxt = true;
++				aapl_req_bitmap = le64_to_cpu(aapl_req->req_bitmap);
++				aapl_client_caps = le64_to_cpu(aapl_req->client_caps);
 +			}
-+			ret = *chunk_size_written;
-+			*chunk_size_written = 0;
++		} else if (!conn->is_aapl) {
++			conn->is_aapl = true;
  		}
- 		if (ret < 0)
- 			return ret;
-diff --git a/fs/smb/server/vfs.h b/fs/smb/server/vfs.h
-index 7d522aa65786..b7b083a6cdcc 100644
---- a/fs/smb/server/vfs.h
-+++ b/fs/smb/server/vfs.h
-@@ -94,6 +94,9 @@ int ksmbd_vfs_rename(struct ksmbd_work *work, struct ksmbd_file *old_fp,
- int ksmbd_vfs_check_rename_share(const struct path *old_path);
- int ksmbd_vfs_truncate(struct ksmbd_work *work,
- 		       struct ksmbd_file *fp, loff_t size);
-+int ksmbd_vfs_copy_range(struct ksmbd_work *work, struct file *src, loff_t src_off,
-+			 struct file *dst, loff_t dst_off, unsigned int len,
-+			 unsigned int flags, unsigned int *written);
- struct srv_copychunk;
- int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
- 			       struct ksmbd_file *src_fp,
+ 	}
+ 
+@@ -5813,13 +5836,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		}
+ 	}
+ 
+-	/*
+-	 * conn->is_aapl detection above (this function's create-context
+-	 * parsing) is skipped on the reconnect path below, since a
+-	 * reconnect always arrives on a fresh connection -- if the client
+-	 * cares, it sends its own AAPL context on this same CREATE, which
+-	 * this function's normal (non-reconnect) parsing already handles.
+-	 */
++	/* Replays and reconnects skip AAPL handling. */
+ 	reconnected_fp:
+ 	if (dh_info.replay)
+ 		file_info = le32_to_cpu(fp->create_action);
+@@ -5896,7 +5913,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	}
+ 	opinfo_put(opinfo);
+ 
+-	if (maximal_access_ctxt) {
++	if (ctx.mxac) {
+ 		struct create_context *mxac_ccontext;
+ 
+ 		if (maximal_access == 0)
+@@ -5918,7 +5935,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		next_off = conn->vals->create_mxac_size;
+ 	}
+ 
+-	if (query_disk_id) {
++	if (ctx.qfid) {
+ 		struct create_context *disk_id_ccontext;
+ 
+ 		disk_id_ccontext = (struct create_context *)(rsp->Buffer +
 -- 
 2.25.1
 
