@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798324906;
-	b=0teOHbJBEzDw0LQP60FIs5ZE9WI0cDvdm7I9yrFnCWxj5nnMlFM5NtNLT6tzFGuIaXNJ
-	 fwqUVwF78HfufMILHUJtV/zRUVW0UKe5noiyD42BSYFy9r5/cqN7/Z5MdqjMfhXI28wHx
-	 kH3NpmmclX0ACLNzvFWFNYbB1cfxsK+ZhFTMAM/A0m765x2oQhaoVe2HXP/1sGyhWfwrq
-	 xjnTavE0dl0jaZnmcp1OaAPP8+mk4BRYW6rhNsKCZbzhbhCpKVclCXgwSwK+I3FcudXVQ
-	 MdlQqKiEFOhD7tu+j8KBX2g1O1cYDTwYajdqmJVgc8uu6iQ1wf01Orj0zqAVSqOZsWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798324906;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mUZgQwcrzcmCzAt/DveUQby8mW1PvuwyyRM4yizpvSQ=;
-	b=q+hHrq/OXr9N0hoODiBrgZ8Ka/Yuwjhk6H1tOHB2V1Xml68Pq2JB6zal1DiCZLYJ5hfb
-	 vjryfbT3V34dFhlpa5znOXsELGOWzkWHWGJGdsOUypXqOzbcCJ8JdbLOIPINV/ANrvotT
-	 aWCQzAqAIzJhIiIc1KLIQzGJMBQQ2Wh/Gi39VclEOaqq7R5hmT0vIUW98Ui3pu8dLsaCD
-	 BIsRVeRH5wCOAMzzz0Kh2QzDWU4BEvw4Tu3Jne8opaIT8k0S3Aoj3sw9OPrAYJ6Mkrb2r
-	 BXQSxnmGA23WEeku7sW9qvH1Qjpw2ZARO89tT4t1IUxFjhcRLDhNxxi7MuoBEdODC5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cQQI/WPi";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798329063;
+	b=kXeOokGNWrFOWCTpfcGrx6QmkN9QjsK9Wb4iWG0BhOKqH1pG7W8RyfFwlRzgpVUoLfCG
+	 2mJjGWW8xy7QA6faXlFQewXCs5qotaGIImuC9gqmC8sIdQwkyki3QLyGDY53BYVOIE1BZ
+	 5eDJCQ/mMulWF29WvbJJNtU2FNvvgpFf2AVO2ib8RnFwfqI59OSZM23bF5qYFnpWOTj8i
+	 JMkizoFi0ZihNaCT518rylMF0JyiuKYM167HNY9gkGquYwLrSUU+AwI0cwt3vd4104jXr
+	 612kM7I6e8z2DvNzY1wX1DmtDgphk/QEfaGvTeiP8WSUsbddS4dpsHYRR8C0kfEYQrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798329063;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=i8yrU1XoMcF1lICAVAG91UbR2EGpv7t7U9ox5uOJm4c=;
+	b=bqbqpoA+f0H78cKcUcJzZ5Hqcyzq/rSbCSyhmxNbB6h6VYTFVHdztjZD3lbRs4SPHhba
+	 dar5fLBMvvddWxIXC+IPa0dFbq5ShTZbkJOCQQhmfCs1glDBGlnvQqM9KxsVwTNGhYA7n
+	 49pbpXe2vs7v36v8P/WrQyUqMUktNxiVfduiuBl/RsotMgwFvk3Fld60xJAZHuVBMOFRh
+	 VRK1/+Lku0pxHEJRCGncyb/+FPHmWAxxRmESLDjDxd/PHmozdMJ6Fe6jbcdrBqAUuu8+9
+	 6xdDVhLHCI6O/x4LkMyP23kBmeznvjX/EOvo7vLZjPEfC691tajwJPrKINJyCg64qqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD1FIawg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDAD606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 22:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50251606A31A
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 23:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQQI/WPi
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4959378a12.2
-        for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 14:41:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798324904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=adG6v8tOGBxZ8QLk+reGMJuoGRwB9zvp8cPSEiXK1w9xokfbEGluIGrSCuZPiI8Si1
-         Ckoxuu1fVGKUUjEMCInEskzw72KYtY/gi9enGUAjiS9OJYsqJMWGOHtwAWw0MfcOBeh7
-         8rHrPnt6qxVunWiuxHCCspxAKy5r+NT7fu9tK2rO+bhlpzeRlWrka3qv2mKeCnv9GCTd
-         PfL9q/B4uti5wfL53qeU/PRmQ3Xq2yEa2+bP1f/34xDuYul03tUkyb+99uDrmPKf3b84
-         geJgkIAdWnVfo/nonizIO+SINSfVDTCiTF4cWVwFVNvqptPHadtaQaIVZcbQ3MIPihEo
-         mpMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mUZgQwcrzcmCzAt/DveUQby8mW1PvuwyyRM4yizpvSQ=;
-        fh=qKrb/Bnzpiy2sRI3d4lT6BUnygSdtITudhtbiJ06kRs=;
-        b=ewCND6tUMSq64HVftIavNsqSZlvyUK0AS7rExEYBvvahs24swjYhUS962a5shV3q3o
-         A9ZctFwD88ySMbei+dWraq10QQchQzDuvzermBffXX6wHu3wHolexRQP1jfftAMRT2NK
-         b+93E5T8+CK22QqRZMJTil39YAYGlD9HF86XX3nPX07iI/+Unecp7c9wntSm0A9hj2Rx
-         d/b9TA+GlvpQGKBymbyWdxDP8K7Cm9W8o68pOYJ19RjtNN2StGR3Q80TXwKA7JKZ3Ewu
-         mZ2RVgoblZASwtQDyv7o/RV174ZhWS4DT0diaQbMinih3jltMIBw+quyiUnY8xV5Tjem
-         mdag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798324904; x=1798929704; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mUZgQwcrzcmCzAt/DveUQby8mW1PvuwyyRM4yizpvSQ=;
-        b=cQQI/WPidoxahueaaj0Qrt0bmeEUjmqQEaIBH479IwGJfAb1yctPndyU/Ph3IM41CM
-         oEjtzd+F1x4HbFxzau4m+E8CydXoO2RNIIb0JhIodPG6sagT9rIiSBfMQQmgC7JJu/GB
-         7ACHr/GC22SpeuzYQoxMd5+d3dRLiYvMCP4eLq7ukYYVmDvVuXBhvZiiN9Sq5W/Lk77P
-         rv/4gRkVFvNeogqVSLudwv4Mc5+PXe0MR5elblcMy1PL4d3wLqGHLWHAEb1zUmjeM9ZD
-         w/52yPW3BkIQN0HuR0dH51NJAwlCnpZWmcSqxVbCgG65mX23u84SHIpMunO/EGT3z0Pn
-         tiJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798324904; x=1798929704;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mUZgQwcrzcmCzAt/DveUQby8mW1PvuwyyRM4yizpvSQ=;
-        b=M311NAhp5dSioZdYHGwmf/R6tULt/s4U/L3EXBLP+5GpZBk2SFg4r5Q+9Aywh+G+2p
-         WWZJu3oIV8+6IwXL19HJ9QKV48h+t2YbRGpyNIaxZifDfHwR33WDMBphl1+I1MToDa7V
-         zrgVBbj0a2GtWVXl1+8clK7LVNOCj32bEUfOcSv5OilN8h0N9CFqPMODOKVzSE8kU4wR
-         mpLJwLqaelVtjadE9JgvhgMb/jaEpMetpr7sRicKwwi5ZVbGlnDlA7mvT18mmw0Z94Qs
-         a6gLsWFmnvsnqDDOkW5drVR/V3SVlKvbc/X9N9IAgRSe3dje1pPF3hy7sPkaOH4Phk5B
-         Vy8A==
-X-Forwarded-Encrypted: i=1; AL+hErF3a3P7nL8DNvIeS2D0ryQ2aX5+E4DS1Yi+MY4e8JJFz3mmIJnLjCfVf4+UlDCwq12A4HACLTtqfUU+@vger.kernel.org
-X-Gm-Message-State: AB4q+uExsysrLkRZY5BCA5EGg8FBY8YDLzGazFJUgt8aY5pquzKt5HrH
-	8SFfhiWXm7C35lEZcqS0faGsUFoeMlB0A/vZkLucNmz6kfefH0KkbeYXjb0+KlZrDLRnkmQDjSJ
-	X1o0AUssPsilH5niL0iBrIjN3ZR/zRfA=
-X-Gm-Gg: AZFdTZeiau/sAXU+rojJswmreFUfAM74rxumQCjAJ9N8wlJ8Ot0Zdt+E4VyH6PJhf8j
-	e/RkNVxaq37hMWskLdSj6sXaOHKGd/6GTRHHbgc/IFIqQs6SOFlEXh/gi+Bcj60W9qSMn1XCu3G
-	jeF7K5gj48t/cfL2yMZnp/mF/TTjcIApa2aAvKKaHEYE5USGH/2sRhBLl+danUjxdHeUu5RW5es
-	jRPA30i/jdS9GGBqKRbIXuQ+mT8lMsLZtqQq309gt6hj0DI7piidaYwsaIxfR/uPJnGp2KObMUh
-	h8Yuk8oHMjp/pd9ppRyD9c+lndgOcC3RlavE6BFAACustNjBvjCwCXfBzT8w3+wgbi/6OfthG1M
-	J0WPF2idObNH4t0pcFGWg3KZXSJ3XGzLvYcgtx6hrlUfX+QQ6nzdEonsNUGxo3qJWZ57TjgyU6a
-	mFJMNbO2Sy0YPF9+t4hGFUfN7SMOPHw2MpG6tS94q3Dsk=
-X-Received: by 2002:a05:6402:450f:b0:6d2:2776:d71b with SMTP id
- 4fb4d7f45d1cf-6d2ffda1663mr8282910a12.29.1798324903840; Sat, 26 Dec 2026
- 14:41:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD1FIawg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2C81F000DE
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 23:51:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798329063;
+	bh=i8yrU1XoMcF1lICAVAG91UbR2EGpv7t7U9ox5uOJm4c=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eD1FIawgGxPhlRk+JTh1V72aGDnKHMW1DhCS6/CVQcgG0kFkQDnkenCfBm1Dlqwr8
+	 91LN7rDlRyiauvohmbi56LCZNh3KgaAbjr/GY0Xm1dhzOIlWEDTZpE4ZVIr49ORBzP
+	 C5EiAK2n9580+P2C65vu8uR3207a3TmEcHYE5oYvvcRhHmKKzYx/ieErI6Nr0iC3r2
+	 dTFdgrtKOj9ODwFfImPtGqM+/hZoCkwgPhHzI3LpfRwXb7mYHfC17mnLYj9MctVs18
+	 vjdLWlDhCzeUe7YS+xDa9nwFptZiCZaxGplaVTsOrrsMzCqrSqXH1/Imwj+q8EIG5O
+	 wGRv3bsrWrTIg==
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso4876743a12.2
+        for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 15:51:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHK2NsblpQF1tjHOEK7cFbdbeq029KpWl9PMOyvO52+zF3FT8tfD/SN9CtWQLaKvV4tEW+XXxBxHLn+@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYJL1ki4jIv79Jl5wI6cNeepC6AP2w5nhNGb9YRVXYFh6bYuPL
+	8XyCcZbUh87wFGbNywA7qP3/WvbtKIM5ftdghJnm1tnQ7iRDFPXYgRBtNXq6qAAX6ObnHS0mrH/
+	pdk4r0m7LnQ160L2j2p0q+/R+VOZAXNY=
+X-Received: by 2002:a05:6402:912:b0:6cf:bb9b:a19b with SMTP id
+ 4fb4d7f45d1cf-6d2fce4b365mr7878080a12.3.1798329061819; Sat, 26 Dec 2026
+ 15:51:01 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -105,39 +59,54 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224212337.66978-1-mike.michalo@gmail.com>
- <20261226222022.2948575-1-icb@fastmail.org> <20261226222934.2949939-1-icb@fastmail.org>
-In-Reply-To: <20261226222934.2949939-1-icb@fastmail.org>
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Date: Sun, 27 Dec 2026 00:41:32 +0200
-X-Gm-Features: Aa3M54rPMhf3kn5wDbTr7hjMMFwFqbifqTzQtSBTclPRCeafztgGSIX9psObiZQ
-Message-ID: <CAO+rqLj3zB-yYET5u3oaf+Bjdr2Fts28bdirex+DOpx22F4ziA@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: clear the cancel callback under request_lock
-To: Ian Bridges <icb@fastmail.org>
-Cc: linkinjeon@kernel.org, senozhatsky@chromium.org, tom@talpey.com, 
-	chenxiaosong@chenxiaosong.com, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
+References: <20261226152742.88311-1-dwdnlzj@gmail.com>
+In-Reply-To: <20261226152742.88311-1-dwdnlzj@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 27 Dec 2026 08:50:49 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-7OQ0PZmkVSB-uKoiT0gA-agcy+mnn0TBEVe16uMBe8A@mail.gmail.com>
+X-Gm-Features: Aa3M54rhHt859ys87FohtNbV_yqzCeWVKXuOKEU75YXtwR4qQ3pCbQJLQPLLMrU
+Message-ID: <CAKYAXd-7OQ0PZmkVSB-uKoiT0gA-agcy+mnn0TBEVe16uMBe8A@mail.gmail.com>
+Subject: Re: [PATCH] spnego: serialize access to shared Kerberos contexts
+To: Jiwoong Wi <dwdnlzj@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	bobtobabz@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Will take everything into consideration.
-
-Thanks a lot Ian!
-
-Kind regards and happy new year,
-Michalis
-
-On Sun, Dec 27, 2026 at 12:29=E2=80=AFAM Ian Bridges <icb@fastmail.org> wro=
+On Sun, Dec 27, 2026 at 12:27=E2=80=AFAM Jiwoong Wi <dwdnlzj@gmail.com> wro=
 te:
 >
-> On Sat, 26 Dec 2026 16:20:22 -0600, Ian Bridges wrote:
-> > I did not find any issues in the code of this patch, just two nits abou=
-t
-> > the comments.
+> Each Kerberos mechanism keeps a krb5_context that mountd's worker pool
+> reuses across authentication requests. MIT Kerberos requires the
+> application to restrict use of a context to one thread at a time.
+> Concurrent requests can race while updating its error message, causing
+> a double free and terminating the mountd worker process. A client does
+> not need valid credentials to reach this path when Kerberos support
+> and a working service keytab are configured.
 >
-> I forgot to add my tag.
+> Add a mutex to each mechanism's private Kerberos context and hold it
+> throughout authentication, including error reporting and cleanup. Use
+> a GMutexLocker so every return releases the lock. Initialize and clear
+> the mutex alongside the context, including setup failures. The existing
+> shutdown order waits for the worker pool before freeing the contexts.
 >
-> Reviewed-by: Ian Bridges <icb@fastmail.org>
+> On ksmbd-tools 050c9a21f30b23ab814bff10a299cbe21d1fc937, an x86-64
+> QEMU test with ASAN-instrumented MIT Kerberos 1.22.5 and mountd reported
+> three double frees and three SIGABRT events for 2,048 failed
+> authentication requests, sent in 512 waves of four simultaneous
+> SESSION_SETUP operations. The same requests sent serially produced no
+> ASAN reports or aborts. With this change, the concurrent test also
+> produced none. Four valid Kerberos authentications succeeded with the
+> patched ASAN build, and all four existing make check tests passed.
 >
-> Thanks,
-> Ian
+> The vulnerability research and validation were conducted by members of
+> the Tobabz team as part of the Best of the Best 15th program.
+>
+> Fixes: a2431ebc6d27 ("ksmbd-tools: add SPNEGO-based Kerberos 5 authentica=
+tion")
+> Link: https://github.com/krb5/krb5/blob/master/doc/threads.txt
+> Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
+This issue has already been fixed by commit "spnego: serialize access
+to each Kerberos context".
+Thanks.
