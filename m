@@ -1,55 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390496;
-	b=fhQVFBLXDz8VBLNPziJHS1peLBANXANrHDKZOQ5eN6BZ/Wj0lj4wJfJ0UL/ReBGhx3ov
-	 PhdGZka86RyD2ZrX2lFP95cEYwya6dkWGfqcNpf5Qqws9QG2rnXq9u/vmXz4LpLAJJ7oQ
-	 hya8QOFmvmrULZjm8eDEnty5tbdofCDc1vkGU2zXta+/XFsrXJAfNRcxchhKt4GIXKNJU
-	 6MQxkz0eL4zQXAQRuWISo0q9HwnMRtknnleC9kL+ZUF6AExN4xKKmG3Rkt9LoYbZtUJ1o
-	 86HYyk5Pu6E0oYgWL65QowWOBZ5JQDKCCRVlO0MbYY3CHearYjeXgn1i5GjaBBbKYVA==
+	t=1798407780;
+	b=2KFggC/NmLDEhI8x99mZkQzDTb7ceKY6eXUKgLdvkzN376Bl/5r72dYmrMAFUFdVShIa
+	 OIf1iOzS3/E8mgh6bWax0VtoarxUCdHNI2pvt/+5Tmx8TvzUD+lVS+y0f9m4puGO6x41e
+	 U8gAsKmaFS7bJd/V2yxNXW/5paISuB0Q1hikS/dLBpDXXNCVj5bBIvcyO3XI7XlqoFCpx
+	 znjTClIaIIst2VC/D3jbEL7VUbB5tO0NuJdF7ZdBDl7+H8qxxYTAMOITMmjXrLnyBG1Bu
+	 VUUASNF6B67ofY6X8T0rqpwy66GQveUjtMIJ4krFVUXOCwKUo8pZX2TIo+sSjBbDosQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390496;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type;
-	bh=Ec0k7kUceOtySTNGy6SFpfopjPbCpUJD6Kf3nheVoVM=;
-	b=u/M5gmL7Ro+Y9ZSNUKzg2wQFl5uo0H9jTqdc8aDKJTNdAH1SrJYd9+EwHdW8cuW3rIZL
-	 iHmFSgHJBgu7WMpZodWjnBAut383G/S5ViRl0lx0aeruTg78N2a3GAZtzZT9JFe1WacGM
-	 vdk6XhSgCwZwYSVMjNsu/qpy+AG4wZvx4Uh8S0yWGr5mRqHClZ6yO94Frzc0UyuOnDl60
-	 XUPCdCm2idEHxF3kIC4hrvTiQz7D3AuH3yEbQ7lIwwQnTEx6z2xNBIkYSGyqBsUpJnx9K
-	 /yeQIiX1WIwMCxTIbgMBbVg9bR9eazzI7NgXxDfTl7c7FEq97+tNJ8ARka1GTkucMJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407780;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=gyIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=;
+	b=QSTUxeenFDOl/gzaeyqzz6JSWtEE5JJ/fbd+OfaG7WczD4MvNkUnl1ppLNIr9nhh2rBQ
+	 GSIEzjIqSX01wcReCWCxDvIGgR/wE2hAQifxRR0uYaV/EdTFHmdMt5I5HgE0HI8T2idZd
+	 HdC9XRi1+/JBrQAUN5NmJPYCj+T66ggzMn+68tcz4HmdjMzxTt8HmVDvD27A22u4fM3sk
+	 tpSvpPP3bLecyB3nsZENBoMyvBViDTt6RXudoRMg9wHGAFla+hmMPgNP/0Kr2C4G9Wod4
+	 KvkY4DQ4TYQCdTqsWq3370L3AXXAGTxxzztu54FJh4a06332l+MaK4Av4sfHt2el1KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=1ll8fEzA;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=lBCZhVxx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=okXt3iJp;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D213606A31A
-	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 16:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D213606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA6606A31F
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 21:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAA6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=1ll8fEzA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=Ec0k7kUceOtySTNGy6SFpfopjPbCpUJD6Kf3nheVoVM=; b=1ll8fEzAa+UnpSkC0wPkcK6W14
-	HI1EoN/FkH58QBG8jc5i3qnJHbt0Emp5u6Il+eUDMT4TdaYXQbwPGc8OlbqpGogvVK9HCotuLHvbN
-	b7dl8Z1JUEZtxBECOEB5PRz7I29QiSd635We3nAyYzozhzRLStM7ZKaGXhcRDWQKv5G//eMdyX3SC
-	TauOQaa3rgL9trQC8oQVTnPhAS1qGcpkSKGGoOVYeRqUKpkc4TH6ESJ+tUG9ijpAJ6iAOODAv3/V2
-	KTKrTRhnGg/gFo4omFA0HjpPRUT5sGsnc/df+UrjFaL9I9htefu3BRNWVyGWJ1bJ0y9P8nu+YTxef
-	6Bj2oR63Sj8T2llBdq9Wdh/edO639EPmGVb/2nvl3iFw6k+BsjEgk1HAzHnhOZQuNvICSSfAhSBT2
-	cMaIvO1zgLSZEHEYYC4KVNkqnRgqIACQbldrQhqtez+mXWQI7ZS7iu8kCNS6PD/O7YULVaQqznA/6
-	gwm5VLneG/bbQilMtGLy0el3;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xhrW8-000000009Na-1ysj;
-	Sun, 27 Dec 2026 16:54:44 +0000
-Message-ID: <88e20bce-3c1f-4842-855d-e311d9a4164b@samba.org>
-Date: Sun, 27 Dec 2026 17:54:43 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=lBCZhVxx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=okXt3iJp
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 5C7BA7A010D
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 16:42:59 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 27 Dec 2026 16:42:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798407778; x=
+	1798494178; bh=gyIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=; b=l
+	BCZhVxx7gx/KSK0Q2QhCCYTUlVAGe7vocrHTaIZe4rLoTvtVacXrXKeXQHobgzR+
+	7gAvt4wTqNC00M6MhMHlccHrM9ivcH4z1j6aj0Wy6GajHgdUHRrqunCS50Kf5i6W
+	y76kvb76L8pOckPP0knA3/pgfxKph/xpmgOl6n85F43W3bgyH2LZZL7BDZH8syfa
+	iNHDt/OYeNaP/8MMVMFK0GSXrGp320xK5P1TQQt9hnDcIbTHTtTRRK+paW1xz2NN
+	hV6MxZ46r4X+1TUPGZoPyduQ5X90BwyjvHY9t/yzPcQtGeO4l6C5lMdnmRHym9dI
+	2FFL3mcXGJHJJt6MQtL6A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798407778; x=1798494178; bh=g
+	yIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=; b=okXt3iJpq0arHG8A6
+	ajxycovYU0toqBzvq/EZ1Zxugd9/raFNHcIPrIG6wjbmyh3wUvFy+KVS/fSDlC9F
+	mp5xs9lKLdt/ppOhvPDfGcmOVjF9hfJsyShm3W4JDL2oW0eQEzKdCYFgY79xKSKC
+	2sEC9EWGnhOL0IloEB332DiW9hqlx0h0p6696KOEiIJbptvLpz62YNJHKTY4sBm8
+	d5VcRq8EGYe2BmA4yWATt681Crg/VlikjEaYYmjCddTke9dK6psjn0wM5pb9avW9
+	daR69YoML+ZJ1Awe3OyEc6Qz+D1ndqL7QTsUpgOujuwXamhuYQiTZnhzOXnBxPRA
+	DF+zw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798407778; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:AWzcLjIddIgQQX5dncfQEoZGQ3ubOipapP1UWagnioN0DFO
+	qeGozPVwnt2pYHkng+EelD71uP+k2nRox3VVKZb61gWFYrV120XD7z8wNXGO5U7P
+	aWuw21nno7fGz4vSxhOfCOLwMF1S+enOam7po5NCPXooVF55Mw/AbQDg4seV+im5
+	A4yAJ8rpq6N5gsbds4CkiKQFVipeLzOpQCXzqhXAyPjb/iTYZQakUzdEOGWh0HPN
+	iMimySncyO+P1DJlq5WOTcbtQjRq39SuCmCz5x3H4zEDPVEYQb78QAlDAaxYDN1e
+	jWQHCuGc0PmLXAOFR6vGb1h+rSqws8kUjbOg/3g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:E+rGuCQlDVROuSQpzsBaZi15bxrz9KKbkbl7FjlRxOA=:s/it5tK6KPwJ8hfv4BpPHXV22fjPEAFHyhSvqU3w+8w=;
+X-ME-Sender: <xms:YYYxa-Jw4plOvLkRQCpOInNY0609iGprYaNKEkgrnfsoJn-gH6--OQ>
+    <xme:YYYxawI6FnisVwYrYG-t6SvnpRRkSuCXz-ppTbFFs3XWL5AK3T5mjz88TTg5ZxLvD
+    mi-p0cYRC29xQcvtAqxx7Km6xLzgX_dKDKl57crFNPQVJ_5lMJZdyCnfQ>
+X-ME-Received: <xmr:YYYxa1UNq3dt08WjAGgpH-BbVT71VDpvuYXC8WLWospFvZi7yiP0XZN5y-fllDqo>
+X-ME-Proxy-Cause: dmFkZTFqO/Ak+EcTElqj+o8zF+tQOUYRlouknIqlmTCyrFnVO4xgrUFMCAZSH71D22tCz6
+    cfVMyQ+PK/i19kuwGUa0rxDuVhRoDUgN0G9kvJIlrvDjzXcMYlWvi7+p84cuKzNApfH2UJ
+    qRJRQZRr5ufmPgZQ3/4w78wfnGFietCyI4HFiyWsUhRb9gWF/v+pz8EK/8kXg1T7eJSest
+    uqsplaepD1HSKqNCBvAkRfcNdJfMoXhYIGKdjjxXOJibrTTKIs2nHkvzI/ZFcK/uIBvWzq
+    d8btoaIkD0Py9uZaVsC8jcTVQwz5cQC71/j797oNYdq+kooR0RNezl3vWRR/Y1IWsAGqaZ
+    fq4HxHttKJmDNaFR+TeSZRYJK+csw/4/d81qVG+k2KI5iSz0dHGbeZdzDF6duIgjgJNeDY
+    Sa+HZkCN1H/H+v4cMf9BLbi6167x+GFW4YfxNmlH+G3JCwdjeSyz0ihDcmauoM62kJwE35
+    pVy1bk1B6wnti4BNcg5EAEHSt50JbiAGkeJG46uXnWh1DPnSDKOUxEmGDTuuUiVrkzc6sD
+    AxVaZkVMGSS3LRubMLryOQGRL+XpRXDVrpdjh8cEmxRmtEkPxjjYXvMEPRb+my0tMXWhAF
+    R1+EF4YBJCWy56pOTvN+RKThqZ/0tHFCjVYAk9MvyLEeeCkYWIdw74mN+p8g
+X-ME-Proxy: <xmx:YYYxaxkJ44IM_wGKqfRloOgx1uCqIAUP8kMF-PNpJMrkVSDFY0Cbrg>
+    <xmx:YYYxazmmpkhKPwOBuHGs27G-MNm5M6ljiASPaDFv2Y5iJpT8eeX6IQ>
+    <xmx:YYYxa5bci4USbglKMyiunsShMwyNf0fQdkHm4QysRcPSLX3Z2cjssQ>
+    <xmx:YYYxa9SEIXrdkpIfpCUN-NRd_DAQ4wVZvn1_w7txnLI9ZBS0SFuTFw>
+    <xmx:YoYxa-8L68MsTKkSGm_BKpY4Q9MTpPkWb_SkqRKDklCuwKQse5AHlD3u>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 27 Dec 2026 16:42:56 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: charge RDMA writes for the data they transfer
+Date: Sun, 27 Dec 2026 15:42:49 -0600
+Message-ID: <20261227214249.264877-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224011916.730-1-choam2426@78researchlab.com>
+References: <20261224011916.730-1-choam2426@78researchlab.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,183 +130,52 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH smb3-posix-extensions] FSA: allow rename over files with
- only POSIX opens
-To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linkinjeon@kernel.org,
- pc@manguebit.org, tom@talpey.com, senozhatsky@chromium.org,
- Stefan Metzmacher <metze@samba.org>
-Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
- ChenXiaoSong <chenxiaosong@kylinos.cn>
-References: <20260805082018.309542-1-chenxiaosong@chenxiaosong.com>
- <20390239-0e72-40ee-95d5-1f6235ff8c46@samba.org>
- <47938248-0b4d-49c3-83b1-88b657f93543@chenxiaosong.com>
- <78984def-1448-4321-8320-1ea86935347d@chenxiaosong.com>
-From: Ralph Boehme <slow@samba.org>
-Content-Language: en-US, de-DE
-Autocrypt: addr=slow@samba.org; keydata=
- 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
- rb9LanmjmJltdkLDwbd58Q==
-In-Reply-To: <78984def-1448-4321-8320-1ea86935347d@chenxiaosong.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------37QV3r1thoVoy1Odie400JZP"
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------37QV3r1thoVoy1Odie400JZP
-Content-Type: multipart/mixed; boundary="------------54tTBmrcplc99l5xlmQtGD9H";
- protected-headers="v1"; hp="clear"
-Message-ID: <88e20bce-3c1f-4842-855d-e311d9a4164b@samba.org>
-Date: Sun, 27 Dec 2026 17:54:43 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH smb3-posix-extensions] FSA: allow rename over files with
- only POSIX opens
-To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linkinjeon@kernel.org,
- pc@manguebit.org, tom@talpey.com, senozhatsky@chromium.org,
- Stefan Metzmacher <metze@samba.org>
-Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
- ChenXiaoSong <chenxiaosong@kylinos.cn>
-References: <20260805082018.309542-1-chenxiaosong@chenxiaosong.com>
- <20390239-0e72-40ee-95d5-1f6235ff8c46@samba.org>
- <47938248-0b4d-49c3-83b1-88b657f93543@chenxiaosong.com>
- <78984def-1448-4321-8320-1ea86935347d@chenxiaosong.com>
-From: Ralph Boehme <slow@samba.org>
-Content-Language: en-US, de-DE
-Autocrypt: addr=slow@samba.org; keydata=
- xsFNBFRbb/sBEADGFqSo7Ya3S00RsDWC7O4esYxuo+J5PapFMKvFNiYvpNEAoHnoJkzT6bCG
- eZWlARe4Ihmry9XV67v/DUa3qXYihV62jmiTgCyEu1HFGhWGzkk99Vahq/2kVgN4vwz8zep1
- uvTAx4sgouL2Ri4HqeOdGveTQKQY4oOnWpEhXZ2qeCAc3fTHEB1FmRrZJp7A7y0C8/NEXnxT
- vfCZc7jsbanZAAUpQCGve+ilqn3px5Xo+1HZPnmfOrDODGo0qS/eJFnZ3aEy9y906I60fW27
- W+y++xX/8a1w76mi1nRGYQX7e8oAWshijPiM0X8hQNs91EW1TvUjvI7SiELEui0/OX/3cvR8
- kEEAmGlths99W+jigK15KbeWOO3OJdyCfY/Rimse4rJfVe41BdEF3J0z6YzaFQoJORXm0M8y
- O5OxpAZFYuhywfx8eCf4Cgzir7jFOKaDaRaFwlVRIOJwXlvidDuiKBfCcMzVafxn5wTyt/qy
- gcmvaHH/2qerqhfMI09kus0NfudYnbSjtpNcskecwJNEpo8BG9HVgwF9H/hiI9oh2BGBng7f
- bcz9sx2tGtQJpxKoBN91zuH0fWj7HYBX6FLnnD+m4ve2Avrg/H0Mk6pnvuTj5FxW5oqz9Dk1
- 1HDrco3/+4hFVaCJezv8THsyU7MLc8V2WmZGYiaRanbEb2CoSQARAQABzR1SYWxwaCBCw7Zo
- bWUgPHNsb3dAc2FtYmEub3JnPsLBlwQTAQgAQQIbAwULCQgHAwUVCgkICwUWAgMBAAIeAQIX
- gAIZARYhBPrixgiKJCUgUcVZ5Koem3EmOZ5GBQJo+I8JBQkYXvllAAoJEKoem3EmOZ5GdQoP
- /2BPMBZZCddHoXlJu++OPOf9Rk6TuYN3Pntq2LfhPsFEdNHrMCV0KSNY993cQBRFrn6HbvLD
- NazKxDR9U1kSAXoopKyk2M3qpJ6kRvekqriCY04sOZ/iHk75Vmn5bp/Q3/9f3+40ZC4e0hF1
- XNMLyunGtCoxOWfDViax+qemDVwJvamMNx7kQXYe5SMtH7Gpi2DiGAq41g+93xKj/pS9WEo3
- 5+d5zm2KEofaBQU4iecWA3H8U2OIh3kFJeiV4HDfVxkP5INcPNyP+bckpei4Nd3BczKN6I1q
- dAjdn/wmwGAlGpnSjjrYYKFKO3lHbBwm95Lv2rlpzqiBfIizXn656LsG0PQIslO6e5u9wwiR
- JOMlYBPmE/PwUPJkTiBSup8j1hFmyTqXYMzAjxGJ+MBkJ+QYCRSP8uMRvgiLY5+1h/C3dJBh
- lvRUW97qC/g+nji3CRXJRKHrmxmEy1E7u1HCZsrLhGCIKZqTZxdu3vEsFh/pd9XE9OoXlC9y
- x61umA92rIgOYU93/d4emsAIjvtxDmx/h2kuj5D1moFkAyLp2wnKPLJGeyXQc2WSbBJHlc4k
- iDPAFVWj0a8SlTagXtnmIQ+jG6QLvGdIbotpxnfrXTRKOqxDU5Fb9t40zNA4AnRjV/wYtvm7
- ps1qn9AfKACW6GcCX1jkLJQtLNXfi0WBIXixzsFNBFRbb/sBEADCSnUsQShBPcAPJQH9DMQN
- nCO3tUZ32mx32S/WD5ykiVpeIxpEa2X/QpS8d5c8OUh5ALB4uTUgrQqczXhWUwGHPAV2PW0s
- /S4NUXsCs/Mdry2ANNk/mfSMtQMr6j2ptg/Mb79FZAqSeNbS81KcfsWPwhALgeImYUw3JoyY
- g1KWgROltG+LC32vnDDTotcU8yekg4bKZ3lekVODxk0doZl8mFvDTAiHFK9O5Y1azeJaSMFk
- NE/BNHsI/deDzGkiV9HhRwge7/e4l4uJI0dPtLpGNELPq7fty97OvjxUc9dRfQDQ9CUBzovg
- 3rprpuxVNRktSpKAdaZzbTPLj8IcyKoFLQ+MqdaI7oak2Wr5dTCXldbByB0i4UweEyFs32WP
- NkJoGWq2P8zH9aKmc2wE7CHz7RyR7hE9m7NeGrUyqNKA8QpCEhoXHZvaJ6ko2aaTu1ej8KCs
- yR5xVsvRk90YzKiy+QAQKMg5JuJe92r7/uoRP/xT8yHDrgXLd2cDjeNeR5RLYi1/IrnqXuDi
- UPCs9/E7iTNyh3P0wh43jby8pJEUC5I3w200Do5cdQ4VGad7XeQBc3pEUmFc6FgwF7SVakJZ
- TvxkeL5FcE1On82rJqK6eSOIkV45pxTMvEuNyX8gs01A4BuReF06obg40o5P7bovlsog6NqZ
- oD+JDJWM0kdYZQARAQABwsGQBBgBCAAmAhsMFiEE+uLGCIokJSBRxVnkqh6bcSY5nkYFAmj4
- jwkFCRhe+WUAHgkQqh6bcSY5nkYJEKoem3EmOZ5GCRCqHptxJjmeRq7xEADDqdSBTnLC68Vr
- tq6Qum4LjdXmfsZjVr/JSgUCe89jrOaofycpddHBMP9ORk1UzPLJSZbO5N7gvwJTDK+ZBxtB
- 9yP5DtIhgzJZamb6m8h3cthyn/8RG3h+Fk5pXq6wtH12ZerHJ8XVNd0CCH2GxF8oVB3csGWh
- nrBt8maGYk7x0/wZK2ErylsohEiSCAA9aPJyhM5kafnk/6ov5bbc5bxqbnaI+jpwzZXeGT/v
- ACyWKv6cAmWepuexlQVsH/s9JchzVgasD7YWwGHszZwyMqLZi7XeOTz0pg0JKFGLlfsNYSpc
- LVhBztTc9vg5Uf/lFhObHkhXv/7ootSNOtll98/2Bk1qLW9rKQsnc5IR01AuNGCJNDuaBNfX
- IHd7AHUW6xUVUWOCBtyMCCyOdbOiDFlMzF8GvR4kCUuRh66CUvl+EYCUOnwr551f6rq4sJga
- Wqn2Ta8+lozMNjMkqri6QV7fyJQCryCv2/cI0q5IVUTPIzB0xfFCkgOX4vz8Te7ou7bkS5L2
- PgCGx2XZ0ICO1zdh1OafQXZcI0ZKA/+ZmMt7rFcf8cdjwJ3qRKtScUYhxq2N9wL3fQJNQPvK
- TXc80T2QVqV/yS3gZ4UmqYaBcMIoAyQWu8vbJnt6vCnf33g5sko3H8vbfpFW2TgesM6tyK1W
- rb9LanmjmJltdkLDwbd58Q==
-In-Reply-To: <78984def-1448-4321-8320-1ea86935347d@chenxiaosong.com>
+On Thu, 24 Dec 2026 10:19:16 +0900, Yonghun Shin wrote:
 
---------------54tTBmrcplc99l5xlmQtGD9H
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> +	if (!h->Length &&
+> +	    (h->Channel == SMB2_CHANNEL_RDMA_V1 ||
+> +	     h->Channel == SMB2_CHANNEL_RDMA_V1_INVALIDATE ||
+> +	     h->Channel == SMB2_CHANNEL_RDMA_TRANSFORM))
+> +		return le32_to_cpu(h->RemainingBytes);
 
-SGkgQ2hlblhpYW9Tb25nLA0KDQp0aGVyZSBhcmUgbW9yZSB0aGluZ3MgdG8gdGFrZSBjYXJl
-IG9mIGZvciByZW5hbWUuIEkgaGFkIHNvbWUgV0lQIHBhdGNoZXMgDQpzaXR0aW5nIGluIGEg
-bG9jYWwgdHJlZSBhbmQgd2FzIHdhaXRpbmcgZm9yIGhhdmluZyBtb3JlIHRpbWUgdG8gd3Jh
-cCANCnRoaXMgdXAuDQoNCkN1cnJlbnQgc3RhdGUgaXMgaGVyZToNCg0KPGh0dHBzOi8vZ2l0
-bGFiLmNvbS9zbWIzLXBvc2l4LWV4dGVuc2lvbnMvc21iMy1wb3NpeC1leHRlbnNpb25zLy0v
-bWVyZ2VfcmVxdWVzdHMvMTI+DQoNCkkgd291bGQgYmUgaG9waW5nIHRvIGZpbmlzaCB0aGlz
-IGluIHRoZSBjb21pbmcgZGF5cywgYnV0IEkga2VlcCBzcG90dGluZyANCm1vcmUgc3VidGxl
-IGlzc3VlcyB0aGF0IG5lZWQgY2FyZWZ1bCBjb25zaWRlcmF0aW9uLg0KDQpUaGFua3MhDQot
-c2xvdw0KDQoNCk9uIDEyLzI1LzI2IDc6NTkgQU0sIENoZW5YaWFvU29uZyB3cm90ZToNCj4g
-SGkgUmFscGgsDQo+IA0KPiBUaGUgZml4IHBhdGNoIGhhcyBhbHJlYWR5IGJlZW4gbWVyZ2Vk
-OiBodHRwczovL2dpdC5rZXJuZWwub3JnL3B1Yi9zY20vIA0KPiBsaW51eC9rZXJuZWwvZ2l0
-L3RvcnZhbGRzL2xpbnV4LmdpdC9jb21taXQvPyANCj4gaWQ9MmQ5OWZiZDdhZDM2ZWYyODg3
-MDBmMDAxMDJhYWVlMTFiY2FlMDRiNA0KPiANCj4gSXQgc2VlbXMgdGhhdCB0aGlzIFBSIGlz
-IGFsc28gcmVhZHkgdG8gYmUgbWVyZ2VkOiBodHRwczovL2dpdGxhYi5jb20vIA0KPiBzbWIz
-LXBvc2l4LWV4dGVuc2lvbnMvc21iMy1wb3NpeC1leHRlbnNpb25zLy0vbWVyZ2VfcmVxdWVz
-dHMvMTEvZGlmZnMNCj4gDQo+IE9uIDgvNS8yNiAxNjo0MCwgQ2hlblhpYW9Tb25nIHdyb3Rl
-Og0KPj4gSSBoYXZlIGNyZWF0ZWQgdGhlIE1SOg0KPj4gaHR0cHM6Ly9naXRsYWIuY29tL3Nt
-YjMtcG9zaXgtZXh0ZW5zaW9ucy9zbWIzLXBvc2l4LWV4dGVuc2lvbnMvLS8gDQo+PiBtZXJn
-ZV9yZXF1ZXN0cy8xMS9kaWZmcw0KPj4NCj4+IE9uIDgvNS8yNiAxNjozMCwgUmFscGggQm9l
-aG1lIHdyb3RlOg0KPj4+IENhbiB5b3UgcGxlYXNlIGNyZWF0ZSBhIE1SIG9uIGdpdGxhYj8N
-Cj4+DQo+IA0KDQo=
+An RDMA write that is refused here costs the client more than the write.
+ksmbd_smb2_check_message() returns before smb2_check_sequence_number(),
+and __handle_ksmbd_work() then skips smb2_set_rsp_credits(). The
+MessageId is never consumed and the response grants no credits.
 
---------------54tTBmrcplc99l5xlmQtGD9H--
+Each refused write costs the client a credit. The unused MessageId also
+holds back the sequence window, so after about 8200 more requests the
+client has no credits left. cifs.ko then has to reconnect. Without the
+patch, no credits are lost.
 
---------------37QV3r1thoVoy1Odie400JZP
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+The refusal also ends a compound. When the WRITE in a CREATE, WRITE and
+CLOSE is refused, the CLOSE is neither executed nor answered, and the
+file stays open. Without the patch, the CLOSE is executed even when the
+WRITE fails.
 
------BEGIN PGP SIGNATURE-----
+An inline write with too small a CreditCharge already has both problems
+without this patch. The patch adds RDMA writes to them.
 
-wsF5BAABCAAjFiEE+uLGCIokJSBRxVnkqh6bcSY5nkYFAmsxQtQFAwAAAAAACgkQqh6bcSY5nkYM
-HxAAoiEzmf5J+i9Dd3Dc4dfLpKrEr3jzxU36wuTqqg8SEX02SERo2Su4RVA17jAR5jcZkC9ShgiU
-q3KKUb7geoZnkYIT9wrLUbnqvMBLzSQd+ojfZs7PMbZ2FIpuWFs5FXFLAp+Eh/UNGvlhKC9zNk/5
-gmlMo+3nIjR3AA/8aHjlTTx+hTcMuaTUbQpdvJJcb0BvoXg/l6JvrcIMGRQpDHmvcdpM8nThZ4M6
-VIS2sUpwuyeNOWnaLnQDLmRzZnqlCe9gkqg+RkoRWb/T1rcgweceJUps/25dVudAtCTDHGX2H6Ao
-tRuGCADO6i2z21oD23U+i7bfRlIlA/rYPlcztgRBR0Fio77wLQzf0iYn6xlq2iqnj28tXrshxCs0
-45c1ROTdF0wNYPwAI3d8MVCPBkBM8kM7qqM6TN6e+8c/x66WCXEKW/AH2O36pQqp4mRF4l/HRZdA
-jdF74tUh1e0sHBpjWnE6S8XhVDt3WyatWaeEiK3XBAizMXMv8lTjSrbPMqu3lSbDOu72lKtil400
-Ic9EUgqe9ZtcXoyqHsGsbInX4V9d4ujAyx8b+D2VrKFtxpkNVeko7qHnNvbtu2iVdUUGKDpA75Nm
-W41htVbXWY7FUVA7SDwX0jxKOo5dzJSihLcJhR5sS08RCalaWPKgA6Ph9Mx7RPukJRAOqNdhSMRl
-sIU=
-=nwr5
------END PGP SIGNATURE-----
+Could the check be in smb2_write() instead? It already knows
+is_rdma_channel and the length, and work->credit_charge holds the charge
+until the handler has returned. Next to the existing test of length
+against max_write_size, it would still run before smb2_write_rdma()
+allocates the buffer:
 
---------------37QV3r1thoVoy1Odie400JZP--
+	if (is_rdma_channel &&
+	    length > (size_t)work->credit_charge * SMB2_MAX_BUFFER_SIZE) {
+		err = -EINVAL;
+		goto out;
+	}
+
+The client would get the same status, but the request would be completed
+like any other failed write.
+
+Moving the check would also settle a smaller thing. The response to a
+write that is refused here is not signed, even on a signed session,
+because __handle_ksmbd_work() leaves its loop before the signing.
+
+Thanks,
+Ian
