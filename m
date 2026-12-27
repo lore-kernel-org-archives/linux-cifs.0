@@ -1,55 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798329063;
-	b=kXeOokGNWrFOWCTpfcGrx6QmkN9QjsK9Wb4iWG0BhOKqH1pG7W8RyfFwlRzgpVUoLfCG
-	 2mJjGWW8xy7QA6faXlFQewXCs5qotaGIImuC9gqmC8sIdQwkyki3QLyGDY53BYVOIE1BZ
-	 5eDJCQ/mMulWF29WvbJJNtU2FNvvgpFf2AVO2ib8RnFwfqI59OSZM23bF5qYFnpWOTj8i
-	 JMkizoFi0ZihNaCT518rylMF0JyiuKYM167HNY9gkGquYwLrSUU+AwI0cwt3vd4104jXr
-	 612kM7I6e8z2DvNzY1wX1DmtDgphk/QEfaGvTeiP8WSUsbddS4dpsHYRR8C0kfEYQrQ==
+	t=1798332401;
+	b=WjQXdYku/r99cZ5zUVYrNNS19QNrppwTFnIQW7mWz+UlO8SxHYUGEWI7n15aif9uefMU
+	 ZHf1OkRGx/X78lm3FY/KGJmcwMoAIjmhVRHYfw7eDyPfN6CCRAAniFFLIfoXvY11HRCoo
+	 WMd1RzSaReYRmA2xFr8ZWOHwZVrGqTF2NNTuNQEDoZfvMda0I4Vc/oGVQt2qVmK2oSCNv
+	 0GJ/YNTQKeDLkWU8T3Gxria50zSQpSZN1hBx6OwuSNVJfc4M1ITjnXDbdKB1Dtfysbazr
+	 HsWNove30WWJA7ALvNAORqN3cSIEVlaifu+Mm+shB8tFUj4aZtcbsyqYPKqQox9veWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798329063;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=i8yrU1XoMcF1lICAVAG91UbR2EGpv7t7U9ox5uOJm4c=;
-	b=bqbqpoA+f0H78cKcUcJzZ5Hqcyzq/rSbCSyhmxNbB6h6VYTFVHdztjZD3lbRs4SPHhba
-	 dar5fLBMvvddWxIXC+IPa0dFbq5ShTZbkJOCQQhmfCs1glDBGlnvQqM9KxsVwTNGhYA7n
-	 49pbpXe2vs7v36v8P/WrQyUqMUktNxiVfduiuBl/RsotMgwFvk3Fld60xJAZHuVBMOFRh
-	 VRK1/+Lku0pxHEJRCGncyb/+FPHmWAxxRmESLDjDxd/PHmozdMJ6Fe6jbcdrBqAUuu8+9
-	 6xdDVhLHCI6O/x4LkMyP23kBmeznvjX/EOvo7vLZjPEfC691tajwJPrKINJyCg64qqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332401;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=z946V/DeMSl/y6rJp5hXWXlN9PpjAY/t92KV6HX+OzI=;
+	b=oDCMsOEAsWKv9qyXnAop3vdaW8m1+aZcZuHYSD4ZsnW4rVJWPMYFDFmH6/bn2G9T3VSD
+	 pveBzqNRxcdRlSFCZktKUdC+Ne1gmPlGXIRDUx/96w7GUh0QibF5SwfHCZEvB2JuexCZJ
+	 vqcc8UgQ4Pv20RDmQXV0nHwTo90xiKnukjb0nhm1GtnYsiHl7SB5jgFxqvdc2Wt9bWUHq
+	 rUxd6MLXA79mZyDjjY/+SfhtpkHwP4e5gbZmEOhFPp4/iqBHjunzli+sQ+isYelUfoPlj
+	 s1AyxK1mKCT+oZxojqIoE+/IkXkeXnUBqRMiIHEeLu4Hj3py4CklDsnTPpyzj2DWIKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD1FIawg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=pDfCyxlG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NV+OjdIk;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50251606A31A
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 23:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7804606A31A
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 00:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7804606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD1FIawg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2C81F000DE
-	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 23:51:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798329063;
-	bh=i8yrU1XoMcF1lICAVAG91UbR2EGpv7t7U9ox5uOJm4c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=eD1FIawgGxPhlRk+JTh1V72aGDnKHMW1DhCS6/CVQcgG0kFkQDnkenCfBm1Dlqwr8
-	 91LN7rDlRyiauvohmbi56LCZNh3KgaAbjr/GY0Xm1dhzOIlWEDTZpE4ZVIr49ORBzP
-	 C5EiAK2n9580+P2C65vu8uR3207a3TmEcHYE5oYvvcRhHmKKzYx/ieErI6Nr0iC3r2
-	 dTFdgrtKOj9ODwFfImPtGqM+/hZoCkwgPhHzI3LpfRwXb7mYHfC17mnLYj9MctVs18
-	 vjdLWlDhCzeUe7YS+xDa9nwFptZiCZaxGplaVTsOrrsMzCqrSqXH1/Imwj+q8EIG5O
-	 wGRv3bsrWrTIg==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso4876743a12.2
-        for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 15:51:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHK2NsblpQF1tjHOEK7cFbdbeq029KpWl9PMOyvO52+zF3FT8tfD/SN9CtWQLaKvV4tEW+XXxBxHLn+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYJL1ki4jIv79Jl5wI6cNeepC6AP2w5nhNGb9YRVXYFh6bYuPL
-	8XyCcZbUh87wFGbNywA7qP3/WvbtKIM5ftdghJnm1tnQ7iRDFPXYgRBtNXq6qAAX6ObnHS0mrH/
-	pdk4r0m7LnQ160L2j2p0q+/R+VOZAXNY=
-X-Received: by 2002:a05:6402:912:b0:6cf:bb9b:a19b with SMTP id
- 4fb4d7f45d1cf-6d2fce4b365mr7878080a12.3.1798329061819; Sat, 26 Dec 2026
- 15:51:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=pDfCyxlG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NV+OjdIk
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 42C4C7A00F6
+	for <linux-cifs@vger.kernel.org>; Sat, 26 Dec 2026 19:46:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Sat, 26 Dec 2026 19:46:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798332399; x=
+	1798418799; bh=z946V/DeMSl/y6rJp5hXWXlN9PpjAY/t92KV6HX+OzI=; b=p
+	DfCyxlGA+B+KRqDC3r04BD9dRvuzZrbzPjJDoWl5IgRZTCky1KrjxDATxlUk43u+
+	KjFK8MzEtvwBkUgxcfprHT84K3uRHUMehZ7hAuO8H6l8cAihzIpASioG8pQzg4EN
+	zcbd2gtJz2WiA5M7SedhGk3qkljCgwyBs655q0hBhe7Et3+arrxEBAEISd5ZOTZe
+	2l0WUGlq2in+fT/3m5zwdffFhf6xkCpDkRHRQZzVmvX6yVV4bpTDqnSolGnRS040
+	9kkoQivT3C3S+DbCjVJJaaiAPJisVkMXTr89zSIqFZutBZMnjffYG5D6HAHALd1L
+	jVB467wCnna7AIlpsIudg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798332399; x=1798418799; bh=z
+	946V/DeMSl/y6rJp5hXWXlN9PpjAY/t92KV6HX+OzI=; b=NV+OjdIk8kN5kGJMC
+	Vyk/iup2M/Mw3dCQIhbLYLF/yUmh7iQSdiBpEFL42enon3MWJIaz6UFfmFh3Ekh9
+	H7ISG9i/n3uxsZA5ofiRzeBctAzKuaNRqtWEuDXZu6LLS6Deq4NFCf0PNQhvzfC0
+	tkxNGPvWK2mMr3Ul5YQeJCariFLI9WoTnPrmkMz/eWxREoOFf0FHJ0B9LVxhGNMn
+	yjA9+H1s7LOE2aQu9SxyfjIYbcjC6wi97ERKuv/1P86AJt3KSdPjGB1cwDnSzBSD
+	RbIBSCgLkqfQBA8txwhOsQY7e+Qb0I1BJzBOP9WYzEbGG74gHTuAlYuu4JIFx3HY
+	IElew==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798332399; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:PWHrAYe0eyIqOBVTmb/WFVhqIamLOXkISEY3z485/x3rjRo
+	lgccl3NFilAmi8Dn7Q7/vF9O0dTDUPGt4rBfWDIgSSOMXXQ85Yf0NsMLqg40pyMj
+	RlWxv6aMr4WsYgjvUpnyDgVgpm3NbJ/Fxn5gFA7uUQ/NZlbd/QI1FvAX63ps8I6U
+	U1oBMkvegeoO2OptBcE4Vb+8YbXj5KZqky6BT7fYV3rzQDSHOMqGmtjK/ACVbNtT
+	QidzimCgVF6E6PnwvBeEUBcppEzsJXa4HtWMtysB3vEBQlulFwbRFaheoqnnXxRt
+	p59Hu4gpySgP9SIvTCASvjVTat2EECwJh36q2Dg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:b9TqEEBwho8p15eg+7lsP7KQmXgUfgZof/04zTBF6Jc=:z946V/DeMSl/y6rJp5hXWXlN9PpjAY/t92KV6HX+OzI=;
+X-ME-Sender: <xms:7l8wa6UV_GUmJ6swIoxjhHJ7ag6rd5ehmPKrCfdmaS0Dg1chesDpmg>
+    <xme:7l8wa415sfAIuVfBPG0scqFLMbgLoD0fSzczfixU_b07gNNVnliXwnsWIZDahu06y
+    9vG0FNMeJiKv2VuwQ35741TkIfH4mGGM0J2swRa7eS4wCSvXqgZIEXE>
+X-ME-Received: <xmr:7l8wawpLBS7HYew4_dbEUvf9ejcnz4KuCxmUFLp4DFcOe3VOTBxSwFRRjB9LIyft>
+X-ME-Proxy-Cause: dmFkZTGdKLJJkfgplm0b7+ZVDTPHKKLZks+vcnJ5Il8kYxc+ynAX0YCkB6qMlxsRIiH+Ki
+    Ai4dGV/4+SzCzqlaBI1I178d8qi4gLzUj6kOeSkMlOaOix3nORwrzMvUV8sgpl6oLm4jMx
+    hHk5rCiqbC3fkUDXJ15mlPUsszgY+uKaAcIHtD0yGJw9aXBlFLDREwjbbLUZGeyd6+UYHl
+    9vXSp4L5A0IjZgjdyUHW7ObnOYArHhVbWIaY0koPNwG2/wf0qY2A1bjTK1CVmme8ztIYlh
+    kcW/A8LMCvNvgnWYmvAJK7u574HMvzE6q8Q37F9SaXC40R4Dv+Y5mbR6W+ZrDDMSUpRzSZ
+    8GDnkc/oUWn9nb9VsYBHvebD44SLbXy/AlNynxnDD29boUh7KAZCwJSUQAI8A3if/3Y5gK
+    FChX8mn5IQGOJMnYuiTml/hr6aTaiG4KaWgShsX7M9Caf7x9pp4FDWYFIiK2DxKiogCtr8
+    m++/j6G0y1sF9/yDQ4I6mgEojItz6BbWldJU4BCDfo4/3vzhttnzQOtk8ih8616ShGeSZr
+    Q2NrnEDBLmqaqTi/BANQMMDHu4TlacYKTEd9A8Zc2jya7oiN1Z8MSAVSoczob71psv+LWN
+    NbKSa5Z5SyC/dQEFJ929hfCw5+UrKhvzdgkKd95KLXM88ORWa0yMCdFe5R6Q
+X-ME-Proxy: <xmx:7l8wa3Vdk8GbHyZoVkeUd_NmyXaaoAz0HXQqDfY0lx6BHs3IUrPVew>
+    <xmx:7l8waza9Rrf7OtuvXk7ujuJU66MZYzgQL0hXd-MKVTDq3EN42ZtCqw>
+    <xmx:7l8wa8dzMitqS0oxi3qX3Vq8i8yA53BgBmkThN3MI8iOVMvjuBKStA>
+    <xmx:7l8wa11xznmy9QqGOXDcb6eliIWYjn_Y9M8V7UpLSLggyGW1lDVKTA>
+    <xmx:718wa2iluF4xSVVTMGLNdL9NqAV4UUpD4NLHuflctZIfyvteBC2CFE1K>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 26 Dec 2026 19:46:37 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Hasan Flayyih Abdullah <fleyah33x@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: check the DACL for the access an overwrite needs
+Date: Sat, 26 Dec 2026 18:46:33 -0600
+Message-ID: <20261227004633.3172863-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261222122317.2692-1-fleyah33x@gmail.com>
+References: <20261222122317.2692-1-fleyah33x@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,54 +129,9 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226152742.88311-1-dwdnlzj@gmail.com>
-In-Reply-To: <20261226152742.88311-1-dwdnlzj@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 27 Dec 2026 08:50:49 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-7OQ0PZmkVSB-uKoiT0gA-agcy+mnn0TBEVe16uMBe8A@mail.gmail.com>
-X-Gm-Features: Aa3M54rhHt859ys87FohtNbV_yqzCeWVKXuOKEU75YXtwR4qQ3pCbQJLQPLLMrU
-Message-ID: <CAKYAXd-7OQ0PZmkVSB-uKoiT0gA-agcy+mnn0TBEVe16uMBe8A@mail.gmail.com>
-Subject: Re: [PATCH] spnego: serialize access to shared Kerberos contexts
-To: Jiwoong Wi <dwdnlzj@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	bobtobabz@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 12:27=E2=80=AFAM Jiwoong Wi <dwdnlzj@gmail.com> wro=
-te:
->
-> Each Kerberos mechanism keeps a krb5_context that mountd's worker pool
-> reuses across authentication requests. MIT Kerberos requires the
-> application to restrict use of a context to one thread at a time.
-> Concurrent requests can race while updating its error message, causing
-> a double free and terminating the mountd worker process. A client does
-> not need valid credentials to reach this path when Kerberos support
-> and a working service keytab are configured.
->
-> Add a mutex to each mechanism's private Kerberos context and hold it
-> throughout authentication, including error reporting and cleanup. Use
-> a GMutexLocker so every return releases the lock. Initialize and clear
-> the mutex alongside the context, including setup failures. The existing
-> shutdown order waits for the worker pool before freeing the contexts.
->
-> On ksmbd-tools 050c9a21f30b23ab814bff10a299cbe21d1fc937, an x86-64
-> QEMU test with ASAN-instrumented MIT Kerberos 1.22.5 and mountd reported
-> three double frees and three SIGABRT events for 2,048 failed
-> authentication requests, sent in 512 waves of four simultaneous
-> SESSION_SETUP operations. The same requests sent serially produced no
-> ASAN reports or aborts. With this change, the concurrent test also
-> produced none. Four valid Kerberos authentications succeeded with the
-> patched ASAN build, and all four existing make check tests passed.
->
-> The vulnerability research and validation were conducted by members of
-> the Tobabz team as part of the Best of the Best 15th program.
->
-> Fixes: a2431ebc6d27 ("ksmbd-tools: add SPNEGO-based Kerberos 5 authentica=
-tion")
-> Link: https://github.com/krb5/krb5/blob/master/doc/threads.txt
-> Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
-This issue has already been fixed by commit "spnego: serialize access
-to each Kerberos context".
-Thanks.
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+
+Thanks,
+Ian
