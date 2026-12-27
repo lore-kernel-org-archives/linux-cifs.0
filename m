@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798369486;
-	b=yEq5/s4zS3WD6EqkxH1udw1pdPBhLU4quwGhANGBWK4LjM4SQH1KiJWp44TnxqP2J+WY
-	 bWdcxd4R2ynuJbWRv+E8XDSzvmc2Au3p6n5v5uAzr2iFEZMpvKHgFKSbTxpg4m6uhQ1IC
-	 7gPMH2msA0tZVVlumH0AYrtSZpmeTdweGPSmv5GxoIf0fggFAsRNbhtfja3Wd/gQK5C9p
-	 k0iiAyInRiugXXRCm05KbcAwxGA3eLyczdsYLkPLJ4sSYKb9TZ6NXOHO97GCcYCqSa3nH
-	 +y/Ypfrn0Qed+hX33RJ/TV/ALbYNNZ1WZcc9NtDGFKJ6XQUx9A1waoIEPIHDE+ng9Cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798369486;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798369669;
+	b=5WlmHy0c6kY140qmjB08Jc2s8QZ2eIUOa/XS9CfjgrzTwxFgXcsd9/GsFoKL8QZ/TY8f
+	 mWfmS8aTMb6hfcQcavRDUchcyw5XsOBNtdchLEqIRdBifqEvYSVYhrgYg/PETC4idry6J
+	 kMw260nvuDtX/8RqJJF5NX/B4TKkmMPwJLpeF7Ge8cr11npG4kgHAHSmp7u67Jg0jw7N6
+	 RDxgjjwaNTvToUE6qdKhpiBNKM5/23uUoWrCHPBxNhL/u1lZgIDKOZXMkBj9qDB/SUNFf
+	 6IYaIODX2My0aLfjtcpp67DYI3PsKzTFBNaoLEFFHXRYYWSVdPKX0xffgNySNfQ8ZvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yGIwHyAZC5cbE8fpWaXsXOlEezG452jtNgoBieDE+hY=;
-	b=LtwxRkxGoc2gziLV3P+p31aZ/bo1633sdZkvhgRMrKvivuAYA8ZT9rZnGFWt1KZufHGm
-	 UTpyA2VQ/e91DC52aJvCma19H6TdP2jbBEJyzPGVu3BN3++2F+vbWjRznOwtQecCGQiLH
-	 JFZmXH0yQ7Yk6LCxDySL8mwfKfwPQ3IAs0I90OeuC3xRgnXpdydfqNuI6hrdwwx9Sn53W
-	 uj0S6eq0oCkKptUPk8fKOX0TWCwzdAq1B+p03MoZAjueqVPVz0Zg8BP0jj9xj4ZLWcDln
-	 NiTU1x/8mimGV852wUNBujsolaQYCDwpsyu0vtmOAIl4gVLEG0v2T+IOy5Jyvo8IqjQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+	b=zfFSvia9qYZbNeBPsNQjobAlbXEl6Eg/CsonIyK+w/3mET1HU7l5NZrq4nn5rZKULJyg
+	 3rRoEYdj82zpqw7f5u2nyBMnacWEa8zJh8kRa+xpL/JTsUwzlPJhkMCqHHeVXx0Q9AFhp
+	 BjU3Krss3XyHKLBJjE/GCutNpgjl1Y2iV5UC0KKKexZRxdivxv2BJ5kkBcl2+2f5EasFx
+	 cSsHR36kMlrsTN3V/lFCTCZGIZfEW14iFLV7AbtpVOQJ7FyCKCwOAT2Tl0Oz1QMRKcXBs
+	 ENMqn3LyhaoQQFQ0//YS8Yx41xdz0q/XoEaQ/wxJa2r9Q4jIml5wahWgAuHssCBV7Zw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=al4iUNSu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwcA5yB0;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9D0606A31F
-	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 11:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9D0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC722606A31F
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 11:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC722606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=al4iUNSu
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566b9e2899so724046166b.0
-        for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 03:04:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798369484; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KEEZ8fcReZPU3q/g9EmQ8kUDTHE4eEW13oB9AIGLT7BUAiRuBrt8FfNOsQViqDbxyp
-         e4F6ujFiB/WSUYOV3x/4SFTXVZTfC6w7XXdIvrzDJ+jGSlWQ2AvQcaZ02yzhmIoGrNZk
-         VmoyAjDbKa7DdQ6YqQQ/XvIHUSD2qEV3a5uv2jCtDDeoJmmJyJ0CeZe2W8pRXsrA1ndK
-         MJ8w0mxjpufQTx4gucVNM5E6Po2yz+UK4w6a4oqeS1phvYkwXYxP/8Qf8Ok5BnanT95h
-         /UqWbAaZvFHGGI0dTfvsoq048kBImGo+6blHiYirBZ22v67AMael1So22J8IpQG4SXJb
-         hhhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yGIwHyAZC5cbE8fpWaXsXOlEezG452jtNgoBieDE+hY=;
-        fh=a9psfRXhawqfl3Yh+/jJZK0yYyRHwR1Cfn5H0LtGRTk=;
-        b=HoaDIcGFpp1Xjma8fFj2F1gxeOT70mhhNP7jO4/sXjg4WYm4pjMysiRxWJlikaWMQB
-         +4CMKvj7wRNFSepR6Wntqk02deLHNxkUvTKYjjTcyqGEoDL54sE8YWPCtassTItj178n
-         an5y3AkFfieGdfoTYIu8viltXM2DNu5B1VDiz7bgZTMWSOeyOk5K72Z/USlw5QaKapCY
-         VFWUTVpx2Dsu+4LWlQtIo1M31e+8IjFIyFYThtdN6dozB7nOOSGMqyGJFvF59RE7aeRN
-         yTY/7dyfv8M5wZD7fEpghym0Nyf6buB8nwtSvLn4e7d92oOpQK/YkwLTVGnPb70pbURc
-         bjfg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwcA5yB0
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso4105115f8f.1
+        for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 03:07:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798369484; x=1798974284; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yGIwHyAZC5cbE8fpWaXsXOlEezG452jtNgoBieDE+hY=;
-        b=al4iUNSuM/b6HyU6zTc3d7IBeLeeQkKPKeboitDNiEc1NpCARiTvmK75rKU/x5gSKz
-         rJZ3ezIKJPnVnxGqeX623JgjibGn/CQdiFyo5TRNGJIgcbz2CWZR4LX06Sm2j2uiC5uK
-         CxTls0WDnYdKvCLZuFuPcbYKJ3mMJGcsOGM7SwUtWQpYqB7lZ3Vsv6dMgXsaHXCXukmu
-         HzR1SjMcLiwjmCWdZ+GdCjGcQaLE6MNRMwOmQ1KePvxjVamVPNrfqxyvLn4oDZW3ibGM
-         Mi02VH1moritXRvkV+KtFcW+xam1FJQDJqkzPzgHFdwtOfaWnGJAwYc1rUMzwYD/6l/g
-         iCtQ==
+        d=gmail.com; s=20260707; t=1798369667; x=1798974467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+        b=IwcA5yB0NA/8+ScPqL7fg7vJSELOWFn0XBaRYoWKigKvIoO86p6Pp+LmshRNfebpbQ
+         XgFFIz74Czrol6fPwbOYHIPokIRNzTzNDJXZkRR3p1VfoGH4W+y52vDAQpyF5tFh6MKZ
+         Cs4ohwg0rCtj3ktzs85jwIuFKp+sidKEsljUiJPqTX9lDoT5oZx1+aVJnlbe+jtn4KsD
+         XpFhiTm5shCQnMIfrFInAskHXeNlxNMjokaamG6NmPOclUMZxl5V63ye0hJTJz5b2c3j
+         MTb2yt/25hfT++8YsVB/TohIATKL7VxyHPTSUD9C2gC3bSE0v8Pk1UYVW1vURLsQdOvs
+         N8CQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798369484; x=1798974284;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yGIwHyAZC5cbE8fpWaXsXOlEezG452jtNgoBieDE+hY=;
-        b=mt+hqJgigced8pgYgwq01hBuPX36JgUR+L+etk3oSlQfJhfR7DTbmUOIQAETAQBOVS
-         IHZlW2wwO/RQKhSTXSLemlGejDYRmGti9tFPir7SYog9dc/XZUJTQl1spLN6wlkM798S
-         H+57ziCpGPl4NDGR4G8EjDXqVoty3Wfp8YWh6mTk1LQ0PaRI5hDThy3sX3LwYr9ogDNQ
-         Akq2qPDSvhnBZANq2z2wjlG0bdk5jHIZJR+UJq8FWP45fwUkOof+XB3TfqhNUFQTGeJj
-         v/gZuObqK6lBRHEeVob7eiEGjGMqips6i6BXgGtQUqe6IS2jeg4zcgE8CPNWXB2RXBNt
-         +U0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEvnBGZbizPqYHY9J+YI749odBOmgdJ0L69SkWWyTJuTiJT4XlvEUK0ZVJqRE9/iRu2q02PZApi86ht@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3ORODhCCAGq1syZbDh6wPAX6u3nJyg3Rr5FiJJOWWxrXRy2Dh
-	XJxIgXAhZ5tg1OsjFc9MOdEMTtB3t6vkjJGkB+rsKBucA0IN1yrXylpvYwk8yGVX6rk8TDhTg10
-	4XxxJ8NQzl1Wnas0J6eyNPkN3LupJFik1KY9o1DwOaw==
-X-Gm-Gg: AZFdTZfMUM8t2L6Jw/uNRPcn0/9w279bnXAeqxmKe6xUs5k/GIAkFY+7G6WYfkuwH+J
-	iLWgqPoDC5hRriEaRVAnHRA1Bvrqpjkx9fpvCSDfo93c4kSIY+Urbt2PWsgMRw/4OUc2mlcx6fj
-	U7r9dQL+qNIlgjXkSLOSnprLt1jIYm3MqiyVnI5KWqgRoBorGPNu9UZBYaGPiO3Cyxn0PV+hxG4
-	5hK5z2ShGjiDQxoPe2yQvjoVOh5kl3Cm1qmVFrjPlS6ZfXEgsFdSx4s6iIFpzkLRtF/1ifO+9+0
-	/5HSU42JIVAzG4zCqxV6tXrsyqxbPuTbIJxCd9y/7qdXRBBoqCVIe1FC2tYq1X2rx9cEYqqPyr9
-	iMIDkgpK8K3cK8IEK4WeUTTa8ehx+Y7GbcKXCxKXQP2hzpJDwVEpJay0ari9S2LuOgPvcluEzvp
-	yLdVYzH65QMaKskGF2THMNL0Tj9Dq5qn0US1siEuwRfQ==
-X-Received: by 2002:a17:907:d25:b0:c55:8953:a755 with SMTP id
- a640c23a62f3a-c59ea94962amr1051902266b.44.1798369484239; Sun, 27 Dec 2026
- 03:04:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798369667; x=1798974467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+        b=k56LATb9d1W+z5KK8azxNvVRMUuII09GgQq6hIOqrQlEMvnQtiOq0atmA7y5c79rDk
+         FJrTYXmI21BmwXKlbuTchET8ejJHkKnt7VZyXUQBwxtl7DKv7dwkLTv3w3zqCSFaZSSz
+         vJDKiwm5fhkwp6mSkwiBfscutSnJJdw4tLTqwoes5mhdrwV+foCU82oH9mLOi8my95h3
+         kQYAdKStg3XcfngwYXS9fOgvwaB2pq8JnNdLT/5D4F5Z+KkOBUx5UtYOs04QTzxLd8xl
+         5bFnzDG/p5QBpQ1M3CZfVM6vHu36HQEN5yUbWbanp58oKu11QVJ131q+yQlkf94bEAI/
+         HA3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEke8xF1crTUPmfTI/LjshT9vknN419amD2QZZlNeqGjhnYi0L2bymGZltXsK+oWJInzQd5TMl/hXaF@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkXfrvZ1qtc53ZQtx2bqIc/ZoLcDlmqOvDaEfHQLbJ1mGhB25y
+	w6c5pZOkGt0m3Tg4cIjd+t/AHkx6hr/HsRh3vpISowDXmWI6BkGju4/S
+X-Gm-Gg: AZFdTZeJ5VVbMBfcPb3yYqYJGDJg4JJ/KHg1IIVdAUlOWJRXMbR9BqHiRNiNRtkumqW
+	x1bNCPxlyS4DVN0wuaO0ksYVixcE/aKp6VGMfxS/nhkSlRe9Q/5+C43QbJhRGG/8npJtgB7ZUVR
+	w45B30eEBhXFKwSFTio93bQqP756WeT9Wt3PeZJmj9aAQ8juSxM7GwGoxB7ai6+vRky7qSPFzum
+	g645FW8lNfLtrnPSfRTQJ9eaX7y46yVRqfn7yNEMs5JKa4p7BkKT9mArGjV9Btwc9/Xes9gnUb6
+	l5bWxmFl0PnzNjdeU1VkeQ2c12Aeq6M+q86wgOIMYs1WV7SdpdN4k2xSqxNP37+OAR1im4ZQtMh
+	U8hOFvYuz9w9VU0lBCyNPpqK3rXueStt3dsNJMi4pDdaLtu2qUVGCO5LCtQNz+Z1mYKpguGkmYl
+	b8kJNkmLdr920xy0zPX0dv9/el4QBuz/c+RKtl51d2H3GpKMRd9IZL73wBU/E4xNgVS4c+FMps4
+	UNzY/J1EXkDzwoX/F8ITJSHQEW7VGWko/w5KwR0VAtLejw63ymoKwmNfV0NgQxRYuuEzSSMuayB
+	QIgKIfNqS+cndhZzHXTEnuuMV+LbqE/bqmrKZKilcuMEynTqQfz/85V+28ur3MRqDfWMPdxdTp1
+	+I88ZjWhobgJq+CkQaiOQAPQgC8SOdwsSoVAH6Eb/XUN4bpv4UPymQ01DjkYcYoco
+X-Received: by 2002:a05:600c:1987:b0:4bd:ccad:aecb with SMTP id 5b1f17b1804b1-4bdcf8c7071mr286440835e9.12.1798369666724;
+        Sun, 27 Dec 2026 03:07:46 -0800 (PST)
+Received: from localhost.localdomain ([2a02:587:9814:0:e5cc:6901:e77a:a1a7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm616993865e9.14.2026.12.27.03.07.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 03:07:46 -0800 (PST)
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group permissions
+Date: Sun, 27 Dec 2026 13:07:41 +0200
+Message-ID: <20261227110742.78810-1-mike.michalo@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -105,95 +98,344 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225222027.74138-1-mike.michalo@gmail.com>
- <sashiko-outbox-288497@kernel.org> <CAO+rqLgxNuVaxspuvexHpqmr-u-nn=HRtXCUD6TZKU9j3bb2hg@mail.gmail.com>
- <CAKYAXd-LjDQD9JJK2NyEXP3tynjuBSE6kf=K940nLf0R8huS4A@mail.gmail.com>
-In-Reply-To: <CAKYAXd-LjDQD9JJK2NyEXP3tynjuBSE6kf=K940nLf0R8huS4A@mail.gmail.com>
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Date: Sun, 27 Dec 2026 13:04:31 +0200
-X-Gm-Features: Aa3M54ojaTslfTdjASQ55N0HwflC5mx5GP82LVPHRy8MxHfU2nMYdzUx_DxCiSc
-Message-ID: <CAO+rqLjepg3in-EOPmzT0m-u2Z0E9Lumt=uvRZ4h53OEygxyVQ@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] ksmbd: do not turn the ACL mask into group permissions
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Namjae!
+If a file has a POSIX ACL, the group bits of i_mode are the ACL mask, not
+the permissions of the owning group. set_info_sec() removes the old ACL
+and then sets the old i_mode again. If no new ACL is in place by then,
+the mask becomes the permissions of the owning group.
 
-You are right, thanks. I tested this case, and a member of the group really
-loses read and write with v4.
+This happens when the DACL gives no POSIX ACL, e.g. if it only has an ACE
+for Everyone. It also happens when a client sets a DACL with an ACE for
+the group and sends no group SID with it. The new ACL then has an
+ACL_GROUP entry without a valid gid, so set_posix_acl() refuses it. On a
+file with "group::---" and "mask::rwx", even "allow group: Read" then lets
+the group read and write the file.
 
-v5 also counts an ACL_GROUP entry for the group of the file, limited by the
-mask. In your example, the group now keeps rw-. If the SD changes the group=
-,
-the entry for the new group counts. Patch 2/2 uses the same bits for a deny
-ACE on the group, so that is fixed too.
+It happens as well when notify_change() fails after the old ACL is gone,
+e.g. because the SD has an owner that the user may not set, and when two
+clients set an SD on the same file at the same time.
 
-I will send v5 now. It also has the fixes from my last mail.
+Set the mode first, with the permissions that the owning group had, and
+remove the old ACL only after that. Do all steps under one inode lock.
+Use the group of the file if there is no group SID.
 
-Best,
-Michalis
+The ACL can also have an ACL_GROUP entry for the same group. Members of the
+group get access if either entry gives it, so use the bits of both.
+Otherwise they would lose access together with the old ACL. If the SD
+changes the group, the entry for the new group counts.
 
-On Sun, Dec 27, 2026 at 5:30=E2=80=AFAM Namjae Jeon <linkinjeon@kernel.org>=
- wrote:
->
-> On Sat, Dec 26, 2026 at 8:24=E2=80=AFAM Michail Andreas Michalopoulos
-> <mike.michalo@gmail.com> wrote:
-> >
-> > Hi Namjae!
-> >
-> > I checked the Sashiko comments on v4 against the old code, on tmpfs.
-> >
-> > - An allow ACE followed by a deny ACE for the same user: this is real. =
-On a
-> >   0640 file, "allow bob: Delete, deny bob: Read" still gives bob read. =
-The
-> >   old code does the same. I will fix it in v5.
-> >
-> > - The owner and group bits of i_mode, and the ACL mask, are not updated=
- from
-> >   the DACL: also real, but the old code does the same. On a 0606 file,
-> >   "deny bob: Write" has no effect, because the mask stays empty. The pa=
-tch
-> >   does not grant anything new here. Changing this also changes what all=
-ow
-> >   ACEs do, so I would prefer a separate patch.
-> >
-> > - set_posix_acl() skips the hooks of vfs_remove_acl(): this is new in v=
-4.
-> >   From reading the code, SELinux and Smack make the same check in
-> >   notify_change(), which now runs just before it. nfsd also calls
-> >   set_posix_acl() directly. I can add a line about it to the commit mes=
-sage.
-> >
-> > - A chmod at the same time as the SD is set can be overwritten. The win=
-dow
-> >   is small and the old code has it too.
-> >
-> > There are also two regressions in v4. Please do not apply v4:
-> >
-> > - Setting an SD fails with STATUS_FILE_LOCK_CONFLICT if the file has a =
-POSIX
-> >   ACL and an NFS client holds a delegation. The old code waited for it.
-> > - On a directory, a DACL with an ACE for the group but none for the own=
-er,
-> >   sent without a group SID, gives a default ACL with "user::---". The o=
-wner
-> >   then cannot open new files in it.
-> >
-> > I have a v5 that fixes both, and the first point above. Shall I send it=
-, or
-> > do you have other comments first?
-> Thanks for checking these. I found one more case in patch 1/2.
->
-> > + if (pa->e_tag =3D=3D ACL_GROUP_OBJ)
-> > + *mode &=3D pa->e_perm << 3;
-> What if an ACL_GROUP entry has the same gid as the file? If the file's
-> gid is 1000, an ACL with group::---, group:1000:rw-, and mask::rw-
-> still lets other members of group 1000 read and write. Here,
-> get_group_mode() returns 000. If no new POSIX ACL is added, those
-> members lose access when the old ACL is removed.
-> >
-> > Best,
-> > Michalis
+ksmbd_vfs_remove_acl_xattrs() takes the inode lock itself. Use
+set_posix_acl() to remove the ACLs instead, and remove the function, as
+it has no other caller.
+
+This skips the hooks of vfs_remove_acl(). SELinux and Smack make the same
+check in notify_change(), which now runs just before. nfsd also calls
+set_posix_acl() directly. vfs_remove_acl() also waited until an NFS client
+had returned its delegation, so do that for notify_change() now.
+
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+---
+v5:
+- Wait for NFS delegations. v4 returned an error to the client instead.
+- If the ACL has an ACL_GROUP entry for the group of the file, count it too.
+  Without it, members of the group could lose access. (Namjae)
+- Compute the new mode under the inode lock.
+- Move cf_group_mode to 2/2, which is the only user.
+- Commit message: mention the hooks of vfs_remove_acl().
+
+v4, from the Sashiko review of v3:
+- Set the mode before the old ACL is removed, so that an error cannot
+  leave the mask as the permissions of the group.
+- Hold the inode lock from reading the old ACL to setting the new one.
+- Return an error if the old ACL cannot be removed.
+
+v3, all from the Sashiko review of v2:
+- Fix the build without CONFIG_FS_POSIX_ACL.
+- Use vfs_get_acl(), so that it also works on filesystems that only have
+  ->get_acl().
+- If the ACL cannot be read, fail the request instead of removing the
+  permissions of the group.
+
+v2:
+- New patch, for a problem found while checking the Sashiko review of v1.
+ fs/smb/server/smbacl.c | 162 ++++++++++++++++++++++++++++++++++-------
+ fs/smb/server/vfs.c    |  40 ----------
+ fs/smb/server/vfs.h    |   2 -
+ 3 files changed, 135 insertions(+), 69 deletions(-)
+
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 75ad9a6148f..78ccfc48e62 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/cleanup.h>
++#include <linux/filelock.h>
+ #include <linux/fs.h>
+ #include <linux/dcache.h>
+ #include <kunit/visibility.h>
+@@ -804,6 +805,42 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
+ 	sd->num_aces = num_aces;
+ }
+ 
++/*
++ * The permission bits that members of the group @gid have on the file through
++ * that group. @gid is the group that the file is going to have, or INVALID_GID
++ * if it does not change. With a POSIX ACL, the group bits of i_mode are the
++ * mask. A member gets what the entry of the owning group or an ACL_GROUP entry
++ * for the same group gives, limited by the mask. The caller holds the inode
++ * lock, so that i_mode and the ACL belong together.
++ */
++static int get_group_mode(const struct mnt_idmap *idmap,
++			  const struct path *path, kgid_t gid, umode_t *mode)
++{
++	struct inode *inode = d_inode(path->dentry);
++	struct posix_acl_entry *pa, *pe;
++	struct posix_acl *acl;
++	umode_t perm = 0;
++
++	*mode = inode->i_mode & 0070;
++	acl = vfs_get_acl(idmap, path->dentry, XATTR_NAME_POSIX_ACL_ACCESS);
++	if (IS_ERR(acl)) {
++		if (acl == ERR_PTR(-ENODATA) || acl == ERR_PTR(-EOPNOTSUPP))
++			return 0;
++		return PTR_ERR(acl);
++	}
++
++	if (!gid_valid(gid))
++		gid = inode->i_gid;
++	FOREACH_ACL_ENTRY(pa, acl, pe) {
++		if (pa->e_tag == ACL_GROUP_OBJ ||
++		    (pa->e_tag == ACL_GROUP && gid_eq(pa->e_gid, gid)))
++			perm |= pa->e_perm;
++	}
++	*mode &= perm << 3;
++	posix_acl_release(acl);
++	return 0;
++}
++
+ /* Convert CIFS ACL to POSIX form */
+ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
+ 		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
+@@ -1490,6 +1527,75 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
+ 	return rights & want;
+ }
+ 
++/* Name the file's group in the ACL_GROUP entry that has no gid yet */
++static void set_acl_group(struct posix_acl *acl, kgid_t gid)
++{
++	struct posix_acl_entry *pa, *pe;
++
++	FOREACH_ACL_ENTRY(pa, acl, pe) {
++		if (pa->e_tag == ACL_GROUP && !gid_valid(pa->e_gid))
++			pa->e_gid = gid;
++	}
++}
++
++static int remove_posix_acl(const struct mnt_idmap *idmap,
++			    struct dentry *dentry, int type)
++{
++	int rc = set_posix_acl(idmap, dentry, type, NULL);
++
++	return rc == -ENODATA || rc == -EOPNOTSUPP ? 0 : rc;
++}
++
++/*
++ * Remove the POSIX ACLs and set those from the SD, if it has any. An ACL that
++ * cannot be set is not an error. The caller holds the inode lock.
++ */
++static int replace_posix_acls(const struct mnt_idmap *idmap,
++			      const struct path *path, struct smb_fattr *fattr,
++			      umode_t mode)
++{
++	struct dentry *dentry = path->dentry;
++	struct inode *inode = d_inode(dentry);
++	struct iattr attr = {
++		.ia_valid = ATTR_MODE | ATTR_CTIME,
++		.ia_mode = mode,
++	};
++	int rc;
++
++	if (!IS_ENABLED(CONFIG_FS_POSIX_ACL))
++		return 0;
++
++	rc = remove_posix_acl(idmap, dentry, ACL_TYPE_ACCESS);
++	if (!rc && S_ISDIR(inode->i_mode))
++		rc = remove_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT);
++	if (rc || !fattr->cf_dacls)
++		return rc;
++
++	/* An SD without a group SID does not change the group */
++	set_acl_group(fattr->cf_acls, inode->i_gid);
++	set_acl_group(fattr->cf_dacls, inode->i_gid);
++
++	if (S_ISDIR(inode->i_mode)) {
++		rc = set_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT,
++				   fattr->cf_dacls);
++		if (rc)
++			ksmbd_debug(SMB,
++				    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
++				    rc);
++	}
++
++	rc = set_posix_acl(idmap, dentry, ACL_TYPE_ACCESS, fattr->cf_acls);
++	if (rc) {
++		ksmbd_debug(SMB,
++			    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
++			    rc);
++		return 0;
++	}
++
++	/* With the new ACL, the group bits of the mode are its mask */
++	return notify_change(idmap, dentry, &attr, NULL);
++}
++
+ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
+ 		 bool type_check, bool posix_open,
+@@ -1503,7 +1609,10 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 	struct smb_fattr fattr = {{0}};
+ 	struct inode *inode = d_inode(path->dentry);
+ 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
++	struct delegated_inode delegated_inode = { };
+ 	struct iattr newattrs;
++	umode_t mode, group_mode;
++	unsigned int ia_valid;
+ 
+ 	fattr.cf_uid = INVALID_UID;
+ 	fattr.cf_gid = INVALID_GID;
+@@ -1583,40 +1692,39 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		newattrs.ia_valid |= ATTR_GID;
+ 		newattrs.ia_gid = fattr.cf_gid;
+ 	}
+-	newattrs.ia_valid |= ATTR_MODE;
+-	if (fattr.cf_posix_mode)
+-		newattrs.ia_mode = (inode->i_mode & ~07777) |
+-				   (fattr.cf_mode & 07777);
+-	else
+-		newattrs.ia_mode = (inode->i_mode & ~0777) |
+-				   (fattr.cf_mode & 0777);
++	ia_valid = newattrs.ia_valid | ATTR_MODE;
+ 
+-	ksmbd_vfs_remove_acl_xattrs(idmap, path);
+ 	rc = mnt_want_write(path->mnt);
+ 	if (rc)
+ 		goto out;
+ 
+-	/* Update posix acls */
+-	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && fattr.cf_dacls) {
+-		rc = set_posix_acl(idmap, path->dentry,
+-				   ACL_TYPE_ACCESS, fattr.cf_acls);
+-		if (rc < 0)
+-			ksmbd_debug(SMB,
+-				    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
+-				    rc);
+-		if (S_ISDIR(inode->i_mode) && fattr.cf_dacls) {
+-			rc = set_posix_acl(idmap, path->dentry,
+-					   ACL_TYPE_DEFAULT, fattr.cf_dacls);
+-			if (rc)
+-				ksmbd_debug(SMB,
+-					    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
+-					    rc);
+-		}
+-	}
+-
++	/*
++	 * Take the mask out of i_mode before the old ACL is removed. After
++	 * that, it would be the permissions of the owning group. The lock is
++	 * held until the new ACL is in place.
++	 */
++retry_deleg:
+ 	inode_lock(inode);
+-	rc = notify_change(idmap, path->dentry, &newattrs, NULL);
++	newattrs.ia_valid = ia_valid;
++	if (fattr.cf_posix_mode) {
++		mode = (inode->i_mode & ~07777) | (fattr.cf_mode & 07777);
++		newattrs.ia_mode = mode;
++	} else {
++		mode = (inode->i_mode & ~0777) | (fattr.cf_mode & 0777);
++		rc = get_group_mode(idmap, path, fattr.cf_gid, &group_mode);
++		newattrs.ia_mode = (mode & ~0070) | group_mode;
++	}
++	if (!rc)
++		rc = notify_change(idmap, path->dentry, &newattrs,
++				   &delegated_inode);
++	if (!rc)
++		rc = replace_posix_acls(idmap, path, &fattr, mode);
+ 	inode_unlock(inode);
++	if (is_delegated(&delegated_inode)) {
++		rc = break_deleg_wait(&delegated_inode);
++		if (!rc)
++			goto retry_deleg;
++	}
+ 	mnt_drop_write(path->mnt);
+ 	if (rc)
+ 		goto out;
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index f630c459a1d..edf272e97ac 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1596,46 +1596,6 @@ struct dentry *ksmbd_vfs_kern_path_create(struct ksmbd_work *work,
+ 	return dent;
+ }
+ 
+-int ksmbd_vfs_remove_acl_xattrs(const struct mnt_idmap *idmap,
+-				const struct path *path)
+-{
+-	char *name, *xattr_list = NULL;
+-	ssize_t xattr_list_len;
+-	int err = 0;
+-
+-	xattr_list_len = ksmbd_vfs_listxattr(path->dentry, &xattr_list);
+-	if (xattr_list_len < 0) {
+-		goto out;
+-	} else if (!xattr_list_len) {
+-		ksmbd_debug(SMB, "empty xattr in the file\n");
+-		goto out;
+-	}
+-
+-	err = mnt_want_write(path->mnt);
+-	if (err)
+-		goto out;
+-
+-	for (name = xattr_list; name - xattr_list < xattr_list_len;
+-	     name += strlen(name) + 1) {
+-		ksmbd_debug(SMB, "%s, len %zd\n", name, strlen(name));
+-
+-		if (!strncmp(name, XATTR_NAME_POSIX_ACL_ACCESS,
+-			     sizeof(XATTR_NAME_POSIX_ACL_ACCESS) - 1) ||
+-		    !strncmp(name, XATTR_NAME_POSIX_ACL_DEFAULT,
+-			     sizeof(XATTR_NAME_POSIX_ACL_DEFAULT) - 1)) {
+-			err = vfs_remove_acl(idmap, path->dentry, name);
+-			if (err)
+-				ksmbd_debug(SMB,
+-					    "remove acl xattr failed : %s\n", name);
+-		}
+-	}
+-	mnt_drop_write(path->mnt);
+-
+-out:
+-	kvfree(xattr_list);
+-	return err;
+-}
+-
+ int ksmbd_vfs_remove_sd_xattrs(const struct mnt_idmap *idmap, const struct path *path)
+ {
+ 	char *name, *xattr_list = NULL;
+diff --git a/fs/smb/server/vfs.h b/fs/smb/server/vfs.h
+index 7d522aa6578..fad0a33399a 100644
+--- a/fs/smb/server/vfs.h
++++ b/fs/smb/server/vfs.h
+@@ -157,8 +157,6 @@ int ksmbd_vfs_fill_dentry_attrs(struct ksmbd_work *work,
+ 				struct ksmbd_kstat *ksmbd_kstat);
+ void ksmbd_vfs_posix_lock_wait(struct file_lock *flock);
+ void ksmbd_vfs_posix_lock_unblock(struct file_lock *flock);
+-int ksmbd_vfs_remove_acl_xattrs(const struct mnt_idmap *idmap,
+-				const struct path *path);
+ int ksmbd_vfs_remove_sd_xattrs(const struct mnt_idmap *idmap, const struct path *path);
+ int ksmbd_vfs_set_sd_xattr(struct ksmbd_conn *conn,
+ 			   const struct mnt_idmap *idmap,
