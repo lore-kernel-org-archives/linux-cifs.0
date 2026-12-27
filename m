@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454635;
-	b=X7MkWXyRXmO9CMlQeJwJKbsnUhwmKtXPmix2vE+sftJz5ZKg0wPOjH1Xvkm4eoIimE1Q
-	 QEXnquEF1n18kZrXuXTCw1gUQkJuiz0AVMPQ77QLPJOl3tmnSiK5/rqvBuw+ii5cUhkU4
-	 KoR7CLk0L6T07IVPy0MQJwrpIjRWoNY3eMEaCQj6LA+clEP8Y8w58uqoTqqR46K8PujXH
-	 VfWLJxyFknanXcS/mwD6m6JAvqwy9mETXbaXwymdkZEPuahZMr0EkSvpc8EU6fIHSsrYJ
-	 CvGcK7iA5UXM6z6cZIzrhO1OQTqFOBlNZl3u2wJM1GQ+9AU0n5pyQNa7JgnxIbgqVPw==
+	t=1798455324;
+	b=wBll9xK/FyCv/XThHYGmtq348oHfmbUSIvw/clOvo8hC8Xp/4hscQXulGqnGSePugMtQ
+	 r9vhOcx645gnW9VxDbg5F3ugLCf+r7KWI7u6kmICgBzsDIYg6x3wS8OiJRoCVTVCKDfc8
+	 6D+yAIno63ZO6FW0PN/tY4MptmQnpcapW8RoByJkC86bjryS4iX/hZf3xd8bNjI7z6IBt
+	 wGxCrG6MlfywnipD5+kAJUxTaQVyIUi9fT+6NphZbXcDcGQxDiZJq78od3uVUyRFE1AcE
+	 AFeyUTsrYayprGvBnuohuaN3watJyLuwZHmKweNev2g4jJulA2uuo/C+CVgpM3kBqfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454635;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+0uowaPcNA+QX5CwxjMzdH/NVBIVTQ80g/hY3sjf5mI=;
-	b=gheezdgbUHKgJLNClQ9MpTl+uQs/EgEVx43U7GRU5cjdSEMqmD+bUg9KEVdZ9eu//i2Z
-	 O0KociKT7emlwopEU1yORN8BWIQLDphYucRlEs63ROBy37YGlwv08yKl9Jy4eoZozPNUJ
-	 ffwlQ3J/pwPqRdyAucePqNtAxJsLmYGzBky5kDwSb/qNWyoApNbQjelFGIeTAspD87VB0
-	 YKQv6VrVWzkit8+d9YgucLosXe3MFATAtdzYZ6zI3ZoU77skNlgn7TAjQiNcFJ4nIEHLb
-	 Hrj+YfqZgeaXmib2ViKyI9XCHQp5+Yx0M9tXsmU8QBkjUjWzRf0APIA/8Zxf3wXdllQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455324;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
+	b=CVH8UouxAuIclptkoCB0ZBNbboF3oCxF1dmtra2L0ezi4Q3aa1DfPrYx+IKHkB4nWSVm
+	 WPG1VdIXz0ptrtCWQOls0EjSEh53l6WX+xEoMkXraqLS5s2GUcCewsIAjfAwN+j+bFUuS
+	 uTTb2XhczYQrlQzZt8Qss0AIQ/DQvuFrxzQ56SZ+vjySTVXBKMZW4GBQpsa1ZyURWAHIh
+	 LSSOZUue88vF+4yhfGCPuDpqt1GFu91gaxHa4kRlyt8erXhIBFHrJ++SUxCxQX0PG6HYR
+	 sNKlfahAUSGDd+ynzfWUpo1usSHfN0uKfu+B1OG8K455c05H2QOj90Vf19+W5M9EfMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8W7nBz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raVqJFnO;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A6C606A31F
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 10:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33050606A31F
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 10:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33050606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8W7nBz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19491F000DA
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 10:43:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454635;
-	bh=+0uowaPcNA+QX5CwxjMzdH/NVBIVTQ80g/hY3sjf5mI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OQ8W7nBzYxAktrE6RJR9yy3w1gvxgU+OLcwQBcYY1BzD9iYlabykdHnwfWOJHV3IV
-	 hVPQVvzESK5j54emHhfgsAOvcjGmpQVEJyvJrsiKljQW3+bJvNk/ucElgHpm58iixx
-	 tYZ3HYSsASehK7EmpaV/l6XJ9Y7CGUyWY4nwv3I63YHnipK8q5Ho+IHLGFFsc27cKd
-	 oPARVcO91EaFGzlQVBOW9xSKRmiUpeG5nqZGae8LMDS6jpepyrDyhlDZ8ZPigHaLL+
-	 rp5ljMEuo1vDXOR3Pt1mrmE43pHWLj79/sm4VHrzoOC3CoLvRKitX7Awt5ezGTDIKQ
-	 HMwFYZX2N4enQ==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5678b92ac1so624527866b.0
-        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:43:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGPSSYVRcds1iI6fxk0L46DFGiy/cYsSt1MLXg1CrS9rduAknSoycXAByyt1RMGQxLtVeirARaIx2HF@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsOVfZQfB36CXN/Jm3IgG19zlh8/fCkPdfZ/vDtgLrvCUUV8lr
-	9YPdUf2Uheg3vs3noO/cPHt21nyg+YiRE57HyfHzz/zRyo83swNNTUBsfd1aS4brFLaDQl/OrKX
-	FteljnusWdzg2qvk1CvBpdnbVdaKYaz8=
-X-Received: by 2002:a17:907:7296:b0:c59:890d:92d4 with SMTP id
- a640c23a62f3a-c59ea802023mr1130192066b.9.1798454633688; Mon, 28 Dec 2026
- 02:43:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raVqJFnO
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so38036025e9.0
+        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:55:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798455321; x=1799060121; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
+        b=raVqJFnOTlPJQACyc1/REBSR9LWd1I1pQXg3z7iS3F0HEhMw4sfkjkYFLqxHTQ1E86
+         OveoRFJWaNhpZmwmeuOcLH3Y6gf6cQ/Ig/o0NrWKXwIgb+SBetW10Le6vJ9AXaptGNJ8
+         4dfetpcU4pw8T02h+eMNM9snoO5c6+DkDH6e5mUWAaswYYh6V3+jUm4uOwUY23h/GJ/a
+         8GdRZDMpCuVqDWJ/EDjZnI+fW0+wH+D3OtkGqZ36TmpgFqSTfq2JNXkUlmGs+anpL2ob
+         G+Xil3vluye1DLhkPAgJ0BFo5t+M8oc9pGYVQoQGKFAO4ZflmwnM98NPMKpt2QYj5056
+         k4tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798455321; x=1799060121;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
+        b=rd9wltGeqi1t2K5mpHRs4eKbZn280luqQ5xEI4cyhFj6m7OkYZWs3whqXYctSY2LUr
+         lFycFNmPs/PRLp62AmTGlHm8wyH/tSDX4bq+UV6uw/9oVBGcJU12mtR+8lrHklB7I2uH
+         zPMKec3VnNaor+M2eCvODHpaKznG9e9MogAx9cdzBNR2Cu2CN4RN2vh8s/Qkclj9BL9F
+         5jH/I50q7Rs3gFVKzGZLBcNvXIZISZHjJ7Jaoj/QR7WlvqqyAE88cng7Z893/LUhdg6l
+         gf3s3lvvLbmlpzCv61BgvPrKnSiCxGbgXswSy1fZeMYP3Q9At305lEPBdo1wGc81COuu
+         BJRA==
+X-Forwarded-Encrypted: i=1; AL+hErF8FMlOrwk/yaZVLzmOydn26VWxLKg48kThQ1LWeVoV8QyePP9fLccn4VcuXyQUC8jkx7l4VDzCnrdE@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2TaibHCgoip0dBQJj+PAe2vEOgSsEknGzDOWM6sxn0t8Z6eR7
+	9v31SsqBsqAkTctrRLZSqJLwgrUSgsFfPRTX/nNHm9DcfYo/HVvwH4/q
+X-Gm-Gg: AZFdTZcUu9wRD3suvMgYRr/ZwHkNz7+3ymzAZgMg3GXBklLqCtzwIgzgv5gwu9b1RCj
+	EIZjI5TSO4GD7BeLJgLYPhFHBnCKf7CRnF8Ee+TbaQKZKtuNMWN4rMbwX5yAumh/CakWcyXFxhz
+	B2WYZU3Cxsgd+GBxFQSAyNPwl299Y7sIBKyaNhDQkEk34mSnWkMOtkgkJtBuyo24QhX8CJvObey
+	gAPFgipRrA8AW7YrG3i3gWvF+HLCqwHbt3VNwzvkYZQB6fOtD/VQT6DZw5aLgctVB8XT2YOTgh1
+	XVDXGLqLhzkhGZRbMEQntVDtS71v3e9Jpj/W3jLmT3paJiMA2SkOX1JMv9EhAxg/Uy0kFmrcviN
+	JpAdfMrkvy9FyUBT7qXxXVyG4ruvaMMNLtF3G2SlK3H496IdoL+xQMgx/JN4jfwdn9hGszwpErM
+	nt0IR6RXv/22KSALEZ+X42hjNo7B3k6X60QbZKC3tJn8U86xZi3uPhYbjQs9gxtedB2bZJa1eib
+	xBa/WGkIMemwmAoDL3IjJ/4gCVUpr/UUCYmMhgRk6+JcpVctAjDO39Nwkegf0Zz+monY2ynX9wZ
+	/78G+OJSglA2XXEZt0Qaf3zfwhNTX3JzL1z+eVT0l4fHi5eQHLPu59sbDR3ZyIjkOs/xk6F2v29
+	snGmRl/2d0K6qIafmn5TIaKnSlwJBsMlHxyPFVFGUqjKvznx/0iXPnVhb/PhA4iH4BhY=
+X-Received: by 2002:a05:600c:638e:b0:4bd:8006:aefb with SMTP id 5b1f17b1804b1-4bdcf8e49b7mr312830845e9.28.1798455321400;
+        Mon, 28 Dec 2026 02:55:21 -0800 (PST)
+Received: from localhost.localdomain ([2a02:587:981b:9a00:ddc5:829:3ef1:ea7f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm654484105e9.15.2026.12.28.02.55.20
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 02:55:21 -0800 (PST)
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: do not queue the reply of a failed tree connect twice
+Date: Mon, 28 Dec 2026 01:35:30 +0200
+Message-ID: <20261227233530.85880-1-mike.michalo@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,105 +98,64 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227145653.4382-1-linkinjeon@kernel.org> <20261227215021.265381-1-icb@fastmail.org>
-In-Reply-To: <20261227215021.265381-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 28 Dec 2026 19:43:41 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
-X-Gm-Features: Aa3M54rS4o1mZmKHOxRkUIUnKUrmz9MDBWkZquq542m9nQQVlSKpq6g5nCa2drU
-Message-ID: <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
-Subject: Re: [PATCH v2] smb: smbdirect: size send queues for RDMA I/O without MRs
-To: Ian Bridges <icb@fastmail.org>
-Cc: Stefan Metzmacher <metze@samba.org>, OpenSec Intelligence <security@opensec.in>, 
-	Namjae Jeon <linkinjeon@samba.org>, Paulo Alcantara <pc@manguebit.org>, Tom Talpey <tom@talpey.com>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 6:50=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
-e:
->
-> On Sun, 27 Dec 2026 23:56:53 +0900, Namjae Jeon wrote:
-> > credit can cover more pages than fit in one WR. If ib_post_send() fails
-> > after posting some WRs, the error path can free buffers still in use.
->
-> This error path is still there with the patch.
-> smbdirect_connection_rdma_xmit() passes NULL for bad_send_wr. On any
-> error it unmaps and frees all contexts of the chain and returns the
-> credits, and ksmbd then frees the data buffer. When ib_post_send() fails
-> on a later WR, the device can still use that memory for the WRs it has
-> already accepted. A full send queue was one way to get there, and any
-> other error in the middle of a chain still leads there.
-You're right. This is a pre-existing issue, and I think it should be
-fixed in a separate patch.
+smb2_tree_connect() adds a tree connect response to the iov of the work
+even if it is going to fail. smb2_set_err_rsp() then adds the same buffer
+once more as an error response, so the reply that is sent has two copies
+of the SMB2 header.
 
->
-> smbdirect_connection_send_batch_flush() has the same problem. It frees
-> all messages of the batch when only a later WR of the chain failed.
-Agreed. Would you be willing to send a patch covering both paths?
-I'd appreciate it.
+Encryption works in place on the buffers of the iov. This one is encrypted
+twice, and the client cannot decrypt the reply. If the reply is signed, the
+signature covers both copies, and the client cannot verify it. For a share
+that does not exist, smbclient reports NT_STATUS_DECRYPTION_FAILED or
+NT_STATUS_ACCESS_DENIED instead of NT_STATUS_BAD_NETWORK_NAME.
 
->
-> > +static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
-> > +                                  const struct ib_qp_cap *cap)
->
-> This function repeats rules of the RDMA core. The SGE limits are those
-> that ib_create_qp_kernel() sets in max_write_sge and max_read_sge, and
-> the division is the one in rdma_rw_init_map_wrs(). The result is large
-> enough today. If the core changes, the send queue can become too small
-> again and nothing here points to that code.
-Oaky.
+Add the tree connect response only if the tree connect succeeds.
 
->
-> > +     /* rdma_rw_init_qp() adds core_send_wr during QP creation. */
-> > +     qp_attr.cap.max_send_wr =3D max_send_wr - core_send_wr;
->
-> This also relies on the core adding exactly core_send_wr again. If it
-> ever adds less, the QP is created with too few WRs and without an error.
->
-> Should the function get a comment that names the core code it has to
-> match, and should qp_attr.cap.max_send_wr be checked against max_send_wr
-> after rdma_create_qp()?
-Yes to both.
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Cc: stable@vger.kernel.org
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+---
+To reproduce it, connect to a share that does not exist:
 
->
-> >       qp_attr.cap =3D qp_cap;
-> > +     /* rdma_rw_init_qp() adds core_send_wr during QP creation. */
-> > +     qp_attr.cap.max_send_wr =3D max_send_wr - core_send_wr;
->
-> qp_attr is now filled only once, so qp_cap is a second copy of
-> qp_attr.cap. The two can have different values in max_send_wr, and the
-> local max_send_wr is a third one.
->
-> Could qp_attr.cap be filled directly at the top and qp_cap be dropped?
-> Then this place only has to add what the core does not reserve.
-Done.
+  smbclient --client-protection=encrypt //server/nosuch -U user
+  smbclient --client-protection=sign //server/nosuch -U user
 
->
-> >       if (qp_cap.max_rdma_ctxs &&
-> > -         (max_send_wr >=3D sc->ib.dev->attrs.max_cqe ||
-> > -          max_send_wr >=3D sc->ib.dev->attrs.max_qp_wr)) {
-> > +         (max_send_wr > sc->ib.dev->attrs.max_cqe ||
-> > +          max_send_wr > sc->ib.dev->attrs.max_qp_wr)) {
->
-> With this change the check of qp_cap.max_send_wr right above is
-> redundant. max_send_wr is never smaller than qp_cap.max_send_wr, and
-> without RDMA contexts the two are equal. The test of max_rdma_ctxs is
-> not needed any more for the same reason.
->
-> Could the first check and the max_rdma_ctxs test be dropped?
-Yes, I dropped both.
->
-> > +     if (!cap->max_rdma_ctxs)
-> > +             return 0;
->
-> Is this return needed? When max_rdma_ctxs is 0, the multiplication at
-> the end of the function already gives 0. The division before it is safe
-> too, because max_sge is never 0.
-I dropped the early return.
+Before: NT_STATUS_DECRYPTION_FAILED and NT_STATUS_ACCESS_DENIED
+After:  NT_STATUS_BAD_NETWORK_NAME for both
 
-Thanks for the review!
->
-> Ian
+Tested in a VM with smbclient and impacket. Not tested with a Windows client.
+
+ fs/smb/server/smb2pdu.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 3d4045176db..8eef897583f 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3346,13 +3346,15 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 		rsp->ShareFlags |=
+ 			cpu_to_le32(SMB2_SHAREFLAG_ENCRYPT_DATA);
+ 
+-	rc = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_tree_connect_rsp));
+-	if (rc) {
+-		if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
++	/* smb2_set_err_rsp() adds the response if the tree connect failed */
++	if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
++		rc = ksmbd_iov_pin_rsp(work, rsp,
++				       sizeof(struct smb2_tree_connect_rsp));
++		if (rc) {
+ 			ksmbd_tree_conn_disconnect(sess, status.tree_conn);
+ 			status.tree_conn = NULL;
++			status.ret = KSMBD_TREE_CONN_STATUS_NOMEM;
+ 		}
+-		status.ret = KSMBD_TREE_CONN_STATUS_NOMEM;
+ 	}
+ 
+ 	if (!IS_ERR(treename))
+
+base-commit: 77633aa6d1cdda99a1279d2697a6c525937a5b56
+-- 
+2.43.0
+
