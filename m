@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798371208;
-	b=OgQ4fLZZWq3sPkhX+o28mkQsAUM7OpoV6Pw8MKXpXTgAUzDG6hVB1eCbDHvGymPc0iE7
-	 glRVQaBuOrG/Fml34FP9nYkfQzw+OoQknXMGH5lTym51WYl31reTow0UCQ74EL7BO8FGF
-	 TcPXsOXBlTgsOkIPeSzq2QVtmgsAhzy4OfTptHXfpmaPrrBvgXuVRKQcoL1KwR69Tfnmk
-	 aUaFq8lHTkS9PERNuVnatZcKWrgbbxAC8AFadt8DH6OgR87adHq0WATbMQLCM0eBhZNAc
-	 O8SFxXIKB8XaTrvdFzhhyxo/GOheKrrTCKC/wGRakvL2Wcbpi/1zlMn6CM6Ndn23tWw==
+	t=1798372340;
+	b=2fECQ8Ai+biDEzI1weEy7i/ZLKeBxXXK3TlXpnKpCiCD7cxrsvCP8VHpdkje0mahJqgA
+	 WJz7XFCbDxIZLIwqr/BguV4f5+615yTTBU/hoyNZ81CSR5pQEj63BkF7nyt9zgqTnlmEq
+	 NIU4vd9CXyRBdSFRw2jIMYfzF+dA/4QItghW2y5PR/yhS+fCjV5AlRE5v0hrIh1imWKRt
+	 Ucdl85X562dlI0w5uOGsbBj0qFZPYFbf04ibYFtfCFyZ/Rie1I4a00ytFo/gBuYwSU74m
+	 wixMUQapw4qA3r357gIpUKIYlDJyUjHgtBHfv5v0seBEtIfa+m3OJRn0Hpf7geNcQMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798371208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798372340;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Content-Type:Mime-Version:Subject:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
-	b=T7wPp5mDvGHmKKz1DKpNgaqtO/Zic4ZRZmZaSZAOmF1ykeVaDVXC/lPylAVAjr3v1Lna
-	 Sg+pJEdgkr4iKva9xlQL6wKe6vzELaEzGRPudA2acQXXYiNKKThO0owdYWmS0SkQxuH07
-	 uEid/6HnnnchbtY/1Gc4bXQQ9T9WeepV1N0NmsL2uXPVfkd0SRo0RV0+ffeN0SQvZDkez
-	 s9ETcGg4j4hV5PchvSV/SbpNIA2WWJkU2qn74xO7yldN2J4lD+8q4PpMPFKHFyB9TFXCm
-	 r/4/cZZhhahntSIgZX7Cd0CqaInRtbk+epySVy9nUgDj2EU9orOOiGJ3wjWe6T9s37Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XGVOiW4fzowriRiaIYh05fZdbjO6W8zJAj1P52B/RAA=;
+	b=igwj6COWOXiFz48X/oZQcoABzogT9OLOEhiHLtJ0T1Tn//yLDq9agOLGclWSsVMJeMo+
+	 mA8ktdzMzT+PD/zidXZGuW6EMmMDulqGWzZleWC43zf/7GSfpGpN4fYvQbmh5Wt5qvEyj
+	 +1S9Yr9STBRy2q25NURKGSjzbvUpRVZ1A49epxaDzgzLCRuHidXH88fzUWL8Z0V3gP8iO
+	 2ZzrlRUonuioA9vqZ0cSOYVPzuw6Ccob1tRZp8+7M62qzxa6xbAFdPciI36LXnzUXDLRW
+	 P3QRYIMixLB04xNEoUY/nf5eBEws7P5PgoDBZ1w6CYTuBZCShdLDvJsyXDMuhpgnDbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7CYYsqH;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=rootsys.at;
+	spf=pass smtp.mailfrom=rootsys.at;
+	dkim=pass header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=EwZAb9mL;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BF0606A31A
-	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 11:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96BF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06BC606A31F
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 11:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rootsys.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rootsys.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7CYYsqH
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f154008758so1577740f8f.0
-        for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 03:33:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rootsys.at header.i=@rootsys.at header.a=rsa-sha256 header.s=google header.b=EwZAb9mL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso34175665e9.0
+        for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 03:52:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798371206; x=1798976006; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
-        b=v7CYYsqH66IDfcMYXuepBXqAKoqPg3Mxvo6poRu4/LRWkIvxHNojVUZQVYHpHA5k+w
-         CRFLg90cqQjrag8Z1l3VA058llOGxjp9a/mlCtMxY5MbWsEHtp2D5N4WsbsQmBhgb9/o
-         rm8Qa96+WcbMfZqwXR1MupvjOMGeC4hegyRYEK2GmayYCihQ8dZ6Ebbrex0keBYNzyUJ
-         3bnNpGa9mc6LykO1b2VVXA7QOKOqJYx4N2HfgdN5/hBfvEf9q2TSQKNcj4NV7MydghOK
-         6WFy1lPngeg4TC7v94Be/sLaR1NDI+OW19X//YAkks8wY7O8H22j+xUyPariXLHsH/Cb
-         CWSQ==
+        d=rootsys.at; s=google; t=1798372338; x=1798977138; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XGVOiW4fzowriRiaIYh05fZdbjO6W8zJAj1P52B/RAA=;
+        b=EwZAb9mL+N0mwUW+lJg0OGV/xf9nSeAP1UHLwc6SJRsjSfO6vky1N4dkdLZOUC+RGZ
+         gcf0LegGKOvhyAk6GjAcsl64kD0mKhR059MI3PgPKfnWhTGAhq30mPAXOZe99ZY17WLD
+         q5Cauo4RlS/Lopvbu5voYhWu9ahTEoK/WP5fd6WrxkALylHhON9mr2dD2l169E6vMT6Z
+         IoxNczH2Y+lPfknAIC2KJ/wE4JhXUFjUUBsR24nK/bU9knsCW5HKd5plS4/6d2lIedzD
+         DNDNj7ANHodcU98zS1waD2Lu6NMOfOnkJ4gj1OCGVYcsbzuGbVpffO7XI8PWyJvhB/0e
+         9Deg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798371206; x=1798976006;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
-        b=ovgpTtU55wZ1MN0CayzAvSo0gZ7lfk8h36QwR8nzmNtfLsu/yxwC6m/IYe+6KP+Zd1
-         8PJdGTaSrveug7mq6U9xrQXIZJkBFD/IC9GXD8qxp5MkXQ9vvFj5fHgN2f3wtDEH5s2A
-         couhaVpOfvkcGU4sKpIDaDNs76sH6Z5hzeV4AFd5kxWr1eyAbQ0j37lyb3LflHkXxoIf
-         +r+Yh3YhydJaFsyjdD91SpOq8LntgGp00GabwTk8bYXo2BMUGxrr/oK39fkqB4kqrXky
-         rFQviuNvijGIpPm3qc0o9dau1byLiRnpEwAdJCk5OVMLWZQRzp8SqPjqQiMO+YJGd5PP
-         nfAA==
-X-Forwarded-Encrypted: i=1; AL+hErEO3ytJ1Mtkik5mUJkLRR254U0+wBEaSxJkGSIsKzu9XQOfZi96E49q8i1KBQvB9iiE5+9XlO8z6aYQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUQB26dwqJ8PnuS17+UoRdBNYexlJ1Zqf2lXDXefV72RAbCK2x
-	hUHxOPH8GFn8XOSuO6Vb8Kd1Dq8dXkCsiruttmmns6XEAvYtzya9ttW8Ixo7Kan1
-X-Gm-Gg: AZFdTZdToIW6Vx3Qq33dNAfg50ZIeWxGBLCVURA4Zh96klZi439O/i+6/t9noYS1PQ2
-	DnJTDxIFmBcb2lZZT18/Gk6BHdlA1sg8EhqQZgdOqqE3iQi+5RMCFzoCwgj4FY2HHdjX7IO8aMy
-	8NHGiXstEI3nSiT5JW4UGMwR/xX/C6E2QR914x0eiIwpNVBgJLObHHbRz4sY9yx2e35NULpoCJI
-	HeoWSxwWzEy1NxqF/z1s8DYSnvckUf5NB+eKR1qQn7ZwyD638ImdKpFZhdLRko8A7rYE5KicQIA
-	ivfUmXjGtNoNae+zJge2RTjUlMNiElZNPBZLgugDaLI8mfb6qdx09QuNdniWAs7luqBvDryeejN
-	lnuvpoBotWXwWm+46E5TgkkX6LMNXBsqFuD4tp1VcAxF/eJG92cQw7cUQGwZXlAI1dXHYEl3qFH
-	GGUSTLTUluqbI9iStsc6VnjPGQMf3mFxRoHQQhe+TGXL/yVjYapBYWpkf7GE4ayrEFu2sdicqZ5
-	1mTEsEluIviq0mqoSb3ZBKQqjMIUKNfAbcBXUg5k1TGUM3jMbxmHtA/8UR4XW4mleKmb1FkXgB1
-	M/pOhJkQjHO1eRlagPJKO6rd+tBoehIXv9KpajTqoN8wjZaTeCrpI/Xjxu6wW8hSKW5eo8zh1KC
-	uaeun6+qG/yTIzpCKQGAf48mysVyqb/NyR18g
-X-Received: by 2002:a05:6000:1862:b0:4f1:53ab:1c66 with SMTP id ffacd0b85a97d-4f1670aeed5mr3752424f8f.1.1798371205975;
-        Sun, 27 Dec 2026 03:33:25 -0800 (PST)
-Received: from smtpclient.apple ([2a02:587:9814:0:e5cc:6901:e77a:a1a7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm22051209f8f.3.2026.12.27.03.33.25
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 27 Dec 2026 03:33:25 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-X-Google-Original-From: Michail Andreas Michalopoulos <Mike.michalo@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
+        d=1e100.net; s=20260707; t=1798372338; x=1798977138;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XGVOiW4fzowriRiaIYh05fZdbjO6W8zJAj1P52B/RAA=;
+        b=K/KpUgnF2BVRp3a2hMBsmUaMSwHJ6xc0c5OKIZiy3/D6BSFQYLkBjfy0c0dUan7G6O
+         x+B5pQyPwBtlblYgvPwVtEPBJlePgQuoXYTM+6RU7EpFfidKl6yjq4BYsIQfA7ePI2pF
+         M9WBrxPSzhOB9Hre1ln0wdjn3Ow6vZiVXBeBZeUw3G4mwMq8CN3Xv89a1dgTMcZSVNlC
+         WiA8ZNsdYV2tPLWpHIGeSYXO9wntqsUTwrYemm5L6p+5IoMieHxfkOQ7/NFcjYTxV1Gm
+         FLrq0J1+R7uvP1RUBgGOnYmeDWiQ/o7dDBLQewJcfeZZW7R2K4O47yUviLB2y8basOY8
+         U9Ow==
+X-Forwarded-Encrypted: i=1; AL+hErGaJLK5xjisMLZP6n7mmFbGOGDouMmFpWOIf3YNVV2bsuHY6bQKr1clyV5jmEuKV6MxFgg+POIrnpUY@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmgAh5gA8sqdnlVIEctTD7/NWRcDF/ES+cIwobSL9QKEU71z1T
+	l+Ry4bWpIL25eY6VxAqhHH6CNz4C+110z5WD3nt//1vI7Q1rext5ik2ragw34gfNVbaW
+X-Gm-Gg: AZFdTZcAUD1QZJqAn19FPDIBQO3SRrS2A2Gv2Fiy36llxu2WOBTclMtnGDzLIBOt7SN
+	XIYFlG9tzBIBe4M0Ol0VPi9Sd0We5AhUeMi17ISwW5Ww/RJ1ZrGasFp8VfyDjT4G4yzG23hNztf
+	vVZ3LmjpjTMZnRFd1UrhgoJQny23DLChnlhutceJTkfH+yijm5ZUAd9Y8APfJuWc1xHpnrrIMHM
+	nryMm6h60OdDJEN4y1wURBxUzMgZBf4t1yyEv40wFEF+8ZaQCvMfZWoNLBirq8nAzwwp2cf7POv
+	5EA55+WUeHwy9Rc5AKNWhSp4B30RJrm/aRStU8xSoe4J2V2ZGc13J5NbirSS7Pxst+2IVFRkY7N
+	6np9Qgd/PcacIIFkmFkTSTpsDOlE7RyisfymXYlX3Pcm8nLYo6tKW9tgRtvJ0JADivhd2gHa/wq
+	7aFcNu7ouc7O417cvC5qxiF5Kf4ABMOZpeycENvo1cbzCtcB2Md1lGN9GydPHAxScM5dtNy0mWa
+	WniSJGG+ik/+7nG5/4Yjqb9KRYPICBlnrkpQ87Rpo0eFIUZmFVoa94dpwgMTCASBMJnVjiX9Swm
+	skNlfA3YbqYsAhJRKQtCEQL55ISuAJBR7tcN+LUh2ve92dZ9Zx+6ZfWG/Tu4ppjD/nDzlolJdW2
+	5htBcCE9l
+X-Received: by 2002:a05:600c:1d07:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdcf8e3456mr274568625e9.26.1798372338029;
+        Sun, 27 Dec 2026 03:52:18 -0800 (PST)
+Received: from rootsys.at (clnet-p094-053.ikbnet.co.at. [83.175.94.53])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm434067585e9.13.2026.12.27.03.52.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 03:52:17 -0800 (PST)
+From: RootSys GmbH Research <team@rootsys.at>
+To: Andreas Claesson <andreas@aclaesson.com>
+Cc: RootSys GmbH Research <research@rootsys.at>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ian Bridges <icb@fastmail.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v11] ksmbd: build a response when the connection state stops a request
+Date: Sun, 27 Dec 2026 12:52:16 +0100
+Message-ID: <20261227115216.39970-1-team@rootsys.at>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179827178738.1386268.16531540916144866288@aclaesson.com>
+References: <20261226-ksmbd-conn-state-rsp-v11-1-bb2f61fc3d60@aclaesson.com> <sashiko-outbox-288701@kernel.org> <179827178738.1386268.16531540916144866288@aclaesson.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -93,46 +103,15 @@ List-Subscribe: <mailto:linux-cifs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group
- permissions
-In-Reply-To: <20261227110742.78810-1-mike.michalo@gmail.com>
-Date: Sun, 27 Dec 2026 13:33:14 +0200
-Cc: senozhatsky@chromium.org,
- tom@talpey.com,
- chenxiaosong@chenxiaosong.com,
- linux-cifs@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
-References: <20261227110742.78810-1-mike.michalo@gmail.com>
-To: linkinjeon@kernel.org
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Namjae!
+From: RootSys GmbH Research <research@rootsys.at>
 
-Sashiko has a point on 1/2 that my commit message does not cover. It says
-which checks of vfs_remove_acl() are skipped for SELinux and Smack, but
-not for EVM and IMA.
+> I can test [1] with the reproducer if that helps.
 
-For EVM there is one difference. If a file has an immutable EVM signature,
-vfs_remove_acl() refuses to remove its ACL. With this patch, the ACL can
-be removed if the owner, group and mode stay the same. If any of them
-changes, notify_change() still refuses it.
+Yes please, that would help. v8 is the latest version we have posted, so
+[PATCH v8 3/7] is the right one to test, with 1/7 and 2/7 applied before
+it.
 
-I think this is minor. The old code already set the new ACL with
-set_posix_acl(), without these hooks, and nfsd does the same. The EVM
-checksum does not go stale either, as it does not cover POSIX ACLs.
-
-This is from reading the code, I have not tested it with EVM.
-
-On 2/2, Sashiko is right that there is a small race. For a SID with only
-deny ACEs, the current mode is read before set_info_sec() takes the inode
-lock, so a chmod at the same time can be lost. I can fix that in a v6, or
-in a patch on top.
-
-For EVM, I would leave the code as it is and only mention it in the commit
-message if there is a v6. Please tell me which you prefer.
-
-Best,
-Michalis
+Thanks for looking into this and for the [READ, LOGOFF, ECHO] case.
