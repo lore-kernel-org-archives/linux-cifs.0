@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425038;
-	b=4BT42ZDph8PmebfBJPPTRkXyBmpiOQvGZRrzZT5ZWEb9XtD//FwIkgAUX4Yp30aem6lA
-	 9GVwdJHfEufuAhS1x535UAMw1EDCGXw86vmaitp8XoFfGxUVpZ+0pkRgixAD3yjxe7p3e
-	 UBbGMK369snSS4WTd5dK7JPl8+VrifOMXXVzbPPb2MZZKuqI9QLB9ZFGkZdTCuTre+1Xe
-	 yXAx1HK5ud/0emcx+TUqjl8/Yf+14YmJrLhtlNDWip9VfrQ6KUPUv/wYE404ZWHi21Q/w
-	 2FFbEKvmjKKMN22T78tFGtWEA5MTorWgoWxBXqdRQ+U/S2VOxRuvDKfDaYPBDDZakTg==
+	t=1798425077;
+	b=xfsAmj59EGu0B0VXZntYb6EpkYiojxQBSK/mFVWFm8fPGKMoRtvj2oJ7Wu50YCg+fwOj
+	 u6OzwAlli3FrXXuCE1SBkdhoWyWLvEVmNmWxvTOt1KKoni1irv4ieiHUL3ynZwzi5lOpy
+	 FNRmq/XDOBGVG5JNgsAz9+2U9umuirdVga+BDErlNF4RrLMfMtdSCoSbKcE/bULFWn4zi
+	 tZ5zTBjUlmTSmrMsEoUk0DssVQOf1cZJ8O1a9h78w+WjWKRWYiHJd6hYeOnyD+x0OX0L6
+	 fAXnSbvGyezSeJFe/d/k0lPxHa9w7V+jQszvHr130ZWmZQA72Fpg1FQbsZ2U/OCta9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425077;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=1mccliTejK2EL0OPokldWH9gRolLa0YbULgUKoRZCP8=;
-	b=rbURmi3fp6JpIyYTuWDekKhoRDRC328mqhWyZz9HUELhHyzUfVQUWDqEkYDxdUEbk1Vi
-	 n6yo6AB7raYkPCIJ77Ik1QHAQgodVx/lnLBVKAtqnMB6xEAd53oBCeaXd4na+MV/Uuhw3
-	 ch5ahtFU8OJ9ouUC9JTgFQuj4rY+JVi6V+tgs36aIHleNnvG4poi429yEWSrj+YgeX4/r
-	 hM8zpXtJq3yDnzc+9RDi9G/pBaCLjIl5NEmxU+uF+A62d/+nlDz1LoBvyaShl+CO/JoYR
-	 THn1+kU3zrOn0S6iUCDnzcREqOn2HXpdU6bTSSMzjQfOzVqR8SkMmXwq/ijsfHq9RzQ==
+	bh=1nKos4ORbvXUQSe3wD1+lJlP2dLcK7yjJ0Hd/gCvLUs=;
+	b=MAOaqsiqQ1seVc1HTYUnvVxgKaLy6sB4vWe4wLuDfT+KcucEojUxcUp5rXibVKV1fr8I
+	 T1W9JBXifOmFXgy3z5FUGmqVkKV/4TgEs45DBPnKPXDmhl+Nw43stW0ln2rnMNXNnlyba
+	 1KkgRkDKGsN3aroRXOTNCWBUgC/yz+g+CpFUVQwgSfLXQRHNbxrxuGJvnCPg/1bur38bK
+	 u48XCXb/845YaPIrTJF8SxKeTgDaZp68JSmuFQ+qUH8d1G4Mac1n6d/40RSpahKESAYj6
+	 hL92ebX5nssiPq7uYN+/4lOogavrPdmEn29RvP/k67bcM0SAKUmIgfX+Gvn9FEVZd+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=PFQGb6xg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OdrNixz5;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=CLHn8xxP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=A7O+21Ao;
 	arc=none smtp.remote-ip=202.12.124.154
 Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E324606A31F
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E324606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC05606A682
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CC05606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=PFQGb6xg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OdrNixz5
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=CLHn8xxP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=A7O+21Ao
 Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D81117A02CD
-	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 21:30:36 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Sun, 27 Dec 2026 21:30:36 -0500
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 885947A02B9
+	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 21:31:16 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Sun, 27 Dec 2026 21:31:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798425035; x=
-	1798511435; bh=1mccliTejK2EL0OPokldWH9gRolLa0YbULgUKoRZCP8=; b=P
-	FQGb6xgaoo9pqXFNifl4RbVROMXzC7asuO/lLG5gaO6gsLSjRCTi5IofnBejrrhN
-	kXRw1ajE4X74QE4hZN3jyGx5zqA9KbQSG1TyrsIX684MMoQQykZ6di62L0hNmT7v
-	38vrQN5CnN3+0Uu5AgMS6XVR0xF05Fwys4SNcuLiSzwGFr+A/dGehXyZqqxcvGlb
-	EcsaxWpZin4X+P+N3f+iRzVCC1R0a2SUwqfEu23hwbIanzaVJdHXhHUylwdTwbDo
-	nRNI5YTOM1UV2l8Pk34kqiFS27NKd0IBbuGASLZWa/3WG1B0Nm00sFrK7I2LcK9i
-	G+gcqwTehwmWY5kzxrX4Q==
+	:reply-to:subject:subject:to:to; s=fm1; t=1798425075; x=
+	1798511475; bh=1nKos4ORbvXUQSe3wD1+lJlP2dLcK7yjJ0Hd/gCvLUs=; b=C
+	LHn8xxPMe3bVmxUowkLtmCctVcWm1tkvZt2HRnFpQo106K7E0zEx1PfsL6bqxnzR
+	qupTzNnujKvUwWdyU2+erdpTulJmCwPYhpAuHeQnMY+3/RzsED5o+VlzjauXtSto
+	GqqzW1Uofy+oYy6G5ObOVYYOnakIhWNbT/eguaBu0ybvitKJseB33CmySfUlNUpG
+	JNL8nsw6bpQil/cM9sM12FmwI8suH2GBM833j375LJ/hMHCTJxH9TyApc303MuNJ
+	Uo8k87ocEmPB+Mf2PdxZi8Tr575X997Vi6ItzPMn0UDyFI+2vbj3Em+IL8AXM88P
+	DazYDt91k+0DrVTCG/u8Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798425035; x=1798511435; bh=1
-	mccliTejK2EL0OPokldWH9gRolLa0YbULgUKoRZCP8=; b=OdrNixz5yIzd904iM
-	M5C4yvE8NIjmAiq9sd4WTb0YhkRgK54gMHPsUshKHmElwooJBEyOeHrRsy00BbCE
-	v2m8pJxqFiu4ojM2Fws/J+/ey6LAIxqtwLvlmKTQ75EOEphUQFlPLC85tZ/zLaxH
-	BpM8GfYKwzwO2tb/ANiK1DzB7Vj21shc4q4ZghVzknvdGrgQsGCcotApdlqIB3Vc
-	HwLV0Jywaj1vxph4HJQOLm9UA7l/ekFP+r/9cz8nFJkTN3vJhkjzApa1iDPNs6RS
-	TN0Bkw2skEMoBvmpUfSuZAF83XLpupxUoiOQfWDu7MV+MU10IZFL1rYFPKtg/kD0
-	qZJXg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798425075; x=1798511475; bh=1
+	nKos4ORbvXUQSe3wD1+lJlP2dLcK7yjJ0Hd/gCvLUs=; b=A7O+21Aoe+THyN6GI
+	R+Qt3h96DZ+F5IcULd06jGUqvY++JMH5CvhW+wnZVYBul7JXYvZOrDTzstXmC7+x
+	CJ6nAHz/rTPNm72/R4CHbuQNQ9k2Mrs6eXPsMMnYRRYZMhATQPxC2iqFndf4ykC8
+	62feZPZU+BC5nD5PwXFZ3yzSHDfiVBozPCnJSarf1jTYaegL8yIILfVey1uUEt+u
+	0NJv9TLvinrM3LRkngBwtewoMLhU1ozAKyt6CyoivTYYa7DIj1xPx4Gx/TGrS3J6
+	1GGYZ+sgA2xKN38HdbIS0ao+DtIeu6/0EjOs6U+ppOaDJIfjhWfMmaCFpgdb69C2
+	glXPA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798425035; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1798425075; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:gosV/aqEkjO+M34HKasNPvTcntKvhhxdEsXzvK2ZonECmTS
-	94mfhgqBzPJbZcHmhVvbMj1jbNdcwk6lF2/GKlvRgJDbHe+hnZGdlRYf/1qlLfzi
-	CJdCAiUtgEi8JAAF/VjtnMEhQ1CM9xsGZYnriPe4GPMmZwhRSrONoPKCaFTGbcOl
-	P0MOc0AvVJeeHXCNvsSflqY96PTKChefn7AdFtZ/yl7pPWTp8Oh7Jqsa8GdYJq9L
-	iIxLOPqpO38f8zhSx7NMhfDi6VSBg4AxOfA3FtLEQ2qES5O6u5A1JGPwA8XIAMho
-	UE88lDAI4zpx1h0MBPYALOk650acaxctwhnjN+w==;
+	s=fm1:rsa-sha256:NVJVVaDWZ265hKEbz13fFrO7ut68ouuKK+4MiR+R2aTNbcG
+	FsSYNlOfCk23LqnkN9/nlXJnrgdL/UdGOQgvOroLs0aevBEqhF6VUNMn2qbbPPlU
+	ddE4AoMCwuJ3EWXBmsxIMZ63I8QIsH7STtirm8JSSYEqApoBYAwuWPcp8HHfw5Xv
+	KYRYJENExFsi0RqMZcDidhPty2n4EdRIg3qSbWBjx7Q+aRXwf0jUM7CNwDpTn9iX
+	AFh2LXP58aU9GygA4qBMBF44Dw8V5p00oW3LfFGU9R+WK0qVY694VYpj4WHKkvvJ
+	ghydT0cbQX0oWzUguXgKS/kvgIxI8Cwj/48HzLQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:FBshn8dX7Ta9CYpWZHFAP4Y0ZhHukA3fY4OPfBePMVk=:CGxRMkFe2eTeWh6kKV0GsDG1gQvwHtO/2nc9hA8cDnU=;
-X-ME-Sender: <xms:y8kxa2QFvevqKpiddMwmSlZ1f7WXZI7UobBgfdoNQnIZZ2GtEW-kbg>
-    <xme:y8kxa1xBbFeMcHkLcy3Co8rXH7IYNwrQCMG0-wZuqx8zb1bl4iFF5foWFg2SSA1dD
-    AmqJOJphUyN8Mxtj_DTEylwLUZq2G6inb2FvLI2SOzXPhevZ5_b3L21>
-X-ME-Received: <xmr:y8kxa6cK36zautg4QPoyQTFIjmHFTmJAOcqeOn67bCyIX-1WU7GzfWRnDl7ztggS>
-X-ME-Proxy-Cause: dmFkZTEZDZ13Ldx8aSToARiEDWhHiBtvwvPxiz9FIEZ7FJIJAqyPJmS9Zsk8XS490j11Gn
-    tSPh7espLQ6V2U3TnJirKFrTMsn4p7WHF8Tyir2QiyOzzLjdluzVOZcwKmotHa1jvF15B6
-    hpTSZ2TaBDm3pP59H2bggDncL27rjdHYyELrMNoI+dXrg8S0mjzJh/Q0iDQ0fKC5vtVLvd
-    ZlvQ4Wnzk3RQOt/TW/F1ruTSgTxrWF91Tpcb2VReLqMMgvFxWdsgtAsu8lVJISYt2yGaSs
-    b4jdBlvtPJirDuv+kRBRSM+LlVVMYROwdvM1b/KJ9mVl/jApOQLSp9cVjFh69w3bpqxXdV
-    5sUfz0M6mcGCsJvgDx7rT0/bTnlJDekPs9ugFS1FfVL/wxZUjK9UzujM+m8D3AD8rWAn0l
-    cMV4FMx+5gozENprcCZm8+bKuJG47xShSW2waSws1BplKAgXGqdb8bsxx56kZE19fVzsNa
-    NVFlpxmaaMGBppAQ35P5BNv3f35n+rlLON8ZVsMT/DzxLm8wQC/7czZHRIjEIaXXoKSdw4
-    XWMKw3d3RvbLaFjhvrXYLTCd/tUUCyPtB8H2HSGGE0z9LwygTWxhNZ4i4lWpl14iVYEGFX
-    m2mPxPiGCGYeOCoa2m+jsct2dNYYNe2rppWek/iJcYQXpAL0/fOKGkDPvoGw
-X-ME-Proxy: <xmx:y8kxawORNYOQvwB5nG5CUnDlpJY_BV_0MWySJAML_gr4glZp7UaL4g>
-    <xmx:y8kxa9vAnsm9OaZu8clWnKhuWZuDMyKbSaHzgTeGYWBARI5RxKBvmw>
-    <xmx:y8kxa5C_dGAeZ2KW20YSt2EkrvJsD02SjQQTgstxiDLC4t8EaplPfg>
-    <xmx:y8kxa0bFrvUGkGqV-3uvlMeH4zBpjQPzNelKrUrH2cx7R4JM1lHWsQ>
-    <xmx:y8kxa_1PWYu0boyF-o9HaiqzZKql53KEyWxlgr1hUSNCIk8IigvWZFWL>
+Message-Instance: m=1; h=sha256:ZYDF+g2k6l0pT4b1Ri/CYX+j1HoGLczGwxfnvHzLIF0=:Q2keNwgL/YdhKBHGbgGKwginG7soALBB2tzzsNqamJg=;
+X-ME-Sender: <xms:88kxazZZd6SbqKtrJYoF2Oh6hdQpjl2sGaxzANyBwXVGH4wwGlvFig>
+    <xme:88kxa8adqMfqMiIfL7szADuapu2vmpqKMcps60U4VAAUPoXkkAHh-5yAn9fosyxeI
+    2YHvEDI4mqPtGL5uzgbo9bYdkwWpSLi9MF6rHZAtjRLWTfW2LTHA0al>
+X-ME-Received: <xmr:88kxa8mfUc--8wP8Ka_D6fqZWL6e_4pItj21222CLO6PKseRqqtjEOcx1Yc1UXCd>
+X-ME-Proxy-Cause: dmFkZTEQgC5yEU0JcqaqT6BUm4RARcyj19EG+AE+Acczh/h5zH0MXpyfkIt5srPZmfWgEV
+    ycBTVbWgApL0LeGQnVd0PBcykjgtYPxsRl91lY7uhxzEZ+6ecmsJHvEn2929BYuRbtzl5E
+    pO6yomKu5vgjUvQkQqO7JbZWuMzPKNTi/WZK1CktUn32xHnK5u+wv5FjsSpsqc6a2HlV0e
+    zB7pYNLhYoUkVR2JwwsArwie2yQdM4X6d0xkR5XJQC8VXPmTG7luFqtzDrED5iWOfvttgp
+    0t+OvpHaYc3F0DiNjANrNGmo2xIXAG22/GngLgJ4/DVcMwXtf8NpoicaDRc/Rr7z3BfMj+
+    Q6xxzsSSKVt6H45OPd+v13XLqnBVsVB0F4vVQtH1nHhTkqtbkR+rxC9Tg+/uvA1qjdWdkD
+    L/oF60qSvIEtNVGRv08hQsSD89d8nbuuuu2/3PpV/AXrWgMg6fJhaDG5zIToM1UWvTxzzd
+    Ffosj8f/XjDVQ95kFzgwtd6G3Qchp6AhVAr7HC4qICRBuR6tKF803MOIITRtjNzJSfJHT0
+    JsbED09kiZk8Ksc6tfqmVsEjt/msYYVXcvvIBsehzxgRsJtC5mwvATHZ/YBxrnlsSxlz7X
+    /NTOKK/twDuWNP42xuhaFfwQttMzalmvxPgCNrjFSotitKy+m/831POEq1xg
+X-ME-Proxy: <xmx:88kxa32cUxeNCXYdaUPMXa79Ujm4oz1kH4FgaHZ4zCOdDt85IX51tQ>
+    <xmx:88kxa80_MTliHOmhf0t4IGaO5jrhTQPp2QTFpH4cLdRlPQUUrkiAwA>
+    <xmx:88kxa5o4-mIP7Zswi4hEbTqBm9W7v1HhP3hpEPiCvfklGxtsPh2sYQ>
+    <xmx:88kxa4hKejROaAgnmcsp4jEceQmsg6rl350u1iUbgZ0zTQ-xK9Notg>
+    <xmx:88kxa5_OwexHKoCeX7WBkjN7fDtnWWNVyZSHO0Z76yEIDi2pXCVYGt67>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 27 Dec 2026 21:30:34 -0500 (EST)
+ 27 Dec 2026 21:31:14 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
 To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 Cc: Namjae Jeon <linkinjeon@kernel.org>,
@@ -115,12 +115,12 @@ Cc: Namjae Jeon <linkinjeon@kernel.org>,
 	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group permissions
-Date: Sun, 27 Dec 2026 20:30:30 -0600
-Message-ID: <20261228023030.1668326-1-icb@fastmail.org>
+Subject: Re: [PATCH v5 2/2] ksmbd: do not grant access for a deny ACE
+Date: Sun, 27 Dec 2026 20:31:09 -0600
+Message-ID: <20261228023109.1668363-1-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227110742.78810-1-mike.michalo@gmail.com>
-References: <20261227110742.78810-1-mike.michalo@gmail.com>
+In-Reply-To: <20261227110742.78810-2-mike.michalo@gmail.com>
+References: <20261227110742.78810-1-mike.michalo@gmail.com> <20261227110742.78810-2-mike.michalo@gmail.com>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -135,134 +135,169 @@ Content-Transfer-Encoding: 8bit
 Note that I have not tested any of the changes I suggest below.
 The results compare a kernel with both patches to one without them.
 
-On Sun, 27 Dec 2026 13:07:41 +0200, Michail Andreas Michalopoulos wrote:
-> +	if (!rc)
-> +		rc = notify_change(idmap, path->dentry, &newattrs,
-> +				   &delegated_inode);
-> +	if (!rc)
-> +		rc = replace_posix_acls(idmap, path, &fattr, mode);
+On Sun, 27 Dec 2026 13:07:42 +0200, Michail Andreas Michalopoulos wrote:
+> +		deny = ace->type == ACCESS_DENIED_ACE_TYPE ||
+> +		       ace->type == ACCESS_DENIED_CALLBACK_ACE_TYPE;
 
-The first notify_change() already sets the new bits for others. After
-that, replace_posix_acls() removes the old ACL and sets the new one, which
-denies a named user. Until the new ACL is set, the file has no ACL. A
-denied user who is not in the group then gets the bits for others, and
-these can already allow the write. The inode lock does not prevent this,
-because open() does not take it for an existing file.
+Every other type counts as an allow ACE here, audit ACEs and conditional
+allow ACEs included. smb_check_perm_dacl() grants nothing for these. That
+is an older issue, but now such an ACE also takes the place of the real
+allow ACE when it comes between a deny and an allow ACE.
 
-I tested this with a 0640 file whose owner sets a DACL that denies one
-user Write and allows Everyone Read and Write, on a share without
-acl_xattr. In each round, the owner sets the DACL once while three
-processes of the denied user keep trying to open the file. The user got a
-writable handle in 2904 of 3000 rounds with a local open(), and in 2316 of
-10000 rounds over SMB. The handle still works after the ACL is in place.
-Without the patches there was none in the same number of rounds. The
-kernels had KASAN, so the rates will be different on a normal one.
+With "deny Everyone Write", a conditional "allow Everyone Write" and
+"allow Everyone Read", others get no access. Before, they could read. An
+audit ACE in the middle has the same effect.
 
-Could the new access ACL be set directly over the old one, before the
-mode gets wider?
+The inherit flags are not checked either. An inherit-only "deny bob Read"
+in front of "allow bob Full" now keeps bob from listing the directory
+itself. Before, this worked.
 
-> +	if (fattr.cf_posix_mode) {
-> +		mode = (inode->i_mode & ~07777) | (fattr.cf_mode & 07777);
-> +		newattrs.ia_mode = mode;
+Should the loop skip the types that grant nothing, and inherit-only ACEs
+for the access ACL?
 
-With a mode ACE, the first notify_change() sets this full mode while the
-old ACL is still there, so the new group bits become its mask. For a
-moment an entry that the mask limited gets all its permissions.
+> +	if (*allowed & class)
+> +		return;
 
-I tested this with "user:bob:rw-", "mask::r--" and a mode ACE that changes
-0640 to 0660, on a handle opened with the POSIX extensions and a share
-without acl_xattr. In each round, the owner changes the mode once while
-three processes of bob keep trying to open the file for writing. So bob
-can get up to three handles in a round. The test stops once bob has 25
-handles. With a local open() this took only 11 rounds, and over SMB it
-took 176. Without the patches bob got no handle at all, in 3000 rounds
-with a local open() and 4000 over SMB. Neither the old nor the new
-permissions let bob write.
+Only the first allow ACE counts. "deny Everyone Execute, allow Everyone
+Read, allow Everyone Write" now gives r--, where others could read and
+write before. The same happens to bob with "deny bob Delete, allow bob
+Read, allow bob Write".
 
-Can the wider group bits wait until the old ACL is removed?
+Could the allow ACEs of a SID be added up?
 
-> +	/* With the new ACL, the group bits of the mode are its mask */
-> +	return notify_change(idmap, dentry, &attr, NULL);
+> +		else
+> +			user->perms.allow = other & ~user->perms.deny;
 
-The mask that this sets can now be too small. When an SD gives no POSIX
-ACL, the first notify_change() leaves only the permissions of the group in
-the group bits of i_mode. The next DACL then gets these bits as its mask.
+A named user with only deny ACEs gets the bits of others, whatever the
+group has. Bob is a member of the group of a 0660 file. With "deny bob
+Write, allow group Read and Write", bob now also loses read. Before, bob
+could still read.
 
-A new file has "group::r--" and "mask::rwx". The owner first sends an SD
-with only a group, and then a DACL that allows the owner and bob Full and
-Everyone Read. The mask is now r-- and bob cannot write. Before, it was
-rwx and bob could. If the group had no permissions, the mask is "---" and
-the ACL is not checked at all. In my test a user with a deny ACE for Write
-could then write to the file, because Everyone was allowed to. Before,
-this user could not.
+It can also give access. A directory has mode 0755 and "user:bob:---",
+and its owner sets "deny bob Write, allow owner Full" on a share without
+acl_xattr. Bob now gets r-x and can read files in the directory. Before,
+the entry was r--, without search, and bob could not read them.
 
-All entries of the new ACL come from the SD. Is there a reason to limit
-them with the old group bits?
+Is this intended?
 
-> +	rc = remove_posix_acl(idmap, dentry, ACL_TYPE_ACCESS);
-> +	if (!rc && S_ISDIR(inode->i_mode))
-> +		rc = remove_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT);
-> +	if (rc || !fattr->cf_dacls)
-> +		return rc;
+> +		if (S_ISDIR(fattr->cf_mode) && !deny)
+>  			mode |= 0111;
 
-An error here leaves the file half changed. The first notify_change() has
-set the new mode, and the access ACL can be gone. With acl_xattr, the
-stored SD does not match the file any more either, so it is ignored.
+An allow ACE for Write still adds search when a deny ACE takes the write
+away. On a 0750 directory, "deny Everyone Write, allow Everyone Read and
+Write" now gives others r-x, and they can read files in it. Before, they
+got r-- and could not.
 
-I tested this on a full ext4 disk, where the default ACL of a directory
-could not be removed, on a share with acl_xattr. SET_INFO returned
-STATUS_DISK_FULL, and a user whom both the old and the new DACL deny could
-list the directory. Without the patches that user stayed locked out.
+Should the search go away together with the write?
 
-The removal is also tried when the file has no ACL. A filesystem that
-refuses it then fails the request. I saw this with a FUSE daemon that I
-made refuse it. SET_INFO returned STATUS_ACCESS_DENIED, although the new
-mode was set. Without the patches it returned success.
+> +	if (deny)
+> +		*denied |= ace_mode & class;
 
-Should the old mode and ACL be restored when a later step fails?
+access_flags_to_mode() returns all of r for the right to read attributes
+or EAs. So "deny bob Read EA, allow bob Full" now takes read from bob.
+Before, bob could read.
 
-> +	if (S_ISDIR(inode->i_mode)) {
-> +		rc = set_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT,
-> +				   fattr->cf_dacls);
+Should a deny ACE take away r or w only when it names the right to read or
+write data?
 
-The default ACL is now set before the access ACL. When there is only
-space for one of them, the directory now loses its access ACL, and before
-it lost the default ACL. With a DACL of about 300 ACEs on ext4 and a share
-without acl_xattr, SET_INFO returned success and a denied user could read
-a file in the directory. Without the patches this user could not.
+> +	if (deny)
+> +		ace_mode = cur_mode;
 
-Could the access ACL be set first again?
+The result now depends on what the file had before. With "deny group
+Write, allow Everyone Full" the group gets nothing if an earlier DACL had
+left it without permissions. Others get rwx. Before, the group could read.
 
-> +		newattrs.ia_mode = (mode & ~0070) | group_mode;
+The denied bits also do not come back. After "deny Everyone Read" and
+then "deny Everyone Write", others cannot read. On a file that only got
+the second DACL, they can.
 
-With a DACL that only allows Everyone Full, the group can now have less
-access than everybody else. A new file gets 0747, where it got 0777
-before. Others can write to it and members of the group cannot. If the
-group had no permissions, it gets 0707.
+Should a group with only deny ACEs start from what Everyone is allowed?
 
-Is this intended? The DACL does not deny the group anything.
+> +		if (allowed & 0700)
+> +			acl_mode |= 0004 & ~(denied >> 6);
 
-> +	/* An SD without a group SID does not change the group */
-> +	set_acl_group(fattr->cf_acls, inode->i_gid);
+The default ACL now also loses the denied bits. When an SD with an owner
+SID denies the owner of a directory Read, the entry is
+"default:user::-wx", and it was rwx before. It applies to whoever creates
+a file there, so other users cannot open their own new files for reading
+again. This also happens when the deny ACE is for this folder only.
 
-Without a group SID, parse_dacl() takes only a Domain Users ACE for the
-ACE of the group. An ACE that names the file's own group is dropped. That
-is an older issue, but the ACL was refused before, as its ACL_GROUP entry
-had no gid. Now it is set, and the group gets the wrong bits. On a 0660
-file, I sent a DACL that allows the owner Full, the file's group Read and
-Write, and Domain Users Read. A member of the group could not write any
-more, and without the patches they could.
+Should the deny ACE stay out of "default:user::"?
 
-Could the SIDs be compared with the file's own group when the SD has no
-group SID?
+> +			if (!deny)
+> +				acl_state.owner.allow = acl_mode | 0004;
 
-> +	ia_valid = newattrs.ia_valid | ATTR_MODE;
+This is the ACE of another user. With "allow bob Read, deny carol Read"
+and no ACE for the owner, the default ACL gets "user::r--", and it was rwx
+before. The owner can then not open their new files in the directory for
+writing again.
+
+Should this be dropped, now that the owner falls back to the current bits?
+
+> +/* Set in perms.allow of a named user once an allow ACE for it is found */
+> +#define USER_HAS_ALLOW_ACE	0010
+
+The rule for allow and deny ACEs is now there twice, in set_class_mode()
+and in set_user_perms() with set_user_modes(). struct posix_acl_state
+already has allow and deny for the owner, the group, others and each named
+user. With a bool for "has an allow ACE" next to them, could one pair of
+helpers do it for all? The flag in perms.allow would then not be needed.
+
+> +/* The same for a named user. set_user_modes() sets the final bits. */
+
+This is not quite the same. With only deny ACEs, a class keeps its own
+current bits, and a named user gets those of others.
+
+> +	for (i = 0; i < state->users->n; i++, user++) {
+> +		if (uid_eq(user->uid, uid))
+> +			break;
+> +	}
+
+nfsd has this lookup as find_uid(), for structs of the same name. Could it
+be a function here too?
+
+> +	umode_t cur_mode = (fattr->cf_mode & ~0070) | fattr->cf_group_mode;
+
+parse_dacl() now has 18 local variables. The current bits are added in
+three places, in set_class_mode(), for the owner after the loop, and for
+named users. Would it be simpler to start from the current bits, and to
+move the part after the loop into a function?
+
+> +			set_class_mode(cur_mode, 0700, acl_mode, deny, &mode,
+> +				       &allowed, &denied);
 > [...]
-> +	newattrs.ia_valid = ia_valid;
+> +			set_class_mode(cur_mode, 0070, acl_mode, deny, &mode,
+> +				       &allowed, &denied);
+> [...]
+> +			set_class_mode(cur_mode, 0007, acl_mode, deny, &mode,
+> +				       &allowed, &denied);
 
-Is this variable needed? notify_change() only changes ia_valid for the
-ATTR_KILL_* flags, and they are not used here. ATTR_MODE could be added to
-newattrs.ia_valid once before the retry label.
+These three calls differ only in the class. Could there be one call, after
+the class is known?
+
+> + * earlier deny ACE names. Without an allow ACE, the class keeps its current
+> + * bits, except for the denied ones.
+
+The older comment above the ACE loop in parse_dacl() does not fit this. It
+still says "reset rwx permissions for user/group/other". Could it be
+updated too?
+
+> +	default_acl_state.owner = acl_state.owner;
+
+After this copy the two states differ only in what a named user with only
+deny ACEs gets. Is the second state still needed?
+
+> +int parse_sec_desc(const struct mnt_idmap *idmap, const struct path *path,
+
+The path already gives the idmap. smb_inherit_dacl(),
+smb_check_perm_dacl() and set_info_sec() take only the path and use
+mnt_idmap(path->mnt).
+
+> +	umode_t	cf_group_mode;	/* group bits without the POSIX ACL mask */
+
+Only parse_sec_desc() sets this and only parse_dacl() reads it. Could it
+be an argument instead? The comment is also wrong, because
+get_group_mode() does apply the mask.
 
 Thanks,
 Ian
