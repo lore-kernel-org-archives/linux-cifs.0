@@ -1,97 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455591;
-	b=04r8xXc474LwVieXJjFyGs3B+aWBX2ZVkJ4tdrUeQ0s+vS2zfT1EfzwZP7KGLQNy3W9c
-	 GrFp46rctzNEjZcaDUC0p407QDceHGRvGsn++ruvvuBQ2z9WgnB/7yznFkPddi8N641KC
-	 7jUgd/T5pT7uOu/k4NK7fIH39nZ7o6AjQWeRLzjOBMaG1wVR0dhYJPk7F0/YRCf7ceoBB
-	 iI/YFdqzx8t2DT9GGeRhw4KwTR8J3kbZ8J+efl9BN/ioQIciGrAsxBM37xx5h+f7wIrPy
-	 ntGlBzmW+oIt6+FcqfMuWK2zLu6Z1zltUvZZ6lU1DxZjxnCekk/2Xgr0TTJRuv/wpkA==
+	t=1798455909;
+	b=v+wxURNtmMs5ZWGw5rlKwqHagSvW3PKJj/qPYR6cWWQAj/bF6WitPtSiMZXsEUweXzCf
+	 dMoH0xcvJjzBoZNwoH8ShcXRaOgta6+DbXNtWSkXGFYzKD2IhljPYcPDVkZTPsE7/Mkhe
+	 AlOzXarjNzkPmMjPKl7SF1c9E8aDeesLF/ad29GBfaCtlV6Hlw8aV+qXMVvc8HC3PMHop
+	 YWaEiZu1/zEzvepZxkg3XIe/pTn5A5XKTw1LghkSdrK4xhxgEFBW+d+d9b1EnhKExPaSV
+	 L1pxITcFiFsl/4vqQkUlzgeUYSGFaayHT9Qieap5ffH14oVGnHsDkd/sqMPNUaz+YBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455591;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455909;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u6gS8uSqSfHv7xTrMH7vYYcIYTYfd8sfaRoycpa+3yI=;
-	b=w+Fb2yZjNzY+Udva/sLxU5NcUrDtMjviknegyS58YGORc4rPdJ3GyEscyhnNYGYeBuLc
-	 VIFNNWK3VabLwczUc43v7QrI7K6K4UA1KO+ZdtdAYqqALbx8eOytfR/Tnje3/1EjaH/WV
-	 q75G5XCDzx7+nbZZDoVAc+TCi1sVGZ53TtlIavWkE39Fa6TPN7/vuUVOH10WJiEhmalPJ
-	 ByIc3cxMn4kU8+S1ZaVzeEkkrxIYkvjX7EGtkTQtvNBiH5rWaAYvtB9TwK5r06LIOqQ/A
-	 kov5OiC3hMlo2vk+8nbPArIotl9fTzNH15rvsfF+FdegaO8eTEA0dQ6f4dTTFI6Xbpw==
+	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
+	b=Lq+eqFfDnJ/dp+qAl1RZ/bHy1vyxXgyUacyvhe1xuxF115rGY04F8uNxPsuP6kjnV0IU
+	 kkOz5FQ1YptjF9G9cfrHOKHvG4+Gffr5MRQIvnl1Jwn+OpP0iVf45ATvOn7ISLjjJ7I3d
+	 YSqbHXKAcj8RcaHrTELr9/knyZvY0TfZ3H9uFH00gHbWf1WEtBvDoTxHMyPO1iyD9hLKQ
+	 ACn8ob/eL/muVy1Z3z9X19jQNoDxdjYQi3ZlTSm7R4+bNBqw9Q55FlQyXJoSunEvWwXmB
+	 Ij7QeEUYPQGHyeTmYYLVvbZfjQzPUDjfOi6eU49GtjofyjY2HSuyE15JKdDwX5ytM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fxxYDFNE;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BF6606A31F
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 10:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1BF6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E7606A682;
+	Mon, 28 Dec 2026 11:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fxxYDFNE
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so422710a12.1
-        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:59:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798455590; x=1799060390; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u6gS8uSqSfHv7xTrMH7vYYcIYTYfd8sfaRoycpa+3yI=;
-        b=fxxYDFNER8M5QfSgIoj0Z7VtU0auu8F6QzQErf3yKSq8Q84z1rV54MOEXzgRjfaYL1
-         NRXrZOU4GGi46M0QUjFowwATz3JzWDQWuK9XlfbObzniWJLZWm/S8V9LASaTDn8GbO+t
-         NIbD7zS0k7dPKKzl2v4N7XpYRUzAwyO5mOljapor2d7GDv+H5RgZDzNaCKslmP+HE9Y/
-         03+wN96t6za5mJ/PVRMSwZA0iNh93NbIfcw7cVbb2Sy4MxFcHdKzvFUqy6wCf8tEqHgR
-         eKwEQq9xDiWu84PgMVEvnTRkYCGv/O+w0pdayZFyhY/OTDST0BLSr5xeDWUw6RhUZlzg
-         iCvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455590; x=1799060390;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u6gS8uSqSfHv7xTrMH7vYYcIYTYfd8sfaRoycpa+3yI=;
-        b=PPa8QHFaTQ5wcLnuYNR6G12LwplQzg+aNokdZEePUaOcOSIbE6VhGlburB6hJHgSFL
-         kUpq6ifHE+QgfYPEJVbuwhrYlYSQRJ8fOOqyCSvvCNeWZSQ7aGTSs7QybJD+KcGk6iM8
-         i7TjF+HnS8XCN8yqNkvseNKQnQb3GlsxDWhXXxJqFevVRjxPnah7kPNV9sa4YkwLlJQT
-         jRCSlK6I4y8Vt+BN4GSc3QmGmKEizRwJ0Q9cU/3B+pKXIijzl4ITHzmvMG69vlRdCPld
-         An9JU/KZmKXyYqFljkD2leGKGr6U9iv2cMNEIo+xTiqM/aA2XMGr8HQ45f1xqj2AUoVS
-         Z20A==
-X-Forwarded-Encrypted: i=1; AL+hErGNeNhvPOakvgjcZb5imz9LU06+5eXq6/A4M7Q/nC5cuYZTafzPewRsHaRiZhUojqN5jFaGY+AzGUzT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKidf0dPwks5azfxJyH0McyNeXcwhoh31IpIQ4I6WOB2CE0Peb
-	sM1JRfvxSmYtLoOfP+scJlKWSxSTJ8kmgWa5ZwkDovD3ZdTdlSqNj6pPVRBEq7VUYs8=
-X-Gm-Gg: AZFdTZfCRnxLiHJ33TJavJ8Blghw0YPfhDRerxSm+IxOb9qs1/vCGnVVVzHyAGb4Vhn
-	2LHSv/Ojk23KCEnVLhjG9GYicOm0t9ZkjbND0LscRQCDIORtpVlcFOY3PmFEYIYwRVbKJTdvUNa
-	44anuE+s6TGaQ6efmmXxH17BqapK1nzjmb2UI++kTookGMyx4xEalVz0hRRQzJ5WhwHi5Cbo+jP
-	ubQ/B2SKo1C1CLdV3tat3SOXeFzJ221GG3YszpnWrzSCmtLt8o05KEw/kXNkWnZ8UiibYsYF77b
-	6vRRQSkGQyMopsNcm9AnkF48imu45CCZsLY/HqKLruPwGwPdTf6GSCv9J8f+mfVLY8FmgoLIxgr
-	Qi+uDiWiGL2L001303Mkgr1BpXBBZ4BQdSc5TN8rkYv/IGpQ1GSh1ImDlSFcrckNzVvmIe/vt7u
-	wewnbhwai0fWMgzNQbRfOKFoLHF3MG0fQA5ZOQJwmH1x2VzRVL7LasqKtJfVMgMOc40KztUXksv
-	Nm4fI8Yxe1CqmW7LnOrOFVVpVd/TWhHL08bj1zCBrviLYlaQn+WOwic/qyLzJgx0Mxbi+isP+zu
-	WWjDGiYTgPrt69Uhv6wIItLnRdg5uWSVUNlzFazd6uHIZRmYJzlayWxCPEE4H9w7Mf9IUZ587kL
-	7gFXXDeuLQMp+3no46Js6dQ==
-X-Received: by 2002:a17:90b:274b:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3bbbb7c6b95mr17485763a91.49.1798455589832;
-        Mon, 28 Dec 2026 02:59:49 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm40476452a91.15.2026.12.28.02.59.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:59:49 -0800 (PST)
-From: Yonghun Shin <choam2426@78researchlab.com>
-To: Ian Bridges <icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D0D1F000D9;
+	Mon, 28 Dec 2026 11:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455909;
+	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
+	h=From:To:Cc:Subject:Date;
+	b=AaA0VH4Aj0t5n5bjhfCieVdjOF0GNbcwXNF3m+Q3vzRZBK0TfF5Up4Jws7VMpbzpP
+	 o8vzIyQPMO18c1UFyazNZ6yiuFcCxbb9adPQib/tPMCKThRyIFkGGU/qV3Wcha8Alh
+	 iiOJndpzhMpENTjNA+20A7YMyIdI4CdG8i/1wiqm4L3zR6oo1PQM4lVGjFUZzD1mDb
+	 iE8uM8sEeZJ4hSfPMEvjEmDC7OvlYhYsmfgXPQmXn0aV8L+m28jRF8QEDtosRmO1dY
+	 P7s0TmbLf709VB9iK/GxCDxZSushJ5l6hWzC232zARKTDcGkFcKQHzyetvB33kvq8y
+	 TFySj7FKbqy3Q==
+From: Namjae Jeon <linkinjeon@kernel.org>
+To: linux-cifs@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	OpenSec Intelligence <security@opensec.in>,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@samba.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org
-Subject: Re: [PATCH v2] ksmbd: bound the request buffers held per connection
-Date: Mon, 28 Dec 2026 19:59:37 +0900
-Message-ID: <20261228105937.482-1-choam2426@78researchlab.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261226025026.2696864-1-icb@fastmail.org>
-References: <20261226025026.2696864-1-icb@fastmail.org>
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	samba-technical@lists.samba.org,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH v3] smb: smbdirect: size send queues for RDMA I/O without MRs
+Date: Mon, 28 Dec 2026 20:05:03 +0900
+Message-Id: <20261228110503.266156-1-linkinjeon@kernel.org>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -103,99 +67,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 25, 2026 at 08:50:26PM -0600, Ian Bridges wrote:
-> The test results below are from ksmbd-for-next at 77633aa6d1cd, with
-> and without this patch.
+From: Stefan Metzmacher <metze@samba.org>
 
-Hi Ian,
+The send queue can fill up even when enough RDMA credits are
+available. Without MRs, one credit can cover more pages than fit
+in one WR.
 
-Thank you for testing v2 this carefully. None of the six behaviours
-is intended. I reran your cases on ksmbd-for-next be8a00e8dd1c (KVM
-guests, raw SMB2 client, 3 runs per case, with and without v2).
+Size the send queue and CQ for the larger of the RDMA core's
+reservation and the number of WRs needed for direct mappings.
+Round up per credit since descriptors cannot share WRs. Check
+that the QP has enough send WRs after rdma_create_qp().
 
-> Is it intended that the limit for buffers that are already held changes
-> with the connection state?
+Allow max_send_wr to reach the device limit since it already
+includes one WR for ib_drain_qp().
 
-No. Reproduced: with 200 waiting CHANGE_NOTIFY requests, the second
-SESSION_SETUP of the new login got no response within 15 s, and
-ECHOs on either session got none within 10 s (3 of 3). Without v2
-all of them succeeded. The limit should not depend on the connection
-state.
+Reported-by: OpenSec Intelligence <security@opensec.in>
+Link: https://patch.msgid.link/20261224223857.3216903-1-metze@samba.org
+Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Namjae Jeon <linkinjeon@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Ian Bridges <icb@fastmail.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+---
+v3:
+- Document how ib_create_qp_kernel() and rdma_rw_init_map_wrs()
+  determine the WR count for direct mappings.
+- Fill qp_attr.cap directly and add only the WRs that the RDMA core
+  does not reserve.
+- Check the total send WR count against max_cqe and max_qp_wr once,
+  even when max_rdma_ctxs is zero.
+- Check that the QP has enough send WRs after rdma_create_qp().
+- Drop the early return in smbdirect_rdma_rw_map_wrs().
 
-> Is it intended that the end of one session can now drop the WRITEs of
-> another one?
+v2 following the Sashiko review:
+- Describe the scatterlist path used by smbdirect_connection_rdma_xmit().
+- Keep the MR pool and credit granularity unchanged. Size the queues
+  for direct mappings per credit, including descriptor rounding.
 
-No. Reproduced: two of four 4 MiB WRITEs were stored and the
-connection was closed (3 of 3). Without v2, a 4 MiB WRITE sent on
-that connection after the other session ended makes the server close
-the connection with the same "PDU length ... exceeded" message (3 of
-3), because the PDU size check follows the connection state. v2
-widens that from WRITEs sent after the end to WRITEs not yet read.
+ fs/smb/smbdirect/connection.c | 145 +++++++++++-----------------------
+ 1 file changed, 47 insertions(+), 98 deletions(-)
 
-> How should the flush and the acknowledgment get through when the
-> requests at the limit are waiting for them?
+diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
+index 0b5278e011cf..d8c1fbc94c22 100644
+--- a/fs/smb/smbdirect/connection.c
++++ b/fs/smb/smbdirect/connection.c
+@@ -237,116 +237,68 @@ void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc)
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ }
+ 
+-static u32 smbdirect_rdma_rw_send_wrs(struct ib_device *dev,
+-				      const struct ib_qp_init_attr *attr)
++/*
++ * Use the SGE limits from ib_create_qp_kernel() to bound the number
++ * of WRs that rdma_rw_init_map_wrs() can build for each credit.
++ */
++static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
++				     const struct ib_qp_cap *cap)
+ {
+-	/*
+-	 * This could be split out of rdma_rw_init_qp()
+-	 * and be a helper function next to rdma_rw_mr_factor()
+-	 *
+-	 * We can't check unlikely(rdma_rw_force_mr) here,
+-	 * but that is most likely 0 anyway.
+-	 */
+-	u32 factor;
++	u32 max_sge = cap->max_send_sge;
++	u32 wrs_per_credit;
+ 
+-	WARN_ON_ONCE(attr->port_num == 0);
++	/* Ignore max_sge_rd on iWARP since READs always use MRs. */
++	if (!rdma_protocol_iwarp(sc->ib.dev, sc->rdma.cm_id->port_num))
++		max_sge = min_not_zero(max_sge, sc->ib.dev->attrs.max_sge_rd);
+ 
+-	/*
+-	 * Each context needs at least one RDMA READ or WRITE WR.
+-	 *
+-	 * For some hardware we might need more, eventually we should ask the
+-	 * HCA driver for a multiplier here.
+-	 */
+-	factor = 1;
+-
+-	/*
+-	 * If the device needs MRs to perform RDMA READ or WRITE operations,
+-	 * we'll need two additional MRs for the registrations and the
+-	 * invalidation.
+-	 */
+-	if (rdma_protocol_iwarp(dev, attr->port_num) || dev->attrs.max_sgl_rd)
+-		factor += 2;	/* inv + reg */
+-
+-	return factor * attr->cap.max_rdma_ctxs;
++	/* Round up per credit since descriptors cannot share WRs. */
++	wrs_per_credit = DIV_ROUND_UP(sc->rw_io.credits.num_pages, max_sge);
++	return wrs_per_credit * cap->max_rdma_ctxs;
+ }
+ 
+ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ {
+ 	const struct smbdirect_socket_parameters *sp = &sc->parameters;
+-	struct ib_qp_init_attr qp_attr;
+-	struct ib_qp_cap qp_cap;
++	struct ib_qp_init_attr qp_attr = {};
++	u32 core_send_wr;
+ 	u32 rdma_send_wr;
+ 	u32 max_send_wr;
+ 	int ret;
+ 
+ 	/*
+-	 * Note that {rdma,ib}_create_qp() will call
+-	 * rdma_rw_init_qp() if max_rdma_ctxs is not 0.
+-	 * It will adjust max_send_wr to the required
+-	 * number of additional WRs for the RDMA RW operations.
+-	 * It will cap max_send_wr to the device limit.
+-	 *
+-	 * We use allocate sp->responder_resources * 2 MRs
+-	 * and each MR needs WRs for REG and INV, so
+-	 * we use '* 4'.
+-	 *
+-	 * +1 for ib_drain_qp()
+-	 */
+-	memset(&qp_cap, 0, sizeof(qp_cap));
+-	qp_cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
+-	qp_cap.max_recv_wr = sp->recv_credit_max + 1;
+-	qp_cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
+-	qp_cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
+-	qp_cap.max_inline_data = 0;
+-	qp_cap.max_rdma_ctxs = sc->rw_io.credits.max;
+-
+-	/*
+-	 * Find out the number of max_send_wr
+-	 * after rdma_rw_init_qp() adjusted it.
+-	 *
+-	 * We only do it on a temporary variable,
+-	 * as rdma_create_qp() will trigger
+-	 * rdma_rw_init_qp() again.
++	 * Reserve one SEND WR per credit, REG and INV for each of the two
++	 * MRs per responder resource, and one WR for ib_drain_qp().
+ 	 */
+-	memset(&qp_attr, 0, sizeof(qp_attr));
+-	qp_attr.cap = qp_cap;
++	qp_attr.cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
++	qp_attr.cap.max_recv_wr = sp->recv_credit_max + 1;
++	qp_attr.cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
++	qp_attr.cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
++	qp_attr.cap.max_rdma_ctxs = sc->rw_io.credits.max;
+ 	qp_attr.port_num = sc->rdma.cm_id->port_num;
+-	rdma_send_wr = smbdirect_rdma_rw_send_wrs(sc->ib.dev, &qp_attr);
+-	max_send_wr = qp_cap.max_send_wr + rdma_send_wr;
+ 
+-	if (qp_cap.max_send_wr > sc->ib.dev->attrs.max_cqe ||
+-	    qp_cap.max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
+-		pr_err("Possible CQE overrun: max_send_wr %d\n",
+-		       qp_cap.max_send_wr);
+-		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+-		       IB_DEVICE_NAME_MAX,
+-		       sc->ib.dev->name,
+-		       sc->ib.dev->attrs.max_cqe,
+-		       sc->ib.dev->attrs.max_qp_wr);
+-		pr_err("consider lowering send_credit_target = %d\n",
+-		       sp->send_credit_target);
+-		return -EINVAL;
+-	}
++	core_send_wr = rdma_rw_max_send_wr(sc->ib.dev, qp_attr.port_num,
++					   qp_attr.cap.max_rdma_ctxs, qp_attr.create_flags);
++	rdma_send_wr = max(core_send_wr, smbdirect_rdma_rw_map_wrs(sc, &qp_attr.cap));
++	max_send_wr = qp_attr.cap.max_send_wr + rdma_send_wr;
+ 
+-	if (qp_cap.max_rdma_ctxs &&
+-	    (max_send_wr >= sc->ib.dev->attrs.max_cqe ||
+-	     max_send_wr >= sc->ib.dev->attrs.max_qp_wr)) {
+-		pr_err("Possible CQE overrun: rdma_send_wr %d + max_send_wr %d = %d\n",
+-		       rdma_send_wr, qp_cap.max_send_wr, max_send_wr);
++	if (max_send_wr > sc->ib.dev->attrs.max_cqe ||
++	    max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
++		pr_err("Possible CQE overrun: rdma_send_wr %u + max_send_wr %u = %u\n",
++		       rdma_send_wr, qp_attr.cap.max_send_wr, max_send_wr);
+ 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+ 		       sc->ib.dev->attrs.max_cqe,
+ 		       sc->ib.dev->attrs.max_qp_wr);
+-		pr_err("consider lowering send_credit_target = %d, max_rdma_ctxs = %d\n",
+-		       sp->send_credit_target, qp_cap.max_rdma_ctxs);
++		pr_err("consider lowering send_credit_target = %u, max_rdma_ctxs = %u\n",
++		       sp->send_credit_target, qp_attr.cap.max_rdma_ctxs);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (qp_cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
+-	    qp_cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
++	if (qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
++	    qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
+ 		pr_err("Possible CQE overrun: max_recv_wr %d\n",
+-		       qp_cap.max_recv_wr);
++		       qp_attr.cap.max_recv_wr);
+ 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+@@ -357,8 +309,8 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (qp_cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
+-	    qp_cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
++	if (qp_attr.cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
++	    qp_attr.cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
+ 		pr_err("device %.*s max_send_sge/max_recv_sge = %u/%u too small\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+@@ -386,7 +338,7 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 	}
+ 
+ 	sc->ib.recv_cq = ib_alloc_cq_any(sc->ib.dev, sc,
+-					 qp_cap.max_recv_wr,
++					 qp_attr.cap.max_recv_wr,
+ 					 sc->ib.poll_ctx);
+ 	if (IS_ERR(sc->ib.recv_cq)) {
+ 		pr_err("Can't create RDMA recv CQ: %1pe\n", sc->ib.recv_cq);
+@@ -395,23 +347,14 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		goto err;
+ 	}
+ 
+-	/*
+-	 * We reset completely here!
+-	 * As the above use was just temporary
+-	 * to calc max_send_wr and rdma_send_wr.
+-	 *
+-	 * rdma_create_qp() will trigger rdma_rw_init_qp()
+-	 * again if max_rdma_ctxs is not 0.
+-	 */
+-	memset(&qp_attr, 0, sizeof(qp_attr));
++	/* rdma_rw_init_qp() adds core_send_wr during QP creation. */
++	qp_attr.cap.max_send_wr += rdma_send_wr - core_send_wr;
+ 	qp_attr.event_handler = smbdirect_connection_qp_event_handler;
+ 	qp_attr.qp_context = sc;
+-	qp_attr.cap = qp_cap;
+ 	qp_attr.sq_sig_type = IB_SIGNAL_REQ_WR;
+ 	qp_attr.qp_type = IB_QPT_RC;
+ 	qp_attr.send_cq = sc->ib.send_cq;
+ 	qp_attr.recv_cq = sc->ib.recv_cq;
+-	qp_attr.port_num = ~0;
+ 
+ 	ret = rdma_create_qp(sc->rdma.cm_id, sc->ib.pd, &qp_attr);
+ 	if (ret) {
+@@ -420,6 +363,12 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		goto err;
+ 	}
+ 	sc->ib.qp = sc->rdma.cm_id->qp;
++	if (qp_attr.cap.max_send_wr < max_send_wr) {
++		pr_err("QP has room for %u send WRs, need %u\n",
++		       qp_attr.cap.max_send_wr, max_send_wr);
++		ret = -EINVAL;
++		goto err;
++	}
+ 
+ 	return 0;
+ err:
+-- 
+2.25.1
 
-With v2 they cannot. Reproduced with 4 MiB WRITEs over SMB 2.1 (the
-maximum write size in my setup): the flush was done after about
-35 s, the acknowledgment failed with STATUS_INVALID_OPLOCK_PROTOCOL
-and the first 8 KiB held the old data (3 of 3). I do not see how
-they can get through while the connection is not read.
-
-> Is the full ksmbd_conn_alive() check needed inside the condition?
-
-No. From reading the code, you are right; the condition must only
-use checks that cannot sleep. I did not get a warning on a related
-path (connections that only negotiated, older than 45 s) and did not
-try multichannel.
-
-> Does a finished request have to count while it waits to send its
-> response?
-
-Reproduced: two of nine WRITEs were stored and the connection was
-reset after about 5 s (3 of 3); without v2 all 15 requests
-succeeded. A finished request should not have to count, but with the
-reads stopped its buffer would then have to be freed before the
-send, not only uncharged.
-
-> Can this happen, or is there something that prevents it?
-
-I did not test SMB Direct. From the code I agree that it can happen:
-segments that are not read keep their receive buffers, and the send
-path can wait for credits with srv_mutex held.
-
-I had a v3 draft that counts waiting CHANGE_NOTIFY and LOCK requests
-against a separate limit. It passes the first case as tested, but
-the second, third and fifth still fail with it (3 of 3 each), and
-the fourth and sixth are unchanged. The third and the sixth come
-from the approach itself: a held request may wait for a later
-message on the same connection, and on SMB Direct the server can
-only keep sending while it keeps reading, because reading is what
-reposts its receive buffers. So I do not think that stopping the
-reads of a connection can be made to work, and I will not send v3 in
-that form.
-
-A direction that does not stop reading, which I have not written or
-tested yet:
-
-- Run the checks that the worker runs today (that the length in the
-  transport header matches the SMB2 message, the credit charge and
-  the sequence window) in the receive loop, before the request is
-  queued, and read only the SMB2 header before allocating the full
-  buffer. The requests in my tests for v2 that ran the server out
-  of memory all carried more data than their SMB2 messages describe
-  (the compressed ones after decompression). I do not know yet how
-  to handle compounds, whose later headers sit behind the earlier
-  bodies, and encrypted requests, which can only be checked after
-  decryption.
-- Keep a strict limit only for connections that have not
-  authenticated yet, where no request waits for a later message.
-
-With that, a connection could still hold 64 KiB per credit (512 MiB
-with the default smb2 max credits), and it adds no limit across
-connections.
-
-Namjae, Tom: would that direction be acceptable, or would you prefer
-another one?
-
-Thanks,
-Yonghun
