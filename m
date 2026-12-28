@@ -1,126 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425148;
-	b=xQmARpcPJP4vhGk0/ZcazL+GvujLtOKVhMVHS/C5ExdggTsqdzdwgi3wLRMMIde+TLG5
-	 mUAbUEGkY9PCeG97IbvCisIHoBHgPkGte8Ms6cl99FL26TWclbBH2f7JzxGQcxKX5B0Vx
-	 l2SZs2JHdcu1VuCgqcfezJO/JAaolqZXESjxdhh6nrMD6lE/MHlT4tfBod8C9wlk3NxCe
-	 rpSpIcF7iAMAM3zt7LGs70ng+UPFGdXLhm7tDqwbjKcqULWvvsABCPAnQL7Iux0Lw/bct
-	 lrbwJZMyLZpRdVQwKmtO7clvTT1oRTqwjI82C+kMj6Mn6VcmztI6t5NSb1EjtX2QtWw==
+	t=1798437993;
+	b=nCoHKNzBHCm7I1gnUrXkR2JKSZhPlCa0xkKbuIj7ni2U64/YpnMqNhlDFDBRu03cKSqP
+	 R9iW7JwXUwzXFE9kwOE+u/LaAocRRnQmVNopwwFk6rlDi2CKFOd7L8fAqL/g0EOqyKqwd
+	 E342n/Yo+q1U/4NIPdhkduS7JiYVQx/CPCP8A8nizC1gN0XH404jubMuJ0g/QrloR1K80
+	 v/bpyPOzIT9eEcGaBHJMoQh9xdCOG/6v1/3/EnWjmvDy1yiEd6rjlyayTMr++ndR0W70P
+	 HkGiz8z6Iocdh0j/zw8d4H0rHg11xq4TUXeA58MIf9/L3Fc0hdD4uDDXoic/qqxRlbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425148;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=GXW86zMrlAOuCJWOQvBoMNxThhyJlDjRL+Ijky+9A6A=;
-	b=lDYLgUgUmWXrtaA+dF8nBAGrJSRbM0gf3djy2VqIdSHAN8ACAdmMqXd6g0dR0n4Vvi+u
-	 2zhTtlyw0eGAYYlNSVJI1WMIWN/cbgfAW80plcWKdRHr5uOUmQ5MCw/aeZIuwlC3gRSnp
-	 Jyj5/d3WhmmRYCsednnlTD2Mx+ctbV5T2TDA+4KN4FUADoFPTgssmqbalzvFTw/noPlj8
-	 Q6wgneFKpDJEw150bYVZ2amKlkz3Rf8452NsA3+YK8AjoMtoPA66YgwuQBX6bNSBjTYV+
-	 XW7iOq5TznWSN6yoWWfkk0lESD1sBsc4uSTGYJtViv0M90ClsuvU3YOy0gMb+3cSdOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+	b=bGIzu4zPpm/JMgotCKHrg4XG0DRN1z4l7kwXRwB49AaXPI27cmOqMsb86m4sWq/UoTQ/
+	 +zPh0xvNx5XVYuKMeDSY5U7XhT97xooOLvgkyoyDYhHv6Y3PXC3tFwJ5+eaM6LySZSMky
+	 BoZ1UBshokvGOz3fDTeidDhrCnOem+qspbgQLgib9UK6cdjFqGRrPBSBWt92TWs4fZTAy
+	 NGXesQ+PrL8oyDOV8lOljK4+Ws//RCgfuy6d4GjpEWP6Vf54yl1FKnBtD12ChhUft9Dd/
+	 eiZpHpSrF/xXrsSvxYzQDw5hbftSX8pDbgfC0lHfbbc22PH9yiR0KFntDjQ2GRtTJyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=q2QgmTYd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E7kph4tL;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPRUnzWc;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565D8606A683
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 02:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565D8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFE3606A31F
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 06:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCFE3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=q2QgmTYd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=E7kph4tL
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id A10597A02C9
-	for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 21:32:27 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Sun, 27 Dec 2026 21:32:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798425146; x=
-	1798511546; bh=GXW86zMrlAOuCJWOQvBoMNxThhyJlDjRL+Ijky+9A6A=; b=q
-	2QgmTYdpgeVrJAxD5xEvz86+qfmyVfqoxyjMtD3tVXllPm32r/nzVfkGWJv2II5C
-	V7A+atlh9s6268PwZgYP1tyUOZiQNgKJPse+VeEk+TpE3tKyVnT6NokdBEvC0PSJ
-	n8Wta8+aWF3jGtzrAsT8CEa9B0/rsFMZbHY+d2753u0wGWxPIu0QOftO0iw1RKwN
-	j+isiKQ2d7EDHT8hI0Z3GtCo2exdw4JhcVXnfUTPPZNRXc8Sdock/YVl2e9PL54q
-	z7PTm1E5NzuDrAjz5a9rTN2bZdkV/clicihQfubssl48qffgWH/hJyMGgANdfyMw
-	Dz5L6Q9zvWB2K0yv8QOJA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798425146; x=1798511546; bh=G
-	XW86zMrlAOuCJWOQvBoMNxThhyJlDjRL+Ijky+9A6A=; b=E7kph4tLOuYQUulRp
-	v2OYJBMRtj/ltYLk2zgjNQSxwNP8izUZHfVI55TGxgRqzCa2riSekdUsN6654IIz
-	+Fez20+e7VoVNOwbEVewkPceYgZrYCAUxa5rJhdHG3fUkx6tipbNt7QE6fY3n0Ys
-	SE22WDw9yshAoLdjdqaPfbhJqvT6zqr3bawQBxadNDn+VnyoFKRDwtNs+ZoPgj0/
-	XvX2J0uQIVxLwXTukaLYBecHTIgqtvB1K4MEES4byptKjY8+CLnG/b02AndLzOIV
-	nQyEd4N77JvXgT5osv0TSmS/dCSMI0ZSstkbcRN2hjRlJ+8Gm4QzlCq9uX2oy4A3
-	FDnrA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798425146; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:T6YHaTyCZGTEiSf4L5lNYxhd9KScWklTFsB7PvxFaO/3F0R
-	3G81rCT+k3DuD7ZKNYPdcmJkf4Px3O6Tb7xAQOp0JLsWSHKJQFXmJniJrpKnDPAS
-	mxI/KNUhobxkWxGRJMn6G3eDCg6wrqn5TathgzlH75gF9GM0Yo2+2I+SN8RQVnR2
-	JcwHsq0j9s1BErGOituttpqUCTmul5/feQO6kCtp4zxhMbdnx9xRon57eSb3V9Lq
-	gqvTAlcERm0BKJ7N7nb0BOJ3xOXa5G/tJ3WUhiVknIj4F790ueLslxUcXQvdEyha
-	3arHnK2JqoTCNma/lGm2daThKbonlxFjS6LEqRA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kH9U/0nXn9U1SRKvMUO2ZY4NRoMHZFaNvRhYRbTxPPs=:GXW86zMrlAOuCJWOQvBoMNxThhyJlDjRL+Ijky+9A6A=;
-X-ME-Sender: <xms:Osoxa-p9OvisaJIKIZYXev5IG5nt6EIUPhJpdoy-sTRWx16Ijty5sA>
-    <xme:Osoxa2r2qLJpQcMjPz23qGYlHtOMDH9UiVLIhAXVn90-e1ZsfoWsA5hOcfAAbg3Tj
-    5nVDcI8r3byW7TwYP_dA6ykxGxqgon0jAeLtSCzda5d4ac9TLBjLppP>
-X-ME-Received: <xmr:Osoxa521Sh3g2BlGFokLDCMRTuE0RkQeusM213SbmnTlS3VVgQb3SbJ5F8I3mWUY>
-X-ME-Proxy-Cause: dmFkZTEZDZ13Ldx8aSToARiEDWhHiBtvwvPxiz9FIEZ7FJIJAqyPJmS9Zsk8XS490j11Gn
-    tSPh7espLQ6V2U3TnJirKFrTMsn4p7WHF8Tyir2QiyOzzLjdluzVOZcwKmotHa1jvF15B6
-    hpTSZ2TaBDm3pP59H2bggDncL27rjdHYyELrMNoI+dXrg8S0mjzJh/Q0iDQ0fKC5vtVLvd
-    ZlvQ4Wnzk3RQOt/TW/F1ruTSgTxrWF91Tpcb2VReLqMMgvFxWdsgtAsu8lVJISYt2yGaSs
-    b4jdBlvtPJirDuv+kRBRSM+LlVVMYROwdvM1b/KJ9mVl/jApOQLSp9cVjFh69w3bpqxXmt
-    f1OOcNi/lJcb6kHUeAoIeVFN4+aBItqH/tgtFqhu5NPYHwPaFNHSk6ZnTbhgBkcz75tin6
-    9I1GvMUIxMUKBprC+JU86rdF6RcaDIVFTAs63TAb3GSBzWbqUJCHXDwuqgl3W1yZLJ8d9M
-    uOa3bJOmyScUaWRt9Stydn0MdgSl2fHke5/wB2shMJmcZKsjQ9HcUfwhOrNopU0WpmTsbN
-    HcNsqF3W3pVLxmYSWoRIdnBbqn9scTDaH57I6L7BCF6qPQExEFs8HYmpb4MH4UIQn47nek
-    A1ZGgGhMUQGb4ZTCirAOPYMYlQikhOJ9J5ST2K96n7HFfoyCOtVdJuZTRJYA
-X-ME-Proxy: <xmx:Osoxa8FfbgsEn0q8KRF6UonhFvH3aJuqrD28siV6kbxZxWQBd7X_VA>
-    <xmx:Osoxa8F7tS5-tvu8D2DsqchiwZlHMp53ycM_vkC9_zgwG0jHkfkJ0A>
-    <xmx:Osoxa373FJdAxzwEKIUT4SmuO5hd-1HI2A0KpGanu-m0J6v64TUfwQ>
-    <xmx:Osoxa5xpjh3-hEf8IXbAjgTi8ZbHLOdxb2SjOBfhJOYk08_wMiI3QQ>
-    <xmx:Osoxa3PjG7pzZfK53yLqyeWbBirIJfuqOkQ-tkGZilt81F4TW59XVD5E>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 27 Dec 2026 21:32:25 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	senozhatsky@chromium.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPRUnzWc
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9264e81898bso56997456d6.3
+        for <linux-cifs@vger.kernel.org>; Sun, 27 Dec 2026 22:06:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798437992; x=1799042792; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+        b=UPRUnzWc/CKJqBqA66LxpWrsqaBFrDCYXfVgU0W7vgS25R6sl9Ethlv8B7oobbJr47
+         3LIDiidvdwgkDkCxWlGpzdeY46fLQ35zCBySqeFPqavHqrlK4GKVFL+Cvkl2FRdyk3Vx
+         z5POqEPvK9x5HLTKwPUhLDyHwcQIDqVP7/2yRdySljVAu879FU9fufd3vwSWRbs9rU8P
+         luCdYJW5jyo3GokFF9fWHg7+d141pQAzUXk0YQtDRYVWH+pt7ZmJpkStmbBlSJ7JNVs8
+         wmUIiMor1nK53paQm03RNBGU0s+2WsIPcHhaaN+65lL2Lr0gJ1pj45dpFVuGr2D+OChO
+         kVkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798437992; x=1799042792;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+        b=UWWaVZwBlyaqfTcnYHac3x053wFr93yBbLyAWewxIU2P9F35dcZraSWu9yHaZtavjY
+         tczs1b2eUseGEVElVxqfFHrOxN3+57CO8zTo5vimRk+QevWA0ct9HWHQIApZ/B+RNmew
+         Js+fwYkL8jI1EYoWwNMhH5Pyo/L1uLT0lH6Q0HSkN2SY1jUxnbIJHMGQzQ8qZNonyfIm
+         FvABjWLqUYYSZAyalOl3paY81q+M1VBgQ+XadL3+xey6QkjZ1w4Ee58H39GpdD+Dz7PS
+         HYyQZgTX5Wf1jYcs/V62c2SAgo0hgSA4tCRZ5afhQgGvy3D8O4LeI+ut4H4gXpcvi4jG
+         oqDA==
+X-Forwarded-Encrypted: i=1; AL+hErGGtHYv4GRlnaUeoNYjCTavT7N/LRbmHsnnO5f6+9KyCgIWudAacBA/x/B5QDpljRHs/K2OPIeJH5UA@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1BgDCFcr3+D1gtuC/G2zLDitHqT/EY08QulpCSdSPfutFkmhF
+	AZQ+MtHSzb+b0ppRd6BvM4JPdlxw2kAbeW1pBGO4APIQbb4EBfoOPZlG
+X-Gm-Gg: AZFdTZcjO2bvh2bGYHrN2H0hLqi9i8n1szh2NvBd6Gj38JADHKy7vhoIPbtGjPN51wF
+	tHehx2R0e1U3/fxH9Izo6Xgqlo9gmvkyGmF0ODMV3a07+OLeDvHLe/O7DD8xYJ+omKDrGvDMyJa
+	G59splWCuv7hJ4kJkPigh7NEKJPqKW8ICDD+iJg2l8t5sVCHRdhPAMVmyYNFAlCrEU0GHsnDyCS
+	MOdS/hlzK+ql3DqDAnu2wsISH0MHRg0OgZQoYPNAKQQVxp4NAYc9rVI86ORExmDmKMUa4CIZxMG
+	Iqb2J1VqfB8a0DgeqcoD8bKKM/Xp5a8fpOuAQzfMt4upGa5DD5mR47ahh1WAqtVIts9c/IJuwlA
+	r3SwkTge5qK307CBcuhb/LrGNIfrUEBsAv4VSnUX+L2FsKpzRIWlDED1VovCw6PU63a0QuPt5DD
+	L09OfrGy2Z/7p7tlgXgLyoaHTxcX5fzApgAf9AIvuToG4IS4OKl7xBgtz+qdBOKSyhO9FIKZfLs
+	CfSv6vM/19A5FIC+2fdrIsxijGXM2Kwbb9FLv08YJ8efmaFYP30XU7MdzXUK2ypUAeyi6GDM0FU
+	oQ4wBAAIcc92GHQvb6tiPHpc72QcreQznqERGDsbp0Rke8FxWY3pP6TMlopE5/hQ3zHr394xFQt
+	0JOjbqYWLoZB/dH9HtI2xMv+p
+X-Received: by 2002:a05:6214:ccd:b0:924:9647:4894 with SMTP id 6a1803df08f44-9249fba1b77mr357066506d6.2.1798437991686;
+        Sun, 27 Dec 2026 22:06:31 -0800 (PST)
+Received: from WaitPleaseWait.home.arpa ([204.111.33.226])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm89463336d6.7.2026.12.27.22.06.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 22:06:31 -0800 (PST)
+From: Nicholas Gould <ng.contact.secure@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
 	tom@talpey.com,
 	chenxiaosong@chenxiaosong.com,
 	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group permissions
-Date: Sun, 27 Dec 2026 20:31:38 -0600
-Message-ID: <20261228023138.1668395-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
-References: <20261227110742.78810-1-mike.michalo@gmail.com> <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
+	Nicholas Gould <ng.contact.secure@gmail.com>,
+	Your Name <your.email@example.com>
+Subject: [PATCH] ksmbd: always initialize struct msghdr completely
+Date: Mon, 28 Dec 2026 01:01:30 -0500
+Message-ID: <20261228060130.211528-1-ng.contact.secure@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -132,48 +102,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Note that I have not tested any of the changes I suggest below.
+ksmbd_tcp_readv() initializes only msg_control and msg_controllen of its
+on-stack struct msghdr and hands it to kernel_recvmsg(). tcp_recvmsg()
+then reads msg->msg_get_inq, which was never initialized, so KMSAN reports
+an uninit-value in tcp_recvmsg. The ksmbd receive loop runs for every
+incoming SMB request, so the report fires on essentially every connection:
 
-On Sun, 27 Dec 2026 13:33:14 +0200, Michail Andreas Michalopoulos wrote:
-> I think this is minor. The old code already set the new ACL with
-> set_posix_acl(), without these hooks, and nfsd does the same. The EVM
-> checksum does not go stale either, as it does not cover POSIX ACLs.
+  BUG: KMSAN: uninit-value in tcp_recvmsg net/ipv4/tcp.c:2968
+   tcp_recvmsg net/ipv4/tcp.c:2968
+   inet6_recvmsg net/ipv6/af_inet6.c:652
+   sock_recvmsg_nosec net/socket.c:1152 [inline]
+   sock_recvmsg net/socket.c:1174
+   kernel_recvmsg net/socket.c:1199
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:424 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
+   ksmbd_conn_handler_loop fs/smb/server/connection.c
+   kthread kernel/kthread.c:436
 
-I believe it can go stale, because it covers i_mode. The first
-notify_change() in set_info_sec() updates the checksum for a mode without
-the old mask. set_posix_acl() then changes the group bits to the mask of
-the new ACL without the hooks, so the checksum no longer matches. The
-second notify_change(), in replace_posix_acls(), then fails with -EPERM.
+  Local variable ksmbd_msg created at:
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:404 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
 
-I tested this with an EVM HMAC key on a 0770 file that has a
-security.capability xattr, "group::r-x" and "mask::rwx". The DACL allows
-another user Read and Execute and then the owner Full, without an owner
-SID. SET_INFO returns STATUS_ACCESS_DENIED, but the new ACL stays on the
-file. After that even root cannot chmod the file. Without the patches the
-request works and the checksum stays valid.
+struct msghdr has gained several fields that in-kernel callers must zero;
+initialize the whole structure, as commit 78fbb92af27d ("nbd: always
+initialize struct msghdr completely") did for the nbd driver.
 
-Some cases failed like this without the patches too. One is the same file
-with the two ACEs in the other order, as this changes the bits of the
-owner. Another is a 0740 file without an ACL, when EVM has no cached
-result for it. I have not tested IMA or immutable signatures.
+Fixes: f94fd25cb0aa ("tcp: pass back data left in socket after receive")
+Signed-off-by: Your Name <your.email@example.com>
+Cc: stable@vger.kernel.org
+---
+ fs/smb/server/transport_tcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> On 2/2, Sashiko is right that there is a small race. For a SID with only
-> deny ACEs, the current mode is read before set_info_sec() takes the inode
-> lock, so a chmod at the same time can be lost. I can fix that in a v6, or
-> in a patch on top.
-
-It is not so small when an NFS client holds a delegation, and it does not
-need a deny ACE. After the wait, set_info_sec() tries again with the mode
-from before it. I tested this with a local process that held the
-delegation in place of an NFS client, a 0644 file without a POSIX ACL, and
-a DACL that only allows the owner Full. A chmod to 0600 that waited at the
-same time returned success, and the file ended up with 0644 in 20 of 20
-rounds. Without the patches I only saw this on files with a POSIX ACL.
-
-Should set_info_sec() read the mode and map the DACL after it takes the
-inode lock, each time it tries? That should fix both cases.
-parse_sec_desc() takes the inode lock too, so its locking would have to
-change.
-
-Thanks,
-Ian
+diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
+--- a/fs/smb/server/transport_tcp.c
++++ b/fs/smb/server/transport_tcp.c
+@@ -413,7 +413,7 @@ static int ksmbd_tcp_readv(struct tcp_transport *t, struct kvec *iov_orig,
+ 	int length = 0;
+ 	int total_read;
+ 	unsigned int segs;
+-	struct msghdr ksmbd_msg;
++	struct msghdr ksmbd_msg = {};
+ 	struct kvec *iov;
+ 	struct ksmbd_conn *conn = KSMBD_TRANS(t)->conn;
+ 
+--
+2.43.0
