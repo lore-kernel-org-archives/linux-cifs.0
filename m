@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459637;
-	b=2V1DaVtq7hN2I9AbJpKjrKmz32gGL7+7BrFmy2gxt2RlnRe1wrgEk8Dx3oqJVcqaJpLh
-	 YznSI/vgL4RJoWjoOLQ194hFtPVmChe6CCSA5qdmwDxPda2dfGDhxZLbRPaqI7uWEQGFD
-	 eZ5Z5c+Af8tBpkOk+YlOsuLIvf1mv4AfAyQqh92jl1kz9vPyx9O7Kcqj+frTOXFMwJnwA
-	 J1fp7qQ9A2JrjYK30HRaP43QFVC8eHzTtF27VyXh9ibjs77fV+Kq+2G4M2+xO34kfc2Xm
-	 tCKZY2gaMz+/sbYPW9RAuODca6iHkiRHHECP46iaa+6C6jjoiJyeOU4gaqRmTEBtZoA==
+	t=1798460174;
+	b=HJOvzDn+THPLJUFUFXJzsYYBR75s7oKDrHH9dTMsrqIHWdMCNRN7VHnP93X6sM8jNmzI
+	 iOkpsO3TeANI+FvNZ+ID7+Wej4/WkUuStYyAJLNrsObweqIvlwuuNRIvTgBQTYtPloBK1
+	 M5iBCZDkuh6dEpzjXHhnMZKjo0dAMRTmlNM8293wVtCTDsk5ricBPj2JQG8Crvkqq042F
+	 iGuBaa8Kd6sHKCPcpyKh7SD3Y6Qzr3Nlg02fVZi1JNRGlQJ8TnzPmm1sUQuetluMEuNR5
+	 X7jqZEmGo5ZYPv+zn6CiqW00e+/gIuGjmmGg40WP8tCIKY5qeFafQNFbrRONDizOGKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460174;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nqNB0fAN51DjA2mePMQAmoGE/gB1QAac3G4l5z9nCI0=;
-	b=Mbgb0gPFTkwMKsF55yYUpe6VW5uvAIWPslWXe5GkpJtEcS/uEJDv0MsyNpYfCc0+qRts
-	 SFz+rnUZp6ZIoEWbIf6thXNTqWMy6WXChVeMZSSwchHhdEFZ//cv7oDC9/bnra0biUCww
-	 8CpOsH8CEkp9ZaTETfx5FirE4X2/j8MN9583Eal03RqpYumJ90oVxaIlehCsc10591jbC
-	 OGqTnCJQ/bEMIiW3uF0EE2c6uLgNdmYdS0kqAUMMStzmT2bQhHxPRNDczrgdkIlHIU+XI
-	 IQiIt0yOgjHDgU/tRDj3P4BiutNulV/k5s2Nspib3MLma6ZDhOKZ6sGWVUK9hDa+AvA==
+	bh=fOfOAyViBMtxdk0IMm1geqwYVk29xzVg/61v/nQz6EY=;
+	b=bI0KpRoF1G8a7h/Jyo4kVV8AuswBiw/NRp3t4K35Qh2p5YVFO6EliQezdrRiWwHFzynV
+	 /RXAY3Sb+SCK8OUbEdkDccBgyGjCcJzVgF4j0xnSPF9q2bfab9a43md+OJ7b58U44zR3v
+	 ZfvVLsVcp9O0R5lCoipY+CeAIiTJ+KtXB7nqSfVx++E6mTVR6KdAiVS0s8ADxpIt3ut7n
+	 7kmKWpFjUvykKDP+Wnjk2UmM6w+8ulDgo8Up4t4qvP96ds0UrGdnSGFQpPsL6vpZWFFAM
+	 KAj3B+YIs5qxL2w6roAwSjscjPp4wTv5qgtpkCkblTPzqpuSdCj+NKUNTF1hM5KLDTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAHOof2S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSZA4dyn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73053606A31F
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 12:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B07606A682
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 12:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAHOof2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E0E1F000DA
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 12:07:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSZA4dyn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1861A1F000E4
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 12:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798459637;
-	bh=nqNB0fAN51DjA2mePMQAmoGE/gB1QAac3G4l5z9nCI0=;
+	s=k20260515; t=1798460174;
+	bh=fOfOAyViBMtxdk0IMm1geqwYVk29xzVg/61v/nQz6EY=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PAHOof2SZ13IBLbjLRsg02U8DvXfB9cXpQeRtGgiTGaNYLp0wzB0dWSL+eGqTbZfP
-	 9susqB+r2DpTFtOQWtoVDLXTnWg0WhvHiZh8NmeFHqhwcBtm5Q/dygeX9Bk38TabtW
-	 H5IMFAJdmsFvNDZzMFGOIYrSJqrlUbA0gbk6To6xUhonth6Skjbo/BWslKNjxnc0M3
-	 RiibuV8wJ1xFSLX2B8zbroq9Vh0YBPaz+tiu/h+WpBWqYV9+iBqUEVzR+uXHWeFF1n
-	 N/IrUPUd+EIddk2IPy8Cl9vyji/Pvs8FyKXe6VytzY7xas8Lb7yFrEzkMqAiwxz0Gj
-	 Lj8Fzo6JmTzng==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso4384230a12.3
-        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 04:07:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFKzsUGBbT9g6DokS9c1eHCYAzczoDJ1/+8LCwGSxp7LG72X4ckil65zF3tFmQAHpdZLcvGszeFS5KK@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzkC1Pyv4Bs9NsxGMEXUmDh/p07a3QX0ot4l1GssZH9gnpZtqh
-	j+kADLWQ7+lhBWtbCHY7gYGgk1uNbEQEbYk7GP4nrMq+kLl3rpzVWMyPoYn2nzUSnAHCf8tfcrg
-	gN7DwQ9kaz+4gKCrKszfOtNbsq3gLLPc=
-X-Received: by 2002:a05:6402:1cc8:b0:6c4:99ba:e8d4 with SMTP id
- 4fb4d7f45d1cf-6d2fff90883mr9617235a12.25.1798459635910; Mon, 28 Dec 2026
- 04:07:15 -0800 (PST)
+	b=cSZA4dynajvQedZCWu3n1MKruiYMLV5jmvYvIEgWPrFwatzNYV4GDXgT75CpGIKBZ
+	 Bra4cpmsdDuUimuuNUOQLiN9ztEw8LoG2Nam16k0KvOWIC+yZUDq1e+iEGeME+pSYD
+	 dyEBrJgHww5JEhQuVpLPWW89xYqFryqmBt5StqtEI27N0leBfjef88fRd7yg54E5Am
+	 rzL2sOdrh+J8UbXVf8wUpu5MeIyGT7Wa/FesDAs55xkhDr2SGfBmaSCXGlL46VNnJq
+	 Pjeg3C6qCVosxgcKaO4OCrhdy2ThzBsbJ8gPY/6S0+GvKN+DYVKVWxZZBupF9UzRzo
+	 jHVRqAgbUdfug==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c59a3761303so800033866b.3
+        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 04:16:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGgVSnH2GOvkgGa35r3BwVukq4fo/NvmoBcA45hQjy3/Zarg4FIDJuyWnTqwg+LdISXf669ojY8pCiz@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjLrnzyREd8+x/zsErvrT7hMLTPJkiO/iFwMhgTLacnNN2/OR8
+	u0WZsR6yznkZ/dx4p3G9mFHjATRG3k1VNoHZ2Uhen9QKNjklghae+ZOfv3Mqoj3PBfwDMcA6yoo
+	iYv02qasYYKqks01CwKa9GGbTf068eeM=
+X-Received: by 2002:a17:907:3d15:b0:c51:24a7:deb7 with SMTP id
+ a640c23a62f3a-c59ea5e372fmr1115950566b.3.1798460172751; Mon, 28 Dec 2026
+ 04:16:12 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,59 +59,53 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227110742.78810-1-mike.michalo@gmail.com> <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
-In-Reply-To: <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
+References: <20261228061625.227764-1-ng.contact.secure@gmail.com> <20261228063004.236756-1-ng.contact.secure@gmail.com>
+In-Reply-To: <20261228063004.236756-1-ng.contact.secure@gmail.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 28 Dec 2026 21:07:02 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-ob07WWcLzBasP2NiCRMQ5Aq4BGiA_oXRkqGjrfuqsSw@mail.gmail.com>
-X-Gm-Features: Aa3M54oEzaT5ERCKb0_C89M-huJMHKqc1UaIQ9MuYomxAIQnYOxF7d-AV7y5W4g
-Message-ID: <CAKYAXd-ob07WWcLzBasP2NiCRMQ5Aq4BGiA_oXRkqGjrfuqsSw@mail.gmail.com>
-Subject: Re: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group permissions
-To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 21:16:00 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9ZWYTD4sKrnpoaXOaPX93cCtOsDw60mMNOFp40EHqCCw@mail.gmail.com>
+X-Gm-Features: Aa3M54pW0Ha024J1KpTwER5w-sN_yaSxXg3OEa7aVWLbYKClZkK2NhvLCsfH3do
+Message-ID: <CAKYAXd9ZWYTD4sKrnpoaXOaPX93cCtOsDw60mMNOFp40EHqCCw@mail.gmail.com>
+Subject: Re: [PATCH v3] ksmbd: always initialize struct msghdr completely
+To: Nicholas Gould <ng.contact.secure@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 8:33=E2=80=AFPM Michail Andreas Michalopoulos
-<mike.michalo@gmail.com> wrote:
+On Mon, Dec 28, 2026 at 3:30=E2=80=AFPM Nicholas Gould
+<ng.contact.secure@gmail.com> wrote:
 >
-> Hi Namjae!
-Hi Michail.
-
+> ksmbd_tcp_readv() initializes only msg_control and msg_controllen of its
+> on-stack struct msghdr and hands it to kernel_recvmsg(). tcp_recvmsg()
+> then reads msg->msg_get_inq, which was never initialized, so KMSAN report=
+s
+> an uninit-value in tcp_recvmsg. The ksmbd receive loop runs for every
+> incoming SMB request, so the report fires on essentially every connection=
+:
 >
-> Sashiko has a point on 1/2 that my commit message does not cover. It says
-> which checks of vfs_remove_acl() are skipped for SELinux and Smack, but
-> not for EVM and IMA.
+>   BUG: KMSAN: uninit-value in tcp_recvmsg net/ipv4/tcp.c:2968
+>    tcp_recvmsg net/ipv4/tcp.c:2968
+>    inet6_recvmsg net/ipv6/af_inet6.c:652
+>    sock_recvmsg_nosec net/socket.c:1152 [inline]
+>    sock_recvmsg net/socket.c:1174
+>    kernel_recvmsg net/socket.c:1199
+>    ksmbd_tcp_readv fs/smb/server/transport_tcp.c:424 [inline]
+>    ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
+>    ksmbd_conn_handler_loop fs/smb/server/connection.c
+>    kthread kernel/kthread.c:436
 >
-> For EVM there is one difference. If a file has an immutable EVM signature=
-,
-> vfs_remove_acl() refuses to remove its ACL. With this patch, the ACL can
-> be removed if the owner, group and mode stay the same. If any of them
-> changes, notify_change() still refuses it.
+>   Local variable ksmbd_msg created at:
+>    ksmbd_tcp_readv fs/smb/server/transport_tcp.c:404 [inline]
+>    ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
 >
-> I think this is minor. The old code already set the new ACL with
-> set_posix_acl(), without these hooks, and nfsd does the same. The EVM
-> checksum does not go stale either, as it does not cover POSIX ACLs.
+> struct msghdr has gained several fields that in-kernel callers must zero;
+> initialize the whole structure, as commit 78fbb92af27d ("nbd: always
+> initialize struct msghdr completely") did for the nbd driver.
 >
-> This is from reading the code, I have not tested it with EVM.
->
-> On 2/2, Sashiko is right that there is a small race. For a SID with only
-> deny ACEs, the current mode is read before set_info_sec() takes the inode
-> lock, so a chmod at the same time can be lost. I can fix that in a v6, or
-> in a patch on top.
->
-> For EVM, I would leave the code as it is and only mention it in the commi=
-t
-> message if there is a v6. Please tell me which you prefer.
-Given the regressions Ian reported in both patches, I would prefer to
-wait for v6. I'm particularly concerned about the temporary permission
-changes during ACL replacement, the EVM HMAC mismatch, and the
-handling of deny-only ACEs and default ACLs. Could you reconsider the
-ACL update sequence and the DACL mapping rules based on Ian's
-feedback?
-Since both patches are intended for stable kernels, please try to keep
-the fixes focused on the original problems and split out additional
-changes to the ACL mapping logic where possible.
-
+> Fixes: f94fd25cb0aa ("tcp: pass back data left in socket after receive")
+> Signed-off-by: Nicholas Gould <ng.contact.secure@gmail.com>
+> Cc: stable@vger.kernel.org
+Applied it to #ksmbd-for-next.
 Thanks!
