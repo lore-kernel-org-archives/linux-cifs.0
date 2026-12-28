@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456533;
-	b=TzuGnJbm14Q43KHV/r+KzJiICvc+cwrUg6Fy1rKm8iQ+IbfVd692UFt/xZ0xBL70tBSp
-	 xwEzrw72ZPzxSGk918eDb+Rne4wnT1rZHxDhS7LyuH8fw10s9lKl5WSCsKLGYAZCUyWXC
-	 7zPHnCAY5he2EWK+Zq42fvTn87FfImjl2kMKno+DJifobYoSRww1dXj0+8Dq0+KGGj1Ia
-	 xJVlTZBO5m+pSLpdEPjST1FrMQnwP1HXjjzpWzyhqNQXGjDoLkNCTdaeUHwNKXGlbPtxM
-	 x6EhA9Qi094ZU5moQlGDxc7fm9WZ8foPlHN4PB8NLyKhSSvIFmESQk8F4K7Rf2pll4w==
+	t=1798457123;
+	b=I+kXgKBjfgj5kcQXskCuzBuW89JKNwNufENJ+rh5crIEFSLqaWuZFf0A4jh6aUdCk6Wr
+	 sZcTCKJmGlTtrmAzqBmJt/FCWCvG6wEOMWgXXf8ab0s+OycrFjR7DjtE5EJMoLWi2qHMH
+	 Dl0ko5lrdaq2nk5plglIOe7T6LXnNKcUxnS0md6/kR6mH3BLdwBDir7EdmxC3d9be6uCW
+	 LR5ptKH4dFwTyAmjykbtqSJZBObmjTmd+pBtBlRjYpm5MKHydnkhfBqmeRvVYobz+0CV/
+	 yVM+De9qkq46kGxay1QzxJd+AmjbYAqG4Lp9b2QOBxKH9udNkQCNAi5GA/BkyQ5U3mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LjFJp83icKc5xxKPlYoQw+lJOKcWKfWAmdSrYDwGUlE=;
-	b=F8np/q+EkEyv9ZzVjDpIbGQpPhsTfHhcTu1lexlD2qMCmoNT4K/yKqmRKng1lReEoIOf
-	 MQeuAbX3k6qqoYRiuH4jL+ZLZYWUq8s0jbhovgB+x/xR87TSsSwNeSX4WTn7gz8sZdSvU
-	 48ykAGqn8RXT/wimvgriFC50oxL+1vwXzfLVcjTKOk4wpl0yoasFpvRI3XwgHLD2/TQZI
-	 aaPW/KOvzW52y1i31kBuy1FH/R1NVEQNfO5RL3CFDofsWszeR3OGkrlpP60PrDwVLytKy
-	 3AJ4RgNvW9p43NmChxxt8EMng1+sRex26SfxzB6XUEhrHXnmb0//Fp74nGEUDEoROmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457123;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ESklzUcbPPdoJbzFowOFuOvKIusBztQ19v6oDFlb++U=;
+	b=fgsg1XKUzoRtfVHd6piqu+7NuEanTPg2Y3vOBQCc45Zmyv7QZf0CJiyT1dMR+Et7HV2b
+	 Etxfm12z4sZ3X0g9v3zKlFk62hNOw2azw4tppxyIMICeCG81WIFY/VstDLky+VlrOxWaF
+	 mPaExDCuzm0Ps7IveMbLj3BOc/9nF2u5IdyXGeRi2mT5Qcre2YBxyRiuDSChSNn7N58t8
+	 9Wem1tCNpAcWAvH21BJMhPUfyWrfcJqI9MRszmWcPe59W7xZxgD+mZwHuTlbHl9wUfVTz
+	 x6AL2XyW20CBoHS5fBfeiJoC7rooFXv4rdRGnvZGvwTHWnVSUJ2jDj40k7KobQy6SmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePpWmdDH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPc1EPn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86602606A684
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 11:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BD9606A683
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 11:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePpWmdDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5EAD1F000DB;
-	Mon, 28 Dec 2026 11:15:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPc1EPn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4E41F000DC
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 11:25:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798456533;
-	bh=LjFJp83icKc5xxKPlYoQw+lJOKcWKfWAmdSrYDwGUlE=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ePpWmdDHCKWr8dc0G21GGp3z83ebevSmnS9faBDkz2QHhrj/TzfRvqywkHIDxW/fQ
-	 eXxhGoyRpdaifUPAY2vKtiUh5CHBn7NcOYBWCPv6oD1eK/VjTwo8FOm5mXMez3OXlt
-	 uA0cCKtnueBIwQct1EP5t3L0XMALyYDr9k6OSdoelT6o3O1I4tzpKIalmAT3qTQA19
-	 8Q0FMximVSEdnxX8N3OUJciATbYHR+PGIYfTEI1iuRCVTKj05X5DveVvGbhRu/5bXW
-	 AtN2x7tDn9etfsuEjOCR0M0VcP8CdHxBJ4DIm5h3uwZCBsLkHOHV2USzZsu3h9msO7
-	 fGLGmcFfsGtlQ==
-Message-ID: <sashiko-outbox-290289@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] smb: smbdirect: size send queues for RDMA I/O
- without MRs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namjae Jeon" <linkinjeon@kernel.org>, linux-cifs@vger.kernel.org
-In-Reply-To: <20261228110503.266156-1-linkinjeon@kernel.org>
-References: <20261228110503.266156-1-linkinjeon@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798457123;
+	bh=ESklzUcbPPdoJbzFowOFuOvKIusBztQ19v6oDFlb++U=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OPc1EPn+uQdNcfvZXrwg2gztPerox1/AWx2y0Qn56eguBWri4MHx119jKVOE3G0Pf
+	 P4u0GfP5Ntcdx5VWiobSDuIpRMfw6Kj8oZZJ25/tsaK6TA6gxh6jxzVcqxmWa3oXKm
+	 Vao2GTgIKwf407OksmIA3L80tuhInycwhNZtkq5HJeY0dcO4aPVqPcEH5sNb7EHDbU
+	 G9GyjYoafAl9WxMor3vl5Zh57KtCBcfMrpsBgbTjAFQof6Z9+mDBPfALkQ3Qr1vOmL
+	 kuzvPdQuetMbbfa29jm7oN0R5FcCA5uUOEwxet8f4j5oxRl5e9QRsMVhnjk8J2bdgC
+	 tC0LVW1XOysaA==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59b602888cso849208366b.2
+        for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 03:25:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF2k3EdEGzua7wPuhOcH+dCzC9Xs5gO5YXWlxBZpqoaEY0EeDsZwOms8hXxncF9N6cZqStrJEcopZmN@vger.kernel.org
+X-Gm-Message-State: AB4q+uE58Z3LIoMeDrAB3HWpqhqF6tWGkwfnrAZCqSOwSzQQU/hRyA/i
+	VYYPtBDffMebj+/FT66cqwhmmgh9QS+UN3moFmODKjuCcMCElM78bTsNQ81DXZwTO7moNT6xzyk
+	G8IzodUhxBGXRnQAEKsfJBtDNPIifL78=
+X-Received: by 2002:a05:6402:5114:b0:6b6:4dcd:967e with SMTP id
+ 4fb4d7f45d1cf-6d2ff9c7583mr8574836a12.20.1798457121639; Mon, 28 Dec 2026
+ 03:25:21 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,42 +59,60 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:15:32 +0000
+References: <20261227111009.78925-1-mike.michalo@gmail.com>
+In-Reply-To: <20261227111009.78925-1-mike.michalo@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 28 Dec 2026 20:25:08 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_pXQScR_VKB1p9e+TnyBs7Y+0UbJRzg0fyV2KYGVexTw@mail.gmail.com>
+X-Gm-Features: Aa3M54rTsMzxrClN3TGZoyTQovU4_r8Pr98lvZ0zXrSZfwY1JspQfp-KOBEQnV8
+Message-ID: <CAKYAXd_pXQScR_VKB1p9e+TnyBs7Y+0UbJRzg0fyV2KYGVexTw@mail.gmail.com>
+Subject: Re: [PATCH v2] ksmbd: clear the cancel callback under request_lock
+To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
+	icb@fastmail.org, linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> From: Stefan Metzmacher <metze@samba.org>
->=20
-> The send queue can fill up even when enough RDMA credits are
-> available. Without MRs, one credit can cover more pages than fit
-> in one WR.
->=20
-> Size the send queue and CQ for the larger of the RDMA core's
-> reservation and the number of WRs needed for direct mappings.
-> Round up per credit since descriptors cannot share WRs. Check
-> that the QP has enough send WRs after rdma_create_qp().
->=20
-> Allow max_send_wr to reach the device limit since it already
-> includes one WR for ib_drain_qp().
->=20
-> Reported-by: OpenSec Intelligence <security@opensec.in>
-> Link: https://patch.msgid.link/20261224223857.3216903-1-metze@samba.org
-> Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and i=
-b_drain_qp()")
+On Sun, Dec 27, 2026 at 8:10=E2=80=AFPM Michail Andreas Michalopoulos
+<mike.michalo@gmail.com> wrote:
+>
+> release_async_work() unlinks the work from conn->async_requests under
+> request_lock, but then clears cancel_fn and frees cancel_argv after
+> dropping the lock. A blocked lock is still on conn->requests at that poin=
+t,
+> and stays there until the request is finished.
+>
+> An SMB2_CANCEL without SMB2_FLAGS_ASYNC_COMMAND looks the request up by
+> MessageId on conn->requests. smb2_cancel() holds request_lock while it
+> runs the callback, but nothing stops release_async_work() from freeing
+> cancel_argv, and smb2_lock() from freeing the file_lock it points to,
+> in the meantime. When a blocked lock is granted while the client
+> cancels it, the callback uses freed memory:
+>
+>   BUG: KASAN: slab-use-after-free in smb2_remove_blocked_lock+0xaf/0xc0 [=
+ksmbd]
+>   Read of size 8 by task kworker/u17:0/41
+>   Workqueue: ksmbd-io handle_ksmbd_work [ksmbd]
+>   Call Trace:
+>    smb2_remove_blocked_lock+0xaf/0xc0 [ksmbd]
+>    smb2_cancel+0x5f0/0xa50 [ksmbd]
+>    handle_ksmbd_work+0xaba/0x21e0 [ksmbd]
+>    process_one_work+0x8f9/0x1880
+>
+> setup_async_work() has the matching problem. It sets cancel_fn and
+> cancel_argv without the lock, so a cancel by MessageId can see the
+> callback before its argument.
+>
+> Set and clear both fields under request_lock, and free the argument
+> after they were cleared. A cancel then either finds no callback, or
+> finishes running it before release_async_work() returns.
+>
+> The report is from a test kernel in which the two paths were made to
+> overlap.
+>
+> Fixes: 3a9b557f44ea ("ksmbd: delete asynchronous work from list")
 > Cc: stable@vger.kernel.org
-> Cc: Namjae Jeon <linkinjeon@kernel.org>
-> Cc: Namjae Jeon <linkinjeon@samba.org>
-> Cc: Paulo Alcantara <pc@manguebit.org>
-> Cc: Tom Talpey <tom@talpey.com>
-> Cc: Hyunchul Lee <hyc.lee@gmail.com>
-> Cc: Ian Bridges <icb@fastmail.org>
-> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Cc: linux-cifs@vger.kernel.org
-> Cc: samba-technical@lists.samba.org
-> Signed-off-by: Stefan Metzmacher <metze@samba.org>
-> Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228110503.2661=
-56-1-linkinjeon@kernel.org?part=3D1
+> Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+> Reviewed-by: Ian Bridges <icb@fastmail.org>
+Applied it to #ksmbd-for-next.
+Thanks!
