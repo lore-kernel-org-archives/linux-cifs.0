@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798481468;
-	b=YHdwjjJnwsC2K9uGDdS3H9p8en4iutq1xnAh7my/HY5jKTWyMCTpfwPQTVYCvL0azKhV
-	 2SpUlOT7SZsc7DSggE5i6vSzT6dFYj2wvQYae/CpZarB4JI3BQgcc0qRQtOUgi0l7Apdz
-	 fUn10DPKDUudV0UXDm6IwCg1eR3iVDWqplN75Cyo0hPJt2L3XmhdlknCuKPuEmgZ+1F4T
-	 VKfF7Ow9RHFCR+7wZzsichuZpK58kQor3l4YxqFIecENx+DXUFj4tVcHLhQvdLqDfhl7y
-	 zefUvqdunkj/rMJSUl8XFTM4mYHYr7oKeUCqeqllEix0OenXcaUPfHLQkLkzp068MJA==
+	t=1798481469;
+	b=WGdYbT0HtmsR4/1IuB989rdIg5H5WN+uZn7/+7q0fu7OlXjyTgiPXCG9ggoBZ3i/ym62
+	 /kuN6+PkEI3DXxE+GTx8JSz1BO8BK80SO46aayRz0syLsohdLaHGcNgjIpqy1Ffplkjwv
+	 eumNVyiKdkjvq1NBk+CQzH6XUumWj40/szGScu9XCVOwg5/S/SPTlXlt96qXed9ZWDu2U
+	 kS486WU08pCoi9it6+ukOdMIDimPE3CdH6So4kZK8JW9BsBI2BS7MqAgxmkiNID+3ZPGl
+	 HxzfhU2UKyQFeTpGYuQJouUwA0FTEFqKT4lcPc2+RK2nGlJjwfDNCPbHYt/ws3WJmoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798481468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481469;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1gmtWGx2f9uVgvTyAiSZINGTihy3VUPBAqDGSX9TIAM=;
-	b=fy3eYiN6DU+w5WiEiso4DYoJdj7EqknQjNZS8qgo7OgBLRpAc1rWBS/nRysFklgGqzyA
-	 CCf8T23Vft+8wfxwH4nQYDFXfA3pzopG/Qrgn4PEKeW23MyjrvYKPh43cKf4BaYuHoVD/
-	 ri/hw6dhDNu5hiWsrpWbj2zNyJnNPzSL07GepLa5JGsDm1gM1Q4vpApETsIYwDW7LEtXz
-	 hJPAeb0VhjdSFJvd8Bkt+b7UyGYuUY6drFtcDSqKhc19A43g/gyW1W8ncpji0gkig7fH0
-	 yLmLCP/G/tubNdq5DOK7U3wJTk+ZTdAqdcLJ0sdVh3sKsE3W7OFqylqVPzTkl5P6nAg==
+	bh=TeMb0uzM61Yr06ZmTtZfiYFHt5duzYBd0QM1eLL5+5c=;
+	b=VFZKQdW55olrM8gXyGwD40EELu2sPV62TdoANY4aZ7mIb1qYVFcLPONTYZ5oZ/b9yaBc
+	 oR50GRkK80DuW4XxF9TjLV4yjxPuOM2+ufSvlyOiZGGXMsuUaSzPoYwZbo2Lr7RzdB6AN
+	 KFSujcmrOm684e75oCrCILoPSCj+t3OR574BZ844ygIisNr9tbxy8eLCr2xwzsrRw2y6W
+	 loaUAK1OOX/+/Lpkj0IqTvZM1NG9NliNBx+NE+5QQ2Ty7b++TY6l0HHVocf1XH85A+IhX
+	 z9wixzCYYc6pweDtr9E6tbG/ZuGBHyVYBgVdHcCuXlgZZR+ySkQNvYuuO4VbQeAiY6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPJeZL4Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwWwJUQ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20BF606A335
-	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 18:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB98606A31F
+	for <linux-cifs@vger.kernel.org>; Mon, 28 Dec 2026 18:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPJeZL4Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317E21F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwWwJUQ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13301F000DB;
 	Mon, 28 Dec 2026 18:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798481468;
-	bh=1gmtWGx2f9uVgvTyAiSZINGTihy3VUPBAqDGSX9TIAM=;
+	bh=TeMb0uzM61Yr06ZmTtZfiYFHt5duzYBd0QM1eLL5+5c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VPJeZL4ZmLnYZ0QoiZt9PaM/wBr8FAcdNHm13zyOP5jDtumZ+MSp15BaBnNGMQS0M
-	 FO+NeVR9CMDFnihe+OefiG/DhyC75uSgyNdwDxz4JiU4REqiFDaWPJVB+Jz8KjpqRg
-	 N645R0pzt9CtkI/keK+i42XHXszf1cfGYWyDWhMY1bLppRx4dxcRHeW5gH7i77Hylf
-	 wAeTX2FbFwRt0MvyJHvDhLZcoaqeyRbE+gi7868jfwG39I1RVcwIkJKtneymYDVj/n
-	 ItbbF7RAbQ03BaZoOtkWuWnaiG9Abtjrmp8ZZZi2WWtOoJYdC75KeIm6MfNN9X+4EV
-	 RYwu7q4iD+w5Q==
-Message-ID: <sashiko-outbox-290704@kernel.org>
+	b=UwWwJUQ7Gz4mknjmVKQStmwhqBcQ/3E0C6lRstbZ6vBvDM3MNbIsrcuph5M5eCXQ1
+	 ObECKCFI/RzPyjnBHi7c91s+IR7oqA9gEIUFFn0YngnoXi67KMPvXpD4RUABsoFx6w
+	 rNQyd/aOJKfj5ml1I0MjdUbcWUSVU1IkPbKLTiQoFfGYgGSww8lu27jMNLoMirAzoK
+	 3k6ltAkBF/HFJ9BowVpSnjAO7RaAz84yC/DDgBRXTH8yq5QuofAgHIVgdego8HT6z4
+	 tlyX+qPDg+o7VLYItrEFlwx0qO7g5JHOEXNvulmobtrXTxkM2f/BUckiZb0FNVT7eF
+	 pU0YxL4N21bfg==
+Message-ID: <sashiko-outbox-290705@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] smb: client: drop setuid and setgid when creating
- files
+Subject: Re: [PATCH 2/3] smb: client: clear setuid and setgid on FICLONE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vladislav Lesnichenko" <lesnichenko.study@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261228175908.462730-4-lesnichenko.study@gmail.com>
+In-Reply-To: <20261228175908.462730-3-lesnichenko.study@gmail.com>
 References: <20261228175908.462730-1-lesnichenko.study@gmail.com>
- <20261228175908.462730-4-lesnichenko.study@gmail.com>
+ <20261228175908.462730-3-lesnichenko.study@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,58 +60,79 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 18:11:07 +0000
+Date: Mon, 28 Dec 2026 18:11:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] smb: client: __cifs_do_create() checks CAP_FSETID instead of
-  CAP_FOWNER
+- [Medium] cifs: cifs_remap_file_range() calls file_modified() before
+  clone checks
 --
 
-commit e98c1da47b70c0401f4abffaec21a02b42d38426
+commit e9bcd4cc67adaa0e6e7eed283e04006d3d9a2897
 Author: Vladislav Lesnichenko <lesnichenko.study@gmail.com>
 
-smb: client: drop setuid and setgid when creating files
+smb: client: clear setuid and setgid on FICLONE
 
-This commit strips S_ISUID and S_ISGID from the creation mode in
-__cifs_do_create() when the mount does not use noperm and the caller lacks
-CAP_FSETID.
+This commit adds a file_modified() call to cifs_remap_file_range() before
+taking target_inode's invalidate lock so that setuid and setgid bits are
+cleared and timestamps updated when cloning into a file.
 
-> diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
-> index 7633551c4efa3..02e2aa166d728 100644
-> --- a/fs/smb/client/dir.c
-> +++ b/fs/smb/client/dir.c
-> @@ -221,6 +221,15 @@ static int __cifs_do_create(struct inode *dir, struc=
-t dentry *direntry,
->  	if (tcon->ses->server->oplocks)
->  		*oplock =3D REQ_OPLOCK;
+> diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+> index d1c12eab3df0b..3e49f91179b56 100644
+> --- a/fs/smb/client/cifsfs.c
+> +++ b/fs/smb/client/cifsfs.c
+> @@ -1521,22 +1521,32 @@ static loff_t cifs_remap_file_range(struct file *=
+src_file, loff_t off,
+>  	 * server could even support copy of range where source =3D target
+>  	 */
+>  	lock_two_nondirectories(target_inode, src_inode);
+> -	filemap_invalidate_lock(target_inode->i_mapping);
+> =20
+>  	if (len =3D=3D 0) {
+>  		loff_t src_size =3D i_size_read(src_inode);
+> =20
+>  		if (off > src_size) {
+>  			rc =3D -EINVAL;
+> -			goto unlock;
+> +			goto unlock_inodes;
+>  		}
+>  		len =3D src_size - off;
+>  		if (!len) {
+>  			rc =3D 0;
+> -			goto unlock;
+> +			goto unlock_inodes;
+>  		}
+>  	}
 > =20
 > +	/*
-> +	 * The owner of the new file is up to the server and the mount options,
-> +	 * it need not be the caller. Don't let the caller create a setuid or
-> +	 * setgid file for somebody else. An owner can still use chmod().
+> +	 * Not under the invalidate lock: this can make the server break our own
+> +	 * lease, and the break may have to invalidate the mapping. It also has=
+ to
+> +	 * come before dirty folios are discarded, as it can fail.
 > +	 */
-> +	if (!(sbflags & CIFS_MOUNT_NO_PERM) &&
-> +	    (mode & (S_ISUID | S_ISGID)) && !capable(CAP_FSETID))
-> +		mode &=3D ~(S_ISUID | S_ISGID);
+> +	rc =3D file_modified(dst_file);
+> +	if (rc)
+> +		goto unlock_inodes;
+> +
+> +	filemap_invalidate_lock(target_inode->i_mapping);
 
-[Severity: High]
-Should __cifs_do_create() check CAP_FOWNER instead of only CAP_FSETID?
+[Severity: Medium]
+Can this strip setuid/setgid bits and update timestamps on dst_file when the
+clone fails with -EOPNOTSUPP or -EINVAL?
 
-In setattr_prepare(), setting mode bits on a file owned by another user
-requires CAP_FOWNER via inode_owner_or_capable(), whereas CAP_FSETID only
-allows keeping S_ISGID when not in the file's group or preserving
-S_ISUID/S_ISGID on write.
+file_modified(dst_file) runs before checking ops->duplicate_extents,
+FILE_SUPPORTS_BLOCK_REFCOUNTING in smb2_duplicate_extents(), or invalid
+non-zero ranges.  On shares without block refcounting (or SMB1/SMB2.0/SMB2.1
+mounts), a rejected clone still mutates dst_file metadata on the server.
 
-A non-root process with only CAP_FSETID can create a root-owned 04755 file
-via open(O_CREAT), write an executable without setattr_should_drop_suidgid()
-clearing S_ISUID, and execve() it to gain EUID 0.  Conversely, a caller with
-only CAP_FOWNER loses S_ISUID at create time even though chmod() allows it.
+Checking clone support and range validity before file_modified(), as
+cifs_file_copychunk_range() does for ops->copychunk_range, would avoid this.
 
-To match chmod() when neither owner nor group is known before creation,
-S_ISUID | S_ISGID should be stripped unless capable(CAP_FOWNER), and S_ISGID
-should additionally be stripped unless capable(CAP_FSETID).
+Also, if filemap_write_and_wait_range(), cifs_precopy_set_eof(), or
+cifs_flush_folio() fails after file_modified(), jumping to unlock skips
+CIFS_I(target_inode)->time =3D 0 and leaves the locally updated timestamps
+cached on target_inode.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228175908.4627=
-30-1-lesnichenko.study@gmail.com?part=3D3
+30-1-lesnichenko.study@gmail.com?part=3D2
