@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532710;
-	b=Jm36FBvC6sqOQqM+rz/7b90WZTbBXvk/Rr0mJVXjMNp6c2Vkvbuj2YJqicXxN+CV3ay5
-	 1oLm29iJgnO3sWrDLTws8D2FX8ktoWsV26l/a6N57/X8RL9JZ9OYFxI3MxkPacCdbLlB1
-	 gf18MYat0BnfZOAy1M5r87h82y6djBQVzkpvx3hOLg1fpg+BU2WF01g4RQgngHIBUsxW4
-	 U0Ytbp3v9JoFNfHAaBB4dWf24IGTjqxok5Jh1xRe8IGGdqtXGNqzeBRRHxSSGJ9uJEBD6
-	 q0w7iSJgtyiyR8l+1lpGJFNQFojCnWuMd44cjwSDQ/WBIQ+Ev3pp1NKm/oB8oFqfHOQ==
+	t=1798534543;
+	b=0BsCSvO16aEiHs9RsQa4+LOz7kfII+ezf+1P6lWEuQh50aLKWWw0qkagTLyq8s3zTyeI
+	 sVUoZsKXB4sYzgUrB6V+O2aWbUul8j2MkYPdwPdHWlIbMYUBWxa9viiF19y5BPqnjvBSL
+	 YryAFZZACGEsTIcylVTaaTF/NUBbAsMTcWXWWRI9Luw15P4Bt9xRhVdJGZ22vTygGhFkD
+	 OBIUfm4bhCCT1QQiIuUkxNeMJ+oX6RJCvdHGrDlC6YWhTI7063Zvg7b0HCQsfDVqEuyA4
+	 wRF4lCnu5v3X0NVmlvw2glLmzHhntdOZGPdIalrC87rch9yvqib5qApL/vTM1VXqw1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534543;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h2i/Skrr6jdPjOAo4Ii4KJOo4JLqeVJRDAIfva6jgWM=;
-	b=W0GsmymAkLoBJPywRXESRK69coQqDLD3MgX03xOTp3y3UG3DhDGVHYIkneKt7Tvlz2si
-	 2DAHTgjfQm4glIK7Mp6yVQNwa/ozRUG80KY78QyOR7nvuprlEZNMOVseFEoGSASLVA+lS
-	 AVqjZYfkcLg2JZ+zA0eYrQ9BjF7BSLdUs/SEmj6Km1QgIPYSj1wnhWCQqTfF4BhXmM6H8
-	 m4eo7/dpNQEEbmFeEbHs4fqIYBUdX1s4a5lURYlrPs6u0RESfVQ+G1AHMprlsKVCPI1wX
-	 yeQLGlI9FhLfnl0Uc7hO50xSOZcA+cdboG5fxHYtkdn7QlCkj6ANgulvnOv8G9J7PUQ==
+	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
+	b=elWsnAvT4+rGTURtl8/fKEAsWmqKpDJMMnFrn3ouhqbZ847pnNvL0rkWbr7hjeM/aZlM
+	 9qCXcF4qN9UfvhMut2uXq9JU8LNraFQfFy7YkcQ/Htfl23Ag5YKsqy1FnDSpK1Ihs/RZo
+	 jJcCyiZtXrpvflyaIGykRwjVoEh0NsNKo2CKkIPYsw3iPJuY/NliscVxaY6ashJdBZ54v
+	 yzLVnjRBWQ+Fxtr7miGw7stYUwoMev+MuEWEFQdqKgyoQkkkWrS/Cx469UIN2tT14rsON
+	 wDiBwBEMvvgoeWN57PfU3R+4g78X0S0MNmj0akWqLzzeel/ZH/9kZk1+islRrWkdXlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMKh417x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D50606A335
-	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD37606A698
+	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMKh417x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE121F000D9
-	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:25:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C35F1F000D9
+	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798532710;
-	bh=h2i/Skrr6jdPjOAo4Ii4KJOo4JLqeVJRDAIfva6jgWM=;
+	s=k20260515; t=1798534543;
+	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DMKh417xIgxOu3Nc7illFuZ50FYzPpyGV8MJ4hAawy8Wj9gYADt/Ku9Sex25i/AiI
-	 MqQIFOFiB0Zhez9Mg3S4V7hROR3krNxl/a9rlTAqz1Up9EoHV7k0NOLXVdkAqUODH/
-	 9bWkTwf3xgzbCz+cNUksRBje/z/7/N5fg6x/3JP3Yi5UD+K9jGrv94crtRNQDPCNdl
-	 Vk2niesmDDJZOaCzPxY+hI7RSkK1W3Gz26jtLaXH36R60j6QeMaqYJDsIZhmbRg2Us
-	 XL59rUYuuAn9TLJJlL5ijAJ0QkNqpvlWaCsqNe5dtpRGqgrxnS9lDbvJfff7ERE9RM
-	 0BvLOwBQ83hBg==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5a82078eb6so2626266b.2
-        for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 00:25:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFcxegiHImRIAWwN2jD7oaOTJhI7gakd74yshzpKbLGluS58js0ppZvEgr/6d2u+YyWMiG5Lh/8BlrV@vger.kernel.org
-X-Gm-Message-State: AB4q+uHi9GN6az5mae2RC+Oy/KbsQeAeybBgtoEpZZgJyjivugNHDsai
-	GLtE5Ln49g6u7pbdih0NsOdhFRc1hnDCxGEQpOlmAoLwlBhWRJ2aJPszgb5mxFpU05GsH2/BqvM
-	f7CIabms1psH6u7grbzUOtvVdDz62bKs=
-X-Received: by 2002:a17:907:1a98:b0:c1c:4a80:30c4 with SMTP id
- a640c23a62f3a-c59ea7f882fmr1241508466b.11.1798532709023; Tue, 29 Dec 2026
- 00:25:09 -0800 (PST)
+	b=d9zwzAojOT8G0FPNjDBwMJDcO0rw2ji9Iy5OT2xfAf0W6ffkAsfSKkt9TFHq2yPux
+	 sZ7ElQpMxuGot9otJ0HdX08FOFzfMoW4QmB+IegUdrC6ztr2Ds6tBwnYIBGgPVfy/S
+	 lfgWu4pxwsumepn+pY76wbcOXOiQDbU+F8v97QAAI5KWYyVjoMCMRHlU2kcjtkgJ10
+	 9kq71ytFbj8uxA54DjchILY91eTLxHFh8R8m5M3EhtlqC2QWOS3Wf2QJHYm7x29r2F
+	 xNslLHPT18qST2sITsmihedB8WLhxB8ENx/rD2mWM96ZOznTboODiDufFOcqydvGcY
+	 YH6e+1/btxAsg==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so772652766b.3
+        for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 00:55:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEX04hmXe/eQ7w70k7Zl1uio8BaNCj+yyUT5tPA87Z544n5i8XdX/tck1UA+JfGwn1XfCmIkeMyA0ZY@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsCDiCbebaq5iK8H3N9kfGAKMgsv3WhYECNLR9GPxqiwtqR8JA
+	YWjbnxZMx7ha+a2f3effCUZNMRVmNyQMiNbXgK8IHv3Mvf7L1YxZn6Qma8iHXw9+Cu2Dek4oWUg
+	TW1SpwtPB7Pn6rGIGXwvywtfLRYC6Z/s=
+X-Received: by 2002:a17:906:c10d:b0:c50:475d:980e with SMTP id
+ a640c23a62f3a-c59ea82e680mr1260400666b.38.1798534541737; Tue, 29 Dec 2026
+ 00:55:41 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,52 +59,64 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228175059.1632491-1-slow@samba.org>
-In-Reply-To: <20261228175059.1632491-1-slow@samba.org>
+References: <20261228234707.4104440-1-icb@fastmail.org>
+In-Reply-To: <20261228234707.4104440-1-icb@fastmail.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 29 Dec 2026 17:24:55 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9huZQQVB=6z3o=mV6kh4T6yA5Awqf=0jD_Nh9wYVP+=Q@mail.gmail.com>
-X-Gm-Features: Aa3M54oXgjK9PxPGlklslVQeLN2YhR5_HlfrY9-rjncWRL8hQZFrPRA6wmNfth4
-Message-ID: <CAKYAXd9huZQQVB=6z3o=mV6kh4T6yA5Awqf=0jD_Nh9wYVP+=Q@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: accept POSIX negotiate contexts longer than 16 bytes
-To: Ralph Boehme <slow@samba.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org
+Date: Tue, 29 Dec 2026 17:55:29 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
+X-Gm-Features: Aa3M54r7N2wZb8B1I4cpZ50FKrZtQAzrtsRKJDWSTZWj_N8vWOSSQrzyPPJz5sg
+Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
+Subject: Re: [PATCH 0/3] smb: smbdirect: fix the error paths after ib_post_send()
+To: Ian Bridges <icb@fastmail.org>
+Cc: Stefan Metzmacher <metze@samba.org>, Paulo Alcantara <pc@manguebit.org>, Tom Talpey <tom@talpey.com>, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 29, 2026 at 2:51=E2=80=AFAM Ralph Boehme <slow@samba.org> wrote=
-:
+On Tue, Dec 29, 2026 at 8:47=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
 >
-> Since commit 33bcc30505fb ("ksmbd: validate POSIX negotiate contexts")
-> ksmbd fails an SMB2 NEGOTIATE with STATUS_INVALID_PARAMETER if the
-> SMB2_POSIX_EXTENSIONS_AVAILABLE context is not exactly 16 bytes long. A
-> proposed revision of the SMB3 POSIX extensions adds an optional
-> capabilities field after the 16 byte tag, so a client that offers
-> capabilities sends a 32 byte context and can no longer connect.
+> This series fixes what happens after ib_post_send() fails. Namjae asked
+> for it in the review of the send queue sizing patch [1].
 >
-> Accept any multiple of 16 bytes, like Samba does, and keep checking the
-> tag in the first 16 bytes. ksmbd ignores the extra bytes and answers
-> with the 16 byte tag, which tells the client that the server supports
-> no capabilities.
+> Patch 1 stops ksmbd from posting RDMA READs that siw can't start, as the
+> client accepts none. These led to an error for work requests that were
+> queued.
 >
-> Fixes: 33bcc30505fb ("ksmbd: validate POSIX negotiate contexts")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ralph Boehme <slow@samba.org>
-> ---
-> Hi Namjae,
-Hi Ralph,
+> Patch 2 waits for the device before the memory of a chain is freed, as
+> ib_post_send() can fail after it queued a part of it. It also refuses
+> RDMA transfers without data, which older kernels can request.
 >
-> we'd like to add an optional capabilities field to the SMB3 POSIX
-> extensions: 8 bytes of flags plus 8 reserved bytes after the 16 byte
-> tag in the POSIX negotiate context. The first flag will allow xattr
-> names from namespaces other than "user." on the wire.
+> Patch 3 fixes a small race in the negotiation of the client that turned
+> up in the same code.
 >
-> Samba and ksmbd before 7.4 accept the longer context and answer with
-> just the tag. This patch keeps your validation and only allows the
-> extra bytes, so clients don't have to reconnect without capabilities
-> when talking to 7.4.
+> Two cases stay as they are. siw can also return an error for queued work
+> requests if no CPU is left for its TX thread. And ocrdma refuses the work
+> request that ib_drain_sq() posts, so nothing is drained there.
 >
-> Comments on the capabilities idea are very welcome too.
+> This series was developed with LLM assistance.
+>
+> It was tested on ksmbd-for-next at 07903b99249a with KASAN, with ksmbd
+> and cifs.ko in one VM. Errors were forced with test changes in rxe and
+> siw, at the first work request and in the middle of a chain. The
+> connection is closed then and the client reconnects. Without the series
+> KASAN reports use-after-frees in the middle of a chain, and with siw for
+> a client that accepts no RDMA READs. With it there are none. Writes over
+> RDMA still work with siw for a client that uses MPA v1 and sends no
+> depth, and with rxe for a client that sends a depth of 0. A transfer
+> without data was tested on v7.2 with the new helper. The race of patch 3
+> was shown with an added delay and two VMs. Parallel reads and writes
+> without errors work with rxe and siw.
+>
+> Nothing was tested on RDMA hardware.
+>
+> [1] https://lore.kernel.org/linux-cifs/CAKYAXd_iVKD4nrV=3Dky6=3DTAsE4YzL3=
+quG8D3KjkwukO0Vxe=3DxaA@mail.gmail.com/
+>
+> Ian Bridges (3):
+>   smb: smbdirect: don't post RDMA READs that siw can't start
+>   smb: smbdirect: drain the send queue if ib_post_send() fails
+>   smb: smbdirect: arm the negotiate timer before the receive is posted
 Applied it to #ksmbd-for-next.
-Thanks for the patch!
+Thanks!
