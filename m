@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534543;
-	b=0BsCSvO16aEiHs9RsQa4+LOz7kfII+ezf+1P6lWEuQh50aLKWWw0qkagTLyq8s3zTyeI
-	 sVUoZsKXB4sYzgUrB6V+O2aWbUul8j2MkYPdwPdHWlIbMYUBWxa9viiF19y5BPqnjvBSL
-	 YryAFZZACGEsTIcylVTaaTF/NUBbAsMTcWXWWRI9Luw15P4Bt9xRhVdJGZ22vTygGhFkD
-	 OBIUfm4bhCCT1QQiIuUkxNeMJ+oX6RJCvdHGrDlC6YWhTI7063Zvg7b0HCQsfDVqEuyA4
-	 wRF4lCnu5v3X0NVmlvw2glLmzHhntdOZGPdIalrC87rch9yvqib5qApL/vTM1VXqw1A==
+	t=1798544632;
+	b=0ghlZd1jYvkXCOwUB1QhI/gGyZch2eIBFvuE2cO9yIhe09mJz+hdnO6UMYbJEIe+r+6m
+	 AHUav8mFv88nVTYZLaA4E5RjbaU9qQlOyCppisPA3UvK8/TWcmi8NI6Z4bZd/Anx4y3CT
+	 lwO64d7VkBXgy/37YZCzhnrPQ/qtPRCXr5r9Zhuz5csbCi3zpB2gRybLN8toM3xGHOm7r
+	 UfyqjGk+TnA0cI6vE/cfBPuZPMXLuK9UviJIbcy5ENKbxF8iFOGN53iyMixmNuXcI9nWL
+	 p7ZuMAjcPV7ONFVQn0vevESVNlHdIIurWXBmvZriNFZOd+Om6iXUW2l9hMMSwpsVvxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534543;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
-	b=elWsnAvT4+rGTURtl8/fKEAsWmqKpDJMMnFrn3ouhqbZ847pnNvL0rkWbr7hjeM/aZlM
-	 9qCXcF4qN9UfvhMut2uXq9JU8LNraFQfFy7YkcQ/Htfl23Ag5YKsqy1FnDSpK1Ihs/RZo
-	 jJcCyiZtXrpvflyaIGykRwjVoEh0NsNKo2CKkIPYsw3iPJuY/NliscVxaY6ashJdBZ54v
-	 yzLVnjRBWQ+Fxtr7miGw7stYUwoMev+MuEWEFQdqKgyoQkkkWrS/Cx469UIN2tT14rsON
-	 wDiBwBEMvvgoeWN57PfU3R+4g78X0S0MNmj0akWqLzzeel/ZH/9kZk1+islRrWkdXlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LUjYdoSC0dPZS9zEKgT3BkrTb7t+60RPkdoLG0eUb14=;
+	b=aAgThpHps0NewDBW17LY6NN2MRhgziBCSBqLvhMd3xoENjtiufqoFuNBihRykBZGGQPp
+	 Gbdza5F43DDFx8vnLI84e8g9LRSNMI6lqJhJdnd0B6c61dOYaTdA5FcC++fN1vCFFYRYa
+	 GZKu0n2q4oT4WNTYyVmDnsjGT0NaxpCqwIYQXD0I+OHQPFn4qk0ZDUI/vZQXOrZ0cF1Ac
+	 wy+xBCWGMwHXhUYUVEY2SgjE/HeSZLD4bQ4+Sqcn/PcAJQoCTBXSNPpntyR9cgDuTaOmr
+	 xmxotcebp/un23kx0VsL+B52LUXr7kUu/KEpuLqTe4Kg4wdMXuGrEIX0eJbM2U+Kcrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqWVQxjJ;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD37606A698
-	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2F6606A335
+	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 11:43:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C2F6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C35F1F000D9
-	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534543;
-	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=d9zwzAojOT8G0FPNjDBwMJDcO0rw2ji9Iy5OT2xfAf0W6ffkAsfSKkt9TFHq2yPux
-	 sZ7ElQpMxuGot9otJ0HdX08FOFzfMoW4QmB+IegUdrC6ztr2Ds6tBwnYIBGgPVfy/S
-	 lfgWu4pxwsumepn+pY76wbcOXOiQDbU+F8v97QAAI5KWYyVjoMCMRHlU2kcjtkgJ10
-	 9kq71ytFbj8uxA54DjchILY91eTLxHFh8R8m5M3EhtlqC2QWOS3Wf2QJHYm7x29r2F
-	 xNslLHPT18qST2sITsmihedB8WLhxB8ENx/rD2mWM96ZOznTboODiDufFOcqydvGcY
-	 YH6e+1/btxAsg==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so772652766b.3
-        for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 00:55:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEX04hmXe/eQ7w70k7Zl1uio8BaNCj+yyUT5tPA87Z544n5i8XdX/tck1UA+JfGwn1XfCmIkeMyA0ZY@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsCDiCbebaq5iK8H3N9kfGAKMgsv3WhYECNLR9GPxqiwtqR8JA
-	YWjbnxZMx7ha+a2f3effCUZNMRVmNyQMiNbXgK8IHv3Mvf7L1YxZn6Qma8iHXw9+Cu2Dek4oWUg
-	TW1SpwtPB7Pn6rGIGXwvywtfLRYC6Z/s=
-X-Received: by 2002:a17:906:c10d:b0:c50:475d:980e with SMTP id
- a640c23a62f3a-c59ea82e680mr1260400666b.38.1798534541737; Tue, 29 Dec 2026
- 00:55:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqWVQxjJ
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bca4bb8f23so683824a91.0
+        for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 03:43:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798544631; x=1799149431; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LUjYdoSC0dPZS9zEKgT3BkrTb7t+60RPkdoLG0eUb14=;
+        b=FqWVQxjJiVe6pZ54+kfMEBlZNvTOhoyZJcM1SP0+K+i+SH0mJSOVXu+kEkCBDGF9yk
+         juYVFYOPOuSpnmNXy0V7swQI8X4QOf9HvmUHdrG6Q0YtljHJK8lhHWeK5rX5yOJnNX9g
+         iyPlLpEbsgLm2e7Tw8wF+krqsvqcS+nFcRf3sCM4rnzdKR0EIkDu6TDPupZ5jjpHx7l/
+         FBNEqw3ao9ZDm9QfmL6lKNmw+C7XdEk5jkO9waM4K5tbCR+oUGS9LBlzzoo7B2TzUgWA
+         /cGAtKWVF49djZ/Wo1+XUlUKlrYFakUgKZdM6Mh6ud4AChR7La7m4OWJ+uXHCqLIngBY
+         d4Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798544631; x=1799149431;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LUjYdoSC0dPZS9zEKgT3BkrTb7t+60RPkdoLG0eUb14=;
+        b=FzlzCnfFJQdUTxsf7AR9T6pG3ZRTUFLRRCOF49DATJID+CdRAaNqVp9dmfLUYYx8fB
+         ycQ0HIxkBv8jAxlbz9izz55hmaOwaFOEnX1TXHVoOobF9GZBN8sjJQg/5jtfT2HSjxBZ
+         rPFbRssPUXAnUfyrhT/77jKY1fLOXtOHtF7qXLI8ZZl/2GzQym5VZZMTxYFrPzaorC57
+         NJKzQCQHNeS9TjQS9iuyfjUl9cNsLQ/2Ah9wOiOg5Cqug165EF3lxzOPcURUZkH36tWg
+         +0vahiZOWsilw9FFzwSk4rjE+plgamK9GzuidlAEiOVlP9/BIPyfz5aEVuwsBZIOXpzU
+         QOzA==
+X-Forwarded-Encrypted: i=1; AL+hErEUudj6wdrhZDjELbwkpwh8GOhEaKUeTDAcJ4KmoLZ6H/xyDoOAg9Gpc77z3KXLBsVFEWKx/cjbaW5d@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOLz3GuQ4fwTxJmJh3++MQy4LhjrWPCY+X8ks0qWbmtWKAB5Ap
+	qNtW1oD7d8PRNw90vPl04nh2HSSgaunQ0XeEeboSNtLYqCfO6+YvEUOR
+X-Gm-Gg: AZFdTZekneMf7EmlETVQveFkMSkkoEGeE/gVWz4g8y5k4VR9YZVpluH130q3CSUjKM7
+	PLHZwd0qPLdb2q+9Fte77coXiypIF9ky0J4GdgR7P5DAmvOj/i9VTHRFt4pM+vZtlHUf0xMnjfB
+	TOCsC7JqZx+gCGLrf7qgo3xkAXVadoraAzmru/gP39E2Dn0bzzFntL3oO4h1bGhqvAKk7xBjXGY
+	XUWdtq1JZnJs9hW+U7h71GnxMr45XoU8dHlBjo408+fPzhertdpMoPi6oJCtVa/xtOmlhBPvIwH
+	hm9qLqOpWrkhRczrfKePz28alwAlTkSGXWdk1dpBnY0xy1yd+pldimTkH8Di4FK7AHO8/RfOFV5
+	Z+Prwxvyhha6gTlvbQLI+jWBU/pdhQnDRVvSwFmYefcN6384BxO0F+aYM0TSDt2X0Ac1p+nIP+p
+	1RLoakfXNqbCSutFhbmNhXj9uxM/SBnbYTt5bPPlMycF6GI4jivkoeg8hP0oXWtT3SYUI5oHEYO
+	uYhvw+S8z3bfBlTJ2ybI9Xpy31pTJb90nMZs4rHVjj7DD8gcR366XYa7Eya47GDkfkmWgXuDElH
+	OdcJ9cXqij02uxxlKx0pkQ9UPh0x7GmeIvQVum9ZXfV0D6xPu16jJraXPnN8ciolM2/5gf7YYkU
+	=
+X-Received: by 2002:a17:90b:1b02:b0:3b5:dd3e:9299 with SMTP id 98e67ed59e1d1-3bbbb443274mr12686338a91.10.1798544630550;
+        Tue, 29 Dec 2026 03:43:50 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm50839630a91.10.2026.12.29.03.43.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:43:50 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	netfs@lists.linux.dev,
+	Peter Graham <petegeeg@gmail.com>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH] smb: client: raise netfs zero_point when server EOF grows
+Date: Tue, 29 Dec 2026 19:43:45 +0800
+Message-ID: <20261229114345.695032-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,64 +103,79 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228234707.4104440-1-icb@fastmail.org>
-In-Reply-To: <20261228234707.4104440-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 29 Dec 2026 17:55:29 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
-X-Gm-Features: Aa3M54r7N2wZb8B1I4cpZ50FKrZtQAzrtsRKJDWSTZWj_N8vWOSSQrzyPPJz5sg
-Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
-Subject: Re: [PATCH 0/3] smb: smbdirect: fix the error paths after ib_post_send()
-To: Ian Bridges <icb@fastmail.org>
-Cc: Stefan Metzmacher <metze@samba.org>, Paulo Alcantara <pc@manguebit.org>, Tom Talpey <tom@talpey.com>, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 8:47=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
-e:
->
-> This series fixes what happens after ib_post_send() fails. Namjae asked
-> for it in the review of the send queue sizing patch [1].
->
-> Patch 1 stops ksmbd from posting RDMA READs that siw can't start, as the
-> client accepts none. These led to an error for work requests that were
-> queued.
->
-> Patch 2 waits for the device before the memory of a chain is freed, as
-> ib_post_send() can fail after it queued a part of it. It also refuses
-> RDMA transfers without data, which older kernels can request.
->
-> Patch 3 fixes a small race in the negotiation of the client that turned
-> up in the same code.
->
-> Two cases stay as they are. siw can also return an error for queued work
-> requests if no CPU is left for its TX thread. And ocrdma refuses the work
-> request that ib_drain_sq() posts, so nothing is drained there.
->
-> This series was developed with LLM assistance.
->
-> It was tested on ksmbd-for-next at 07903b99249a with KASAN, with ksmbd
-> and cifs.ko in one VM. Errors were forced with test changes in rxe and
-> siw, at the first work request and in the middle of a chain. The
-> connection is closed then and the client reconnects. Without the series
-> KASAN reports use-after-frees in the middle of a chain, and with siw for
-> a client that accepts no RDMA READs. With it there are none. Writes over
-> RDMA still work with siw for a client that uses MPA v1 and sends no
-> depth, and with rxe for a client that sends a depth of 0. A transfer
-> without data was tested on v7.2 with the new helper. The race of patch 3
-> was shown with an added delay and two VMs. Parallel reads and writes
-> without errors work with rxe and siw.
->
-> Nothing was tested on RDMA hardware.
->
-> [1] https://lore.kernel.org/linux-cifs/CAKYAXd_iVKD4nrV=3Dky6=3DTAsE4YzL3=
-quG8D3KjkwukO0Vxe=3DxaA@mail.gmail.com/
->
-> Ian Bridges (3):
->   smb: smbdirect: don't post RDMA READs that siw can't start
->   smb: smbdirect: drain the send queue if ib_post_send() fails
->   smb: smbdirect: arm the negotiate timer before the receive is posted
-Applied it to #ksmbd-for-next.
-Thanks!
+cifs_fattr_to_inode() only initializes netfs's zero_point when the
+inode has I_NEW set.  For an existing inode, it updates
+remote_i_size and i_size from fattr->cf_eof without raising
+zero_point.
+
+If a file grows on the server while the client retains a stale read
+lease across a disconnect (cifs_mark_open_files_invalid() marks handles
+invalid without clearing cinode->oplock), cifs_revalidate_cache() takes
+the CIFS_CACHE_READ() shortcut and does not set
+CIFS_INO_INVALID_MAPPING.  When a subsequent open or reopen calls
+cifs_fattr_to_inode() with the new server EOF, i_size and remote_i_size
+advance while netfs's zero_point stays at the old size (for example 0).
+netfs_read_to_pagecache() then sees start >= min(zero_point, i_size)
+and fills the range locally with zeroes instead of reading from the
+server, persisting even across fresh open() calls while the handle
+remains open.
+
+Reproduced on Linux v7.4-rc5+ (d14d00a5fea1 plus local KCOV
+instrumentation, cache=strict, ksmbd without durable handles):
+1. Client A opens a new empty file (receives RHW lease; i_size=0,
+   zero_point=0).
+2. The TCP connection is cut; the non-durable open and lease end on
+   the server.
+3. Client B writes 700 non-zero bytes to the file.
+4. Client A reconnects and reads the file (including through a fresh
+   open()); A sees size 700 but reads 700 zero bytes.
+
+Note that Peter Graham's pending patch ("smb: client: act on a pending
+mapping invalidation before caching on open") handles the sibling case
+where CIFS_INO_INVALID_MAPPING was set while no read caching was held,
+but does not cover the stale-lease reconnect case where
+CIFS_INO_INVALID_MAPPING is never set (and stale write caching across
+reconnect needs separate follow-up).
+
+Because zero_point means the server has no data at or above that
+offset, any non-readdir attribute update reporting a larger cf_eof
+directly contradicts a lower zero_point.  Raise zero_point to cf_eof in
+cifs_fattr_to_inode() when !from_readdir and cf_eof exceeds the current
+zero_point.  Raising zero_point can only replace a local zero-fill with
+a server read of a non-uptodate folio.
+
+This does not invalidate folios that were already uptodate before the
+disconnect, so the tail of a cached partial EOF folio can still read as
+zeroes.  Fixing that needs the stale lease state itself to be dropped on
+reconnect.
+
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+ fs/smb/client/inode.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
+index 2027f951d..d72140565 100644
+--- a/fs/smb/client/inode.c
++++ b/fs/smb/client/inode.c
+@@ -234,6 +234,12 @@ cifs_fattr_to_inode(struct inode *inode, struct cifs_fattr *fattr,
+ 		clear_bit(CIFS_INO_DELETE_PENDING, &cifs_i->flags);
+ 
+ 	netfs_write_remote_i_size(inode, fattr->cf_eof);
++	/*
++	 * If the server reports a larger EOF than netfs's zero_point, raise
++	 * zero_point so netfs does not zero-fill existing server data locally.
++	 */
++	if (!from_readdir && fattr->cf_eof > netfs_read_zero_point(inode))
++		netfs_write_zero_point(inode, fattr->cf_eof);
+ 	/*
+ 	 * Can't safely change the file size here if the client is writing to
+ 	 * it due to potential races.
+
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
+-- 
+2.49.0
+
