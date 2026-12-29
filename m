@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502887;
-	b=Sdnr7vY/iil8dnauBsjUu1El3B0VdhZsKxjfqOq56d7QVMTTrLfJOXNA2spAn4OdLLB+
-	 NBYP1oiZpIa97vehNrZVFob5apwddZmocaZw6FBV7Q1wyCnPUtPmKWDdJp6LMn82bS//r
-	 +3CvLoPPJCqJ7u6HrssG90Z2OC5kWdCITbjhROyQIuMBZAbiebQNp4epC6qJ1/YhciC6Z
-	 Gt/q8U3vFLQzDHP+izKW7zwjurX0ucvxWQNBk4zQxZuBP3/QFOB75iAEEEndQHrDEPHW4
-	 emx0skqNvsNixRmalfYZA3gLWeQqyHvnBAklwZuADRFv5tie4idQVf34VVm3y4nH2wg==
+	t=1798506597;
+	b=fX+T4/UwLVN+8M9RUi4ClfmjJUz3Dwl7I5DrTj/BeXMgMJ/wPJImSpUWJSnWMvVmz3kP
+	 y1r0qlOx4LIROXPdwxuE0Q936Q3DXF36ngCJ1Xm0BypD1BAgNSOgN5wt4BYl2inHdV85o
+	 cvqEKNjPbOMDOSeUeJBcgH2CgfEcp5V870HrbM1lRb1lyL2Yr7JUN+fF8h/ILd0uxPhrb
+	 KfARNywO9wqdE+0xv4LjepjeKRTkE4sBcEMTNmkuPi1VWTWdPzThwKSU57vW96B827sAD
+	 43Z0iRoT02ZPB8lX2ame6WLv0LRQHi/0ontZZ5rrf5yQCOGgl7B4s1lqloynOm2bVGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502887;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CaBwNGszPvOF8MRBC6eTbqXBfXey3FbwwAyICZDpoSY=;
-	b=cBk6rNMh+7hVXzVDXDnVKolKxhFHDihbed1GJoPCJOpD4Y5azEwxqJ1e+I3ygbKepkq3
-	 ncgaKAb/QRMbQJtkSE2ov3m92zCD6fmXyLp5luY7OXinTmoIW+hMPSYrdHqbq/lRQJTjH
-	 MS8wXsZshGtq/bJZvw6DLkmwvH5QD5GUttxGdqQxNyJEzZOm401kz8NJ1ii0SCQSVAgG4
-	 vr+8ZbUoJGmBOirhSNLNq3DUq0930D2v0dpl+rwYs5HupSVyIpFb9pbxp3XHNoJQp/DrO
-	 /Erss15hmg9pe3fHUjgQdOlffN3OXaZxB02G1kh/RlcSR83fgn9cyhlb4ncJA9ILP1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506597;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=N562swIDzQn0ipMr2AyQiak4xahzFOu9la25LU3x6Jk=;
+	b=ZllJYP8HrtLQhGptLuf2nqxss/CG0ZRxzAVgBnh5WV3k8ruz1W+P432tqTPBTGiwolKA
+	 OSoEWz2zVNko3Li3n6KHWiF2axGsRWWyY1A4hUybTcpJEdzFLf8uaVor8c0s7sRuwbXBj
+	 7D3nJqGQcT0IHVxBSYqJUOeSBYXJHZLlbQWB0FSxhSVQvl3hrje2/PumPk8oDRWqmXpLj
+	 j6FCkKLXzqawzdDssqOeG1s6MHzrW+txKlRpIO+DZX8uxgIcA15T3Vc+L5jL7VRI12Sxf
+	 3n2mwjtfOXHInvRZURNsdCOZz1I84R7XbbFNMJxx66HXTBKDFLRRZYjxmQ9TLu/zlAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4N7osTN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=LfGItv6P;
+	arc=none smtp.remote-ip=91.218.175.189
+Received: from out-189.mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E1F606A31F
-	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 00:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9527D606A31F
+	for <linux-cifs@vger.kernel.org>; Tue, 29 Dec 2026 01:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9527D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4N7osTN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3308D1F000D9;
-	Tue, 29 Dec 2026 00:08:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502887;
-	bh=CaBwNGszPvOF8MRBC6eTbqXBfXey3FbwwAyICZDpoSY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n4N7osTNkBqpac7OCgk5qa9q5qUEsgDM7AkSdWV8aChu1zs1UCdF1MYc62wIiOjWZ
-	 DykQaFRI5+FxgwI9Kk6LnUk8wYRuHwfE10m98bNoEet2C5c4BaeyLpqR2oZlLv6+Xc
-	 ctgV1WojFW9qGAKeYkpMGOxx+37dzr6Jw80XXSP96pmb5OtEQSk1sX141GvdpxQk8y
-	 q2hflCq2l4JOYcVxvnkVl2aZJ3Zsv8KjUaJ0uVZw+6QOBUhgvlyKu9/SXwvujT+yW4
-	 nd0OvTPG1O2nBLqyWWhEe2SMVPY2Duec3e1QHQWU5W4AiZgBtVylAryuK/zfNIVWNg
-	 heb7DNk9OyKRg==
-Message-ID: <sashiko-outbox-291001@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] smb: smbdirect: fix the error paths after
- ib_post_send()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Bridges" <icb@fastmail.org>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261228234707.4104440-1-icb@fastmail.org>
-References: <20261228234707.4104440-1-icb@fastmail.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=LfGItv6P
+X-Envelope-To: linux-cifs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ex2AerZZWk1OLwwPQcLU5SuMHATGd4mzXMzI8fclSb0=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798506593; v=1; x=1799111393;
+ b=LfGItv6PUsazywrdQJtNp8G+X/YgN+ei1Xb2KGjPhyHwIjH8OYGw95seLIcgZtSCX1iSCu/o
+ YAE3q2wNVA6JDneEv9gmLXjQdl3OPfn1FbgFpIAUhvKrP/EGqk0I++A46yP5+yma6phn240aIKj
+ 2qqwYN3UKdoylD7akx0pKyQGSHe1WoYBfaM83SlfTrkFi/fgh1XRahqs8HP6iz8HSb5I/CCadbU
+ Sa9nS3Qumvp/UYmZOZKT748sHagxE0IaKtqdn9qvCM3uGPDipkpySfmUtOqxsVauJxgWzlhidvE
+ MzKTv9DwEIQZX4dzitR4dDsAVI4ax3/eIu/qcXhNR8DSA==
+X-Envelope-To: linux-cifs@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0d261cfa70d153df;
+	Tue, 29 Dec 2026 01:09:52 +0000
+X-Mizu-Trace-ID: 0d261cfa70d153df
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a1b013fe-5cfe-4c1d-8557-43c121587dcf@chenxiaosong.com>
+Date: Tue, 29 Dec 2026 09:09:49 +0800
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,16 +60,52 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 00:08:03 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 00/17] smb/server: optimize SMB2 reply buffer
+ sizing
+To: Ian Bridges <icb@fastmail.org>
+Cc: linkinjeon@kernel.org, tom@talpey.com, senozhatsky@chromium.org,
+ ChenXiaoSong <chenxiaosong@kylinos.cn>, linux-cifs@vger.kernel.org
+References: <20261219063408.660226-1-chenxiaosong@chenxiaosong.com>
+ <20261229000118.112920-1-icb@fastmail.org>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261229000118.112920-1-icb@fastmail.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 3-patch series:
+Thanks for your review. I will fix these issues.
 
-- Patches 2 and 3: no issues found.
-- Patch 1 ("smb: smbdirect: don't post RDMA READs that siw can't..."): 1
-  potential issue (1 Medium)
+On 12/29/26 08:01, Ian Bridges wrote:
+> Hi ChenXiaoSong,
+> 
+> I tested ksmbd with and without the series. I have replied to 2/17, 6/17,
+> 12/17, 13/17, 15/17, 16/17 and 17/17 with my points on each patch.
+> 
+> I can also reproduce the points that Sashiko raised on 12/17 and 15/17.
+> They are covered in my replies to those patches.
+> 
+> One point is about several patches, mainly 1/17, 4/17, 8/17 and 10/17.
+> 
+> The sizing helpers repeat some rules. Four cases of smb2_rsp_bound() have
+> the same length check and the same max() with min_payload.
+> smb2_query_info_rsp_bound() computes min_payload again, although its only
+> caller applies it. The header plus the smaller of the requested and the
+> allowed length is written out in three functions.
+> 
+> smb2_allocate_rsp_buf() also has its own list of commands to size, and
+> both callers turn a bound of 0 into the largest buffer. Could
+> smb2_rsp_bound() check the length and apply min_payload once for all
+> commands, and return min_payload for a standalone command that it does not
+> know? The list and the special case for 0 in smb2_allocate_rsp_buf() can
+> then go. Truncated IOCTL and QUERY_DIRECTORY requests also get the small
+> buffer this way.
+> 
+> Thanks,
+> Ian
 
-A detailed review has been sent as a separate reply to patch 1.
+-- 
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228234707.4104=
-440-1-icb@fastmail.org
