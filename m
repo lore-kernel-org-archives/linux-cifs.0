@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798664773;
-	b=pviK8Sfwf1a9nUrQZE2eeGrMcieI/6yu0aeqG6SNwDz8laEcvUG7OL57PU5N/h/oCwYy
-	 ard6DVR59Fqj6Z3A7t2VoAzotEV0Ep6I8Nqj5zPDHE4pddgMC5tnPOgt7r+YO8FTzUk2i
-	 7yr23II5M3w/8MVaQ/JiZP6vKPxltx9c/wo+xx72wwtslcoDhdNtTRyT2p5yNMcAf4Z6j
-	 uP/Hy+VY0Y8sLSyGJSYQ9AO9B0tw0RkTQaRBdorGrArWX8LbHirkfZHcY+kllHDanl/A1
-	 VQETGJUY8LwvZeN5VX3y/bbR8kFCs1jKEt0Vh/TFyNR////GIiOh51jsC2u3XtuGHdA==
+	t=1798664928;
+	b=NtxnueqpVJnzw15jizr+/vMdwcPGQlK5JnTiOWNv8LzLTo9yqaJ0Kri07/hV6OIBa9Yj
+	 ideCLKQtXWtpn0+KhEECOooaCA56F+9W3yqWtO7mGwflY+2U3JmgGixdX2/z8yuM59h1e
+	 qOsez+KyKvbIFM8NkA3PZ+IzfOBOW8Z84JftcRpTCFLMmHi1KB2camKckaJQkbiZTLTVk
+	 YZhnd+SAcQ6Dum6MRYYo3Og71HRitlmVUaKbMmGMI9CvGQrWiPAZmtisEgA7MFA9MNQH9
+	 J+IjIlJ3EZqepck6UhS/hb4ODwu53sFp/626p8sFhtWAOUYYUA0otOYK+PD0nDSVMXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798664773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664928;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pLNA4DSzIVbWl98tTNCzp9vi9XyWiIiaI6bvLAHV2rI=;
-	b=q/w0eHCsguZHyd7cDxuykm98b02GyU6dlVSWPu0NQLZS4pPiSlwqSQvCFflbLZhNpH7j
-	 yM5fs0Hd1O1aoblZcEZmZqokmYdofwd+9BEigJqcfDPnMHtNfyDxSA7j7/eKAjNWXote8
-	 OnrqJcWveDsgOFsLoOuuzSau4/6l6UccdNV37M65i6B2jH2L9Pym/aICs2cdCdMyXUrQ4
-	 qjh3Pju94mXK13O3XvpdUgEv/0MTom6kwYgQBlBWK+kHuXbxoWlhhR/Zv8N53wUVFbXLc
-	 RrWmDaByGWDKaUIbgz8Eyep7GtoLeo8HVp3PuLk1oA+ekJ6s6PJuy2vUR3B3oEMpo5A==
+	bh=YPo5bnyUCa6M3QLGjbQpO64rhHa14gV1sdSMOy9olEU=;
+	b=B7UqWMtPimmUs+iFv/3r4outsJcRqgC2HI1wmM0A0Rw4jRkhvXnYxL3rvnOg99Sq0IqY
+	 jJdBi5Ws3BYJqW3TitSvJ9epF3DacWDxBuywG+6QBDnnbRGD3f57qJmIrYKRV6Y24iTy4
+	 Ce28gNINI3Y2C7vfFye9cop7mnBypYa6AIORC9orfEMbdMkguN+Kj/aiQtBrqHd9zZdM5
+	 JX+NptmLcbxBbsXPeuLX33Z9NPxeAVw1R67HV20tSxdvL9mTn8LKTkZIbxikLO9XH6gIE
+	 YtSLKyPFOfqt+vjUl4rg96HXg0H/FvWIeMGbRrPQskLMakVC8GnUD6ViUU7jwjzQQ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpOGk8gF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv3++HRv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E81606A31F
-	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 21:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BD7606A31F
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 21:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpOGk8gF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6D11F000DA;
-	Wed, 30 Dec 2026 21:06:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv3++HRv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B7F1F000DA;
+	Wed, 30 Dec 2026 21:08:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798664773;
-	bh=pLNA4DSzIVbWl98tTNCzp9vi9XyWiIiaI6bvLAHV2rI=;
+	s=k20260515; t=1798664927;
+	bh=YPo5bnyUCa6M3QLGjbQpO64rhHa14gV1sdSMOy9olEU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dpOGk8gFfnTpNxY3n/R7/DOoRut5+axZ8YfVpXYefvRR07s1qve/61XZKk8OKlqEN
-	 E9SZxFOoGJLxlGzGuztcDinc+4tNhaGhQOa3Or3F5dTOnLchnb9/uGVXo2YaYLoock
-	 LnTTpilRxna3B/9gYfG1goDwi/1e55cbazupUDcduAMk1RI+1FVwolmMWPeD2EM7YF
-	 sfNpX+P/Thy8yx06QLs+2amtTYdc0igqoPta45qlBuhFISUXOCLXpkwFCgfVfNso+v
-	 y0v9M8rLh2IBB7DuF8+cZCQNgQY/tylQ+VPWpmFGnZSepfjNquPvxYuI4X4X7NMTOn
-	 H3+ePJFIQZ76g==
-Message-ID: <sashiko-outbox-293307@kernel.org>
+	b=Sv3++HRvzi0JZECuiLW5nUyUpofk8MHL/YA6ut5MyrLmvns77rBxg5pdvSj3d5FFS
+	 M4dqaUJNU3wukQpH8HcCgT05bkOpHOV1jw2QOVeBtC71qMkKUzHko7jEr1JJPydA3+
+	 w4zv+vY3I/EPRorOjxF3SE5cQG0fC7GXW+Z7OjJVMu7G/qdNZ1j7Rb9olF4xQCAI9f
+	 Ts2mxXBgUnNhP8iFEdYPMIX/kqK+3ybTrxWs0XtoWZDkl0B0udUSRMUyBg6Kbz5jyY
+	 CXFO0xVMswCvc/WpgrPyNaaftug73DMdceDxjGwGXXQ0CUMCz9PkXL3jK1PMHn+55A
+	 ONcWXiKzxtPsQ==
+Message-ID: <sashiko-outbox-293309@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ksmbd: report whether a named stream was created
+Subject: Re: [PATCH v2] ksmbd: do not extend a named stream by a write of no
+ data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Bridges" <icb@fastmail.org>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261230205823.870844-1-icb@fastmail.org>
-References: <20261230205823.870844-1-icb@fastmail.org>
+In-Reply-To: <20261230205649.870791-1-icb@fastmail.org>
+References: <20261230205649.870791-1-icb@fastmail.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,36 +60,33 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 21:06:12 +0000
+Date: Wed, 30 Dec 2026 21:08:47 +0000
 
-> The CreateAction in the response to an SMB2 CREATE tells the client wheth=
-er
-> the file or stream was opened, created, overwritten or superseded. For a
-> named stream, smb2_open() always sets it to FILE_CREATED, even if the
-> stream already existed and was only opened. A client cannot tell from the
-> response whether it got a new stream or an existing one.
+> An SMB2 WRITE can have a length of 0. For a named stream,
+> ksmbd_vfs_stream_write() does not treat this as a special case. It reads
+> the stream, extends it to the end of the write if that is beyond the end =
+of
+> the stream, and stores the result. The end of a write of no data is its
+> offset, so such a write at offset 50 turns a stream of 10 bytes into one =
+of
+> 50 bytes, with zeroes at the end. If the file system cannot store an xattr
+> of that size, the write fails with STATUS_DISK_FULL. At an offset of 64 K=
+iB
+> or more, which includes the end of a stream of the maximum size, it fails
+> with STATUS_INVALID_PARAMETER.
 >=20
-> Only set FILE_CREATED if this open has created the stream. Otherwise the
-> stream existed, and the action follows from the disposition that the clie=
-nt
-> asked for (MS-FSA 2.1.5.1.2). Do not use the action that is already set f=
-or
-> the file. It is FILE_CREATED if this open has created the file, but anoth=
-er
-> client can have created the stream since then.
+> According to MS-FSA 2.1.5.4, a write of no data succeeds before any of th=
+is
+> is looked at, and changes nothing. Handle it at the start of the function,
+> and only check that the stream still exists. If it was deleted, the write
+> fails with STATUS_FILE_CLOSED as before, like a write of data.
 >=20
-> An AFP_AfpInfo stream that ksmbd synthesizes for a client that opens it is
-> reported as opened, because the client did not create it.
->=20
-> This only corrects what is reported. An existing stream still keeps its
-> data if it is overwritten or superseded, which is a separate problem.
->=20
-> Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+> Fixes: f44158485826 ("cifsd: add file operations")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ian Bridges <icb@fastmail.org>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230205823.8708=
-44-1-icb@fastmail.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230205649.8707=
+91-1-icb@fastmail.org?part=3D1
