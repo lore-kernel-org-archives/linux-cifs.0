@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798610237;
-	b=k87rCaVLUWWgv/oFBLS4u/XZjsEsMgFpDTGqTLTjOK0Vu0hBFeMtE39kkvWHKiMgU+XI
-	 YOonB3ANuVo8h4Z6DTE+RV3b5IQKrnjEjXktEu9ZARITf07NOb+8EwNjIlFilTOqk/3KM
-	 KcWL6cZHPp7hsemUaIZ4XgfG00PYXN1QQ9RgEzr93qBnqMPvKtvZezGiD6vfhHY5qD5PS
-	 LTct0qq4nd+lOVzAdAr2oXSw1s7wekp7G046TwSAh5RfikXGOgS9372lrJ18Fou8noY2Z
-	 n1NuyiEuplBnDE4d/vLByH3hiiCPlWW8jKt/EFmMu2C5qP9EReSaUzd3O9+q/Zr8r2g==
+	t=1798610308;
+	b=n7Az0SkyknZ2yVgfDFXPaww2RamsldIS3DoKnlylUvZxtn9hmCdRSgbzuQBPNLg9r2xW
+	 IOCAtnDV1VqBkDXMkvexMQDuJXaq10N10/+WDdl1HPR0hrZA6zWLTX1JvSkkA4luy3vkr
+	 r3FWDwI9l3YRP58s5s1Y3k2DpD3UQjPWEfFKfiHN0zaWiWJXk5fdNIY2zbh7S8NDSBaKx
+	 nTv/37s1yLu2HHUb053f8/SXe2Htu8oHDLNennkmdTQTE6agmi9iPBj9JetK+OuT2o6KW
+	 RhrIqpuqXSlmf0kIS2uP2qoEgjy5UJiJPzs5eaDbYzUxutTiiz30LsKfpt4e6IbD82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798610237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610308;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VxhD/w+3Df2a2/uIbBqHX6pUklomW9Xv3fz8uCbz5Hs=;
-	b=MrjDKV+2rarldcqReo58nBvdcITq8qIj56ksBm32f6PPmjMIt6FT+4491Uvb1JYmTDqD
-	 /wu8zg5bZ6ytHc5EsTAsnT5PEXjyNORUPk9FIHiUSZX4Vf37HeaIJo0D2twi4OiMZk/ZC
-	 71SG/eP49D1wX5o8eqveZ9TYHCy4B5nDnEHAQVCBnWBJv8qJbJQhwoMsuXIfeh6P/iRSg
-	 pwKuLBUwn1lQVUSh1eGpQMqMW2vXMgTtcgL2PxB6gwuSqOVKE99mMPJ8XPHMJkelN8Pbf
-	 MORcO5dUosn7UrmPScVSnj2tUCbby8kgJwMCO8CwCvzbXcdC4Trc2SFfLpLbVwzXnrA==
+	bh=XbOdsOoNrG3ysdHUJwa0WodY7wJA7jvj4lzaWpsuG2A=;
+	b=jD4mjSvX3CWmnv1emC85D0Z/tqHYFD58uSaMiDtT+/DlgVZFU7OAY5vlpuba41XLzOVm
+	 UtfzbdmPaqY+X3H8YGYHySfckZ4IlRRL6lBqxtP+Amcwq8JyLPYsiDazRIBxh5nkByESY
+	 ZTFVSyNnMtlzVOt8PUKBEGXUJN4slPUkmbqnFP0CbZAg/oPIN4340FsASrFNwPFs2TOka
+	 VOmqzLFUpqg74hkDRUqcIwK82ZTJzzMjGg7VpcWkLBkjZ9swfgbZVdc72FARfwzwbgfof
+	 OZe7DGL1hEuzBV9lOzC9XuDTBFSznfc2H5aLmDAdL/5MCx9sJRKQp1ao50xAJvhbfSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrfWLlGa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LO6tZMQ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD62E606A31F
-	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 05:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBD9606A683
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 05:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrfWLlGa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F111F000DA;
-	Wed, 30 Dec 2026 05:57:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LO6tZMQ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50DE11F000DB;
+	Wed, 30 Dec 2026 05:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798610237;
-	bh=VxhD/w+3Df2a2/uIbBqHX6pUklomW9Xv3fz8uCbz5Hs=;
+	s=k20260515; t=1798610308;
+	bh=XbOdsOoNrG3ysdHUJwa0WodY7wJA7jvj4lzaWpsuG2A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OrfWLlGaxUHgDu06qCaPeKQNGvBVjOMxOhbxxsk6CQa3I9FwxsWmY+xAkb+NWb/x6
-	 Wck4+P5V2y9dSTuT+DHlBYf6P1m0ct/0jEnpqTcQGC0Baw+S4350lPIG5e1lgScypQ
-	 gQuO4beO9TIYBbkRCJlJRBgGmSsVpNiXhjDH8LBb7pp6lKNVspPnfNS0Z7mXyDZBjk
-	 wWcax2a7VeA+TK6PH27yd+pPoJcJPX48wg9YjN+BjO4OSQY8ijGGeDkTi1jO+STV0e
-	 7rkYwgGJc+q+5FROw6+eDsBboF7do90onrWUiyy2ohPcb+oCwLsQ3JUxdAZsl4344p
-	 /o73WpEacaA7w==
-Message-ID: <sashiko-outbox-292329@kernel.org>
+	b=LO6tZMQ06+JKKa8pkzdOeUnQYBNkmd70PvydLaYtnGDWi3rU5natXNC/jRk3GDYYn
+	 CeegsNTEtlL78A0X3f8h6xXt/jrOu+CatAwFEcnWzS0mKSfvt158sAXlVvAFlphs5C
+	 5MZeUoP9wlCt5VW9SVXuRkzu4S5E2k9IeThITeHHKGUSEMP7w084/DVCo//gzq04gq
+	 5cwLmhQlsulz+XzYr8QellT/rf6bmc57Qfp3IaD0aGO4E789xCst3eA2JRiiItk+kq
+	 hAYIWsj2EP/cUaGJkAvZhVNLs/h4vL9tr4SZ55kCMGmtNtTMuDhdYkRQyE7BKYXVUZ
+	 hv0FwWOVrTFkQ==
+Message-ID: <sashiko-outbox-292330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] ksmbd: do not derive encryption keys for guest
- sessions
+Subject: Re: [PATCH v4 1/4] ksmbd: enforce mandatory encryption and keep
+ required signing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hang Nan" <nanx95726@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261230054300.204891-4-nanx95726@gmail.com>
+In-Reply-To: <20261230054300.204891-2-nanx95726@gmail.com>
 References: <20261230054300.204891-1-nanx95726@gmail.com>
- <20261230054300.204891-4-nanx95726@gmail.com>
+ <20261230054300.204891-2-nanx95726@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -61,206 +61,250 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:57:17 +0000
+Date: Wed, 30 Dec 2026 05:58:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] ksmbd: guest/anonymous sessions bypass global mandatory
-  encryption
-- [Medium] ksmbd: ntlm_authenticate() sets IS_NULL and skips user check
-  on reauth
-- [Medium] ksmbd: lost session_setup_reauth on NTLM round 2 races with
-  key reads
-- [Medium] ksmbd: missing per-session lock in smb2_sess_setup() races
-  with key reads
-- [Low] ksmbd: commit message inaccurately claims smp_load_acquire()
-  addition
+- [High] ksmbd: stale session_setup_reauth in compound bypasses
+  encryption policy
+- [Medium] ksmbd: NTLM reauth round 2 overwrites keys and keeps
+  kerberos_expiry
+- [Medium] ksmbd: IN_PROGRESS Kerberos expiry check drops sess on
+  encrypted replies
+- [Low] ksmbd: dead tautological state check in
+  ksmbd_get_encryption_key()
 --
 
-commit ba664f668df987391291fe166a43c733eab26e0a
+commit b6780e62071b71f40f8c6cc6fd4a9c74f4c5da77
 Author: Hang Nan <nanx95726@gmail.com>
 
-ksmbd: do not derive encryption keys for guest sessions
+ksmbd: enforce mandatory encryption and keep required signing
 
-This commit skips SMB3 encryption key derivation for guest and anonymous
-sessions, sets SMB2_SESSION_FLAG_IS_GUEST and SMB2_SESSION_FLAG_IS_NULL
-in NTLM and Kerberos session setup, publishes sess->enc with
-smp_store_release(), and checks sess->enc in tree connect and RDMA
-transform paths.
+This commit tracks mandatory session encryption in sess->enc_required,
+preserves negotiated signing when encryption is optional, and enforces
+encryption on plaintext requests and reauthentication.  It also adjusts
+key lookup, Kerberos expiry checks, and NTLM reauthentication handling
+while a session is in SMB2_SESSION_IN_PROGRESS.
 
-> Publish sess->enc with smp_store_release() after generate_encryptionkey()
-> fills the key buffers, and read it with smp_load_acquire() in
-> ksmbd_get_encryption_key().  A pipelined encrypted request for an
-> IN_PROGRESS session can otherwise observe the flag before the key writes
-> are visible on weakly ordered CPUs.
+> diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
+> index 9c143ac43042e..7cee3f1301eed 100644
+> --- a/fs/smb/server/auth.c
+> +++ b/fs/smb/server/auth.c
+> @@ -802,12 +802,27 @@ static int ksmbd_get_encryption_key(struct ksmbd_wo=
+rk *work, __u64 ses_id,
+>  		 * buffers.  Anyone can encrypt with those, and a decrypted request
+>  		 * skips the signing checks, so never decrypt with them.
+>  		 */
+> +		/*
+> +		 * IN_PROGRESS is a reauthentication of an established
+> +		 * session: its old encryption keys remain valid until the
+> +		 * second NTLM round completes.
+> +		 */
+>  		sess =3D ksmbd_session_lookup_all_states(work->conn, ses_id);
+> -		if (sess && (!sess->enc ||
+> -			     (sess->state !=3D SMB2_SESSION_VALID &&
+> -			      sess->state !=3D SMB2_SESSION_EXPIRED))) {
+> -			ksmbd_user_session_put(sess);
+> -			sess =3D NULL;
+> +		if (sess) {
+> +			int state;
+> +			bool enc_ready;
+> +
+> +			/* Pairs with smp_store_release(&sess->state, ...). */
+> +			state =3D smp_load_acquire(&sess->state);
+> +			/* Pairs with smp_store_release(&sess->enc, true). */
+> +			enc_ready =3D smp_load_acquire(&sess->enc);
+> +			if (!enc_ready ||
+> +			    (state !=3D SMB2_SESSION_VALID &&
+> +			     state !=3D SMB2_SESSION_EXPIRED &&
+> +			     state !=3D SMB2_SESSION_IN_PROGRESS)) {
+> +				ksmbd_user_session_put(sess);
+> +				sess =3D NULL;
+> +			}
+>  		}
+>  	}
+>  	if (!sess)
 
 [Severity: Low]
-Is this commit message description accurate?  smp_load_acquire(&sess->enc)
-in ksmbd_get_encryption_key() was already added in commit "ksmbd: enforce
-mandatory encryption and keep required signing".  The only change in
-fs/smb/server/auth.c in this patch removes the comment about IN_PROGRESS
-reauthentication, which the commit message does not mention.
+Is the state check here dead code?  SMB2_SESSION_EXPIRED,
+SMB2_SESSION_IN_PROGRESS, and SMB2_SESSION_VALID are the only three
+states defined in fs/smb/server/smb2pdu.h, so the three-way inequality
+is always false and smp_load_acquire(&sess->state) is unnecessary.
+
+[ ... ]
 
 > diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-> index d1a8147c50675..33977dd44a42a 100644
+> index da42fab68feb1..0b368a91d86bc 100644
 > --- a/fs/smb/server/smb2pdu.c
 > +++ b/fs/smb/server/smb2pdu.c
-
-[ ... ]
-
-> @@ -2522,6 +2523,7 @@ static int ntlm_authenticate(struct ksmbd_work *wor=
-k,
->  		 * on reauthetication.
->  		 */
->  		if (conn->binding =3D=3D false && ksmbd_anonymous_user(user)) {
-> +			rsp->SessionFlags =3D SMB2_SESSION_FLAG_IS_NULL_LE;
->  			ksmbd_free_user(user);
->  			return 0;
->  		}
-
-[Severity: Medium]
-Can this branch set SMB2_SESSION_FLAG_IS_NULL_LE and skip user verification
-for a non-anonymous session?
-
-When sess->state =3D=3D SMB2_SESSION_VALID, this checks only the incoming
-anonymous user before ksmbd_compare_user(sess->user, user).  Reauthenticati=
-ng
-an established authenticated or guest session with an empty NTLM username
-skips ksmbd_compare_user() and NTLM credential verification, returns
-STATUS_SUCCESS, and reports SMB2_SESSION_FLAG_IS_NULL_LE while keeping the
-original sess->user and signing/encryption state.
-
-Checking ksmbd_anonymous_user(sess->user) here as well would avoid matching
-non-anonymous sessions.
-
-[ ... ]
-
-> -	if (smb3_encryption_negotiated(conn) &&
-> +	if (!guest && smb3_encryption_negotiated(conn) &&
->  			!(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
->  		conn->ops->generate_encryptionkey(conn, sess);
-> -		sess->enc =3D true;
-> +		/*
-> +		 * Publish sess->enc only after
-> +		 * generate_encryptionkey() has written the key
-> +		 * buffers; readers pair this with
-> +		 * smp_load_acquire() in ksmbd_get_encryption_key().
-> +		 */
-> +		smp_store_release(&sess->enc, true);
->  		if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION) {
->  			rsp->SessionFlags =3D SMB2_SESSION_FLAG_ENCRYPT_DATA_LE;
->  			sess->enc_required =3D true;
-
-[Severity: Medium]
-Does NTLM reauthentication of an expired Kerberos session lose
-work->session_setup_reauth on round 2 and overwrite live encryption keys
-while lockless readers copy them?
-
-On round 1 (NtLmNegotiate), smb2_sess_setup() sees SMB2_SESSION_EXPIRED,
-sets work->session_setup_reauth, and writes SMB2_SESSION_IN_PROGRESS to
-sess->state.  Round 2 (NtLmAuthenticate) runs in a new ksmbd_work that sees
-SMB2_SESSION_IN_PROGRESS instead of SMB2_SESSION_EXPIRED, so
-work->session_setup_reauth stays false and ntlm_authenticate() falls
-through into generate_encryptionkey() while sess->enc is already true:
-
-CPU0 (NTLM round 2)               CPU1 (encrypted request)
-smb2_sess_setup()
-  sess->state =3D=3D IN_PROGRESS
-  session_setup_reauth =3D false
-  ntlm_authenticate()
-    generate_encryptionkey()      ksmbd_get_encryption_key()
-      write smb3decryptionkey       smp_load_acquire(&sess->enc) =3D=3D true
-                                    memcpy(..., smb3decryptionkey)
-                                      <-- data race / torn key read
-
-Because ksmbd_get_encryption_key() copies the key buffers without a lock in
-SMB2_SESSION_IN_PROGRESS, concurrent encrypted traffic on the same or a
-bound multichannel connection can read torn keys.
-
-Skipping the session_setup_reauth early return also leaves
-sess->kerberos_expiry set (so the next request re-expires the session) and
-causes a failed round 2 to unregister the live session in out_err.
-
-[ ... ]
-
-> -	if (smb3_encryption_negotiated(conn) &&
-> +	if (!guest && smb3_encryption_negotiated(conn) &&
->  	    !(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
->  		conn->ops->generate_encryptionkey(conn, sess);
-> -		sess->enc =3D true;
-> +		/*
-> +		 * Publish sess->enc only after
-> +		 * generate_encryptionkey() has written the key
-> +		 * buffers; readers pair this with
-> +		 * smp_load_acquire() in ksmbd_get_encryption_key().
-> +		 */
-> +		smp_store_release(&sess->enc, true);
->  		if (server_conf.flags & KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION) {
->  			rsp->SessionFlags =3D SMB2_SESSION_FLAG_ENCRYPT_DATA_LE;
->  			sess->enc_required =3D true;
-
-[Severity: Medium]
-Can a concurrent SMB2_SESSION_SETUP re-enter key derivation while
-destroy_previous_session() drops conn->srv_mutex and race with lockless
-key reads?
-
-smb2_sess_setup() only holds conn->srv_mutex and publishes sess->enc before
-calling destroy_previous_session() and setting SMB2_SESSION_VALID.  When
-PreviousSessionId points to a session on another connection,
-destroy_previous_session() unlocks conn->srv_mutex while waiting for the
-old session to go idle:
-
-CPU0 (setup 1)            CPU1 (setup 2)          CPU2 (encrypted req)
-krb5_authenticate()
-  generate_encryptionkey()
-  sess->enc =3D true
-destroy_previous_session()
-  ksmbd_conn_unlock(conn)
-                          smb2_sess_setup()
-                            state =3D=3D IN_PROGRESS
-                            krb5_authenticate()
-                              generate_encryptionkey()
-                                write keys        ksmbd_get_encryption_key()
-                                                    memcpy() <-- torn read
-
-Because sess->state is still SMB2_SESSION_IN_PROGRESS, the second setup
-overwrites the key buffers in place while ksmbd_get_encryption_key() copies
-them locklessly.  If that second setup fails authentication instead,
-out_err unregisters sess and CPU0 later marks the unregistered session
-SMB2_SESSION_VALID.
-
-[ ... ]
-
-> @@ -3343,9 +3381,9 @@ int smb2_tree_connect(struct ksmbd_work *work)
->  		rsp->hdr.Id.SyncId.TreeId =3D cpu_to_le32(status.tree_conn->id);
->  		share =3D status.tree_conn->share_conf;
+> @@ -1177,13 +1177,36 @@ static bool smb2_session_expired_cmd_allowed(unsi=
+gned int cmd)
+>  	       cmd =3D=3D SMB2_LOGOFF_HE || cmd =3D=3D SMB2_LOCK_HE;
+>  }
 > =20
-> -		/* A share that requires encryption needs a negotiated SMB3 cipher. */
-> +		/* A share that requires encryption needs a session that can encrypt. =
-*/
->  		if (test_share_config_flag(share, KSMBD_SHARE_FLAG_ENCRYPT_DATA) &&
-> -		    !smb3_encryption_negotiated(conn)) {
-> +		    (!smb3_encryption_negotiated(conn) || !sess->enc)) {
->  			ksmbd_tree_conn_disconnect(sess, status.tree_conn);
->  			status.tree_conn =3D NULL;
->  			share =3D NULL;
+> +static int smb2_session_state(struct ksmbd_session *sess)
+> +{
+> +	/*
+> +	 * Pairs with smp_store_release() in smb2_sess_setup(): the
+> +	 * encryption requirement and keys must be visible to a reader
+> +	 * that observes SMB2_SESSION_VALID.
+> +	 */
+> +	return smp_load_acquire(&sess->state);
+> +}
+> +
+>  static bool smb2_session_kerberos_expired(struct ksmbd_session *sess)
+>  {
+> +	int state;
+> +
+>  	if (!sess->kerberos_expiry ||
+>  	    ktime_get_real_seconds() < sess->kerberos_expiry)
+>  		return false;
+> =20
+> -	if (cmpxchg(&sess->state, SMB2_SESSION_VALID,
+> +	/*
+> +	 * Do not expire a session while its authentication exchange is in
+> +	 * progress: krb5_authenticate() has not published the new policy
+> +	 * flags and keys yet, and callers use a true result to skip the
+> +	 * SMB2_SESSION_VALID check.
+> +	 */
+> +	state =3D smb2_session_state(sess);
+> +	if (state =3D=3D SMB2_SESSION_IN_PROGRESS)
+> +		return false;
+> +
+> +	if (state =3D=3D SMB2_SESSION_VALID &&
+> +	    cmpxchg(&sess->state, SMB2_SESSION_VALID,
+>  		    SMB2_SESSION_EXPIRED) =3D=3D SMB2_SESSION_VALID)
+>  		ksmbd_counter_inc(KSMBD_COUNTER_SESSION_TIMEOUTS);
+>  	return true;
+
+[ ... ]
+
+> @@ -1267,13 +1290,13 @@ int smb2_check_user_session(struct ksmbd_work *wo=
+rk)
+>  			return smb2_session_expired_cmd_allowed(cmd) ?
+>  				1 : -EKEYEXPIRED;
+>  		}
+> -		if (work->sess->state !=3D SMB2_SESSION_VALID) {
+> +		if (smb2_session_state(work->sess) !=3D SMB2_SESSION_VALID) {
+>  			/*
+>  			 * Keep the reference for an encrypted request so the caller can
+>  			 * return STATUS_USER_SESSION_DELETED encrypted with the old key.
+>  			 */
+>  			if (work->encrypted &&
+> -			    work->sess->state =3D=3D SMB2_SESSION_EXPIRED &&
+> +			    smb2_session_state(work->sess) =3D=3D SMB2_SESSION_EXPIRED &&
+>  			    work->sess->enc)
+>  				return -ENOENT;
+>  			ksmbd_user_session_put(work->sess);
+
+[Severity: Medium]
+Does returning false for SMB2_SESSION_IN_PROGRESS in
+smb2_session_kerberos_expired() cause concurrent encrypted requests to
+receive plaintext STATUS_USER_SESSION_DELETED replies during NTLM
+reauthentication?
+
+During two-round NTLM reauthentication of a Kerberos-expired session,
+round 1 moves sess->state to SMB2_SESSION_IN_PROGRESS, and
+ksmbd_get_encryption_key() now decrypts requests in that state.  If a
+concurrent encrypted request arrives before round 2 completes,
+smb2_session_kerberos_expired() returns false, and the check above only
+keeps work->sess for SMB2_SESSION_EXPIRED.  work->sess is then cleared
+to NULL, so __handle_ksmbd_work() skips encrypt_resp() and sends
+STATUS_USER_SESSION_DELETED in plaintext instead of returning encrypted
+STATUS_NETWORK_SESSION_EXPIRED or permitting expired-allowed commands.
+
+The same happens for encrypted or signed SMB2_ECHO_HE requests, which
+drop work->sess and reply unencrypted and unsigned.
+
+[ ... ]
+
+> @@ -2542,6 +2565,18 @@ static int ntlm_authenticate(struct ksmbd_work *wo=
+rk,
+> =20
+>  	*previous_session_id =3D le64_to_cpu(req->PreviousSessionId);
+> =20
+> +	/*
+> +	 * A Kerberos-expired session reauthenticated through NTLM keeps
+> +	 * the established signing and encryption policy and keys.  The
+> +	 * new credentials have been verified above; do not re-run the
+> +	 * initial-setup key derivation, and clear the stale expiry so the
+> +	 * next request does not expire the session again.
+> +	 */
+> +	if (work->session_setup_reauth) {
+> +		sess->kerberos_expiry =3D 0;
+> +		return 0;
+> +	}
+> +
+>  	/*
+>  	 * If session state is SMB2_SESSION_VALID, We can assume
+>  	 * that it is reauthentication. And the user/password
+
+[Severity: Medium]
+Can round 2 of an NTLM reauthentication ever hit this
+work->session_setup_reauth check?
+
+NTLM authentication uses two separate SMB2_SESSION_SETUP requests and
+two distinct ksmbd_work structs.  Round 1 (NtLmNegotiate) sees
+SMB2_SESSION_EXPIRED, sets work->session_setup_reauth, and moves
+sess->state to SMB2_SESSION_IN_PROGRESS.  When round 2
+(NtLmAuthenticate) arrives in a fresh ksmbd_work, sess->state is
+already SMB2_SESSION_IN_PROGRESS, so smb2_sess_setup() leaves
+work->session_setup_reauth false.
+
+Round 2 then skips both this early return and the SMB2_SESSION_VALID
+check below, leaving sess->kerberos_expiry stale so the session
+immediately re-expires, and falls through into initial key derivation.
+That overwrites sess->sess_key and the signing and encryption keys in
+place, encrypting the round 2 reply with the wrong key and racing with
+unlocked ksmbd_get_encryption_key() readers.
+
+[ ... ]
+
+> @@ -3000,6 +3039,23 @@ int smb2_sess_setup(struct ksmbd_work *work)
+>  			goto out_err;
+>  		}
+> =20
+> +		/*
+> +		 * A reauthentication must not travel in plaintext once the
+> +		 * session requires encryption.  Check before changing the
+> +		 * session state or installing it into the work: rejecting a
+> +		 * request after that would make out_err() unregister a live
+> +		 * session.  smb2_sess_encrypted_req() also verifies that the
+> +		 * transform belongs to this session, so a related compound
+> +		 * cannot borrow another session's encryption.
+> +		 */
+> +		if (sess->enc_required &&
+> +		    !smb2_sess_encrypted_req(work, sess)) {
+> +			rc =3D -EKEYREJECTED;
+> +			ksmbd_user_session_put(sess);
+> +			sess =3D NULL;
+> +			goto out_err;
+> +		}
+> +
+>  		if (work->session_setup_reauth)
+>  			WRITE_ONCE(sess->state, SMB2_SESSION_IN_PROGRESS);
 
 [Severity: High]
-Does this allow guest and anonymous sessions to bypass server-wide
-mandatory encryption (KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION)?
+Can a compound request leak work->session_setup_reauth from a rejected
+SMB2_SESSION_SETUP into a chained session setup and bypass mandatory
+encryption and signing?
 
-Because ntlm_authenticate() and krb5_authenticate() now skip the encryption
-block when guest is true, both sess->enc and sess->enc_required remain
-false.  __process_request() only rejects plaintext requests when
-work->sess->enc_required is set, and smb2_tree_connect() checks only
-per-share KSMBD_SHARE_FLAG_ENCRYPT_DATA, which share_config_request() does
-not inherit from KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION.
+smb2_sess_setup() sets work->session_setup_reauth =3D true when
+sess->state =3D=3D SMB2_SESSION_EXPIRED before the signature and
+sess->enc_required checks, and neither smb2_sess_setup() nor
+init_chained_smb2_rsp() ever resets it.  When command 1 fails the check
+above, __process_request() still continues to command 2 on the same
+ksmbd_work.
 
-As a result, an unauthenticated SMB3 client using a guest or anonymous
-session can connect to IPC$ or any guest share without per-share encryption
-enabled and transfer traffic in plaintext despite global mandatory
-encryption.
+If command 2 is a non-binding SMB2_SESSION_SETUP completing a new
+session, ntlm_authenticate() (or krb5_authenticate()) sees the stale
+work->session_setup_reauth and returns early, skipping sess->sign,
+sess->enc_required, key derivation, and register_session_channel().
+The new session is then published as SMB2_SESSION_VALID, allowing the
+client to send subsequent requests in unsigned plaintext.  Clearing
+work->session_setup_reauth at the start of smb2_sess_setup() would
+prevent the state from leaking across chained commands.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230054300.2048=
-91-1-nanx95726@gmail.com?part=3D3
+91-1-nanx95726@gmail.com?part=3D1
