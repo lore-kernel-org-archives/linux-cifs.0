@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798623367;
-	b=EbR6/C6PLOzmJNLGC16Zi8KDMPKiZrl+lfvnzM8RdsHX06XyUIJQLWyRzIAC/OQxQqyj
-	 foz20Zjmw6/THUoNxbSqnETAJkiix0MYVNDAZz+rkFcqCe07VBf68AQ2leo0HOxP6DA/r
-	 Xvwz8yiF4VqDcd3FJ686q8z0jeBKl/orjnwcDTBGFtxZ94untE9Dq6mMBpCL94aN3EQ1C
-	 KWAULhsKvmWKqQArNFzWywA+FEb6rV1NHVR+YlsFoHmz12Ht/XGk/KD+Zi2NN1BCbxo5h
-	 M42pQJy8icXRCxtF180f0dViOE+lkyXy8EvWTW13Dl3g27ecthL0v8FJERJwySSWndA==
+	t=1798625014;
+	b=w8v2J+GEiPhUls8+g1xxGwgCAlYqBO+j4wNZ9zbmfiawes+5pKUGomqSR22PcRvljHTC
+	 RuThqKVbBQRBy82uPQHxxzAPaXwWu00EnwV0pL4sYOVWmpHlMLF+GBzevAVP2pCw6ewfG
+	 f7RzMk+EjQKszJRcv8p8+WWr/26VeavRUO/HkIxV/P9F5fPk9HjWqtp+5opNzuHEF7P1T
+	 s5GIhV7SHgJcT99T+H9YtAdZ42Z1JuK4VaKTBowhCXuMWLPlkJ+5ZZztJflF3Q4WtxQbJ
+	 hs4F8UMq1zlCCS3J0MWBEQT1miFSSgq49POirPhKAZ4MkgTF5gAlpDl7th7XoP6Jt6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623367;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oqjmPnE7kO2yW8aqnLusbjlOddVIOU/T6uQTfCdN9Yg=;
-	b=JAvtt4TdyZHx2h9OUsxrTqVkO9Uw0JSNYf8Ec5rRFZsg4sBrjlYQwTCuO7+bXwHPRi55
-	 N2ixhMF0CU2LZR/MCnIKUcMBG0TrUUnoLR12D/vOmg87U3xz31zZYDr6yX3Kt95srmgdO
-	 cGRfydsB671DLiZJgkJMcNQUNsLPztL/P81CxLEJDE8CT6dCV3rWg5drGuDI9KRwn0UM7
-	 eQyYDJ8RnmG/l9z0rq2pED7dYHuMFhFkLkmmz+Ls/vkD1xLwJA0cJU8WwEoA0ZcV571S4
-	 sVerciodaCsrgwj42Vu1hUaA5Z05AVeyVzE6YqkF5cI0tCS3Q1UaEg4YqoEODQQPhbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625014;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sdqlHA2B4y3+suZ6YCDxgg4iD7G3PiKpGiQCXHJW+x8=;
+	b=sp3+AZEL2oNjVG+/KXNRZTtM71Pkl8TmpsMkK1r1Vzi7NvPGzjxxJYdnNi6Xd4wPpdgH
+	 ei7hz3egr1vJVeYIDet0po2Snd3LkvUv9NS9oQrgxzZ3w42bvv2Y7voLB2e63iXVzOOJt
+	 GXZ9A/kA+m1DQwiPjJ4SECiTlZCELes/hWA227RMGb9LON/7QRbAlXk5p1mbLMyhuCXUJ
+	 2pufrVZlGuXQMkcehow3frVr5BgYH7Vn7bcRTE/NPv4a1jRUH22M+2hSOsogMEWxNjxKi
+	 tXtMHudg+H/iec8FKOI5TlxjsnySIjcuQGV13BTrDEisHxFL0fcEFgiTEifHoA9allw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUZF0ueq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMByNHgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAF2606A682
-	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 09:36:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5822C606A31F
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 10:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUZF0ueq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89C21F000DA;
-	Wed, 30 Dec 2026 09:36:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMByNHgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5391F000DE
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 10:03:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798623367;
-	bh=oqjmPnE7kO2yW8aqnLusbjlOddVIOU/T6uQTfCdN9Yg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oUZF0uequ64OJAvySk51faA5vORyg0blsuastBKEs0FoU1pk5mM29ToDL6oGWdZhs
-	 tHyyVdH7qJeLDmhCPoTE9r2B+yp7IAMmlz7fG7b5aH1MqxQaVg76FzQje9jT4EDOI6
-	 EhVucFc04noMBGt7Jl8zcICeiqaj4JaQ5tAo7N6YFLFWQNGhU3MU2Dcxafh7OOQg4f
-	 yA40Xn1RkMm3g+GhFIwce7U8hhy1xDtyXyS1LKkmSMUdReOl+I558vqf+uVYTwaADS
-	 F5+0JK53ukO67ALSM0VmlYwpFO0I3FGpCoC9U0elQZQG6C7gJ5Df3dmvqcpFNwx2ft
-	 wCuJirwPbNFZw==
-Message-ID: <sashiko-outbox-292621@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 0/4] ksmbd: enforce SMB3 session protection policy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hang Nan" <nanx95726@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261230091438.302297-1-nanx95726@gmail.com>
-References: <20261230091438.302297-1-nanx95726@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798625014;
+	bh=sdqlHA2B4y3+suZ6YCDxgg4iD7G3PiKpGiQCXHJW+x8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fMByNHgRrnlMXr9kLAvq41vIWIZnI8KodlMPpYPqE5cB3BTVPDQdwMbStb1v5UuTb
+	 mK+3/fJgEG88Il290dRGC4oRft//KJ6THjcW0EQY7e01EM5n2GkeXiBOCWgrv46pS2
+	 rjLC7ldUt/+hXqKKvG7WoIwYVyCRBAqaAkOipAP5tY6jzVYrijkCP8UN705J4vZnkA
+	 HDQ85mog0gPKqKJKZGz5L4jvbqwNaJJvFnPDYeHmhrPeoSu1lzLqeMKITJlQjr1RFs
+	 +UrhwC3GYv+dOGymUXL7iiUiJAZonyZOyFwNrExxefr66aC2V+DBLvI1WyqfXKnO5H
+	 YM2Mjjd65mfAg==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c56b64846dbso1263856466b.1
+        for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 02:03:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE2xf08ikqBYA6ndxyUtiI9Iy4xxeWHGGTepZnJnDInIRWqk/VobvaT6MD+HbE4ecfS1NAQoCxRSnvU@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIiN6EFgdCPEfRA+49c1rT+7h72F+S6ciyQ16BfiYfpV4gM/dE
+	G94quOngheMqIwqcCRd4orZtrioi0J6oeUra6s+VO6Dr+UpGU4d7NuTiP3B1/ydBuNino5vWKTD
+	f/DL6La/fkYO5h7VbGlW63yoLD+kL46A=
+X-Received: by 2002:a17:907:c10:b0:c55:5428:e6f3 with SMTP id
+ a640c23a62f3a-c59e141d7e5mr1531342166b.31.1798625012606; Wed, 30 Dec 2026
+ 02:03:32 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,21 +59,78 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:36:06 +0000
+References: <20261228105636.447-1-choam2426@78researchlab.com>
+In-Reply-To: <20261228105636.447-1-choam2426@78researchlab.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 30 Dec 2026 19:03:18 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_f62rTwtxrXKmbSa=dcdkm2WcEW+NRcbZxgbBwoND5Bw@mail.gmail.com>
+X-Gm-Features: Aa3M54pjj1dEigaUUYrAbucBtJYskqwcEVqvif1zJe4Gov5S6VZvDXq6-6Ho98c
+Message-ID: <CAKYAXd_f62rTwtxrXKmbSa=dcdkm2WcEW+NRcbZxgbBwoND5Bw@mail.gmail.com>
+Subject: Re: [PATCH v3] ksmbd: check byte-range locks per open in zero data,
+ trim and copychunk
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Ian Bridges <icb@fastmail.org>, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 4-patch series:
-
-- Patch 2: no issues found.
-- Patch 1 ("ksmbd: enforce mandatory encryption and keep require..."):
-  11 potential issues (1 Critical, 2 High, 6 Medium, 2 Low)
-- Patch 3 ("ksmbd: do not derive encryption keys for guest sessions"): 5
-  potential issues (1 Critical, 1 High, 2 Medium, 1 Low)
-- Patch 4 ("ksmbd: use the full session key for AES-256 encrypti..."): 3
-  potential issues (1 High, 2 Low)
-
-Detailed reviews have been sent as separate replies to patches 1, 3, and
-4.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091438.3022=
-97-1-nanx95726@gmail.com
+On Mon, Dec 28, 2026 at 7:58=E2=80=AFPM Yonghun Shin
+<choam2426@78researchlab.com> wrote:
+>
+> Commit bfefe7354319 ("ksmbd: apply byte-range lock checks per open")
+> made SMB2 READ and WRITE check byte-range locks unless the file itself
+> was opened with an SMB3.1.1 POSIX create context. FSCTL_SET_ZERO_DATA,
+> FSCTL_FILE_LEVEL_TRIM and FSCTL_SRV_COPYCHUNK(_WRITE) still skip the
+> check whenever the tree connection has POSIX extensions enabled.
+>
+> The tree flag only says that the client negotiated the POSIX extensions.
+> On such a tree an ordinary open from one client can still zero, trim or
+> copychunk-overwrite a range that another client holds an exclusive
+> byte-range lock on, and a copychunk can read from a locked source
+> range. A WRITE of the same range through the same handle is correctly
+> refused with STATUS_FILE_LOCK_CONFLICT.
+>
+> Make these checks depend on the open, as READ and WRITE already do:
+> skip them only when the open itself carries the POSIX create context.
+> For copychunk, check the source and destination opens separately, and
+> always validate the chunk ranges before the lock checks. The copy loop
+> repeated the range check only because the first loop could be skipped;
+> as that loop now always runs, drop the copy loop's check.
+>
+> Also skip the copychunk lock check for a source or destination that is
+> a named stream, as ksmbd_vfs_read() and ksmbd_vfs_write() do.
+> check_lock_range() looks at the locks of the underlying file, so a
+> copychunk from or to a stream was refused because of a lock on the
+> default stream. This already happened on trees without the POSIX
+> extensions; the change above would have extended it to all trees.
+>
+> Setting the end of file or the allocation size is left as it is.
+>
+> Tested on a KASAN build of ksmbd-for-next with a test client that
+> takes an exclusive lock on one connection and modifies the range from a
+> second connection that negotiated the POSIX extensions. Before this
+> patch zero data, trim, and copychunk with a locked destination or
+> source succeeded in 5/5 runs each. After it they return
+> STATUS_FILE_LOCK_CONFLICT in 5/5 runs each, and the target file (for
+> copychunk, the destination) is unchanged. Opens with the POSIX create
+> context still skip the lock checks, and ordinary files on trees without
+> POSIX extensions behave as before. A copychunk from or to a named
+> stream of a file whose default stream another client has locked now
+> succeeds with and without the POSIX extensions (5/5 runs each); before
+> this patch it failed on the tree without them.
+>
+> The problem was found, and this patch written and tested, with the
+> help of an AI assistant.
+>
+> Fixes: c36fca8630dd ("cifsd: add the check to work file lock and rename b=
+ehaviors like Windows unless POSIX extensions are negotiated")
+> Fixes: 8b57448a147d ("ksmbd: honor byte-range locks for zero data")
+> Fixes: a72692c5bcab ("ksmbd: support file level trim")
+> Cc: stable@vger.kernel.org # 6.18.x: bfefe7354319: ksmbd: apply byte-rang=
+e lock checks per open
+> Cc: stable@vger.kernel.org # 6.18.x
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
+Applied it to #ksmbd-for-next.
+Thanks!
