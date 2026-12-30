@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594197;
-	b=LhUPdlYtptCpvRIVUkYiBCA0zGFVK1810rLzrZIryYpFd8z8m+3jFuqsZlxAUL9Ls8T4
-	 262eNcy1mqgPgrATzwaaD3mR5HfjDu/fs712unrfqgZQADCHtga3Nktcmgz96KfTH6cBi
-	 gHvWTocJdl11liTOFv1ZSf9V64BJGEnYBAodob1coZZBRATfYmJMESizCeYqRsRE2PpEY
-	 Sa3WCtBeckbmCG9yTVNSeD01YR6yruX0twlhs9IFlM8g7RFh7G573lDsDzqpJWn/PKlUX
-	 N8Ai+Wfl7ZZQDFQdySHx+LbbcfJ0Q+L3LoorntfxTRQU6MaJiNP2T0vrwr9vQg7U9+Q==
+	t=1798594693;
+	b=ACibNzdYc3RTiXykMyfx7SrpIG0jSekp7xgPGWdBdYUVqS6ZVeSfDVSbYtb+lvpFyatM
+	 z1Do2gp3Uksz74ynv1naCqF1lEobSwU9KlqFwrTH4utKEe31FPT2Xs23k+HUPCuUGFrvN
+	 giDGzGMKGC2fkSJWgXtLkcg2l4u+Qt72FM8yLSK6eOED3R5JvYhj95LUWKn40YG8ALZo+
+	 BhMtVjT0mTMyGQ64lqVxVMqq2YV43EmrFBYa4dIlsS/1bb9fs0Udj6snNQNoPS8XuRY8O
+	 SEKUQrXB7YpLA6UI3BAd0uqefURgzXRju2U/if+YtaOYwR8hmTTmc99bBMAMD5xDSbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594197;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7nMe0GJR+Pr+R9OIpodurrJueQGZfQr4woY0/UmkAGo=;
-	b=Ono04RM3foOGRZZDkoqlNTMR2ocsrIWYxlBW1ROMTfJAtTXD4dw0dQghZAEWCEppqcl5
-	 GZFsw4gneWbPVCf703gS7BkvJXrWj8ViJSbejMaoDl35Z8O6oUjU4EVH/t9YB5a3P8Bn+
-	 xK59BRDND3IEUMUO/QcAtNYuYDGx0CMymLwPHCKeoCrQrr3+KibcgDJbHh+owoPcWPPAV
-	 FU5v2geQuKGPjsbfuNkEvjbH6gg77VGPTStD1W/9gdH0KlyJi9z4Q58OjTJQrwrl0TWk9
-	 f3ohDAoHd+pdqCFqXZn1tHxIH04QvB8YYKe5TiWRdbRNBo1g0xgV6yAakIZkhbdOSwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594693;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4O6KL9GjQRJOyncoLPURDhXJvkX3KHliNdEfncdaNsA=;
+	b=MjWnzCiw6z4GakmIIINpabALahpMWO3WthB+FZUZrobGrWl+A6Hdn4z35MmgB51jcBZd
+	 4OQOlTA9YVWzo3i6r2Pxe+LLtP8kP03mrm0/V1eo7uSbS0QI2Zq+tPGUWHaBvUtuop1Xx
+	 +TcFchWjNapYHdULjfP/VvDZRQegxCcHahm4/dXhxphpa8ft5bRBg5S6p+ts3JmxGP94r
+	 RgeAL/oW0EpWgM/PR7l62e2DMH0P8DjwS6uEIxlBnoazmKYIlFcKCqMHpFBEuKXbpzyWS
+	 NKzAKYG70WuBAKh2v3fw7U4Xu+m4lF7fsBDDbnKjBnRsW7SJgRYyI+STpB5ifA3agtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=vNYx9t1C;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emdT517L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8083606A31F
-	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 01:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8083606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED909606A31F
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 01:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=vNYx9t1C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798594194; x=1798853394;
-	bh=7nMe0GJR+Pr+R9OIpodurrJueQGZfQr4woY0/UmkAGo=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=vNYx9t1CTF8WPa2gmBlVGIIRF1R3k9z8ckPaLBubXqTQ9HNCX4q+zC6U+fjv9NeCb
-	 bpvxSGr687qQMF356ReKXDcnufMhAjQTrDl/LD/JzsneEFC6vr5JepX+9pxgQxxnmZ
-	 qODLV49P3A9JfmC97jOpBSrgpKh4yD7A4RU14+j9I7aIxjjS5whW58doCT7bzBGP9l
-	 3bheCEtK4XANKL5G7WUMKbS6PL/aj8eOAusCYIya1906Ts2GaCwbre1KpA9s3FIZhW
-	 l/ghk1iYag7cQ9wWXCTpL+K26JK0EBfiRCBTV/JzCtazkjIFKxDJoRUC7WXwdQ4oXs
-	 c9lsf7rUim3pA==
-X-Pm-Submission-Id: 4jzXYp0QlLz2ScNH
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	"Christian Brauner (Microsoft)" <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	linux-cifs@vger.kernel.org
-Subject: [PATCH] ksmbd: make write-through opens sync their writes again
-Date: Wed, 30 Dec 2026 01:29:45 +0000
-Message-ID: <20261230012945.2467333-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emdT517L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2211F000DA;
+	Wed, 30 Dec 2026 01:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798594692;
+	bh=4O6KL9GjQRJOyncoLPURDhXJvkX3KHliNdEfncdaNsA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=emdT517Lr3+ptC+Yh0MSrlO6gRhV0GNLkZho+7JGZz2P30S10IXJceXqUahG3EBcI
+	 aCTXk+z0CMCjxRDp7fImTf09TbPu5owbr62hDhfeIPp3zDbU96TEFdgPt4MJnGC1ke
+	 1qrrQZmn255numrd0aNLWHLcH05zOfNQr/FSLb1HoLAYIqGneZ67XzaAlr1uckUI2e
+	 FeoNWg6v6rUPoizi5IbjsUaZg//WwIJU2Yt6HDUJudJ+yuf41Ac3HBvfjuSSzI1+HL
+	 s1US/dLH7wbztVkfgzuidl2i7akC2qewnZzmQ72nlNRsaBnH3s8R5bB/GbV68/gX9E
+	 v0LANxuEUeZXQ==
+Message-ID: <sashiko-outbox-292229@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ksmbd: make write-through opens sync their writes again
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miroslav Cimerman" <mc@raidlab.org>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261230012945.2467333-1-mc@raidlab.org>
+References: <20261230012945.2467333-1-mc@raidlab.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -65,49 +59,66 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 01:38:10 +0000
 
-If a client opens a file with FILE_WRITE_THROUGH, ksmbd sets O_SYNC in
-f_flags. However, a write takes its flags from f_iocb_flags. This is a
-copy of f_flags that is made at open time, before ksmbd sets O_SYNC.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ksmbd: double vfs_fsync_range() in ksmbd_vfs_write() on
+  write-through
+- [Medium] ksmbd: per-64 KiB fsync storm in ksmbd_vfs_zero_data() /
+  zero_holes
+--
 
-So O_SYNC has no effect on writes. The client gets its answer when the
-data is only in the page cache of the server, and the data is lost if
-the server loses power. A Linux client hits this with O_DIRECT | O_SYNC,
-or with O_SYNC alone if the share is mounted with cache=none.
+commit 2255f47a76ed28ff5f6b0975a40e912371ea5786
+Author: Miroslav Cimerman <mc@raidlab.org>
 
-Update f_iocb_flags too and take the missing f_lock as well.
+ksmbd: make write-through opens sync their writes again
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+This commit updates filp->f_iocb_flags under filp->f_lock after setting
+O_SYNC in ksmbd_vfs_set_fadvise() for FILE_WRITE_THROUGH_LE opens.
 
-Fixes: 164f4064ca81 ("keep iocb_flags() result cached in struct file")
-Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-These writes now wait for the disk, so they are slower than before.
+> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+> index bd2a63fecfa98..6c08d1282cb36 100644
+> --- a/fs/smb/server/vfs.c
+> +++ b/fs/smb/server/vfs.c
+> @@ -1051,7 +1051,10 @@ void ksmbd_vfs_set_fadvise(struct file *filp, __le=
+32 option)
+>  		return;
+> =20
+>  	if (option & FILE_WRITE_THROUGH_LE) {
+> +		spin_lock(&filp->f_lock);
+>  		filp->f_flags |=3D O_SYNC;
+> +		filp->f_iocb_flags =3D iocb_flags(filp);
+> +		spin_unlock(&filp->f_lock);
 
-I used an LLM for help with the root cause analysis and the patch.
+[Severity: Medium]
+Does caching IOCB_SYNC in filp->f_iocb_flags cause a double
+vfs_fsync_range() in ksmbd_vfs_write() when SMB2_WRITEFLAG_WRITE_THROUGH
+is set?
 
- fs/smb/server/vfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+With IOCB_SYNC set, kernel_write() already runs generic_write_sync() ->
+vfs_fsync_range(), and ksmbd_vfs_write() then unconditionally calls
+vfs_fsync_range() again when sync is true.
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index bd2a63fecfa9..6c08d1282cb3 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -1051,7 +1051,10 @@ void ksmbd_vfs_set_fadvise(struct file *filp, __le32 option)
- 		return;
- 
- 	if (option & FILE_WRITE_THROUGH_LE) {
-+		spin_lock(&filp->f_lock);
- 		filp->f_flags |= O_SYNC;
-+		filp->f_iocb_flags = iocb_flags(filp);
-+		spin_unlock(&filp->f_lock);
- 	} else if (option & FILE_SEQUENTIAL_ONLY_LE) {
- 		filp->f_ra.ra_pages = inode_to_bdi(mapping->host)->ra_pages * 2;
- 		spin_lock(&filp->f_lock);
+On ext4 and XFS, that second call is not a no-op and issues another
+blkdev_issue_flush(), roughly doubling write latency.  Skipping the
+explicit vfs_fsync_range() in ksmbd_vfs_write() when IOCB_SYNC is already
+set would avoid the duplicate flush.
 
-base-commit: 820e66be606cc8416c34a3a945315b27f2d06958
--- 
-2.53.0
+[Severity: Medium]
+Will ksmbd_vfs_zero_data() and ksmbd_vfs_zero_holes() now trigger a
+synchronous disk flush on every 64 KiB chunk for FILE_WRITE_THROUGH_LE
+handles?
 
+Both functions zero ranges by calling kernel_write() in a SZ_64K loop,
+reached via FSCTL_SET_ZERO_DATA on non-sparse files and FSCTL_SET_SPARSE
+when clearing the sparse attribute.
+
+With IOCB_SYNC cached in filp->f_iocb_flags, every 64 KiB iteration now
+runs vfs_fsync_range() and flushes the disk (16,384 flushes per GiB)
+instead of syncing once after the loop.  This stalls ksmbd workers and
+risks client timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230012945.2467=
+333-1-mc@raidlab.org?part=3D1
