@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798729161;
-	b=aHjR9ciN+/FzAvfqw8nwn7ZHjg8m/+9gUD0oiwV6nSLrR2SzmX2oRpGaLBJK8ZRFyJ8U
-	 nSbqhl0iqAjsQbRPkJH452Yk50GKtBS0Hd9r+mmy3BeYYGC4QZAeRKEpeXIJ8y5Hmb8cT
-	 DTvuoUPs55beCXRiHvYzys0dJM96x6D3wMnWGopNG9tHI76YdYFMya2Qt5JUGdF2rqf9E
-	 EbSVnY0jFJLCmnciqS9r96oEA6l862SfjltuOiKTRn2ybnkvkGjrPm0pVpADZRAmh8Rap
-	 gWRc6bJGaOwP8VMXfPDLvxhzwYM6YRBNL4P1PEuO9DU7+ODeCBuZOAaSXBFCpPRGuTA==
+	t=1798729331;
+	b=YSokvUR3wHfIajj7WEDCO45E+LYBRLgfvZhNPMrMobKZKsitSnQw67WaG8sLVCtUKDZL
+	 H8pNaUu3OnlCPpBgGCDIwgj/Xjt0RKNzJ9AY3iBw6j3p2A3+5wpfaZQ4RTqcMNUFhwidA
+	 B7JT/4M9wFBby6URmFlwUYJCPil6tfvdxfR6CN5y17Bv8TTgZ7FhRk3tMZQjswd/fsyJM
+	 cVi1A9DToGjlLCM+3q28Op3ycNkuEPgkC775fbS8YvjhTUeNZOE7nkz0YzrUhsydjszzG
+	 CuuPiQ9B/VPQyTIRv8kejkIMMsgOOwDsFt2qcMfqepCMXBOXVOD/ostLV+QpXU73Now==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798729161;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y4vK7mH84U4VIojqRhnmQxiL5yXHA4ffF2m9dY2KSn0=;
-	b=dX3pve2nQYODXt7bBHYDS1VG3PfzWeZp4OvjO6eC+Nr4Bjx2pWoLx7oQBMeD5uddGVCn
-	 jhJlAnUVyns+Bnk0Pfwflr7oec5Pk/2lQvbedb0E9DeycAMyCSwnKRJRGt2R3xKww7rPJ
-	 TXs8tpiZ1UFOKY5eX7xFpDbjoNlBZmz8b3GWIPqYl0hH3v5Q7/qNklcOyRfyswVOhwDC6
-	 v1Jv/+Icws+Jc+qinovWL5g6Jw8d5hcjhUFGrNC+IIdHRzSgl9HzV6WyZzyFs/A+DcgDf
-	 R1rGCUTBv5951mFEONLKzDHPC/V+0ytPbBBNcIayfbw4CDyAqgjnWYA2gUOOi6Nn6EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729331;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TqdkYBh/dehqV7QOWo7aH7R/0F4W4zmZUtEEnw3ntNw=;
+	b=mi1P2faY1fZoLUnDnS5hLZ2B9t5YS9GCzak/tx9j4CZ36XTg2QZGVndBPlXHzOePeyfX
+	 DY/c/+dzRR/YjUguA3RoczR0f6ZMI6H2L+4Ec2k21HHZ/o2EtOIJtgivGfNhowt2EwdnS
+	 sTuyzMHgIRdq6mQm3yNgEATHsH0Mz1rl1b2f63BJ7R3UiNfbclTds9/6o4UsJGAihL4fl
+	 bCFSGvJuX7UvMWbrqRKgl8sMO0BQAIh6l/X6UXVpiSIXe3KyZcm+2XkQwDHdDzBof5kLc
+	 7M5NLqNDo8Myv+hvKt8QUXn/xwvkQIVkQ1wrI0/A5pRzcptOMk8uui2Kxz6jDc/9Ijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=hRmyMoVY;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcAQM4nd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B150B606A684
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 14:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B150B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152EF606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 15:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=hRmyMoVY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798729158; x=1798988358;
-	bh=y4vK7mH84U4VIojqRhnmQxiL5yXHA4ffF2m9dY2KSn0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=hRmyMoVY6L4VBG0eV755KgY7O1aTm/gFTnzVv9udBcRxLtohW4nYrRplmoLhTsiVj
-	 5bXeOeT+YSV65AYWNNLegBUMHEbS36hTvpVSrNAc9xMDTmqOkJCLVeWvHUXrf3Xy4m
-	 ZDTTCWVBzIledcYynmDVbYoFBtDaQg9Br30Py6rk/VmSwS+JYGv20YzvXho0PQ/74L
-	 j/FKnEy0w8j6HiHbMzzuikMDshfgBN98gPNXUs482EH/1IHOGAgFc5HW0toKPQaO48
-	 Zu0x1kStjs0ILmSX9gBgeQOMS0yAZ6bOpt52Tc0NG8GBAGnCkx1At+xAYjwZvyOuMM
-	 VX+xfyA+7N8Xw==
-Date: Thu, 31 Dec 2026 14:59:10 +0000
-To: Ian Bridges <icb@fastmail.org>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, "Christian Brauner (Microsoft)" <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, linux-cifs@vger.kernel.org
-Subject: Re: [PATCH] ksmbd: make write-through opens sync their writes again
-Message-ID: <UHyLAEs4xL2fA0gDFGI7L-kNI0LMeJbTf5c2_xia7liKy0qlqZKJtfUEBQJNlaF56l9dzgjrRHRW1LLf8sxDZnh2SIlbRCOnPmAn_GjP2VQ=@raidlab.org>
-In-Reply-To: <20261231022715.1341409-1-icb@fastmail.org>
-References: <20261230012945.2467333-1-mc@raidlab.org> <20261231022715.1341409-1-icb@fastmail.org>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 1162620de3eb4752178225b9ebe4f7fc8d4045ad
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcAQM4nd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6C41F000DD;
+	Thu, 31 Dec 2026 15:02:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798729330;
+	bh=TqdkYBh/dehqV7QOWo7aH7R/0F4W4zmZUtEEnw3ntNw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RcAQM4ndR57tjuiYgMBQmM475w22AceyiwYiOfrYOV6eUchR/MJhLExK0RhGf/T3H
+	 caKT1rEJNx/kQ2c5USxruZte73ppVHqgfGu8YeoaPaSnNB5KUXWWPAFS2ePkDcdUUv
+	 vQrxawUpteIql/ngHtU7odrTVo4Z0ukDV/3/Gpq7aHErXXuzI+AbQObAp3vQia2V7K
+	 jB4JwNEaA2DCgwnLm7dwjlrL8Dnvg0jOu5TipifUJOwnJMk3BWxafvWCGOIV7yUGhM
+	 sERQHDlureZl8EklACsEOCHpdssAbqtDRe2g3QkZUIic9SvjJr6Sf/8NwGPQ9UCgYO
+	 0oHMsGfYbK11w==
+Message-ID: <sashiko-outbox-294039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] smb: client: clear setuid and setgid on FICLONE
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vladislav Lesnichenko" <lesnichenko.study@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+In-Reply-To: <20261231144350.1122267-3-lesnichenko.study@gmail.com>
+References: <20261231144350.1122267-1-lesnichenko.study@gmail.com>
+ <20261231144350.1122267-3-lesnichenko.study@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -64,56 +60,65 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 15:02:10 +0000
 
-Hi Ian,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] smb: client: cifs_remap_file_range() skips reval before
+  file_modified()
+--
 
-thank you for your comments and testing. I had a feeling that this
-solution was too simple to not break something else :-)
+commit f0b011a0e6f1d86f284ba3cf5a0bd358df2c6010
+Author: Vladislav Lesnichenko <lesnichenko.study@gmail.com>
 
-Ian Bridges <icb@fastmail.org> wrote:
+smb: client: clear setuid and setgid on FICLONE
 
-> A client can turn write-through off again with FileModeInformation, but
-> nothing here clears O_SYNC. The server then reports write-through as off,
-> and with the patch all writes on that open stay synchronous.
+This commit calls file_modified() in cifs_remap_file_range() before taking
+the invalidate lock when the share supports cloning, and marks target inode
+attributes stale on errors from that point on.
 
-I will handle this in v2.
+> diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+> index d1c12eab3df0b..b2f074d63d9d0 100644
+> --- a/fs/smb/client/cifsfs.c
+> +++ b/fs/smb/client/cifsfs.c
+> @@ -1521,22 +1522,40 @@ static loff_t cifs_remap_file_range(struct file *=
+src_file, loff_t off,
 
-> This makes every write through the file synchronous, also those that ksmb=
-d
-> does internally in small pieces. I saw three effects of that:
-> [...]
->=20
-> As an alternative approach, could ksmbd leave f_iocb_flags alone and
-> decide this for each request? smb2_write() would set writethrough also if
-> fp->coption has FILE_WRITE_THROUGH_LE. Zeroing, filling holes and the cop=
-y
-> would sync once before the reply and return the error of that sync. That
-> would cover the FileModeInformation case too, since fp->coption follows
-> the client. I am just thinking aloud here and have not tested this.
+[ ... ]
 
-Thanks for the proposal, this is a lot more clever. This should fix the
-points you listed, but I would not sync in case of filling holes, as
-they read zero after a power loss either way (the sparse attribute clear
-waits for the writes of the zeros). Are you okay with that? Just want to
-make sure before I send a v2 to save a roundtrip.
+> +	can_clone =3D target_tcon->ses->server->ops->duplicate_extents &&
+> +		    (le32_to_cpu(target_tcon->fsAttrInfo.Attributes) &
+> +		     FILE_SUPPORTS_BLOCK_REFCOUNTING);
+> +	if (can_clone) {
+> +		rc =3D file_modified(dst_file);
+> +		if (rc) {
+> +			target_cifsi->time =3D 0;
+> +			goto unlock_inodes;
+>  		}
+>  	}
 
-> One problem remains with either approach. This is from smb2_write():
->=20
-> =09else if (rsp->hdr.Status =3D=3D 0)
-> =09=09rsp->hdr.Status =3D STATUS_INVALID_HANDLE;
->=20
-> There is no case for -EIO before it, so a failed sync is answered with
-> STATUS_INVALID_HANDLE. This is older than the patch, but plain writes on =
-a
-> write-through open now get there. With cache=3Dnone the application sees
-> EBADF instead of EIO. With caching the Linux client takes the handle for
-> stale and sends the write again. On a hard mount write() did not return
-> until the disk worked again.
+[Severity: High]
+Should cifs_remap_file_range() revalidate target_inode before calling
+file_modified(dst_file)?
 
-I will handle this in a separate patch, which I will send in a v2 series
-with the other points addressed. Will send it soon hopefully.
+file_modified() -> dentry_needs_remove_privs() checks only the cached
+target_inode->i_mode via setattr_should_drop_suidgid(), even when
+target_cifsi->time is 0 or expired.
 
-Thanks again for the comments,
-Miroslav
+An unprivileged user with a writable fd to a setuid/setgid file can bypass
+this by calling lseek(dst_fd, 0, SEEK_END) before FICLONE.  cifs_llseek()
+sets time =3D 0 and calls cifs_revalidate_file_attr() -> cifs_get_file_info=
+(),
+replacing target_inode->i_mode with the mount default file_mode.
+
+file_modified() then sees no S_ISUID/S_ISGID bits, skips cifs_setattr(), and
+overwrites the file while leaving those bits intact on the server.  When the
+inode is later revalidated, the setuid/setgid bits return on the attacker's
+contents, allowing local privilege escalation.
+
+Calling cifs_revalidate_dentry_attr(file_dentry(dst_file)) before
+file_modified(dst_file) would refresh target_inode->i_mode first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231144350.1122=
+267-1-lesnichenko.study@gmail.com?part=3D2
