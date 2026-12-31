@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728516;
-	b=MnDrJO/I6UV9xInnQed8Me3eHazZwtbI4Mhiy+59fLGLvyvvWl0cZqFWyjkZxNeP5ZH7
-	 sELdMFyMqBBYjGJ5vTLI8MgT9GsdA2owuWdJD/gPtfDDUHrSP7QnaaMH3XHNeyu1jxi0M
-	 i8wNaU1OAetXj/mqtLptwudaytQMXTRqXovCxnc3V3wJehbU9WsLPjr7Jf+XwDCe3nsUT
-	 MdtSK/ijMXlAVCIzmO8kj3AMxfOso97ddLYW/m66tD2rsjQSLrTKd/7GRpkMDm3IT1hkx
-	 FcmqpbCoWFMnSBuESMyx/Sngk/JysSGdDlOkpx0WDc7sYZ1oDstugAHWU2JAjZPkESA==
+	t=1798728521;
+	b=VxccBthWOrUmGUTGxH/oEMfx+AbP0xvniiUS7R5ituqq1M4JM+WNK+VpKFjfb5DQo5p7
+	 NGeu6ocZaPHsHt5WVIq5ekjwP5EsTOe3h9Eg3tRQGAuP+3ywhqoXr7XWR1G3UrVJwdDO/
+	 bPHJ804XfS27lAAbnYTedxwQ9OEAJuyzKrmWcmYz+VWER/tIMPSDhkk1M6y1fTlxA+I8d
+	 puyWdn78MFUkkkmNnCeOD7PTUFbC5xZbI298ueV7BQnE8Pq7T8cV/TAuATge3tLlY86Nx
+	 EoT9Ny71FvM8OqGdoQABIj37v5FP+DAg+XK0I8+ZGwp3hAQc6hzsde1WGNjbhTkwJ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728521;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=64dK57EBNV9bjnkFWzR7Ge8N13mJ5vZrvlSpvlBUfQo=;
-	b=isBVf/5qqqtwrVLndG5QXXmyM45HZ4D7YQ/VycHYr7CpLudJolcDdE0AmX/ODYzGLhsr
-	 ReofU09t1FixaNie4AZfUA22mmhjX65ScaTk2zpw6S+swjvFivTLhCUw3hBQnKZY9quJK
-	 yt1cZO6ALy/dWv4WfJnAYAxDBZtMIoIYuKBcKbo/2mGKMcrqwI304Ps5koaS98rU+lrCg
-	 NVfRhVHH4SAKkyn6A6vOzxhPzCPbuObcYrCrTqgpZi6a/Db3mkKNC0USVB6E9L4XcGHDX
-	 44LTdCkC8SxZveyRmlOlPWj9L0Td/YTIYWIQQyxyv7UsV1Wv58pXEqGPXiLjfoJS4Rg==
+	bh=Irkq42OIAepKcNC2whCXwaEPmj8qYlDhjqXkAbIlbao=;
+	b=qlFQheFYVElVlh+QJtXqXaL9JQTscJTrZ9fJieGEaZyd0+5vIpxSExpJpv6q/1O7a54Y
+	 UHbYOSwdf0YQ8dXiLDdap2UVyWWe9T6qGqbpSnD6RnE2IH9QwhYQeR29HCFXaaNOy2tGP
+	 APZIZYybabtMrJt30KRVCmfRZ4NcF44DIh/bwJ/TAmhatWQ3QGmdL4Zm3mtNc8Y0VLKkA
+	 yrOWQ9VaKupR9LA186jAvd7X01LznnkFPHrmp2k6Q3wP67C/sDfm2hHvqjTCdu7spJCVt
+	 eGj9IDmnAbXrCnOH+RKwx6txU6/rriTOyjJMrpSBtowcfeelPGTk5Wi3k1EZs+tWMNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAwtktC4;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vI2q3JMq;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54556606A31F
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 14:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54556606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED19606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 14:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED19606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAwtktC4
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso7194478f8f.1
-        for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 06:48:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vI2q3JMq
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so72854375e9.3
+        for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 06:48:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798728515; x=1799333315; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798728519; x=1799333319; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=64dK57EBNV9bjnkFWzR7Ge8N13mJ5vZrvlSpvlBUfQo=;
-        b=BAwtktC4fDWFoqG63BIhlcTVFu7o9OiZXhHCIliPikyYuuAvxjxtnMVmpA+lGem+RL
-         pm6Bij4C3D+r8k7rEJvAFkcOBhWUVvUVMG10JALFszlosATxGmveNsNbwunCRrgXatF9
-         KEU2ecJwgM0Z5pD1VXBALRpvnEgu/vxBXwe5Hd4MK76tSAQMdZeH+IW3G6vqcopGPydO
-         f3yRl+tIL8rm1GIcdqmB4iP0oi6ZeePpQmLzeH9GOH4x+Upr+YHUN9vBMiUzk7G+LR5d
-         c4ekCYhLiZSiayodHrWhkSF+fQWiXo2l2Y85ImKA4YQ1MvDEZjd9KwcHmstNFD5pqASv
-         8nPg==
+        bh=Irkq42OIAepKcNC2whCXwaEPmj8qYlDhjqXkAbIlbao=;
+        b=vI2q3JMq47jByQ1jd50U51MD1gF2s4gnpfYBgXCqPwpq6ksVGbMNEBLrDzbNJHsS2l
+         hAqH4oVfpWvLaZsXfHiBpi06w+HbMWnVbLZCqT+JTBDaaY+lw2CixgNdY3Rtd1ZI4iJJ
+         H9eTg9dnJicynjcuDkTwFXePiDSnc3okaET31okJINuu7Fs6liSTFkD1SNviXW5ol8Jy
+         CUQgKR/fATLNmdw12OfuSTxH3T9W3+TxI2uhhXXCSzEuslTanAb94NmrGXr8h7MRcSdV
+         rrHdTRfn4MiT8XQI86HeQfi3OUm+AgICj5x1hQICsmehWheV5vCMwbZ2/Jn6kV3dtDou
+         6mnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798728515; x=1799333315;
+        d=1e100.net; s=20260707; t=1798728519; x=1799333319;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=64dK57EBNV9bjnkFWzR7Ge8N13mJ5vZrvlSpvlBUfQo=;
-        b=OdWRB25BZ6DZ9t5iaOw5ajeSBDFWeh232TQlBNKR6/aFe95oIf5Jk/A4A2PUtLiR5W
-         P0shg+wu6jEmBYQkVjOwedm53dZKkJ1G9afoOx/5Xl2zrg+F4YElsLuQarpRhGet9rWX
-         c0k4gVXoCF7GUqspvTFK895YJC0LFbejjUrI5CNt9HhcaLqVOBh7dLi1hxDP0m1z0eg5
-         OlpxwC6dr+8PJCe092tc5c+o2eJZduHFBaKBPSlkp9gVGAviM5GGEkiAgVhZ/glMw8rt
-         AFWi4pGRDya2ndpjrIMqfxXhbb40E20IAMbmYTpR8RQbCZsxGWQyzuFVXOSXc0Mx5EEV
-         vFag==
-X-Forwarded-Encrypted: i=1; AL+hErFQZVFbcq3Yj3gFnafEX/W1dLFxrDP5i72cvtszYXTwxhbA/NT5TC1+kpeo7qpQijFJt0eb7/fvcGob@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRlrUfE+TdSAd9LBMzWXka+PNDThAF90S/WKj+SfSZDIlXnukO
-	v4fYv7P6EjRdlJmG1ICZUbLNfFrbZwWRjy5LjbcLkqdTwoa/nIMMrOl1
-X-Gm-Gg: AZFdTZdFP/8p5LYSg072JcMxVBObOji6ERCtgdfgpn3wYTO0qMqwB2a6LrcKS/L8i2H
-	rF2e+wNcmsr8c6wdLXhM+I3on9JBD7GAm5E8ykLU/lbcLZJm2i1XNfgq8hUaEgoejoVVqQzO/gZ
-	7ZEa+FJXofOvFi2kBKH0vU2W7SxfpE/A3zylNMFP+Puw5eVAGN5IuZIzKMuNtAWdcNbSBlSwULX
-	XvxNCG9YnhzAnbXgmOQHm/mt0y8FsqD1XuVFtRG1y465y5dN7bsdRWruMPXLyeTWq4W5RSurAn+
-	YF1mP7AfOTA+V95gsOJ125Gyumcx1e/7QGJxE/6VyAvsqtTSayeqLpf7Gs/LBpPbVIxQ2+T7S0e
-	5RIfdEQujygnr7+eKEl9+lb5i6KToUDTmknTDAVQpTXyWxkzowL2Gu6h2Xj8VTRPxuAciuG+XRP
-	mzVYzNYSNJNVW7QjMKO9ooBL7HGyBsobASzjnsQyL74udrog80b9bGTLEEk6NG4FsfiCWumyS0O
-	o7OK5UyH1Mxe+2KOgyeOZEOZNB+J9Rt342prUbBcXCWlDBs1DAjZ2ewnv4ZU0TUBH0TN8Ym8XGR
-	elQPPzYU6uifa9RQxF3FHMAZlLFJXkTG4DKOrDhZThC1cCEcVDExym7Hi4ZbZnohm+JjxZDEjCh
-	atV4b+wS//ScTuHtj8FlxMuP4n903eWaWdJIm0pmDSona36y/oIOahn4QUkfF0UWgsmKlkBXGMA
-	==
-X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr37804651f8f.36.1798728514607;
-        Thu, 31 Dec 2026 06:48:34 -0800 (PST)
+        bh=Irkq42OIAepKcNC2whCXwaEPmj8qYlDhjqXkAbIlbao=;
+        b=ZKG5AytOrDfYkVjSAG8888/Ka4snZa7hhffdu1PD8lQ17LluFtMwOzzL8asRWHKIA7
+         yHCcQyDBPSQBxzGZj5vOG6fNdpizubX0Ye89mgGUdG/HMN65bLdUyzt2yfc2zLGguRwL
+         OC4Fml7weTltXI3W6MZBkRNY7orkL49UhgvLZ182YTBKJJ38YZZ9q9PklzwnKfLmga2V
+         nXouPxje7/QDAPpQVtc0zx4Qm18FOs9RD9mEwDE6y4qfIKwycrtIGpdnL15QaQsH6O4P
+         oy57q/8uZD+vhRsJIW9sR5jB+vp6kopVarwn4i4oQEWUyzaGAdzqsXrYT+WE3KoFz/gv
+         rPEw==
+X-Forwarded-Encrypted: i=1; AL+hErG+4GwwLveorlDjePIb2Ueu92RBwrbDwb2rQfMhXlUa974y9eQG/zoC3EpcNvUvvXs2J1eUghCbwi9g@vger.kernel.org
+X-Gm-Message-State: AB4q+uHePfj/cmlSFCaAQY1wqodJRe0HafUbX67MxI617lQezdrWgSg9
+	5oA+SSTRBQIEhxeztBU3C3ShYHjbP6CmgLOTeWIqqu9HoJsKdTHFQe5l
+X-Gm-Gg: AZFdTZfObOpihELSUYEsl/aKAQIfrr/gRV5sIf1j18AF9yu7YuTWjtM8P/QbNt/MNy5
+	9mYUfWdZgGWUAPiv0GTBQcckWl6gywqyrU+weDXMnI0X2PZdkvQSHjjIBsLvHvtC66EeO0yMHvj
+	clhNwnhoEq+InfEE/AcljElEqtNhkmKPeEphtzZ9AnTJijWBMp9F+YEtD8TrRZM9PjqJcJHydKb
+	Gq9UUhCIF5SRdpSrMA2pUOuMiKBVwQryV8eq1JEN1vpJzBXudZ8fRah+ShuNhWxVXz+VWqF3jho
+	VoAvxB+DeuYty+SJBMGyDmC3JYd67E5uwRLrSbBroeQ39/w9sJSP0LBrFpRHCvNTs0zvPBJGKVQ
+	Rvr9bDQSXY9/aS3++EIMoXEuunFmNS3wc+k+Uxdj9kM63qQQz/GsVRforVI+cB6Q06wdPDoklMb
+	Ess7zKrkSX24yNaatmNs3ia7Li+w4cYnvPKxbjA7r6fmNlqxpS3SBjByZWZCBhkxp3Mjdhc8SLt
+	hNFDbJE8nKdfVeRUdKjsySAM8AVUZlbhqHiK+blogXJ4jRNkO2goZnGJbnCimSjSO11Mz1O9nar
+	QgyQdmkokd4ZqV6JU/pfB3n71/nCOoXsD7hVART/P1LgEJ7sFZEFgFgfy0O3cFSZ6pn05EQqnY5
+	Rd+c4BXQU81GqR3htV20zEbvgVYxU/Xk11ppCh2dRzOYQs/xm21zz2dGOXd6mE1//uchX9mf/re
+	1HciRKY3lHuD/rmft2IDE=
+X-Received: by 2002:a05:600c:37c7:b0:4bd:9fe0:fa2f with SMTP id 5b1f17b1804b1-4bdcf8dc9b0mr481906395e9.30.1798728519121;
+        Thu, 31 Dec 2026 06:48:39 -0800 (PST)
 Received: from blackwall.tailbdbaf1.ts.net (185-73-105-58.static.wolfnet.cz. [185.73.105.58])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm66897452f8f.54.2026.12.31.06.48.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm66897452f8f.54.2026.12.31.06.48.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:48:34 -0800 (PST)
+        Thu, 31 Dec 2026 06:48:38 -0800 (PST)
 From: Vladislav Lesnichenko <lesnichenko.study@gmail.com>
 To: Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>
@@ -89,9 +89,9 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
-Subject: [PATCH v2 1/3] smb: client: require ownership to set security descriptor xattrs
-Date: Thu, 31 Dec 2026 14:43:48 +0000
-Message-ID: <20261231144350.1122267-2-lesnichenko.study@gmail.com>
+Subject: [PATCH v2 2/3] smb: client: clear setuid and setgid on FICLONE
+Date: Thu, 31 Dec 2026 14:43:49 +0000
+Message-ID: <20261231144350.1122267-3-lesnichenko.study@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261231144350.1122267-1-lesnichenko.study@gmail.com>
 References: <20261231144350.1122267-1-lesnichenko.study@gmail.com>
@@ -106,138 +106,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An ordinary user can change the security descriptor of a file that belongs
-to somebody else, with setxattr() on system.cifs_acl and the other
-system.cifs_* and system.smb3_* names. chmod() by the same user fails with
-EPERM.
+cifs_remap_file_range() changes the content of the target file, but doesn't
+call file_modified(). So where the setuid and setgid bits are stored on the
+server, as with modefromsid, they survive a clone, while write(),
+truncate(), fallocate() and copy_file_range() clear them. generic/673 fails
+with modefromsid.
 
-The VFS leaves the check for system.* to the filesystem, and
-cifs_xattr_set() has none. Commit b73b9a4ba753 ("[CIFS] Allow to set
-extended attribute cifs_acl (try #2)") left the decision to the server, but
-without multiuser the server only sees the account of the mount. If that
-account may change the descriptor, so may every user who can reach the
-file.
+Commit bf3c90ee1efe ("cifs: copy_file_range needs to strip setuid bits and
+update timestamps") added the call to the copy path only.
 
-With cifsacl or modefromsid the client takes the mode from the DACL. So a
-user could read and write a file of root with mode 0600, and with
-modefromsid set the setuid bit. With the POSIX extensions the server may
-take the mode from the DACL. On other mounts only the descriptor on the
-server changes.
+Call it before the invalidate lock is taken. Clearing the bits can make the
+server break our own lease, and before the client acknowledges the break
+cifs_oplock_break() may have to zap the mapping, which takes that lock in
+filemap_invalidate_inode(). It also has to come before dirty folios are
+discarded, as it can fail. The inode lock is still held, as notify_change()
+needs it, so a concurrent write to the target can delay the acknowledgment,
+as it can for write(), fallocate() and chmod().
 
-For system.cifs_acl and system.smb3_acl require ownership or CAP_FOWNER, as
-chmod() does. With modefromsid or the POSIX extensions, where the DACL can
-hold S_ISGID, also require membership in the group of the file or
-CAP_FSETID. chmod() would silently drop S_ISGID in that case, but the DACL
-is passed on as it is, so the request is refused with EPERM instead. Clear
-the owner, group and SACL offsets of the descriptor before it is sent, and
-SACL_PRESENT, as without an offset that would mean a NULL SACL. A server
-may apply them even if only the DACL is requested, and the client shouldn't
-rely on the server to ignore them.
+Don't call it if the share can't clone, so that a FICLONE that fails with
+EOPNOTSUPP keeps the mode and the times of the target. A clone that the
+server refuses for another reason still clears the bits, as a failed
+write() does. And a clone now fails if the bits have to be cleared and the
+server refuses that. From file_modified() on, mark the attributes stale on
+every error path, not only if the clone itself fails.
 
-The other names can set the owner and group. Their SIDs aren't translated
-from the user namespace of the caller, and nothing clears setuid and setgid
-as chown() does. So require CAP_CHOWN, CAP_FOWNER and CAP_FSETID in the
-initial user namespace for them. That includes system.smb3_ntsd_sacl, as a
-server may apply all that is in the descriptor.
-
-The permission checks don't apply with noperm, which multiuser implies: the
-client makes no such checks there. The offsets are cleared on all mounts,
-and a value shorter than the descriptor header is refused with EINVAL
-before it is sent.
-
-Without noperm, this no longer works:
- - setcifsacl by users who don't own the file on the client, such as on a
-   mount without uid= and without a mapping for the owner, where all files
-   belong to the user who mounted
- - setcifsacl -o and -g, and setting any name other than system.cifs_acl
-   and system.smb3_acl, without those capabilities. That includes the owner
-   of the file and root in a user namespace
- - with modefromsid or posix, a change of the DACL by an owner who isn't in
-   the group of the file, such as with uid= and without gid=
-
-Apart from that, setcifsacl -a, -D, -M and -S by the owner work as before.
-On all mounts, including noperm, an owner, group or SACL in a descriptor
-that is set through system.cifs_acl or system.smb3_acl is now ignored.
-
-Fixes: b73b9a4ba753 ("[CIFS] Allow to set extended attribute cifs_acl (try #2)")
-Cc: stable@vger.kernel.org # needs adjustments for <= 6.12
+Fixes: 04b38d601239 ("vfs: pull btrfs clone API to vfs layer")
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.2
 Signed-off-by: Vladislav Lesnichenko <lesnichenko.study@gmail.com>
 ---
-v2: see the cover letter.
+v2: only if the share can clone; attributes marked stale on every error
+path from file_modified() on.
 
-The S_ISGID check is coarse: an owner outside the group of the file can't
-set any DACL, even one without a mode ACE. Looking at the ACEs would avoid
-that. I kept it simple; tell me if you prefer the other way.
+I can send backports for the stable trees.
 
-This applies to 6.18.y and later as it is. 6.12.y needs
-cifs_sb->mnt_cifs_flags in place of cifs_sb_flags(). I can send backports.
+cifs_file_copychunk_range() calls file_modified() with the invalidate lock
+held, so it can wait for its own lease break in the same way. That needs a
+separate fix.
 
- fs/smb/client/xattr.c |   47 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ fs/smb/client/cifsfs.c |   33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/fs/smb/client/xattr.c b/fs/smb/client/xattr.c
-index a1048f2355d9..1e6900f31031 100644
---- a/fs/smb/client/xattr.c
-+++ b/fs/smb/client/xattr.c
-@@ -167,14 +167,61 @@ static int cifs_xattr_set(const struct xattr_handler *handler,
- 	case XATTR_CIFS_NTSD:
- 	case XATTR_CIFS_NTSD_FULL: {
- 		struct smb_ntsd *pacl;
-+		unsigned int sbflags = cifs_sb_flags(cifs_sb);
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index d1c12eab3df0..b2f074d63d9d 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -1495,6 +1495,7 @@ static loff_t cifs_remap_file_range(struct file *src_file, loff_t off,
+ 	unsigned long long i_size, new_size;
+ 	unsigned long long destend, fstart, fend;
+ 	unsigned int xid;
++	bool can_clone;
+ 	int rc;
  
- 		if (!value)
- 			goto out;
-+		/*
-+		 * The VFS leaves the permission check for system.* to the
-+		 * filesystem, and without multiuser the server only sees the
-+		 * account of the mount.
-+		 */
-+		if (!(sbflags & CIFS_MOUNT_NO_PERM)) {
-+			/* The DACL can hold S_ISGID */
-+			bool sgid = (sbflags & CIFS_MOUNT_MODE_FROM_SID) ||
-+				    pTcon->posix_extensions;
-+			vfsgid_t vfsgid = i_gid_into_vfsgid(idmap, inode);
+ 	if (remap_flags & REMAP_FILE_DEDUP)
+@@ -1521,22 +1522,40 @@ static loff_t cifs_remap_file_range(struct file *src_file, loff_t off,
+ 	 * server could even support copy of range where source = target
+ 	 */
+ 	lock_two_nondirectories(target_inode, src_inode);
+-	filemap_invalidate_lock(target_inode->i_mapping);
+ 
+ 	if (len == 0) {
+ 		loff_t src_size = i_size_read(src_inode);
+ 
+ 		if (off > src_size) {
+ 			rc = -EINVAL;
+-			goto unlock;
++			goto unlock_inodes;
+ 		}
+ 		len = src_size - off;
+ 		if (!len) {
+ 			rc = 0;
+-			goto unlock;
++			goto unlock_inodes;
++		}
++	}
 +
-+			rc = -EPERM;
-+			if (handler->flags != XATTR_CIFS_ACL) {
-+				/*
-+				 * These names can set the owner and group.
-+				 * Their SIDs aren't translated from the user
-+				 * namespace of the caller, and unlike chown()
-+				 * this doesn't clear setuid and setgid. The
-+				 * SACL name is included, as some servers
-+				 * apply all that is in the descriptor.
-+				 */
-+				if (!capable(CAP_CHOWN) ||
-+				    !capable(CAP_FOWNER) ||
-+				    !capable(CAP_FSETID))
-+					goto out;
-+			} else if (!inode_owner_or_capable(idmap, inode) ||
-+				   (sgid && !in_group_or_capable(idmap, inode,
-+								 vfsgid))) {
-+				goto out;
-+			}
-+		}
-+		if (size < sizeof(*pacl)) {
-+			rc = -EINVAL;
-+			goto out;
-+		}
- 		pacl = kmalloc(size, GFP_KERNEL);
- 		if (!pacl) {
- 			rc = -ENOMEM;
- 		} else {
- 			memcpy(pacl, value, size);
-+			if (handler->flags == XATTR_CIFS_ACL) {
-+				/*
-+				 * Some servers set the owner and group from
-+				 * the descriptor even if only the DACL is
-+				 * requested.
-+				 */
-+				pacl->osidoffset = 0;
-+				pacl->gsidoffset = 0;
-+				pacl->sacloffset = 0;
-+				pacl->type &= ~cpu_to_le16(ACL_CONTROL_SP);
-+			}
- 			if (pTcon->ses->server->ops->set_acl) {
- 				int aclflags = 0;
++	/*
++	 * Clear setuid and setgid, unless the server can't clone anyway. Not
++	 * under the invalidate lock: this can make the server break our own
++	 * lease, and cifs_oplock_break() takes that lock to zap the mapping.
++	 * And before dirty folios are discarded, as it can fail.
++	 */
++	can_clone = target_tcon->ses->server->ops->duplicate_extents &&
++		    (le32_to_cpu(target_tcon->fsAttrInfo.Attributes) &
++		     FILE_SUPPORTS_BLOCK_REFCOUNTING);
++	if (can_clone) {
++		rc = file_modified(dst_file);
++		if (rc) {
++			target_cifsi->time = 0;
++			goto unlock_inodes;
+ 		}
+ 	}
  
++	filemap_invalidate_lock(target_inode->i_mapping);
++
+ 	cifs_dbg(FYI, "clone range\n");
+ 
+ 	/* Flush the source buffer */
+@@ -1591,8 +1610,9 @@ static loff_t cifs_remap_file_range(struct file *src_file, loff_t off,
+ 
+ 	rc = -EOPNOTSUPP;
+ 	if (target_tcon->ses->server->ops->duplicate_extents) {
+-		rc = target_tcon->ses->server->ops->duplicate_extents(xid,
+-			smb_file_src, smb_file_target, off, len, destoff);
++		if (can_clone)
++			rc = target_tcon->ses->server->ops->duplicate_extents(xid,
++				smb_file_src, smb_file_target, off, len, destoff);
+ 		if (rc == -EOPNOTSUPP) {
+ 			/*
+ 			 * copy_file_range syscall man page indicates EINVAL
+@@ -1616,6 +1636,7 @@ static loff_t cifs_remap_file_range(struct file *src_file, loff_t off,
+ 		}
+ 	}
+ 
++unlock:
+ 	/*
+ 	 * On success, duplicate_extents already updated the target inode attrs
+ 	 * or marked them stale if the refresh failed.  On failure, mark attrs
+@@ -1623,8 +1644,8 @@ static loff_t cifs_remap_file_range(struct file *src_file, loff_t off,
+ 	 */
+ 	if (rc)
+ 		CIFS_I(target_inode)->time = 0;
+-unlock:
+ 	filemap_invalidate_unlock(target_inode->i_mapping);
++unlock_inodes:
+ 	/* although unlocking in the reverse order from locking is not
+ 	   strictly necessary here it is a little cleaner to be consistent */
+ 	unlock_two_nondirectories(src_inode, target_inode);
