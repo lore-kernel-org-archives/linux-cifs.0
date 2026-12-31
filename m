@@ -1,55 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680227;
-	b=oCss7KylwsV6qdFf0Ee3hYSTnbwX+HGw93n7zTM/cACbuEagjmyx2sBsmIN2d2qPBTdP
-	 ekMj1XRsNlwqG7BNOZBYAbwYshvv1hZ0zRtGnftSQo81chJ6DzxWdShIDrulnSzqyrGUP
-	 xf22ns3dmFM1ZX3M+0fj7/8PMlm5w8vBv5vs3kzsGZ4zsqayaI55w5xFiIRAAo+QNG2FK
-	 4pj/46RywMWV8Vpqx43/lWoW0BTcMhdxb0SUb+z6i1p3HQPyZty4hqeoF58DQjKVTrK03
-	 Q+y5f4+ZIo1rs9JppTYGBhqkijekh7d/saxw/6XOGhiF1lWiOmvtIhxNtTjru9Vz9vg==
+	t=1798683104;
+	b=22m07Nbm38suj0dL5nNP9l+94+CpGQnOdYL7xfpiLV+aBIFX2o5fj+ii/vGik6IMkJHw
+	 3U/ipLbmjNmws6HY2s9LDURACGCfdbRzwCnV7beFnSZGJQYL/IP42t0Ju7U02MN8nDVXC
+	 pfCh6iUahQBeVG9VPuQ8641QxTr0hYtrIGpqSToRGPLHX54k0mY5sbDF6I4cShZxZiua1
+	 /CnmZIThNgdCsX7ZnY6cHDPju34YUTYysIMppbZ1SKgu4fal2OOK86lWaiDQgr0HX9jyu
+	 x0ukmV8xPXQKQp4yrerAUj8vEXgh1WWCbIXgXZIebB4DMkfsC0Om9PuXezEOoaFgusA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680227;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TH8mCR2CPZwNDEZpsrgJsaMYKH/IfpIcRcCsexZLjZ8=;
-	b=wJWEvXUbJvOkAYqCmPjSMNjzZnvW0XYzj/iWpSSQ4VNporjuKTNV1IoEGC1KzVprR/oc
-	 9PB39RQtHjDvM++T0Oen9Kai9NqAu6FDYXStZoeMx0loqEBPUM8PTrGU9nEXgw//cYwWu
-	 QPnOwjtIu3xXjAfVZwkR0SGGcnSPjdZcyLoceSkU90lbvjjN9u3VYmKRFLcsEsQvHspk6
-	 5xrwBMFhuRrE9zxgwJIk7x6BW5n1fbtvUul6hU53EQGbAHU46dIqWFzqR/Nl+Z4SrrkDS
-	 ufKwx9eNuOzPQ8fCn3WPuSaNW6Zu/dziHW42+RirAmTL3CUeKm7DnaYU7eJY0nVTkgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683104;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=FqQqNuRCfROIvm4Xs0tzZIJjHSmtSP/FdtLXDdg71HY=;
+	b=eLQd5E5LpQ4z9qH316fqZMT6NVl+h7dqK5NjOIhbla3CRvNm4baRoltwne97sFTMvsFO
+	 rGAd/pAkLNxoY8IVX38HhgYZldANg0TAQsAR0nR0xgKRh8rHlofFKHrljLysUDpEv7L6/
+	 CjblHyU4O20U8UUUnHkqWW+2ToODnLjR82QBmXKNXO1pWrJaU+IxW12CPzHPHuyrtMuK3
+	 e+Jq2g+lf3DvkNC6VLwx9rYio+kAIZYNhozPEbzQEvwCPW8LTemlcV1MZzU+I1pRgcHxU
+	 I97wjs3TzavMJiFhrgwLs0tHiLo6nDVA1Wyw7+/PXDd/hd+pUU2UReHwmpLwz+HhJAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMNebqFW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=MslkZA0T;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qOTrELDI;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CD0606A31F
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 01:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A866606A683
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 02:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A866606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMNebqFW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14FF81F000DA;
-	Thu, 31 Dec 2026 01:23:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798680226;
-	bh=TH8mCR2CPZwNDEZpsrgJsaMYKH/IfpIcRcCsexZLjZ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NMNebqFWviBzFyDBEOeexn9KCcfOaeOkPyHx7LjdT8z9RkpTpAzIE5T9YI+rl/kED
-	 m/AqKP2LPWCmhGuugTSimG2/HmXPmYUKD6Xhwdk1G29PvDvNP5/m60qvKLMzEnbpbZ
-	 cyPW5Bb6s76YDLabmTW6Yrq++XAym6jO4M9cUpoK/qJ7mVNh2/srO84WONBOivwuj2
-	 G8IagjTBzSO2b7Jlekm1E0Dcx+mMh20LMHK8yPZLH/y5KZawBTzZV7rXmEj7+VcRw+
-	 qRwGdBL5y32fOqvsnJbZwVRC8fzVlsK0KJbEquZ9U1jXAZDfiQXEXYqOVczGafbv10
-	 uWdWVdI9kyd2w==
-Message-ID: <sashiko-outbox-293466@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=MslkZA0T;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qOTrELDI
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 20CFA1D00134
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 21:11:43 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Wed, 30 Dec 2026 21:11:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798683102; x=
+	1798769502; bh=FqQqNuRCfROIvm4Xs0tzZIJjHSmtSP/FdtLXDdg71HY=; b=M
+	slkZA0TxGe9LtD2keTuJvDX6cr+xG4bbbw+UMeZAuw5WwZjpIQPecUS2t+Rf6bz9
+	19H83TA6yDuffIT/GhRsLUd3goD2I5pAPcARoR2/VygwPNjq4SjE60ZObO9x8Mc6
+	FDCAov/23NMH3fWY7JN0fheF6juVDaPL6t+cw9Dzewfy6VgotzBemDuycBbmdSQf
+	Y3SU0jjAyPqUWVoSD0KdNi/J2nGa3wahffHH5WHQhE1Fixc0w5oA1tAA61Kz9lTC
+	Pu1c60Xpu9ajHuMcUuhJ3fQd6IqEtrK15SDjewgNHTO3CUV1MOcp857vOGzGawT3
+	o0qYo7+walu0r1P01/d0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798683102; x=1798769502; bh=F
+	qQqNuRCfROIvm4Xs0tzZIJjHSmtSP/FdtLXDdg71HY=; b=qOTrELDIyLO5jHq9d
+	1vLlD9nfoKS1RGcJvAG80wGwqiAnJJ8H+oOhj8PjgQbDziI8XxXWFwd+VM7CjAX2
+	5gsajWVJKtL3YKINanbL3Y9jm/5/vO6TOQ/o7BSea/Ul1IXUGdUiuWXaw+Y31Oob
+	bSwIlZ99RIobpiWIpTsYqxjq1kCtJBthOar+E23UwRIvhY+IwS5AQ5rUK/x6ZYCN
+	2tqWPQ6M4VyZjbfaQMywdgluAbkvHzKit9ynNZ5wR6BbXQO69qhxHsfNb+Gweli/
+	s06LjzGwDzDpGsy4kkCa2ebvrNzR6WNRJ5bLNZRQAS5s2TYy2Dpa+uDcE+0KxeP9
+	zwJ3g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798683102; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:f5looNOrtwG04WM5ETuARx8v2NvRHpdmQRfykugxSQgxyHr
+	T/nHuTjLFTt1UkpJCSzm8rY1NTb5FQB9dN+tSiE7uW1ax0lWIinXLwsyRPiguFs+
+	AkLMCw+PvH9Q1CQTlaQ4kObKJPc+CeNXKG/UNWehMkYqY+feUCoP+bJ87Y0mYOS1
+	7n4h4QYFEISskEx/6n6qbN8filyZlFZoRHBBxV4SGdq7BFCIVuE9+t25yONpwj/k
+	XyXVPaNiKZt632P02AqZhGTC5nAerYWYj7zB3oXpkBH3qBI3ZRQ2Kdwom0lf5YdV
+	rkyXHnYmxhgNWZW/QLI1RPiv0qQHDKcuWS1P+RQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:x3qdwUAgn6DdmHoqGgvWEnu40vR9HpOvnC+KgFE0Rfo=:hhOI7lr5VXGU7u23TFFvAyJn2VN5itnDolLSxXIPyRI=;
+X-ME-Sender: <xms:3bk1azsyqu7h75eaDP3j5x-aMVspGYsAxqiUY_wOTSUxG-Dbk0vvhA>
+    <xme:3bk1a9zU6eOHyc05GBX6zWZq4wByAPIfj-tIUduXFaAzx3POJ8yDEm4hJRV1PBMFb
+    aJKr6nZucaaK-Qmitr5vn9-xWGVvycesra6oB0BI6X4CsQWOZIosfK4>
+X-ME-Received: <xmr:3bk1a-AYE4k2Js_8mfNd5b3iXF8j8gLZfWq-JynCN7tPu_TuDKRWtj21efsizD81>
+X-ME-Proxy-Cause: dmFkZTGc4QmcPz1eQKIntP/oz5v9YLgqMZfr1iNZO3wT2EoTmvNs2a9sDIZeg9y77NWIN5
+    /kkxd9Jo24GyFY9+3khstEl4SKQgEzHWaRsTxmVExtQ2Lf+LDy4C7f0W3mlC3mGyR0N3EQ
+    V1LvJWEA6RlcOCznA56xf3vUVWQw5AghFu9Ejfhnuyc6iIyW2p0sbwo8Xg/aceRHjpNdh0
+    Wqq4508IUNHfepEIaaFpCTBxPi5F7ENI1aIOA596abliL1S5Ds+JhZFo6j1G9+ThmZU0hZ
+    TWkqs13DfYih1lSvoom0mTybmqX4WiRr7J4h82HLkpefp7DbkYB9Yr8BuQwugkDclYXauG
+    a/6M6KxGoCvuUtGIDYSxjNtWWu6LiF12CHaF75yrcc/1SS6iRWoCxuJ4wLj4rfUDqQD/WP
+    ldg4HUazj2HT+jzhkKwtYe0SOTnz2gIYdJUC99XUrVhsvYzE893gsLh7pmyKMbkjNCyNjv
+    IHE8z9/X3T8yWa4H1DlkGl7DgPWrbEghu0yUmH3inyycQtIS3jPETqgzuneq+dSfpSxOLO
+    efKsFeU0ydt17NX5IDq/OnLLRZfPWPhQTMUXyEosL/EDbWndj0HRdlzPbkOeydiz0mV1iu
+    wTR1ha3zpSsfsGBo82tfHrNe1i8YPjYho/TR1kP7awlbpha2EiSP/Sl89hbQ
+X-ME-Proxy: <xmx:3bk1azf2KkMH3g5OEofq1s1iSaZOPkQLMLoogGi1JzmFmBRJxkEG4Q>
+    <xmx:3bk1awm2PO1tqCHJ8n2hbaR13iJgO5OpkVpxBTUzipxkCZ4fojGMaQ>
+    <xmx:3bk1ayGcfyuPZKC2DTgOcze3-2q8m1tICk8E7vbP_HzhaEYlti63nw>
+    <xmx:3bk1aw78SqMHbwy-680dz9Pcp_oz0hK1Ef3GlN7FpBXbnh58NV2wdw>
+    <xmx:3rk1a9LRlZY9cu3NL2dpFeczrZRJNE4IQ0vng3SR0o73sKSaxOjMAXZY>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 21:11:40 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: sashiko-reviews@lists.linux.dev,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org
 Subject: Re: [PATCH v2] ksmbd: honour write-through for a named stream
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Bridges" <icb@fastmail.org>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20261231011117.993384-1-icb@fastmail.org>
-References: <20261231011117.993384-1-icb@fastmail.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 20:11:35 -0600
+Message-ID: <20261231021135.1333864-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-293466@kernel.org>
+References: <sashiko-outbox-293466@kernel.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,74 +128,14 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 01:23:45 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ksmbd: unratelimited pr_err() on stream fsync failure in
-  ksmbd_vfs_write()
-- [Medium] ksmbd: vfs_fsync_range() called with inclusive [0, 0] range
-  for stream sync
---
+> - [Medium] ksmbd: unratelimited pr_err() on stream fsync failure in
+>   ksmbd_vfs_write()
+> - [Medium] ksmbd: vfs_fsync_range() called with inclusive [0, 0] range
+>   for stream sync
 
-commit ca58496c0dfc641c95acc6bdd0b9834d16663b86
-Author: Ian Bridges <icb@fastmail.org>
+Both findings are correct. I'll send a v3 shortly.
 
-ksmbd: honour write-through for a named stream
-
-This patch calls vfs_fsync_range() after writing to a named stream when
-write-through is requested and the write is non-empty, logging and
-returning any sync error.
-
-> diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-> index 30958acdc55b9..ccc9e28d61098 100644
-> --- a/fs/smb/server/vfs.c
-> +++ b/fs/smb/server/vfs.c
-> @@ -597,8 +597,16 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct =
-ksmbd_file *fp,
-> =20
->  	if (ksmbd_stream_fd(fp)) {
->  		err =3D ksmbd_vfs_stream_write(fp, buf, pos, count);
-> -		if (!err)
-> -			*written =3D count;
-> +		if (err)
-> +			goto out;
-> +		*written =3D count;
-> +		/* A stream is an xattr, so only sync the metadata of the file */
-> +		if (sync && count) {
-> +			err =3D vfs_fsync_range(filp, 0, 0, 0);
-
-[Severity: Medium]
-Does vfs_fsync_range(filp, 0, 0, 0) actually avoid syncing base-file data?
-
-The end argument to vfs_fsync_range() is inclusive, so (0, 0) covers byte 0
-of the base file rather than an empty range.  Filesystems like ext4 and xfs
-pass (start, end) to file_write_and_wait_range(), which only skips writeback
-when lend < lstart, so folio 0 of the base file is flushed when dirty.
-
-Because ext4_sync_file() and xfs_file_fsync() return immediately when
-file_write_and_wait_range() fails, a writeback error on folio 0 or a prior
-unreported error in mapping->wb_err aborts ->fsync() before syncing
-metadata, leaving the stream xattr unsynced and failing the stream write.
-
-On btrfs, btrfs_sync_file() ignores the range and flushes the entire base
-file under exclusive inode and mmap locks.
-
-> +			if (err < 0)
-> +				pr_err("fsync failed for filename =3D %pD, err =3D %d\n",
-> +				       filp, err);
-
-[Severity: Medium]
-Can a remote SMB2 client flood the kernel log via this unratelimited
-pr_err()?
-
-A client sets sync via SMB2_WRITEFLAG_WRITE_THROUGH on each SMB2_WRITE.  On
-a directory stream over a filesystem that supports user xattrs without
-directory ->fsync (such as orangefs), vfs_fsync_range() returns -EINVAL on
-every write, flooding the log and stalling slow consoles.
-
-Using pr_err_ratelimited() here would prevent that.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231011117.9933=
-84-1-icb@fastmail.org?part=3D1
+Thanks,
+Ian
