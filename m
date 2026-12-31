@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676251;
-	b=AmM4fXnrcbiX0L/UGJS95LLYtItnmvHySJBcrtTtk/0nqodyXPvhTvhGuvvUlIqLtRtt
-	 Ena6rb50xiXrl2t6H7n+F1YqGnXkxSWtKcMvs/33KhuwlI9YsKFh+xRuZSNWk0yjz6bk8
-	 ONnsVEgqLoUnDOThveLwdLgYGamkqjL3tH4uco9ccGC3aGRxqo7Jucntz9PYtXhbfd6Kx
-	 N4zBpQeNMmIwqfuM3yLNipzSjPMWhd76DiMoIU+SaXiZu4Xx1YmPLAQEQP0vAOLmEI1IH
-	 g7yg8YfJdwvXx3TpRee0FVEV0zaruvGq0QKccRmmkoxyIrDlLb1MnFhq9L5v030Oz1Q==
+	t=1798676296;
+	b=iNLAcbx5bZ76R7jVwHDxNAST/9Z8nGIpWEteAePE65S1gITj8Yj7tK6t7RfJjPZ6FwyL
+	 1LERmzPDkgae2Dg8O/8Qf8/1AkzPwRnI9XPsulsY1Wv3myATzZu+dX89QhIJEkSHL84SA
+	 JBT5jzVIcUDE+7IUoMUP9DXN4vTEvvqWEfn0cxwq0I+lF2la0+2DQ5oRYlY3aHUrGC247
+	 BQvR3zCKfBe2/FJvOmaPmLppBGiJ2SxNGW2Om2/xVtOlqIuv3uQScKVGEIO/fCKSy05Cp
+	 jmUa2x7BX2FhJ00vMnrcanQkkTkDWZmMeWT6Z7d4REU+EX7708SgAUJLrIbBRxNKt2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676296;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=cHZaCy1025UYDQ84vnmwjsAE9dO+nHoyQorsVpj7rok=;
-	b=FYkFkqLC3E/IVVPaP/+IV487HsBxPMG5c9Fn0x5/CPMXWRlzV5LgsukeIxf+xlhUYQbo
-	 HzeKg1U89QcQ5Dkz52QsTR9ackCHHBDSME+CT0FDqtBYtHeamp7vnolUfiN0eV2LaB+uF
-	 2CFqQKh4gAgpsz9Hzs4O7J6zOPJzAa+hfnrrWPQnQx9mQ1hihnW9uaHlB+u7/7qlSEsX4
-	 zRpNSCdo4lcSw5eJZpP46p24OeGPkh7UHevKfCUkDfa2Sn1NWSROOOZFbqN6zeTLP8qkb
-	 77ZBrTvMWDksdytAyb6Ft/wid4szM0EgB3OBYMaTYelapuCt4sld0q/svixad/6Uqow==
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ClQOhN1+WDaFdicnXSiZihf0/WLzkB8OOWDMLRxdUSk=;
+	b=1fKAPuuyjpiAEsw8CHS1PE/i5wjyoisouRU7Y5L0iOOCfxz8R2J18OR1xjh8goFTPMeF
+	 OMxGypJjkGWgeG0wMrrrTmHI+YqwkXCZwpv77mIupDXHETCQMcl6LiUDNlWjh3mzWMI91
+	 23RtDI0sTY+MwHln/YKfPB+tMl+Aw4Hn8DxnZOuscYLC+opsAXZgbTb5soAifEBABy5fF
+	 FOYtwSIAbvcAESrb7irDqBLQ0gIApiV2axdNbSkKoWtf/ch9DSuqqLd0PEugWpNXGxZHV
+	 RS+IMtraRtJTtJQT/V5jvtuKAynKhe7k5brSg+r3u+ewvIYj4hRrM8MJE43VqKWNC2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoP0jCxt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpELftfE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBFA606A68B
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 00:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B6B606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 00:18:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoP0jCxt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222331F000E7
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 00:17:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpELftfE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844D81F000DE
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 00:18:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676251;
-	bh=cHZaCy1025UYDQ84vnmwjsAE9dO+nHoyQorsVpj7rok=;
+	s=k20260515; t=1798676295;
+	bh=ClQOhN1+WDaFdicnXSiZihf0/WLzkB8OOWDMLRxdUSk=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZoP0jCxt/O8wjnQ6ulcntyDS25JF+xU2XH2BCWqRELCLtmv2GruxX9R6YRcmsWH48
-	 cmB7CeCd2KN16APkAzD8VJx9DlEhOLAru/6P4hghQcgV8HTItk+OfLTKAHykAoYKar
-	 SbzvH6i1XRL8qsqQBilnj5AQwUoJdYtY3Xc/tP9UM3dxHjprIxBwq2StTJ7sDlCEd+
-	 sQcosZcmApuhls5jFQ4eMMXdtVTfXlE6ef1JfW9PMUdiJOvyB4CfLQNJ1v7y6gZGWT
-	 cS0d0w3NGH1q6EX7z8a6YkzPw6lGvCZAqIpiWfJev1feHDBYx9ukeipZKqy/oQKud9
-	 wnRZCrcO5k37A==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso1055780566b.3
-        for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 16:17:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEtRi5lx6dFdqNyJi0gURJkKXCx9kVV7NP4iduA8xOV6MjIxTWI/OpCuy5ovmSAame7i8Xmf/4Pe6U6@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTypI5CBIj/iBdLE9WSSkqa7tyZPArITog1i/kMxPEpUpBfyGu
-	dGCUshAYPrqTE8imh+M/R2Y1elynkYPuGXv5IqJeoe/PWMguk2l8T9JbgfCsX0pr4+1h7ECkLjz
-	EmQKBRmYX+dNw0FEJQJ+SJEaH3D4RrB4=
-X-Received: by 2002:a17:907:d408:b0:c55:90dd:4aa6 with SMTP id
- a640c23a62f3a-c59ea5fc2admr1579700066b.6.1798676249812; Wed, 30 Dec 2026
- 16:17:29 -0800 (PST)
+	b=DpELftfERxAMUEm2iIVm1mN2EX1894vSztNgPUFxuu/gaEEQ3LWLjpOZoEst5lXsY
+	 AVsHwqdFqc/OhUqwWQQObU9xSNIHPRZNtgj5zdWtXVwCuhIcIq7ee5hYw5iVpbNwJ1
+	 icIWKU7gB0M86MVnVPit05byihlyUXnY9nm/n+F8YlmerTkxiXzJVaevk8MIgHoMKy
+	 KBYfAE3GZm7PY6tIILCOmjprnAcmLsIaeyTk8BJXwACToHws6YVw/SPV3tqhoy4DlC
+	 cbwIBCs8e1GGnpcMWJNb8QCMBcKegsXjtOrLeNXpAsKPJKfMoIv0ADk3QB+t4l56xJ
+	 Y067gyEQmXTvQ==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c559e9bf774so953020366b.2
+        for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 16:18:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEzneyFQ0mFcW0hTuhnawounAlTZX68WCkRQZiCI5Z22zj1Y5koDgzTcYftAoKd+SLJkTlzDUT9cLiW@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqDGLwjhDlFrg+uJUkINHeAn6Uw4wXAoeA2II7PSkrPUaqtebr
+	auKmStukUxRvmpcWfh+VM/+ycrw+MRdeiMHBQyU2sQ2xWunSG/OJPp27x4i4BLf1M6wc5nYf/rm
+	X9IEpgSLSjgy9JZ50EZIUP2tRU5uW/os=
+X-Received: by 2002:a05:6402:42d1:b0:6d1:9179:d51d with SMTP id
+ 4fb4d7f45d1cf-6d2ffda36e6mr13419593a12.35.1798676294208; Wed, 30 Dec 2026
+ 16:18:14 -0800 (PST)
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -59,48 +59,48 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230161508.774554-1-icb@fastmail.org>
-In-Reply-To: <20261230161508.774554-1-icb@fastmail.org>
+References: <20261230160306.733316-1-icb@fastmail.org>
+In-Reply-To: <20261230160306.733316-1-icb@fastmail.org>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 31 Dec 2026 09:17:17 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_rjWnmfZZRhFSRe=MnVo8RABCHNmoprONFg+32XYseig@mail.gmail.com>
-X-Gm-Features: Aa3M54p6SAVvpMja4E0NDaOvlJ-xh0yvBKMluvODCq8w1RHLVKBoL0bF7sbbjlU
-Message-ID: <CAKYAXd_rjWnmfZZRhFSRe=MnVo8RABCHNmoprONFg+32XYseig@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: honour write-through for a named stream
+Date: Thu, 31 Dec 2026 09:17:59 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-9EhpDROeuuMDHnWYLQ=reOLkofPhYSHsjo7TRvsBTBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q7xfsOzR-13jF0dcu6C4gcmHnOq_xSYNsfa2RMLSrA_dhVmNbzRnfSi0s
+Message-ID: <CAKYAXd-9EhpDROeuuMDHnWYLQ=reOLkofPhYSHsjo7TRvsBTBQ@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: do not use the length of an xattr that was not read
 To: Ian Bridges <icb@fastmail.org>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
 	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> @@ -583,8 +583,19 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+On Thu, Dec 31, 2026 at 1:03=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
 >
->         if (ksmbd_stream_fd(fp)) {
->                 err = ksmbd_vfs_stream_write(fp, buf, pos, count);
-> -               if (!err)
-> -                       *written = count;
-> +               if (err)
-> +                       goto out;
-> +               *written = count;
-> +               /*
-> +                * The stream is part of the metadata, do not wait for all data
-> +                * of the file. Some file systems have no fsync for a directory.
-> +                */
-> +               if (sync && filp->f_op->fsync) {
-vfs_fsync_range() already returns -EINVAL if ->fsync is missing.  And
-ksmbd_vfs_stream_write() can now return success when count is zero,
-but It will call fsync here.
-
-> +                       err = vfs_fsync_range(filp, 0, 0, 0);
-> +                       if (err < 0)
-> +                               pr_err("fsync failed for filename = %pD, err = %d\n",
-> +                                      filp, err);
-> +               }
->                 goto out;
->         }
+> ksmbd_vfs_getxattr() gets the length of an xattr, allocates a buffer, and
+> reads the xattr with that length as the size of the buffer. If the xattr
+> is empty, the size is 0. For some file systems, such as btrfs and XFS, th=
+is
+> asks for the length only. If the xattr has changed between the two calls,
+> the function returns the new length together with a buffer of one byte th=
+at
+> was never written to.
 >
+> The callers trust the length and access memory past the end of the buffer=
+:
 >
-> base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
-> --
-> 2.47.3
+>   BUG: KASAN: slab-out-of-bounds in ksmbd_vfs_write+0x6a1/0xb30
+>   Write of size 14 at addr ffff888001a74e80 by task kworker/0:2/68
+>   Call Trace:
+>    __asan_memcpy+0x3c/0x60
+>    ksmbd_vfs_write+0x6a1/0xb30
+>    smb2_write+0xc94/0x1b50
 >
+> Return early if the xattr is empty, as nfsd_getxattr() does. There is
+> nothing to read then, and the size of the second call is never 0.
+>
+> Fixes: f44158485826 ("cifsd: add file operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Bridges <icb@fastmail.org>
+Applied it to #ksmbd-for-next.
+Thanks!
