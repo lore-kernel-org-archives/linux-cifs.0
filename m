@@ -1,127 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684049;
-	b=u8U2CIx4A8TR0BGnFPlovWNM24YvTi87Ha+Sq1RgUpTTdOmx1uUD3OUySb2XiZQnVj4d
-	 CfZSMYD5TKcJBGUox45dWpv6CTHZnw0Pm14DIavmyW3QOeEAMaj/q7zaJO3REqbxWI0gs
-	 Ssg7yvizYW6rp52rJsthtQxOPtBPB+0Tj2uS/Yf1HboqVz3Tm1/vtMtSVXCv3EmdjASWC
-	 9ZwPGHByKOr4fE4y1LdaDwX6jd6JDw1DNIZ1SlsxRyR7ZGm3o3K2fEzG5uvC2AG58Q9XE
-	 kHELJeZ6MaEfjlED+0X88S8TJ1/olpqDWFNAaE2eZHnzqNNuHxnaCmZBcbD9A6qI0RA==
+	t=1798689086;
+	b=fduQPEi7ptcWJ6OazPDPhZue6FuMWcUBvnwgblyFFqyXPYzBs/WuIk0USMZFX5XpmSN6
+	 BuK03Bx/T2zRMqdX/LEExQ2Qm3BakrBZjpSH5hbaeT4mid3tImhz6G1tfNXAIxIuaFv4I
+	 lt1u90VZ6g3tm2oBt6SxuiyKrGaS+GLhvrHlfh1v5DDJFfzhnuQVzrG0P37ZO6iet7o1Y
+	 3co4fitzyjcrExZPw2g6Vi30lX1etKx89wVmsbYA8u+fb95Ys117o8AtXphYtGqplkDWw
+	 lv9OjluezsH7e9pQdcgfT4b2v2Dk223ikpJdmoHT0aFMuDCOjgo92CQDp0EtfAFUNAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798689086;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=8OsMmWQUaA+QlGb7jaXIdGQI/W0iUc6VSIAmb73oYdQ=;
-	b=HMcQ2mtxuKlQpqpSOY1fsNmat6JRm9SUAc4wPH0cM8hyJDkSREW3M1AELbaGw3JYZcOJ
-	 sIGg51xpmH/Dm1fOsk1IuinX1Vx7ZLvijN5KhwUECJNkNZWWykLpUwaRZ/SsVykrMCWGz
-	 NgQJJSKqqU1q2jVpJCMzC25r5MFgdz8YeywibvcVZVOzYWq+baq9v719gsXVJwYwBtW4k
-	 jbrCo/3xtEUPmpcGj3iQHP1EI1YbB/H/mcVG/lMCFzf+iHOqt+GjYpLkkhQoLE8+vcNum
-	 uduP7Bb49Sgd1ygTgA4ERVvcIXRQ7FlrMM81DeRs534tuRgPZhMpCgfWV9Hj9+blM0A==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pAOIqgV6OoCih7dritTUQ3XKUKdv2X5oGl/lk7BAXHU=;
+	b=UwkdiXBlOAEXObd9hjJZJ9Am1hq8GN6F9HhtBX4TqhMMfSS1IuDoClzRu4fW8hxKy5Lm
+	 mUxq+Ci5MT334GeBYJ3m7k1gF73jL8ZLFIXn+9H+6Hk8ZiHWrFWirC0x1aNhs1RKSBHh6
+	 O0vj+N5lP3xIk9G86rPQXeQnsfRjQU540RMctLIng6iBZSWzfvDzqwqZNVBD3vD+S2lOs
+	 qq7lcSDXi9BcwRzaiS1ixBkK6tylKJD1bOpq7pgMxfZQnmQaKW9AkVtkWI+rbxJqfmVM4
+	 fcFcxoUzWqLP5RivUXndSep5MsDfbO+HNaiRVoDSNlNLwosVwaAnyc110BporJ57R2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=THIVjK5+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oGmHOVf7;
-	arc=none smtp.remote-ip=202.12.124.149
-Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AqcmgjY2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xryY3cGU;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A9C606A31F
-	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 02:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A9C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFAA606A31F
+	for <linux-cifs@vger.kernel.org>; Thu, 31 Dec 2026 03:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EFAA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=THIVjK5+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oGmHOVf7
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id D361C1D00137
-	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 21:27:27 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Wed, 30 Dec 2026 21:27:27 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AqcmgjY2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xryY3cGU
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 86F481D00176
+	for <linux-cifs@vger.kernel.org>; Wed, 30 Dec 2026 22:51:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 30 Dec 2026 22:51:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798684046; x=
-	1798770446; bh=8OsMmWQUaA+QlGb7jaXIdGQI/W0iUc6VSIAmb73oYdQ=; b=T
-	HIVjK5+9Ss3ytQtkLdP5j7MX9FJordjpmhgcNUn3wKCwVnLxIQ8Uxl/hIFPdc949
-	/MN/EJ+rOH9RakxuibFCzgUnsQIUopR0BWCSh+hw4HSgdj6a1R1KheFb7ZH+4ABU
-	UKHQK5yIBMqA6nC9TPQXyQY1SpIqgJXYVi2eKdH82p6L6grQlh3D56tK6towVrWB
-	ZtXiBwttqLWjLlBvXEJuHRMqiGjOYJGbx9sA3KA0c5qUUIKxcvWt3fauKNNmqyin
-	7mbPp5TOA1sPwHDVX4cF+03ZSUsvc0F+Fh52ewqBDhiF7W4iSqgKKV8mmZ4LW1uM
-	8SKiOTdXkW5JgLsQh4eZw==
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798689083; x=1798775483; bh=pAOIqgV6OoCih7dritTUQ
+	3XKUKdv2X5oGl/lk7BAXHU=; b=AqcmgjY2DqhEVcW//UNzBnlgseUgqG+XYgFFk
+	94GxN0sb74UKMR4r0hbzoBnK11aD0bdQkJow26ZDEm/KSRFV9m5vdqAZwPzo8bjK
+	HRyJJvNrd/3uNIi2yKboysOJ9RdxDsXfW9UG3mJn+KTAYRwt7yCXCzNes9yfWoBE
+	7CWKoLvV5XsPMzYEmE85rcuCDL0EE9C5BNl+q9FF4zqHLgayKQmlAOJnlGp5jks1
+	lLJuUK+htub5zMyUyPBLwxGoZrrkgy6koDTOiN2mqqTIMR4BaCkrD+uHwq+zjyD7
+	0boZLKYR/ro4UKITOQYtPcOgHzuxf9Z2oaF6JqFxAvEH9s7mg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798684046; x=1798770446; bh=8
-	OsMmWQUaA+QlGb7jaXIdGQI/W0iUc6VSIAmb73oYdQ=; b=oGmHOVf7fF0xdBtS7
-	FgfsY/LjzTwZp+fU/U8b8rh4ymEFMi6SiiavziCj/Rfj0y1ZHJYF6JJiScqBR8Ks
-	w+NQdUHhCaaDgN7h5hzwvCHBQINxqelt6CDTEmZ/eiYpKSk2I01zRID9ZUr9wSl8
-	UpFtANe7YaPZCaf4+7QL7y7sPBAxXaCKFfBFwLLTXJ4rJXcaTvNV+5autlvB48Nl
-	xAF1boBYWVQERxvxV0TH8QMhCPxTwG0qp3gEmWYYL4ORJwrb1as5uyIKDhvdmwFP
-	wwo2X5qHWbO+it+GpwZT8aBWAnoYDHmmxcBIGgXQejmKxEfhKTYHKObjxOJJv84G
-	I8KyA==
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798689083; x=1798775483; bh=pAOIqgV6OoCih7dritTUQ3XKUKdv2X5oGl/
+	lk7BAXHU=; b=xryY3cGUCDSFtFWXP+RBAr05M300A/lM8W18KiTBzx3kHYBqHWY
+	pC6HBiLxUmSodkKnmxT0wkIvIEaWeXR9HqMBvRTc6uwnljZEZk5L44rLqX5g0gf+
+	p/YzRokaPMrjiy1+e7nUYCzsFiT/S8/XzPHa4Dalh7I5Hoig2hfF8oWOuUG/7MRA
+	qvJz6G+IgNS4sXhvslEPCoTryl+UQ3LDvWNC9MKLH2J+Eyct7xesiy7pp68CffsV
+	FJjWy3JlzgFlWpbSrsv09I9VASufYMBfQyfzGVy+WIEc3IZojFfB/AhpYvM5wvcY
+	s66Q4vXOtHXwiv+CKJCADpjtna1dG1nVnpw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798684046; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1798689083; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PGxpbnV4LWNpZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:JFHG0So7ym/7rLFRTBoMUodmnIWTFdzhcpLD41fe/Yds2Fi
-	+ilokBSsmHijP5cAN72s6KgOnXkMPgXobB4wj8lM7aBxk+dWt1VbEfNxD8S8EgRA
-	bw/lZkla4thHLydBbf+AAsFZYQrqwGskBqPQ7qGmLvu7GkfbZNae0mdTTsPuJTFX
-	D2cAYEmopM2r+Ywrd+cjWigJmc9hxgP8RbnlGpUVJv5D6qE0NieLFnhJsCt+PP5K
-	OZHZtCO8jETkw8WmylMXeCft+YGIt+NB8QKcP2X1MFY6lRXs3163INKZPnh75sxS
-	XKxoi+9mK51b467paZy43LQBkWp/9yBb+S2yrEg==;
+	s=fm1:rsa-sha256:iNHizFADkewbN4LN3VTE57mUCjj6jFD51WSUabFpRl/3thb
+	UotUElM9fbara0l7YUEPTE/TcRkEwZrPV8+ziLy2lWNSR+RGUKH9IQ6txLDqlL8q
+	0AW+i0kveCVXd2IwpK+aDngVOFFqfIKnp5bFVVQw/6KQVG1e4JTiT+PT9EDR7Vi/
+	0/FQysiyYshNfTX+ESNb0jmkSTPa9eKr9Kb6nqbXgNa/11jC1ciU7Wgarkzyb7lx
+	XolE/YTCkacMotmDnRqXFKegMGhauf5RH89E/KwCvQ1PQ6ucuBLMUpWSGfbhKhMH
+	K7nD+7BGpvQhuL0q/jMxHR72Jj6jrP/NShPh/Tw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
+	action=mi-m=1; hc=9;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4yZIzEfBNS1fzrtNbFk18CA9AUzs9nHRBI7E2YVVz7s=:9zs5LgOb48oPTNJFHWFoIVOYUvBrBb6urLOICNU1grQ=;
-X-ME-Sender: <xms:jL01a8IOSTQVaPshZ53ifT_IzFDb2dfhgXi66q4thfMkr5xZqJMDbQ>
-    <xme:jL01a8lK185XptNQyWtZZ6uo8Exlq8kyP5dj4Z-HobvoJ_eI2zYEaHybO9kB1fBha
-    U_CQ1Pkjb2sceswKzLWexJMwe83-ZfK4qypVWbs_z3YP5U1BtX8-wdw>
-X-ME-Received: <xmr:jL01a9ZpLocCJVn1b4-3BhwEUTPQx0_HusIBxG9ODN9G_Tb8FN2HK1lvTcsmg1c7>
-X-ME-Proxy-Cause: dmFkZTEPIE+QqX4r8tiiDcR5Ca+qsYn4GuQe7ZkErHBNmMQGyAHZT7RKd07fXsDNpMvBo0
-    bhx3Ud3wn+xf51L+/DOxMVUVYqVyxXLhficbyKpwq/lt1xIjAyO/qmYflFCNC4GjOtVaH1
-    dv4abk68P1zD7xeoEK461AlVOlHTiIn3i5LcyO/q8bEVXeb42ZlcnwTc6lqT1MR5CaAchU
-    jHCh7bHOE/hiQoCHoBWT3hlBLOXVkmC/Fz/Tz3AHTWBq7GH/bpA+VOnCLqzE2o5umUmHpA
-    NsUngG6Dwh0fj/TcvcSBNFmbTX4FjYTNziDjeXTSULnc/AqVxB8Q9JNOCjQ8RjEDvRKOKE
-    coDdc205CCvzxuyONRSsEZBxyPWnyLhVSH5IMbrh6+i29SOWDv5DyHiFmH5r+ngrl6khsm
-    +TxiHeKJ8xBLqdcIEJyyP5/MCfGY2/lWzSxBlIkYtTty4QACAiteT2XjvKPs4ZldJeQZ5a
-    3bgXXSI4x1y6553KjqQJ8FEuUu8/9UbL3X0c6eonvGKt2zvTJRaenW+ZNSpCgZgHmL6ZFl
-    sTUIYTjVm8F3t8XL2l8RfjE39nhCfw9SumGCtKjaplF9vDqAO9Wb0UE180lXkVjfb/+dIs
-    6j5clIcGK4nZKtY3IUU9cGD3UsfrTnKCnCJ7GIROeVoKb3Lr8SZoUeNCS4ZQ
-X-ME-Proxy: <xmx:jL01aw877d6nUWXKnteZZG85L_C0DZKA-Z4Kh74ocmMUyNnqEG0RCQ>
-    <xmx:jL01a0bYi_VCk_MrpZs_HcMxH-GFnRpthSCava_7jb7-ATq204dz4A>
-    <xmx:jL01ayf71nUhy6bQ_QjKQSEfTS0BCrCGVBVngqAyMqpbeCKIKG5gQg>
-    <xmx:jL01a5nRPwjdBJaEvOlue6F9kIwkcgPFHTogTjAwgqvvhvfCc9OaiQ>
-    <xmx:jr01a5V8cUyKLI_BPJWE_uzjpxYBGe9SGyHeBhuhJ_KutLIRk7AIJaHd>
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:78NROh5AI5XEAVpPjaYmfU5AG+uMobuCp2IvECjgk4w=:/uSeH7Xps37OSy9u8e/gkQ6Bj4uV4Zxx3zApXhV7XvI=;
+X-ME-Sender: <xms:O9E1awdryRmPmODaeOTWrM13bjIF4GZEJziCqYM2LwbgkwpcmGtfCA>
+    <xme:O9E1ay5KDjyFFlV-Zwxfn2Vdjaik6biPp695coFl6aj8rr9Mn4MD4woHFrv7hWD44
+    5bR81dJA-x67lfgpq71Dsc2tVvBXUN8szIEuV1yGR3SnKYRzIxj7kmb>
+X-ME-Received: <xmr:O9E1a_u91_buL7J34VYRlAZKo0j6XTU9le6pqCzHrKzxti2pxsE1uRTkd7pml4Zj>
+X-ME-Proxy-Cause: dmFkZTEtcAUM38cTXNMeuEPvS1qdRSyYmiIoZ1zQBqAU4uM6xuEad5hoAg6wwnmjLbNDsY
+    +T6W/YYAegGzHmHlNwXgxiR9SnvRVTR/dNCrc5gWUKWjc1hwKlA/gSFyowyAYqpmpcHowZ
+    ckVI5kCw/EH3XXR/iB54wD7grE4xNN7vKpxVgdR0OIr8da6Eo9SVi1VltYkptH0yH7Z9Sj
+    UcGygLW7TsmonbceU4t+gOIfNTJw2p8KB/5Hhd2OzWCBXFPI1z9vOrvNcUpgDNtq3mMKMJ
+    KD8sHwCP4txsfQXOC3V/sq7aazKFX2YfGg4r6hlbsUgv6xfxWg1QqXssMKV7+GUoy6A0Hm
+    zhL80Wcu6JDDj1oujmUp+noR1IQZKoxWuDICEnXI7XivOeoOpy2EM4smGtaPlqWtdfnbIV
+    Gx1cBVscypdtnXRmZQb3v6pPxSCJf1hJB4HBsWHJDOD0RmB0VDElYSxeqQfYrMxhuhH1Iv
+    OIv+41rtVg75DFPNQZrVTdj5DV6dvWYK5d5S+1jraCrtJaMPNQ41LYxai3c5G8FMVdpO0r
+    T2hjVTQUWY6Q2zpteyaJxAEjHJzcldM1kSkpWeLi/mPI/Zyh0ZNhKa/Lbmflffpf87tM9C
+    zwg5SrM/vYbq7lx3EsYERNRJsvy1jjvOGTVTXPDXCBwNsnqQ6vSMVsRp34nQ
+X-ME-Proxy: <xmx:O9E1a6jFPA6M0y7jrAhpQ6QleHFvrSXul5KnWherZeKSvkof5S3TyQ>
+    <xmx:O9E1ayp0LwSb8z5YdmmkYc4eBdbiGeAoK4d5DkekURxarHbKkGpEtw>
+    <xmx:O9E1a_sss3u17HbFsxXPJdyAQrhx2KxO9OR83x64Gc210wAmlt-jiw>
+    <xmx:O9E1a9ZmpFqYPFYwB8ACkrYCeHUQ6Pww8PR5QY8DCakLZLpYVp4yhQ>
+    <xmx:O9E1a8wHklnVDKrGi7pb3cjqINz9U2tUnoxfZi9_OPVqiQZkrpLUDOSo>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 21:27:23 -0500 (EST)
+ 30 Dec 2026 22:51:22 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Tom Talpey <tom@talpey.com>,
 	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	"Christian Brauner (Microsoft)" <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
 	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: make write-through opens sync their writes again
-Date: Wed, 30 Dec 2026 20:27:15 -0600
-Message-ID: <20261231022715.1341409-1-icb@fastmail.org>
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] ksmbd: honour write-through for a named stream
+Date: Wed, 30 Dec 2026 21:51:17 -0600
+Message-ID: <20261231035117.1354425-1-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230012945.2467333-1-mc@raidlab.org>
-References: <20261230012945.2467333-1-mc@raidlab.org>
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -133,89 +127,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Miroslav,
+A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
+can be lost in a crash after the client was told that it is on the disk.
 
-I ran into some problems with this approach when I tested the patch on
-ext4. The changes I suggest below are not tested, so please give them
-greater scrutiny.
+A stream is stored in an xattr, so its data is part of the metadata of the
+file. Sync that, but with an empty range for the data of the file, which
+the client did not write. Otherwise, an error in writing that data back can
+keep the stream from being synced. Some file systems, like btrfs, ignore
+the range and write all data back. Some, like ext4, still return an earlier
+error of that data, but only after they have synced the stream.
 
-On Wed, Dec 30, 2026 at 01:29:45AM +0000, Miroslav Cimerman wrote:
->  	if (option & FILE_WRITE_THROUGH_LE) {
-> +		spin_lock(&filp->f_lock);
->  		filp->f_flags |= O_SYNC;
+If the sync fails, so does the write, but the new data stays in the stream.
+The sync always fails for a stream of a directory if the file system has no
+fsync for directories, like orangefs.
 
-A client can turn write-through off again with FileModeInformation, but
-nothing here clears O_SYNC. The server then reports write-through as off,
-and with the patch all writes on that open stay synchronous.
+A write of no data does not change the stream, so do not sync after it.
 
-> +		filp->f_iocb_flags = iocb_flags(filp);
+This only handles the flag of the write. FILE_WRITE_THROUGH in the open is
+still ignored, for files and for streams.
 
-This makes every write through the file synchronous, also those that ksmbd
-does internally in small pieces. I saw three effects of that:
+Fixes: f44158485826 ("cifsd: add file operations")
+Cc: stable@vger.kernel.org # 5.15.x: fc10b6918ee9: ksmbd: do not open a directory with O_PATH if the client can write
+Cc: stable@vger.kernel.org # 5.15.x
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+The empty range also saves time. With 128 MiB of the file not yet written
+back on ext4, a write-through of 100 bytes to its stream took 12 ms in a
+test, and about a second with vfs_fsync(filp, 0).
 
-1. A server-side copy can hide a disk error. This is from
-ksmbd_vfs_copy_file_ranges():
+v3: Use an empty range, so that the first page of the file is not written
+    back. Drop the error message, so that a client cannot flood the log
+    (Sashiko). Name the patch that this one needs in stable.
+v2: Do not check for ->fsync, vfs_fsync_range() does that. Do not sync after
+    a write of no data (Namjae Jeon). Rebased.
+    https://lore.kernel.org/linux-cifs/20261231011117.993384-1-icb@fastmail.org/
+v1: https://lore.kernel.org/linux-cifs/20261230161508.774554-1-icb@fastmail.org/
 
-		if (ret < 0)
-			return ret;
-		if (stream_len_mismatch)
-			ret = len;
+ fs/smb/server/vfs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-		*chunk_count_written += 1;
-		*total_size_written += ret;
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 30958acdc55..a0a2a61eb8b 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -597,8 +597,15 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 
+ 	if (ksmbd_stream_fd(fp)) {
+ 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
+-		if (!err)
+-			*written = count;
++		if (err)
++			goto out;
++		*written = count;
++		/*
++		 * A stream is an xattr, so only sync the metadata of the file.
++		 * The range of the data is empty, as its end is before its start.
++		 */
++		if (sync && count)
++			err = vfs_fsync_range(filp, LLONG_MAX, 0, 0);
+ 		goto out;
+ 	}
+ 
 
-On ext4 the copy goes through splice, which writes 64 KiB at a time, and
-each piece is now synced. If the sync of a later piece fails,
-vfs_copy_file_range() returns the bytes copied so far. The loop takes that
-for a complete chunk and goes on with the next one.
+base-commit: a966d1f9bbf5c6bd12846ef05c2de157db24b6d9
+-- 
+2.47.3
 
-I tried this with two chunks of 1 MiB and a disk error in the middle of
-the first. The client got STATUS_SUCCESS, but the last 448 KiB of the
-first chunk were not copied. A FLUSH after it succeeded as well. On a
-Linux mount with cache=none and O_SYNC, copy_file_range() and fsync() both
-reported success. Without the patch the page cache had the whole copy and
-the FLUSH failed.
-
-2. Zeroing a range is synced every 64 KiB. This is from
-ksmbd_vfs_zero_data():
-
-			size_t count = min_t(loff_t, len, SZ_64K);
-
-			written = kernel_write(fp->filp, zero_buf, count, &pos);
-
-Zeroing 64 MiB took 17 ms without the patch and 1.2 s with it. With a
-single fsync at the end it took 60 ms. ksmbd_vfs_zero_holes() has the same
-loop.
-
-3. A WRITE with SMB2_WRITEFLAG_WRITE_THROUGH on such an open is synced
-twice. This is from ksmbd_vfs_write():
-
-	err = kernel_write(filp, buf, count, pos);
-	[...]
-	if (sync) {
-		err = vfs_fsync_range(filp, *pos - *written, *pos, 0);
-
-kernel_write() has already synced the data when vfs_fsync_range() is
-called.
-
-As an alternative approach, could ksmbd leave f_iocb_flags alone and
-decide this for each request? smb2_write() would set writethrough also if
-fp->coption has FILE_WRITE_THROUGH_LE. Zeroing, filling holes and the copy
-would sync once before the reply and return the error of that sync. That
-would cover the FileModeInformation case too, since fp->coption follows
-the client. I am just thinking aloud here and have not tested this.
-
-One problem remains with either approach. This is from smb2_write():
-
-	else if (rsp->hdr.Status == 0)
-		rsp->hdr.Status = STATUS_INVALID_HANDLE;
-
-There is no case for -EIO before it, so a failed sync is answered with
-STATUS_INVALID_HANDLE. This is older than the patch, but plain writes on a
-write-through open now get there. With cache=none the application sees
-EBADF instead of EIO. With caching the Linux client takes the handle for
-stale and sends the write again. On a hard mount write() did not return
-until the disk worked again.
-
-Thanks,
-Ian
