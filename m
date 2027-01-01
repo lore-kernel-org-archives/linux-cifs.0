@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795306;
-	b=f+Kz/8MCpsVjI2IiGYx/ZKvKhaxmqBFdHM/MH30b6u/qkwpdxiXcENF1IPreCjOcZzk5
-	 m034WLiOF49Oxdd7Xkk/cERyDBf1BpWd30IZP0Q+jRHPmdVfrdpwnprBtry3Lctkw6v0f
-	 GIEXkz0fe1dJYMNDXHFsVDjtfLC3nI3QuMZG/SMi7WMAV1Olr1JognAOozMoBeHGON9Ij
-	 I4Kjy7Yi2wTbNhR+1lHbjnEqGuvaOaSzTxVUY0dMAWaiTNfIhsdkQ0TZTbFJ6+9L6sF9K
-	 TOTgInmO/f06X+1svAd+4vZYHSXKRFAzIoMSQOuS0sT2USIyBPr6exN8TzsdvqS/a4Q==
+	t=1798806424;
+	b=sOjGPjJjuRU+r8XEU4oba6fRlB76oKNeoI/Ej2XOurFJ+bzFj1TS9VXJEAXo7Ekmlxmb
+	 NJ7kPyNjNhaA4ADVBKsvD/k833MKElj8e19zYx4AIq9zwETbhve+XdgBk3EwLY1xzRAhW
+	 /WBWC2Lqu3rOyHwUNg/AmCjKL9ULpkhbKCM/xCCYG0wyPwvXXyNldxJ0g9McDRXXf+en0
+	 UEXiqkT1UGj5DWZkjXmSGSLWcET59DfXw0t0hCcWKnQqeDrLtxBDmP9b+oPrzZ1e1d/xk
+	 3T5t3qzexN/uYzaxE8Nn9IsSFm2dMTChR+3rXIB+Yd+WmIOAMzLzs5SYBq2G8OxRJEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795306;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=m5pPWmz6mGsRXQmHWKWDAzwmNpXLbIQ6XNhsS9HBPKI=;
-	b=I0FAXLCxJ4rzFEOezQ1+6P+JL9Y/5sWyDMTfEyNpgLgw5XaEuOhUNWL+miXNuuYS5TW+
-	 w3cZPxDHUxVQuQNbZL+2DIpboDj4kGUzObmzoj/mxXKwmgtIu5QhH7KlnevvaSiqW3bAT
-	 2FqfSTa7srv25VIJ5ieswK+Ces02f+Ej25ysZg3hMzKgoIzgxYoKA3ILPUYq3Ml151zLK
-	 B1aDQVCU6lWtFmiIvL4MRzFMzBi0UPMEum0+ZRcOyGqUhsCsGYEuYY8vE39xlBjaklIz7
-	 x+Y5BvqSATMvJbBD/i4QF7NYt8qOP6MvlfdHAvyu5hFqny4wslW3uCt60MyVn1zzUew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806424;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=eeQAmAhCIHOtrYaH57MLhhB7FmeaVpVsTAdqLbZX0vU=;
+	b=z0crQLN/q5+/UQj1rbosQLgqcDSZ9/uxbBKizSWf3byrvtdgVFOcjl+mdJqMaxRieGal
+	 PxOLdP+jqs9jUER/HbR5729YnioGeXXPzuHYYv0HVX4j1xSugSU2koWh3XcOly2aSQcC6
+	 VSnX/XL/Uphe6LQulRHcIxzGFKhfB5Im2A8a/3hQ5czUgXRdyrJeO9x7LnY0hWMpI0LWh
+	 zgLOLIaNSdLEjRWq7Dzyr4sC6TU3j+lKDL1hpwp+hjCuY1Ky3krKgiy2NgI73bs1z592h
+	 wZw0sKOEfkw/SgK2F6nPNr5GPuJgLzDgWT3TI76ArgOlAY1E5yYgeo2MDghn0mnv4Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyTO4G8K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="a//owlGL";
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67217606A31F
-	for <linux-cifs@vger.kernel.org>; Fri,  1 Jan 2027 09:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B753606A31F;
+	Fri,  1 Jan 2027 12:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B753606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyTO4G8K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5F571F000C4;
-	Fri,  1 Jan 2027 09:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795306;
-	bh=m5pPWmz6mGsRXQmHWKWDAzwmNpXLbIQ6XNhsS9HBPKI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eyTO4G8KDlCC1n6kQNVNQ+0eldbBDhH/RmQpzkz0XSzctUMihhSZcE+5AQwx120cg
-	 kCE1cAVFGed+HbJ//+fav6Skn5cA2pbdYz665oEiS/QcP750xPFxB+dRcdnzEP63F6
-	 H3isL5hofNOe08iMvDctN/Y7JhT2PSXPfyHmB57GPdJeVZPWlCdOFOENGeqI5NgjB0
-	 HFthFnB+bygGfyCpTTHPaZX3LVEbjhWvAFw3YhWCehbWcMDXkAaJh67cA9mQyHFsYh
-	 L2wQhHNMpdFndvNJyF+Vns2M/feqOjoETahSfeNkrna0zY7WK8C/BNzTTooHdeqq6c
-	 c/xtg4viHU7lA==
-Message-ID: <sashiko-outbox-294624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.1.y] ksmbd: refuse encrypted messages that are not
- SMB2 requests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taylor Phuong" <macncheesetay@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20270101085917.24795-4-macncheesetay@gmail.com>
-References: <20270101085917.24795-4-macncheesetay@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=a//owlGL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ee
+	QAmAhCIHOtrYaH57MLhhB7FmeaVpVsTAdqLbZX0vU=; b=a//owlGLdadhZW+zcc
+	uP1qbDPUMvJaeh1QRqmla9wvYq6gOf/Bi/xvSFAniFBbhFauO54olJ2+Z43aH4zY
+	696AKUbd5ZYYpLWSCaC5B/1vk4+ZiE3A8Mequbt2o5fJWsRHKeMT2CSVyN3YIol9
+	J0FKM9r2fJOxq4DT6/Ep/A3PU=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3H69Emzdr_TorDA--.10694S2;
+	Fri, 01 Jan 2027 20:25:41 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: Steve French <smfrench@gmail.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] smb: client: fix 32-bit integer overflow in get_neg_ctxt_len()
+Date: Fri,  1 Jan 2027 20:25:40 +0800
+Message-Id: <20270101122540.3191732-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
 List-Post: <mailto:linux-cifs@vger.kernel.org>
@@ -60,119 +67,78 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:21:44 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H69Emzdr_TorDA--.10694S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF1rAFWUGFW3JFy7Kr13XFb_yoW5WF1kpF
+	Wqyw4kCFWrJF1UAa1qy3Wqg343X3s5CF45GrykGFy8A34Utr1UWas7GryUKayjyay8Crya
+	9FsrtFWSg3Wj9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlhFsUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlgWgKGs3m0XEKQAA30
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] ksmbd: ksmbd_conn_set_exiting() overwrites RELEASING
-  causing transport UAF
-- [Medium] ksmbd: missing transport shutdown in __handle_ksmbd_work()
-  hangs RDMA
-- [Medium] ksmbd: concurrent sess setup or logoff overwrites
-  KSMBD_SESS_EXITING
---
+In get_neg_ctxt_len(), the negotiate context bounds check should ensure
+that nc_offset plus the minimal smb2_neg_context header array fits
+within the received frame without 32-bit unsigned wraparound.
 
-commit b0fab630abfa8131fafdedc0a29a45a35034ee97
-Author: Taylor Phuong <macncheesetay@gmail.com>
+Currently, get_neg_ctxt_len() checks whether len is smaller than
+nc_offset + (neg_count * sizeof(struct smb2_neg_context)). On 64-bit
+kernels, sizeof(struct smb2_neg_context) promotes the expression to
+64-bit size_t so the addition cannot wrap. On 32-bit kernels,
+however, size_t is 32-bit unsigned: a crafted 136-byte SMB3.1.1
+NEGOTIATE response with SecurityBufferLength = 65535 (non_ctxlen =
+65663), NegotiateContextOffset = 0xffffff00, and NegotiateContextCount =
+32 passes nc_offset + 1 >= non_ctxlen and wraps nc_offset + 32 * 8 to 0
+modulo 2^32. get_neg_ctxt_len() then returns (len - nc_offset) +
+(nc_offset - non_ctxlen), which cancels non_ctxlen modulo 2^32 in
+smb2_check_message() so that calc_len equals len and SMB2_negotiate()
+reads past the end of the 448-byte cifs_small_rq buffer in
+decode_negTokenInit().
 
-ksmbd: refuse encrypted messages that are not SMB2 requests
+Use check_add_overflow() when computing the end offset of the minimal
+negotiate context array before comparing it against len.
 
-This partial backport adds a check in __handle_ksmbd_work() after
-decryption to drop payloads that do not start with an SMB2 header or are
-shorter than an SMB2 PDU, and marks the connection as exiting via
-ksmbd_conn_set_exiting().
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research.
 
-> diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-> index 3ca7fa8f6096b..46e25952025ff 100644
-> --- a/fs/smb/server/server.c
-> +++ b/fs/smb/server/server.c
-> @@ -184,6 +184,14 @@ static void __handle_ksmbd_work(struct ksmbd_work *w=
-ork,
->  			return;
->  		work->encrypted =3D true;
-> =20
-> +		/* The decrypted payload must now be a complete SMB2 request. */
-> +		if (((struct smb2_hdr *)smb_get_msg(work->request_buf))->ProtocolId !=
-=3D
-> +			SMB2_PROTO_NUMBER ||
-> +		    get_rfc1002_len(work->request_buf) < sizeof(struct smb2_pdu)) {
-> +			ksmbd_conn_set_exiting(conn);
-> +			return;
-> +		}
+Fixes: 136ff1b4b65e ("SMB3: Fix length checking of SMB3.11 negotiate request")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ fs/smb/client/smb2misc.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-[Severity: Critical]
-Can ksmbd_conn_set_exiting() overwrite KSMBD_SESS_RELEASING and cause a
-use-after-free of conn->transport?
+diff --git a/fs/smb/client/smb2misc.c b/fs/smb/client/smb2misc.c
+index 5f13bd7ce73c..d6cab08c4f3e 100644
+--- a/fs/smb/client/smb2misc.c
++++ b/fs/smb/client/smb2misc.c
+@@ -9,6 +9,7 @@
+  */
+ #include <crypto/sha2.h>
+ #include <linux/ctype.h>
++#include <linux/overflow.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
+ #include "smb2proto.h"
+@@ -121,7 +122,7 @@ static __u32 get_neg_ctxt_len(struct smb2_hdr *hdr, __u32 len,
+ 			      __u32 non_ctxlen)
+ {
+ 	__u16 neg_count;
+-	__u32 nc_offset, size_of_pad_before_neg_ctxts;
++	__u32 nc_offset, ctx_end, size_of_pad_before_neg_ctxts;
+ 	struct smb2_negotiate_rsp *pneg_rsp = (struct smb2_negotiate_rsp *)hdr;
+ 
+ 	/* Negotiate contexts are only valid for latest dialect SMB3.11 */
+@@ -154,7 +155,10 @@ static __u32 get_neg_ctxt_len(struct smb2_hdr *hdr, __u32 len,
+ 		size_of_pad_before_neg_ctxts = nc_offset - non_ctxlen;
+ 
+ 	/* Verify that at least minimal negotiate contexts fit within frame */
+-	if (len < nc_offset + (neg_count * sizeof(struct smb2_neg_context))) {
++	if (check_add_overflow(nc_offset,
++			       (__u32)(neg_count * sizeof(struct smb2_neg_context)),
++			       &ctx_end) ||
++	    len < ctx_end) {
+ 		pr_warn_once("negotiate context goes beyond end\n");
+ 		return 0;
+ 	}
+-- 
+2.43.0
 
-ksmbd_conn_set_exiting() unconditionally writes KSMBD_SESS_EXITING to
-conn->status.  If the peer closes the connection right after sending the
-malformed encrypted PDU, ksmbd_conn_handler_loop() can set
-KSMBD_SESS_RELEASING and wait for active workers before this worker runs:
-
-kworker                  conn_handler             oplock_breaker
-__handle_ksmbd_work()    ksmbd_conn_handler_loop()
-  decrypt_req()            ksmbd_conn_set_releasing()
-                           wait_event(r_count =3D=3D 0)
-  ksmbd_conn_set_exiting()
-  ksmbd_conn_r_count_dec()
-                                                  opinfo_get_list()
-                                                    ksmbd_conn_releasing()
-                                                    -> false (EXITING)
-                           free_transport()
-                             kfree(t)
-                                                  __smb2_lease_break_noti()
-                                                    ksmbd_conn_write()
-                                                    <-- use-after-free
-
-Because conn->status is reverted to KSMBD_SESS_EXITING, the
-ksmbd_conn_releasing() check in opinfo_get_list() is bypassed.  A
-concurrent lease or oplock break can then call ksmbd_conn_write() after
-free_transport() frees conn->transport and nulls t->sock.
-
-Transitioning conn->status to KSMBD_SESS_EXITING should not overwrite
-KSMBD_SESS_RELEASING.
-
-[Severity: Medium]
-Does calling ksmbd_conn_set_exiting() without shutting down the transport
-hang RDMA connections indefinitely?
-
-Unlike TCP's ksmbd_tcp_readv(), which wakes after its 7-second receive
-timeout, smb_direct_read() blocks in wait_event_interruptible() without a
-timeout and never checks ksmbd_conn_alive().
-
-Because ksmbd_conn_set_exiting() only updates conn->status and leaves
-st->status as SMB_DIRECT_CS_CONNECTED, an idle RDMA connection stays hung
-until the peer disconnects or ksmbd stops.  If the peer sends another PDU,
-one more request is still queued before ksmbd_conn_handler_loop() exits.
-
-RDMA already provides smb_direct_shutdown() as its .shutdown callback to
-disconnect cm_id and wake wait_reassembly_queue, so calling
-conn->transport->ops->shutdown() when present would avoid the hang.
-
-[Severity: Medium]
-Can a concurrent smb2_session_logoff() or smb2_sess_setup() overwrite
-KSMBD_SESS_EXITING and keep the connection alive?
-
-Because this backport relies solely on conn->status =3D=3D KSMBD_SESS_EXITI=
-NG
-to terminate ksmbd_conn_handler_loop(), a client can pipeline SMB2_LOGOFF
-alongside the malformed encrypted PDU on the same connection:
-
-kworker 0                        kworker 1
-__handle_ksmbd_work()            smb2_session_logoff()
-  decrypt_req()                    ksmbd_conn_set_need_reconnect()
-                                   ksmbd_conn_wait_idle()
-  ksmbd_conn_set_exiting()
-  (work completes)
-                                   ksmbd_all_conn_set_status(
-                                     sess_id, KSMBD_SESS_NEED_SETUP)
-                                     <-- overwrites KSMBD_SESS_EXITING
-
-ksmbd_conn_alive() returns true for KSMBD_SESS_NEED_SETUP (and for
-KSMBD_SESS_GOOD, which a concurrent smb2_sess_setup() can similarly write
-when !ksmbd_conn_need_reconnect(conn)), so ksmbd_conn_handler_loop() never
-closes the connection despite the protocol error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101085917.2479=
-5-4-macncheesetay@gmail.com?part=3D1
