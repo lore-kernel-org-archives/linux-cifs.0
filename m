@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763901;
-	b=Lc0SyNQZowP6K5KZ5gR6RA+/2dLJ5+njN0hpz2TDzwDsOWCHJhUqukhQCX+lmeVhCYpQ
-	 vhlIuZIgWCx/m4V4dG0CtLRLGZXx+nGjMRwWxhK97arhIXeonz5MuDtYE3pI8lwFCdN3j
-	 Zw/2P7x3a2Ut29Eby5jxLCd5ms5RVGgJ4OHMvx4r/vo42fm+uIRBtT7tMZp0ZwVd4e+7m
-	 5l1i4L/LJTiK7vp6zFFVseRQwF5cRpxpkBDtcrbfat0HCP05bAHdUYS/SyvCrVzThEVSE
-	 riyHDqugzLH5qiwyCQlCQWoQ1r32iMQoXs/gRWS5sHGlmCdtoQ5Zjh0AwOjo5Z0r7Ug==
+	t=1798764217;
+	b=WN1Vo6dZNhsL0gT2EReZGGeoxQu/daRhU47nPIZS5k7Fw++/dExuJ+pRtCo7xitxeRAf
+	 CGQfg+0dz8rMN4qDwcRUNFuaBOZbJ8dOqbplrMnM1zpXbOt0l7bTgZCpEKqBNEbvWwGpk
+	 G4YCN5vizaUdgdEzoeDGVHNYYqumWOGGsMq7RXOFo6hLu/lqsBWGwHCDEYiqCI3Zq82vy
+	 0tHVdDpVzzylQ88z1UqYkpXlk49e1HsD9WdBc9oD+r5UTR4IJ0oLPF1kgr1Z7Lc6FtxIx
+	 4u5DWhS/MM4YQ8BN5ZeTA0qAnAHnvPhRqBKQB5jTxx1K4DOGMFPMdPlcrGggmWkJIuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764217;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Rk8ahfcZO57qoTnWTh6/05NAxYbrSKxjLNjGrZ9tzok=;
-	b=kVfgYYv9DwSeu/0gHbFkqTcA9vIPb1c15S9POBDsSe2+mFS48AAK4rwuGmLDVVDRPNQv
-	 B0v5iMwnWXo6UbFhO0dwvfRcy8njQ5OJVD3axmrv7cF1DQsWEWsd1eoGX6X4uRgimR35+
-	 mmQ2k5GtyICcc6yqeT6k3Db0+mwWNYHUndgGoK3aTVjDau0vzoKqQxz83FV516tsdBSNW
-	 N5bBspTIFviRxBg+iwEXhIiMSUHB8+rgKpsRhBD1LJeTQA5Wrl7XC8HAvarkCKUVxVmw2
-	 3xKqYg2VxTkY2gZdGyaC0dreZqEaTgoyqFSZylVfurxefKbLg6PQ4QaLzO9k4UYgPmQ==
+	bh=MHXL3w6pmBNYMOwwgBb7VNBlvJpkrFnqNDjRqpUmz8U=;
+	b=XSAh9H38GVj6s0Tw3JynOs/9sBcKBLvSYvVWVZRNH5hWeGAfYRc5tp52nhNS7LnqYz0t
+	 qhoiH2iG9v0FwxfLXa2htoq7W68RDKuATbiqlutc+HjzXL9Lz0kHoIKwihPo/fgB3SkAX
+	 DwUXGrr5Sy/L/Rxmr1X5LsEYXC5GlBfyCTY9oMFYP7W26BLCQvI7AagkYMZFuxMUjhPWN
+	 G/EIQQVZ5UpjO5roOsu9OmeF2OUaJ0LDSNubAs99AbS5T0zJQ+cG2J64QGcwhOIPwcQyk
+	 7uOeg1Iw/iR6CfVsuij0sQSrQVuycuzqok8VP8MyHoBFAYVJX30jo7PCZ8miUwA6aUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjuLXTPf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeYepPEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C10606A31F
-	for <linux-cifs@vger.kernel.org>; Fri,  1 Jan 2027 00:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852E8606A31F
+	for <linux-cifs@vger.kernel.org>; Fri,  1 Jan 2027 00:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjuLXTPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9491F000C4;
-	Fri,  1 Jan 2027 00:38:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeYepPEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0582F1F000C4;
+	Fri,  1 Jan 2027 00:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763900;
-	bh=Rk8ahfcZO57qoTnWTh6/05NAxYbrSKxjLNjGrZ9tzok=;
+	s=k20260515; t=1798764217;
+	bh=MHXL3w6pmBNYMOwwgBb7VNBlvJpkrFnqNDjRqpUmz8U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HjuLXTPfUa0bRqDVipbQ1gYzymME0GcC6KYhYHiQl31RNC/HvKlkAu+npZfQr3Nhh
-	 HOWyCl1ZsEWPif7WjleWPXAU1qCj+KbGYbQ/S67Fl01sUfcaQiyMoRijgALqP09NC6
-	 F1itMugZflbjrW6zyMdFglppnS2rRgi2fd5KsyPCIriJj3JiNbfwW2aJhTavtQtVvb
-	 ZBewng2zViJPpbClT+EtvMK59j9fp7cvpA+UcgbWROAlReFx8ftJcT3Y7lw4aOpk9B
-	 bMvxS6asmBSAmyRO/29jI4RhxLMAjRwykhjJJg9jeu1aaigI9/Q3Qfrg2/QSmsakhU
-	 KVz8C4JF4ePRA==
-Message-ID: <sashiko-outbox-294395@kernel.org>
+	b=YeYepPEAc4D1AXs1V78Mjx0/h010kMrWRXwBzkYXENHyrmwJPZo/AFIdtfS1DmsOx
+	 r1yk32bsLm0z03iXJaoKUcOmyngaRBcunmTD/S8hPU7rY8BIllLI7mb4mDvCb2bA11
+	 UljZlqgRgDGJZYAwytZ4gLIC0TTPCrYKyVejdvg8RaaKrVbrwvMZQhhQeodY5OPREv
+	 jTsLkraz1qyYJb3MCgIcxo0de5s3proKbtoBqCyAvN/jAhiAG8jSvZqURoF/KR43C8
+	 7qGeFnhqG/I0yT+D6kzNZTWJ/jqutBKp/abFrpE6U/bkZeUr/FnVoeZxl8utJhdnu1
+	 hmxtbDPvdeG+w==
+Message-ID: <sashiko-outbox-294402@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] smb: client: fail SMB1 writes that report more bytes
- than were sent
+Subject: Re: [PATCH] smb: client: use the PDU length for READs in encrypted
+ compounds
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20270101-smb1-write-overlarge-v1-1-f09de1c00fca@gmail.com>
-References: <20270101-smb1-write-overlarge-v1-1-f09de1c00fca@gmail.com>
+In-Reply-To: <20270101-smb-encrypted-compound-read-v1-1-f72997454d5c@gmail.com>
+References: <20270101-smb-encrypted-compound-read-v1-1-f72997454d5c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,30 +60,38 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:38:20 +0000
+Date: Fri, 01 Jan 2027 00:43:36 +0000
 
-> cifs_writev_callback() masks the byte count of a WRITE response with
-> 0xFFFF if it is larger than the request, for old OS/2 servers, and then
-> returns it as the result.  The count can still be larger than the
-> request after the mask, for example 0x8002 for a 5-byte write.
+> receive_encrypted_standard() walks the PDUs of a decrypted compound
+> frame.  For every PDU after the first, it copies the rest of the frame
+> into a new buffer from cifs_buf_get() or cifs_small_buf_get(), which
+> only clear the header or nothing at all, and sets server->total_read to
+> the length of the current PDU.  server->pdu_size is left at the length
+> of the whole transform frame.
 >=20
-> cifs_write_subrequest_terminated() uses that result to work out the end
-> of the write, so the remote file size and i_blocks, and for direct
-> writes the zero point, are moved past the data that was sent.  netfs then=
- hits the "Subreq excess
-> write" WARN and clamps the result, but only after that.  A malicious or
-> broken SMB1 server can do this with any write.
+> smb3_handle_read_data() still passes server->pdu_size to
+> handle_read_data() as the buffer length.  handle_read_data() only checks
+> that DataOffset + DataLength fits in that length and then copies the
+> data to the read iterator, so a READ response later in a compound can
+> point past its own PDU, into the part of the buffer that was never
+> written.  That memory holds whatever an earlier response on any cifs
+> connection left there, and it ends up in the page cache or in the user
+> buffer of the read.  A malicious server with an encrypted session can
+> do this by answering two outstanding async reads in one compound.  The
+> signature check does not apply, as the message was decrypted.
 >=20
-> Commit f834c81f108f ("smb: client: do not let the server grow a write
-> subrequest") fixed the same count in smb2_writev_callback().  Fail the
-> SMB1 write with -EIO in the same way.
+> Commit f73726b83e47 ("smb: client: fix server->total_read for compound
+> encrypted PDUs") made total_read the length of the current PDU for
+> smb2_check_message().  Use it for the READ handler as well.
 >=20
-> Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+> Fixes: b24df3e30cbf ("cifs: update receive_encrypted_standard to handle c=
+ompounded responses")
+> Cc: stable@vger.kernel.org
 > Assisted-by: Claude:claude-opus-5-5
 > Signed-off-by: Orkun Emin Sar=C4=B1 <sariorkunemin@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-smb1-write=
--overlarge-v1-1-f09de1c00fca@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-smb-encryp=
+ted-compound-read-v1-1-f72997454d5c@gmail.com?part=3D1
