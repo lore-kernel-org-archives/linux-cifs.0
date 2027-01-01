@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795136;
-	b=sIcbrA02i5SsyN6HGExT1By41FW9+b1d4cBeiOICfeH7sLaTKspguJRtWzI+/QjymcIJ
-	 UjI9QLhyL+q3k6lmpUe6tA6r9DIvJPWmA++NS44b8Cu9lCf74knZXuCvvF+Bx1wOOsGpR
-	 qdjQKay/4l21xDyld5b1z3oTWeKZACTI1Mnzz7Vp7WJS5eeGDC41cbYU+6muoHmbbHyn4
-	 f/iXCjVwpX5e6r8/eI4FqJ6nR+Mlk/R4ptSXsN8HakuK3uWBZl3EwnLC8y1Xg66S558SK
-	 6tjL6AR+CbjlfTet1tMFTk9CVfmKMhJQCWnBfT5VAqEBdhW3kJh/uMAImPvP3nvET5Q==
+	t=1798795253;
+	b=kHSaRklj1xi55gPI4zmmrOBEq/GoHbpiF/jBpnW9EXdb2rAsXeVhzwXb6RY5A1vDekRe
+	 PXamPOKjEKnMPZFEA+r0+s1spzG96TEVgemvyXryoT1YgPIhzsmiInA9Wd+phGEGATn9r
+	 zEVL5Q4d8wdae2UXCiz0ecm/qN4IXdexVjRdQ6sk+JSvY+tYHv8wlhlx3GSj7SOYh8aql
+	 SFwOENXv1i1jrE+9qhKeRsXJw3I6ta20nh6Zz1SWkYPOB2RR21cNoYeOv1kRMzFsj0eSv
+	 2XtPa5heBjzZRg4JLTJbQCJ0baGd4d8gAVnLtatoo5mXIx2d6rU+S88bi1gxsTYAo+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795253;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5RDo4qABCCp17PPtrCxzn3O3nh1Dnb/ZE59bVorlM1M=;
-	b=M5rRbAPe1N6R5agmjfl6z24XBTe9cZqYTKCVQjOa+K/R7LOoCC5Igo+ZJAbzJBv84X8u
-	 XTWKzeL4D439VNb+ITb1EnrH0bDNRFxGdF9uROzhvR8c+Mm9FdKAG9ZhbMXscrjnbACdA
-	 U2JSPFGDdaGljuW8XC/Y63hjoFnlCfFav/v9dsNQh0iL8YuC9GGCL6SzvZTV3OwV0yLQv
-	 80SenMtUy9TpW0piIlj9B4Ci0nwS3knTfB6bMxgs6nay8NQd9UTiTkl3J9EiZ8MSbVQTP
-	 ECsQnAz45khx5ZceVYyton39unCaD07++MYvmDhEfzLMEjhfrvwA394QiAMXGcU6CFA==
+	bh=2hHEGoA6rw3J+5PY0i8e3NtRxGJdadzMWkBXBJEbzWY=;
+	b=DTAhmhVwkUH3S2VxgNl2yJ6RBZR7jo5C2wpOCCV5AJCjUCIAX3FSH91Lrrhz87nfcV9h
+	 NGlYZRYy9C01E5x0xdOh58yd5n4VD157fof2RJE4BlGvgtEXv/KhpeAfJ3yq1MmlysKps
+	 1lkhP7yvYjgs7rxvC6tLx4XxBu2mCnZr7V8if06KY3H9+NL5UN/FrBsRHnvOHeqEbq/8s
+	 M9l+Ugg6d60FXmCA+aWXo1ptDS7AaJaUw3bazGhn6+bHIhoge24sVmLDJPSLjqhCvk6iF
+	 DW39UiWpupeyzDVUQWatoNR62L6WkszDBDZk4xaz7krwtCaZbMx5BrKxwnxlOHlfyDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiQjYjf/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clAIo7p3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB66606A31F
-	for <linux-cifs@vger.kernel.org>; Fri,  1 Jan 2027 09:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1CF606A31F
+	for <linux-cifs@vger.kernel.org>; Fri,  1 Jan 2027 09:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiQjYjf/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9356F1F000CA;
-	Fri,  1 Jan 2027 09:18:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clAIo7p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE03D1F000C4;
+	Fri,  1 Jan 2027 09:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798795135;
-	bh=5RDo4qABCCp17PPtrCxzn3O3nh1Dnb/ZE59bVorlM1M=;
+	s=k20260515; t=1798795253;
+	bh=2hHEGoA6rw3J+5PY0i8e3NtRxGJdadzMWkBXBJEbzWY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AiQjYjf/NJUyUj4g8yPXSE++ViCmNPX0GHTzLT3Ad8evKJHiXrA4wv456lUsNWDL8
-	 pIxPD2NUYj0JboRtm+WVUV7Ay8WWvS6o+SVHv/NEq3Z7tDLQerU22XmjJzUXpJJ2OE
-	 bbuPllv4L0L9lgPkZuqh+vU0ujHX0Xaif0G0KBOj/CFT0V031TdRTi4ruodttGoRP9
-	 UzwFeecdnUicO8mozk0Ltgo2BS0YHwbDbePBK77OD7I6DtJKiYt+OTxGnxWkd+DBK6
-	 09ZQpx+PSy1DyLdAegwWKBvClDfk5sis26AqGZ0CE2iI9AFgWyZxSvyQ30CSGenvAu
-	 0wyK1ojFQ8sOA==
-Message-ID: <sashiko-outbox-294618@kernel.org>
+	b=clAIo7p3DZ0wKuP3DBymflnkISLIS1wbTwARDldCmO4BDHrPGr74vjBHbNgtXaB+w
+	 gaee7c4Cq60UUqgl+NCHSBEvQi+yUsEQfMEfhDMqX3sorwfKRdtqc0ANCPG1Nu6nnX
+	 GE4blMUb6aE9dt2nD8pRdHYv+iLJtj+wnROe11n/83H1rvjaa16h9y+nSaVeBgMnCd
+	 73sR5UfIxtQyXglIW6F7iv/3qY81jSx954IU4C71s5qWcqH/r95eHeNYesvfwEQm7x
+	 6gVwrI1tUCNcnWOvvVvcaSQ7QC48HORNEeZ0vo4T6/XhJ6Z2uDn9vd1V95uVbl9sxP
+	 IBmemdiiF+7Rg==
+Message-ID: <sashiko-outbox-294620@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y] ksmbd: refuse encrypted messages that are not
+Subject: Re: [PATCH 6.12.y] ksmbd: refuse encrypted messages that are not
  SMB2 requests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Taylor Phuong" <macncheesetay@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20270101085917.24795-3-macncheesetay@gmail.com>
-References: <20270101085917.24795-3-macncheesetay@gmail.com>
+In-Reply-To: <20270101085917.24795-2-macncheesetay@gmail.com>
+References: <20270101085917.24795-2-macncheesetay@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -60,7 +60,7 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 09:18:55 +0000
+Date: Fri, 01 Jan 2027 09:20:52 +0000
 
 > [ Upstream commit 6639b6928ba22dd6750ff3c6f6de77715cf46d50 ]
 >=20
@@ -95,4 +95,4 @@ Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101085917.2479=
-5-3-macncheesetay@gmail.com?part=3D1
+5-2-macncheesetay@gmail.com?part=3D1
