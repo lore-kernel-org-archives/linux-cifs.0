@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863529;
-	b=h8aVjijZA1VeDhzuM1atC7tPhnmaoliQB0GKVDoOrnLHKcJ3+hpyprVPI5qXWbrKc7M2
-	 EbTm0HJS7Uskx4FXHau4oLb9AXOIES9IXnpZiG1/P8uPupbD1s9o4cLQEsRXWTTwY1p84
-	 NR6VcDse3fI8B9/ShOPJweE0TQWUG8Fl9Mh6MFwdFMqS3WSn4/EMsxEgZH88zMzf8WTDj
-	 iVZx4wNJr4O7Jad1NG+++zPu7zywLLegbZPdL+UWKeIlyHXfcOKJWKb/7FtAK86U3PRZi
-	 hLgfVwrwbxHjbSTBcEOkwz5qXuJdIO6gp+TeFPr38VhfNrUo5KpcQG6MGDLDNOXEdfA==
+	t=1798863537;
+	b=hTW+pY4I9nOK6+L4ybmKsHFlSXweaWbqMkuEd3IvvYyPDHy2bI5kqJdmyQ4r/XdIwsIW
+	 fMZwKssvROL+n+mNq/Sd5PTLpt9Y9n1s+ttZxJZDrH8wq00w85AsuZ5yJXr/GebUQIiN0
+	 +gDED/f+nBZDUP3frRgmmgDQjq5nwWcCzTFunZPcVeYaLo2oTXZZPrT984gN+P/LdVs8/
+	 MCm+SITpa4BqLXqg2JlXVqdrEu97rulWKdb3yR605GcFgbWGfbhOeAg3rvAErmv3HBElb
+	 4mRuHccK1ChVs/2sg3HY3hKlJWm14crsjRqeYzOq6VvA5fbG9lOlpRho65zb4d0s2vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AQe7eGALsnJxTgjsLS7yBGCOEX51THmZCnU89jiQxnA=;
-	b=rFlk+ycBvmPG+cbtfLy5x/Pro3M2y/5cJYIl/LYx2KUwp52acPobvcZfrHlVG63Hmb5G
-	 oA/fvLtOUQhi+U6UjyhFJ2nMhjn8tbCe4ueWxOxDME7BvuNOesXqthW6iv9YT5PD7xMg4
-	 ChFhK4iNQ6V/aiNeecVDwdAoFooBdqyZXFLEvG2+RUnxyEoxQ2w+x7pEbl2wKRCrNzd90
-	 ZPo3d3hB23kOqApmbrIIpedwCrb9DqHceANWJ/OenVjv9wmPMw8cV2YosZovp02lmFdBI
-	 4NvdsKwlzDEU3qtvvXYtEv32fp0mnoBrb98/7AzQIzaBayP+AHROaAyE5Xnu6UkPXDw==
+	bh=1G3TUBRBdhggsghsgMyBUnhr/LzGZrV91CFdc8trFTg=;
+	b=WOibTkLPPMNBfKocoNqxXF4tmdWqE6kNFS0/nemQxjjcC9D1dkLSccQheyu9cxsooXVJ
+	 0sXkLiIQpLHs3kSfrzxuUleutH5dT3uH+HzA+ATKHZduSoF5+biE0tKrw4DXFcqmyuyis
+	 ogGECfInogbGB0L8Vv7B7vVTLzLX99rdFl8o24/QT2ihow49bHu8WUXgHmxPAC541bemb
+	 FxyNKjN0tqzAUZqe2p1zZm6VHrixX7oDHOwrUfO9Gqc5tdA0Bv12Ulf/2icvZpwdUhKPb
+	 FDpVKlTLqugCHS2s1rrKehbtaaDud6NIJwN7FekKZN6y9rksiu8QkePc4BucjjPcb3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S70GVzW3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USE2F0dW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9C923606A31F;
-	Sat,  2 Jan 2027 04:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56173606A683;
+	Sat,  2 Jan 2027 04:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S70GVzW3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C25971F000D1;
-	Sat,  2 Jan 2027 04:18:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USE2F0dW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5315C1F000D8;
+	Sat,  2 Jan 2027 04:18:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863529;
-	bh=AQe7eGALsnJxTgjsLS7yBGCOEX51THmZCnU89jiQxnA=;
+	s=k20260515; t=1798863537;
+	bh=1G3TUBRBdhggsghsgMyBUnhr/LzGZrV91CFdc8trFTg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S70GVzW3raGAiVtqR2eT07IHFTdC9PeY7fnKRJSoOqCNM2QSyTawmnyhrhSga6qfj
-	 unq2PjrtdVBlgUpfGajdf1eTpC0piFN4oSi+Zf422RwBrXQJG51OYfwHO5YJV50661
-	 EkGaJY9jl9QA+ERRZw9iLBzbhm1Nju8sL1V6T4G6msVx3Iwg24ECJ0LDk5ODYwrmrB
-	 iDseyetbYF2HX/z9aegBJZslPtKxUGe7whKMP3YQoHzgDEIU5IxT0Bx1AoeDGvmdHp
-	 us8FYQdyLfhohKgOs9yqzuJBdBhcmh8wn5BdeHIQ6XzPy7mHzxZlZeDV5v+V7DUhRb
-	 rYcF5Agms8d2A==
+	b=USE2F0dWLnZyhZsI0qfz9jw+vbKba0MV78vzghUHW3CskZPBpYRXr2YDCXdXi4G9M
+	 IvMbdZjGbldSbhV1exCu491Hb+B8NjQYM17+DTBDaux2eC17+nXDc+IfDssr4Q3Nhp
+	 C3upIqYmUkfZTe/KQbFTh8dl9XrBH9GZ7e+DxUWJaOuCbEYEUaBo3DEKEfQpnfoXw4
+	 E+OF7MKPJmKo+tzET9dioSgFZ67ygH0JfnDQiz7umHTTV+G0BYmTfO8V4x+jjC+tXN
+	 uNK8MoDT2f/FZrHt/+S23JZGOX1lClscuHpbjutj2Nb/96DiYxnk92OjKdRXzWbF0R
+	 opTRJpM0qpRvA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v11 05/15] KEYS: Add key_gc_flush() for draining RCU callbacks
-Date: Sat,  2 Jan 2027 06:18:13 +0200
-Message-ID: <20270102041823.1606873-6-jarkko@kernel.org>
+Subject: [PATCH v11 07/15] NFSv4: Move idmap key types into a separate module
+Date: Sat,  2 Jan 2027 06:18:15 +0200
+Message-ID: <20270102041823.1606873-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102041823.1606873-1-jarkko@kernel.org>
 References: <20270102041823.1606873-1-jarkko@kernel.org>
@@ -106,633 +106,388 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clearing a cache keyring defers key_put() to a work item that is
-queued after an RCU grace period. The last put only schedules garbage
-collection, so unused keys can still pin a module when userspace tries
-to unload it.
+The idmap cache must not pin nfsv4 until module exit, but clearing it
+on the last unmount discards valid mappings and makes unmount wait
+for key garbage collection.
 
-Revoke the authorisation key even on a failed request-key upcall.
-Invalidation alone leaves the target pinned until the helper task,
-its credentials and its session keyring have all been released.
+Register both key types in nfs4idmap_keys and keep the cache in nfsv4.
+Pass the legacy pipe upcall with the request so the key type needs no
+permanent reference to nfsv4. Drop the authorisation key reference if
+preparing the upcall fails.
 
-Drain the link and authorisation callbacks. rcu_barrier() only ensures
-that keyring index teardown has been queued, so move that work to a
-private workqueue and flush it too. Then collect unused keys of all
-requested types in one pass. Take detached keys from the collector
-first and reuse its grace period when possible. Serialize flushes so
-none can miss keys being destroyed by another flush.
-
-Track keys and restrictions for registered types. Keep allocation and
-final put counters on separate cache lines and skip both updates for
-permanent key types.
+Drop the task-local request cache on server teardown, even when other
+mounts share the same client. Revoke the shared cache and flush both
+key types only on idmapper shutdown.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/key-type.h    |   4 +
- include/linux/key.h         |   8 +-
- security/keys/gc.c          | 230 +++++++++++++++++++++++++++++++++---
- security/keys/internal.h    |   1 +
- security/keys/key.c         |  17 ++-
- security/keys/keyring.c     |  19 ++-
- security/keys/request_key.c |   7 +-
- 7 files changed, 257 insertions(+), 29 deletions(-)
+ fs/nfs/Makefile             |  2 +-
+ fs/nfs/nfs4client.c         |  1 +
+ fs/nfs/nfs4idmap.c          | 79 +++++++++++--------------------------
+ fs/nfs/nfs4idmap.h          | 11 ++++++
+ fs/nfs/nfs4idmap_keys.c     | 72 +++++++++++++++++++++++++++++++++
+ include/linux/key.h         |  6 +++
+ security/keys/request_key.c | 14 +++++++
+ 7 files changed, 128 insertions(+), 57 deletions(-)
+ create mode 100644 fs/nfs/nfs4idmap_keys.c
 
-diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index bb97bd3e5af4..448fe8825d8b 100644
---- a/include/linux/key-type.h
-+++ b/include/linux/key-type.h
-@@ -10,6 +10,7 @@
+diff --git a/fs/nfs/Makefile b/fs/nfs/Makefile
+index c895521f27f3..a12df468a94e 100644
+--- a/fs/nfs/Makefile
++++ b/fs/nfs/Makefile
+@@ -22,7 +22,7 @@ obj-$(CONFIG_NFS_V3) += nfsv3.o
+ nfsv3-y := nfs3super.o nfs3client.o nfs3proc.o nfs3xdr.o
+ nfsv3-$(CONFIG_NFS_V3_ACL) += nfs3acl.o
  
- #include <linux/key.h>
- #include <linux/errno.h>
-+#include <linux/cache.h>
+-obj-$(CONFIG_NFS_V4) += nfsv4.o
++obj-$(CONFIG_NFS_V4) += nfs4idmap_keys.o nfsv4.o
+ CFLAGS_nfs4trace.o += -I$(src)
+ nfsv4-y := nfs4proc.o nfs4xdr.o nfs4state.o nfs4renewd.o nfs4super.o nfs4file.o \
+ 	  delegation.o nfs4idmap.o callback.o callback_xdr.o callback_proc.o \
+diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
+index 440f8496b717..556fb0cbad46 100644
+--- a/fs/nfs/nfs4client.c
++++ b/fs/nfs/nfs4client.c
+@@ -645,6 +645,7 @@ static void nfs4_destroy_server(struct nfs_server *server)
+ 	nfs4_purge_state_owners(server, &freeme);
+ 	nfs4_free_state_owners(&freeme);
+ 	kfree(server->delegation_hash_table);
++	nfs_idmap_drop_cached_request();
+ }
  
- #ifdef CONFIG_KEYS
+ /*
+diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+index f629c397557d..5103149eff3e 100644
+--- a/fs/nfs/nfs4idmap.c
++++ b/fs/nfs/nfs4idmap.c
+@@ -56,7 +56,6 @@
+ #define NFS_UINT_MAXLEN 11
  
-@@ -163,6 +164,9 @@ struct key_type {
- 	/* internal fields */
- 	struct list_head	link;		/* link in types list */
- 	struct lock_class_key	lock_class;	/* key->sem lock class */
-+	bool			track_keys;	/* Type can be unregistered */
-+	atomic_t		nr_keys ____cacheline_aligned_in_smp;
-+	atomic_t		gc_pending ____cacheline_aligned_in_smp;
- } __randomize_layout;
+ static const struct cred *id_resolver_cache;
+-static struct key_type key_type_id_resolver_legacy;
  
- extern struct key_type key_type_keyring;
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 0d2d64e10f7b..79864e86d5ec 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -30,6 +30,7 @@ typedef int32_t key_serial_t;
- typedef uint32_t key_perm_t;
+ struct idmap_legacy_upcalldata {
+ 	struct rpc_pipe_msg pipe_msg;
+@@ -183,25 +182,10 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
+ 	return snprintf(buf, buflen, "%u", id);
+ }
  
- struct key;
-+struct key_type;
- struct net;
+-static struct key_type key_type_id_resolver = {
+-	.name		= "id_resolver",
+-	.preparse	= user_preparse,
+-	.free_preparse	= user_free_preparse,
+-	.instantiate	= generic_key_instantiate,
+-	.revoke		= user_revoke,
+-	.destroy	= user_destroy,
+-	.describe	= user_describe,
+-	.read		= user_read,
+-};
+-
+ int nfs_idmap_init(void)
+ {
+ 	struct cred *cred;
+ 	struct key *keyring;
+-	int ret = 0;
+-
+-	printk(KERN_NOTICE "NFS: Registering the %s key type\n",
+-		key_type_id_resolver.name);
  
- #ifdef CONFIG_KEYS
-@@ -261,7 +262,7 @@ struct key {
+ 	cred = prepare_kernel_cred(&init_task);
+ 	if (!cred)
+@@ -213,39 +197,22 @@ int nfs_idmap_init(void)
+ 				KEY_USR_VIEW | KEY_USR_READ,
+ 				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
+ 	if (IS_ERR(keyring)) {
+-		ret = PTR_ERR(keyring);
+-		goto failed_put_cred;
++		put_cred(cred);
++		return PTR_ERR(keyring);
+ 	}
  
- 	/* This is set on a keyring to restrict the addition of a link to a key
- 	 * to it.  If this structure isn't provided then it is assumed that the
--	 * keyring is open to any addition.  It is ignored for non-keyring
-+	 * keyring is open to any addition.  It must be NULL for non-keyring
- 	 * keys. Only set this value using keyring_restrict(), keyring_alloc(),
- 	 * or key_alloc().
- 	 *
-@@ -424,6 +425,9 @@ extern int restrict_link_reject(struct key *keyring,
+-	ret = register_key_type(&key_type_id_resolver);
+-	if (ret < 0)
+-		goto failed_put_key;
+-
+-	ret = register_key_type(&key_type_id_resolver_legacy);
+-	if (ret < 0)
+-		goto failed_reg_legacy;
+-
+ 	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
+ 	cred->thread_keyring = keyring;
+ 	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
+ 	id_resolver_cache = cred;
+ 	return 0;
+-
+-failed_reg_legacy:
+-	unregister_key_type(&key_type_id_resolver);
+-failed_put_key:
+-	key_put(keyring);
+-failed_put_cred:
+-	put_cred(cred);
+-	return ret;
+ }
  
- extern int keyring_clear(struct key *keyring);
- bool keyring_is_empty(const struct key *keyring);
-+void __key_gc_flush(struct key_type * const *types);
-+#define key_gc_flush(...) \
-+	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
+ void nfs_idmap_quit(void)
+ {
+ 	key_revoke(id_resolver_cache->thread_keyring);
+-	unregister_key_type(&key_type_id_resolver);
+-	unregister_key_type(&key_type_id_resolver_legacy);
+ 	put_cred(id_resolver_cache);
++	key_gc_flush(&key_type_id_resolver, &key_type_id_resolver_legacy);
+ }
  
- extern key_ref_t keyring_search(key_ref_t keyring,
- 				struct key_type *type,
-@@ -512,6 +516,8 @@ extern void key_init(void);
- #define key_remove_domain(d)		do { } while(0)
- #define key_lookup(k)			NULL
+ /*
+@@ -276,6 +243,8 @@ static ssize_t nfs_idmap_get_desc(const char *name, size_t namelen,
+ 	return desclen;
+ }
  
-+#define key_gc_flush(...)		do { } while (0)
++static int nfs_idmap_legacy_upcall(struct key *authkey, struct idmap *idmap);
 +
- #endif /* CONFIG_KEYS */
- #endif /* __KERNEL__ */
- #endif /* _LINUX_KEY_H */
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index 6def0eaaefc7..129628aeb235 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -5,6 +5,7 @@
-  * Written by David Howells (dhowells@redhat.com)
-  */
- 
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/security.h>
- #include <keys/keyring-type.h>
-@@ -28,6 +29,15 @@ static struct {
- 	.work = __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
+ static struct key *nfs_idmap_request_key(const char *name, size_t namelen,
+ 					 const char *type, struct idmap *idmap)
+ {
+@@ -290,9 +259,14 @@ static struct key *nfs_idmap_request_key(const char *name, size_t namelen,
+ 	if (!idmap->user_ns || idmap->user_ns == &init_user_ns)
+ 		rkey = request_key(&key_type_id_resolver, desc, "");
+ 	if (IS_ERR(rkey)) {
++		struct nfs_idmap_request request = {
++			.upcall = nfs_idmap_legacy_upcall,
++			.idmap = idmap,
++		};
++
+ 		mutex_lock(&idmap->idmap_mutex);
+ 		rkey = request_key_with_auxdata(&key_type_id_resolver_legacy,
+-						desc, NULL, "", 0, idmap);
++						desc, NULL, "", 0, &request);
+ 		mutex_unlock(&idmap->idmap_mutex);
+ 	}
+ 	if (!IS_ERR(rkey))
+@@ -392,7 +366,6 @@ static const match_table_t nfs_idmap_tokens = {
+ 	{ Opt_find_err, NULL }
  };
  
-+/* Private, so that __key_gc_flush() can wait for keyring index teardown. */
-+struct workqueue_struct *keyring_index_wq __ro_after_init;
-+
-+static LIST_HEAD(key_gc_graveyard);
-+static DEFINE_MUTEX(key_gc_lock);
-+static DEFINE_MUTEX(key_gc_flush_lock);
-+
-+#define KEY_GC_DESTROYING	0x04	/* Graveyard has passed a grace period */
-+
- /*
-  * Delay between key revocation/expiry in seconds
-  */
-@@ -160,10 +170,14 @@ void key_gc_keytype(struct key_type *ktype)
- static noinline void key_gc_unused_keys(struct list_head *keys)
- {
- 	unsigned int chunk = KEY_GC_CHUNK_SIZE;
-+	unsigned int batch = 0;
+-static int nfs_idmap_legacy_upcall(struct key *, void *);
+ static ssize_t idmap_pipe_downcall(struct file *, const char __user *,
+ 				   size_t);
+ static void idmap_release_pipe(struct inode *);
+@@ -405,18 +378,6 @@ static const struct rpc_pipe_ops idmap_upcall_ops = {
+ 	.destroy_msg	= idmap_pipe_destroy_msg,
+ };
  
- 	while (!list_empty(keys) && chunk--) {
- 		struct key *key =
- 			list_entry(keys->next, struct key, graveyard_link);
-+		struct key_type *type = key->type;
-+		struct key_type *restrict_type =
-+			key->restrict_link ? key->restrict_link->keytype : NULL;
- 		short state = key->state;
- 
- 		list_del(&key->graveyard_link);
-@@ -177,8 +191,8 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- #endif
- 
- 		/* Throw away the key data if the key is instantiated */
--		if (state == KEY_IS_POSITIVE && key->type->destroy)
--			key->type->destroy(key);
-+		if (state == KEY_IS_POSITIVE && type->destroy)
-+			type->destroy(key);
- 
- 		security_key_free(key);
- 
-@@ -192,9 +206,164 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
- 
- 		memzero_explicit(key, sizeof(*key));
- 		kmem_cache_free(key_jar, key);
-+		if (restrict_type)
-+			atomic_dec_return_release(&restrict_type->nr_keys);
-+		if (!type->track_keys)
-+			continue;
-+
-+		/* The next key keeps the type alive across the batch. */
-+		batch++;
-+		if (chunk && !list_empty(keys) &&
-+		    list_first_entry(keys, struct key, graveyard_link)->type == type)
-+			continue;
-+		atomic_sub_return_release(batch, &type->gc_pending);
-+		atomic_sub_return_release(batch, &type->nr_keys);
-+		batch = 0;
-+	}
-+}
-+
-+/* Match the first key at or above the saved serial number. */
-+static int key_gc_cmp_serial(const void *data, const struct rb_node *node)
-+{
-+	const key_serial_t *serial = data;
-+	const struct key *key = rb_entry(node, struct key, serial_node);
-+
-+	return key->serial < *serial;
-+}
-+
-+static bool key_gc_match(struct key_type * const *types, struct key_type *type)
-+{
-+	for (; *types; types++)
-+		if (*types == type)
-+			return true;
-+	return false;
-+}
-+
-+static unsigned long key_gc_pending(struct key_type * const *types)
-+{
-+	unsigned long pending = 0;
-+
-+	for (; *types; types++)
-+		pending += atomic_read_acquire(&(*types)->gc_pending);
-+	return pending;
-+}
-+
-+/* The worker may already have waited for a grace period for these keys. */
-+static unsigned long key_gc_take_graveyard(struct key_type * const *types,
-+					   struct list_head *graveyard,
-+					   bool *need_sync)
-+{
-+	struct key *key, *tmp;
-+	unsigned long count = 0;
-+
-+	list_for_each_entry_safe(key, tmp, &key_gc_graveyard, graveyard_link) {
-+		if (!key_gc_match(types, key->type))
-+			continue;
-+		list_move_tail(&key->graveyard_link, graveyard);
-+		count++;
- 	}
-+	if (count && !(key_gc_work.state & KEY_GC_DESTROYING))
-+		*need_sync = true;
-+	return count;
- }
- 
-+static void key_gc_reap(struct key_type * const *types)
-+{
-+	unsigned int chunk = KEY_GC_CHUNK_SIZE;
-+	unsigned long detached, pending;
-+	struct rb_node *cursor;
-+	bool need_sync = false;
-+	LIST_HEAD(graveyard);
-+	struct key *key;
-+
-+	/* Don't miss keys on another flush's private graveyard. */
-+	guard(mutex)(&key_gc_flush_lock);
-+	mutex_lock(&key_gc_lock);
-+	pending = key_gc_pending(types);
-+	if (!pending)
-+		goto unlock;
-+
-+	detached = key_gc_take_graveyard(types, &graveyard, &need_sync);
-+	if (detached == pending)
-+		goto unlock;
-+
-+	spin_lock(&key_serial_lock);
-+	cursor = rb_first(&key_serial_tree);
-+	while (cursor) {
-+		key = rb_entry(cursor, struct key, serial_node);
-+		cursor = rb_next(cursor);
-+
-+		if (key_gc_match(types, key->type) &&
-+		    !test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
-+			if (key_gc_work.cursor == &key->serial_node)
-+				key_gc_work.cursor = cursor;
-+			rb_erase(&key->serial_node, &key_serial_tree);
-+			list_add_tail(&key->graveyard_link, &graveyard);
-+			need_sync = true;
-+			if (++detached == key_gc_pending(types))
-+				break;
-+		}
-+
-+		if (cursor && (!--chunk || spin_is_contended(&key_serial_lock) ||
-+			       need_resched())) {
-+			key_serial_t next;
-+
-+			next = rb_entry(cursor, struct key, serial_node)->serial;
-+
-+			spin_unlock(&key_serial_lock);
-+			mutex_unlock(&key_gc_lock);
-+			cond_resched();
-+			mutex_lock(&key_gc_lock);
-+			spin_lock(&key_serial_lock);
-+			cursor = rb_find_first(&next, &key_serial_tree,
-+					       key_gc_cmp_serial);
-+			chunk = KEY_GC_CHUNK_SIZE;
-+		}
-+	}
-+	spin_unlock(&key_serial_lock);
-+
-+	/* The worker may have detached keys while we dropped the locks. */
-+	if (detached < key_gc_pending(types))
-+		key_gc_take_graveyard(types, &graveyard, &need_sync);
-+unlock:
-+	mutex_unlock(&key_gc_lock);
-+
-+	if (need_sync)
-+		synchronize_rcu();
-+	while (!list_empty(&graveyard)) {
-+		key_gc_unused_keys(&graveyard);
-+		cond_resched();
-+	}
-+}
-+
-+static bool key_gc_needed(struct key_type * const *types)
-+{
-+	for (; *types; types++)
-+		if (atomic_read_acquire(&(*types)->nr_keys))
-+			return true;
-+	return false;
-+}
-+
-+/**
-+ * __key_gc_flush - Drain deferred releases and collect unused keys
-+ * @types: NULL-terminated array of registered key types to collect
-+ *
-+ * Clear or revoke the cache keyring before calling.  Wait for deferred
-+ * link removal and request-key authorisation payload disposal, not for
-+ * live references or the destruction of unrelated keyrings.  May sleep.
-+ */
-+void __key_gc_flush(struct key_type * const *types)
-+{
-+	if (!key_gc_needed(types))
-+		return;
-+
-+	/* The barrier only queues index teardown. That work puts the keys. */
-+	rcu_barrier();
-+	flush_workqueue(keyring_index_wq);
-+	key_gc_reap(types);
-+}
-+EXPORT_SYMBOL_GPL(__key_gc_flush);
-+
- /*
-  * Garbage collector for unused keys.
-  *
-@@ -204,11 +373,10 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
-  */
- static void key_garbage_collector(struct work_struct *work)
- {
--	static LIST_HEAD(graveyard);
- 	typeof(key_gc_work) *gc = &key_gc_work;
- #define KEY_GC_REAP_AGAIN	0x01	/* - Need another cycle */
- #define KEY_GC_REAPING_LINKS	0x02	/* - We need to reap links */
--#define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
-+#define KEY_GC_SCANNING		0x08	/* - Scan in progress */
- #define KEY_GC_REAPING_DEAD_1	0x10	/* - We need to mark dead keys */
- #define KEY_GC_REAPING_DEAD_2	0x20	/* - We need to reap dead key links */
- #define KEY_GC_REAPING_DEAD_3	0x40	/* - We need to reap dead keys */
-@@ -221,9 +389,11 @@ static void key_garbage_collector(struct work_struct *work)
- 
- 	kenter("[%lx,%x]", gc->flags, gc->state);
- 
-+	mutex_lock(&key_gc_lock);
-+
- 	if (gc->state & KEY_GC_DESTROYING)
- 		goto destroy_keys;
--	if (gc->cursor) {
-+	if (gc->state & KEY_GC_SCANNING) {
- 		spin_lock(&key_serial_lock);
- 		goto continue_scanning;
- 	}
-@@ -245,17 +415,20 @@ static void key_garbage_collector(struct work_struct *work)
- 
- 	gc->end = TIME64_MAX;
- 
--	/* As only this function is permitted to remove things from the key
--	 * serial tree, if cursor is non-NULL then it will always point to a
--	 * valid node in the tree - even if lock got dropped.
-+	/* Only holders of key_gc_lock remove entries from key_serial_tree,
-+	 * so a non-NULL cursor remains valid when key_serial_lock is dropped.
- 	 */
- 	spin_lock(&key_serial_lock);
- 	gc->cursor = rb_first(&key_serial_tree);
-+	if (gc->cursor)
-+		gc->state |= KEY_GC_SCANNING;
- 
- continue_scanning:
- 	while (gc->cursor && chunk) {
- 		key = rb_entry(gc->cursor, struct key, serial_node);
- 		gc->cursor = rb_next(gc->cursor);
-+		if (!gc->cursor)
-+			gc->state &= ~KEY_GC_SCANNING;
- 		chunk--;
- 
- 		if (!test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
-@@ -271,7 +444,9 @@ static void key_garbage_collector(struct work_struct *work)
- 				goto skip_dead_key;
- 			} else if (key->type == &key_type_keyring &&
- 				   key->restrict_link) {
--				goto found_restricted_keyring;
-+				if (refcount_inc_not_zero(&key->usage))
-+					goto found_restricted_keyring;
-+				goto wait_unreferenced_key;
- 			}
- 		}
- 
-@@ -296,9 +471,13 @@ static void key_garbage_collector(struct work_struct *work)
- 				goto found_keyring;
- 		}
- 
--		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3))
--			if (key->type == key_gc_dead_keytype)
--				goto destroy_dead_key;
-+		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
-+			if (key->type == key_gc_dead_keytype) {
-+				if (refcount_inc_not_zero(&key->usage))
-+					goto destroy_dead_key;
-+				goto wait_unreferenced_key;
-+			}
-+		}
- 
- 	skip_dead_key:
- 		if (spin_is_contended(&key_serial_lock) || need_resched())
-@@ -306,10 +485,12 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 
- contended:
-+	if (!gc->cursor)
-+		gc->state &= ~KEY_GC_SCANNING;
- 	spin_unlock(&key_serial_lock);
- 
- maybe_resched:
--	if (gc->cursor) {
-+	if (gc->state & KEY_GC_SCANNING) {
- 		if (!chunk) {
- 			queue_work(system_dfl_long_wq, &key_gc_work.work);
- 			goto out;
-@@ -340,23 +521,25 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 
- 	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
--	    !list_empty(&graveyard)) {
-+	    !list_empty(&key_gc_graveyard)) {
- 		/* Make sure that all pending keyring payload destructions are
- 		 * fulfilled and that people aren't now looking at dead or
- 		 * dying keys that they don't have a reference upon or a link
- 		 * to.
- 		 */
- 		kdebug("gc sync");
-+		mutex_unlock(&key_gc_lock);
- 		synchronize_rcu();
-+		mutex_lock(&key_gc_lock);
- 	}
- 
- 	gc->state |= KEY_GC_DESTROYING;
- 
- destroy_keys:
--	if (!list_empty(&graveyard)) {
-+	if (!list_empty(&key_gc_graveyard)) {
- 		kdebug("gc keys");
--		key_gc_unused_keys(&graveyard);
--		if (!list_empty(&graveyard)) {
-+		key_gc_unused_keys(&key_gc_graveyard);
-+		if (!list_empty(&key_gc_graveyard)) {
- 			queue_work(system_dfl_long_wq, &key_gc_work.work);
- 			goto out;
- 		}
-@@ -386,9 +569,17 @@ static void key_garbage_collector(struct work_struct *work)
- 	    test_bit(KEY_GC_REAP_REQUESTED, &gc->flags))
- 		queue_work(system_dfl_long_wq, &key_gc_work.work);
- out:
-+	mutex_unlock(&key_gc_lock);
- 	kleave(" [end %x]", gc->state);
- 	return;
- 
-+	/* Wait for an in-flight final key_put() to finish clearing USER_ALIVE. */
-+wait_unreferenced_key:
-+	spin_unlock(&key_serial_lock);
-+	while (test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags))
-+		cpu_relax();
-+	spin_lock(&key_serial_lock);
-+
- 	/* We found an unreferenced key - once we've removed it from the tree,
- 	 * we can safely drop the lock.
- 	 */
-@@ -397,7 +588,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	rb_erase(&key->serial_node, &key_serial_tree);
- 	spin_unlock(&key_serial_lock);
- 
--	list_add_tail(&key->graveyard_link, &graveyard);
-+	list_add_tail(&key->graveyard_link, &key_gc_graveyard);
- 	gc->state |= KEY_GC_REAP_AGAIN;
- 	goto maybe_resched;
- 
-@@ -407,6 +598,7 @@ static void key_garbage_collector(struct work_struct *work)
- found_restricted_keyring:
- 	spin_unlock(&key_serial_lock);
- 	keyring_restriction_gc(key, key_gc_dead_keytype);
-+	key_put(key);
- 	goto maybe_resched;
- 
- 	/* We found a keyring and we need to check the payload for links to
-@@ -426,10 +618,12 @@ static void key_garbage_collector(struct work_struct *work)
- 	spin_unlock(&key_serial_lock);
- 	kdebug("destroy key %d", key->serial);
- 	down_write(&key->sem);
-+	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
- 	key->type = &key_type_dead;
- 	if (key_gc_dead_keytype->destroy)
- 		key_gc_dead_keytype->destroy(key);
- 	memset(&key->payload, KEY_DESTROY, sizeof(key->payload));
- 	up_write(&key->sem);
-+	key_put(key);
- 	goto maybe_resched;
- }
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 8abb0980930e..5750655c0186 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -171,6 +171,7 @@ extern long join_session_keyring(const char *name);
- extern void key_change_session_keyring(struct callback_head *twork);
- 
- extern unsigned key_gc_delay;
-+extern struct workqueue_struct *keyring_index_wq;
- extern void keyring_gc(struct key *keyring, time64_t limit);
- extern void keyring_restriction_gc(struct key *keyring,
- 				   struct key_type *dead_type);
-diff --git a/security/keys/key.c b/security/keys/key.c
-index 3d69845f1787..ab0f22b48bc2 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -197,7 +197,7 @@ static inline void key_alloc_serial(struct key *key)
-  * @cred: The credentials specifying UID namespace.
-  * @perm: The permissions mask of the new key.
-  * @flags: Flags specifying quota properties.
-- * @restrict_link: Optional link restriction for new keyrings.
-+ * @restrict_link: Link restriction, or NULL. Must be NULL for non-keyrings.
-  *
-  * Allocate a key of the specified type with the attributes given.  The key is
-  * returned in an uninstantiated state and the caller needs to instantiate the
-@@ -235,6 +235,8 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	key = ERR_PTR(-EINVAL);
- 	if (!desc || !*desc)
- 		goto error;
-+	if (restrict_link && type != &key_type_keyring)
-+		goto error;
- 
- 	if (type->vet_description) {
- 		ret = type->vet_description(desc);
-@@ -322,6 +324,10 @@ struct key *key_alloc(struct key_type *type, const char *desc,
- 	/* publish the key by giving it a serial number */
- 	refcount_inc(&key->domain_tag->usage);
- 	atomic_inc(&user->nkeys);
-+	if (type->track_keys)
-+		atomic_inc(&type->nr_keys);
-+	if (restrict_link && restrict_link->keytype)
-+		atomic_inc(&restrict_link->keytype->nr_keys);
- 	key_alloc_serial(key);
- 
- error:
-@@ -741,6 +747,8 @@ void key_put(struct key *key)
- 				spin_unlock_irqrestore(&key->user->lock, flags);
- 			}
- 			/* Mark key as safe for GC after key->user done. */
-+			if (key->type->track_keys)
-+				atomic_inc(&key->type->gc_pending);
- 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
- 			key_schedule_gc_work(false);
- 		}
-@@ -1326,7 +1334,8 @@ int register_key_type(struct key_type *ktype)
- 			goto out;
- 	}
- 
--	/* store the type */
-+	/* Permanent types installed by key_init() never need flushing. */
-+	ktype->track_keys = true;
- 	list_add(&ktype->link, &key_types_list);
- 
- 	pr_notice("Key type %s registered\n", ktype->name);
-@@ -1366,6 +1375,10 @@ void __init key_init(void)
- 	key_jar = kmem_cache_create("key_jar", sizeof(struct key),
- 			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
- 
-+	keyring_index_wq = alloc_workqueue("keyring_index", WQ_UNBOUND, 0);
-+	if (!keyring_index_wq)
-+		panic("Cannot create keyring_index workqueue\n");
-+
- 	/* add the special key types */
- 	list_add_tail(&key_type_keyring.link, &key_types_list);
- 	list_add_tail(&key_type_dead.link, &key_types_list);
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index e286ef301db5..e091d0183835 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -178,7 +178,7 @@ static void keyring_index_free(struct key *keyring)
- 
- 	rcu_assign_pointer(keyring->index, NULL);
- 	/* rhashtable_destroy() may sleep, so defer via rcu_work. */
--	queue_rcu_work(system_dfl_wq, &index->rcu_work);
-+	queue_rcu_work(keyring_index_wq, &index->rcu_work);
- }
- 
- static DEFINE_RWLOCK(keyring_name_lock);
-@@ -493,6 +493,9 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
- 	if (!IS_ERR(keyring)) {
- 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
- 		if (ret < 0) {
-+			if (restrict_link && restrict_link->keytype)
-+				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
-+			keyring->restrict_link = NULL;
- 			key_put(keyring);
- 			keyring = ERR_PTR(ret);
- 		}
-@@ -939,6 +942,8 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
- 		ret = -EDEADLK;
- 	} else {
-+		if (restrict_link && restrict_link->keytype)
-+			atomic_inc(&restrict_link->keytype->nr_keys);
- 		keyring->restrict_link = restrict_link;
- 		notify_key(keyring, NOTIFY_KEY_SETATTR, 0);
- 	}
-@@ -1715,12 +1720,14 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
- 	down_write(&keyring->sem);
- 
- 	keyres = keyring->restrict_link;
-+	if (keyres->keytype == dead_type) {
-+		keyres->check = restrict_link_reject;
- 
--	keyres->check = restrict_link_reject;
+-static struct key_type key_type_id_resolver_legacy = {
+-	.name		= "id_legacy",
+-	.preparse	= user_preparse,
+-	.free_preparse	= user_free_preparse,
+-	.instantiate	= generic_key_instantiate,
+-	.revoke		= user_revoke,
+-	.destroy	= user_destroy,
+-	.describe	= user_describe,
+-	.read		= user_read,
+-	.request_key	= nfs_idmap_legacy_upcall,
+-};
 -
--	key_put(keyres->key);
--	keyres->key = NULL;
--	keyres->keytype = NULL;
-+		key_put(keyres->key);
-+		keyres->key = NULL;
-+		atomic_dec_return_release(&dead_type->nr_keys);
-+		keyres->keytype = NULL;
+ static void nfs_idmap_pipe_destroy(struct dentry *dir,
+ 		struct rpc_pipe_dir_object *pdo)
+ {
+@@ -479,6 +440,14 @@ nfs_idmap_new(struct nfs_client *clp)
+ 	return error;
+ }
+ 
++void nfs_idmap_drop_cached_request(void)
++{
++	if (IS_MODULE(CONFIG_NFS_V4) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
++		key_drop_cached_request(&key_type_id_resolver);
++		key_drop_cached_request(&key_type_id_resolver_legacy);
 +	}
++}
++
+ void
+ nfs_idmap_delete(struct nfs_client *clp)
+ {
+@@ -493,6 +462,7 @@ nfs_idmap_delete(struct nfs_client *clp)
+ 	rpc_destroy_pipe_data(idmap->idmap_pipe);
+ 	put_user_ns(idmap->user_ns);
+ 	kfree(idmap);
++	nfs_idmap_drop_cached_request();
+ }
  
- 	up_write(&keyring->sem);
+ static int nfs_idmap_prepare_message(char *desc, struct idmap *idmap,
+@@ -564,18 +534,14 @@ static void nfs_idmap_abort_pipe_upcall(struct idmap *idmap,
+ 		nfs_idmap_complete_pipe_upcall(data, ret);
+ }
  
+-static int nfs_idmap_legacy_upcall(struct key *authkey, void *aux)
++static int nfs_idmap_legacy_upcall(struct key *authkey, struct idmap *idmap)
+ {
+ 	struct idmap_legacy_upcalldata *data;
+ 	struct request_key_auth *rka = get_request_key_auth(authkey);
+ 	struct rpc_pipe_msg *msg;
+ 	struct idmap_msg *im;
+-	struct idmap *idmap = aux;
+ 	struct key *key = rka->target_key;
+-	int ret = -ENOKEY;
+-
+-	if (!aux)
+-		goto out1;
++	int ret;
+ 
+ 	/* msg and im are freed in idmap_pipe_destroy_msg */
+ 	ret = -ENOMEM;
+@@ -602,6 +568,7 @@ static int nfs_idmap_legacy_upcall(struct key *authkey, void *aux)
+ 
+ 	return ret;
+ out2:
++	key_put(data->authkey);
+ 	kfree(data);
+ out1:
+ 	complete_request_key(authkey, ret);
+diff --git a/fs/nfs/nfs4idmap.h b/fs/nfs/nfs4idmap.h
+index de44d7330ab3..4ac1e67e4043 100644
+--- a/fs/nfs/nfs4idmap.h
++++ b/fs/nfs/nfs4idmap.h
+@@ -45,11 +45,22 @@ struct nfs_client;
+ struct nfs_server;
+ struct nfs_fattr;
+ struct nfs4_string;
++struct idmap;
++struct key;
++
++extern struct key_type key_type_id_resolver;
++extern struct key_type key_type_id_resolver_legacy;
++
++struct nfs_idmap_request {
++	int (*upcall)(struct key *authkey, struct idmap *idmap);
++	struct idmap *idmap;
++};
+ 
+ int nfs_idmap_init(void);
+ void nfs_idmap_quit(void);
+ int nfs_idmap_new(struct nfs_client *);
+ void nfs_idmap_delete(struct nfs_client *);
++void nfs_idmap_drop_cached_request(void);
+ 
+ void nfs_fattr_init_names(struct nfs_fattr *fattr,
+ 		struct nfs4_string *owner_name,
+diff --git a/fs/nfs/nfs4idmap_keys.c b/fs/nfs/nfs4idmap_keys.c
+new file mode 100644
+index 000000000000..6bd6d8de8423
+--- /dev/null
++++ b/fs/nfs/nfs4idmap_keys.c
+@@ -0,0 +1,72 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Key types for the NFSv4 idmapper. */
++
++#include <linux/key-type.h>
++#include <linux/module.h>
++#include <keys/user-type.h>
++
++#include "nfs4idmap.h"
++
++struct key_type key_type_id_resolver = {
++	.name		= "id_resolver",
++	.preparse	= user_preparse,
++	.free_preparse	= user_free_preparse,
++	.instantiate	= generic_key_instantiate,
++	.revoke		= user_revoke,
++	.destroy	= user_destroy,
++	.describe	= user_describe,
++	.read		= user_read,
++};
++EXPORT_SYMBOL_GPL(key_type_id_resolver);
++
++static int nfs_idmap_request_legacy(struct key *authkey, void *aux)
++{
++	struct nfs_idmap_request *request = aux;
++
++	/* Only the NFS client supplies a pipe for a legacy request. */
++	if (!request) {
++		complete_request_key(authkey, -ENOKEY);
++		return -ENOKEY;
++	}
++
++	/* The caller in nfsv4 owns the request until this call returns. */
++	return request->upcall(authkey, request->idmap);
++}
++
++struct key_type key_type_id_resolver_legacy = {
++	.name		= "id_legacy",
++	.preparse	= user_preparse,
++	.free_preparse	= user_free_preparse,
++	.instantiate	= generic_key_instantiate,
++	.revoke		= user_revoke,
++	.destroy	= user_destroy,
++	.describe	= user_describe,
++	.read		= user_read,
++	.request_key	= nfs_idmap_request_legacy,
++};
++EXPORT_SYMBOL_GPL(key_type_id_resolver_legacy);
++
++static int __init nfs_idmap_keys_init(void)
++{
++	int ret;
++
++	ret = register_key_type(&key_type_id_resolver);
++	if (ret)
++		return ret;
++	ret = register_key_type(&key_type_id_resolver_legacy);
++	if (ret)
++		unregister_key_type(&key_type_id_resolver);
++	return ret;
++}
++
++static void __exit nfs_idmap_keys_exit(void)
++{
++	unregister_key_type(&key_type_id_resolver_legacy);
++	unregister_key_type(&key_type_id_resolver);
++}
++
++module_init(nfs_idmap_keys_init);
++module_exit(nfs_idmap_keys_exit);
++
++MODULE_DESCRIPTION("NFSv4 idmapper key types");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 79864e86d5ec..a4a610f9b0d5 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -429,6 +429,12 @@ void __key_gc_flush(struct key_type * const *types);
+ #define key_gc_flush(...) \
+ 	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
+ 
++#ifdef CONFIG_KEYS_REQUEST_CACHE
++void key_drop_cached_request(const struct key_type *type);
++#else
++static inline void key_drop_cached_request(const struct key_type *type) {}
++#endif
++
+ extern key_ref_t keyring_search(key_ref_t keyring,
+ 				struct key_type *type,
+ 				const char *description,
 diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 40fbcd15be43..7cbead02a114 100644
+index 7cbead02a114..61e96452dd79 100644
 --- a/security/keys/request_key.c
 +++ b/security/keys/request_key.c
-@@ -65,8 +65,11 @@ void complete_request_key(struct key *authkey, int error)
- 
- 	if (error < 0)
- 		key_negate_and_link(key, key_negative_timeout, NULL, authkey);
--	else
--		key_revoke(authkey);
-+
-+	/* Invalidation alone leaves the target pinned by the helper's
-+	 * session keyring until its task and credentials have been freed.
-+	 */
-+	key_revoke(authkey);
+@@ -47,6 +47,20 @@ static void cache_requested_key(struct key *key)
+ #endif
  }
- EXPORT_SYMBOL(complete_request_key);
  
++#ifdef CONFIG_KEYS_REQUEST_CACHE
++/* Drop the current task's reference before flushing a key type. */
++void key_drop_cached_request(const struct key_type *type)
++{
++	struct key *key = current->cached_requested_key;
++
++	if (key && key->type == type) {
++		current->cached_requested_key = NULL;
++		key_put(key);
++	}
++}
++EXPORT_SYMBOL_GPL(key_drop_cached_request);
++#endif
++
+ /**
+  * complete_request_key - Complete the construction of a key.
+  * @authkey: The authorisation key.
 -- 
 2.47.3
 
