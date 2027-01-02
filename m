@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798853693;
-	b=Mt8VQ69X8J20mi/gkCYwfu4COc1B7VrjXqD306zxikUl9JodMDN0EOrjghUQ75KMcsXs
-	 yUIruFKfxEbeDQsfpKgDFMYGLiYDhhvUk1Krsx65Mn6H2xc7jiV1o1XK07NXfiWWeSDFx
-	 Bso6PA5tZuWwtvvBTjUJRTBGW0Ecco9e+2bYidMiW+ESFRzogmHGx+Yq/yWz0XmghcMEO
-	 N+1/itM6ZF2vQ0WwaYLE4/E3y6qEmk7R/TO50LQxt2uWmPTbNk3zfEQNX7jIrqxAk3hF0
-	 C9FrZ/vHhOF5yO+5CrG8EsnrhKwhtpPsV9uOIVLYEQmSUA/mw4XMUhKh5ot015OiLtg==
+	t=1798853732;
+	b=o/Uj6ikt3U3eIa8WuBxFDun4DNeTWAz6L9ikvc+2HPGNjy/AxvMgoQAizHQBai+zpUAw
+	 S72CYNdysEAC6a9qByKYyGrNI9DzamzjOxuSC8D9FE73y0cQhFYG+j8nsEYxc/n+wiL1U
+	 iPa1YiNxkbD6qV5jykuEIqGhfJuxnKryXlpjfC7COMb1hoAXUzd9kf1EtxY+t+1Lx7pQ6
+	 FqhxNCUOhUIAoZASi8MLtRDoYTxMKCTtWTYTaE8chcDQPw7G/KY1GcazHF3yXbMK9A+Nr
+	 sE31u3HU0cIsGcHbMYJXqpBiNzsXupOYCicli/d5D4g0/ytNzmqxGt0nzAknRs8+mgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798853693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798853732;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KyHOl2pD4tsbM2I6nrHGU0yaLItlwz3bMhfLCl6JNIk=;
-	b=bxrrO3ykHvBGFs4ga7B0nwoHyukhaxmL48PMJPl+mEwH9F2oYRbGG1D/C6Mbb3FGOqgn
-	 ad2n2u07q1oXzu5+yiakmO6r/q+MY22iDRc6CNJAE4ziYcceVdZ+3U60tCcx7bWXWf06I
-	 +KrVZd9kfAquqsYSFjbUraQsZ5Qt+wvOg2fridtOixRhsPKxZBAsWLYuOL3e9B3Cx8vZ4
-	 5wXejny0phVrNJ79yx2BW2695QsNelAPDLLoQRoRPhSkmVdQTxpnYehJUJtFHYVd7i7GH
-	 alT4ifyeIIsV+4ItEOikIkqe02cMzjaiqd62p/FynU97wiYhGR8Sh4P/Siuyet745Vg==
+	bh=OmJiyKYqgRcm+nGqdqnRx/Y9VAPrFh9h8CDomALVaxo=;
+	b=mCxO0veD1F7zB9+57mDl3QRsdod5/txDOk9etDzIpJe4b7u79okfQD1Cgi5dWOr5fBfu
+	 r48yFa4M3ZQep3tsFOoT7tsIEY8GKIePwKaTLJu0kVS/Ul+dteW2URHPvxtqpYSt/gBQ3
+	 Wvk3E7DDFV+BqC+tCYuOmHEEaLzVQsYoSQpgbBEmz27EjWRsq9uWt4b3mK0NGGI1WTdGc
+	 yys4Rth+3KR4X+OwmC6FkGUfE0bez+QcTZ8IW5j2OJsBxQeiuwEdOrqR2ug1qOXTW+na1
+	 OIe9vjV2w5FWCZnO+HTcClVxLNrWChXirax0LIpfFdMqMnNfJrcTe9CKbev797JyjpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmxBtGiH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL3Ji2Sz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0166E606A31F
-	for <linux-cifs@vger.kernel.org>; Sat,  2 Jan 2027 01:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF916606A684
+	for <linux-cifs@vger.kernel.org>; Sat,  2 Jan 2027 01:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmxBtGiH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8850F1F000C4;
-	Sat,  2 Jan 2027 01:34:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL3Ji2Sz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F701F000CA;
+	Sat,  2 Jan 2027 01:35:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798853692;
-	bh=KyHOl2pD4tsbM2I6nrHGU0yaLItlwz3bMhfLCl6JNIk=;
+	s=k20260515; t=1798853732;
+	bh=OmJiyKYqgRcm+nGqdqnRx/Y9VAPrFh9h8CDomALVaxo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HmxBtGiHLAASMfPPz7jrYMYYzm/TREV955br1RzAeWG+EGT9/TKoYi31/U9ogca27
-	 18zQicUwh/5hkzQqYaSMDGaqcKnsthjNXHbOqWkOk+tG6hjxNGz0eFMHsZS5RbSjwK
-	 ZFZrYhnXPnKuT5Uv5Eyzzu3TdmG2NKAPJMgcJs/xSTltQ0xgi6dSP16o98Dw5r6Fwj
-	 jJO8JlgWgAObAzTtd6Ip9XCRACJ8l2tDNLJTv0LkOsTk9Lw2ZfeA5ABKO6moRatQtp
-	 MGV1xYOEyypkfBxrHinHj+JKWchnpI6RqpNEgO3bsaPxbudTPQ7SXuueTjrsaKp14i
-	 Gj5/lX9WharRw==
-Message-ID: <sashiko-outbox-295125@kernel.org>
+	b=QL3Ji2SzAVrCB7voLEiYyPrjnaGBTdselpFhpm4HnjOFXPkoPVPdC5R9NJB3pgYry
+	 H0ohpOGRhc03F0AHG4/4b5yNBymx/deCX8StDOYNX7En/TYNbNoGxo1oevdkBl2n3P
+	 1gsp9EY2gmDE5YhDXSFp/g786V+QlqwiIHNid1Z2AsuZWtKQ97tpS7ujSMTqYIgLmM
+	 ZW32MUCQ7qfwaANQLgXx2XjpHoQmS5fBi+h6o5DRWwVa20hPg2e0ZlD1qmXOq5oAaB
+	 +4adjItmloI2gqpnyGERGfu10EOn7CPz02lMfVpl/OTmoFOkiBH9D53WlI51EkUzYX
+	 yAMIAedniN28g==
+Message-ID: <sashiko-outbox-295126@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y v3] ksmbd: handle encrypted compressed requests
+Subject: Re: [PATCH 6.18.y v3] ksmbd: handle encrypted compressed requests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Taylor Phuong" <macncheesetay@gmail.com>
 Cc: linux-cifs@vger.kernel.org
-In-Reply-To: <20270102012647.370076-3-macncheesetay@gmail.com>
-References: <20270102012647.370076-3-macncheesetay@gmail.com>
+In-Reply-To: <20270102012647.370076-1-macncheesetay@gmail.com>
+References: <20270102012647.370076-1-macncheesetay@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-cifs@vger.kernel.org
@@ -59,7 +59,7 @@ List-Unsubscribe: <mailto:linux-cifs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-cifs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 01:34:52 +0000
+Date: Sat, 02 Jan 2027 01:35:31 +0000
 
 > From: Namjae Jeon <linkinjeon@kernel.org>
 >=20
@@ -76,12 +76,11 @@ Date: Sat, 02 Jan 2027 01:34:52 +0000
 >=20
 > Fixes: a08de24c2b85 ("ksmbd: negotiate and decode SMB2 compression")
 > Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-> [ Backport to 6.6.y: drop the decompression, because 6.6.y does not suppo=
-rt
->   SMB2 compression. Keep struct smb2_hdr as the minimum size in
+> [ Backport to 6.18.y: drop the decompression, because 6.18.y does not
+>   support SMB2 compression. Keep struct smb2_hdr as the minimum size in
 >   smb3_decrypt_req(), as a smaller payload is only valid when compressed.
 >=20
->   6.6.y needs the checks without compression too:
+>   6.18.y needs the checks without compression too:
 >   ksmbd_verify_smb_message() accepts an SMB1 NEGOTIATE header without
 >   validating the message. Inside an encrypted message nothing refuses it,
 >   so it is handled as an SMB2 request with unchecked offsets and lengths,
@@ -94,4 +93,4 @@ Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102012647.3700=
-76-3-macncheesetay@gmail.com?part=3D1
+76-1-macncheesetay@gmail.com?part=3D1
