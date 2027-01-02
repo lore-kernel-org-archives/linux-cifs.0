@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798853214;
-	b=0vchU8RsD7EuTCqCK4Owq1CLecgrgMaLR30ZYpALyc7nk22EvgIKqapSR/0V9KjYw+NO
-	 JqY9ZQLAVi70jRS7LHem8xXJbn/t/mTT7hOzf6GGsQQpaNr486Pz2TAhKaI4YwDEA57M8
-	 8DBu5pLjjl+inpFd4mbaefilwsMhDxw1qwrwi0WB+KEiSXvWyF6af5/rDDQ8VkfSwGXq2
-	 JIlXmPbdgvXljMNICGR9Rm/L2ObC/DCNchMKgtmwoNFiWC7JEbNRTAmBvDMGavtbFYOoV
-	 LE9GhigAGNB4fSGV1aH3drpu3oh2WM9awgk59PozM29bkTxNMFccyNFkRZvlaHjCSbw==
+	t=1798853215;
+	b=wVICiFpk7nJ9i8/AR2DiyP8/hlkAPQmEXkGDs+FK4Qx0uQnURhPLYNiSxRrXkRIGNWxK
+	 VDvJqKmmPlQYLALKW/2h96MJmpY67r1PTNbByp9ApjLvS0y/hkMhDObFS3E774ybDrE6Z
+	 cvJCd8gX2r3nM/fEDxTckFyEw3YhE/QynrmHrNuJJnPy43TdJ/2MWnORrWnfip+B1MpcA
+	 rc5Z98W+9OwxCJzDsdpv9RbUUKZySEhgesBy7GSEq8tluOOpwR/a9DPAE0VDaCdbu0HY/
+	 IqVQc2ySRThr63FQCR9JOBRJWWBhtcEZqp2ZjoSjROIvflkkw71dqmIq3Crr+UNermQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798853214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798853215;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DRLizsPxIl6bGdpj2SZSxmvQ96C5/haGPSAEgr55pas=;
-	b=r/pkMDCRnsQJ8K25NlYJPLBpV13Ix2UWhVH3IEOxUmg+k8Wru1+r13YhJ5FlEQocBQLX
-	 SXipqFz2I6MMFMQauZxxGwM0ccf9rdMczWVJb9+SSkxc3LkQ1Z+AkDTq5zBhPI+WTciwV
-	 x+6R7/oqKSz8qSNRY7XhnzDHszXocQAxDnp3aPiKXyuy9qu7cVbo9Z7nLKdNOH+J2HhBT
-	 hFPvm6jUNY1qm4blQ9MFuYOINu7HQWpBjh2fIsL+ZH0wdYEzDugEY4ycx2tzPvNVB70fr
-	 UpIGDOimwRaosGzNBl5gm7PRb4ly11u6FKXA998UiHe3maeRxJprLIXElLm1cA3HCfA==
+	bh=yae+C9UX7gMR91/AcaCKqfR0FgXugQUsNnZZNbLx/nQ=;
+	b=tLxbiWpLmpiRGuu40tpUFxrE6IvHO5cnMdTFqNXLMBww0ST1/tmybe3yYvIDQUFrLyyE
+	 E5m7Y5J5UjX4dw82yEgmATrnQf3ue/HdJWjeogxroFbQyruAPURWI/gVojhsnFBY/lrQu
+	 u2LOiB8q88mwgOjs03NKmucHHLIZrZmxZ5LBxWWpzR1X0lwrEY4dsB7pvTdBvhUfJrrxp
+	 rSztDhZoiSpZk3mYugj8o+0MfKNoaa1DlCZDRN+Qq5ieGWs5dFQkcGrLRYjexF2skIafr
+	 +5yy+TLy0ZkFSQaCLO6hX7jn2bycDi++Ui2rqaFogtvtfSOV6DyvyJ+7cYfXA/zD/qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZTgfS+3;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ibsss1sP;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834C2606A683
-	for <linux-cifs@vger.kernel.org>; Sat,  2 Jan 2027 01:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834C2606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497DE606A31F
+	for <linux-cifs@vger.kernel.org>; Sat,  2 Jan 2027 01:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497DE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZTgfS+3
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so16945197eec.0
-        for <linux-cifs@vger.kernel.org>; Fri, 01 Jan 2027 17:26:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ibsss1sP
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15ea896ddc8so10917099c88.0
+        for <linux-cifs@vger.kernel.org>; Fri, 01 Jan 2027 17:26:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798853213; x=1799458013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798853214; x=1799458014; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DRLizsPxIl6bGdpj2SZSxmvQ96C5/haGPSAEgr55pas=;
-        b=jZTgfS+3IBuy1/3Imii5ZLRZ9xqtLS6abDiGUiCpKOjej20uROteKPTeEDT2Qq2iGc
-         8HbC+qaDw1SNkyQAJeTd2imoeW/tHR8rhL4MvBgOovDeH+ROyJ0DyNBKDUBtvPuMqBOk
-         C80QVJXcBms0T+4pADNy4uVAefunBEvrmbxG22Ym/FYRzIoBbqeDHHyqdNykR8FNObYH
-         V9t841ekl3ulBoS8BZr3SktTDJc2JAkI/tzBAVxt8gXBPRs2yuFZ31+3xDHrjNtv/eKT
-         pHnBYLySTO/3h4GrSB/U5tbKfJbXYCsTXyztvDL652Rf7JYsrJY4UupHWpaQEim6A0A2
-         CNww==
+        bh=yae+C9UX7gMR91/AcaCKqfR0FgXugQUsNnZZNbLx/nQ=;
+        b=Ibsss1sPTW1Ns/2XPk76ju+ncgflVi5/40yId9NBJLATVsid08VPdTu+F4gGslO14Y
+         bFsub2O1tqM2YGRDV5CB78rwSObj7w3kZ1SaINsJjb2yxCvPGdAfgzVBvc30EjsG6EYZ
+         R4XsD6k19bUb4imnyE5wIy1rZyqMoaBwWena1BkdyekUuo4yMMOBG2PKl0G6qwgmOyId
+         pQ4U5pkh5QOD+tHPbLqg54TDwiqgytTZVH6XudRRmiPV6Vk/7pXpU+FTFfPUNFJ2Jnu8
+         /+xLNrboX3+VEXrjF4JJp1I2AZZMF45GYOHB8c1j0dfOA/KPsHXYooD9KrX27kS2BrfC
+         30Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798853213; x=1799458013;
+        d=1e100.net; s=20260707; t=1798853214; x=1799458014;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DRLizsPxIl6bGdpj2SZSxmvQ96C5/haGPSAEgr55pas=;
-        b=kexTSSREKzq7zXK/jvF4rs806Jtd50Eg7cWEGJL23481XkrHb5/QLmd9Tjk/HbspWN
-         k7oxipM95tBXi1oJsylwagPN7rX6m8WkXWkKSAJTbBd4po8FWJ+IWFIC5QfxLjEbIg+Y
-         tLWTnoXxGmt4LCpHzTXPFUded/XJfb+Jf3yJIcz9uzXWy75lg4W0fq9ThnvTtbHZYfjS
-         SFIN7My4phXBqSOnph3ouZt39tyGuYyJEy8mvtXYxydzhlRcv2U5gyhCQpuwVai09deb
-         jO81LdO77jIXmm9fOtGWdzkt4CGVLqSW00RSo/9YAR+oL3IFC2ntqIp0WcUGgB4kbyJ9
-         FImQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3F8peSSIDHCvx9CXrmvBXEJVPCaN+pdLxGVBmOyjhPnc54vKXQi+qq51xPLqCJ6nVL41PAFtUhkYa@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyXvEAo4sa+68a93yNv6xXZeGIDVoAWW2uaePwRSQuoj5TIlk2
-	q6IrGh91oZT7j85UenWZIqNBbtq+FipQXeYfdGrNTfY3PaAwFuQgexjm
-X-Gm-Gg: AZFdTZcVU3LJUXwGcOhOSEhV4sZPzHYn2rP9/mhnAbPsO+yNW7iWMn4K8KxKJW7Zwgf
-	FRt+j9Qb3v/x94baebAvIGuLUr8mdCKLg9snxxo9R4NZJmROCXWkWI7tUefo3k0BUUMp7oqyk7D
-	q2QW0Tn4JV1OjcfcMD/KDbB+aboESxYBtc990256q9jLcDVX9UWCUAjYFS8D+S+DsGS9IO6nHRx
-	g0VEyX7cFR17Si1mhme8J720Ft1AbjIO9wWtKMrFbQ2Rk1hzRED1OdcGDDIc64tsbvPnDKdwGw6
-	7fXJwlODkyhpdN+gb32+AiTnDNhvHTw0Du1GxSmxfOqLEIat7yXxWfmdxOipZGSl6wMZfKh43d+
-	pIKYP5+frBgDtc7h8A+bWXQz8n9wrAW2oTr5k324nTIafJkbPujl2pXHLBMbKai62mBLolEeqb6
-	TS+7hJ7RSLUgN/GaqfJS7ICPs5X06tG/j9hyjLTXFf/og8e2ofDERwU9YVMijq4ZXGAVW9szXDr
-	in0BBoWkqcaAxTPFjhFIhe/Si9o2D+XENLhR8hjuibq8i7F2HZERj22i8TdT4yOmxTT1EhA1cJJ
-	xz3hws8fGNLB1krCGJec15/3muSGmlRoxl/wj6ONh/NYbK19VTWEBAU6rxi0pE6n0ezQpjX3Ny6
-	f6f7q4AkzUlNP0KSMBPVrhye8v0Kx6tM6PX9Rt0NwEW8=
-X-Received: by 2002:a05:7300:6901:b0:38d:5a8:66eb with SMTP id 5a478bee46e88-38d05a86bb0mr46501871eec.27.1798853213398;
-        Fri, 01 Jan 2027 17:26:53 -0800 (PST)
+        bh=yae+C9UX7gMR91/AcaCKqfR0FgXugQUsNnZZNbLx/nQ=;
+        b=bh5QbLssEMSovAd5rcdeOZmR1Sh00a8iVruNa6foPi06HIOjg1V3nJlNwUWANBsGJB
+         KX10jz6q+IViguDlP3VR6ITZVKC+wmwNBO5dRePPrxbtc1xeITUGcPa517pezpmEOYBr
+         4V7CIw1nfEdjyvJAWrBnXzqrDoc943p9rcg1ff8+lCi0JnRR3qhIOwaP5RtKgn8r6ZWd
+         lVRClBsngoQof4mQPHXZJMlDBpo3zIw7kthbbgIAa8ZM289LZFbOns1cj6rVdMoJ9UXY
+         zuq2DoQJjtGmuzoIb9DciCvORuOZXoxm/z7x1azPEI+4wYynOGJ7FY/QZDX3uTptqzTr
+         xgPw==
+X-Forwarded-Encrypted: i=1; AL+hErGSwJEVvK5lzqDUJIH8NnUxsbBQnsYh8dXiRxYZM6THo9ZJY8raC/bA+eZJtaC4rtKe71JaS3Gh2gNs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpecc+nKkI2DzxxDX/8O1nV+xfbo+uS7tFrjgcdQ44VMb2veUu
+	ynl29W35j8vepPtK8iGHRG44wWpb8lGT7NCHFfL1+J5KXXdddDrmfbSUys7CYMqI
+X-Gm-Gg: AZFdTZcS4sWvEiz3sW83ZUMiHZ60bsSd+cgQi324xmp0UoFTRWUwaCkm7w2RJ4r8myD
+	X2GiIqEKCES73lQGzb0rETvAPNkgssD3zE3rGRjy9qGlt2alTG0U+yWEwGeYY1iPmNQEQDNYLH4
+	RTHbvIX36g+xVtXulJZtyQPIKBDYDVnAIPNrUEZT8Oj0V/B/yRiTYa2t8C2hiNj1D54CHzw8/Ho
+	rntpD1/k6vIrvTD9vFNnrTca/EPEqsSODqdNF6NxAg+GSnl0/RYtHB4Gvj3+RLGJCPxnT0GDfQ6
+	j2VwU7EvbBEvYTt4N+4xP6ja/aeN/7dk3KTwdKHnVRuemQaUsf1D5F6ZHOopasuJ0UITieyZGW2
+	EjFscMhic3pIo46Dj/trhHpgX0VpQoJaZFIl/0oURAM5PzfepT8jaNI3Nvx9AKk1wOevZfAZg8j
+	e5CCF4v3spEFTsRd3YO2oVScVsGNPOQUNqpYpzXGVlyEiAhbWalkJIlRQAsL0HA5yTSwSamqXCO
+	Gf+o8ddom2Rz3JXNuovvOAAgrQ/AvIiIzSfnukKyJCbLDSWtOmHuGzwLm8fQqZMV5IopYrUVyXi
+	WObECljGY7RVcF0y40osqU6oN2Jn08hphstzRytky3EuEuI2vj7DCe5vM345aGPmDOOP+THINft
+	KVD1YCJp7EZDPHeNwSZ8q3EAZ45qxJpA8E2t7m1iucbU=
+X-Received: by 2002:a05:7300:80c8:b0:38d:ae9:2fcb with SMTP id 5a478bee46e88-38d0ae936ddmr41893451eec.26.1798853214076;
+        Fri, 01 Jan 2027 17:26:54 -0800 (PST)
 Received: from DESKTOP-RER1FES (47-159-20-86.fdr01.glnd.ca.frontiernet.net. [47.159.20.86])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm130693783eec.4.2027.01.01.17.26.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm130693783eec.4.2027.01.01.17.26.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 01 Jan 2027 17:26:53 -0800 (PST)
 From: Taylor Phuong <macncheesetay@gmail.com>
@@ -87,9 +87,9 @@ Cc: linkinjeon@kernel.org,
 	gregkh@linuxfoundation.org,
 	sashal@kernel.org,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH 6.18.y v3] ksmbd: handle encrypted compressed requests
-Date: Fri,  1 Jan 2027 17:26:44 -0800
-Message-ID: <20270102012647.370076-1-macncheesetay@gmail.com>
+Subject: [PATCH 6.12.y v3] ksmbd: handle encrypted compressed requests
+Date: Fri,  1 Jan 2027 17:26:45 -0800
+Message-ID: <20270102012647.370076-2-macncheesetay@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: linux-cifs@vger.kernel.org
 List-Id: <linux-cifs.vger.kernel.org>
@@ -117,11 +117,11 @@ requests follow the same validation.
 
 Fixes: a08de24c2b85 ("ksmbd: negotiate and decode SMB2 compression")
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ Backport to 6.18.y: drop the decompression, because 6.18.y does not
+[ Backport to 6.12.y: drop the decompression, because 6.12.y does not
   support SMB2 compression. Keep struct smb2_hdr as the minimum size in
   smb3_decrypt_req(), as a smaller payload is only valid when compressed.
 
-  6.18.y needs the checks without compression too:
+  6.12.y needs the checks without compression too:
   ksmbd_verify_smb_message() accepts an SMB1 NEGOTIATE header without
   validating the message. Inside an encrypted message nothing refuses it,
   so it is handled as an SMB2 request with unchecked offsets and lengths,
@@ -139,7 +139,7 @@ Changes in v2:
 - Restore the original subject, commit message, author and Signed-off-by.
 - Document what was left out or changed, and why.
 
-Tested on 6.18.71 with KASAN: requests that caused reports before are now
+Tested on 6.12.124 with KASAN: requests that caused reports before are now
 refused. Bytes behind OriginalMessageSize are now ignored, and a request
 whose body is not part of the encrypted data is refused. Before, ksmbd
 processed it. File sharing with smbclient and the kernel client works as
@@ -150,7 +150,7 @@ before.
  2 files changed, 24 insertions(+), 6 deletions(-)
 
 diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index ba625b5..6a66654 100644
+index 11d5c33..25a2f3b 100644
 --- a/fs/smb/server/server.c
 +++ b/fs/smb/server/server.c
 @@ -186,6 +186,14 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
@@ -169,10 +169,10 @@ index ba625b5..6a66654 100644
  		if (rc < 0) {
  			ksmbd_conn_abort(conn);
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index c5b3ed4..d52a2bd 100644
+index aec95c9..d5870f7 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -9732,12 +9732,12 @@ int smb3_decrypt_req(struct ksmbd_work *work)
+@@ -9647,12 +9647,12 @@ int smb3_decrypt_req(struct ksmbd_work *work)
  	char *buf = work->request_buf;
  	unsigned int pdu_length = get_rfc1002_len(buf);
  	struct kvec iov[2];
@@ -188,7 +188,7 @@ index c5b3ed4..d52a2bd 100644
  		pr_err("Transform message is too small (%u)\n",
  		       pdu_length);
  		return -ECONNABORTED;
-@@ -9749,7 +9749,16 @@ int smb3_decrypt_req(struct ksmbd_work *work)
+@@ -9664,7 +9664,16 @@ int smb3_decrypt_req(struct ksmbd_work *work)
  		return -ECONNABORTED;
  	}
  
@@ -206,7 +206,7 @@ index c5b3ed4..d52a2bd 100644
  		pr_err("Transform message is broken\n");
  		return -ECONNABORTED;
  	}
-@@ -9770,8 +9779,9 @@ int smb3_decrypt_req(struct ksmbd_work *work)
+@@ -9685,8 +9694,9 @@ int smb3_decrypt_req(struct ksmbd_work *work)
  	if (rc)
  		return rc;
  
